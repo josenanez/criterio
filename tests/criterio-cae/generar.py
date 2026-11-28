@@ -70,6 +70,15 @@ ENTIDADES = [
      "siembra": {"riesgo", "unidad", "evaluacion", "area:fraude", "area:cumplimiento", "cambio", "atraso", "horas", "tematico", "externa",
                  "programa", "elementos", "papel", "paso", "revision", "informe", "prioridad", "objetividad",
                  "sin_plan", "vencido", "reprogramado", "cierre", "repetido", "aceptado", "externo"}},
+    # Grupo E: los países núcleo. Chile con los seguros y Panamá con la banca.
+    {"carpeta": "seguros-cl", "industria": "seguros", "pais": "CL", "id": "96834567-2", "nombre": "Seguros Cordillera del Sur Sintéticos", "moneda": "CLP",
+     "siembra": {"riesgo", "unidad", "evaluacion", "area:fraude", "area:cumplimiento", "cambio", "atraso", "horas", "tematico", "externa",
+                 "programa", "elementos", "papel", "paso", "revision", "informe", "prioridad", "objetividad",
+                 "sin_plan", "vencido", "reprogramado", "cierre", "repetido", "aceptado", "externo"}},
+    {"carpeta": "banca-pa", "industria": "banca", "pais": "PA", "id": "155687654-2-2015", "nombre": "Banco Interoceánico Sintético", "moneda": "USD",
+     "siembra": {"riesgo", "unidad", "evaluacion", "area:fraude", "area:cumplimiento", "cambio", "atraso", "horas", "tematico", "externa",
+                 "programa", "elementos", "papel", "paso", "revision", "informe", "prioridad", "objetividad",
+                 "sin_plan", "vencido", "reprogramado", "cierre", "repetido", "aceptado", "externo"}},
 ]
 
 METODOLOGIA = """# Metodología de auditoría interna · {nombre}

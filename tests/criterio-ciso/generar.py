@@ -158,6 +158,11 @@ ENTIDADES = [
      "sla": {"critica": 15, "alta": 30, "media": 60, "baja": 120}, "contencion": {"critica": 4, "alta": 24, "media": 72, "baja": 168}, "revision": 15,
      "escaner": "tenable-csv", "excel": True, "pref": "bgs", "sistema": "Core bancario",
      "supervisor": "Superintendencia de Bancos", "datos": "Autoridad de protección de datos", "siembra": True},
+    # Grupo E: los países núcleo. Panamá con la banca.
+    {"carpeta": "banca-pa", "industria": "banca", "pais": "PA", "id": "155665432-2-2013", "nombre": "Banco del Canal Sintético", "moneda": "USD",
+     "sla": {"critica": 15, "alta": 30, "media": 60, "baja": 120}, "contencion": {"critica": 4, "alta": 24, "media": 72, "baja": 168}, "revision": 15,
+     "escaner": "tenable-csv", "excel": False, "pref": "bcn", "sistema": "Core bancario",
+     "supervisor": "Superintendencia de Bancos de Panamá", "datos": "Autoridad de protección de datos", "siembra": True},
 ]
 
 # ================================================================ Alexis

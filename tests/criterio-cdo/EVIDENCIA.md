@@ -14,6 +14,9 @@ ninguna entidad trae un dato personal: el catálogo dice qué conjunto los tiene
 | `retail-mx` | México | retail | 27 |
 | `control-co` | Colombia | banca | 0 |
 | `control-mx` | México | retail | 0 |
+| `banca-cl` | Chile | banca | 27 |
+| `banca-pa` | Panamá | banca | 27 |
+| `cooperativa-ec` | Ecuador | cooperativas | 27 |
 
 Cada una trae su carpeta de datos al 25 de noviembre de 2026, con el periodo de noviembre: la política de
 datos y la de conservación en PDF y el glosario de negocio en Excel; la exportación del catálogo y el

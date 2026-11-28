@@ -13,6 +13,10 @@ sembrar cada defecto; el motor no la ve. Los nombres, las empresas y los documen
 | `tecnologia-cl` | Chile | tecnología | 24 |
 | `control-co` | Colombia | banca | 0 |
 | `control-mx` | México | retail | 0 |
+| `banca-br` | Brasil | banca, en portugués | 24 |
+| `banca-pa` | Panamá | banca | 24 |
+| `retail-pe` | Perú | retail | 24 |
+| `tecnologia-ec` | Ecuador | tecnología | 24 |
 
 Cada una trae su carpeta de tecnología al 25 de noviembre de 2026, con octubre como el periodo que se evalúa:
 la política de cambios y de niveles de servicio en PDF y el catálogo de servicios en Excel; la exportación de

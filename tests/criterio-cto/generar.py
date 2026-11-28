@@ -68,6 +68,11 @@ ENTIDADES = [
     # Brasil: la carpeta en portugués, con las columnas de una exportación brasileña.
     {"carpeta": "banca-br", "industria": "banca", "pais": "BR", "id": "60123456000110", "nombre": "Banco Bandeirante Sintético", "moneda": "BRL",
      "lengua": "pt", "siembra": set(TODAS), "veces": 2, "escala": 5_000},
+    # Grupo E: los países núcleo. Perú con el retail y Ecuador con la tecnología.
+    {"carpeta": "retail-pe", "industria": "retail", "pais": "PE", "id": "20609876541", "nombre": "Tiendas del Rímac Sintéticas", "moneda": "PEN",
+     "siembra": set(TODAS), "veces": 2, "escala": 2_000},
+    {"carpeta": "tecnologia-ec", "industria": "tecnologia", "pais": "EC", "id": "1792468135001", "nombre": "Software del Guayas Sintético", "moneda": "USD",
+     "siembra": set(TODAS), "veces": 2, "escala": 500},
 ]
 
 # Las repeticiones de cada defecto: la primera vez (1), la segunda (2) y la tercera (3), cada una en su fila.

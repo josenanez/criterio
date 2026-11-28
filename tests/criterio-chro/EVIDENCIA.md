@@ -14,6 +14,8 @@ inventados, y el estándar de ocupaciones es sintético con la forma exacta de s
 | `control-pe` | Perú | — | O*NET 31.0 (F-02), en una carpeta con sus archivos y sus columnas | 1 | 1 |
 | `retail-mx` | México | retail | O*NET 31.0 (F-02), en una carpeta con sus archivos y sus columnas | 22 | 1 |
 | `tecnologia-cl` | Chile | tecnologia | O*NET 31.0 (F-02), en una carpeta con sus archivos y sus columnas | 20 | 1 |
+| `retail-ec` | Ecuador | retail | O*NET 31.0 (F-02), en una carpeta con sus archivos y sus columnas | 22 | 1 |
+| `retail-pa` | Panamá | retail | O*NET 31.0 (F-02), en una carpeta con sus archivos y sus columnas | 22 | 1 |
 
 Cada una trae su carpeta de talento al 16 de noviembre de 2026, con el periodo de noviembre: la
 política de selección en PDF, con su plazo de cobertura, su conservación de los datos y lo que no se

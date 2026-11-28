@@ -67,6 +67,11 @@ ENTIDADES = [
     # Grupo D: Ecuador, con la banca.
     {"carpeta": "banca-ec", "industria": "banca", "pais": "EC", "id": "1790123456001", "nombre": "Banco del Pichincha Sur Sintético", "moneda": "USD",
      "lengua": "es", "siembra": set(TODAS), "veces": 2},
+    # Grupo E: los países núcleo. Chile con los seguros y Panamá con la banca.
+    {"carpeta": "seguros-cl", "industria": "seguros", "pais": "CL", "id": "96845678-0", "nombre": "Aseguradora de los Andes Sintética", "moneda": "CLP",
+     "lengua": "es", "siembra": set(TODAS), "veces": 2},
+    {"carpeta": "banca-pa", "industria": "banca", "pais": "PA", "id": "155676543-2-2014", "nombre": "Banco Bahía de Panamá Sintético", "moneda": "USD",
+     "lengua": "es", "siembra": set(TODAS), "veces": 2},
 ]
 
 # Lo que cambia entre el español y el portugués: los nombres de los archivos, las columnas y los valores.

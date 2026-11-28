@@ -19,6 +19,9 @@ los CVE llevan el año 2099 para que ninguno se confunda con una vulnerabilidad 
 | `seguros-cl` | Chile | seguros | La exportación de Microsoft Defender por archivos (F-09): JSON multilínea en `.json.gz` | 23 |
 | `control-pe` | Perú | — | Tenable (F-08) | 0 |
 | `control-cl` | Chile | — | Microsoft Defender (F-09) | 0 |
+| `banca-br` | Brasil | banca | CSV, cabeceras en inglés, con la severidad y el puntaje | 26 |
+| `banca-ec` | Ecuador | banca | Tenable (F-08), en Excel | 25 |
+| `banca-pa` | Panamá | banca | Tenable (F-08) | 25 |
 
 Cada una trae su carpeta de seguridad al 15 de octubre de 2026, con el periodo de octubre: la política
 de gestión de vulnerabilidades en PDF y la de respuesta a incidentes en Word, con sus plazos, distintos

@@ -72,6 +72,9 @@ ENTIDADES = [
     # el informe en portugués, y la pauta en reales (escala: los montos, divididos entre 100).
     {"carpeta": "retail-br", "industria": "retail", "pais": "BR", "id": "33123456000190", "nombre": "Lojas Paulistas Sintéticas", "moneda": "BRL",
      "lengua": "pt", "siembra": set(TODAS), "veces": 2, "escala": 100},
+    # Grupo E: los países núcleo. Ecuador con la banca, la pauta en dólares (los montos, entre 4.000).
+    {"carpeta": "banca-ec", "industria": "banca", "pais": "EC", "id": "1790246813001", "nombre": "Banco de la Sierra Sintético", "moneda": "USD",
+     "siembra": set(TODAS), "veces": 2, "escala": 4_000},
 ]
 
 # Las repeticiones de cada defecto: la segunda vez (2) y la tercera (3), cada una en su propia pieza,

@@ -14,6 +14,10 @@ inventados.
 | `seguros-br` | Brasil | seguros | 25 |
 | `control-co` | Colombia | banca | 0 |
 | `control-pe` | Perú | cooperativas | 0 |
+| `banca-mx` | México | banca | 26 |
+| `banca-pa` | Panamá | banca | 26 |
+| `cooperativa-ec` | Ecuador | cooperativas | 26 |
+| `seguros-cl` | Chile | seguros | 26 |
 
 Cada una trae su carpeta de auditoría interna al 24 de noviembre de 2026, con el periodo de noviembre:
 el estatuto y la metodología en PDF, el equipo con sus horas y los cargos anteriores; el universo

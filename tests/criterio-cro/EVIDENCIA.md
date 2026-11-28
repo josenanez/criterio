@@ -13,6 +13,10 @@ sembrar cada defecto; el motor no la ve. Los nombres, las empresas y los documen
 | `cooperativa-br` | Brasil | cooperativa de crédito | portugués | 23 |
 | `control-co` | Colombia | banca | español | 0 |
 | `control-br` | Brasil | cooperativa de crédito | portugués | 0 |
+| `banca-ec` | Ecuador | banca | español | 23 |
+| `banca-mx` | México | banca | español | 23 |
+| `banca-pa` | Panamá | banca | español | 23 |
+| `seguros-cl` | Chile | seguros | español | 23 |
 
 Cada una trae su carpeta de riesgos al 25 de noviembre de 2026, con octubre como el último periodo cerrado:
 la declaración de apetito y la política de riesgo operacional en PDF, y la matriz de riesgos, los límites y

@@ -18,6 +18,7 @@ y con qué autorización, y nada más.
 | `seguros-cl` | Chile | seguros | 22 |
 | `retail-pa` | Panamá | retail | 22 |
 | `retail-br` | Brasil | retail, en portugués | 22 |
+| `banca-ec` | Ecuador | banca | 22 |
 
 Cada una trae su carpeta de mercadeo al 25 de noviembre de 2026, con octubre como el periodo que se evalúa:
 la política de publicidad en PDF; el registro de piezas en Excel y seis piezas aprobadas con su texto en PDF;

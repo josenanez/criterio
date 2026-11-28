@@ -65,6 +65,9 @@ ENTIDADES = [
     # Grupo D: Panamá, con la banca.
     {"carpeta": "banca-pa", "industria": "banca", "pais": "PA", "id": "155698765-2-2018", "nombre": "Banco Canal Sintético", "moneda": "USD",
      "siembra": set(TODAS), "veces": 2},
+    # Grupo E: los países núcleo. Ecuador con las cooperativas.
+    {"carpeta": "cooperativa-ec", "industria": "cooperativas", "pais": "EC", "id": "1790765432001", "nombre": "Cooperativa de Ahorro Tungurahua Sintética", "moneda": "USD",
+     "siembra": set(TODAS), "veces": 2},
 ]
 
 # Las repeticiones de cada defecto: la segunda vez (2) y la tercera (3), cada una en su propia fila.
