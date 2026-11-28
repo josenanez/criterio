@@ -380,7 +380,7 @@ def sesiones(docs: Path, cfg: dict) -> list[dict]:
                 d = s / sub
                 return [rel(p, docs) for p in sorted(d.rglob("*")) if p.is_file() and not p.name.startswith(".")] if d.is_dir() else []
             acta_todo = archivos("40-acta")
-            borradores_en_acta = [a for a in acta_todo if "borrador" in norm(Path(a).name)]
+            borradores_en_acta = [a for a in acta_todo if _borrador(a)]
             out.append({"organo": org.name, "fecha": f, "carpeta": rel(s, docs),
                         "convocatoria": archivos("10-convocatoria"), "material": archivos("20-material"),
                         "notas": archivos("30-notas"), "acta": [a for a in acta_todo if a not in borradores_en_acta],
@@ -447,7 +447,15 @@ def _momento(v):
     return m if m.tzinfo else None
 
 
-VIRTUAL = re.compile(r"https?://|teams|zoom|meet\.|webex|virtual|en l[ií]nea", re.I)
+# Un borrador se marca en el nombre del archivo: BORRADOR, o RASCUNHO en una oficina en portugués.
+BORRADOR = ("borrador", "rascunho")
+
+
+def _borrador(archivo) -> bool:
+    return any(b in norm(Path(archivo).name) for b in BORRADOR)
+
+
+VIRTUAL = re.compile(r"https?://|teams|zoom|meet\.|webex|virtual|en l[ií]nea|on-?line|remot[ao]", re.I)
 # La ciudad como la escribe una dirección: el itinerario dice «Santiago de Chile» y la sala, «Las Condes,
 # Santiago»; dice «Ciudad de México» y la sala, «CDMX». Solo los nombres largos que se acortan así.
 CIUDAD_CORTA = {"santiago_de_chile": ("santiago",), "ciudad_de_mexico": ("cdmx",)}
@@ -699,7 +707,7 @@ def ofelia(cfg: dict, hoy: dt.date) -> dict:
     pendientes_acta = [x for x in filas_ses if x["dias"] < 0 and not x["acta"]]
     borradores = [rel(p, docs) for p in sorted((docs / "90-borradores").rglob("*")) if p.is_file()] if (docs / "90-borradores").is_dir() else []
     for b in borradores:
-        if "borrador" not in norm(Path(b).name):
+        if not _borrador(b):
             no_proc.append({"archivo": b, "motivo": "un archivo en 90-borradores/ sin «BORRADOR» en el nombre"})
     semana = hoy + dt.timedelta(days=7)
     vence = []

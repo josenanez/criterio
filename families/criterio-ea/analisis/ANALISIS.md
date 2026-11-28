@@ -6,7 +6,7 @@ Not edited by hand: every figure comes from the evidence and the analysis is reg
 
 ## At a glance
 
-The most recent round, round 5, partial, on 1 of the material's 9 entities: 40 of 40 seeded signals found (95% margin: 91.2–100%) and 0 extra; 41 of 41 data items extracted right (100%, 95% margin: 91.4–100%); and 0 of 0 control entities with no signal at all.
+The most recent round, round 5, partial, on 1 of the material's 10 entities: 40 of 40 seeded signals found (95% margin: 91.2–100%) and 0 extra; 41 of 41 data items extracted right (100%, 95% margin: 91.4–100%); and 0 of 0 control entities with no signal at all.
 
 Across rounds 1–5, 396 of 396 signals found, 1 extra and 616 of 621 data items right. The rounds repeat the same material: they are not independent samples, and the margin is computed over each round's cases.
 

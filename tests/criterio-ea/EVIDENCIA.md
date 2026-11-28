@@ -17,6 +17,8 @@ correos son sintéticos.
 | `manufactura-pe` | Perú | Outlook | La gerencia general de una industria | 10 + 25 + 5 | 40 |
 | `tecnologia-cl` | Chile | Google | La gerencia general de una empresa de software | 10 + 25 + 4 | 39 |
 | `control-mx` | México | Google | Una dirección general | 0 | 0 |
+| `banca-pa` | Panamá | Google | La presidencia ejecutiva de un banco | 10 + 27 + 3 | 40 |
+| `manufactura-br` | Brasil | Outlook | La presidencia de una metalúrgica, en portugués | 9 + 27 + 3 | 39 |
 
 En total, **203 señales sembradas**: las 85 de las cuatro primeras oficinas, más de las 73 que pide un
 piso del 95 % sin fallas (decisión 0020), y 118 del grupo de México, Perú y Chile. Cada defecto
@@ -28,6 +30,14 @@ su zona: México sin horario de verano desde 2022 y Chile con el suyo, por eso e
 de hora de Nueva York solo se siembra en Lima, donde existe. La oficina de Chile pone la sala en
 «Las Condes, Santiago» y el itinerario dice «Santiago de Chile»: la reunión presencial durante el viaje
 se reconoce con el nombre corto de la ciudad (lo agregó el motor con este grupo).
+
+**Brasil, en portugués.** `manufactura-br` es la misma oficina escrita como la tendría una empresa
+brasileña: la agenda de Outlook con la zona «E. South America Standard Time» —São Paulo, sin horario
+de verano desde 2019, por eso el cruce por el cambio de hora no se siembra—, los correos en `.msg`,
+y las pautas, el material, las notas, las atas assinadas, el ata en RASCUNHO, las propuestas y el
+itinerario del viaje a Rio de Janeiro en portugués. El motor reconoce el borrador por «RASCUNHO» en el
+nombre y la reunión virtual por su enlace, igual que en español. Las carpetas son las de la estructura de
+Criterio y no cambian.
 
 **Cada oficina con su proveedor.** Lo que de verdad cambia de una oficina a otra no es el país sino
 de dónde exporta. Las de Outlook traen la agenda como la exporta Outlook —la zona con su nombre de

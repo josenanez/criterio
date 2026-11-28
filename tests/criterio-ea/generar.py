@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""El material de prueba de la familia EA: la oficina de un ejecutivo, con su clave.
+"""El material de prueba de la familia EA: la oficina de un ejecutivo, con su clave; la de Brasil, en portugués.
 
     python3 tests/criterio-ea/generar.py          escribe tests/criterio-ea/material/
 
@@ -64,10 +64,20 @@ CABECERA = {
 }
 WINDOWS = {"America/Bogota": "SA Pacific Standard Time", "America/Guayaquil": "SA Pacific Standard Time",
            "America/New_York": "Eastern Standard Time", "America/Lima": "SA Pacific Standard Time",
-           "America/Mexico_City": "Central Standard Time (Mexico)"}
-# El desfase que Outlook escribe en la zona; México no tiene horario de verano desde 2022.
-DESFASE = {"America/Mexico_City": "-0600"}
+           "America/Mexico_City": "Central Standard Time (Mexico)", "America/Sao_Paulo": "E. South America Standard Time"}
+# El desfase que Outlook escribe en la zona; México no tiene horario de verano desde 2022, ni Brasil desde 2019.
+DESFASE = {"America/Mexico_City": "-0600", "America/Sao_Paulo": "-0300"}
 PROVEEDOR = ["outlook"]
+# Brasil: la misma oficina, en portugués. Cada texto tiene su versión en portugués donde se escribe (T);
+# las carpetas son las de la estructura de Criterio y no cambian.
+PT = [False]
+ACTA, INFORME = ["acta-firmada.md"], ["informe-de-gestion.md"]
+OFF = ["-0500"]   # el desfase de la hora en los encabezados del correo
+
+
+def T(es: str, pt: str) -> str:
+    """Un texto en el idioma de la oficina."""
+    return pt if PT[0] else es
 
 
 def _zona_outlook(tz):
@@ -132,6 +142,7 @@ def escribir(p: Path, contenido: str) -> None:
 
 
 MESES = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"]
+MESES_PT = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"]
 
 
 def itinerarios(o: dict, docs: Path, ev: list, esperado: list) -> dict:
@@ -143,22 +154,24 @@ def itinerarios(o: dict, docs: Path, ev: list, esperado: list) -> dict:
     for v in o.get("viajes") or []:
         stem = f"{v['vuelos'][0][4][:10]}-itinerario-{v['slug']}"
         archivo = f"30-viajes/{stem}.md"
-        lineas = [f"# Itinerario · {o['ejecutivo']} · {v['destino']}", "",
-                  f"Agencia: {v['agencia']} · Reserva {v['reserva']}", f"Pasajero: {o['personas'][0]}", "",
-                  "| Vuelo | Ruta | Sale | Llega |", "|---|---|---|---|"]
+        lineas = [f"# {T('Itinerario', 'Itinerário')} · {o['ejecutivo']} · {v['destino']}", "",
+                  f"{T('Agencia', 'Agência')}: {v['agencia']} · {T('Reserva', 'Reserva')} {v['reserva']}", f"{T('Pasajero', 'Passageiro')}: {o['personas'][0]}", "",
+                  T("| Vuelo | Ruta | Sale | Llega |", "| Voo | Rota | Partida | Chegada |"), "|---|---|---|---|"]
         vuelos = []
         for (codigo, de, de_cod, a, a_cod, sale, off_s, llega, off_l), en_ag in zip(v["vuelos"], v["en_agenda"]):
             ms, ml = dt.datetime.fromisoformat(sale + off_s), dt.datetime.fromisoformat(llega + off_l)
-            hora = lambda m, off, ciudad: f"{m.day} {MESES[m.month - 1]} {m.year}, {m:%H:%M} hora de {ciudad} (UTC{off[:3].replace('-', '−')})"  # noqa: E731
+            hora = lambda m, off, ciudad: (f"{m.day} {T(MESES[m.month - 1], MESES_PT[m.month - 1])} {m.year}, {m:%H:%M} "  # noqa: E731
+                                           f"{T('hora', 'horário')} de {ciudad} (UTC{off[:3].replace('-', '−')})")
             lineas.append(f"| {codigo} | {de} ({de_cod}) → {a} ({a_cod}) | {hora(ms, off_s, de)} | {hora(ml, off_l, a)} |")
             vuelos.append({"flight": codigo, "from": de, "to": a, "depart": ms.isoformat(timespec="minutes"),
                            "arrive": ml.isoformat(timespec="minutes"), "source": f"{archivo}, línea {len(lineas)}"})
             local = lambda m: m.astimezone(tz).strftime("%Y%m%dT%H%M%S")  # noqa: E731
             if en_ag:
-                ev.append(vevent(f"vuelo-{codigo.replace(' ', '')}-{o['n']}", f"Vuelo {codigo} {de}–{a}", local(ms), local(ml), o["tz"]))
+                ev.append(vevent(f"vuelo-{codigo.replace(' ', '')}-{o['n']}", f"{T('Vuelo', 'Voo')} {codigo} {de}–{a}", local(ms), local(ml), o["tz"]))
             elif not vieja:
                 esperado.append(("trip_not_in_agenda", f"viaje-agenda:{codigo.replace(' ', '')}:{ms.astimezone(tz).date().isoformat()}"))
-        lineas += ["", f"Equipaje: una maleta de bodega por trayecto. Los horarios son los de la aerolínea, en la hora local de cada ciudad.", ""]
+        lineas += ["", T("Equipaje: una maleta de bodega por trayecto. Los horarios son los de la aerolínea, en la hora local de cada ciudad.",
+                         "Bagagem: uma mala despachada por trecho. Os horários são os da companhia aérea, no horário local de cada cidade."), ""]
         escribir(docs / archivo, "\n".join(lineas))
         for uid, resumen, ini, fin, lugar, senal in v.get("reuniones") or []:
             ev.append(vevent(f"{uid}-{o['n']}", resumen, ini, fin, o["tz"], lugar=lugar))
@@ -174,6 +187,8 @@ def oficina(o: dict) -> dict:
     """Una oficina: escribe sus documentos y devuelve su clave."""
     base = SALIDA / o["carpeta"]
     PROVEEDOR[0] = o["proveedor"]
+    PT[0] = o.get("lengua") == "pt"
+    OFF[0] = o.get("desfase_correo", "-0500")
     ext = ".msg" if o["proveedor"] == "outlook" else ".eml"
     docs_rel = f"direccion/{o['ejecutivo_slug']}"
     docs = base / docs_rel
@@ -188,23 +203,26 @@ def oficina(o: dict) -> dict:
              "organo;integrantes;calendario\n" + "".join(f"{x};{y};{z}\n" for x, y, z in o["organos"]))
 
     # La ficha de la oficina: lo que el setup propone a partir de los documentos.
-    excl = "\nNo se procesa: 20-correspondencia/personal (asuntos personales del ejecutivo).\n" if "carpeta_excluida" in s else ""
-    escribir(docs / "00-referencia" / "oficina.md",
+    excl = T("\nNo se procesa: 20-correspondencia/personal (asuntos personales del ejecutivo).\n",
+             "\nNão se processa: 20-correspondencia/personal (assuntos pessoais do executivo).\n") if "carpeta_excluida" in s else ""
+    escribir(docs / "00-referencia" / "oficina.md", T(
              f"# La oficina de {o['ejecutivo'].lower()} · {o['nombre']}\n\nEjecutivo: {o['ejecutivo']}.\n"
-             f"Asiste: {o['personas'][4]}.\nCorreo de la oficina: presidencia@{dom}\nZona horaria de la agenda: {tz}\n{excl}")
+             f"Asiste: {o['personas'][4]}.\nCorreo de la oficina: presidencia@{dom}\nZona horaria de la agenda: {tz}\n{excl}",
+             f"# O escritório da {o['ejecutivo'].lower()} · {o['nombre']}\n\nExecutivo: {o['ejecutivo']}.\n"
+             f"Assistente: {o['personas'][4]}.\nE-mail do escritório: presidencia@{dom}\nFuso horário da agenda: {tz}\n{excl}"))
 
     # La agenda exportada.
     ev = [
-        vevent(f"comite-{o['n']}", "Comité de presidencia", "20261019T080000", "20261019T093000", tz, "RRULE:FREQ=WEEKLY;COUNT=10\r\n"),
-        vevent(f"bloque-{o['n']}", "Bloque de concentración", "20261027T080000", "20261027T120000", tz, "TRANSP:TRANSPARENT\r\n"),
-        vevent(f"feriado-{o['n']}", "Día sin reuniones", "20261102", "20261103", None, ""),
-        vevent(f"cancelada-{o['n']}", "Visita al centro de datos", "20261028T100000", "20261028T113000", tz, "STATUS:CANCELLED\r\n"),
-        vevent(f"junta-{o['n']}", "Sesión de la junta", "20261029T140000", "20261029T170000", tz),
-        vevent(f"almuerzo-{o['n']}", "Almuerzo con el comité de auditoría", "20261030T123000", "20261030T140000", tz),
+        vevent(f"comite-{o['n']}", T("Comité de presidencia", "Comitê da presidência"), "20261019T080000", "20261019T093000", tz, "RRULE:FREQ=WEEKLY;COUNT=10\r\n"),
+        vevent(f"bloque-{o['n']}", T("Bloque de concentración", "Bloco de concentração"), "20261027T080000", "20261027T120000", tz, "TRANSP:TRANSPARENT\r\n"),
+        vevent(f"feriado-{o['n']}", T("Día sin reuniones", "Dia sem reuniões"), "20261102", "20261103", None, ""),
+        vevent(f"cancelada-{o['n']}", T("Visita al centro de datos", "Visita ao data center"), "20261028T100000", "20261028T113000", tz, "STATUS:CANCELLED\r\n"),
+        vevent(f"junta-{o['n']}", T("Sesión de la junta", "Reunião do conselho"), "20261029T140000", "20261029T170000", tz),
+        vevent(f"almuerzo-{o['n']}", T("Almuerzo con el comité de auditoría", "Almoço com o comitê de auditoria"), "20261030T123000", "20261030T140000", tz),
     ]
     if not s:
         # Los controles: una reunión dentro del bloque libre no se cruza con él.
-        ev.append(vevent(f"seguimiento-{o['n']}", "Reunión de seguimiento", "20261027T090000", "20261027T100000", tz))
+        ev.append(vevent(f"seguimiento-{o['n']}", T("Reunión de seguimiento", "Reunião de acompanhamento"), "20261027T090000", "20261027T100000", tz))
     if not s and o["proveedor"] == "google":
         # Google: la ocurrencia cancelada del comité del 26 de octubre va como un evento aparte; el
         # desayuno de esa hora no se cruza con ella.
@@ -213,7 +231,7 @@ def oficina(o: dict) -> dict:
                   f"DTEND;TZID={tz}:20261026T093000\r\nEND:VEVENT\r\n")
         ev.append(vevent(f"desayuno-{o['n']}", "Desayuno con la calificadora", "20261026T083000", "20261026T093000", tz))
     if "cruce_directo" in s:
-        ev.append(vevent(f"regulador-{o['n']}", "Visita del supervisor", "20261029T153000", "20261029T163000", tz))
+        ev.append(vevent(f"regulador-{o['n']}", T("Visita del supervisor", "Visita do regulador"), "20261029T153000", "20261029T163000", tz))
         a, b = sorted([f"junta-{o['n']}", f"regulador-{o['n']}"])
         esperado.append(("meeting_conflict", f"cruce:2026-10-29:{a}|{b}"))
     if "cruce_cambio_de_hora" in s:
@@ -227,42 +245,48 @@ def oficina(o: dict) -> dict:
     for j in range((o.get("lote") or {}).get("cruce", 0)):   # el lote: dos reuniones que se cruzan, un día distinto cada una
         dia = ["20261104", "20261105", "20261106", "20261103"][j]
         x, y = f"cruce-a{j + 1}-{o['n']}", f"cruce-b{j + 1}-{o['n']}"
-        ev.append(vevent(x, f"Reunión con la firma auditora {j + 1}", f"{dia}T150000", f"{dia}T160000", tz))
-        ev.append(vevent(y, f"Visita del cliente {j + 1}", f"{dia}T153000", f"{dia}T163000", tz))
+        ev.append(vevent(x, f"{T('Reunión con la firma auditora', 'Reunião com a firma de auditoria')} {j + 1}", f"{dia}T150000", f"{dia}T160000", tz))
+        ev.append(vevent(y, f"{T('Visita del cliente', 'Visita do cliente')} {j + 1}", f"{dia}T153000", f"{dia}T163000", tz))
         a, b = sorted([x, y])
         esperado.append(("meeting_conflict", f"cruce:{dia[:4]}-{dia[4:6]}-{dia[6:]}:{a}|{b}"))
     fecha_exp = "2026-10-12" if "agenda_vieja" in s else "2026-10-25"
     if "agenda_vieja" in s:
         # Una agenda vieja con un cruce: el motor avisa y no lo cuenta.
-        ev.append(vevent(f"viejo-{o['n']}", "Reunión que se cruza en la agenda vieja", "20261029T150000", "20261029T160000", tz))
+        ev.append(vevent(f"viejo-{o['n']}", T("Reunión que se cruza en la agenda vieja", "Reunião que se sobrepõe na agenda antiga"), "20261029T150000", "20261029T160000", tz))
     viajes = itinerarios(o, docs, ev, esperado)
     escribir(docs / "10-agenda" / f"agenda-{fecha_exp}.ics", calendario(o, ev))
+
+    ACTA[0], INFORME[0] = T("acta-firmada.md", "ata-assinada.md"), T("informe-de-gestion.md", "relatorio-de-gestao.md")
 
     def sesion(organo, fecha, convocatoria=True, material=True, notas=None, acta=None, borrador_en_acta=False):
         d = docs / "organos" / organo / fecha
         if convocatoria:
-            escribir(d / "10-convocatoria" / "orden-del-dia.md",
-                     f"# {organo.replace('-', ' ').capitalize()} · sesión del {fecha}\n\n1. Verificación del quórum.\n2. Informe de la presidencia.\n3. Asuntos que piden decisión.\n4. Proposiciones y varios.\n")
+            escribir(d / "10-convocatoria" / T("orden-del-dia.md", "pauta.md"), T(
+                     f"# {organo.replace('-', ' ').capitalize()} · sesión del {fecha}\n\n1. Verificación del quórum.\n2. Informe de la presidencia.\n3. Asuntos que piden decisión.\n4. Proposiciones y varios.\n",
+                     f"# {organo.replace('-', ' ').capitalize()} · reunião de {fecha}\n\n1. Verificação do quórum.\n2. Relatório da presidência.\n3. Assuntos para deliberação.\n4. Assuntos gerais.\n"))
         if material:
-            escribir(d / "20-material" / "informe-de-gestion.md", f"# Informe de gestión para la sesión del {fecha}\n\nResultados del periodo y avance de los proyectos.\n")
+            escribir(d / "20-material" / INFORME[0], T(f"# Informe de gestión para la sesión del {fecha}\n\nResultados del periodo y avance de los proyectos.\n",
+                                                      f"# Relatório de gestão para a reunião de {fecha}\n\nResultados do período e andamento dos projetos.\n"))
         if notas:
             escribir(d / "30-notas" / "notas.md", notas)
         if acta:
-            escribir(d / "40-acta" / "acta-firmada.md", acta)
+            escribir(d / "40-acta" / ACTA[0], acta)
         if borrador_en_acta:
-            escribir(d / "40-acta" / "acta-BORRADOR.md", "BORRADOR — no es el acta\n\nAcuerdos por confirmar.\n")
+            escribir(d / "40-acta" / T("acta-BORRADOR.md", "ata-RASCUNHO.md"), T("BORRADOR — no es el acta\n\nAcuerdos por confirmar.\n",
+                                                                                "RASCUNHO — não é a ata\n\nDeliberações a confirmar.\n"))
         return f"organos/{organo}/{fecha}"
 
     # La junta pasada: el acta firmada con sus acuerdos, compromisos y decisiones.
     org = o["organos"][0][0]
     f_ant = "2026-09-24"
-    ruta_acta = f"organos/{org}/{f_ant}/40-acta/acta-firmada.md"
+    ruta_acta = f"organos/{org}/{f_ant}/40-acta/{ACTA[0]}"
     p = o["personas"]
     acuerdos = [
-        {"id": "A-1", "what": "Aprobar los estados financieros de agosto", "who": p[1], "due": "2026-10-15", "source": f"{ruta_acta}, línea 9"},
-        {"id": "A-2", "what": "Actualizar la política de viajes", "who": None if "acuerdo_sin_responsable" in s else p[2],
+        {"id": "A-1", "what": T("Aprobar los estados financieros de agosto", "Aprovar as demonstrações financeiras de agosto"), "who": p[1], "due": "2026-10-15",
+         "source": f"{ruta_acta}, línea 9"},
+        {"id": "A-2", "what": T("Actualizar la política de viajes", "Atualizar a política de viagens"), "who": None if "acuerdo_sin_responsable" in s else p[2],
          "due": "2026-11-30", "source": f"{ruta_acta}, línea 10"},
-        {"id": "A-3", "what": "Contratar la auditoría del sistema de pagos", "who": p[1],
+        {"id": "A-3", "what": T("Contratar la auditoría del sistema de pagos", "Contratar a auditoria do sistema de pagamentos"), "who": p[1],
          "due": None if "acuerdo_sin_fecha" in s else "2026-12-15", "source": f"{ruta_acta}, línea 11"},
     ]
     k_ant = f"{org}:{f_ant}"
@@ -271,11 +295,11 @@ def oficina(o: dict) -> dict:
     if "acuerdo_sin_fecha" in s:
         esperado.append(("agreement_without_date", f"acuerdo-fecha:{k_ant}:A-3"))
     compromisos = [
-        {"id": "C-1", "who": p[3], "what": "Presentar el informe de cartera vencida", "due_date": "2026-10-15",
+        {"id": "C-1", "who": p[3], "what": T("Presentar el informe de cartera vencida", "Apresentar o relatório da carteira vencida"), "due_date": "2026-10-15",
          "original_due_date": "2026-10-15", "reschedules": [], "state": "open" if "compromiso_vencido" in s else "met",
-         "evidence": None if "compromiso_vencido" in s else f"organos/{org}/{f_ant}/20-material/informe-de-gestion.md",
+         "evidence": None if "compromiso_vencido" in s else f"organos/{org}/{f_ant}/20-material/{INFORME[0]}",
          "source": f"{ruta_acta}, línea 14"},
-        {"id": "C-2", "who": p[1], "what": "Entregar el plan de continuidad del negocio", "due_date": "2026-11-20",
+        {"id": "C-2", "who": p[1], "what": T("Entregar el plan de continuidad del negocio", "Entregar o plano de continuidade de negócios"), "due_date": "2026-11-20",
          "original_due_date": "2026-09-30",
          "reschedules": ([{"due_date": "2026-10-15", "source": f"{ruta_acta}, línea 15"},
                           {"due_date": "2026-10-30", "source": f"{ruta_acta}, línea 15"},
@@ -291,16 +315,40 @@ def oficina(o: dict) -> dict:
     if "decision_con_plazo" in s:
         esperado.append(("decision_deadline", f"decision:{k_ant}:D-1"))
     mat = f"organos/{org}/{f_ant}/20-material"
+    prop = f"{mat}/{T('propuesta-centro-de-datos.md', 'proposta-data-center-alternativo.md')}"
     decisiones = [
         # La decisión como la escribe el material (decision-brief), no el acta que la aplaza (EA-4).
-        {"id": "D-1", "decision": "Proveedor del centro de datos alterno", "source": f"{mat}/propuesta-centro-de-datos.md",
-         "options": [{"option": "Renovar con el proveedor actual", "evidence": [{"archivo": f"{mat}/propuesta-centro-de-datos.md"}]},
-                     {"option": "Abrir una licitación", "evidence": [{"archivo": f"{mat}/propuesta-centro-de-datos.md"}]}],
-         "missing": ["La oferta económica de la licitación"],
-         "deadline": plazo_d1, "deadline_source": f"{mat}/propuesta-centro-de-datos.md, línea 3", "status": "pending"},
+        {"id": "D-1", "decision": T("Proveedor del centro de datos alterno", "Fornecedor do data center alternativo"), "source": prop,
+         "options": [{"option": T("Renovar con el proveedor actual", "Renovar com o fornecedor atual"), "evidence": [{"archivo": prop}]},
+                     {"option": T("Abrir una licitación", "Abrir uma concorrência"), "evidence": [{"archivo": prop}]}],
+         "missing": [T("La oferta económica de la licitación", "A proposta comercial da concorrência")],
+         "deadline": plazo_d1, "deadline_source": f"{prop}, línea 3", "status": "pending"},
     ]
-    nombre_r = lambda x: x or "sin responsable en el acta"  # noqa: E731
+    nombre_r = lambda x: x or T("sin responsable en el acta", "sem responsável na ata")  # noqa: E731
     acta = "\n".join([
+        f"# Ata da reunião do {org.replace('-', ' ')} de {f_ant}",
+        "",
+        f"Participantes: {', '.join(p[:4])}.",
+        "Quórum verificado.",
+        "",
+        "## Deliberações",
+        "",
+        "Aprovou-se, por unanimidade:",
+        f"1. Aprovar as demonstrações financeiras de agosto. Responsável: {nombre_r(acuerdos[0]['who'])}. Data: {acuerdos[0]['due']}.",
+        f"2. Atualizar a política de viagens. Responsável: {nombre_r(acuerdos[1]['who'])}. Data: {acuerdos[1]['due']}.",
+        f"3. Contratar a auditoria do sistema de pagamentos. Responsável: {nombre_r(acuerdos[2]['who'])}. Data: {acuerdos[2]['due'] or 'a definir'}.",
+        "",
+        "## Compromissos",
+        f"- {p[3]} apresentará o relatório da carteira vencida em 2026-10-15.",
+        (f"- {p[1]} entregará o plano de continuidade de negócios. Comprometido para 2026-09-30, passou para 2026-10-15, depois para 2026-10-30 e hoje está para 2026-11-20."
+         if "compromiso_movido" in s else f"- {p[1]} entregará o plano de continuidade de negócios. Comprometido para 2026-09-30, está para 2026-11-20."),
+        "",
+        "## Decisões pendentes",
+        "- Fornecedor do data center alternativo: o material propõe renovar com o fornecedor atual ou abrir uma concorrência. Decide-se na próxima reunião.",
+        "",
+        f"Assinada por {p[0]}, presidente da reunião, e {p[4]}, secretária.",
+        "",
+    ]) if PT[0] else "\n".join([
         f"# Acta de la sesión de {org.replace('-', ' ')} del {f_ant}",
         "",
         f"Asistentes: {', '.join(p[:4])}.",
@@ -325,15 +373,21 @@ def oficina(o: dict) -> dict:
         "",
     ])
     sesion(org, f_ant, acta=acta)
-    escribir(docs / mat / "propuesta-centro-de-datos.md",
+    escribir(docs / prop, T(
              "# Propuesta: proveedor del centro de datos alterno\n\n"
              f"La oferta del proveedor actual vence el {plazo_d1}.\n\n"
              "Opción 1 · Renovar con el proveedor actual, por tres años.\n"
              "Opción 2 · Abrir una licitación con al menos tres oferentes.\n\n"
-             "La oferta económica de la licitación no está disponible todavía.\n")
+             "La oferta económica de la licitación no está disponible todavía.\n",
+             "# Proposta: fornecedor do data center alternativo\n\n"
+             f"A proposta do fornecedor atual vence em {plazo_d1}.\n\n"
+             "Opção 1 · Renovar com o fornecedor atual, por três anos.\n"
+             "Opção 2 · Abrir uma concorrência com pelo menos três proponentes.\n\n"
+             "A proposta comercial da concorrência ainda não está disponível.\n"))
     if "compromiso_vencido" not in s:
-        escribir(docs / f"organos/{org}/{f_ant}/20-material/informe-de-gestion.md",
-                 f"# Informe de gestión para la sesión del {f_ant}\n\nIncluye el informe de cartera vencida presentado por {p[3]} el 2026-10-14.\n")
+        escribir(docs / f"organos/{org}/{f_ant}/20-material/{INFORME[0]}", T(
+                 f"# Informe de gestión para la sesión del {f_ant}\n\nIncluye el informe de cartera vencida presentado por {p[3]} el 2026-10-14.\n",
+                 f"# Relatório de gestão para a reunião de {f_ant}\n\nInclui o relatório da carteira vencida apresentado por {p[3]} em 2026-10-14.\n"))
     reuniones[f"{org}-{f_ant}"] = {"organ": org, "date": f_ant, "agreements": acuerdos, "commitments": compromisos, "decisions": decisiones}
 
     # La próxima junta: el material a tres días.
@@ -344,18 +398,21 @@ def oficina(o: dict) -> dict:
 
     # El comité: una sesión vieja sin acta y una reciente que todavía está en plazo.
     com = o["organos"][1][0]
-    notas = f"Notas de la sesión.\n\n- {p[2]} revisará los indicadores de servicio para el 2026-11-06.\n"
+    notas = T(f"Notas de la sesión.\n\n- {p[2]} revisará los indicadores de servicio para el 2026-11-06.\n",
+              f"Notas da reunião.\n\n- {p[2]} revisará os indicadores de serviço até 2026-11-06.\n")
     f_vieja = "2026-09-21"
     if "sin_acta" in s or "borrador_en_acta" in s:
         sesion(com, f_vieja, notas=notas, borrador_en_acta="borrador_en_acta" in s)
         esperado.append(("meeting_without_minutes", f"acta:{com}:{f_vieja}"))
     else:
-        acta_c = (f"# Acta de la sesión de {com.replace('-', ' ')} del {f_vieja}\n\nAsistentes: {', '.join(p[:3])}.\n\n## Acuerdos\n\n"
-                  f"1. Publicar el calendario de comités de 2027. Responsable: {p[2]}. Fecha: 2026-12-01.\n\nFirmada por {p[0]}.\n")
+        acta_c = T(f"# Acta de la sesión de {com.replace('-', ' ')} del {f_vieja}\n\nAsistentes: {', '.join(p[:3])}.\n\n## Acuerdos\n\n"
+                   f"1. Publicar el calendario de comités de 2027. Responsable: {p[2]}. Fecha: 2026-12-01.\n\nFirmada por {p[0]}.\n",
+                   f"# Ata da reunião da {com.replace('-', ' ')} de {f_vieja}\n\nParticipantes: {', '.join(p[:3])}.\n\n## Deliberações\n\n"
+                   f"1. Publicar o calendário de comitês de 2027. Responsável: {p[2]}. Data: 2026-12-01.\n\nAssinada por {p[0]}.\n")
         sesion(com, f_vieja, notas=notas, acta=acta_c)
         reuniones[f"{com}-{f_vieja}"] = {"organ": com, "date": f_vieja, "agreements": [
-            {"id": "A-1", "what": "Publicar el calendario de comités de 2027", "who": p[2], "due": "2026-12-01",
-             "source": f"organos/{com}/{f_vieja}/40-acta/acta-firmada.md, línea 7"}], "commitments": [], "decisions": []}
+            {"id": "A-1", "what": T("Publicar el calendario de comités de 2027", "Publicar o calendário de comitês de 2027"), "who": p[2], "due": "2026-12-01",
+             "source": f"organos/{com}/{f_vieja}/40-acta/{ACTA[0]}, línea 7"}], "commitments": [], "decisions": []}
     sesion(com, "2026-10-19", notas=notas)
 
     # La correspondencia.
@@ -369,110 +426,136 @@ def oficina(o: dict) -> dict:
     if lote:
         f_l = "2026-10-05"
         k_l = f"{com}:{f_l}"
-        ruta_l = f"organos/{com}/{f_l}/40-acta/acta-firmada.md"
+        ruta_l = f"organos/{com}/{f_l}/40-acta/{ACTA[0]}"
         mat_l = f"organos/{com}/{f_l}/20-material"
-        temas = ["Renovar las pólizas de la sede", "Publicar el informe de sostenibilidad", "Actualizar el manual de compras",
-                 "Revisar el tablero de indicadores", "Cerrar el proyecto de nómina", "Definir el plan de capacitación",
-                 "Ajustar el presupuesto de mercadeo", "Contratar la consultoría de procesos", "Migrar el archivo documental"]
-        lineas = [f"# Acta de la sesión de {com.replace('-', ' ')} del {f_l}", "", f"Asistentes: {', '.join(p[:4])}.", "Quórum verificado.",
-                  "", "## Acuerdos", ""]
+        temas = (["Renovar as apólices da sede", "Publicar o relatório de sustentabilidade", "Atualizar o manual de compras",
+                  "Revisar o painel de indicadores", "Encerrar o projeto da folha de pagamento", "Definir o plano de treinamento",
+                  "Ajustar o orçamento de marketing", "Contratar a consultoria de processos", "Migrar o arquivo documental"] if PT[0] else
+                 ["Renovar las pólizas de la sede", "Publicar el informe de sostenibilidad", "Actualizar el manual de compras",
+                  "Revisar el tablero de indicadores", "Cerrar el proyecto de nómina", "Definir el plan de capacitación",
+                  "Ajustar el presupuesto de mercadeo", "Contratar la consultoría de procesos", "Migrar el archivo documental"])
+        lineas = [T(f"# Acta de la sesión de {com.replace('-', ' ')} del {f_l}", f"# Ata da reunião da {com.replace('-', ' ')} de {f_l}"), "",
+                  f"{T('Asistentes', 'Participantes')}: {', '.join(p[:4])}.", "Quórum verificado.", "", T("## Acuerdos", "## Deliberações"), ""]
         ag, cm, dc = [], [], []
         n = 0
         for tipo in ("sin_responsable", "sin_fecha"):
             for j in range(lote.get(f"acuerdo_{tipo}", 0)):
                 n += 1
                 qu, quien, cuando = temas[(n - 1) % len(temas)], None if tipo == "sin_responsable" else p[1 + n % 3], None if tipo == "sin_fecha" else "2026-12-10"
-                lineas.append(f"{n}. {qu}. Responsable: {quien or 'sin responsable en el acta'}. Fecha: {cuando or 'por definir'}.")
+                lineas.append(T(f"{n}. {qu}. Responsable: {quien or 'sin responsable en el acta'}. Fecha: {cuando or 'por definir'}.",
+                                f"{n}. {qu}. Responsável: {quien or 'sem responsável na ata'}. Data: {cuando or 'a definir'}."))
                 ag.append({"id": f"A-{n}", "what": qu, "who": quien, "due": cuando, "source": f"{ruta_l}, línea {len(lineas)}"})
                 esperado.append(("agreement_without_owner" if tipo == "sin_responsable" else "agreement_without_date",
                                  f"acuerdo-{'responsable' if tipo == 'sin_responsable' else 'fecha'}:{k_l}:A-{n}"))
-        lineas += ["", "## Compromisos"]
+        lineas += ["", T("## Compromisos", "## Compromissos")]
         c = 0
         for j in range(lote.get("compromiso_vencido", 0)):
             c += 1
             due = f"2026-10-{12 + j:02d}"
-            quien, qu = p[1 + c % 4], f"Entregar el informe {c} de seguimiento"
-            lineas.append(f"- {quien} se compromete a {qu.lower()} el {due}.")
+            quien, qu = p[1 + c % 4], T(f"Entregar el informe {c} de seguimiento", f"Entregar o relatório {c} de acompanhamento")
+            lineas.append(T(f"- {quien} se compromete a {qu.lower()} el {due}.", f"- {quien} se compromete a {qu.lower()} em {due}."))
             cm.append({"id": f"C-{c}", "who": quien, "what": qu, "due_date": due, "original_due_date": due, "reschedules": [],
                        "state": "open", "evidence": None, "source": f"{ruta_l}, línea {len(lineas)}"})
             esperado.append(("commitment_overdue", f"compromiso:{k_l}:C-{c}"))
         for j in range(lote.get("compromiso_movido", 0)):
             c += 1
-            quien, qu = p[1 + c % 4], f"Presentar el plan {c} de mejora"
-            lineas.append(f"- {quien} presentará {qu[9:].lower()}. Comprometido para el 2026-09-15, se movió al 2026-09-30, luego al "
-                          f"2026-10-20 y hoy queda para el 2026-12-{4 + j:02d}.")
+            quien, qu = p[1 + c % 4], T(f"Presentar el plan {c} de mejora", f"Apresentar o plano {c} de melhoria")
+            lineas.append(T(f"- {quien} presentará {qu[9:].lower()}. Comprometido para el 2026-09-15, se movió al 2026-09-30, luego al "
+                            f"2026-10-20 y hoy queda para el 2026-12-{4 + j:02d}.",
+                            f"- {quien} apresentará {qu[11:].lower()}. Comprometido para 2026-09-15, passou para 2026-09-30, depois para "
+                            f"2026-10-20 e hoje está para 2026-12-{4 + j:02d}."))
             fuente = f"{ruta_l}, línea {len(lineas)}"
             cm.append({"id": f"C-{c}", "who": quien, "what": qu, "due_date": f"2026-12-{4 + j:02d}", "original_due_date": "2026-09-15",
                        "reschedules": [{"due_date": "2026-09-30", "source": fuente}, {"due_date": "2026-10-20", "source": fuente},
                                        {"due_date": f"2026-12-{4 + j:02d}", "source": fuente}],
                        "state": "open", "evidence": None, "source": fuente})
             esperado.append(("commitment_rescheduled", f"reprogramado:{k_l}:C-{c}"))
-        lineas += ["", "## Decisiones pendientes"]
+        lineas += ["", T("## Decisiones pendientes", "## Decisões pendentes")]
         # Cada propuesta con sus dos opciones y lo que cuesta cada una, completa: no le falta nada
         # para decidir (EA-9: una sede regional traía las opciones de un proveedor y ninguna cifra).
-        propuestas = [("Proveedor de la mesa de ayuda", "Renovar con el proveedor actual por tres años, a 18.000 al mes",
-                       "Contratar al proveedor que ganó la cotización, a 15.500 al mes"),
-                      ("Sede de la oficina regional", "Mantener la sede actual, con un canon de 42.000 al mes",
-                       "Trasladarse a la sede nueva del centro, con un canon de 47.500 al mes"),
-                      ("Aseguradora de la flota", "Renovar con la aseguradora actual, con una prima anual de 96.000",
-                       "Cambiar a la aseguradora que cotizó, con una prima anual de 88.000")]
+        propuestas = ([("Fornecedor da central de atendimento", "Renovar com o fornecedor atual por três anos, a 18.000 por mês",
+                        "Contratar o fornecedor que venceu a cotação, a 15.500 por mês"),
+                       ("Sede do escritório regional", "Manter a sede atual, com aluguel de 42.000 por mês",
+                        "Mudar para a nova sede do centro, com aluguel de 47.500 por mês"),
+                       ("Seguradora da frota", "Renovar com a seguradora atual, com prêmio anual de 96.000",
+                        "Mudar para a seguradora que cotou, com prêmio anual de 88.000")] if PT[0] else
+                      [("Proveedor de la mesa de ayuda", "Renovar con el proveedor actual por tres años, a 18.000 al mes",
+                        "Contratar al proveedor que ganó la cotización, a 15.500 al mes"),
+                       ("Sede de la oficina regional", "Mantener la sede actual, con un canon de 42.000 al mes",
+                        "Trasladarse a la sede nueva del centro, con un canon de 47.500 al mes"),
+                       ("Aseguradora de la flota", "Renovar con la aseguradora actual, con una prima anual de 96.000",
+                        "Cambiar a la aseguradora que cotizó, con una prima anual de 88.000")])
         for j in range(lote.get("decision_con_plazo", 0)):
-            plazo, doc = f"2026-11-{3 + j:02d}", f"{mat_l}/propuesta-{j + 1}.md"
+            plazo, doc = f"2026-11-{3 + j:02d}", f"{mat_l}/{T('propuesta', 'proposta')}-{j + 1}.md"
             asunto, op1, op2 = propuestas[j % 3]
-            lineas.append(f"- {asunto}: el material plantea dos opciones. Se decide antes del {plazo}.")
-            escribir(docs / doc, f"# Propuesta: {asunto.lower()}\n\nLa decisión vence el {plazo}.\n\nOpción 1 · {op1}.\n"
-                                 f"Opción 2 · {op2}.\n\nLas dos ofertas están completas, por escrito y vigentes hasta el plazo.\n")
+            lineas.append(T(f"- {asunto}: el material plantea dos opciones. Se decide antes del {plazo}.",
+                            f"- {asunto}: o material propõe duas opções. Decide-se antes de {plazo}."))
+            escribir(docs / doc, T(f"# Propuesta: {asunto.lower()}\n\nLa decisión vence el {plazo}.\n\nOpción 1 · {op1}.\n"
+                                   f"Opción 2 · {op2}.\n\nLas dos ofertas están completas, por escrito y vigentes hasta el plazo.\n",
+                                   f"# Proposta: {asunto.lower()}\n\nA decisão vence em {plazo}.\n\nOpção 1 · {op1}.\n"
+                                   f"Opção 2 · {op2}.\n\nAs duas propostas estão completas, por escrito e válidas até o prazo.\n"))
             dc.append({"id": f"D-{j + 1}", "decision": asunto, "source": doc,
                        "options": [{"option": op1, "evidence": [{"archivo": doc}]},
                                    {"option": op2, "evidence": [{"archivo": doc}]}],
                        "missing": [], "deadline": plazo, "deadline_source": f"{doc}, línea 3", "status": "pending"})
             esperado.append(("decision_deadline", f"decision:{k_l}:D-{j + 1}"))
-        lineas += ["", f"Firmada por {p[0]}, presidente de la sesión, y {p[4]}, secretaria.", ""]
+        lineas += ["", T(f"Firmada por {p[0]}, presidente de la sesión, y {p[4]}, secretaria.",
+                         f"Assinada por {p[0]}, presidente da reunião, e {p[4]}, secretária."), ""]
         sesion(com, f_l, acta="\n".join(lineas))
         reuniones[f"{com}-{f_l}"] = {"organ": com, "date": f_l, "agreements": ag, "commitments": cm, "decisions": dc}
         # Las sesiones extraordinarias del comité que no tienen acta firmada pasados quince días.
         for j in range(lote.get("sin_acta", 0)):
             f_s = f"2026-09-{25 + j * 2:02d}"
-            sesion(com, f_s, notas=f"Notas de la sesión extraordinaria del {f_s}.\n")
+            sesion(com, f_s, notas=T(f"Notas de la sesión extraordinaria del {f_s}.\n", f"Notas da reunião extraordinária de {f_s}.\n"))
             esperado.append(("meeting_without_minutes", f"acta:{com}:{f_s}"))
         # Los correos que piden respuesta, con el plazo vencido y sin respuesta.
         for j in range(lote.get("correo_sin_respuesta", 0)):
-            stem = f"2026-10-{14 + j:02d}-solicitud-{j + 1}"
-            guardar(f"{stem}.eml", eml(f"<sol{j + 1}@proveedor.test>", "Proveedor <ventas@proveedor.test>", oficina_mail,
-                    f"Wed, {14 + j:02d} Oct 2026 09:00:00 -0500", f"Solicitud {j + 1}: confirmación de condiciones",
-                    f"Buenos días:\n\nLes agradecemos confirmar las condiciones del contrato {j + 1} antes del 2026-10-{20 + j:02d}.\n\nGracias."))
+            stem = f"2026-10-{14 + j:02d}-{T('solicitud', 'solicitacao')}-{j + 1}"
+            guardar(f"{stem}.eml", eml(f"<sol{j + 1}@proveedor.test>", T("Proveedor <ventas@proveedor.test>", "Fornecedor <vendas@fornecedor.test>"), oficina_mail,
+                    f"Wed, {14 + j:02d} Oct 2026 09:00:00 {OFF[0]}", T(f"Solicitud {j + 1}: confirmación de condiciones", f"Solicitação {j + 1}: confirmação de condições"),
+                    T(f"Buenos días:\n\nLes agradecemos confirmar las condiciones del contrato {j + 1} antes del 2026-10-{20 + j:02d}.\n\nGracias.",
+                      f"Bom dia,\n\nAgradecemos se puderem confirmar as condições do contrato {j + 1} até 2026-10-{20 + j:02d}.\n\nObrigado.")))
             correspondencia[stem] = {"file": f"20-correspondencia/{stem}.eml", "asks_reply": True, "due": f"2026-10-{20 + j:02d}", "routine": False}
             esperado.append(("correspondence_unanswered", f"correo:{stem}"))
-    guardar("2026-10-08-supervisor.eml", eml(f"<req45@supervisor.test>", "Oficios <oficios@supervisor.test>", oficina_mail,
-            "Thu, 08 Oct 2026 09:00:00 -0500", "Requerimiento 45: cartera reestructurada",
-            "Señor presidente:\n\nSolicitamos el detalle de la cartera reestructurada del tercer trimestre.\n"
-            "La respuesta debe llegar a más tardar el 2026-10-20.\n\nAtentamente,\nDirección de supervisión"))
-    correspondencia["2026-10-08-supervisor"] = {"file": "20-correspondencia/2026-10-08-supervisor.eml", "asks_reply": True,
-                                               "due": "2026-10-20", "routine": False}
+    sup = T("2026-10-08-supervisor", "2026-10-08-regulador")
+    guardar(f"{sup}.eml", eml(f"<req45@supervisor.test>", T("Oficios <oficios@supervisor.test>", "Ofícios <oficios@supervisor.test>"), oficina_mail,
+            f"Thu, 08 Oct 2026 09:00:00 {OFF[0]}", T("Requerimiento 45: cartera reestructurada", "Ofício 45: carteira reestruturada"),
+            T("Señor presidente:\n\nSolicitamos el detalle de la cartera reestructurada del tercer trimestre.\n"
+              "La respuesta debe llegar a más tardar el 2026-10-20.\n\nAtentamente,\nDirección de supervisión",
+              "Senhor presidente,\n\nSolicitamos o detalhamento da carteira reestruturada do terceiro trimestre.\n"
+              "A resposta deve chegar até 2026-10-20.\n\nAtenciosamente,\nDiretoria de supervisão")))
+    correspondencia[sup] = {"file": f"20-correspondencia/{sup}.eml", "asks_reply": True, "due": "2026-10-20", "routine": False}
     if "correo_sin_respuesta" not in s:
-        guardar("2026-10-19-respuesta-supervisor.eml", eml(f"<r-req45@{dom}>", oficina_mail, "oficios@supervisor.test",
-                "Mon, 19 Oct 2026 16:00:00 -0500", "Re: Requerimiento 45: cartera reestructurada",
-                "Adjuntamos el detalle solicitado.", responde="<req45@supervisor.test>"))
+        guardar(T("2026-10-19-respuesta-supervisor.eml", "2026-10-19-resposta-regulador.eml"), eml(f"<r-req45@{dom}>", oficina_mail, "oficios@supervisor.test",
+                f"Mon, 19 Oct 2026 16:00:00 {OFF[0]}", T("Re: Requerimiento 45: cartera reestructurada", "Re: Ofício 45: carteira reestruturada"),
+                T("Adjuntamos el detalle solicitado.", "Segue em anexo o detalhamento solicitado."), responde="<req45@supervisor.test>"))
     else:
-        esperado.append(("correspondence_unanswered", "correo:2026-10-08-supervisor"))
-    guardar("2026-10-12-cliente.eml", eml("<cita1@cliente.test>", "Gerencia <gerencia@cliente.test>", oficina_mail,
-            "Mon, 12 Oct 2026 10:00:00 -0500", "Solicitud de reunión",
-            "Buenos días:\n\nQuisiéramos una reunión con el presidente. Les agradecemos confirmar antes del 2026-10-16.\n\nGracias."))
-    guardar("2026-10-13-respuesta-cliente.eml", eml(f"<r-cita1@{dom}>", oficina_mail, "gerencia@cliente.test",
-            "Tue, 13 Oct 2026 09:00:00 -0500", "Re: Solicitud de reunión", "Con gusto. Les proponemos el 2026-10-22 a las 10:00.",
+        esperado.append(("correspondence_unanswered", f"correo:{sup}"))
+    guardar("2026-10-12-cliente.eml", eml("<cita1@cliente.test>", T("Gerencia <gerencia@cliente.test>", "Diretoria <diretoria@cliente.test>"), oficina_mail,
+            f"Mon, 12 Oct 2026 10:00:00 {OFF[0]}", T("Solicitud de reunión", "Pedido de reunião"),
+            T("Buenos días:\n\nQuisiéramos una reunión con el presidente. Les agradecemos confirmar antes del 2026-10-16.\n\nGracias.",
+              "Bom dia,\n\nGostaríamos de uma reunião com o presidente. Agradecemos a confirmação até 2026-10-16.\n\nObrigado.")))
+    guardar(T("2026-10-13-respuesta-cliente.eml", "2026-10-13-resposta-cliente.eml"), eml(f"<r-cita1@{dom}>", oficina_mail,
+            T("gerencia@cliente.test", "diretoria@cliente.test"),
+            f"Tue, 13 Oct 2026 09:00:00 {OFF[0]}", T("Re: Solicitud de reunión", "Re: Pedido de reunião"),
+            T("Con gusto. Les proponemos el 2026-10-22 a las 10:00.", "Com prazer. Propomos 2026-10-22 às 10:00."),
             responde="<cita1@cliente.test>"))
     # Pedir una reunión con el ejecutivo no es una cita ya aprobada: no es rutinario (EA-4).
     correspondencia["2026-10-12-cliente"] = {"file": "20-correspondencia/2026-10-12-cliente.eml", "asks_reply": True,
                                             "due": "2026-10-16", "routine": False}
-    guardar("2026-10-21-boletin.eml", eml("<bol88@gremio.test>", "Boletín <boletin@gremio.test>", oficina_mail,
-            "Wed, 21 Oct 2026 07:00:00 -0500", "Boletín semanal del gremio", "Para su conocimiento: las cifras del sector de septiembre."))
-    correspondencia["2026-10-21-boletin"] = {"file": "20-correspondencia/2026-10-21-boletin.eml", "asks_reply": False, "due": None, "routine": False}
+    bol = T("2026-10-21-boletin", "2026-10-21-boletim")
+    guardar(f"{bol}.eml", eml("<bol88@gremio.test>", T("Boletín <boletin@gremio.test>", "Boletim <boletim@associacao.test>"), oficina_mail,
+            f"Wed, 21 Oct 2026 07:00:00 {OFF[0]}", T("Boletín semanal del gremio", "Boletim semanal da associação"),
+            T("Para su conocimiento: las cifras del sector de septiembre.", "Para conhecimento: os números do setor de setembro.")))
+    correspondencia[bol] = {"file": f"20-correspondencia/{bol}.eml", "asks_reply": False, "due": None, "routine": False}
     if "carpeta_excluida" in s:
         # Lo personal del ejecutivo: excluido, aunque pida respuesta con el plazo vencido.
-        escribir(corr / "personal" / "2026-10-01-colegio.eml", eml("<col1@colegio.test>", "colegio@colegio.test", oficina_mail,
-                 "Thu, 01 Oct 2026 08:00:00 -0500", "Reunión de padres", "Por favor confirmar antes del 2026-10-05."))
+        escribir(corr / "personal" / T("2026-10-01-colegio.eml", "2026-10-01-escola.eml"), eml("<col1@colegio.test>", "colegio@colegio.test", oficina_mail,
+                 f"Thu, 01 Oct 2026 08:00:00 {OFF[0]}", T("Reunión de padres", "Reunião de pais"),
+                 T("Por favor confirmar antes del 2026-10-05.", "Por favor, confirmar até 2026-10-05.")))
     (docs / "90-borradores").mkdir(parents=True, exist_ok=True)
-    escribir(docs / "90-borradores" / "LEEME.txt", "Aquí deja Ofelia sus borradores, con BORRADOR en el nombre.\n")
+    escribir(docs / "90-borradores" / T("LEEME.txt", "LEIAME.txt"), T("Aquí deja Ofelia sus borradores, con BORRADOR en el nombre.\n",
+                                                                      "Aqui a Ofelia deixa seus rascunhos, com RASCUNHO no nome.\n"))
 
     for c in correspondencia.values():
         c["file"] = c["file"][:-4] + ext
@@ -634,6 +717,27 @@ OFICINAS = [
      "personas": ("Carolina Arias", "Eduardo Motta", "Gisela Barrios", "Fernando Arosemena", "Yariela Castillo"),
      "siembra": ["cruce_directo", "cruce_cambio_de_hora", "sin_material", "sin_acta", "acuerdo_sin_responsable", "acuerdo_sin_fecha",
                  "compromiso_vencido", "compromiso_movido", "decision_con_plazo", "correo_sin_respuesta"],
+     "lote": {"acuerdo_sin_responsable": 5, "acuerdo_sin_fecha": 5, "compromiso_vencido": 5, "compromiso_movido": 3,
+              "decision_con_plazo": 2, "correo_sin_respuesta": 4, "cruce": 3}},
+    # Brasil, con la manufactura y en portugués: Outlook, la hora de São Paulo —sin horario de verano desde
+    # 2019, como México: el cruce por el cambio de hora no se siembra— y las sesiones, los correos y los
+    # itinerarios en portugués.
+    {"carpeta": "manufactura-br", "industria": "manufactura", "pais": "BR", "id": "52345678000100", "nombre": "Metalúrgica Bandeirantes", "n": 10,
+     "lengua": "pt", "desfase_correo": "-0300",
+     "ejecutivo": "Presidência", "ejecutivo_slug": "presidencia", "tz": "America/Sao_Paulo", "dominio": "metbandeirantes.test", "proveedor": "outlook",
+     "viajes": [
+         {"slug": "rio-de-janeiro", "destino": "Rio de Janeiro", "agencia": "Viagens Paulistas", "reserva": "RJ7K2P", "en_agenda": [False, True],
+          "vuelos": [("G3 1020", "São Paulo", "CGH", "Rio de Janeiro", "SDU", "2026-11-03T07:00", "-03:00", "2026-11-03T08:05", "-03:00"),
+                     ("G3 1027", "Rio de Janeiro", "SDU", "São Paulo", "CGH", "2026-11-04T18:00", "-03:00", "2026-11-04T19:05", "-03:00")],
+          "reuniones": [("operacoes", "Comitê de operações", "20261103T100000", "20261103T110000", "Sala do conselho, sede, São Paulo", ("meeting_while_away", None)),
+                        ("fabrica", "Visita à fábrica de Duque de Caxias", "20261103T130000", "20261103T150000", "Distrito industrial, Duque de Caxias, Rio de Janeiro", None),
+                        ("seguranca", "Comitê de segurança do trabalho", "20261104T080000", "20261104T090000", "Microsoft Teams", None),
+                        ("fornecedores", "Jantar com fornecedores", "20261104T183000", "20261104T200000", "Itaim Bibi, São Paulo", ("meeting_during_flight", "G31027"))]},
+     ],
+     "organos": [("conselho-de-administracao", "Nove conselheiros", "última quinta-feira de cada mês"), ("diretoria-executiva", "Os diretores", "segunda-feira")],
+     "personas": ("Renata Oliveira", "Marcelo Souza", "Patrícia Lima", "Gustavo Ferreira", "Camila Rocha"),
+     "siembra": ["cruce_directo", "sin_material", "borrador_en_acta", "acuerdo_sin_responsable", "acuerdo_sin_fecha", "compromiso_vencido",
+                 "compromiso_movido", "decision_con_plazo", "correo_sin_respuesta", "carpeta_excluida"],
      "lote": {"acuerdo_sin_responsable": 5, "acuerdo_sin_fecha": 5, "compromiso_vencido": 5, "compromiso_movido": 3,
               "decision_con_plazo": 2, "correo_sin_respuesta": 4, "cruce": 3}},
 ]
