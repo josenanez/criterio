@@ -1,0 +1,276 @@
+{
+  "entidad": "Lojas Paulistas Sintéticas",
+  "industria": "retail",
+  "pais": "BR",
+  "hoy": "2026-11-25",
+  "periodo": "2026-10",
+  "siembra": true,
+  "config": {
+    "lucia": {
+      "version": "0.1",
+      "role": "piezas",
+      "entity": {
+        "id": "33123456000190",
+        "name": "Lojas Paulistas Sintéticas",
+        "country": "BR",
+        "currency": "BRL"
+      },
+      "paths": {
+        "documents": "mercadeo/33123456000190-lojas-paulistas-sinteticas",
+        "state": "estado-mercadeo/33123456000190-lojas-paulistas-sinteticas"
+      },
+      "period": "2026-10",
+      "publish_rostrum": true,
+      "methodology": {
+        "budget_tolerance_pct": 5,
+        "result_tolerance_pct": 2
+      },
+      "columns": {},
+      "report": {
+        "language": "es"
+      },
+      "execution": {
+        "workers": 1
+      }
+    },
+    "prospero": {
+      "version": "0.1",
+      "role": "campanas",
+      "entity": {
+        "id": "33123456000190",
+        "name": "Lojas Paulistas Sintéticas",
+        "country": "BR",
+        "currency": "BRL"
+      },
+      "paths": {
+        "documents": "mercadeo/33123456000190-lojas-paulistas-sinteticas",
+        "state": "estado-mercadeo/33123456000190-lojas-paulistas-sinteticas"
+      },
+      "period": "2026-10",
+      "publish_rostrum": true,
+      "methodology": {
+        "budget_tolerance_pct": 5,
+        "result_tolerance_pct": 2
+      },
+      "columns": {},
+      "report": {
+        "language": "es"
+      },
+      "execution": {
+        "workers": 1
+      }
+    }
+  },
+  "extraccion": {
+    "piezas": {
+      "claims": [
+        {
+          "piece": "P-01",
+          "claim": "Entrega em 24 horas nas cidades principais.",
+          "support": "20-soportes/prazos_de_entrega.xlsx",
+          "source": "10-piezas/peca_P-01.pdf"
+        },
+        {
+          "piece": "P-02",
+          "claim": "O menor preço do mercado na cesta básica.",
+          "support": "20-soportes/comparativo_de_precos_2026-10.pdf",
+          "source": "10-piezas/peca_P-02.pdf",
+          "comparative": true,
+          "comparative_source": ""
+        },
+        {
+          "piece": "P-03",
+          "claim": "9 em cada 10 clientes nos recomendam.",
+          "support": "",
+          "source": "10-piezas/peca_P-03.pdf"
+        },
+        {
+          "piece": "P-04",
+          "claim": "Meu pedido chegou no dia seguinte.",
+          "support": "20-soportes/prazos_de_entrega.xlsx",
+          "source": "10-piezas/peca_P-04.pdf"
+        },
+        {
+          "piece": "P-05",
+          "claim": "Fabricado no país.",
+          "support": "20-soportes/certificado_de_origem.pdf",
+          "source": "10-piezas/peca_P-05.pdf"
+        },
+        {
+          "piece": "P-06",
+          "claim": "A coleção chega em três cores.",
+          "support": "20-soportes/catalogo_da_colecao.pdf",
+          "source": "10-piezas/peca_P-06.pdf"
+        },
+        {
+          "piece": "P-12",
+          "claim": "Atendimento em menos de 5 minutos em todas as lojas.",
+          "support": "",
+          "source": "10-piezas/peca_P-12.pdf"
+        },
+        {
+          "piece": "P-22",
+          "claim": "Mais barato que qualquer outra rede em material escolar.",
+          "support": "20-soportes/comparativo_de_material_escolar_2026-10.pdf",
+          "source": "10-piezas/peca_P-22.pdf",
+          "comparative": true,
+          "comparative_source": ""
+        },
+        {
+          "piece": "P-32",
+          "claim": "A loja abre até as 10 da noite.",
+          "support": "20-soportes/horarios_de_atendimento.pdf",
+          "source": "10-piezas/peca_P-32.pdf"
+        },
+        {
+          "piece": "P-42",
+          "claim": "Devoluções em 30 dias.",
+          "support": "20-soportes/politica_de_devolucoes.pdf",
+          "source": "10-piezas/peca_P-42.pdf"
+        }
+      ],
+      "promotions": [
+        {
+          "name": "Natal",
+          "start": "2026-12-01",
+          "end": "2026-12-24",
+          "conditions": true,
+          "source": "30-promociones/regulamento_promocao_natal.pdf"
+        },
+        {
+          "name": "Pontos em dobro",
+          "start": "2026-11-01",
+          "end": "",
+          "conditions": true,
+          "source": "30-promociones/regulamento_promocao_pontos_em_dobro.pdf"
+        },
+        {
+          "name": "Aniversário",
+          "start": "2026-10-01",
+          "end": "",
+          "conditions": true,
+          "source": "30-promociones/regulamento_promocao_aniversario.pdf"
+        }
+      ],
+      "reviewed": [],
+      "questions": []
+    },
+    "campanas": {
+      "reported": [
+        {
+          "campaign": "C-01",
+          "indicator": "Vendas atribuídas",
+          "cutoff": "2026-10-31",
+          "value": 4600,
+          "source": "50-campanas/relatorio_de_resultados_2026-10.pdf"
+        },
+        {
+          "campaign": "C-03",
+          "indicator": "Visitas à loja",
+          "cutoff": "2026-10-31",
+          "value": 3100,
+          "source": "50-campanas/relatorio_de_resultados_2026-10.pdf"
+        },
+        {
+          "campaign": "C-04",
+          "indicator": "Impressões",
+          "cutoff": "2026-10-31",
+          "value": 1840000,
+          "source": "50-campanas/relatorio_de_resultados_2026-10.pdf"
+        }
+      ],
+      "reviewed": [],
+      "questions": []
+    }
+  },
+  "esperado": [
+    {
+      "signal": "campaign_over_budget",
+      "key": "presupuesto:C-01"
+    },
+    {
+      "signal": "campaign_over_budget",
+      "key": "presupuesto:C-32"
+    },
+    {
+      "signal": "campaign_ran_past_end",
+      "key": "fin:C-03"
+    },
+    {
+      "signal": "campaign_ran_past_end",
+      "key": "fin:C-42"
+    },
+    {
+      "signal": "campaign_without_goal",
+      "key": "meta:C-02"
+    },
+    {
+      "signal": "campaign_without_goal",
+      "key": "meta:C-22"
+    },
+    {
+      "signal": "claim_without_substantiation",
+      "key": "soporte:P-03"
+    },
+    {
+      "signal": "claim_without_substantiation",
+      "key": "soporte:P-12"
+    },
+    {
+      "signal": "comparative_claim_without_source",
+      "key": "comparativa:P-02"
+    },
+    {
+      "signal": "comparative_claim_without_source",
+      "key": "comparativa:P-22"
+    },
+    {
+      "signal": "contact_base_without_consent",
+      "key": "base:B-02"
+    },
+    {
+      "signal": "contact_base_without_consent",
+      "key": "base:B-12"
+    },
+    {
+      "signal": "media_invoice_unmatched",
+      "key": "factura:F-105"
+    },
+    {
+      "signal": "media_invoice_unmatched",
+      "key": "factura:F-22"
+    },
+    {
+      "signal": "piece_published_unapproved",
+      "key": "aprobacion:P-05"
+    },
+    {
+      "signal": "piece_published_unapproved",
+      "key": "aprobacion:P-42"
+    },
+    {
+      "signal": "promotion_terms_missing",
+      "key": "promocion:regulamento_promocao_aniversario"
+    },
+    {
+      "signal": "promotion_terms_missing",
+      "key": "promocion:regulamento_promocao_pontos_em_dobro"
+    },
+    {
+      "signal": "result_differs_from_platform",
+      "key": "resultado:C-01:vendas_atribuidas"
+    },
+    {
+      "signal": "result_differs_from_platform",
+      "key": "resultado:C-03:visitas_a_loja"
+    },
+    {
+      "signal": "sponsored_content_unidentified",
+      "key": "patrocinada:P-04"
+    },
+    {
+      "signal": "sponsored_content_unidentified",
+      "key": "patrocinada:P-32"
+    }
+  ]
+}

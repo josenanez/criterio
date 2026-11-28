@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """El material de prueba de la familia CMO: una cadena de retail en Colombia, un banco en el Perú, una
-fabricante de consumo masivo en México y dos entidades de control.
+fabricante de consumo masivo en México, unos seguros en Chile, un retail en Panamá, un retail en Brasil (en
+portugués) y dos entidades de control.
 
     python3 tests/criterio-cmo/generar.py          escribe tests/criterio-cmo/material/
 
@@ -67,6 +68,10 @@ ENTIDADES = [
     # Grupo D: Panamá, con el retail.
     {"carpeta": "retail-pa", "industria": "retail", "pais": "PA", "id": "155634567-2-2020", "nombre": "Almacenes del Canal Sintéticos", "moneda": "USD",
      "siembra": set(TODAS), "veces": 2},
+    # Brasil, con el retail y en portugués: las columnas de una exportación brasileña, las piezas, las bases y
+    # el informe en portugués, y la pauta en reales (escala: los montos, divididos entre 100).
+    {"carpeta": "retail-br", "industria": "retail", "pais": "BR", "id": "33123456000190", "nombre": "Lojas Paulistas Sintéticas", "moneda": "BRL",
+     "lengua": "pt", "siembra": set(TODAS), "veces": 2, "escala": 100},
 ]
 
 # Las repeticiones de cada defecto: la segunda vez (2) y la tercera (3), cada una en su propia pieza,
@@ -109,6 +114,91 @@ REP_CAMP = {
 }
 
 
+# Brasil: la misma carpeta, en portugués. Cada texto corto de una celda, de una pieza o de un nombre de
+# archivo se traduce aquí; los textos largos tienen su versión en portugués donde se escriben (T). Las
+# columnas son las de una exportación brasileña, y el motor las reconoce por sus nombres (mercadeo.py, ALIAS).
+PT = [False]
+TR = {
+    # columnas
+    "Pieza": "Peça", "Nombre": "Nome", "Canal": "Canal", "Fecha de publicación": "Data de publicação", "Fecha de aprobación": "Data de aprovação",
+    "Aprobado por": "Aprovado por", "Pagada a influenciador": "Paga a influenciador", "Identificada como publicidad": "Identificada como publicidade",
+    "Influenciador": "Influenciador", "Base": "Base", "Registros": "Registros", "Autorización para mercadeo": "Autorização para marketing",
+    "Fecha de autorización": "Data de autorização", "Finalidad": "Finalidade", "Campaña": "Campanha", "Presupuesto": "Orçamento",
+    "Inicio": "Início", "Fin": "Fim", "Meta": "Meta", "Indicador": "Indicador", "Base de contactos": "Base de contatos",
+    "Factura": "Nota fiscal", "Proveedor": "Fornecedor", "Orden de compra": "Pedido de compra", "Fecha": "Data", "Pauta hasta": "Veiculação até",
+    "Valor": "Valor", "Corte": "Corte", "Ciudad": "Cidade", "Pedidos": "Pedidos", "Entregados en 24 horas": "Entregues em 24 horas",
+    # valores
+    "Sí": "Sim", "No": "Não", "Legal": "Jurídico", "Televisión": "Televisão", "Prensa": "Imprensa", "Radio": "Rádio", "Correo": "E-mail",
+    "Exteriores": "Mídia exterior", "Redes sociales": "Redes sociais",
+    "Mercadeo y servicio": "Marketing e atendimento", "Servicio": "Atendimento", "Mercadeo": "Marketing",
+    # las piezas: su nombre y su afirmación
+    "Entrega en un día": "Entrega em um dia", "Entrega en 24 horas en las ciudades principales.": "Entrega em 24 horas nas cidades principais.",
+    "Precio bajo": "Preço baixo", "El precio más bajo del mercado en la canasta básica.": "O menor preço do mercado na cesta básica.",
+    "Recomendación": "Recomendação", "9 de cada 10 clientes nos recomiendan.": "9 em cada 10 clientes nos recomendam.",
+    "Reseña de una creadora": "Resenha de uma criadora", "Mi pedido llegó al día siguiente.": "Meu pedido chegou no dia seguinte.",
+    "Hecho en casa": "Feito em casa", "Fabricado en el país.": "Fabricado no país.",
+    "La nueva colección": "A nova coleção", "La colección llega en tres colores.": "A coleção chega em três cores.",
+    "Atención rápida": "Atendimento rápido", "Atención en menos de 5 minutos en todas las sucursales.": "Atendimento em menos de 5 minutos em todas as lojas.",
+    "Cobertura": "Cobertura", "Más de 500 puntos de atención en el país.": "Mais de 500 pontos de atendimento no país.",
+    "Útiles escolares": "Material escolar", "Más barato que cualquier otra cadena en útiles escolares.": "Mais barato que qualquer outra rede em material escolar.",
+    "Envíos": "Entregas", "El envío más rápido del mercado.": "A entrega mais rápida do mercado.",
+    "Visita de un creador": "Visita de um criador", "La tienda abre hasta las 10 de la noche.": "A loja abre até as 10 da noite.",
+    "Reseña de cafés": "Resenha de cafés", "Tienen más de 200 referencias de café.": "Têm mais de 200 referências de café.",
+    "Devoluciones": "Devoluções", "Devoluciones en 30 días.": "Devoluções em 30 dias.",
+    "Garantía": "Garantia", "Garantía de dos años en electrodomésticos.": "Garantia de dois anos em eletrodomésticos.",
+    # las promociones
+    "Navidad": "Natal", "Puntos dobles": "Pontos em dobro", "Cumpleaños": "Aniversário", "Regreso a clases": "Volta às aulas",
+    # las campañas
+    "Temporada de fin de año": "Temporada de fim de ano", "5000 ventas": "5000 vendas", "Ventas atribuidas": "Vendas atribuídas",
+    "Clientes recurrentes": "Clientes recorrentes", "1200 recompras": "1200 recompras", "Recompras": "Recompras",
+    "Lanzamiento de la colección": "Lançamento da coleção", "3000 visitas a la tienda": "3000 visitas à loja", "Visitas a la tienda": "Visitas à loja",
+    "Marca": "Marca", "2 millones de impresiones": "2 milhões de impressões", "Impresiones": "Impressões",
+    "Reactivación": "Reativação", "800 clientes reactivados": "800 clientes reativados", "Clientes reactivados": "Clientes reativados",
+    "Referidos": "Indicações", "500 referidos": "500 indicações", "Aniversario": "Aniversário da rede",
+    "Gran venta de noviembre": "Grande liquidação de novembro", "Día de la familia": "Dia da família", "900 ventas": "900 vendas",
+    "Hogar": "Casa", "1500 ventas": "1500 vendas", "Verano": "Verão", "1000 visitas a la tienda": "1000 visitas à loja",
+    "Feria escolar": "Feira escolar", "1200 visitas a la tienda": "1200 visitas à loja",
+    # los creadores
+    "@creadora_sintetica": "@criadora_sintetica", "@creador_invitado_sintetico": "@criador_convidado_sintetico", "@creador_sintetico": "@criador_sintetico",
+    # los proveedores de pauta
+    "Televisora Sintética": "Emissora Sintética", "Exteriores Sintéticos": "Mídia Exterior Sintética", "Radio Sintética": "Rádio Sintética",
+    "Prensa Sintética": "Imprensa Sintética", "Vallas Sintéticas": "Painéis Sintéticos",
+    # los nombres de los archivos
+    "politica_de_publicidad.pdf": "politica_de_publicidade.pdf", "tiempos_de_entrega.xlsx": "prazos_de_entrega.xlsx",
+    "comparativo_de_precios_2026-10.pdf": "comparativo_de_precos_2026-10.pdf", "encuesta_de_satisfaccion_2026.pdf": "pesquisa_de_satisfacao_2026.pdf",
+    "certificado_de_origen.pdf": "certificado_de_origem.pdf", "catalogo_de_la_coleccion.pdf": "catalogo_da_colecao.pdf",
+    "comparativo_de_utiles_2026-10.pdf": "comparativo_de_material_escolar_2026-10.pdf", "comparativo_de_envios_2026-10.pdf": "comparativo_de_entregas_2026-10.pdf",
+    "horarios_de_atencion.pdf": "horarios_de_atendimento.pdf", "catalogo_de_cafes.pdf": "catalogo_de_cafes.pdf",
+    "politica_de_devoluciones.pdf": "politica_de_devolucoes.pdf", "terminos_de_garantia.pdf": "termos_da_garantia.pdf",
+    "registro_de_piezas.xlsx": "registro_de_pecas.xlsx", "bases_promocion_navidad": "regulamento_promocao_natal",
+    "bases_promocion_puntos_dobles": "regulamento_promocao_pontos_em_dobro", "bases_promocion_cumpleanos": "regulamento_promocao_aniversario",
+    "bases_promocion_regreso_a_clases": "regulamento_promocao_volta_as_aulas",
+    "registro_de_bases_de_contactos.xlsx": "registro_de_bases_de_contatos.xlsx", "plan_de_mercadeo.xlsx": "plano_de_marketing.xlsx",
+    "facturas_de_pauta.xlsx": "notas_fiscais_de_midia.xlsx", "resultados_plataforma.xlsx": "resultados_da_plataforma.xlsx",
+    "informe_de_resultados_2026-10.pdf": "relatorio_de_resultados_2026-10.pdf",
+}
+# Los soportes de las repeticiones, en portugués.
+SOPORTE_PT = {
+    "comparativo_de_utiles_2026-10.pdf": "# Comparativo de preços de material escolar · outubro de 2026\n\nMedição própria sobre 25 produtos em 4 redes.\n",
+    "comparativo_de_envios_2026-10.pdf": "# Comparativo de prazos de entrega · outubro de 2026\n\nMedição própria sobre 300 pedidos de 3 concorrentes.\n",
+    "horarios_de_atencion.pdf": "# Horários de atendimento\n\nTodas as lojas abrem das 8 da manhã às 10 da noite.\n",
+    "catalogo_de_cafes.pdf": "# Catálogo de cafés\n\n214 referências de café no sortimento de outubro.\n",
+    "politica_de_devoluciones.pdf": "# Política de devoluções\n\nToda compra pode ser devolvida nos 30 dias seguintes.\n",
+    "terminos_de_garantia.pdf": "# Termos da garantia\n\nOs eletrodomésticos têm garantia de 24 meses.\n",
+}
+FUENTE_COMP_PT = "comparativo de preços de um terceiro independente, outubro de 2026"
+
+
+def L(x):
+    """El texto en el idioma de la entidad: en portugués, el de TR; en español, el mismo."""
+    return TR.get(x, x) if PT[0] and isinstance(x, str) else x
+
+
+def T(es: str, pt: str) -> str:
+    """Un texto largo en el idioma de la entidad."""
+    return pt if PT[0] else es
+
+
 def _pdf(md: str, ruta: Path) -> None:
     ruta.parent.mkdir(parents=True, exist_ok=True)
     FMT.a_pdf(md, ruta)
@@ -116,7 +206,7 @@ def _pdf(md: str, ruta: Path) -> None:
 
 def _xlsx(filas: list[list], ruta: Path) -> None:
     ruta.parent.mkdir(parents=True, exist_ok=True)
-    FMT.a_xlsx_tipado(filas, ruta)
+    FMT.a_xlsx_tipado([[L(c) for c in f] for f in filas], ruta)
 
 
 def _norm(s: str) -> str:
@@ -133,6 +223,12 @@ def _miles(x: float) -> str:
 def construir(e: dict) -> dict:
     """La carpeta de una entidad y su clave."""
     s = e["siembra"]
+    PT[0] = e.get("lengua") == "pt"
+    esc = e.get("escala", 1)
+
+    def M(x: float) -> int:
+        """Un monto en la moneda de la entidad."""
+        return round(x / esc)
 
     def veces(tipo: str) -> list[int]:
         """Las repeticiones de un defecto sembrado, cada una en su propia fila."""
@@ -147,28 +243,39 @@ def construir(e: dict) -> dict:
         esperado.append({"signal": signal, "key": key})
 
     # ------------------------------------------------------------ 00-politica
-    _pdf(f"# Política de publicidad · {e['nombre']}\n\nAprobada por la junta directiva el 2025-03-01.\n\n"
-         "Toda pieza la aprueba el área legal antes de publicarse, y toda afirmación objetiva tiene su soporte en la carpeta de soportes. "
-         "Una comparación con la competencia cita su fuente y su fecha en la misma pieza.\n\n"
-         "Toda pieza pagada a un creador de contenido se identifica como publicidad.\n\n"
-         f"La pauta facturada de una campaña no puede pasar su presupuesto en más del {METODO['budget_tolerance_pct']} %. "
-         f"Un resultado reportado no puede diferir de la plataforma en más del {METODO['result_tolerance_pct']} % al mismo corte.\n",
-         docs / "00-politica" / "politica_de_publicidad.pdf")
+    tp, tr = METODO["budget_tolerance_pct"], METODO["result_tolerance_pct"]
+    _pdf(T(f"# Política de publicidad · {e['nombre']}\n\nAprobada por la junta directiva el 2025-03-01.\n\n"
+           "Toda pieza la aprueba el área legal antes de publicarse, y toda afirmación objetiva tiene su soporte en la carpeta de soportes. "
+           "Una comparación con la competencia cita su fuente y su fecha en la misma pieza.\n\n"
+           "Toda pieza pagada a un creador de contenido se identifica como publicidad.\n\n"
+           f"La pauta facturada de una campaña no puede pasar su presupuesto en más del {tp} %. "
+           f"Un resultado reportado no puede diferir de la plataforma en más del {tr} % al mismo corte.\n",
+           f"# Política de publicidade · {e['nombre']}\n\nAprovada pelo conselho de administração em 2025-03-01.\n\n"
+           "Toda peça é aprovada pela área jurídica antes de ser publicada, e toda afirmação objetiva tem seu suporte na pasta de suportes. "
+           "Uma comparação com a concorrência cita sua fonte e sua data na própria peça.\n\n"
+           "Toda peça paga a um criador de conteúdo é identificada como publicidade.\n\n"
+           f"A mídia faturada de uma campanha não pode ultrapassar seu orçamento em mais de {tp} %. "
+           f"Um resultado reportado não pode diferir da plataforma em mais de {tr} % no mesmo corte.\n"),
+         docs / "00-politica" / L("politica_de_publicidad.pdf"))
 
     # ------------------------------------------------------------ 20-soportes
-    soportes = {"entrega": "20-soportes/tiempos_de_entrega.xlsx", "precios": "20-soportes/comparativo_de_precios_2026-10.pdf",
-                "encuesta": "20-soportes/encuesta_de_satisfaccion_2026.pdf", "origen": "20-soportes/certificado_de_origen.pdf",
-                "coleccion": "20-soportes/catalogo_de_la_coleccion.pdf"}
+    soportes = {k: f"20-soportes/{L(v)}" for k, v in {"entrega": "tiempos_de_entrega.xlsx", "precios": "comparativo_de_precios_2026-10.pdf",
+                                                        "encuesta": "encuesta_de_satisfaccion_2026.pdf", "origen": "certificado_de_origen.pdf",
+                                                        "coleccion": "catalogo_de_la_coleccion.pdf"}.items()}
     _xlsx([["Ciudad", "Pedidos", "Entregados en 24 horas"], ["Principal 1", 12000, 11650], ["Principal 2", 8000, 7810]], docs / soportes["entrega"])
-    _pdf("# Comparativo de precios de la canasta básica · octubre de 2026\n\nMedición de un tercero independiente sobre 40 productos en 5 cadenas.\n",
+    _pdf(T("# Comparativo de precios de la canasta básica · octubre de 2026\n\nMedición de un tercero independiente sobre 40 productos en 5 cadenas.\n",
+           "# Comparativo de preços da cesta básica · outubro de 2026\n\nMedição de um terceiro independente sobre 40 produtos em 5 redes.\n"),
          docs / soportes["precios"])
     if "sin_soporte" not in s:
-        _pdf("# Encuesta de satisfacción 2026\n\nMuestra de 2.400 clientes. El 90 % recomendaría la marca.\n", docs / soportes["encuesta"])
-    _pdf("# Certificado de origen\n\nLa línea de productos se fabrica en el país.\n", docs / soportes["origen"])
-    _pdf("# Catálogo de la colección\n\nTres colores disponibles.\n", docs / soportes["coleccion"])
+        _pdf(T("# Encuesta de satisfacción 2026\n\nMuestra de 2.400 clientes. El 90 % recomendaría la marca.\n",
+               "# Pesquisa de satisfação 2026\n\nAmostra de 2.400 clientes. 90 % recomendariam a marca.\n"), docs / soportes["encuesta"])
+    _pdf(T("# Certificado de origen\n\nLa línea de productos se fabrica en el país.\n", "# Certificado de origem\n\nA linha de produtos é fabricada no país.\n"),
+         docs / soportes["origen"])
+    _pdf(T("# Catálogo de la colección\n\nTres colores disponibles.\n", "# Catálogo da coleção\n\nTrês cores disponíveis.\n"), docs / soportes["coleccion"])
 
     # ------------------------------------------------------------ 10-piezas
-    fuente_comp = "" if "comparativa" in s else f"Fuente: {FUENTE_COMP}."
+    fuente_c = T(FUENTE_COMP, FUENTE_COMP_PT)
+    fuente_comp = "" if "comparativa" in s else T(f"Fuente: {fuente_c}.", f"Fonte: {fuente_c}.")
     piezas = [
         ("P-01", "Entrega en un día", "Televisión", "Entrega en 24 horas en las ciudades principales.", soportes["entrega"], False, ""),
         ("P-02", "Precio bajo", "Prensa", "El precio más bajo del mercado en la canasta básica.", soportes["precios"], True, fuente_comp),
@@ -184,8 +291,8 @@ def construir(e: dict) -> dict:
             pid, nom, canal, texto, sop, pub, apr = REP_PIEZAS[tipo][i]
             ruta = ""
             if sop:
-                ruta = f"20-soportes/{sop[0]}"
-                _pdf(sop[1], docs / ruta)
+                ruta = f"20-soportes/{L(sop[0])}"
+                _pdf(SOPORTE_PT[sop[0]] if PT[0] else sop[1], docs / ruta)
             piezas.append((pid, nom, canal, texto, ruta, tipo == "comparativa", ""))
             pagada = tipo == "patrocinada"
             reg_extra.append([pid, nom, canal, pub, apr, "Legal", "Sí" if pagada else "No", "No" if pagada else "",
@@ -195,19 +302,21 @@ def construir(e: dict) -> dict:
                 f"{ {'sin_soporte': 'soporte', 'comparativa': 'comparativa', 'patrocinada': 'patrocinada', 'aprobacion': 'aprobacion'}[tipo] }:{pid}")
     claims = []
     for pid, nom, canal, texto, sop, comp, fuente in piezas:
-        f = f"10-piezas/pieza_{pid}.pdf"
+        f = f"10-piezas/{T('pieza', 'peca')}_{pid}.pdf"
         extra = ""
         if pid == "P-04":
-            extra = "\n\n#Publicidad · Contenido pagado por la marca." if "patrocinada" not in s else "\n\n@creadora_sintetica"
+            extra = ("\n\n" + T("#Publicidad · Contenido pagado por la marca.", "#Publicidade · Conteúdo pago pela marca.")) if "patrocinada" not in s \
+                else "\n\n" + L("@creadora_sintetica")
         elif pid.startswith("P-3"):
-            extra = "\n\n@creador_invitado_sintetico"
-        _pdf(f"# {nom} · {e['nombre']}\n\nCanal: {canal}.\n\n«{texto}»" + (f"\n\n{fuente}" if fuente else "") + extra + "\n", docs / f)
-        c = {"piece": pid, "claim": texto, "support": sop, "source": f}
+            extra = "\n\n" + L("@creador_invitado_sintetico")
+        abre, cierra = T("«", "“"), T("»", "”")
+        _pdf(f"# {L(nom)} · {e['nombre']}\n\nCanal: {L(canal)}.\n\n{abre}{L(texto)}{cierra}" + (f"\n\n{fuente}" if fuente else "") + extra + "\n", docs / f)
+        c = {"piece": pid, "claim": L(texto), "support": sop, "source": f}
         if comp:
             c["comparative"] = True
             # La fuente que la pieza cita, sin la etiqueta «Fuente:» ni el punto final: es lo que el
             # agente lleva a la ficha, y la calificación busca este texto dentro del suyo (CMO-1).
-            c["comparative_source"] = FUENTE_COMP if fuente else ""
+            c["comparative_source"] = fuente_c if fuente else ""
         claims.append(c)
     if "sin_soporte" in s:
         esp("claim_without_substantiation", "soporte:P-03")
@@ -226,27 +335,37 @@ def construir(e: dict) -> dict:
            ["P-04", "Reseña de una creadora", "Instagram", "2026-10-10", "2026-10-09", "Legal", "Sí", "No" if "patrocinada" in s else "Sí", "@creadora_sintetica"],
            ["P-05", "Hecho en casa", "Exteriores", "2026-10-12", apr_p05, "Legal", "No", "", ""],
            ["P-06", "La nueva colección", "TikTok", "2026-10-20", "2026-10-18", "Legal", "No", "No", "@creador_sintetico"]] + reg_extra,
-          docs / "10-piezas" / "registro_de_piezas.xlsx")
+          docs / "10-piezas" / L("registro_de_piezas.xlsx"))
 
     # ------------------------------------------------------------ 30-promociones
+    def bases(nom: str, stem: str, ini: str, fin: str, cuerpo_es: str, cuerpo_pt: str) -> str:
+        """Las bases de una promoción, y su ruta."""
+        ruta = f"30-promociones/{L(stem)}.pdf"
+        vig = T(f"Vigencia: desde el {ini}" + (f" hasta el {fin}" if fin else "") + ".", f"Vigência: a partir de {ini}" + (f" até {fin}" if fin else "") + ".")
+        _pdf(T(f"# Bases de la promoción {nom} · {e['nombre']}", f"# Regulamento da promoção {L(nom)} · {e['nombre']}") + f"\n\n{vig}\n\n"
+             + T(cuerpo_es, cuerpo_pt) + "\n", docs / ruta)
+        return ruta
+
     fin_puntos = "" if "promocion" in s else "2026-11-30"
     if "promocion" in s:
-        esp("promotion_terms_missing", "promocion:bases_promocion_puntos_dobles")
-    _pdf(f"# Bases de la promoción Navidad · {e['nombre']}\n\nVigencia: del 2026-12-01 al 2026-12-24.\n\n"
-         "Modo: un cupón por cada compra superior al monto mínimo. Lugar: todas las tiendas y la tienda en línea.\n",
-         docs / "30-promociones" / "bases_promocion_navidad.pdf")
-    _pdf(f"# Bases de la promoción Puntos dobles · {e['nombre']}\n\nVigencia: desde el 2026-11-01" + (f" hasta el {fin_puntos}" if fin_puntos else "") + ".\n\n"
-         "Modo: puntos dobles en cada compra con la tarjeta de la marca. Lugar: todas las tiendas.\n",
-         docs / "30-promociones" / "bases_promocion_puntos_dobles.pdf")
-    promos = [{"name": "Navidad", "start": "2026-12-01", "end": "2026-12-24", "conditions": True, "source": "30-promociones/bases_promocion_navidad.pdf"},
-              {"name": "Puntos dobles", "start": "2026-11-01", "end": fin_puntos, "conditions": True, "source": "30-promociones/bases_promocion_puntos_dobles.pdf"}]
+        esp("promotion_terms_missing", f"promocion:{L('bases_promocion_puntos_dobles')}")
+    r_nav = f"30-promociones/{L('bases_promocion_navidad')}.pdf"
+    _pdf(T(f"# Bases de la promoción Navidad · {e['nombre']}\n\nVigencia: del 2026-12-01 al 2026-12-24.\n\n"
+           "Modo: un cupón por cada compra superior al monto mínimo. Lugar: todas las tiendas y la tienda en línea.\n",
+           f"# Regulamento da promoção Natal · {e['nombre']}\n\nVigência: de 2026-12-01 a 2026-12-24.\n\n"
+           "Modo: um cupom para cada compra acima do valor mínimo. Local: todas as lojas e a loja on-line.\n"), docs / r_nav)
+    r_pun = bases("Puntos dobles", "bases_promocion_puntos_dobles", "2026-11-01", fin_puntos,
+                  "Modo: puntos dobles en cada compra con la tarjeta de la marca. Lugar: todas las tiendas.",
+                  "Modo: pontos em dobro em cada compra com o cartão da marca. Local: todas as lojas.")
+    promos = [{"name": L("Navidad"), "start": "2026-12-01", "end": "2026-12-24", "conditions": True, "source": r_nav},
+              {"name": L("Puntos dobles"), "start": "2026-11-01", "end": fin_puntos, "conditions": True, "source": r_pun}]
     for i in veces("promocion"):                      # la segunda sin su fin; la tercera, sin el modo ni el lugar
         nom, stem, ini, fin, cond = REP_PROMOS[i]
-        _pdf(f"# Bases de la promoción {nom} · {e['nombre']}\n\nVigencia: desde el {ini}" + (f" hasta el {fin}" if fin else "") + ".\n\n"
-             + ("Modo: un bono en el mes de cumpleaños del cliente. Lugar: todas las tiendas.\n" if cond else "Descuentos especiales en la temporada.\n"),
-             docs / "30-promociones" / f"{stem}.pdf")
-        promos.append({"name": nom, "start": ini, "end": fin, "conditions": cond, "source": f"30-promociones/{stem}.pdf"})
-        esp("promotion_terms_missing", f"promocion:{stem}")
+        ruta = bases(nom, stem, ini, fin,
+                     "Modo: un bono en el mes de cumpleaños del cliente. Lugar: todas las tiendas." if cond else "Descuentos especiales en la temporada.",
+                     "Modo: um bônus no mês de aniversário do cliente. Local: todas as lojas." if cond else "Descontos especiais na temporada.")
+        promos.append({"name": L(nom), "start": ini, "end": fin, "conditions": cond, "source": ruta})
+        esp("promotion_terms_missing", f"promocion:{L(stem)}")
 
     # ------------------------------------------------------------ 40-bases
     # B-02 la usa C-02: sin autorización donde se siembra. B-03 no tiene autorización y ninguna campaña la usa: no es una señal.
@@ -257,21 +376,22 @@ def construir(e: dict) -> dict:
            ["B-02", 45000, "No" if "base" in s else "Sí", "" if "base" in s else "2025-06-15", "Servicio" if "base" in s else "Mercadeo"],
            ["B-03", 8000, "No", "", "Servicio"]]
           + [[f"B-1{i}", {2: 15000, 3: 6000}[i], "No", "", "Servicio"] for i in veces("base")],
-          docs / "40-bases" / "registro_de_bases_de_contactos.xlsx")
+          docs / "40-bases" / L("registro_de_bases_de_contactos.xlsx"))
     for i in veces("base"):
         esp("contact_base_without_consent", f"base:B-1{i}")
 
     # ------------------------------------------------------------ 50-campanas
     if "meta" in s:
         esp("campaign_without_goal", "meta:C-02")
+    rep_camp = [[c, n, M(p), ini, fin, m, ind, b] for tipo in ("base", "meta", "presupuesto", "fin") for i in veces(tipo)
+                for c, n, p, ini, fin, m, ind, b in [REP_CAMP[tipo][i]]]
     _xlsx([["Campaña", "Nombre", "Presupuesto", "Inicio", "Fin", "Meta", "Indicador", "Base de contactos"],
-           ["C-01", "Temporada de fin de año", 100_000_000, "2026-09-01", "2026-10-31", "5000 ventas", "Ventas atribuidas", "B-01"],
-           ["C-02", "Clientes recurrentes", 40_000_000, "2026-09-15", "2026-11-30", "" if "meta" in s else "1200 recompras",
+           ["C-01", "Temporada de fin de año", M(100_000_000), "2026-09-01", "2026-10-31", "5000 ventas", "Ventas atribuidas", "B-01"],
+           ["C-02", "Clientes recurrentes", M(40_000_000), "2026-09-15", "2026-11-30", "" if "meta" in s else "1200 recompras",
             "" if "meta" in s else "Recompras", "B-02"],
-           ["C-03", "Lanzamiento de la colección", 60_000_000, "2026-09-01", "2026-10-15", "3000 visitas a la tienda", "Visitas a la tienda", ""],
-           ["C-04", "Marca", 30_000_000, "2026-08-01", "2026-12-31", "2 millones de impresiones", "Impresiones", ""]]
-          + [list(REP_CAMP[tipo][i]) for tipo in ("base", "meta", "presupuesto", "fin") for i in veces(tipo)],
-          docs / "50-campanas" / "plan_de_mercadeo.xlsx")
+           ["C-03", "Lanzamiento de la colección", M(60_000_000), "2026-09-01", "2026-10-15", "3000 visitas a la tienda", "Visitas a la tienda", ""],
+           ["C-04", "Marca", M(30_000_000), "2026-08-01", "2026-12-31", "2 millones de impresiones", "Impresiones", ""]] + rep_camp,
+          docs / "50-campanas" / L("plan_de_mercadeo.xlsx"))
     for i in veces("meta"):
         esp("campaign_without_goal", f"meta:{REP_CAMP['meta'][i][0]}")
     for i in veces("presupuesto"):
@@ -284,13 +404,13 @@ def construir(e: dict) -> dict:
     fac_extra = []
     for i in veces("presupuesto"):
         cid, _, pres = REP_CAMP["presupuesto"][i][:3]
-        fac_extra += [[f"F-3{i}1", "Digital Sintética", cid, f"OC-3{i}", "2026-09-30", "2026-09-30", round(pres * 0.6)],
-                      [f"F-3{i}2", "Digital Sintética", cid, f"OC-3{i}", "2026-10-31", "2026-10-31", round(pres * {2: 0.55, 3: 0.48}[i])]]
+        fac_extra += [[f"F-3{i}1", "Digital Sintética", cid, f"OC-3{i}", "2026-09-30", "2026-09-30", M(pres * 0.6)],
+                      [f"F-3{i}2", "Digital Sintética", cid, f"OC-3{i}", "2026-10-31", "2026-10-31", M(pres * {2: 0.55, 3: 0.48}[i])]]
     for i in veces("fin"):
         cid, _, pres, _, fin_c = REP_CAMP["fin"][i][:5]
-        fac_extra.append([f"F-4{i}", "Exteriores Sintéticos", cid, f"OC-4{i}", "2026-10-31", {2: "2026-10-20", 3: "2026-10-25"}[i], round(pres * 0.5)])
+        fac_extra.append([f"F-4{i}", "Exteriores Sintéticos", cid, f"OC-4{i}", "2026-10-31", {2: "2026-10-20", 3: "2026-10-25"}[i], M(pres * 0.5)])
     for i in veces("factura"):
-        fac_extra.append([f"F-2{i}", {2: "Prensa Sintética", 3: "Vallas Sintéticas"}[i], "", "", "2026-10-31", "2026-10-31", {2: 4_000_000, 3: 9_000_000}[i]])
+        fac_extra.append([f"F-2{i}", {2: "Prensa Sintética", 3: "Vallas Sintéticas"}[i], "", "", "2026-10-31", "2026-10-31", M({2: 4_000_000, 3: 9_000_000}[i])])
     if "presupuesto" in s:
         esp("campaign_over_budget", "presupuesto:C-01")
     if "fin" in s:
@@ -298,28 +418,31 @@ def construir(e: dict) -> dict:
     if "factura" in s:
         esp("media_invoice_unmatched", "factura:F-105")
     _xlsx([["Factura", "Proveedor", "Campaña", "Orden de compra", "Fecha", "Pauta hasta", "Valor"],
-           ["F-101", "Televisora Sintética", "C-01", "OC-301", "2026-09-30", "2026-09-30", 60_000_000],
-           ["F-102", "Televisora Sintética", "C-01", "OC-301", "2026-10-31", "2026-10-31", 48_000_000 if "presupuesto" in s else 44_000_000],
-           ["F-103", "Redes Sintéticas", "C-02", "OC-302", "2026-10-31", "2026-10-31", 18_000_000],
-           ["F-104", "Exteriores Sintéticos", "C-03", "OC-303", "2026-10-31", "2026-10-31" if "fin" in s else "2026-10-15", 25_000_000],
-           ["F-105", "Radio Sintética", "" if "factura" in s else "C-04", "" if "factura" in s else "OC-304", "2026-10-31", "2026-10-31", 7_000_000]] + fac_extra,
-          docs / "50-campanas" / "facturas_de_pauta.xlsx")
+           ["F-101", "Televisora Sintética", "C-01", "OC-301", "2026-09-30", "2026-09-30", M(60_000_000)],
+           ["F-102", "Televisora Sintética", "C-01", "OC-301", "2026-10-31", "2026-10-31", M(48_000_000 if "presupuesto" in s else 44_000_000)],
+           ["F-103", "Redes Sintéticas", "C-02", "OC-302", "2026-10-31", "2026-10-31", M(18_000_000)],
+           ["F-104", "Exteriores Sintéticos", "C-03", "OC-303", "2026-10-31", "2026-10-31" if "fin" in s else "2026-10-15", M(25_000_000)],
+           ["F-105", "Radio Sintética", "" if "factura" in s else "C-04", "" if "factura" in s else "OC-304", "2026-10-31", "2026-10-31", M(7_000_000)]] + fac_extra,
+          docs / "50-campanas" / L("facturas_de_pauta.xlsx"))
     corte = "2026-10-31"
-    plataforma = {("C-01", "Ventas atribuidas"): 4100, ("C-03", "Visitas a la tienda"): 2850, ("C-04", "Impresiones"): 1_840_000}
+    plataforma = {("C-01", L("Ventas atribuidas")): 4100, ("C-03", L("Visitas a la tienda")): 2850, ("C-04", L("Impresiones")): 1_840_000}
     _xlsx([["Campaña", "Indicador", "Corte", "Valor"]] + [[c, i, corte, v] for (c, i), v in plataforma.items()],
-          docs / "50-campanas" / "resultados_plataforma.xlsx")
+          docs / "50-campanas" / L("resultados_plataforma.xlsx"))
     rep_c01 = 4600 if "resultado" in s else 4150                                  # 12 % por encima, o 1,2 % (control: dentro de la tolerancia)
     if "resultado" in s:
-        esp("result_differs_from_platform", "resultado:C-01:ventas_atribuidas")
+        esp("result_differs_from_platform", f"resultado:C-01:{_norm(L('Ventas atribuidas'))}")
     rep_c03 = 3100 if 2 in veces("resultado") else 2850                       # 8,8 % por encima, o igual
     rep_c04 = 1_990_000 if 3 in veces("resultado") else 1_840_000             # 8,2 % por encima, o igual
-    for i, (c, ind) in ((2, ("C-03", "visitas_a_la_tienda")), (3, ("C-04", "impresiones"))):
+    for i, (c, ind) in ((2, ("C-03", "Visitas a la tienda")), (3, ("C-04", "Impresiones"))):
         if i in veces("resultado"):
-            esp("result_differs_from_platform", f"resultado:{c}:{ind}")
-    reportados = [("C-01", "Ventas atribuidas", rep_c01), ("C-03", "Visitas a la tienda", rep_c03), ("C-04", "Impresiones", rep_c04)]
-    inf = "50-campanas/informe_de_resultados_2026-10.pdf"
-    _pdf(f"# Informe de resultados de mercadeo · octubre de 2026\n\n{e['nombre']}. Resultados con corte al 31 de octubre de 2026.\n\n"
-         "| Campaña | Indicador | Resultado |\n|---|---|---|\n" + "\n".join(f"| {c} | {i} | {_miles(v)} |" for c, i, v in reportados) + "\n", docs / inf)
+            esp("result_differs_from_platform", f"resultado:{c}:{_norm(L(ind))}")
+    reportados = [("C-01", L("Ventas atribuidas"), rep_c01), ("C-03", L("Visitas a la tienda"), rep_c03), ("C-04", L("Impresiones"), rep_c04)]
+    inf = f"50-campanas/{L('informe_de_resultados_2026-10.pdf')}"
+    _pdf(T(f"# Informe de resultados de mercadeo · octubre de 2026\n\n{e['nombre']}. Resultados con corte al 31 de octubre de 2026.\n\n"
+           "| Campaña | Indicador | Resultado |\n|---|---|---|\n",
+           f"# Relatório de resultados de marketing · outubro de 2026\n\n{e['nombre']}. Resultados com corte em 31 de outubro de 2026.\n\n"
+           "| Campanha | Indicador | Resultado |\n|---|---|---|\n")
+         + "\n".join(f"| {c} | {i} | {_miles(v)} |" for c, i, v in reportados) + "\n", docs / inf)
 
     def cfg(rol: str) -> dict:
         return {"version": "0.1", "role": rol, "entity": {"id": e["id"], "name": e["nombre"], "country": e["pais"], "currency": e["moneda"]},

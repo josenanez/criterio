@@ -19,11 +19,11 @@
    },
    "parrafos": {
     "es": [
-     "La ronda más reciente, la 4, parcial, sobre 1 de las 7 entidades del material: 22 de 22 señales sembradas encontradas (margen del 95 %: 85,1–100 %) y 0 de más; 76 de 76 datos extraídos bien (100 %, margen del 95 %: 95,1–100 %); y 0 de 0 entidades de control sin ninguna señal.",
+     "La ronda más reciente, la 4, parcial, sobre 1 de las 8 entidades del material: 22 de 22 señales sembradas encontradas (margen del 95 %: 85,1–100 %) y 0 de más; 76 de 76 datos extraídos bien (100 %, margen del 95 %: 95,1–100 %); y 0 de 0 entidades de control sin ninguna señal.",
      "Sumando las rondas 1–4, 154 de 154 señales encontradas, 0 de más y 557 de 557 datos bien. Las rondas repiten el mismo material: no son muestras independientes, y el margen se calcula sobre los casos de cada una."
     ],
     "en": [
-     "The most recent round, round 4, partial, on 1 of the material's 7 entities: 22 of 22 seeded signals found (95% margin: 85.1–100%) and 0 extra; 76 of 76 data items extracted right (100%, 95% margin: 95.1–100%); and 0 of 0 control entities with no signal at all.",
+     "The most recent round, round 4, partial, on 1 of the material's 8 entities: 22 of 22 seeded signals found (95% margin: 85.1–100%) and 0 extra; 76 of 76 data items extracted right (100%, 95% margin: 95.1–100%); and 0 of 0 control entities with no signal at all.",
      "Across rounds 1–4, 154 of 154 signals found, 0 extra and 557 of 557 data items right. The rounds repeat the same material: they are not independent samples, and the margin is computed over each round's cases."
     ]
    }

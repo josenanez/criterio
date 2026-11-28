@@ -15,12 +15,24 @@ y con qué autorización, y nada más.
 | `consumo-mx` | México | manufactura de consumo masivo | 22 |
 | `control-co` | Colombia | retail | 0 |
 | `control-mx` | México | manufactura de consumo masivo | 0 |
+| `seguros-cl` | Chile | seguros | 22 |
+| `retail-pa` | Panamá | retail | 22 |
+| `retail-br` | Brasil | retail, en portugués | 22 |
 
 Cada una trae su carpeta de mercadeo al 25 de noviembre de 2026, con octubre como el periodo que se evalúa:
 la política de publicidad en PDF; el registro de piezas en Excel y seis piezas aprobadas con su texto en PDF;
 los soportes de las afirmaciones en PDF y en Excel; las bases de dos promociones en PDF; el registro de bases
 de contactos en Excel; y el plan de mercadeo, las facturas de pauta y la exportación de la plataforma en
 Excel, con el informe de resultados de octubre en PDF.
+
+**Brasil, en portugués.** `retail-br` es la misma carpeta escrita como la tendría una cadena de retail
+brasileña: el registro de piezas, el de bases de contactos, el plano de marketing, las notas fiscais de mídia
+y la exportación de la plataforma con sus columnas en portugués —«Peça», «Paga a influenciador»,
+«Identificada como publicidade», «Autorização para marketing», «Orçamento», «Nota fiscal», «Pedido de
+compra», «Veiculação até»—, los valores como «Sim» y «Não», y la política, las piezas, los regulamentos de
+cada promoción y el relatório de resultados en portugués, con los montos en reales. El motor reconoce esas
+columnas por sus nombres en portugués (`mercadeo.py`, ALIAS y PATRONES); nada se mapea a mano en la
+configuración. Trae las once señales dos veces y los mismos casos que se parecen a un defecto.
 
 ## Lo que se siembra, y la señal que tiene que levantar
 
