@@ -1,0 +1,27 @@
+{
+  "n": 3,
+  "agente": "prudencia",
+  "comando": "plan-coverage",
+  "argumento": "",
+  "inicio": "2026-11-28T15:42:33",
+  "estado": "success",
+  "error": false,
+  "segundos": 30,
+  "turnos": 9,
+  "tokens": 463506,
+  "tokens_salida": 3663,
+  "costo_usd": 0.1595916,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-auditoria/155687654-2-2015-banco-interoceanico-sintetico/corridas/2026-11-24-plan-coverage-1.md",
+      "estado-auditoria/155687654-2-2015-banco-interoceanico-sintetico/corridas/salida-plan-coverage.md"
+    ],
+    "modificados": [
+      ".criterio/rastro-errores.log",
+      "estado-auditoria/155687654-2-2015-banco-interoceanico-sintetico/corridas.json"
+    ],
+    "borrados": []
+  }
+}

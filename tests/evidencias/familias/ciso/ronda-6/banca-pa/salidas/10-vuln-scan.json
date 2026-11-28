@@ -1,0 +1,30 @@
+{
+  "n": 10,
+  "agente": "guillermo",
+  "comando": "vuln-scan",
+  "argumento": "",
+  "inicio": "2026-11-28T16:58:56",
+  "estado": "success",
+  "error": false,
+  "segundos": 61,
+  "turnos": 12,
+  "tokens": 485310,
+  "tokens_salida": 5522,
+  "costo_usd": 0.41283059999999994,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/corridas/vulnerabilidades/2026-11-28-vuln-scan-1.html",
+      ".criterio/corridas/vulnerabilidades/2026-11-28-vuln-scan-1.md",
+      ".criterio/en-curso/<sesion>.json",
+      "estado-seguridad/15566543222013-banco-del-canal-sintetico/corridas/2026-10-15-vuln-scan-1.md",
+      "estado-seguridad/15566543222013-banco-del-canal-sintetico/corridas/salida-vuln-scan.md",
+      "estado-seguridad/15566543222013-banco-del-canal-sintetico/vulnerabilidades/2026-10/reporte-vuln-scan.md"
+    ],
+    "modificados": [
+      ".criterio/corridas/vulnerabilidades/corridas.json",
+      "estado-seguridad/15566543222013-banco-del-canal-sintetico/corridas.json"
+    ],
+    "borrados": []
+  }
+}

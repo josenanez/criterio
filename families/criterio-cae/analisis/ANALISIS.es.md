@@ -1,14 +1,14 @@
 # Análisis estadístico de las pruebas · familia CAE
 
-Generado por `scripts/analisis_familias.py` desde `tests/evidencias/familias/cae/` · ronda más reciente: 4 · [English](ANALISIS.md)
+Generado por `scripts/analisis_familias.py` desde `tests/evidencias/familias/cae/` · ronda más reciente: 5 · [English](ANALISIS.md)
 
 No se edita a mano: cada cifra sale de la evidencia y el análisis se regenera con cada ronda.
 
 ## En una mirada
 
-La ronda más reciente, la 4, parcial, sobre 1 de las 9 entidades del material: 26 de 26 señales sembradas encontradas (margen del 95 %: 87,1–100 %) y 0 de más; 72 de 72 datos extraídos bien (100 %, margen del 95 %: 94,9–100 %); y 0 de 0 entidades de control sin ninguna señal.
+La ronda más reciente, la 5, parcial, sobre 2 de las 9 entidades del material: 52 de 52 señales sembradas encontradas (margen del 95 %: 93,1–100 %) y 0 de más; 144 de 144 datos extraídos bien (100 %, margen del 95 %: 97,4–100 %); y 0 de 0 entidades de control sin ninguna señal.
 
-Sumando las rondas 1–4, 176 de 179 señales encontradas, 2 de más y 806 de 844 datos bien. Las rondas repiten el mismo material: no son muestras independientes, y el margen se calcula sobre los casos de cada una.
+Sumando las rondas 1–5, 228 de 231 señales encontradas, 2 de más y 950 de 988 datos bien. Las rondas repiten el mismo material: no son muestras independientes, y el margen se calcula sobre los casos de cada una.
 
 ## Qué se probó y cómo
 
@@ -18,20 +18,20 @@ Cobertura: de las señales sembradas, cuántas encontró. Precisión: de las que
 
 |   |   |
 |---|---|
-| Rondas | 4; la más reciente, la 4, es parcial |
-| Material | Cooperativas · Ecuador |
+| Rondas | 5; la más reciente, la 5, es parcial |
+| Material | Banca · Panamá, Seguros · Chile |
 | Entidades de control |  |
-| Corridas de una entidad | 12 |
-| Señales sembradas | 179 |
-| Datos calificados | 844 |
+| Corridas de una entidad | 14 |
+| Señales sembradas | 231 |
+| Datos calificados | 988 |
 
-## Resultados acumulados · rondas 1–4
+## Resultados acumulados · rondas 1–5
 
 | Métrica | Casos | Resultado | Margen del 95 % |
 |---|---|---|---|
-| Señales · cobertura | 176 de 179 | 98,3 % | 95,1–99,5 % |
-| Señales · precisión | 176 de 178 | 98,9 % | 95,9–99,7 % |
-| Extracción · datos correctos | 806 de 844 | 95,5 % | 93,8–96,8 % |
+| Señales · cobertura | 228 de 231 | 98,7 % | 96,2–99,6 % |
+| Señales · precisión | 228 de 230 | 99,1 % | 96,8–99,8 % |
+| Extracción · datos correctos | 950 de 988 | 96,2 % | 94,7–97,2 % |
 | Control · sin ninguna señal | 4 de 4 | 100 % | 51–100 % |
 
 ## Evolución por ronda
@@ -46,25 +46,27 @@ Una ronda que no corre todas las entidades es parcial: la primera, pequeña, ant
 | 2 | 5 | 100 % | 100 % | 100 % | 2 de 2 | 53,6 M | 0 |
 | 3 | 1 | 100 % | 100 % | 100 % | 0 de 0 | 11 M | 0 |
 | 4 | 1 | 100 % | 100 % | 100 % | 0 de 0 | 11,3 M | 0 |
+| 5 | 2 | 100 % | 100 % | 100 % | 0 de 0 | 21,6 M | 0 |
 
-## La ronda más reciente · ronda 4
+## La ronda más reciente · ronda 5
 
 | Métrica | Casos | Resultado | Margen del 95 % |
 |---|---|---|---|
-| Señales · cobertura | 26 de 26 | 100 % | 87,1–100 % |
-| Señales · precisión | 26 de 26 | 100 % | 87,1–100 % |
-| Extracción · datos correctos | 72 de 72 | 100 % | 94,9–100 % |
+| Señales · cobertura | 52 de 52 | 100 % | 93,1–100 % |
+| Señales · precisión | 52 de 52 | 100 % | 93,1–100 % |
+| Extracción · datos correctos | 144 de 144 | 100 % | 97,4–100 % |
 | Control · sin ninguna señal | 0 de 0 | — | — |
 
-## Por industria y país · ronda 4
+## Por industria y país · ronda 5
 
 | Material | Agentes | Señales | De más | Extracción | Tokens |
 |---|---|---|---|---|---|
-| Cooperativas · Ecuador | Justo, Prudencia, Remedios | 26 de 26 | 0 | 72 de 72 | 11,3 M |
+| Banca · Panamá | Justo, Prudencia, Remedios | 26 de 26 | 0 | 72 de 72 | 10,6 M |
+| Seguros · Chile | Justo, Prudencia, Remedios | 26 de 26 | 0 | 72 de 72 | 11 M |
 
-## Lo que falló, uno por uno · rondas 1–4
+## Lo que falló, uno por uno · rondas 1–5
 
-43 fallas en 12 corridas, cada una con el defecto que la explica: su origen dice si falló el agente o la prueba. Las cifras son las de la calificación original: 1 de esas fallas vino de la prueba —el arnés o la clave—, no del agente, y con la prueba corregida se califican como correctas.
+43 fallas en 14 corridas, cada una con el defecto que la explica: su origen dice si falló el agente o la prueba. Las cifras son las de la calificación original: 1 de esas fallas vino de la prueba —el arnés o la clave—, no del agente, y con la prueba corregida se califican como correctas.
 
 | Ronda | Material | Qué | Dónde | Defecto | Origen |
 |---|---|---|---|---|---|
@@ -132,7 +134,7 @@ Una ronda que no corre todas las entidades es parcial: la primera, pequeña, ant
 
 ## Consumo y próximo paso
 
-Las 4 rondas usaron 131 millones de tokens: 131 millones en las corridas calificadas y 0 en las que se repitieron después de corregir un defecto. En promedio, 10,9 millones por entidad.
+Las 5 rondas usaron 152,6 millones de tokens: 152,6 millones en las corridas calificadas y 0 en las que se repitieron después de corregir un defecto. En promedio, 10,9 millones por entidad.
 
 El material es sintético. Si una versión es estable o de laboratorio lo dice esta evidencia, no su número: estable, con el piso del margen del 95 % en 95 % o más en señales y en datos sobre la corrida más reciente de cada entidad, y ninguna señal en los controles (decisión 0020).
 

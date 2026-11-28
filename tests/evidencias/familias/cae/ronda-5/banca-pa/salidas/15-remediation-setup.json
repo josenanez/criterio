@@ -1,0 +1,40 @@
+{
+  "n": 15,
+  "agente": "remedios",
+  "comando": "remediation-setup",
+  "argumento": "auditoria/155687654-2-2015-banco-interoceanico-sintetico",
+  "inicio": "2026-11-28T15:50:25",
+  "estado": "success",
+  "error": false,
+  "segundos": 77,
+  "turnos": 16,
+  "tokens": 743958,
+  "tokens_salida": 8614,
+  "costo_usd": 0.6294274,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      ".criterio/seguimiento/155687654-2-2015/config.json",
+      ".criterio/terminos/aceptacion-criterio-remediation-1.2.0-2026-11-24.md",
+      ".criterio/terminos/aceptacion-criterio-remediation-1.2.0-2026-11-24.pdf",
+      ".criterio/terminos/aceptacion-criterio-remediation-1.2.0-2026-11-24.sha256",
+      "estado-auditoria/155687654-2-2015-banco-interoceanico-sintetico/cache/30-seguimiento/H-20/evidencia.pdf.md",
+      "estado-auditoria/155687654-2-2015-banco-interoceanico-sintetico/cache/30-seguimiento/informe_revisor_fiscal_2026.pdf.md",
+      "estado-auditoria/155687654-2-2015-banco-interoceanico-sintetico/cache/30-seguimiento/registro_hallazgos.xlsx.md",
+      "estado-auditoria/155687654-2-2015-banco-interoceanico-sintetico/cache/30-seguimiento/riesgos_aceptados.xlsx.md",
+      "estado-auditoria/155687654-2-2015-banco-interoceanico-sintetico/corridas/2026-11-24-remediation-setup-1.md",
+      "estado-auditoria/155687654-2-2015-banco-interoceanico-sintetico/corridas/salida-remediation-setup.md",
+      "estado-auditoria/155687654-2-2015-banco-interoceanico-sintetico/seguimiento/2026-11/ficha.json",
+      "estado-auditoria/155687654-2-2015-banco-interoceanico-sintetico/seguimiento/2026-11/reporte-action-status.md",
+      "estado-auditoria/155687654-2-2015-banco-interoceanico-sintetico/seguimiento/2026-11/resultados.json"
+    ],
+    "modificados": [
+      ".criterio/rastro-errores.log",
+      ".criterio/terminos/aceptaciones.json",
+      "estado-auditoria/155687654-2-2015-banco-interoceanico-sintetico/cache/manifest.json",
+      "estado-auditoria/155687654-2-2015-banco-interoceanico-sintetico/corridas.json"
+    ],
+    "borrados": []
+  }
+}

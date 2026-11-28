@@ -1,0 +1,28 @@
+{
+  "n": 9,
+  "agente": "domingo",
+  "comando": "asset-check",
+  "argumento": "",
+  "inicio": "2026-11-28T15:21:21",
+  "estado": "success",
+  "error": false,
+  "segundos": 22,
+  "turnos": 8,
+  "tokens": 352637,
+  "tokens_salida": 2678,
+  "costo_usd": 0.1311484,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-tecnologia/1792468135001-software-del-guayas-sintetico/activos/2026-11/reporte-asset-check.md",
+      "estado-tecnologia/1792468135001-software-del-guayas-sintetico/activos/2026-11/resultados.json",
+      "estado-tecnologia/1792468135001-software-del-guayas-sintetico/corridas/2026-11-25-asset-check-1.md",
+      "estado-tecnologia/1792468135001-software-del-guayas-sintetico/corridas/salida-asset-check.md"
+    ],
+    "modificados": [
+      "estado-tecnologia/1792468135001-software-del-guayas-sintetico/corridas.json"
+    ],
+    "borrados": []
+  }
+}

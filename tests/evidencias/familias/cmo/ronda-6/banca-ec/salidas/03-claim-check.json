@@ -1,0 +1,28 @@
+{
+  "n": 3,
+  "agente": "lucia",
+  "comando": "claim-check",
+  "argumento": "",
+  "inicio": "2026-11-28T16:43:19",
+  "estado": "success",
+  "error": false,
+  "segundos": 31,
+  "turnos": 10,
+  "tokens": 511742,
+  "tokens_salida": 3760,
+  "costo_usd": 0.1808194,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-mercadeo/1790246813001-banco-de-la-sierra-sintetico/corridas/2026-11-25-claim-check-1.md",
+      "estado-mercadeo/1790246813001-banco-de-la-sierra-sintetico/corridas/salida-claim-check.md",
+      "estado-mercadeo/1790246813001-banco-de-la-sierra-sintetico/piezas/2026-11/reporte-claim-check.md",
+      "estado-mercadeo/1790246813001-banco-de-la-sierra-sintetico/piezas/2026-11/resultados.json"
+    ],
+    "modificados": [
+      "estado-mercadeo/1790246813001-banco-de-la-sierra-sintetico/corridas.json"
+    ],
+    "borrados": []
+  }
+}

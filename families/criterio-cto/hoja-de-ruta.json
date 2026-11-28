@@ -151,6 +151,44 @@
   },
   {
    "incremento": 5,
+   "version": "0.5.0",
+   "estado": "en curso",
+   "industrias": [],
+   "paises": [
+    {
+     "codigo": "PE",
+     "nombre": {
+      "es": "Perú",
+      "en": "Peru"
+     }
+    },
+    {
+     "codigo": "EC",
+     "nombre": {
+      "es": "Ecuador",
+      "en": "Ecuador"
+     }
+    }
+   ],
+   "es": {
+    "titulo": "Perú y Ecuador",
+    "entra": [
+     "Una entidad del retail en Perú, con todas las señales sembradas, corrida por Fausto y Domingo",
+     "Una entidad de la tecnología en Ecuador, con todas las señales sembradas, corrida por Fausto y Domingo"
+    ],
+    "prueba": "La ronda 4 en Perú y Ecuador: 48 de 48 señales y 122 de 122 datos"
+   },
+   "en": {
+    "titulo": "Peru and Ecuador",
+    "entra": [
+     "A retail entity in Peru, with every signal seeded, run by Fausto and Domingo",
+     "A technology entity in Ecuador, with every signal seeded, run by Fausto and Domingo"
+    ],
+    "prueba": "Round 4 in Peru and Ecuador: 48 of 48 signals and 122 of 122 data items"
+   }
+  },
+  {
+   "incremento": 6,
    "version": null,
    "estado": "siguiente",
    "industrias": [],

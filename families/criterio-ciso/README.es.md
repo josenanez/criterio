@@ -287,6 +287,7 @@ La familia crece por incrementos. Cada uno es una versión con su prueba complet
 | Incremento 8 | Siguiente | **Qualys y Rapid7, cuando tengan su fuente**<br>· El formato de exportación de Qualys y de Rapid7, cada uno desde una fuente verificada de lo que exporta | Su material y su ronda |
 | 1.5.0 | Liberada | **Brasil**<br>· La matriz de notificaciones con plazos en días hábiles: la ANPD y los titulares en tres días úteis, desde su fuente verificada (F-10, Resolução CD/ANPD nº 15/2024, arts. 6º y 9º)<br>· El Banco Central do Brasil como destinatario, con la comunicación tempestiva de la Resolução CMN nº 4.893/2021 (F-11, art. 20, III) en las horas que fija la política de la entidad<br>· Una entidad financiera de prueba de Brasil, con una notificación tardía a la ANPD sembrada: el motor levanta cada señal, ninguna de más | La ronda 4 con Alexis, Guillermo y Amparo sobre la entidad de Brasil: 26 de 26 señales, ninguna de más, y 8 de 8 datos |
 | 1.6.0 | Liberada | **Ecuador**<br>· Una entidad de la banca en Ecuador, con todas las señales sembradas, corrida por Alexis, Guillermo y Amparo | La ronda 5 en Ecuador: 25 de 25 señales y 8 de 8 datos |
+| 1.7.0 | En curso | **Panamá**<br>· Una entidad de la banca en Panamá, con todas las señales sembradas, corrida por Alexis, Guillermo y Amparo | La ronda 6 en Panamá: 25 de 25 señales y 8 de 8 datos |
 
 <!-- /hoja de ruta -->
 
@@ -316,9 +317,9 @@ material, con una clave que no ven: 148 señales y 80 datos, con un piso del 97,
 <!-- ciso:estado · generado por scripts/familias.py; no se edita a mano -->
 | Agente | Se instala | Su prueba |
 |---|---|---|
-| **Alexis** · El gobierno y los controles | `criterio-security` · 10 comandos, 3 skills | El motor, probado; una primera ronda con el agente; la completa, pendiente · [resultados](../../tests/criterio-security/RESULTADOS.md) |
-| **Guillermo** · Las vulnerabilidades | `criterio-vulnerability` · 8 comandos, 3 skills | El motor, probado; una primera ronda con el agente; la completa, pendiente · [resultados](../../tests/criterio-vulnerability/RESULTADOS.md) |
-| **Amparo** · La respuesta y la recuperación | `criterio-resilience` · 8 comandos, 3 skills | El motor, probado; una primera ronda con el agente; la completa, pendiente · [resultados](../../tests/criterio-resilience/RESULTADOS.md) |
+| **Alexis** · El gobierno y los controles | `criterio-security` · 10 comandos, 3 skills | El motor, probado; con el agente, todas las entidades del material, hasta la ronda 6 · [resultados](../../tests/criterio-security/RESULTADOS.md) |
+| **Guillermo** · Las vulnerabilidades | `criterio-vulnerability` · 8 comandos, 3 skills | El motor, probado; con el agente, todas las entidades del material, hasta la ronda 6 · [resultados](../../tests/criterio-vulnerability/RESULTADOS.md) |
+| **Amparo** · La respuesta y la recuperación | `criterio-resilience` · 8 comandos, 3 skills | El motor, probado; con la agente, todas las entidades del material, hasta la ronda 6 · [resultados](../../tests/criterio-resilience/RESULTADOS.md) |
 | **Rostrum** · el portal | `criterio-server` · 3 comandos, para todas las familias | — |
 
 Las pruebas usan material sintético construido sobre información real de empresas, anonimizada antes de procesarse: ningún nombre, identificación, cifra ni dato personal que permita reconocer a una empresa o a una persona se conserva ni se publica. Lo que se publica de cada prueba son sus resultados, sin datos.

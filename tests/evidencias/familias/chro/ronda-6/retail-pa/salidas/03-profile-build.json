@@ -1,0 +1,27 @@
+{
+  "n": 3,
+  "agente": "norma",
+  "comando": "profile-build",
+  "argumento": "",
+  "inicio": "2026-11-28T16:29:47",
+  "estado": "success",
+  "error": false,
+  "segundos": 83,
+  "turnos": 13,
+  "tokens": 798039,
+  "tokens_salida": 7029,
+  "costo_usd": 0.623938,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-talento/15565432122012-almacenes-del-istmo-sinteticos/corridas/2026-11-16-profile-build-1.md",
+      "estado-talento/15565432122012-almacenes-del-istmo-sinteticos/corridas/salida-profile-build.md",
+      "estado-talento/15565432122012-almacenes-del-istmo-sinteticos/perfiles/borradores/43-5081.00-2026-11-16.md"
+    ],
+    "modificados": [
+      "estado-talento/15565432122012-almacenes-del-istmo-sinteticos/corridas.json"
+    ],
+    "borrados": []
+  }
+}

@@ -276,6 +276,35 @@
     ],
     "prueba": "Round 5 in Ecuador: 25 of 25 signals and 8 of 8 data items"
    }
+  },
+  {
+   "incremento": 11,
+   "version": "1.7.0",
+   "estado": "en curso",
+   "industrias": [],
+   "paises": [
+    {
+     "codigo": "PA",
+     "nombre": {
+      "es": "Panamá",
+      "en": "Panama"
+     }
+    }
+   ],
+   "es": {
+    "titulo": "Panamá",
+    "entra": [
+     "Una entidad de la banca en Panamá, con todas las señales sembradas, corrida por Alexis, Guillermo y Amparo"
+    ],
+    "prueba": "La ronda 6 en Panamá: 25 de 25 señales y 8 de 8 datos"
+   },
+   "en": {
+    "titulo": "Panama",
+    "entra": [
+     "A banking entity in Panama, with every signal seeded, run by Alexis, Guillermo and Amparo"
+    ],
+    "prueba": "Round 6 in Panama: 25 of 25 signals and 8 of 8 data items"
+   }
   }
  ]
 }

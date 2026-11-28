@@ -227,6 +227,35 @@
   },
   {
    "incremento": 7,
+   "version": "1.4.0",
+   "estado": "en curso",
+   "industrias": [],
+   "paises": [
+    {
+     "codigo": "EC",
+     "nombre": {
+      "es": "Ecuador",
+      "en": "Ecuador"
+     }
+    }
+   ],
+   "es": {
+    "titulo": "Ecuador",
+    "entra": [
+     "Una entidad de la banca en Ecuador, con todas las señales sembradas, corrida por Lucía y Próspero"
+    ],
+    "prueba": "La ronda 6 en Ecuador: 22 de 22 señales y 76 de 76 datos"
+   },
+   "en": {
+    "titulo": "Ecuador",
+    "entra": [
+     "A banking entity in Ecuador, with every signal seeded, run by Lucía and Próspero"
+    ],
+    "prueba": "Round 6 in Ecuador: 22 of 22 signals and 76 of 76 data items"
+   }
+  },
+  {
+   "incremento": 8,
    "version": null,
    "estado": "siguiente",
    "industrias": [],

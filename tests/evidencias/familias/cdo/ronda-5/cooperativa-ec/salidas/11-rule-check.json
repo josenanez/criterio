@@ -1,0 +1,28 @@
+{
+  "n": 11,
+  "agente": "ariadna",
+  "comando": "rule-check",
+  "argumento": "",
+  "inicio": "2026-11-28T16:24:50",
+  "estado": "success",
+  "error": false,
+  "segundos": 34,
+  "turnos": 9,
+  "tokens": 468054,
+  "tokens_salida": 4558,
+  "costo_usd": 0.19065329999999997,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-datos/1790765432001-cooperativa-de-ahorro-tungurahua-sintetica/calidad/2026-11/reporte-rule-check.md",
+      "estado-datos/1790765432001-cooperativa-de-ahorro-tungurahua-sintetica/corridas/2026-11-25-rule-check-1.md",
+      "estado-datos/1790765432001-cooperativa-de-ahorro-tungurahua-sintetica/corridas/salida-rule-check.md"
+    ],
+    "modificados": [
+      ".criterio/rastro-errores.log",
+      "estado-datos/1790765432001-cooperativa-de-ahorro-tungurahua-sintetica/corridas.json"
+    ],
+    "borrados": []
+  }
+}

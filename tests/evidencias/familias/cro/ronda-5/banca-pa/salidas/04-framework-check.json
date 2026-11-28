@@ -1,0 +1,27 @@
+{
+  "n": 4,
+  "agente": "severo",
+  "comando": "framework-check",
+  "argumento": "",
+  "inicio": "2026-11-28T16:08:15",
+  "estado": "success",
+  "error": false,
+  "segundos": 31,
+  "turnos": 9,
+  "tokens": 461887,
+  "tokens_salida": 3398,
+  "costo_usd": 0.15672819999999998,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-riesgos/155676543-2-2014-banco-bahia-de-panama-sintetico/apetito/2026-11/reporte-framework-check.md",
+      "estado-riesgos/155676543-2-2014-banco-bahia-de-panama-sintetico/corridas/2026-11-25-framework-check-1.md",
+      "estado-riesgos/155676543-2-2014-banco-bahia-de-panama-sintetico/corridas/salida-framework-check.md"
+    ],
+    "modificados": [
+      "estado-riesgos/155676543-2-2014-banco-bahia-de-panama-sintetico/corridas.json"
+    ],
+    "borrados": []
+  }
+}

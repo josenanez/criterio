@@ -1,0 +1,28 @@
+{
+  "n": 2,
+  "agente": "custodia",
+  "comando": "governance-scan",
+  "argumento": "",
+  "inicio": "2026-11-28T16:17:28",
+  "estado": "success",
+  "error": false,
+  "segundos": 67,
+  "turnos": 14,
+  "tokens": 600622,
+  "tokens_salida": 5121,
+  "costo_usd": 0.45634460000000004,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-datos/1790765432001-cooperativa-de-ahorro-tungurahua-sintetica/corridas/2026-11-25-governance-scan-1.md",
+      "estado-datos/1790765432001-cooperativa-de-ahorro-tungurahua-sintetica/corridas/salida-governance-scan.md",
+      "estado-datos/1790765432001-cooperativa-de-ahorro-tungurahua-sintetica/gobierno/2026-11/reporte-governance-scan.md",
+      "estado-datos/1790765432001-cooperativa-de-ahorro-tungurahua-sintetica/indice.json"
+    ],
+    "modificados": [
+      "estado-datos/1790765432001-cooperativa-de-ahorro-tungurahua-sintetica/corridas.json"
+    ],
+    "borrados": []
+  }
+}

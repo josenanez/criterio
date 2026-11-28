@@ -1,14 +1,14 @@
 # Análisis estadístico de las pruebas · familia CMO
 
-Generado por `scripts/analisis_familias.py` desde `tests/evidencias/familias/cmo/` · ronda más reciente: 5 · [English](ANALISIS.md)
+Generado por `scripts/analisis_familias.py` desde `tests/evidencias/familias/cmo/` · ronda más reciente: 6 · [English](ANALISIS.md)
 
 No se edita a mano: cada cifra sale de la evidencia y el análisis se regenera con cada ronda.
 
 ## En una mirada
 
-La ronda más reciente, la 5, parcial, sobre 1 de las 9 entidades del material: 22 de 22 señales sembradas encontradas (margen del 95 %: 85,1–100 %) y 0 de más; 76 de 76 datos extraídos bien (100 %, margen del 95 %: 95,1–100 %); y 0 de 0 entidades de control sin ninguna señal.
+La ronda más reciente, la 6, parcial, sobre 1 de las 9 entidades del material: 22 de 22 señales sembradas encontradas (margen del 95 %: 85,1–100 %) y 0 de más; 76 de 76 datos extraídos bien (100 %, margen del 95 %: 95,1–100 %); y 0 de 0 entidades de control sin ninguna señal.
 
-Sumando las rondas 1–5, 176 de 176 señales encontradas, 0 de más y 633 de 633 datos bien. Las rondas repiten el mismo material: no son muestras independientes, y el margen se calcula sobre los casos de cada una.
+Sumando las rondas 1–6, 198 de 198 señales encontradas, 0 de más y 709 de 709 datos bien. Las rondas repiten el mismo material: no son muestras independientes, y el margen se calcula sobre los casos de cada una.
 
 ## Qué se probó y cómo
 
@@ -18,20 +18,20 @@ Cobertura: de las señales sembradas, cuántas encontró. Precisión: de las que
 
 |   |   |
 |---|---|
-| Rondas | 5; la más reciente, la 5, es parcial |
-| Material | Retail · Brasil |
+| Rondas | 6; la más reciente, la 6, es parcial |
+| Material | Banca · Ecuador |
 | Entidades de control |  |
-| Corridas de una entidad | 13 |
-| Señales sembradas | 176 |
-| Datos calificados | 633 |
+| Corridas de una entidad | 14 |
+| Señales sembradas | 198 |
+| Datos calificados | 709 |
 
-## Resultados acumulados · rondas 1–5
+## Resultados acumulados · rondas 1–6
 
 | Métrica | Casos | Resultado | Margen del 95 % |
 |---|---|---|---|
-| Señales · cobertura | 176 de 176 | 100 % | 97,8–100 % |
-| Señales · precisión | 176 de 176 | 100 % | 97,8–100 % |
-| Extracción · datos correctos | 633 de 633 | 100 % | 99,3–100 % |
+| Señales · cobertura | 198 de 198 | 100 % | 98–100 % |
+| Señales · precisión | 198 de 198 | 100 % | 98–100 % |
+| Extracción · datos correctos | 709 de 709 | 100 % | 99,4–100 % |
 | Control · sin ninguna señal | 4 de 4 | 100 % | 51–100 % |
 
 ## Evolución por ronda
@@ -47,8 +47,9 @@ Una ronda que no corre todas las entidades es parcial: la primera, pequeña, ant
 | 3 | 1 | 100 % | 100 % | 100 % | 0 de 0 | 6,3 M | 0 |
 | 4 | 1 | 100 % | 100 % | 100 % | 0 de 0 | 6,6 M | 0 |
 | 5 | 1 | 100 % | 100 % | 100 % | 0 de 0 | 7,2 M | 0 |
+| 6 | 1 | 100 % | 100 % | 100 % | 0 de 0 | 7 M | 0 |
 
-## La ronda más reciente · ronda 5
+## La ronda más reciente · ronda 6
 
 | Métrica | Casos | Resultado | Margen del 95 % |
 |---|---|---|---|
@@ -57,13 +58,13 @@ Una ronda que no corre todas las entidades es parcial: la primera, pequeña, ant
 | Extracción · datos correctos | 76 de 76 | 100 % | 95,1–100 % |
 | Control · sin ninguna señal | 0 de 0 | — | — |
 
-## Por industria y país · ronda 5
+## Por industria y país · ronda 6
 
 | Material | Agentes | Señales | De más | Extracción | Tokens |
 |---|---|---|---|---|---|
-| Retail · Brasil | Lucía, Próspero | 22 de 22 | 0 | 76 de 76 | 7,2 M |
+| Banca · Ecuador | Lucía, Próspero | 22 de 22 | 0 | 76 de 76 | 7 M |
 
-## Lo que falló, uno por uno · rondas 1–5
+## Lo que falló, uno por uno · rondas 1–6
 
 Ninguna falla.
 
@@ -87,7 +88,7 @@ Ninguna falla.
 
 ## Consumo y próximo paso
 
-Las 5 rondas usaron 94,6 millones de tokens: 87,6 millones en las corridas calificadas y 7 en las que se repitieron después de corregir un defecto. En promedio, 6,7 millones por entidad.
+Las 6 rondas usaron 101,6 millones de tokens: 94,6 millones en las corridas calificadas y 7 en las que se repitieron después de corregir un defecto. En promedio, 6,8 millones por entidad.
 
 El material es sintético. Si una versión es estable o de laboratorio lo dice esta evidencia, no su número: estable, con el piso del margen del 95 % en 95 % o más en señales y en datos sobre la corrida más reciente de cada entidad, y ninguna señal en los controles (decisión 0020).
 

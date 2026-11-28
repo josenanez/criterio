@@ -1,0 +1,28 @@
+{
+  "n": 5,
+  "agente": "lucia",
+  "comando": "approval-check",
+  "argumento": "",
+  "inicio": "2026-11-28T16:44:12",
+  "estado": "success",
+  "error": false,
+  "segundos": 29,
+  "turnos": 9,
+  "tokens": 460231,
+  "tokens_salida": 3447,
+  "costo_usd": 0.16846689999999998,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      ".criterio/rastro-errores.log",
+      "estado-mercadeo/1790246813001-banco-de-la-sierra-sintetico/corridas/2026-11-25-approval-check-1.md",
+      "estado-mercadeo/1790246813001-banco-de-la-sierra-sintetico/corridas/salida-approval-check.md",
+      "estado-mercadeo/1790246813001-banco-de-la-sierra-sintetico/piezas/2026-11/reporte-approval-check.md"
+    ],
+    "modificados": [
+      "estado-mercadeo/1790246813001-banco-de-la-sierra-sintetico/corridas.json"
+    ],
+    "borrados": []
+  }
+}

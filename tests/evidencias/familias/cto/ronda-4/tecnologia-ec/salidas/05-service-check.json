@@ -1,0 +1,28 @@
+{
+  "n": 5,
+  "agente": "fausto",
+  "comando": "service-check",
+  "argumento": "",
+  "inicio": "2026-11-28T15:17:27",
+  "estado": "success",
+  "error": false,
+  "segundos": 21,
+  "turnos": 8,
+  "tokens": 399526,
+  "tokens_salida": 1938,
+  "costo_usd": 0.1254887,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-tecnologia/1792468135001-software-del-guayas-sintetico/cambios/2026-11/reporte-service-check.md",
+      "estado-tecnologia/1792468135001-software-del-guayas-sintetico/corridas/2026-11-25-service-check-1.md",
+      "estado-tecnologia/1792468135001-software-del-guayas-sintetico/corridas/salida-service-check.md"
+    ],
+    "modificados": [
+      ".criterio/rastro-errores.log",
+      "estado-tecnologia/1792468135001-software-del-guayas-sintetico/corridas.json"
+    ],
+    "borrados": []
+  }
+}

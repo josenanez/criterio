@@ -1,0 +1,27 @@
+{
+  "n": 5,
+  "agente": "norma",
+  "comando": "profile-language",
+  "argumento": "",
+  "inicio": "2026-11-28T16:31:33",
+  "estado": "success",
+  "error": false,
+  "segundos": 25,
+  "turnos": 8,
+  "tokens": 354426,
+  "tokens_salida": 2902,
+  "costo_usd": 0.1492619,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-talento/15565432122012-almacenes-del-istmo-sinteticos/corridas/2026-11-16-profile-language-1.md",
+      "estado-talento/15565432122012-almacenes-del-istmo-sinteticos/corridas/salida-profile-language.md",
+      "estado-talento/15565432122012-almacenes-del-istmo-sinteticos/perfiles/2026-11/reporte-profile-language.md"
+    ],
+    "modificados": [
+      "estado-talento/15565432122012-almacenes-del-istmo-sinteticos/corridas.json"
+    ],
+    "borrados": []
+  }
+}

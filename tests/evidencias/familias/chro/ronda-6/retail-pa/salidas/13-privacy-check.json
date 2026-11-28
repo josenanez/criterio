@@ -1,0 +1,28 @@
+{
+  "n": 13,
+  "agente": "candido",
+  "comando": "privacy-check",
+  "argumento": "",
+  "inicio": "2026-11-28T16:38:15",
+  "estado": "success",
+  "error": false,
+  "segundos": 20,
+  "turnos": 7,
+  "tokens": 353948,
+  "tokens_salida": 2144,
+  "costo_usd": 0.141784,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-talento/15565432122012-almacenes-del-istmo-sinteticos/corridas/2026-11-16-privacy-check-1.md",
+      "estado-talento/15565432122012-almacenes-del-istmo-sinteticos/corridas/salida-privacy-check.md",
+      "estado-talento/15565432122012-almacenes-del-istmo-sinteticos/seleccion/2026-11/reporte-privacy-check.md"
+    ],
+    "modificados": [
+      ".criterio/rastro-errores.log",
+      "estado-talento/15565432122012-almacenes-del-istmo-sinteticos/corridas.json"
+    ],
+    "borrados": []
+  }
+}

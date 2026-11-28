@@ -1,0 +1,29 @@
+{
+  "n": 3,
+  "agente": "severo",
+  "comando": "limit-check",
+  "argumento": "",
+  "inicio": "2026-11-28T15:57:27",
+  "estado": "success",
+  "error": false,
+  "segundos": 37,
+  "turnos": 8,
+  "tokens": 420789,
+  "tokens_salida": 5616,
+  "costo_usd": 0.20479000000000003,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-riesgos/96845678-0-aseguradora-de-los-andes-sintetica/apetito/2026-11/reporte-limit-check.md",
+      "estado-riesgos/96845678-0-aseguradora-de-los-andes-sintetica/apetito/2026-11/resultados.json",
+      "estado-riesgos/96845678-0-aseguradora-de-los-andes-sintetica/corridas/2026-11-25-limit-check-1.md",
+      "estado-riesgos/96845678-0-aseguradora-de-los-andes-sintetica/corridas/salida-limit-check.md"
+    ],
+    "modificados": [
+      ".criterio/rastro-errores.log",
+      "estado-riesgos/96845678-0-aseguradora-de-los-andes-sintetica/corridas.json"
+    ],
+    "borrados": []
+  }
+}

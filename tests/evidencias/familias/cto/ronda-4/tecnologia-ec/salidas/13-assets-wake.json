@@ -1,0 +1,28 @@
+{
+  "n": 13,
+  "agente": "domingo",
+  "comando": "assets-wake",
+  "argumento": "",
+  "inicio": "2026-11-28T15:22:53",
+  "estado": "success",
+  "error": false,
+  "segundos": 73,
+  "turnos": 18,
+  "tokens": 690514,
+  "tokens_salida": 5517,
+  "costo_usd": 0.4800574000000001,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-tecnologia/1792468135001-software-del-guayas-sintetico/corridas/2026-11-25-assets-scan-2.md",
+      "estado-tecnologia/1792468135001-software-del-guayas-sintetico/corridas/2026-11-25-assets-wake-1.md",
+      "estado-tecnologia/1792468135001-software-del-guayas-sintetico/corridas/salida-assets-wake.md"
+    ],
+    "modificados": [
+      "estado-tecnologia/1792468135001-software-del-guayas-sintetico/corridas.json",
+      "estado-tecnologia/1792468135001-software-del-guayas-sintetico/corridas/salida-assets-scan.md"
+    ],
+    "borrados": []
+  }
+}

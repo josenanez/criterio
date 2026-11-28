@@ -1,0 +1,28 @@
+{
+  "n": 12,
+  "agente": "casandra",
+  "comando": "events-wake",
+  "argumento": "",
+  "inicio": "2026-11-28T16:03:37",
+  "estado": "success",
+  "error": false,
+  "segundos": 73,
+  "turnos": 15,
+  "tokens": 719454,
+  "tokens_salida": 5559,
+  "costo_usd": 0.4926517999999999,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-riesgos/96845678-0-aseguradora-de-los-andes-sintetica/corridas/2026-11-25-events-scan-2.md",
+      "estado-riesgos/96845678-0-aseguradora-de-los-andes-sintetica/corridas/2026-11-25-events-wake-1.md",
+      "estado-riesgos/96845678-0-aseguradora-de-los-andes-sintetica/corridas/salida-events-wake.md"
+    ],
+    "modificados": [
+      "estado-riesgos/96845678-0-aseguradora-de-los-andes-sintetica/corridas.json",
+      "estado-riesgos/96845678-0-aseguradora-de-los-andes-sintetica/corridas/salida-events-scan.md"
+    ],
+    "borrados": []
+  }
+}

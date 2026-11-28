@@ -1,0 +1,29 @@
+{
+  "n": 15,
+  "agente": "candido",
+  "comando": "talent-wake",
+  "argumento": "",
+  "inicio": "2026-11-28T16:38:56",
+  "estado": "success",
+  "error": false,
+  "segundos": 58,
+  "turnos": 8,
+  "tokens": 433127,
+  "tokens_salida": 4959,
+  "costo_usd": 0.4013399999999999,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-talento/15565432122012-almacenes-del-istmo-sinteticos/corridas/2026-11-16-talent-scan-2.md",
+      "estado-talento/15565432122012-almacenes-del-istmo-sinteticos/corridas/2026-11-16-talent-wake-1.md",
+      "estado-talento/15565432122012-almacenes-del-istmo-sinteticos/corridas/salida-talent-wake.md"
+    ],
+    "modificados": [
+      ".criterio/rastro-errores.log",
+      "estado-talento/15565432122012-almacenes-del-istmo-sinteticos/corridas.json",
+      "estado-talento/15565432122012-almacenes-del-istmo-sinteticos/corridas/salida-talent-scan.md"
+    ],
+    "borrados": []
+  }
+}

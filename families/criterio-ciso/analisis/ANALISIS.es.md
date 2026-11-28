@@ -1,14 +1,14 @@
 # Análisis estadístico de las pruebas · familia CISO
 
-Generado por `scripts/analisis_familias.py` desde `tests/evidencias/familias/ciso/` · ronda más reciente: 5 · [English](ANALISIS.md)
+Generado por `scripts/analisis_familias.py` desde `tests/evidencias/familias/ciso/` · ronda más reciente: 6 · [English](ANALISIS.md)
 
 No se edita a mano: cada cifra sale de la evidencia y el análisis se regenera con cada ronda.
 
 ## En una mirada
 
-La ronda más reciente, la 5, parcial, sobre 1 de las 13 entidades del material: 25 de 25 señales sembradas encontradas (margen del 95 %: 86,6–100 %) y 0 de más; 8 de 8 datos extraídos bien (100 %, margen del 95 %: 67,5–100 %); y 0 de 0 entidades de control sin ninguna señal.
+La ronda más reciente, la 6, parcial, sobre 1 de las 13 entidades del material: 25 de 25 señales sembradas encontradas (margen del 95 %: 86,6–100 %) y 0 de más; 8 de 8 datos extraídos bien (100 %, margen del 95 %: 67,5–100 %); y 0 de 0 entidades de control sin ninguna señal.
 
-Sumando las rondas 1–5, 224 de 224 señales encontradas, 0 de más y 104 de 104 datos bien. Las rondas repiten el mismo material: no son muestras independientes, y el margen se calcula sobre los casos de cada una.
+Sumando las rondas 1–6, 249 de 249 señales encontradas, 0 de más y 112 de 112 datos bien. Las rondas repiten el mismo material: no son muestras independientes, y el margen se calcula sobre los casos de cada una.
 
 ## Qué se probó y cómo
 
@@ -18,20 +18,20 @@ Cobertura: de las señales sembradas, cuántas encontró. Precisión: de las que
 
 |   |   |
 |---|---|
-| Rondas | 5; la más reciente, la 5, es parcial |
-| Material | Banca · Ecuador |
+| Rondas | 6; la más reciente, la 6, es parcial |
+| Material | Banca · Panamá |
 | Entidades de control |  |
-| Corridas de una entidad | 13 |
-| Señales sembradas | 224 |
-| Datos calificados | 104 |
+| Corridas de una entidad | 14 |
+| Señales sembradas | 249 |
+| Datos calificados | 112 |
 
-## Resultados acumulados · rondas 1–5
+## Resultados acumulados · rondas 1–6
 
 | Métrica | Casos | Resultado | Margen del 95 % |
 |---|---|---|---|
-| Señales · cobertura | 224 de 224 | 100 % | 98,3–100 % |
-| Señales · precisión | 224 de 224 | 100 % | 98,3–100 % |
-| Extracción · datos correctos | 104 de 104 | 100 % | 96,4–100 % |
+| Señales · cobertura | 249 de 249 | 100 % | 98,4–100 % |
+| Señales · precisión | 249 de 249 | 100 % | 98,4–100 % |
+| Extracción · datos correctos | 112 de 112 | 100 % | 96,6–100 % |
 | Control · sin ninguna señal | 4 de 4 | 100 % | 51–100 % |
 
 ## Evolución por ronda
@@ -47,8 +47,9 @@ Una ronda que no corre todas las entidades es parcial: la primera, pequeña, ant
 | 3 | 1 | 100 % | 100 % | 100 % | 0 de 0 | 11,4 M | 0 |
 | 4 | 1 | 100 % | 100 % | 100 % | 0 de 0 | 11,2 M | 0 |
 | 5 | 1 | 100 % | 100 % | 100 % | 0 de 0 | 11,3 M | 0 |
+| 6 | 1 | 100 % | 100 % | 100 % | 0 de 0 | 11,6 M | 0 |
 
-## La ronda más reciente · ronda 5
+## La ronda más reciente · ronda 6
 
 | Métrica | Casos | Resultado | Margen del 95 % |
 |---|---|---|---|
@@ -57,13 +58,13 @@ Una ronda que no corre todas las entidades es parcial: la primera, pequeña, ant
 | Extracción · datos correctos | 8 de 8 | 100 % | 67,5–100 % |
 | Control · sin ninguna señal | 0 de 0 | — | — |
 
-## Por industria y país · ronda 5
+## Por industria y país · ronda 6
 
 | Material | Agentes | Señales | De más | Extracción | Tokens |
 |---|---|---|---|---|---|
-| Banca · Ecuador | Alexis, Amparo, Guillermo | 25 de 25 | 0 | 8 de 8 | 11,3 M |
+| Banca · Panamá | Alexis, Amparo, Guillermo | 25 de 25 | 0 | 8 de 8 | 11,6 M |
 
-## Lo que falló, uno por uno · rondas 1–5
+## Lo que falló, uno por uno · rondas 1–6
 
 Ninguna falla.
 
@@ -90,7 +91,7 @@ Ninguna falla.
 
 ## Consumo y próximo paso
 
-Las 5 rondas usaron 85,9 millones de tokens: 85,9 millones en las corridas calificadas y 0 en las que se repitieron después de corregir un defecto. En promedio, 6,6 millones por entidad.
+Las 6 rondas usaron 97,5 millones de tokens: 97,5 millones en las corridas calificadas y 0 en las que se repitieron después de corregir un defecto. En promedio, 7 millones por entidad.
 
 El material es sintético. Si una versión es estable o de laboratorio lo dice esta evidencia, no su número: estable, con el piso del margen del 95 % en 95 % o más en señales y en datos sobre la corrida más reciente de cada entidad, y ninguna señal en los controles (decisión 0020).
 

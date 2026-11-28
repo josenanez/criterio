@@ -1,0 +1,29 @@
+{
+  "n": 6,
+  "agente": "severo",
+  "comando": "appetite-wake",
+  "argumento": "",
+  "inicio": "2026-11-28T16:09:08",
+  "estado": "success",
+  "error": false,
+  "segundos": 81,
+  "turnos": 23,
+  "tokens": 892749,
+  "tokens_salida": 6197,
+  "costo_usd": 0.5659166000000001,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-riesgos/155676543-2-2014-banco-bahia-de-panama-sintetico/corridas/2026-11-25-appetite-scan-2.md",
+      "estado-riesgos/155676543-2-2014-banco-bahia-de-panama-sintetico/corridas/2026-11-25-appetite-wake-1.md",
+      "estado-riesgos/155676543-2-2014-banco-bahia-de-panama-sintetico/corridas/salida-appetite-wake.md"
+    ],
+    "modificados": [
+      ".criterio/rastro-errores.log",
+      "estado-riesgos/155676543-2-2014-banco-bahia-de-panama-sintetico/corridas.json",
+      "estado-riesgos/155676543-2-2014-banco-bahia-de-panama-sintetico/corridas/salida-appetite-scan.md"
+    ],
+    "borrados": []
+  }
+}

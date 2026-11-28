@@ -1,0 +1,27 @@
+{
+  "n": 16,
+  "agente": "amparo",
+  "comando": "resilience-scan",
+  "argumento": "",
+  "inicio": "2026-11-28T17:05:05",
+  "estado": "success",
+  "error": false,
+  "segundos": 77,
+  "turnos": 16,
+  "tokens": 716287,
+  "tokens_salida": 7851,
+  "costo_usd": 0.6172021999999999,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-seguridad/15566543222013-banco-del-canal-sintetico/corridas/2026-10-15-resilience-scan-1.md",
+      "estado-seguridad/15566543222013-banco-del-canal-sintetico/corridas/salida-resilience-scan.md",
+      "estado-seguridad/15566543222013-banco-del-canal-sintetico/resiliencia/2026-10/reporte-resilience-scan.md"
+    ],
+    "modificados": [
+      "estado-seguridad/15566543222013-banco-del-canal-sintetico/corridas.json"
+    ],
+    "borrados": []
+  }
+}

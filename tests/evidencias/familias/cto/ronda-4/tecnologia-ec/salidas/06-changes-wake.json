@@ -1,0 +1,29 @@
+{
+  "n": 6,
+  "agente": "fausto",
+  "comando": "changes-wake",
+  "argumento": "",
+  "inicio": "2026-11-28T15:17:48",
+  "estado": "success",
+  "error": false,
+  "segundos": 60,
+  "turnos": 12,
+  "tokens": 489458,
+  "tokens_salida": 5173,
+  "costo_usd": 0.3898394,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-tecnologia/1792468135001-software-del-guayas-sintetico/corridas/2026-11-25-changes-scan-2.md",
+      "estado-tecnologia/1792468135001-software-del-guayas-sintetico/corridas/2026-11-25-changes-wake-1.md",
+      "estado-tecnologia/1792468135001-software-del-guayas-sintetico/corridas/salida-changes-wake.md"
+    ],
+    "modificados": [
+      ".criterio/rastro-errores.log",
+      "estado-tecnologia/1792468135001-software-del-guayas-sintetico/corridas.json",
+      "estado-tecnologia/1792468135001-software-del-guayas-sintetico/corridas/salida-changes-scan.md"
+    ],
+    "borrados": []
+  }
+}

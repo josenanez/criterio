@@ -1,0 +1,40 @@
+{
+  "n": 7,
+  "agente": "prospero",
+  "comando": "campaigns-setup",
+  "argumento": "mercadeo/1790246813001-banco-de-la-sierra-sintetico",
+  "inicio": "2026-11-28T16:45:51",
+  "estado": "success",
+  "error": false,
+  "segundos": 97,
+  "turnos": 15,
+  "tokens": 727071,
+  "tokens_salida": 9703,
+  "costo_usd": 0.6340326000000001,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/campanas/1790246813001/config.json",
+      ".criterio/en-curso/<sesion>.json",
+      ".criterio/terminos/aceptacion-criterio-campaigns-1.3.0-2026-11-25.md",
+      ".criterio/terminos/aceptacion-criterio-campaigns-1.3.0-2026-11-25.pdf",
+      ".criterio/terminos/aceptacion-criterio-campaigns-1.3.0-2026-11-25.sha256",
+      "estado-mercadeo/1790246813001-banco-de-la-sierra-sintetico/cache/50-campanas/facturas_de_pauta.xlsx.md",
+      "estado-mercadeo/1790246813001-banco-de-la-sierra-sintetico/cache/50-campanas/informe_de_resultados_2026-10.pdf.md",
+      "estado-mercadeo/1790246813001-banco-de-la-sierra-sintetico/cache/50-campanas/plan_de_mercadeo.xlsx.md",
+      "estado-mercadeo/1790246813001-banco-de-la-sierra-sintetico/cache/50-campanas/resultados_plataforma.xlsx.md",
+      "estado-mercadeo/1790246813001-banco-de-la-sierra-sintetico/campanas/2026-10/ficha.json",
+      "estado-mercadeo/1790246813001-banco-de-la-sierra-sintetico/campanas/2026-10/reporte-budget-check.md",
+      "estado-mercadeo/1790246813001-banco-de-la-sierra-sintetico/campanas/2026-10/resultados.json",
+      "estado-mercadeo/1790246813001-banco-de-la-sierra-sintetico/corridas/2026-11-25-campaigns-setup-1.md",
+      "estado-mercadeo/1790246813001-banco-de-la-sierra-sintetico/corridas/salida-campaigns-setup.md"
+    ],
+    "modificados": [
+      ".criterio/rastro-errores.log",
+      ".criterio/terminos/aceptaciones.json",
+      "estado-mercadeo/1790246813001-banco-de-la-sierra-sintetico/cache/manifest.json",
+      "estado-mercadeo/1790246813001-banco-de-la-sierra-sintetico/corridas.json"
+    ],
+    "borrados": []
+  }
+}

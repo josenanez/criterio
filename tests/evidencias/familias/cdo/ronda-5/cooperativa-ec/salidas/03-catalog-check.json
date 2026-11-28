@@ -1,0 +1,27 @@
+{
+  "n": 3,
+  "agente": "custodia",
+  "comando": "catalog-check",
+  "argumento": "",
+  "inicio": "2026-11-28T16:18:36",
+  "estado": "success",
+  "error": false,
+  "segundos": 29,
+  "turnos": 7,
+  "tokens": 303457,
+  "tokens_salida": 4112,
+  "costo_usd": 0.1588702,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-datos/1790765432001-cooperativa-de-ahorro-tungurahua-sintetica/corridas/2026-11-25-catalog-check-1.md",
+      "estado-datos/1790765432001-cooperativa-de-ahorro-tungurahua-sintetica/corridas/salida-catalog-check.md"
+    ],
+    "modificados": [
+      ".criterio/rastro-errores.log",
+      "estado-datos/1790765432001-cooperativa-de-ahorro-tungurahua-sintetica/corridas.json"
+    ],
+    "borrados": []
+  }
+}

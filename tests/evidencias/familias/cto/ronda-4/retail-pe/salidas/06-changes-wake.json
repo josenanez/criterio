@@ -1,0 +1,29 @@
+{
+  "n": 6,
+  "agente": "fausto",
+  "comando": "changes-wake",
+  "argumento": "",
+  "inicio": "2026-11-28T15:07:09",
+  "estado": "success",
+  "error": false,
+  "segundos": 67,
+  "turnos": 16,
+  "tokens": 770704,
+  "tokens_salida": 5499,
+  "costo_usd": 0.5616648,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-tecnologia/20609876541-tiendas-del-rimac-sinteticas/corridas/2026-11-25-changes-scan-2.md",
+      "estado-tecnologia/20609876541-tiendas-del-rimac-sinteticas/corridas/2026-11-25-changes-wake-1.md",
+      "estado-tecnologia/20609876541-tiendas-del-rimac-sinteticas/corridas/salida-changes-wake.md"
+    ],
+    "modificados": [
+      ".criterio/rastro-errores.log",
+      "estado-tecnologia/20609876541-tiendas-del-rimac-sinteticas/corridas.json",
+      "estado-tecnologia/20609876541-tiendas-del-rimac-sinteticas/corridas/salida-changes-scan.md"
+    ],
+    "borrados": []
+  }
+}

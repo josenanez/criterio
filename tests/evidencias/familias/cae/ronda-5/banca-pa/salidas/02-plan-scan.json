@@ -1,0 +1,28 @@
+{
+  "n": 2,
+  "agente": "prudencia",
+  "comando": "plan-scan",
+  "argumento": "",
+  "inicio": "2026-11-28T15:41:26",
+  "estado": "success",
+  "error": false,
+  "segundos": 67,
+  "turnos": 14,
+  "tokens": 646589,
+  "tokens_salida": 4704,
+  "costo_usd": 0.41365579999999996,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-auditoria/155687654-2-2015-banco-interoceanico-sintetico/corridas/2026-11-24-plan-scan-1.md",
+      "estado-auditoria/155687654-2-2015-banco-interoceanico-sintetico/corridas/salida-plan-scan.md",
+      "estado-auditoria/155687654-2-2015-banco-interoceanico-sintetico/indice.json",
+      "estado-auditoria/155687654-2-2015-banco-interoceanico-sintetico/plan/2026-11/reporte-plan-scan.md"
+    ],
+    "modificados": [
+      "estado-auditoria/155687654-2-2015-banco-interoceanico-sintetico/corridas.json"
+    ],
+    "borrados": []
+  }
+}

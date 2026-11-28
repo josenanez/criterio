@@ -1,0 +1,29 @@
+{
+  "n": 10,
+  "agente": "casandra",
+  "comando": "event-check",
+  "argumento": "",
+  "inicio": "2026-11-28T16:13:50",
+  "estado": "success",
+  "error": false,
+  "segundos": 22,
+  "turnos": 9,
+  "tokens": 457477,
+  "tokens_salida": 2088,
+  "costo_usd": 0.1389502,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-riesgos/155676543-2-2014-banco-bahia-de-panama-sintetico/corridas/2026-11-25-event-check-1.md",
+      "estado-riesgos/155676543-2-2014-banco-bahia-de-panama-sintetico/corridas/salida-event-check.md",
+      "estado-riesgos/155676543-2-2014-banco-bahia-de-panama-sintetico/eventos/2026-11/reporte-event-check.md",
+      "estado-riesgos/155676543-2-2014-banco-bahia-de-panama-sintetico/eventos/2026-11/resultados.json"
+    ],
+    "modificados": [
+      ".criterio/rastro-errores.log",
+      "estado-riesgos/155676543-2-2014-banco-bahia-de-panama-sintetico/corridas.json"
+    ],
+    "borrados": []
+  }
+}

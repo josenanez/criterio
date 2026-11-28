@@ -1,0 +1,29 @@
+{
+  "n": 12,
+  "agente": "prospero",
+  "comando": "campaigns-wake",
+  "argumento": "",
+  "inicio": "2026-11-28T16:49:34",
+  "estado": "success",
+  "error": false,
+  "segundos": 69,
+  "turnos": 14,
+  "tokens": 692585,
+  "tokens_salida": 4821,
+  "costo_usd": 0.5069155999999999,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-mercadeo/1790246813001-banco-de-la-sierra-sintetico/corridas/2026-11-25-campaigns-scan-2.md",
+      "estado-mercadeo/1790246813001-banco-de-la-sierra-sintetico/corridas/2026-11-25-campaigns-wake-1.md",
+      "estado-mercadeo/1790246813001-banco-de-la-sierra-sintetico/corridas/salida-campaigns-wake.md"
+    ],
+    "modificados": [
+      ".criterio/rastro-errores.log",
+      "estado-mercadeo/1790246813001-banco-de-la-sierra-sintetico/corridas.json",
+      "estado-mercadeo/1790246813001-banco-de-la-sierra-sintetico/corridas/salida-campaigns-scan.md"
+    ],
+    "borrados": []
+  }
+}

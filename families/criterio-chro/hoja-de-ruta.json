@@ -162,6 +162,35 @@
   },
   {
    "incremento": 5,
+   "version": "1.2.0",
+   "estado": "en curso",
+   "industrias": [],
+   "paises": [
+    {
+     "codigo": "PA",
+     "nombre": {
+      "es": "Panamá",
+      "en": "Panama"
+     }
+    }
+   ],
+   "es": {
+    "titulo": "Panamá",
+    "entra": [
+     "Una entidad del retail en Panamá, con todas las señales sembradas, corrida por Norma y Cándido"
+    ],
+    "prueba": "La ronda 6 en Panamá: 22 de 22 señales y 305 de 305 datos"
+   },
+   "en": {
+    "titulo": "Panama",
+    "entra": [
+     "A retail entity in Panama, with every signal seeded, run by Norma and Cándido"
+    ],
+    "prueba": "Round 6 in Panama: 22 of 22 signals and 305 of 305 data items"
+   }
+  },
+  {
+   "incremento": 6,
    "version": null,
    "estado": "siguiente",
    "industrias": [],

@@ -1,0 +1,29 @@
+{
+  "n": 3,
+  "agente": "severo",
+  "comando": "limit-check",
+  "argumento": "",
+  "inicio": "2026-11-28T16:07:45",
+  "estado": "success",
+  "error": false,
+  "segundos": 29,
+  "turnos": 8,
+  "tokens": 418094,
+  "tokens_salida": 3606,
+  "costo_usd": 0.1576335,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-riesgos/155676543-2-2014-banco-bahia-de-panama-sintetico/apetito/2026-11/reporte-limit-check.md",
+      "estado-riesgos/155676543-2-2014-banco-bahia-de-panama-sintetico/apetito/2026-11/resultados.json",
+      "estado-riesgos/155676543-2-2014-banco-bahia-de-panama-sintetico/corridas/2026-11-25-limit-check-1.md",
+      "estado-riesgos/155676543-2-2014-banco-bahia-de-panama-sintetico/corridas/salida-limit-check.md"
+    ],
+    "modificados": [
+      ".criterio/rastro-errores.log",
+      "estado-riesgos/155676543-2-2014-banco-bahia-de-panama-sintetico/corridas.json"
+    ],
+    "borrados": []
+  }
+}

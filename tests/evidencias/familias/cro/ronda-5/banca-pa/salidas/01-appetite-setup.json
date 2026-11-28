@@ -1,0 +1,42 @@
+{
+  "n": 1,
+  "agente": "severo",
+  "comando": "appetite-setup",
+  "argumento": "riesgos/155676543-2-2014-banco-bahia-de-panama-sintetico",
+  "inicio": "2026-11-28T16:04:52",
+  "estado": "success",
+  "error": false,
+  "segundos": 95,
+  "turnos": 21,
+  "tokens": 766895,
+  "tokens_salida": 10956,
+  "costo_usd": 0.7141758,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/apetito/155676543-2-2014/config.json",
+      ".criterio/en-curso/<sesion>.json",
+      ".criterio/rastro-errores.log",
+      ".criterio/terminos/aceptacion-criterio-risk-appetite-1.2.0-2026-11-25.md",
+      ".criterio/terminos/aceptacion-criterio-risk-appetite-1.2.0-2026-11-25.pdf",
+      ".criterio/terminos/aceptacion-criterio-risk-appetite-1.2.0-2026-11-25.sha256",
+      ".criterio/terminos/aceptaciones.json",
+      "estado-riesgos/155676543-2-2014-banco-bahia-de-panama-sintetico/apetito/2026-10/ficha.json",
+      "estado-riesgos/155676543-2-2014-banco-bahia-de-panama-sintetico/apetito/2026-10/reporte-limit-check.md",
+      "estado-riesgos/155676543-2-2014-banco-bahia-de-panama-sintetico/apetito/2026-10/resultados.json",
+      "estado-riesgos/155676543-2-2014-banco-bahia-de-panama-sintetico/cache/00-marco/declaracion_de_apetito.pdf.md",
+      "estado-riesgos/155676543-2-2014-banco-bahia-de-panama-sintetico/cache/00-marco/indicadores_clave.xlsx.md",
+      "estado-riesgos/155676543-2-2014-banco-bahia-de-panama-sintetico/cache/00-marco/limites.xlsx.md",
+      "estado-riesgos/155676543-2-2014-banco-bahia-de-panama-sintetico/cache/00-marco/matriz_de_riesgos.xlsx.md",
+      "estado-riesgos/155676543-2-2014-banco-bahia-de-panama-sintetico/cache/00-marco/politica_de_riesgo_operacional.pdf.md",
+      "estado-riesgos/155676543-2-2014-banco-bahia-de-panama-sintetico/cache/40-actas/acta_comite_riesgos_2026-10.pdf.md",
+      "estado-riesgos/155676543-2-2014-banco-bahia-de-panama-sintetico/cache/manifest.json",
+      "estado-riesgos/155676543-2-2014-banco-bahia-de-panama-sintetico/corridas.json",
+      "estado-riesgos/155676543-2-2014-banco-bahia-de-panama-sintetico/corridas/2026-11-25-appetite-setup-1.md",
+      "estado-riesgos/155676543-2-2014-banco-bahia-de-panama-sintetico/corridas/salida-appetite-setup.md",
+      "riesgos/155676543-2-2014-banco-bahia-de-panama-sintetico/_CRITERIO_RIESGOS.txt"
+    ],
+    "modificados": [],
+    "borrados": []
+  }
+}

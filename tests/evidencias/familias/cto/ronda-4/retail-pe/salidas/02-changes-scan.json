@@ -1,0 +1,28 @@
+{
+  "n": 2,
+  "agente": "fausto",
+  "comando": "changes-scan",
+  "argumento": "",
+  "inicio": "2026-11-28T15:04:43",
+  "estado": "success",
+  "error": false,
+  "segundos": 64,
+  "turnos": 13,
+  "tokens": 670415,
+  "tokens_salida": 4732,
+  "costo_usd": 0.4715942000000001,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-tecnologia/20609876541-tiendas-del-rimac-sinteticas/cambios/2026-10/reporte-changes-scan.md",
+      "estado-tecnologia/20609876541-tiendas-del-rimac-sinteticas/corridas/2026-11-25-changes-scan-1.md",
+      "estado-tecnologia/20609876541-tiendas-del-rimac-sinteticas/corridas/salida-changes-scan.md",
+      "estado-tecnologia/20609876541-tiendas-del-rimac-sinteticas/indice.json"
+    ],
+    "modificados": [
+      "estado-tecnologia/20609876541-tiendas-del-rimac-sinteticas/corridas.json"
+    ],
+    "borrados": []
+  }
+}

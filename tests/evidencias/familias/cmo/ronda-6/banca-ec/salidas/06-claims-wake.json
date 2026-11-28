@@ -1,0 +1,29 @@
+{
+  "n": 6,
+  "agente": "lucia",
+  "comando": "claims-wake",
+  "argumento": "",
+  "inicio": "2026-11-28T16:44:41",
+  "estado": "success",
+  "error": false,
+  "segundos": 71,
+  "turnos": 16,
+  "tokens": 678277,
+  "tokens_salida": 5264,
+  "costo_usd": 0.48324,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-mercadeo/1790246813001-banco-de-la-sierra-sintetico/corridas/2026-11-25-claims-scan-2.md",
+      "estado-mercadeo/1790246813001-banco-de-la-sierra-sintetico/corridas/2026-11-25-claims-wake-1.md",
+      "estado-mercadeo/1790246813001-banco-de-la-sierra-sintetico/corridas/salida-claims-wake.md"
+    ],
+    "modificados": [
+      ".criterio/rastro-errores.log",
+      "estado-mercadeo/1790246813001-banco-de-la-sierra-sintetico/corridas.json",
+      "estado-mercadeo/1790246813001-banco-de-la-sierra-sintetico/corridas/salida-claims-scan.md"
+    ],
+    "borrados": []
+  }
+}

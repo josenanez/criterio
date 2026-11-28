@@ -1,0 +1,29 @@
+{
+  "n": 3,
+  "agente": "fausto",
+  "comando": "change-check",
+  "argumento": "",
+  "inicio": "2026-11-28T15:05:47",
+  "estado": "success",
+  "error": false,
+  "segundos": 29,
+  "turnos": 8,
+  "tokens": 411499,
+  "tokens_salida": 3380,
+  "costo_usd": 0.28383440000000004,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      ".criterio/rastro-errores.log",
+      "estado-tecnologia/20609876541-tiendas-del-rimac-sinteticas/cambios/2026-11/reporte-change-check.md",
+      "estado-tecnologia/20609876541-tiendas-del-rimac-sinteticas/cambios/2026-11/resultados.json",
+      "estado-tecnologia/20609876541-tiendas-del-rimac-sinteticas/corridas/2026-11-25-change-check-1.md",
+      "estado-tecnologia/20609876541-tiendas-del-rimac-sinteticas/corridas/salida-change-check.md"
+    ],
+    "modificados": [
+      "estado-tecnologia/20609876541-tiendas-del-rimac-sinteticas/corridas.json"
+    ],
+    "borrados": []
+  }
+}

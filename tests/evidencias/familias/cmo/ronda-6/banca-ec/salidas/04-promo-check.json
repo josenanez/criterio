@@ -1,0 +1,27 @@
+{
+  "n": 4,
+  "agente": "lucia",
+  "comando": "promo-check",
+  "argumento": "",
+  "inicio": "2026-11-28T16:43:50",
+  "estado": "success",
+  "error": false,
+  "segundos": 22,
+  "turnos": 9,
+  "tokens": 457917,
+  "tokens_salida": 2323,
+  "costo_usd": 0.15705719999999998,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-mercadeo/1790246813001-banco-de-la-sierra-sintetico/corridas/2026-11-25-promo-check-1.md",
+      "estado-mercadeo/1790246813001-banco-de-la-sierra-sintetico/corridas/salida-promo-check.md",
+      "estado-mercadeo/1790246813001-banco-de-la-sierra-sintetico/piezas/2026-10/reporte-promo-check.md"
+    ],
+    "modificados": [
+      "estado-mercadeo/1790246813001-banco-de-la-sierra-sintetico/corridas.json"
+    ],
+    "borrados": []
+  }
+}

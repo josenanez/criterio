@@ -1,0 +1,27 @@
+{
+  "n": 19,
+  "agente": "amparo",
+  "comando": "continuity-tests",
+  "argumento": "",
+  "inicio": "2026-11-28T17:07:31",
+  "estado": "success",
+  "error": false,
+  "segundos": 25,
+  "turnos": 8,
+  "tokens": 405252,
+  "tokens_salida": 2640,
+  "costo_usd": 0.15013210000000002,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-seguridad/15566543222013-banco-del-canal-sintetico/corridas/2026-10-15-continuity-tests-1.md",
+      "estado-seguridad/15566543222013-banco-del-canal-sintetico/corridas/salida-continuity-tests.md",
+      "estado-seguridad/15566543222013-banco-del-canal-sintetico/resiliencia/2026-10/reporte-continuity-tests.md"
+    ],
+    "modificados": [
+      "estado-seguridad/15566543222013-banco-del-canal-sintetico/corridas.json"
+    ],
+    "borrados": []
+  }
+}

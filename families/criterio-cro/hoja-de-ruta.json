@@ -198,6 +198,44 @@
   },
   {
    "incremento": 6,
+   "version": "1.3.0",
+   "estado": "en curso",
+   "industrias": [],
+   "paises": [
+    {
+     "codigo": "CL",
+     "nombre": {
+      "es": "Chile",
+      "en": "Chile"
+     }
+    },
+    {
+     "codigo": "PA",
+     "nombre": {
+      "es": "Panamá",
+      "en": "Panama"
+     }
+    }
+   ],
+   "es": {
+    "titulo": "Chile y Panamá",
+    "entra": [
+     "Una entidad de los seguros en Chile, con todas las señales sembradas, corrida por Severo y Casandra",
+     "Una entidad de la banca en Panamá, con todas las señales sembradas, corrida por Severo y Casandra"
+    ],
+    "prueba": "La ronda 5 en Chile y Panamá: 46 de 46 señales y 34 de 34 datos"
+   },
+   "en": {
+    "titulo": "Chile and Panama",
+    "entra": [
+     "An insurance entity in Chile, with every signal seeded, run by Severo and Casandra",
+     "A banking entity in Panama, with every signal seeded, run by Severo and Casandra"
+    ],
+    "prueba": "Round 5 in Chile and Panama: 46 of 46 signals and 34 of 34 data items"
+   }
+  },
+  {
+   "incremento": 7,
    "version": null,
    "estado": "siguiente",
    "industrias": [],

@@ -1,0 +1,27 @@
+{
+  "n": 8,
+  "agente": "casandra",
+  "comando": "events-scan",
+  "argumento": "",
+  "inicio": "2026-11-28T16:12:27",
+  "estado": "success",
+  "error": false,
+  "segundos": 61,
+  "turnos": 13,
+  "tokens": 586517,
+  "tokens_salida": 4566,
+  "costo_usd": 0.3966862,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-riesgos/155676543-2-2014-banco-bahia-de-panama-sintetico/corridas/2026-11-25-events-scan-1.md",
+      "estado-riesgos/155676543-2-2014-banco-bahia-de-panama-sintetico/corridas/salida-events-scan.md",
+      "estado-riesgos/155676543-2-2014-banco-bahia-de-panama-sintetico/eventos/2026-10/reporte-events-scan.md"
+    ],
+    "modificados": [
+      "estado-riesgos/155676543-2-2014-banco-bahia-de-panama-sintetico/corridas.json"
+    ],
+    "borrados": []
+  }
+}

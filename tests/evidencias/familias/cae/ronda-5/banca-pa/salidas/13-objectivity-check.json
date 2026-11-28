@@ -1,0 +1,28 @@
+{
+  "n": 13,
+  "agente": "justo",
+  "comando": "objectivity-check",
+  "argumento": "",
+  "inicio": "2026-11-28T15:48:50",
+  "estado": "success",
+  "error": false,
+  "segundos": 25,
+  "turnos": 9,
+  "tokens": 370119,
+  "tokens_salida": 2664,
+  "costo_usd": 0.1461194,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-auditoria/155687654-2-2015-banco-interoceanico-sintetico/corridas/2026-11-24-objectivity-check-1.md",
+      "estado-auditoria/155687654-2-2015-banco-interoceanico-sintetico/corridas/salida-objectivity-check.md",
+      "estado-auditoria/155687654-2-2015-banco-interoceanico-sintetico/trabajos/2026-11/reporte-objectivity-check.md"
+    ],
+    "modificados": [
+      ".criterio/rastro-errores.log",
+      "estado-auditoria/155687654-2-2015-banco-interoceanico-sintetico/corridas.json"
+    ],
+    "borrados": []
+  }
+}

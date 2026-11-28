@@ -1,0 +1,30 @@
+{
+  "n": 7,
+  "agente": "alexis",
+  "comando": "risk-register",
+  "argumento": "",
+  "inicio": "2026-11-28T16:55:44",
+  "estado": "success",
+  "error": false,
+  "segundos": 27,
+  "turnos": 9,
+  "tokens": 358469,
+  "tokens_salida": 3479,
+  "costo_usd": 0.158323,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/corridas/seguridad/2026-11-28-risk-register-1.html",
+      ".criterio/corridas/seguridad/2026-11-28-risk-register-1.md",
+      ".criterio/en-curso/<sesion>.json",
+      "estado-seguridad/15566543222013-banco-del-canal-sintetico/corridas/2026-10-15-risk-register-1.md",
+      "estado-seguridad/15566543222013-banco-del-canal-sintetico/corridas/salida-risk-register.md",
+      "estado-seguridad/15566543222013-banco-del-canal-sintetico/seguridad/2026-10/reporte-risk-register.md"
+    ],
+    "modificados": [
+      ".criterio/corridas/seguridad/corridas.json",
+      "estado-seguridad/15566543222013-banco-del-canal-sintetico/corridas.json"
+    ],
+    "borrados": []
+  }
+}

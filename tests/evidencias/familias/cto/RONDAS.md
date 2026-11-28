@@ -13,6 +13,8 @@ Cada fila es una entidad del material corrida por los agentes con `tests/ronda_f
 | ronda-1 | [tecnologia-cl](ronda-1/tecnologia-cl/) | tecnologia · CL | domingo, fausto | 24 de 24 · 0 de más | 61 de 61 | 7.23 M |
 | ronda-2 | [banca-pa](ronda-2/banca-pa/) | banca · PA | domingo, fausto | 24 de 24 · 0 de más | 61 de 61 | 6.65 M |
 | ronda-3 | [banca-br](ronda-3/banca-br/) | banca · BR | domingo, fausto | 24 de 24 · 0 de más | 61 de 61 | 6.95 M |
+| ronda-4 | [retail-pe](ronda-4/retail-pe/) | retail · PE | domingo, fausto | 24 de 24 · 0 de más | 61 de 61 | 7.40 M |
+| ronda-4 | [tecnologia-ec](ronda-4/tecnologia-ec/) | tecnologia · EC | domingo, fausto | 24 de 24 · 0 de más | 61 de 61 | 6.70 M |
 
 ## Los defectos que encontraron
 

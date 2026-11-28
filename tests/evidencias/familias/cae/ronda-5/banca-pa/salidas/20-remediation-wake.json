@@ -1,0 +1,29 @@
+{
+  "n": 20,
+  "agente": "remedios",
+  "comando": "remediation-wake",
+  "argumento": "",
+  "inicio": "2026-11-28T15:53:48",
+  "estado": "success",
+  "error": false,
+  "segundos": 69,
+  "turnos": 14,
+  "tokens": 544083,
+  "tokens_salida": 6164,
+  "costo_usd": 0.4217354,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-auditoria/155687654-2-2015-banco-interoceanico-sintetico/corridas/2026-11-24-remediation-scan-2.md",
+      "estado-auditoria/155687654-2-2015-banco-interoceanico-sintetico/corridas/2026-11-24-remediation-wake-1.md",
+      "estado-auditoria/155687654-2-2015-banco-interoceanico-sintetico/corridas/salida-remediation-wake.md"
+    ],
+    "modificados": [
+      ".criterio/rastro-errores.log",
+      "estado-auditoria/155687654-2-2015-banco-interoceanico-sintetico/corridas.json",
+      "estado-auditoria/155687654-2-2015-banco-interoceanico-sintetico/corridas/salida-remediation-scan.md"
+    ],
+    "borrados": []
+  }
+}

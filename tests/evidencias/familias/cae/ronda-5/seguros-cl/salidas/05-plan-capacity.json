@@ -1,0 +1,28 @@
+{
+  "n": 5,
+  "agente": "prudencia",
+  "comando": "plan-capacity",
+  "argumento": "",
+  "inicio": "2026-11-28T15:27:27",
+  "estado": "success",
+  "error": false,
+  "segundos": 23,
+  "turnos": 8,
+  "tokens": 404172,
+  "tokens_salida": 2279,
+  "costo_usd": 0.14565850000000002,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-auditoria/96834567-2-seguros-cordillera-del-sur-sinteticos/corridas/2026-11-24-plan-capacity-1.md",
+      "estado-auditoria/96834567-2-seguros-cordillera-del-sur-sinteticos/corridas/salida-plan-capacity.md",
+      "estado-auditoria/96834567-2-seguros-cordillera-del-sur-sinteticos/plan/2026-11/reporte-plan-capacity.md"
+    ],
+    "modificados": [
+      ".criterio/rastro-errores.log",
+      "estado-auditoria/96834567-2-seguros-cordillera-del-sur-sinteticos/corridas.json"
+    ],
+    "borrados": []
+  }
+}

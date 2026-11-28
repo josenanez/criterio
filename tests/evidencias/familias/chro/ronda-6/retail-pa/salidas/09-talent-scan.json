@@ -1,0 +1,27 @@
+{
+  "n": 9,
+  "agente": "candido",
+  "comando": "talent-scan",
+  "argumento": "",
+  "inicio": "2026-11-28T16:35:11",
+  "estado": "success",
+  "error": false,
+  "segundos": 73,
+  "turnos": 12,
+  "tokens": 662015,
+  "tokens_salida": 5632,
+  "costo_usd": 0.5583869999999999,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-talento/15565432122012-almacenes-del-istmo-sinteticos/corridas/2026-11-16-talent-scan-1.md",
+      "estado-talento/15565432122012-almacenes-del-istmo-sinteticos/corridas/salida-talent-scan.md",
+      "estado-talento/15565432122012-almacenes-del-istmo-sinteticos/seleccion/2026-11/reporte-talent-scan.md"
+    ],
+    "modificados": [
+      "estado-talento/15565432122012-almacenes-del-istmo-sinteticos/corridas.json"
+    ],
+    "borrados": []
+  }
+}

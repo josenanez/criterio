@@ -1,0 +1,27 @@
+{
+  "n": 8,
+  "agente": "domingo",
+  "comando": "assets-scan",
+  "argumento": "",
+  "inicio": "2026-11-28T15:09:41",
+  "estado": "success",
+  "error": false,
+  "segundos": 62,
+  "turnos": 15,
+  "tokens": 568655,
+  "tokens_salida": 4928,
+  "costo_usd": 0.47270460000000003,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-tecnologia/20609876541-tiendas-del-rimac-sinteticas/activos/2026-10/reporte-assets-scan.md",
+      "estado-tecnologia/20609876541-tiendas-del-rimac-sinteticas/corridas/2026-11-25-assets-scan-1.md",
+      "estado-tecnologia/20609876541-tiendas-del-rimac-sinteticas/corridas/salida-assets-scan.md"
+    ],
+    "modificados": [
+      "estado-tecnologia/20609876541-tiendas-del-rimac-sinteticas/corridas.json"
+    ],
+    "borrados": []
+  }
+}

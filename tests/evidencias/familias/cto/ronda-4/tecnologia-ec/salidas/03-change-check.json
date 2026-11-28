@@ -1,0 +1,28 @@
+{
+  "n": 3,
+  "agente": "fausto",
+  "comando": "change-check",
+  "argumento": "",
+  "inicio": "2026-11-28T15:16:27",
+  "estado": "success",
+  "error": false,
+  "segundos": 35,
+  "turnos": 8,
+  "tokens": 420645,
+  "tokens_salida": 2633,
+  "costo_usd": 0.1590355,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-tecnologia/1792468135001-software-del-guayas-sintetico/cambios/2026-11/reporte-change-check.md",
+      "estado-tecnologia/1792468135001-software-del-guayas-sintetico/cambios/2026-11/resultados.json",
+      "estado-tecnologia/1792468135001-software-del-guayas-sintetico/corridas/2026-11-25-change-check-1.md",
+      "estado-tecnologia/1792468135001-software-del-guayas-sintetico/corridas/salida-change-check.md"
+    ],
+    "modificados": [
+      "estado-tecnologia/1792468135001-software-del-guayas-sintetico/corridas.json"
+    ],
+    "borrados": []
+  }
+}

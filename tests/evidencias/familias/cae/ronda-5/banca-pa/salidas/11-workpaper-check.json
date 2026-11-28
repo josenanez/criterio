@@ -1,0 +1,27 @@
+{
+  "n": 11,
+  "agente": "justo",
+  "comando": "workpaper-check",
+  "argumento": "",
+  "inicio": "2026-11-28T15:48:05",
+  "estado": "success",
+  "error": false,
+  "segundos": 22,
+  "turnos": 7,
+  "tokens": 353726,
+  "tokens_salida": 2438,
+  "costo_usd": 0.1287643,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-auditoria/155687654-2-2015-banco-interoceanico-sintetico/corridas/2026-11-24-workpaper-check-1.md",
+      "estado-auditoria/155687654-2-2015-banco-interoceanico-sintetico/corridas/salida-workpaper-check.md",
+      "estado-auditoria/155687654-2-2015-banco-interoceanico-sintetico/trabajos/2026-11/reporte-workpaper-check.md"
+    ],
+    "modificados": [
+      "estado-auditoria/155687654-2-2015-banco-interoceanico-sintetico/corridas.json"
+    ],
+    "borrados": []
+  }
+}

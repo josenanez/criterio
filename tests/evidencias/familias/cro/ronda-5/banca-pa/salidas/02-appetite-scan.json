@@ -1,0 +1,28 @@
+{
+  "n": 2,
+  "agente": "severo",
+  "comando": "appetite-scan",
+  "argumento": "",
+  "inicio": "2026-11-28T16:06:26",
+  "estado": "success",
+  "error": false,
+  "segundos": 79,
+  "turnos": 20,
+  "tokens": 783522,
+  "tokens_salida": 5805,
+  "costo_usd": 0.48191280000000003,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-riesgos/155676543-2-2014-banco-bahia-de-panama-sintetico/apetito/2026-10/reporte-appetite-scan.md",
+      "estado-riesgos/155676543-2-2014-banco-bahia-de-panama-sintetico/corridas/2026-11-25-appetite-scan-1.md",
+      "estado-riesgos/155676543-2-2014-banco-bahia-de-panama-sintetico/corridas/salida-appetite-scan.md",
+      "estado-riesgos/155676543-2-2014-banco-bahia-de-panama-sintetico/indice.json"
+    ],
+    "modificados": [
+      "estado-riesgos/155676543-2-2014-banco-bahia-de-panama-sintetico/corridas.json"
+    ],
+    "borrados": []
+  }
+}

@@ -200,6 +200,44 @@
   },
   {
    "incremento": 6,
+   "version": "1.3.0",
+   "estado": "en curso",
+   "industrias": [],
+   "paises": [
+    {
+     "codigo": "CL",
+     "nombre": {
+      "es": "Chile",
+      "en": "Chile"
+     }
+    },
+    {
+     "codigo": "PA",
+     "nombre": {
+      "es": "Panamá",
+      "en": "Panama"
+     }
+    }
+   ],
+   "es": {
+    "titulo": "Chile y Panamá",
+    "entra": [
+     "Una entidad de los seguros en Chile, con todas las señales sembradas, corrida por Prudencia, Justo y Remedios",
+     "Una entidad de la banca en Panamá, con todas las señales sembradas, corrida por Prudencia, Justo y Remedios"
+    ],
+    "prueba": "La ronda 5 en Chile y Panamá: 52 de 52 señales y 144 de 144 datos"
+   },
+   "en": {
+    "titulo": "Chile and Panama",
+    "entra": [
+     "An insurance entity in Chile, with every signal seeded, run by Prudencia, Justo and Remedios",
+     "A banking entity in Panama, with every signal seeded, run by Prudencia, Justo and Remedios"
+    ],
+    "prueba": "Round 5 in Chile and Panama: 52 of 52 signals and 144 of 144 data items"
+   }
+  },
+  {
+   "incremento": 7,
    "version": null,
    "estado": "siguiente",
    "industrias": [],

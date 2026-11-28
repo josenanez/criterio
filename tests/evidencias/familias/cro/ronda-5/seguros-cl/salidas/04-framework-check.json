@@ -1,0 +1,28 @@
+{
+  "n": 4,
+  "agente": "severo",
+  "comando": "framework-check",
+  "argumento": "",
+  "inicio": "2026-11-28T15:58:04",
+  "estado": "success",
+  "error": false,
+  "segundos": 25,
+  "turnos": 8,
+  "tokens": 407728,
+  "tokens_salida": 2569,
+  "costo_usd": 0.1530503,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-riesgos/96845678-0-aseguradora-de-los-andes-sintetica/apetito/2026-11/reporte-framework-check.md",
+      "estado-riesgos/96845678-0-aseguradora-de-los-andes-sintetica/corridas/2026-11-25-framework-check-1.md",
+      "estado-riesgos/96845678-0-aseguradora-de-los-andes-sintetica/corridas/salida-framework-check.md"
+    ],
+    "modificados": [
+      ".criterio/rastro-errores.log",
+      "estado-riesgos/96845678-0-aseguradora-de-los-andes-sintetica/corridas.json"
+    ],
+    "borrados": []
+  }
+}

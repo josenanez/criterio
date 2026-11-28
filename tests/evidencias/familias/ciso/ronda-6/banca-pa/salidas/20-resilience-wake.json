@@ -1,0 +1,31 @@
+{
+  "n": 20,
+  "agente": "amparo",
+  "comando": "resilience-wake",
+  "argumento": "",
+  "inicio": "2026-11-28T17:07:56",
+  "estado": "success",
+  "error": false,
+  "segundos": 67,
+  "turnos": 16,
+  "tokens": 635385,
+  "tokens_salida": 6058,
+  "costo_usd": 0.5045010000000001,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/corridas/resiliencia/2026-11-28-resilience-wake-1.html",
+      ".criterio/corridas/resiliencia/2026-11-28-resilience-wake-1.md",
+      ".criterio/en-curso/<sesion>.json",
+      "estado-seguridad/15566543222013-banco-del-canal-sintetico/corridas/2026-10-15-resilience-scan-2.md",
+      "estado-seguridad/15566543222013-banco-del-canal-sintetico/corridas/2026-10-15-resilience-wake-1.md",
+      "estado-seguridad/15566543222013-banco-del-canal-sintetico/corridas/salida-resilience-wake.md"
+    ],
+    "modificados": [
+      ".criterio/corridas/resiliencia/corridas.json",
+      "estado-seguridad/15566543222013-banco-del-canal-sintetico/corridas.json",
+      "estado-seguridad/15566543222013-banco-del-canal-sintetico/corridas/salida-resilience-scan.md"
+    ],
+    "borrados": []
+  }
+}

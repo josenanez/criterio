@@ -1,0 +1,27 @@
+{
+  "n": 8,
+  "agente": "ariadna",
+  "comando": "lineage-scan",
+  "argumento": "",
+  "inicio": "2026-11-28T16:22:44",
+  "estado": "success",
+  "error": false,
+  "segundos": 76,
+  "turnos": 10,
+  "tokens": 543365,
+  "tokens_salida": 7657,
+  "costo_usd": 0.5010578000000001,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-datos/1790765432001-cooperativa-de-ahorro-tungurahua-sintetica/calidad/2026-11/reporte-lineage-scan.md",
+      "estado-datos/1790765432001-cooperativa-de-ahorro-tungurahua-sintetica/corridas/2026-11-25-lineage-scan-1.md",
+      "estado-datos/1790765432001-cooperativa-de-ahorro-tungurahua-sintetica/corridas/salida-lineage-scan.md"
+    ],
+    "modificados": [
+      "estado-datos/1790765432001-cooperativa-de-ahorro-tungurahua-sintetica/corridas.json"
+    ],
+    "borrados": []
+  }
+}

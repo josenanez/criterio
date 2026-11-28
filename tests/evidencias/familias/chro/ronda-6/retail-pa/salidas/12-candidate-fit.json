@@ -1,0 +1,27 @@
+{
+  "n": 12,
+  "agente": "candido",
+  "comando": "candidate-fit",
+  "argumento": "",
+  "inicio": "2026-11-28T16:37:40",
+  "estado": "success",
+  "error": false,
+  "segundos": 35,
+  "turnos": 7,
+  "tokens": 365266,
+  "tokens_salida": 4724,
+  "costo_usd": 0.1831413,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-talento/15565432122012-almacenes-del-istmo-sinteticos/corridas/2026-11-16-candidate-fit-1.md",
+      "estado-talento/15565432122012-almacenes-del-istmo-sinteticos/corridas/salida-candidate-fit.md",
+      "estado-talento/15565432122012-almacenes-del-istmo-sinteticos/seleccion/2026-11/reporte-candidate-fit.md"
+    ],
+    "modificados": [
+      "estado-talento/15565432122012-almacenes-del-istmo-sinteticos/corridas.json"
+    ],
+    "borrados": []
+  }
+}

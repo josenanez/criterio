@@ -1,0 +1,19 @@
+{
+  "entidad": "Software del Guayas Sintético",
+  "agentes": [
+    "domingo",
+    "fausto"
+  ],
+  "tokens": 6703626,
+  "senales": {
+    "esperadas": 24,
+    "acertadas": 24,
+    "de_mas": [],
+    "faltantes": []
+  },
+  "extraccion": {
+    "campos": 61,
+    "bien": 61,
+    "mal": []
+  }
+}

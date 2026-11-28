@@ -1,0 +1,28 @@
+{
+  "n": 11,
+  "agente": "domingo",
+  "comando": "vendor-check",
+  "argumento": "",
+  "inicio": "2026-11-28T15:22:05",
+  "estado": "success",
+  "error": false,
+  "segundos": 23,
+  "turnos": 8,
+  "tokens": 400096,
+  "tokens_salida": 2214,
+  "costo_usd": 0.1291751,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-tecnologia/1792468135001-software-del-guayas-sintetico/activos/2026-11/reporte-vendor-check.md",
+      "estado-tecnologia/1792468135001-software-del-guayas-sintetico/corridas/2026-11-25-vendor-check-1.md",
+      "estado-tecnologia/1792468135001-software-del-guayas-sintetico/corridas/salida-vendor-check.md"
+    ],
+    "modificados": [
+      ".criterio/rastro-errores.log",
+      "estado-tecnologia/1792468135001-software-del-guayas-sintetico/corridas.json"
+    ],
+    "borrados": []
+  }
+}

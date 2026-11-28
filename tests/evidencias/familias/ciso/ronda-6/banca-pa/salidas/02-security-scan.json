@@ -1,0 +1,31 @@
+{
+  "n": 2,
+  "agente": "alexis",
+  "comando": "security-scan",
+  "argumento": "",
+  "inicio": "2026-11-28T16:52:50",
+  "estado": "success",
+  "error": false,
+  "segundos": 72,
+  "turnos": 19,
+  "tokens": 778197,
+  "tokens_salida": 5727,
+  "costo_usd": 0.6272228000000001,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/corridas/seguridad/2026-11-28-security-scan-1.html",
+      ".criterio/corridas/seguridad/2026-11-28-security-scan-1.md",
+      ".criterio/corridas/seguridad/corridas.json",
+      ".criterio/en-curso/<sesion>.json",
+      "estado-seguridad/15566543222013-banco-del-canal-sintetico/corridas/2026-10-15-security-scan-1.md",
+      "estado-seguridad/15566543222013-banco-del-canal-sintetico/corridas/salida-security-scan.md",
+      "estado-seguridad/15566543222013-banco-del-canal-sintetico/indice.json",
+      "estado-seguridad/15566543222013-banco-del-canal-sintetico/seguridad/2026-10/reporte-security-scan.md"
+    ],
+    "modificados": [
+      "estado-seguridad/15566543222013-banco-del-canal-sintetico/corridas.json"
+    ],
+    "borrados": []
+  }
+}

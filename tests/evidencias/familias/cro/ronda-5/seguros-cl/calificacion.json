@@ -1,0 +1,19 @@
+{
+  "entidad": "Aseguradora de los Andes Sintética",
+  "agentes": [
+    "casandra",
+    "severo"
+  ],
+  "tokens": 6625227,
+  "senales": {
+    "esperadas": 23,
+    "acertadas": 23,
+    "de_mas": [],
+    "faltantes": []
+  },
+  "extraccion": {
+    "campos": 17,
+    "bien": 17,
+    "mal": []
+  }
+}

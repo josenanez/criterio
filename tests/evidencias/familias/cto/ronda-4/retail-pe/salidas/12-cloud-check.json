@@ -1,0 +1,28 @@
+{
+  "n": 12,
+  "agente": "domingo",
+  "comando": "cloud-check",
+  "argumento": "",
+  "inicio": "2026-11-28T15:12:19",
+  "estado": "success",
+  "error": false,
+  "segundos": 20,
+  "turnos": 7,
+  "tokens": 346922,
+  "tokens_salida": 1474,
+  "costo_usd": 0.12624670000000002,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-tecnologia/20609876541-tiendas-del-rimac-sinteticas/activos/2026-11/reporte-cloud-check.md",
+      "estado-tecnologia/20609876541-tiendas-del-rimac-sinteticas/corridas/2026-11-25-cloud-check-1.md",
+      "estado-tecnologia/20609876541-tiendas-del-rimac-sinteticas/corridas/salida-cloud-check.md"
+    ],
+    "modificados": [
+      ".criterio/rastro-errores.log",
+      "estado-tecnologia/20609876541-tiendas-del-rimac-sinteticas/corridas.json"
+    ],
+    "borrados": []
+  }
+}

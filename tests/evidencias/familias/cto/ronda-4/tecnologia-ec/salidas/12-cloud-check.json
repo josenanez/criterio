@@ -1,0 +1,29 @@
+{
+  "n": 12,
+  "agente": "domingo",
+  "comando": "cloud-check",
+  "argumento": "",
+  "inicio": "2026-11-28T15:22:28",
+  "estado": "success",
+  "error": false,
+  "segundos": 25,
+  "turnos": 8,
+  "tokens": 402668,
+  "tokens_salida": 3037,
+  "costo_usd": 0.1424199,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-tecnologia/1792468135001-software-del-guayas-sintetico/activos/2026-10/reporte-cloud-check.md",
+      "estado-tecnologia/1792468135001-software-del-guayas-sintetico/activos/2026-11/reporte-cloud-check.md",
+      "estado-tecnologia/1792468135001-software-del-guayas-sintetico/corridas/2026-11-25-cloud-check-1.md",
+      "estado-tecnologia/1792468135001-software-del-guayas-sintetico/corridas/salida-cloud-check.md"
+    ],
+    "modificados": [
+      ".criterio/rastro-errores.log",
+      "estado-tecnologia/1792468135001-software-del-guayas-sintetico/corridas.json"
+    ],
+    "borrados": []
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "n": 9,
+  "agente": "domingo",
+  "comando": "asset-check",
+  "argumento": "",
+  "inicio": "2026-11-28T15:10:43",
+  "estado": "success",
+  "error": false,
+  "segundos": 27,
+  "turnos": 10,
+  "tokens": 456050,
+  "tokens_salida": 2898,
+  "costo_usd": 0.15856550000000003,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-tecnologia/20609876541-tiendas-del-rimac-sinteticas/activos/2026-11/reporte-asset-check.md",
+      "estado-tecnologia/20609876541-tiendas-del-rimac-sinteticas/activos/2026-11/resultados.json",
+      "estado-tecnologia/20609876541-tiendas-del-rimac-sinteticas/corridas/2026-11-25-asset-check-1.md",
+      "estado-tecnologia/20609876541-tiendas-del-rimac-sinteticas/corridas/salida-asset-check.md"
+    ],
+    "modificados": [
+      "estado-tecnologia/20609876541-tiendas-del-rimac-sinteticas/corridas.json"
+    ],
+    "borrados": []
+  }
+}

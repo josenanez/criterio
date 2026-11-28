@@ -1,0 +1,29 @@
+{
+  "n": 6,
+  "agente": "severo",
+  "comando": "appetite-wake",
+  "argumento": "",
+  "inicio": "2026-11-28T15:58:52",
+  "estado": "success",
+  "error": false,
+  "segundos": 68,
+  "turnos": 18,
+  "tokens": 674770,
+  "tokens_salida": 5604,
+  "costo_usd": 0.4853237999999999,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-riesgos/96845678-0-aseguradora-de-los-andes-sintetica/corridas/2026-11-25-appetite-scan-2.md",
+      "estado-riesgos/96845678-0-aseguradora-de-los-andes-sintetica/corridas/2026-11-25-appetite-wake-1.md",
+      "estado-riesgos/96845678-0-aseguradora-de-los-andes-sintetica/corridas/salida-appetite-wake.md"
+    ],
+    "modificados": [
+      ".criterio/rastro-errores.log",
+      "estado-riesgos/96845678-0-aseguradora-de-los-andes-sintetica/corridas.json",
+      "estado-riesgos/96845678-0-aseguradora-de-los-andes-sintetica/corridas/salida-appetite-scan.md"
+    ],
+    "borrados": []
+  }
+}

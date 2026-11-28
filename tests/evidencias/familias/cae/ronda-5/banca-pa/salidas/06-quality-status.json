@@ -1,0 +1,28 @@
+{
+  "n": 6,
+  "agente": "prudencia",
+  "comando": "quality-status",
+  "argumento": "",
+  "inicio": "2026-11-28T15:43:52",
+  "estado": "success",
+  "error": false,
+  "segundos": 24,
+  "turnos": 8,
+  "tokens": 403666,
+  "tokens_salida": 2770,
+  "costo_usd": 0.13824619999999999,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-auditoria/155687654-2-2015-banco-interoceanico-sintetico/corridas/2026-11-24-quality-status-1.md",
+      "estado-auditoria/155687654-2-2015-banco-interoceanico-sintetico/corridas/salida-quality-status.md",
+      "estado-auditoria/155687654-2-2015-banco-interoceanico-sintetico/plan/2026-11/reporte-quality-status.md"
+    ],
+    "modificados": [
+      ".criterio/rastro-errores.log",
+      "estado-auditoria/155687654-2-2015-banco-interoceanico-sintetico/corridas.json"
+    ],
+    "borrados": []
+  }
+}

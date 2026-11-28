@@ -1,0 +1,29 @@
+{
+  "n": 7,
+  "agente": "prudencia",
+  "comando": "plan-wake",
+  "argumento": "",
+  "inicio": "2026-11-28T15:44:16",
+  "estado": "success",
+  "error": false,
+  "segundos": 60,
+  "turnos": 13,
+  "tokens": 540615,
+  "tokens_salida": 4938,
+  "costo_usd": 0.3876176000000001,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-auditoria/155687654-2-2015-banco-interoceanico-sintetico/corridas/2026-11-24-plan-scan-2.md",
+      "estado-auditoria/155687654-2-2015-banco-interoceanico-sintetico/corridas/2026-11-24-plan-wake-1.md",
+      "estado-auditoria/155687654-2-2015-banco-interoceanico-sintetico/corridas/salida-plan-wake.md"
+    ],
+    "modificados": [
+      ".criterio/rastro-errores.log",
+      "estado-auditoria/155687654-2-2015-banco-interoceanico-sintetico/corridas.json",
+      "estado-auditoria/155687654-2-2015-banco-interoceanico-sintetico/corridas/salida-plan-scan.md"
+    ],
+    "borrados": []
+  }
+}

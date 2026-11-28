@@ -1,0 +1,40 @@
+{
+  "n": 15,
+  "agente": "remedios",
+  "comando": "remediation-setup",
+  "argumento": "auditoria/96834567-2-seguros-cordillera-del-sur-sinteticos",
+  "inicio": "2026-11-28T15:34:47",
+  "estado": "success",
+  "error": false,
+  "segundos": 82,
+  "turnos": 19,
+  "tokens": 859168,
+  "tokens_salida": 8929,
+  "costo_usd": 0.700686,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      ".criterio/seguimiento/96834567-2/config.json",
+      ".criterio/terminos/aceptacion-criterio-remediation-1.2.0-2026-11-24.md",
+      ".criterio/terminos/aceptacion-criterio-remediation-1.2.0-2026-11-24.pdf",
+      ".criterio/terminos/aceptacion-criterio-remediation-1.2.0-2026-11-24.sha256",
+      "estado-auditoria/96834567-2-seguros-cordillera-del-sur-sinteticos/cache/30-seguimiento/H-20/evidencia.pdf.md",
+      "estado-auditoria/96834567-2-seguros-cordillera-del-sur-sinteticos/cache/30-seguimiento/informe_revisor_fiscal_2026.pdf.md",
+      "estado-auditoria/96834567-2-seguros-cordillera-del-sur-sinteticos/cache/30-seguimiento/registro_hallazgos.xlsx.md",
+      "estado-auditoria/96834567-2-seguros-cordillera-del-sur-sinteticos/cache/30-seguimiento/riesgos_aceptados.xlsx.md",
+      "estado-auditoria/96834567-2-seguros-cordillera-del-sur-sinteticos/corridas/2026-11-24-remediation-setup-1.md",
+      "estado-auditoria/96834567-2-seguros-cordillera-del-sur-sinteticos/corridas/salida-remediation-setup.md",
+      "estado-auditoria/96834567-2-seguros-cordillera-del-sur-sinteticos/seguimiento/2026-11/ficha.json",
+      "estado-auditoria/96834567-2-seguros-cordillera-del-sur-sinteticos/seguimiento/2026-11/reporte-action-status.md",
+      "estado-auditoria/96834567-2-seguros-cordillera-del-sur-sinteticos/seguimiento/2026-11/resultados.json"
+    ],
+    "modificados": [
+      ".criterio/rastro-errores.log",
+      ".criterio/terminos/aceptaciones.json",
+      "estado-auditoria/96834567-2-seguros-cordillera-del-sur-sinteticos/cache/manifest.json",
+      "estado-auditoria/96834567-2-seguros-cordillera-del-sur-sinteticos/corridas.json"
+    ],
+    "borrados": []
+  }
+}

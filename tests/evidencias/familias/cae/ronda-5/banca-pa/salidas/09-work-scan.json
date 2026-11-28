@@ -1,0 +1,28 @@
+{
+  "n": 9,
+  "agente": "justo",
+  "comando": "work-scan",
+  "argumento": "",
+  "inicio": "2026-11-28T15:46:45",
+  "estado": "success",
+  "error": false,
+  "segundos": 55,
+  "turnos": 11,
+  "tokens": 583645,
+  "tokens_salida": 4271,
+  "costo_usd": 0.4659388,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-auditoria/155687654-2-2015-banco-interoceanico-sintetico/corridas/2026-11-24-work-scan-1.md",
+      "estado-auditoria/155687654-2-2015-banco-interoceanico-sintetico/corridas/salida-work-scan.md",
+      "estado-auditoria/155687654-2-2015-banco-interoceanico-sintetico/trabajos/2026-11/reporte-work-scan.md"
+    ],
+    "modificados": [
+      ".criterio/rastro-errores.log",
+      "estado-auditoria/155687654-2-2015-banco-interoceanico-sintetico/corridas.json"
+    ],
+    "borrados": []
+  }
+}

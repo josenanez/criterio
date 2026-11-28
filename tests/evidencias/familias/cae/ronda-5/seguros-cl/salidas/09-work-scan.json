@@ -1,0 +1,27 @@
+{
+  "n": 9,
+  "agente": "justo",
+  "comando": "work-scan",
+  "argumento": "",
+  "inicio": "2026-11-28T15:30:49",
+  "estado": "success",
+  "error": false,
+  "segundos": 59,
+  "turnos": 10,
+  "tokens": 583686,
+  "tokens_salida": 4222,
+  "costo_usd": 0.47962540000000004,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-auditoria/96834567-2-seguros-cordillera-del-sur-sinteticos/corridas/2026-11-24-work-scan-1.md",
+      "estado-auditoria/96834567-2-seguros-cordillera-del-sur-sinteticos/corridas/salida-work-scan.md",
+      "estado-auditoria/96834567-2-seguros-cordillera-del-sur-sinteticos/trabajos/2026-11/reporte-work-scan.md"
+    ],
+    "modificados": [
+      "estado-auditoria/96834567-2-seguros-cordillera-del-sur-sinteticos/corridas.json"
+    ],
+    "borrados": []
+  }
+}

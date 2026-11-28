@@ -1,0 +1,28 @@
+{
+  "n": 18,
+  "agente": "remedios",
+  "comando": "closure-check",
+  "argumento": "",
+  "inicio": "2026-11-28T15:53:00",
+  "estado": "success",
+  "error": false,
+  "segundos": 21,
+  "turnos": 9,
+  "tokens": 456066,
+  "tokens_salida": 2080,
+  "costo_usd": 0.1378563,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-auditoria/155687654-2-2015-banco-interoceanico-sintetico/corridas/2026-11-24-closure-check-1.md",
+      "estado-auditoria/155687654-2-2015-banco-interoceanico-sintetico/corridas/salida-closure-check.md",
+      "estado-auditoria/155687654-2-2015-banco-interoceanico-sintetico/seguimiento/2026-11/reporte-closure-check.md"
+    ],
+    "modificados": [
+      ".criterio/rastro-errores.log",
+      "estado-auditoria/155687654-2-2015-banco-interoceanico-sintetico/corridas.json"
+    ],
+    "borrados": []
+  }
+}

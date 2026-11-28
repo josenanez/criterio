@@ -1,0 +1,29 @@
+{
+  "n": 14,
+  "agente": "justo",
+  "comando": "work-wake",
+  "argumento": "",
+  "inicio": "2026-11-28T15:49:14",
+  "estado": "success",
+  "error": false,
+  "segundos": 71,
+  "turnos": 13,
+  "tokens": 675584,
+  "tokens_salida": 6603,
+  "costo_usd": 0.4741447999999999,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-auditoria/155687654-2-2015-banco-interoceanico-sintetico/corridas/2026-11-24-work-scan-2.md",
+      "estado-auditoria/155687654-2-2015-banco-interoceanico-sintetico/corridas/2026-11-24-work-wake-1.md",
+      "estado-auditoria/155687654-2-2015-banco-interoceanico-sintetico/corridas/salida-work-wake.md"
+    ],
+    "modificados": [
+      ".criterio/rastro-errores.log",
+      "estado-auditoria/155687654-2-2015-banco-interoceanico-sintetico/corridas.json",
+      "estado-auditoria/155687654-2-2015-banco-interoceanico-sintetico/corridas/salida-work-scan.md"
+    ],
+    "borrados": []
+  }
+}

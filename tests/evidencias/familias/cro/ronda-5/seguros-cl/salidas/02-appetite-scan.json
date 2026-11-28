@@ -1,0 +1,28 @@
+{
+  "n": 2,
+  "agente": "severo",
+  "comando": "appetite-scan",
+  "argumento": "",
+  "inicio": "2026-11-28T15:56:23",
+  "estado": "success",
+  "error": false,
+  "segundos": 64,
+  "turnos": 14,
+  "tokens": 656010,
+  "tokens_salida": 4844,
+  "costo_usd": 0.4570468,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-riesgos/96845678-0-aseguradora-de-los-andes-sintetica/apetito/2026-10/reporte-appetite-scan.md",
+      "estado-riesgos/96845678-0-aseguradora-de-los-andes-sintetica/corridas/2026-11-25-appetite-scan-1.md",
+      "estado-riesgos/96845678-0-aseguradora-de-los-andes-sintetica/corridas/salida-appetite-scan.md",
+      "estado-riesgos/96845678-0-aseguradora-de-los-andes-sintetica/indice.json"
+    ],
+    "modificados": [
+      "estado-riesgos/96845678-0-aseguradora-de-los-andes-sintetica/corridas.json"
+    ],
+    "borrados": []
+  }
+}

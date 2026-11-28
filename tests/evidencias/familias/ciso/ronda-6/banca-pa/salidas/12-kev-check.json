@@ -1,0 +1,30 @@
+{
+  "n": 12,
+  "agente": "guillermo",
+  "comando": "kev-check",
+  "argumento": "",
+  "inicio": "2026-11-28T17:00:29",
+  "estado": "success",
+  "error": false,
+  "segundos": 32,
+  "turnos": 9,
+  "tokens": 407014,
+  "tokens_salida": 3902,
+  "costo_usd": 0.1666865,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/corridas/vulnerabilidades/2026-11-28-kev-check-1.html",
+      ".criterio/corridas/vulnerabilidades/2026-11-28-kev-check-1.md",
+      ".criterio/en-curso/<sesion>.json",
+      "estado-seguridad/15566543222013-banco-del-canal-sintetico/corridas/2026-10-15-kev-check-1.md",
+      "estado-seguridad/15566543222013-banco-del-canal-sintetico/corridas/salida-kev-check.md",
+      "estado-seguridad/15566543222013-banco-del-canal-sintetico/vulnerabilidades/2026-10/reporte-kev-check.md"
+    ],
+    "modificados": [
+      ".criterio/corridas/vulnerabilidades/corridas.json",
+      "estado-seguridad/15566543222013-banco-del-canal-sintetico/corridas.json"
+    ],
+    "borrados": []
+  }
+}
