@@ -283,7 +283,7 @@ The family grows in increments. Each one is a version with its full test and its
 | Increment 8 | Next | **Qualys and Rapid7, once they have their source**<br>· The Qualys and Rapid7 export formats, each from a verified source of what it exports | Their material and their round |
 | 1.5.0 | Released | **Brazil**<br>· The notification matrix with deadlines in business days: the ANPD and data subjects within three business days, from its verified source (F-10, CD/ANPD Resolution No. 15/2024, arts. 6 and 9)<br>· The Banco Central do Brasil as a recipient, with the timely communication of CMN Resolution No. 4,893/2021 (F-11, art. 20, III) within the hours set by the entity's policy<br>· A Brazilian financial test entity, with a late notification to the ANPD seeded: the engine raises each signal, none extra | Round 4 with Alexis, Guillermo and Amparo on the Brazilian entity: 26 of 26 signals, none extra, and 8 of 8 data points |
 | 1.6.0 | Released | **Ecuador**<br>· An entity in banking in Ecuador, with every signal seeded, run by Alexis, Guillermo and Amparo | Round 5 in Ecuador: 25 of 25 signals and 8 of 8 data items |
-| 1.7.0 | In progress | **Panama**<br>· A banking entity in Panama, with every signal seeded, run by Alexis, Guillermo and Amparo | Round 6 in Panama: 25 of 25 signals and 8 of 8 data items |
+| 1.7.0 | Released | **Panama**<br>· A banking entity in Panama, with every signal seeded, run by Alexis, Guillermo and Amparo | Round 6 in Panama: 25 of 25 signals and 8 of 8 data items |
 
 <!-- /hoja de ruta -->
 
