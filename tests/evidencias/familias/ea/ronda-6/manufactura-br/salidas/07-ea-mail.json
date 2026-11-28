@@ -1,0 +1,27 @@
+{
+  "n": 7,
+  "agente": "ofelia",
+  "comando": "ea-mail",
+  "argumento": "",
+  "inicio": "2026-11-28T13:47:19",
+  "estado": "success",
+  "error": false,
+  "segundos": 56,
+  "turnos": 12,
+  "tokens": 575000,
+  "tokens_salida": 3901,
+  "costo_usd": 0.3967456,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-direccion/presidencia/corridas/2026-10-26-ea-mail-1.md",
+      "estado-direccion/presidencia/corridas/salida-ea-mail.md",
+      "estado-direccion/presidencia/reporte-ea-mail.md"
+    ],
+    "modificados": [
+      "estado-direccion/presidencia/corridas.json"
+    ],
+    "borrados": []
+  }
+}

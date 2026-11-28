@@ -1,0 +1,27 @@
+{
+  "n": 4,
+  "agente": "lucia",
+  "comando": "promo-check",
+  "argumento": "",
+  "inicio": "2026-11-28T13:20:35",
+  "estado": "success",
+  "error": false,
+  "segundos": 29,
+  "turnos": 10,
+  "tokens": 489617,
+  "tokens_salida": 3622,
+  "costo_usd": 0.19984910000000006,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-mercadeo/33123456000190-lojas-paulistas-sinteticas/corridas/2026-11-25-promo-check-1.md",
+      "estado-mercadeo/33123456000190-lojas-paulistas-sinteticas/corridas/salida-promo-check.md",
+      "estado-mercadeo/33123456000190-lojas-paulistas-sinteticas/piezas/2026-10/reporte-promo-check.md"
+    ],
+    "modificados": [
+      "estado-mercadeo/33123456000190-lojas-paulistas-sinteticas/corridas.json"
+    ],
+    "borrados": []
+  }
+}

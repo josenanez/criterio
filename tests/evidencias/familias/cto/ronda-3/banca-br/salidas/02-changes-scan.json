@@ -1,0 +1,28 @@
+{
+  "n": 2,
+  "agente": "fausto",
+  "comando": "changes-scan",
+  "argumento": "",
+  "inicio": "2026-11-28T13:08:55",
+  "estado": "success",
+  "error": false,
+  "segundos": 66,
+  "turnos": 14,
+  "tokens": 718511,
+  "tokens_salida": 4747,
+  "costo_usd": 0.4797786,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-tecnologia/60123456000110-banco-bandeirante-sintetico/cambios/2026-10/reporte-changes-scan.md",
+      "estado-tecnologia/60123456000110-banco-bandeirante-sintetico/corridas/2026-11-25-changes-scan-1.md",
+      "estado-tecnologia/60123456000110-banco-bandeirante-sintetico/corridas/salida-changes-scan.md",
+      "estado-tecnologia/60123456000110-banco-bandeirante-sintetico/indice.json"
+    ],
+    "modificados": [
+      "estado-tecnologia/60123456000110-banco-bandeirante-sintetico/corridas.json"
+    ],
+    "borrados": []
+  }
+}

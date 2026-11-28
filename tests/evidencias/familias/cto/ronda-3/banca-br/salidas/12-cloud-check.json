@@ -1,0 +1,28 @@
+{
+  "n": 12,
+  "agente": "domingo",
+  "comando": "cloud-check",
+  "argumento": "",
+  "inicio": "2026-11-28T13:15:55",
+  "estado": "success",
+  "error": false,
+  "segundos": 20,
+  "turnos": 8,
+  "tokens": 402600,
+  "tokens_salida": 2009,
+  "costo_usd": 0.1444468,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-tecnologia/60123456000110-banco-bandeirante-sintetico/activos/2026-10/reporte-cloud-check.md",
+      "estado-tecnologia/60123456000110-banco-bandeirante-sintetico/corridas/2026-11-25-cloud-check-1.md",
+      "estado-tecnologia/60123456000110-banco-bandeirante-sintetico/corridas/salida-cloud-check.md"
+    ],
+    "modificados": [
+      ".criterio/rastro-errores.log",
+      "estado-tecnologia/60123456000110-banco-bandeirante-sintetico/corridas.json"
+    ],
+    "borrados": []
+  }
+}

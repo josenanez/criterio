@@ -1,0 +1,19 @@
+{
+  "entidad": "Soluções Digitais do Tietê",
+  "agentes": [
+    "augusto",
+    "valeria"
+  ],
+  "tokens": 6247711,
+  "senales": {
+    "esperadas": 23,
+    "acertadas": 23,
+    "de_mas": [],
+    "faltantes": []
+  },
+  "extraccion": {
+    "campos": 5,
+    "bien": 5,
+    "mal": []
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "n": 2,
+  "agente": "lucia",
+  "comando": "claims-scan",
+  "argumento": "",
+  "inicio": "2026-11-28T13:19:07",
+  "estado": "success",
+  "error": false,
+  "segundos": 65,
+  "turnos": 14,
+  "tokens": 644045,
+  "tokens_salida": 4728,
+  "costo_usd": 0.5141176000000001,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      ".criterio/rastro-errores.log",
+      "estado-mercadeo/33123456000190-lojas-paulistas-sinteticas/corridas/2026-11-25-claims-scan-1.md",
+      "estado-mercadeo/33123456000190-lojas-paulistas-sinteticas/corridas/salida-claims-scan.md",
+      "estado-mercadeo/33123456000190-lojas-paulistas-sinteticas/indice.json",
+      "estado-mercadeo/33123456000190-lojas-paulistas-sinteticas/piezas/2026-10/reporte-claims-scan.md"
+    ],
+    "modificados": [
+      "estado-mercadeo/33123456000190-lojas-paulistas-sinteticas/corridas.json"
+    ],
+    "borrados": []
+  }
+}

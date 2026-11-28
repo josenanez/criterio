@@ -1,0 +1,29 @@
+{
+  "n": 9,
+  "agente": "ofelia",
+  "comando": "ea-wake",
+  "argumento": "",
+  "inicio": "2026-11-28T13:48:54",
+  "estado": "success",
+  "error": false,
+  "segundos": 27,
+  "turnos": 7,
+  "tokens": 303811,
+  "tokens_salida": 1449,
+  "costo_usd": 0.25330579999999997,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/corridas/direccion/2026-11-28-ea-wake-1.html",
+      ".criterio/corridas/direccion/2026-11-28-ea-wake-1.md",
+      ".criterio/en-curso/<sesion>.json",
+      "estado-direccion/presidencia/corridas/2026-10-26-ea-wake-1.md",
+      "estado-direccion/presidencia/corridas/salida-ea-wake.md"
+    ],
+    "modificados": [
+      ".criterio/corridas/direccion/corridas.json",
+      "estado-direccion/presidencia/corridas.json"
+    ],
+    "borrados": []
+  }
+}

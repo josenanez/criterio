@@ -275,6 +275,7 @@ La familia crece por incrementos. Cada uno es una versión con su prueba complet
 | 1.2.0 | Liberada | **El reloj, con un sí**<br>· Al final del setup de la familia, una sola tarea programada que corre lo que toca hoy a cada agente, los días hábiles a las 7:00 como propuesta (decisión 0028)<br>· En Cowork, una tarea de la app; en Claude Code, el programador del equipo; en los dos, solo con un sí explícito<br>· La tarea solo procesa y escribe en el estado; no envía nada<br>· El comando del reloj de cada agente, bien nombrado en la página de la familia: decía share-findings | La verificación completa; el reloj, en la prueba de la versión |
 | 1.3.0 | Liberada | **Más rápida y más liviana**<br>· El reloj por el camino corto: si no toca nada, el motor deja la corrida registrada en una sola llamada (decisión 0032)<br>· Los reportes que presentan lo que el motor ya calculó corren con un modelo más pequeño<br>· Rostrum dice cuántos tokens usa cada agente, comando por comando: los de esta organización, solo con un sí, y los de las pruebas | La ronda 3 con Augusto y Valeria y todos sus comandos sobre manufactura de México: 20 de 20 señales y 5 de 5 datos, ninguna de más |
 | 1.5.0 | Liberada | **Panamá**<br>· Una entidad del retail en Panamá, con todas las señales sembradas, corrida por Augusto y Valeria | La ronda 4 en Panamá: 18 de 18 señales y 5 de 5 datos |
+| 1.6.0 | En curso | **Brasil, en portugués**<br>· Una entidad de la tecnología en Brasil, en portugués —las tablas de referencia, las etapas del CRM, las propuestas, los pedidos de compra y las cotizaciones—, con todas las señales sembradas, corrida por Augusto y Valeria | La ronda 5 en Brasil, en portugués: 23 de 23 señales y 5 de 5 datos |
 
 <!-- /hoja de ruta -->
 
@@ -305,8 +306,8 @@ Laboratorio o estable lo dice la evidencia (decisión 0020).
 <!-- cco:estado · generado por scripts/familias.py; no se edita a mano -->
 | Agente | Se instala | Su prueba |
 |---|---|---|
-| **Augusto** · El pronóstico | `criterio-sales` · 8 comandos, 4 skills | El motor, probado; una primera ronda con el agente; la completa, pendiente · [resultados](../../tests/criterio-sales/RESULTADOS.md) |
-| **Valeria** · De la venta a la factura | `criterio-revenue` · 8 comandos, 6 skills | El motor, probado; una primera ronda con el agente; la completa, pendiente · [resultados](../../tests/criterio-revenue/RESULTADOS.md) |
+| **Augusto** · El pronóstico | `criterio-sales` · 8 comandos, 4 skills | El motor, probado; con el agente, todas las entidades del material, hasta la ronda 5 · [resultados](../../tests/criterio-sales/RESULTADOS.md) |
+| **Valeria** · De la venta a la factura | `criterio-revenue` · 8 comandos, 6 skills | El motor, probado; con la agente, todas las entidades del material, hasta la ronda 5 · [resultados](../../tests/criterio-revenue/RESULTADOS.md) |
 | **Rostrum** · el portal | `criterio-server` · 3 comandos, para todas las familias | — |
 
 Las pruebas usan material sintético construido sobre información real de empresas, anonimizada antes de procesarse: ningún nombre, identificación, cifra ni dato personal que permita reconocer a una empresa o a una persona se conserva ni se publica. Lo que se publica de cada prueba son sus resultados, sin datos.

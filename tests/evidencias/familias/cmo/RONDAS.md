@@ -18,6 +18,7 @@ Cada fila es una entidad del material corrida por los agentes con `tests/ronda_f
 | ronda-2 | [retail-co](ronda-2/retail-co/) | retail · CO | lucia, prospero | 33 de 33 · 0 de más | 99 de 99 | 7.18 M |
 | ronda-3 | [seguros-cl](ronda-3/seguros-cl/) | seguros · CL | lucia, prospero | 22 de 22 · 0 de más | 76 de 76 | 6.26 M |
 | ronda-4 | [retail-pa](ronda-4/retail-pa/) | retail · PA | lucia, prospero | 22 de 22 · 0 de más | 76 de 76 | 6.57 M |
+| ronda-5 | [retail-br](ronda-5/retail-br/) | retail · BR | lucia, prospero | 22 de 22 · 0 de más | 76 de 76 | 7.22 M |
 
 ## Los defectos que encontraron
 

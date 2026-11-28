@@ -1,14 +1,14 @@
 # Análisis estadístico de las pruebas · familia EA
 
-Generado por `scripts/analisis_familias.py` desde `tests/evidencias/familias/ea/` · ronda más reciente: 5 · [English](ANALISIS.md)
+Generado por `scripts/analisis_familias.py` desde `tests/evidencias/familias/ea/` · ronda más reciente: 6 · [English](ANALISIS.md)
 
 No se edita a mano: cada cifra sale de la evidencia y el análisis se regenera con cada ronda.
 
 ## En una mirada
 
-La ronda más reciente, la 5, parcial, sobre 1 de las 10 entidades del material: 40 de 40 señales sembradas encontradas (margen del 95 %: 91,2–100 %) y 0 de más; 41 de 41 datos extraídos bien (100 %, margen del 95 %: 91,4–100 %); y 0 de 0 entidades de control sin ninguna señal.
+La ronda más reciente, la 6, parcial, sobre 1 de las 10 entidades del material: 39 de 39 señales sembradas encontradas (margen del 95 %: 91–100 %) y 0 de más; 41 de 41 datos extraídos bien (100 %, margen del 95 %: 91,4–100 %); y 0 de 0 entidades de control sin ninguna señal.
 
-Sumando las rondas 1–5, 396 de 396 señales encontradas, 1 de más y 616 de 621 datos bien. Las rondas repiten el mismo material: no son muestras independientes, y el margen se calcula sobre los casos de cada una.
+Sumando las rondas 1–6, 435 de 435 señales encontradas, 1 de más y 657 de 662 datos bien. Las rondas repiten el mismo material: no son muestras independientes, y el margen se calcula sobre los casos de cada una.
 
 ## Qué se probó y cómo
 
@@ -18,20 +18,20 @@ Cobertura: de las señales sembradas, cuántas encontró. Precisión: de las que
 
 |   |   |
 |---|---|
-| Rondas | 5; la más reciente, la 5, es parcial |
-| Material | Banca · Panamá |
+| Rondas | 6; la más reciente, la 6, es parcial |
+| Material | Manufactura · Brasil |
 | Entidades de control |  |
-| Corridas de una entidad | 19 |
-| Señales sembradas | 396 |
-| Datos calificados | 621 |
+| Corridas de una entidad | 20 |
+| Señales sembradas | 435 |
+| Datos calificados | 662 |
 
-## Resultados acumulados · rondas 1–5
+## Resultados acumulados · rondas 1–6
 
 | Métrica | Casos | Resultado | Margen del 95 % |
 |---|---|---|---|
-| Señales · cobertura | 396 de 396 | 100 % | 99–100 % |
-| Señales · precisión | 396 de 397 | 99,7 % | 98,5–100 % |
-| Extracción · datos correctos | 616 de 621 | 99,2 % | 98,1–99,7 % |
+| Señales · cobertura | 435 de 435 | 100 % | 99,1–100 % |
+| Señales · precisión | 435 de 436 | 99,8 % | 98,7–100 % |
+| Extracción · datos correctos | 657 de 662 | 99,2 % | 98,2–99,7 % |
 | Control · sin ninguna señal | 6 de 7 | 85,7 % | 48,6–97,5 % |
 
 ## Evolución por ronda
@@ -47,25 +47,26 @@ Una ronda que no corre todas las entidades es parcial: la primera, pequeña, ant
 | 3 | 1 | 100 % | 100 % | 100 % | 0 de 0 | 5,6 M | 0 |
 | 4 | 4 | 100 % | 100 % | 100 % | 1 de 1 | 22,4 M | 0 |
 | 5 | 1 | 100 % | 100 % | 100 % | 0 de 0 | 5,6 M | 0 |
+| 6 | 1 | 100 % | 100 % | 100 % | 0 de 0 | 5,5 M | 0 |
 
-## La ronda más reciente · ronda 5
+## La ronda más reciente · ronda 6
 
 | Métrica | Casos | Resultado | Margen del 95 % |
 |---|---|---|---|
-| Señales · cobertura | 40 de 40 | 100 % | 91,2–100 % |
-| Señales · precisión | 40 de 40 | 100 % | 91,2–100 % |
+| Señales · cobertura | 39 de 39 | 100 % | 91–100 % |
+| Señales · precisión | 39 de 39 | 100 % | 91–100 % |
 | Extracción · datos correctos | 41 de 41 | 100 % | 91,4–100 % |
 | Control · sin ninguna señal | 0 de 0 | — | — |
 
-## Por industria y país · ronda 5
+## Por industria y país · ronda 6
 
 | Material | Agentes | Señales | De más | Extracción | Tokens |
 |---|---|---|---|---|---|
-| Banca · Panamá | Ofelia | 40 de 40 | 0 | 41 de 41 | 5,6 M |
+| Manufactura · Brasil | Ofelia | 39 de 39 | 0 | 41 de 41 | 5,5 M |
 
-## Lo que falló, uno por uno · rondas 1–5
+## Lo que falló, uno por uno · rondas 1–6
 
-6 fallas en 19 corridas, cada una con el defecto que la explica: su origen dice si falló el agente o la prueba. Las cifras son las de la calificación original: 2 de esas fallas vinieron de la prueba —el arnés o la clave—, no del agente, y con la prueba corregida se califican como correctas.
+6 fallas en 20 corridas, cada una con el defecto que la explica: su origen dice si falló el agente o la prueba. Las cifras son las de la calificación original: 2 de esas fallas vinieron de la prueba —el arnés o la clave—, no del agente, y con la prueba corregida se califican como correctas.
 
 | Ronda | Material | Qué | Dónde | Defecto | Origen |
 |---|---|---|---|---|---|
@@ -96,7 +97,7 @@ Una ronda que no corre todas las entidades es parcial: la primera, pequeña, ant
 
 ## Consumo y próximo paso
 
-Las 5 rondas usaron 56 millones de tokens: 54,7 millones en las corridas calificadas y 1,2 en las que se repitieron después de corregir un defecto. En promedio, 2,9 millones por entidad.
+Las 6 rondas usaron 61,5 millones de tokens: 60,3 millones en las corridas calificadas y 1,2 en las que se repitieron después de corregir un defecto. En promedio, 3 millones por entidad.
 
 El material es sintético. Si una versión es estable o de laboratorio lo dice esta evidencia, no su número: estable, con el piso del margen del 95 % en 95 % o más en señales y en datos sobre la corrida más reciente de cada entidad, y ninguna señal en los controles (decisión 0020).
 

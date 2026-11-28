@@ -1,0 +1,27 @@
+{
+  "n": 10,
+  "agente": "valeria",
+  "comando": "won-to-invoice",
+  "argumento": "",
+  "inicio": "2026-11-28T13:36:46",
+  "estado": "success",
+  "error": false,
+  "segundos": 27,
+  "turnos": 7,
+  "tokens": 356988,
+  "tokens_salida": 3266,
+  "costo_usd": 0.154748,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-comercial/45678901000175-solucoes-digitais-do-tiete/corridas/2026-11-05-won-to-invoice-1.md",
+      "estado-comercial/45678901000175-solucoes-digitais-do-tiete/corridas/salida-won-to-invoice.md",
+      "estado-comercial/45678901000175-solucoes-digitais-do-tiete/ingresos/2026-11/reporte-won-to-invoice.md"
+    ],
+    "modificados": [
+      "estado-comercial/45678901000175-solucoes-digitais-do-tiete/corridas.json"
+    ],
+    "borrados": []
+  }
+}

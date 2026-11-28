@@ -1,0 +1,27 @@
+{
+  "n": 4,
+  "agente": "ofelia",
+  "comando": "ea-prep",
+  "argumento": "",
+  "inicio": "2026-11-28T13:44:05",
+  "estado": "success",
+  "error": false,
+  "segundos": 70,
+  "turnos": 11,
+  "tokens": 661367,
+  "tokens_salida": 4913,
+  "costo_usd": 0.6136598000000001,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-direccion/presidencia/corridas/2026-10-26-ea-prep-1.md",
+      "estado-direccion/presidencia/corridas/salida-ea-prep.md",
+      "estado-direccion/presidencia/reporte-ea-prep.md"
+    ],
+    "modificados": [
+      "estado-direccion/presidencia/corridas.json"
+    ],
+    "borrados": []
+  }
+}

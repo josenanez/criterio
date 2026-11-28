@@ -1,0 +1,28 @@
+{
+  "n": 12,
+  "agente": "prospero",
+  "comando": "campaigns-wake",
+  "argumento": "",
+  "inicio": "2026-11-28T13:26:35",
+  "estado": "success",
+  "error": false,
+  "segundos": 64,
+  "turnos": 15,
+  "tokens": 685492,
+  "tokens_salida": 5456,
+  "costo_usd": 0.499506,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-mercadeo/33123456000190-lojas-paulistas-sinteticas/corridas/2026-11-25-campaigns-scan-2.md",
+      "estado-mercadeo/33123456000190-lojas-paulistas-sinteticas/corridas/2026-11-25-campaigns-wake-1.md",
+      "estado-mercadeo/33123456000190-lojas-paulistas-sinteticas/corridas/salida-campaigns-wake.md"
+    ],
+    "modificados": [
+      "estado-mercadeo/33123456000190-lojas-paulistas-sinteticas/corridas.json",
+      "estado-mercadeo/33123456000190-lojas-paulistas-sinteticas/corridas/salida-campaigns-scan.md"
+    ],
+    "borrados": []
+  }
+}

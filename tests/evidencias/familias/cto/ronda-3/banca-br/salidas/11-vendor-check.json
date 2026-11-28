@@ -1,0 +1,28 @@
+{
+  "n": 11,
+  "agente": "domingo",
+  "comando": "vendor-check",
+  "argumento": "",
+  "inicio": "2026-11-28T13:15:28",
+  "estado": "success",
+  "error": false,
+  "segundos": 27,
+  "turnos": 10,
+  "tokens": 401793,
+  "tokens_salida": 2828,
+  "costo_usd": 0.15109749999999997,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-tecnologia/60123456000110-banco-bandeirante-sintetico/activos/2026-11/reporte-vendor-check.md",
+      "estado-tecnologia/60123456000110-banco-bandeirante-sintetico/corridas/2026-11-25-vendor-check-1.md",
+      "estado-tecnologia/60123456000110-banco-bandeirante-sintetico/corridas/2026-11-25-vendor-check-2.md",
+      "estado-tecnologia/60123456000110-banco-bandeirante-sintetico/corridas/salida-vendor-check.md"
+    ],
+    "modificados": [
+      "estado-tecnologia/60123456000110-banco-bandeirante-sintetico/corridas.json"
+    ],
+    "borrados": []
+  }
+}

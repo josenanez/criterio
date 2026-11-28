@@ -1,0 +1,35 @@
+{
+  "n": 1,
+  "agente": "ofelia",
+  "comando": "ea-setup",
+  "argumento": "direccion/presidencia",
+  "inicio": "2026-11-28T13:38:59",
+  "estado": "success",
+  "error": false,
+  "segundos": 102,
+  "turnos": 11,
+  "tokens": 480984,
+  "tokens_salida": 11789,
+  "costo_usd": 0.620807,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/corridas/direccion/2026-11-28-ea-setup-1.html",
+      ".criterio/corridas/direccion/2026-11-28-ea-setup-1.md",
+      ".criterio/corridas/direccion/corridas.json",
+      ".criterio/direccion/presidencia/config.json",
+      ".criterio/en-curso/<sesion>.json",
+      ".criterio/terminos/aceptacion-criterio-assistant-1.6.0-2026-10-26.md",
+      ".criterio/terminos/aceptacion-criterio-assistant-1.6.0-2026-10-26.pdf",
+      ".criterio/terminos/aceptacion-criterio-assistant-1.6.0-2026-10-26.sha256",
+      ".criterio/terminos/aceptaciones.json",
+      "estado-direccion/presidencia/corridas.json",
+      "estado-direccion/presidencia/corridas/2026-10-26-ea-setup-1.md",
+      "estado-direccion/presidencia/corridas/salida-ea-setup.md",
+      "estado-direccion/presidencia/reporte-ea-agenda.md",
+      "estado-direccion/presidencia/resultados.json"
+    ],
+    "modificados": [],
+    "borrados": []
+  }
+}

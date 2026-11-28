@@ -1,0 +1,28 @@
+{
+  "n": 9,
+  "agente": "domingo",
+  "comando": "asset-check",
+  "argumento": "",
+  "inicio": "2026-11-28T13:14:40",
+  "estado": "success",
+  "error": false,
+  "segundos": 25,
+  "turnos": 9,
+  "tokens": 360192,
+  "tokens_salida": 3030,
+  "costo_usd": 0.15362119999999999,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-tecnologia/60123456000110-banco-bandeirante-sintetico/activos/2026-11/reporte-asset-check.md",
+      "estado-tecnologia/60123456000110-banco-bandeirante-sintetico/activos/2026-11/resultados.json",
+      "estado-tecnologia/60123456000110-banco-bandeirante-sintetico/corridas/2026-11-25-asset-check-1.md",
+      "estado-tecnologia/60123456000110-banco-bandeirante-sintetico/corridas/salida-asset-check.md"
+    ],
+    "modificados": [
+      "estado-tecnologia/60123456000110-banco-bandeirante-sintetico/corridas.json"
+    ],
+    "borrados": []
+  }
+}

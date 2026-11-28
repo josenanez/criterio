@@ -199,6 +199,35 @@
   },
   {
    "incremento": 8,
+   "version": "1.7.0",
+   "estado": "en curso",
+   "industrias": [],
+   "paises": [
+    {
+     "codigo": "BR",
+     "nombre": {
+      "es": "Brasil",
+      "en": "Brazil"
+     }
+    }
+   ],
+   "es": {
+    "titulo": "Brasil, en portugués",
+    "entra": [
+     "Una oficina de la manufactura en Brasil, en portugués —la agenda de Outlook con la hora de São Paulo, los correos, las sesiones, las atas y el itinerario—, con todas las señales sembradas, corrida por Ofelia"
+    ],
+    "prueba": "La ronda 6 en Brasil, en portugués: 39 de 39 señales y 41 de 41 datos"
+   },
+   "en": {
+    "titulo": "Brazil, in Portuguese",
+    "entra": [
+     "A manufacturing office in Brazil, in Portuguese —the Outlook calendar on São Paulo time, the email, the sessions, the minutes and the itinerary—, with every signal seeded, run by Ofelia"
+    ],
+    "prueba": "Round 6 in Brazil, in Portuguese: 39 of 39 signals and 41 of 41 data items"
+   }
+  },
+  {
+   "incremento": 9,
    "version": null,
    "estado": "siguiente",
    "industrias": [],

@@ -1,0 +1,31 @@
+{
+  "n": 3,
+  "agente": "augusto",
+  "comando": "pipeline-check",
+  "argumento": "",
+  "inicio": "2026-11-28T13:30:49",
+  "estado": "success",
+  "error": false,
+  "segundos": 34,
+  "turnos": 7,
+  "tokens": 365417,
+  "tokens_salida": 4955,
+  "costo_usd": 0.1826431,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/corridas/comercial/2026-11-28-pipeline-check-1.html",
+      ".criterio/corridas/comercial/2026-11-28-pipeline-check-1.md",
+      ".criterio/en-curso/<sesion>.json",
+      "estado-comercial/45678901000175-solucoes-digitais-do-tiete/comercial/2026-11/reporte-pipeline-check.md",
+      "estado-comercial/45678901000175-solucoes-digitais-do-tiete/comercial/2026-11/resultados.json",
+      "estado-comercial/45678901000175-solucoes-digitais-do-tiete/corridas/2026-11-05-pipeline-check-1.md",
+      "estado-comercial/45678901000175-solucoes-digitais-do-tiete/corridas/salida-pipeline-check.md"
+    ],
+    "modificados": [
+      ".criterio/corridas/comercial/corridas.json",
+      "estado-comercial/45678901000175-solucoes-digitais-do-tiete/corridas.json"
+    ],
+    "borrados": []
+  }
+}

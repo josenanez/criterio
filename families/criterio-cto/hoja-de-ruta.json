@@ -122,6 +122,35 @@
   },
   {
    "incremento": 4,
+   "version": "0.4.0",
+   "estado": "en curso",
+   "industrias": [],
+   "paises": [
+    {
+     "codigo": "BR",
+     "nombre": {
+      "es": "Brasil",
+      "en": "Brazil"
+     }
+    }
+   ],
+   "es": {
+    "titulo": "Brasil, en portugués",
+    "entra": [
+     "Una entidad de la banca en Brasil, en portugués —las exportaciones con sus columnas brasileñas, las actas, la política y los contratos—, con todas las señales sembradas, corrida por Fausto y Domingo"
+    ],
+    "prueba": "La ronda 3 en Brasil, en portugués: 24 de 24 señales y 61 de 61 datos"
+   },
+   "en": {
+    "titulo": "Brazil, in Portuguese",
+    "entra": [
+     "A banking entity in Brazil, in Portuguese —exports with Brazilian column names, minutes, policy and contracts—, with every signal seeded, run by Fausto and Domingo"
+    ],
+    "prueba": "Round 3 in Brazil, in Portuguese: 24 of 24 signals and 61 of 61 data items"
+   }
+  },
+  {
+   "incremento": 5,
    "version": null,
    "estado": "siguiente",
    "industrias": [],

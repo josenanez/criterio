@@ -1,0 +1,29 @@
+{
+  "n": 12,
+  "agente": "valeria",
+  "comando": "revenue-wake",
+  "argumento": "",
+  "inicio": "2026-11-28T13:37:36",
+  "estado": "success",
+  "error": false,
+  "segundos": 76,
+  "turnos": 16,
+  "tokens": 622267,
+  "tokens_salida": 6798,
+  "costo_usd": 0.5121302,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-comercial/45678901000175-solucoes-digitais-do-tiete/corridas/2026-11-05-commission-check-2.md",
+      "estado-comercial/45678901000175-solucoes-digitais-do-tiete/corridas/2026-11-05-deal-scan-2.md",
+      "estado-comercial/45678901000175-solucoes-digitais-do-tiete/corridas/2026-11-05-revenue-wake-1.md",
+      "estado-comercial/45678901000175-solucoes-digitais-do-tiete/corridas/salida-revenue-wake.md",
+      "estado-comercial/45678901000175-solucoes-digitais-do-tiete/ingresos/2026-10/reporte-commission-check.md"
+    ],
+    "modificados": [
+      "estado-comercial/45678901000175-solucoes-digitais-do-tiete/corridas.json"
+    ],
+    "borrados": []
+  }
+}

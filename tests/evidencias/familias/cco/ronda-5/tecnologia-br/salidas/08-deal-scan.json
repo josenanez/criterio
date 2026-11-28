@@ -1,0 +1,27 @@
+{
+  "n": 8,
+  "agente": "valeria",
+  "comando": "deal-scan",
+  "argumento": "",
+  "inicio": "2026-11-28T13:35:28",
+  "estado": "success",
+  "error": false,
+  "segundos": 59,
+  "turnos": 10,
+  "tokens": 495000,
+  "tokens_salida": 4988,
+  "costo_usd": 0.44413140000000007,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-comercial/45678901000175-solucoes-digitais-do-tiete/corridas/2026-11-05-deal-scan-1.md",
+      "estado-comercial/45678901000175-solucoes-digitais-do-tiete/corridas/salida-deal-scan.md",
+      "estado-comercial/45678901000175-solucoes-digitais-do-tiete/ingresos/2026-10/reporte-deal-scan.md"
+    ],
+    "modificados": [
+      "estado-comercial/45678901000175-solucoes-digitais-do-tiete/corridas.json"
+    ],
+    "borrados": []
+  }
+}

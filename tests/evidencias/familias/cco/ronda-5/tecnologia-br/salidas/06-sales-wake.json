@@ -1,0 +1,31 @@
+{
+  "n": 6,
+  "agente": "augusto",
+  "comando": "sales-wake",
+  "argumento": "",
+  "inicio": "2026-11-28T13:32:10",
+  "estado": "success",
+  "error": false,
+  "segundos": 65,
+  "turnos": 9,
+  "tokens": 376739,
+  "tokens_salida": 6245,
+  "costo_usd": 0.40760840000000004,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/corridas/comercial/2026-11-28-sales-wake-1.html",
+      ".criterio/corridas/comercial/2026-11-28-sales-wake-1.md",
+      ".criterio/en-curso/<sesion>.json",
+      "estado-comercial/45678901000175-solucoes-digitais-do-tiete/corridas/2026-11-05-pipeline-check-2.md",
+      "estado-comercial/45678901000175-solucoes-digitais-do-tiete/corridas/2026-11-05-pipeline-scan-2.md",
+      "estado-comercial/45678901000175-solucoes-digitais-do-tiete/corridas/2026-11-05-sales-wake-1.md",
+      "estado-comercial/45678901000175-solucoes-digitais-do-tiete/corridas/salida-sales-wake.md"
+    ],
+    "modificados": [
+      ".criterio/corridas/comercial/corridas.json",
+      "estado-comercial/45678901000175-solucoes-digitais-do-tiete/corridas.json"
+    ],
+    "borrados": []
+  }
+}
