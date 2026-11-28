@@ -16,8 +16,8 @@ Todas las familias en un solo documento. Se genera con `scripts/hoja.py` desde l
 | Criterio PMO · Gobierno de proyectos | Vera, Samuel, Alba | 1.4.2 | Estable | Incremento 9 · Las reuniones de Claude Meetings |
 | Criterio CFO · El área financiera | Clara, Tomás, Áurea | 1.7.2 | Estable | Incremento 13 · Más exportaciones de ERP |
 | Criterio CLO · Contratos y cumplimiento | Fidel, Constanza | 1.9.1 | Estable | — |
-| Criterio EA · Dirección | Ofelia | 1.6.0 | Estable | 1.7.0 · Brasil, en portugués |
-| Criterio CCO · El área comercial | Augusto, Valeria | 1.5.0 | Estable | 1.6.0 · Brasil, en portugués |
+| Criterio EA · Dirección | Ofelia | 1.7.0 | Estable | Incremento 9 · Las juntas en Claude Meetings |
+| Criterio CCO · El área comercial | Augusto, Valeria | 1.6.0 | Estable | — |
 | Criterio CISO · La seguridad de la información | Alexis, Guillermo, Amparo | 1.6.0 | Estable | Incremento 8 · Qualys y Rapid7, cuando tengan su fuente |
 | Rostrum · el portal de todas las familias | — | 1.6.0 | — | — |
 
@@ -84,7 +84,7 @@ Todas las familias en un solo documento. Se genera con `scripts/hoja.py` desde l
 | 1.3.0 | Liberada | **Más rápida y más liviana**<br>· El reloj por el camino corto: si no toca nada, el motor deja la corrida registrada en una sola llamada (decisión 0032)<br>· Los reportes que presentan lo que el motor ya calculó corren con un modelo más pequeño<br>· Rostrum dice cuántos tokens usa cada agente, comando por comando: los de esta organización, solo con un sí, y los de las pruebas | La ronda 3 con Ofelia y todos sus comandos sobre banca: 50 de 50 señales y 51 de 51 datos, ninguna de más |
 | 1.5.0 | Liberada | **México, Perú y Chile**<br>· Tres oficinas nuevas, cada una con un país y una industria: retail en México, manufactura en Perú y tecnología en Chile, con un control para el grupo<br>· La ciudad por su nombre corto: la sala en «Las Condes, Santiago» es presencial en Santiago de Chile | La ronda 4 en México, Perú y Chile: 118 de 118 señales, 148 de 148 datos y ningún control con una señal |
 | 1.6.0 | Liberada | **Panamá**<br>· Una entidad de la banca en Panamá, con todas las señales sembradas, corrida por Ofelia | La ronda 5 en Panamá: 40 de 40 señales y 41 de 41 datos |
-| 1.7.0 | En curso | **Brasil, en portugués**<br>· Una oficina de la manufactura en Brasil, en portugués —la agenda de Outlook con la hora de São Paulo, los correos, las sesiones, las atas y el itinerario—, con todas las señales sembradas, corrida por Ofelia | La ronda 6 en Brasil, en portugués: 39 de 39 señales y 41 de 41 datos |
+| 1.7.0 | Liberada | **Brasil, en portugués**<br>· Una oficina de la manufactura en Brasil, en portugués —la agenda de Outlook con la hora de São Paulo, los correos, las sesiones, las atas y el itinerario—, con todas las señales sembradas, corrida por Ofelia | La ronda 6 en Brasil, en portugués: 39 de 39 señales y 41 de 41 datos |
 | Incremento 9 | Siguiente | **Las juntas en Claude Meetings**<br>· La transcripción y las notas de una junta en Claude Meetings, como un documento más de la sesión: Ofelia saca cada acuerdo con su responsable y su fecha, y lo sigue hasta su cierre<br>· Se construye cuando Claude Meetings —en beta desde el 12 de noviembre de 2026, para Google Meet y en los planes Team y Enterprise— permita exportar la transcripción, y se prueba con una exportación real | Una ronda con Ofelia sobre sesiones con su transcripción de Claude Meetings |
 
 ### Criterio CCO · El área comercial
@@ -99,7 +99,7 @@ Todas las familias en un solo documento. Se genera con `scripts/hoja.py` desde l
 | 1.2.0 | Liberada | **El reloj, con un sí**<br>· Al final del setup de la familia, una sola tarea programada que corre lo que toca hoy a cada agente, los días hábiles a las 7:00 como propuesta (decisión 0028)<br>· En Cowork, una tarea de la app; en Claude Code, el programador del equipo; en los dos, solo con un sí explícito<br>· La tarea solo procesa y escribe en el estado; no envía nada<br>· El comando del reloj de cada agente, bien nombrado en la página de la familia: decía share-findings | La verificación completa; el reloj, en la prueba de la versión |
 | 1.3.0 | Liberada | **Más rápida y más liviana**<br>· El reloj por el camino corto: si no toca nada, el motor deja la corrida registrada en una sola llamada (decisión 0032)<br>· Los reportes que presentan lo que el motor ya calculó corren con un modelo más pequeño<br>· Rostrum dice cuántos tokens usa cada agente, comando por comando: los de esta organización, solo con un sí, y los de las pruebas | La ronda 3 con Augusto y Valeria y todos sus comandos sobre manufactura de México: 20 de 20 señales y 5 de 5 datos, ninguna de más |
 | 1.5.0 | Liberada | **Panamá**<br>· Una entidad del retail en Panamá, con todas las señales sembradas, corrida por Augusto y Valeria | La ronda 4 en Panamá: 18 de 18 señales y 5 de 5 datos |
-| 1.6.0 | En curso | **Brasil, en portugués**<br>· Una entidad de la tecnología en Brasil, en portugués —las tablas de referencia, las etapas del CRM, las propuestas, los pedidos de compra y las cotizaciones—, con todas las señales sembradas, corrida por Augusto y Valeria | La ronda 5 en Brasil, en portugués: 23 de 23 señales y 5 de 5 datos |
+| 1.6.0 | Liberada | **Brasil, en portugués**<br>· Una entidad de la tecnología en Brasil, en portugués —las tablas de referencia, las etapas del CRM, las propuestas, los pedidos de compra y las cotizaciones—, con todas las señales sembradas, corrida por Augusto y Valeria | La ronda 5 en Brasil, en portugués: 23 de 23 señales y 5 de 5 datos |
 
 ### Criterio CISO · La seguridad de la información
 
