@@ -53,7 +53,8 @@ FAMILIAS = {
     "clo": {"resultados": {"fidel": "contratos/resultados.json", "constanza": "cumplimiento/{periodo}/resultados.json"},
             "fichas": {"contratos": ("fidel", "contratos/{k}.json"), "cumplimiento": ("constanza", "cumplimiento/{periodo}/ficha.json")},
             "periodos": lambda c: {"periodo": c["periodo"]}},
-    "cco": {"resultados": {"augusto": "comercial/{periodo}/resultados.json", "valeria": "ingresos/{periodo}/resultados.json"},
+    "cco": {"normalizar": lambda ficha, espacio, clave: _cco_tipos(ficha),
+            "resultados": {"augusto": "comercial/{periodo}/resultados.json", "valeria": "ingresos/{periodo}/resultados.json"},
             "fichas": {"comercial": ("augusto", "comercial/{periodo}/ficha.json"), "ingresos": ("valeria", "ingresos/{periodo}/ficha.json")},
             "periodos": lambda c: {"periodo": c["periodo"]}},
     "ciso": {"resultados": {"alexis": "seguridad/{periodo}/resultados.json", "guillermo": "vulnerabilidades/{periodo}/resultados.json",
@@ -98,6 +99,19 @@ FAMILIAS = {
 COMUNES = {"share-findings"}
 # Lo que el agente escribe de suyo y no extrae de un documento: no se califica contra la clave.
 PROPIOS = {"questions"}
+
+
+def _cco_tipos(ficha: dict) -> dict:
+    """El tipo de un documento de evidencia vale por su nombre canónico o por el de la carpeta: en una
+    carpeta en portugués, una «proposta» es una `propuesta` y un «pedido de compra», una `orden_compra`,
+    y así lo resuelve el motor (`tipo_doc`). Para compararlo con la clave, que lo guarda por su nombre
+    canónico, se traduce igual que el motor."""
+    sys.path.insert(0, str(RAIZ / "plugins" / "criterio-sales" / "scripts"))
+    import ventas as V
+    for x in ficha.get("evidence") or []:
+        if x.get("type"):
+            x["type"] = V.tipo_doc(x["type"])
+    return ficha
 
 
 def _chro_elementos(ficha: dict, espacio: Path, clave: dict) -> dict:
