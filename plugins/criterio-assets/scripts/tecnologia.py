@@ -139,7 +139,7 @@ ALIAS = {
                     "sistema": ["sistema", "aplicacion", "system", "application", "app"]},
     "incidentes": {"incidente": ["incidente", "id_incidente", "numero", "incident", "incident_id", "number"],
                    "prioridad": ["prioridad", "priority", "prioridade", "severidad", "severity"],
-                   "mayor": ["incidente_mayor", "mayor", "major_incident", "major"],
+                   "mayor": ["incidente_mayor", "mayor", "major_incident", "major", "incidente_maior", "maior"],
                    "servicio": ["servicio", "service", "servico"],
                    "resuelto": ["fecha_de_solucion", "resuelto", "resuelto_el", "resolved", "resolved_at", "data_de_resolucao"]},
     "problemas": {"problema": ["problema", "id_problema", "problem", "problem_id"],
@@ -156,7 +156,7 @@ ALIAS = {
                    "fin_soporte": ["fin_de_soporte", "fin_soporte", "end_of_support", "eos", "fim_do_suporte"]},
     "licencias": {"software": ["software", "producto", "product", "programa"],
                   "compradas": ["licencias_compradas", "compradas", "purchased", "entitlements", "licencas_compradas"],
-                  "en_uso": ["licencias_en_uso", "en_uso", "instaladas", "asignadas", "in_use", "installed", "assigned", "em_uso"]},
+                  "en_uso": ["licencias_en_uso", "en_uso", "instaladas", "asignadas", "in_use", "installed", "assigned", "em_uso", "licencas_em_uso"]},
     "cumplimiento": {"proveedor": ["proveedor", "vendor", "fornecedor"],
                      "metrica": ["metrica", "indicador", "metric", "kpi"],
                      "periodo": ["periodo", "mes", "period", "month"],
@@ -187,13 +187,13 @@ PATRONES = {"catalogo": ("catalogo_de_servicios", "catalogo_servicios", "service
             "licencias": ("licencias", "licenses", "licences", "licencas"),
             "cumplimiento": ("cumplimiento", "sla", "compliance"),
             "facturas": ("facturas", "invoices", "notas_fiscais"),
-            "nube": ("factura_de_la_nube", "factura_nube", "costos_nube", "cloud_bill", "billing"),
-            "presupuesto_nube": ("presupuesto_de_la_nube", "presupuesto_nube", "cloud_budget")}
+            "nube": ("factura_de_la_nube", "factura_nube", "costos_nube", "cloud_bill", "billing", "fatura_da_nuvem", "fatura_nuvem", "custos_nuvem"),
+            "presupuesto_nube": ("presupuesto_de_la_nube", "presupuesto_nube", "cloud_budget", "orcamento_da_nuvem", "orcamento_nuvem")}
 CARPETA = {"catalogo": "00-politica", "cambios": "10-cambios", "despliegues": "10-cambios", "incidentes": "20-servicio", "problemas": "20-servicio",
            "disponibilidad": "20-servicio", "inventario": "30-activos", "licencias": "30-activos", "cumplimiento": "40-proveedores",
            "facturas": "40-proveedores", "nube": "50-nube", "presupuesto_nube": "50-nube"}
 # Dos patrones que se pisan: «cambios» no es la factura ni el presupuesto, y la factura de la nube no es la del proveedor.
-EXCLUYE = {"cambios": ("despliegues",), "facturas": ("nube",), "nube": ("presupuesto",)}
+EXCLUYE = {"cambios": ("despliegues",), "facturas": ("nube", "nuvem"), "nube": ("presupuesto", "orcamento")}
 
 
 def tabla(cfg: dict, que: str, no_proc: list) -> Hoja | None:

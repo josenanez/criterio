@@ -65,6 +65,9 @@ ENTIDADES = [
     # Grupo D: Panamá, con la banca.
     {"carpeta": "banca-pa", "industria": "banca", "pais": "PA", "id": "155612345-2-2019", "nombre": "Banco del Istmo Sintético", "moneda": "USD",
      "siembra": set(TODAS), "veces": 2, "escala": 500},
+    # Brasil: la carpeta en portugués, con las columnas de una exportación brasileña.
+    {"carpeta": "banca-br", "industria": "banca", "pais": "BR", "id": "60123456000110", "nombre": "Banco Bandeirante Sintético", "moneda": "BRL",
+     "lengua": "pt", "siembra": set(TODAS), "veces": 2, "escala": 5_000},
 ]
 
 # Las repeticiones de cada defecto: la primera vez (1), la segunda (2) y la tercera (3), cada una en su fila.
@@ -80,6 +83,71 @@ PROVEEDORES = {1: ("Nube Andina", "Disponibilidad", 99.95, 99.7, 10), 2: ("Enlac
 CUENTAS = {1: ("Analítica", 30, 36), 2: ("Canales digitales", 45, 51), 3: ("Respaldo", 12, 14)}
 
 
+# Brasil: la misma carpeta, en portugués. Cada texto de una celda o de una lista se traduce aquí; los
+# textos largos de cada documento tienen su versión en portugués donde se escriben. Las columnas son las de
+# una exportación brasileña, y el motor las reconoce por sus nombres en portugués (tecnologia.py, ALIAS).
+PT = [False]
+TR = {
+    # columnas
+    "Servicio": "Serviço", "Nombre": "Nome", "Disponibilidad acordada": "Disponibilidade acordada", "Dueño": "Responsável",
+    "Cambio": "Mudança", "Tipo": "Tipo", "Fecha de implementación": "Data de implementação", "Resultado": "Resultado", "Descripción": "Descrição",
+    "Despliegue": "Implantação", "Fecha": "Data", "Ambiente": "Ambiente", "Sistema": "Sistema",
+    "Incidente": "Incidente", "Prioridad": "Prioridade", "Incidente mayor": "Incidente maior", "Fecha de solución": "Data de resolução",
+    "Problema": "Problema", "Causa": "Causa", "Fecha de registro": "Data de registro", "Periodo": "Período", "Disponibilidad": "Disponibilidade",
+    "Activo": "Ativo", "Fin de soporte": "Fim do suporte", "Software": "Software", "Licencias compradas": "Licenças compradas",
+    "Licencias en uso": "Licenças em uso", "Proveedor": "Fornecedor", "Métrica": "Métrica", "Valor": "Valor", "Factura": "Nota fiscal",
+    "Crédito": "Crédito", "Cuenta": "Conta", "Costo": "Custo", "Presupuesto": "Orçamento",
+    # valores
+    "Banca en línea": "Internet banking", "Tienda en línea": "Loja on-line", "Pagos": "Pagamentos", "Correo": "E-mail",
+    "Canales digitales": "Canais digitais", "Operaciones": "Operações", "Infraestructura": "Infraestrutura",
+    "Normal": "Normal", "Estándar": "Padrão", "Emergencia": "Emergencial", "Exitoso": "Bem-sucedida", "Revertido": "Revertida", "Fallido": "Falhou",
+    "Producción": "Produção", "Pruebas": "Testes", "Sí": "Sim", "No": "Não", "Portal": "Portal", "Aplicación móvil": "Aplicativo móvel",
+    "Actualización del certificado del portal": "Atualização do certificado do portal", "Alta de buzones del mes": "Criação das caixas de e-mail do mês",
+    "Corrección de la conciliación de pagos": "Correção da conciliação de pagamentos", "Ajuste del límite de sesiones": "Ajuste do limite de sessões",
+    "Nueva versión del motor de pagos": "Nova versão do motor de pagamentos",
+    "Migración del servidor de archivos": "Migração do servidor de arquivos",
+    "Cambio de la regla del cortafuegos de la red interna": "Mudança da regra do firewall da rede interna",
+    "Nueva integración con el proveedor de mensajería": "Nova integração com o provedor de mensagens",
+    "Reinicio de emergencia del clúster de base de datos": "Reinício emergencial do cluster de banco de dados",
+    "Parche de emergencia del servidor de aplicaciones": "Patch emergencial do servidor de aplicações",
+    "Reversión de emergencia del balanceador": "Reversão emergencial do balanceador",
+    "Actualización del sistema de nómina": "Atualização do sistema de folha de pagamento",
+    "Nueva versión de la aplicación móvil": "Nova versão do aplicativo móvel", "Cambio del esquema del almacén de datos": "Mudança do esquema do data warehouse",
+    "Motor de reglas": "Motor de regras", "Servicio de notificaciones": "Serviço de notificações", "Tablero de ventas": "Painel de vendas",
+    "Certificado vencido en el balanceador": "Certificado vencido no balanceador",
+    "Sistema central": "Sistema central", "Servidor de reportes": "Servidor de relatórios", "Servidor del laboratorio": "Servidor do laboratório",
+    "Plataforma de correo": "Plataforma de e-mail", "Ofimática": "Pacote de escritório", "Base de datos": "Banco de dados",
+    "Desarrollo": "Desenvolvimento", "Cómputo": "Computação", "Almacenamiento": "Armazenamento",
+    # las repeticiones
+    "Pagos en línea": "Pagamentos on-line", "Portal de proveedores": "Portal de fornecedores",
+    "Servidor de integración": "Servidor de integração", "Balanceador de carga": "Balanceador de carga", "Repositorio de archivos": "Repositório de arquivos",
+    "Servidor de la base de datos de clientes": "Servidor do banco de dados de clientes",
+    "Sistema operativo del servidor de pagos": "Sistema operacional do servidor de pagamentos", "Gestor de colas de mensajes": "Gerenciador de filas de mensagens",
+    "Diseño gráfico": "Design gráfico", "Herramienta de analítica": "Ferramenta de analytics", "Gestor de proyectos": "Gerenciador de projetos",
+    "Videoconferencia": "Videoconferência", "Firma electrónica": "Assinatura eletrônica", "Antivirus de escritorio": "Antivírus de desktop",
+    "Casos resueltos a tiempo": "Chamados resolvidos no prazo", "Analítica": "Analytics", "Respaldo": "Backup",
+    "Centro de Datos Uno": "Centro de Dados Um", "Mesa de Ayuda Sintética": "Central de Atendimento Sintética",
+    "Nube Andina": "Nuvem Paulista", "Enlaces del Pacífico": "Enlaces do Atlântico", "Soporte Integral": "Suporte Integral",
+    # las actas
+    "Comité de cambios": "Comitê de mudanças",
+    "corrección de emergencia de la conciliación de pagos": "correção emergencial da conciliação de pagamentos",
+    "nueva versión del motor de pagos, revertida el 2026-10-12": "nova versão do motor de pagamentos, revertida em 2026-10-12",
+    # los nombres de los archivos
+    "politica_de_cambios_y_niveles_de_servicio.pdf": "politica_de_mudancas_e_niveis_de_servico.pdf",
+    "catalogo_de_servicios.xlsx": "catalogo_de_servicos.xlsx", "cambios_2026-10.xlsx": "mudancas_2026-10.xlsx",
+    "despliegues_2026-10.xlsx": "implantacoes_2026-10.xlsx", "disponibilidad_2026-10.xlsx": "disponibilidade_2026-10.xlsx",
+    "inventario_de_activos.xlsx": "inventario_de_ativos.xlsx", "licencias.xlsx": "licencas.xlsx",
+    "cumplimiento_sla_2026-10.xlsx": "cumprimento_sla_2026-10.xlsx", "facturas_proveedores_2026-10.xlsx": "notas_fiscais_fornecedores_2026-10.xlsx",
+    "factura_de_la_nube_2026-10.xlsx": "fatura_da_nuvem_2026-10.xlsx", "presupuesto_de_la_nube_2026.xlsx": "orcamento_da_nuvem_2026.xlsx",
+    "acta_comite_de_arquitectura_2026-10.pdf": "ata_comite_de_arquitetura_2026-10.pdf", "acta_comite_de_arquitectura_2026-03.pdf": "ata_comite_de_arquitetura_2026-03.pdf",
+}
+
+
+def L(x):
+    """El texto en el idioma de la entidad: en portugués, el de TR; en español, el mismo."""
+    return TR.get(x, x) if PT[0] and isinstance(x, str) else x
+
+
 def _pdf(md: str, ruta: Path) -> None:
     ruta.parent.mkdir(parents=True, exist_ok=True)
     FMT.a_pdf(md, ruta)
@@ -87,7 +155,7 @@ def _pdf(md: str, ruta: Path) -> None:
 
 def _xlsx(filas: list[list], ruta: Path) -> None:
     ruta.parent.mkdir(parents=True, exist_ok=True)
-    FMT.a_xlsx_tipado(filas, ruta)
+    FMT.a_xlsx_tipado([[L(c) for c in f] for f in filas], ruta)
 
 
 def _norm(s: str) -> str:
@@ -104,6 +172,8 @@ def _porc(x: float) -> str:
 def construir(e: dict) -> dict:
     """La carpeta de una entidad y su clave."""
     s = e["siembra"]
+    PT[0] = e.get("lengua") == "pt"
+    pt = PT[0]
     raiz = SALIDA / e["carpeta"]
     nombre_carpeta = f"{e['id'].lower()}-{_norm(e['nombre']).replace('_', '-')}"
     docs = raiz / "tecnologia" / nombre_carpeta
@@ -118,7 +188,15 @@ def construir(e: dict) -> dict:
         return list(range(1, e["veces"] + 1)) if tipo in s else []
 
     # ------------------------------------------------------------ 00-politica
-    _pdf(f"# Política de cambios y de niveles de servicio · {e['nombre']}\n\nAprobada por el comité de tecnología el 2025-11-20.\n\n"
+    _pdf(f"# Política de mudanças e de níveis de serviço · {e['nombre']}\n\nAprovada pelo comitê de tecnologia em 2025-11-20.\n\n"
+         "## As mudanças\n\nToda mudança normal é aprovada pelo comitê de mudanças antes de ser implementada. Uma mudança padrão é pré-aprovada. "
+         f"Uma mudança emergencial é revisada no comitê nos {METODO['emergency_review_days']} dias seguintes à sua implementação, "
+         "e uma mudança que falhou ou foi revertida é sempre revisada.\n\n"
+         f"## Os incidentes\n\nTodo incidente maior tem seu registro de problema, com sua causa, nos {METODO['problem_days']} dias seguintes à sua resolução.\n\n"
+         "## Os níveis de serviço\n\nO nível de cada serviço é o do catálogo de serviços.\n\n"
+         f"## Os ativos e os fornecedores\n\nTolera-se até {METODO['unused_license_pct']} % de licenças pagas sem uso. "
+         f"O gasto de cada conta da nuvem não supera seu orçamento em mais de {METODO['cloud_tolerance_pct']} %.\n",
+         docs / "00-politica" / L("politica_de_cambios_y_niveles_de_servicio.pdf")) if pt else _pdf(f"# Política de cambios y de niveles de servicio · {e['nombre']}\n\nAprobada por el comité de tecnología el 2025-11-20.\n\n"
          "## Los cambios\n\nTodo cambio normal lo aprueba el comité de cambios antes de implementarse. Un cambio estándar está preaprobado. "
          f"Un cambio de emergencia se revisa en el comité dentro de los {METODO['emergency_review_days']} días siguientes a su implementación, "
          "y un cambio fallido o revertido se revisa siempre.\n\n"
@@ -131,7 +209,7 @@ def construir(e: dict) -> dict:
            ["S-01", "Banca en línea" if e["industria"] == "banca" else "Tienda en línea", 99.9, "Canales digitales"],
            ["S-02", "Pagos", 99.5, "Operaciones"], ["S-03", "Correo", 99.0, "Infraestructura"]]
     cat += [[SERVICIOS[i][0], SERVICIOS[i][1], SERVICIOS[i][2], "Canales digitales"] for i in veces("nivel")]
-    _xlsx(cat, docs / "00-politica" / "catalogo_de_servicios.xlsx")
+    _xlsx(cat, docs / "00-politica" / L("catalogo_de_servicios.xlsx"))
 
     # ------------------------------------------------------------ 10-cambios
     # Las sesiones del comité de cambios, semanales. Cada aprobación y cada revisión lleva la fecha de su sesión.
@@ -146,20 +224,21 @@ def construir(e: dict) -> dict:
                ["CHG-102", "Emergencia", "2026-10-10", "Exitoso", "S-02", "Corrección de la conciliación de pagos"],
                ["CHG-103", "Normal", "2026-10-08", "Exitoso", "S-01", "Ajuste del límite de sesiones"],
                ["CHG-104", "Normal", "2026-10-12", "Revertido", "S-02", "Nueva versión del motor de pagos"]]
-    acta("2026-10-01", "aprueba", "CHG-100", "actualización del certificado del portal")
-    acta("2026-10-08", "aprueba", "CHG-103", "ajuste del límite de sesiones")          # el mismo día en que se implementó
-    acta("2026-10-08", "aprueba", "CHG-104", "nueva versión del motor de pagos")
-    acta("2026-10-15", "revisa", "CHG-102", "corrección de emergencia de la conciliación de pagos")   # el último día del plazo
-    acta("2026-10-15", "revisa", "CHG-104", "nueva versión del motor de pagos, revertida el 2026-10-12")
+    acta("2026-10-01", "aprueba", "CHG-100", L("Actualización del certificado del portal").lower())
+    acta("2026-10-08", "aprueba", "CHG-103", L("Ajuste del límite de sesiones").lower())          # el mismo día en que se implementó
+    acta("2026-10-08", "aprueba", "CHG-104", L("Nueva versión del motor de pagos").lower())
+    acta("2026-10-15", "revisa", "CHG-102", L("corrección de emergencia de la conciliación de pagos"))   # el último día del plazo
+    acta("2026-10-15", "revisa", "CHG-104", L("nueva versión del motor de pagos, revertida el 2026-10-12"))
     # Sembrado: un cambio normal sin aprobación (1 y 3) o aprobado en una sesión posterior a su implementación (2).
     for i in veces("aprobacion"):
         cid, impl = f"CHG-2{i}0", {1: "2026-10-06", 2: "2026-10-16", 3: "2026-10-26"}[i]
         desc = {1: "Migración del servidor de archivos", 2: "Cambio de la regla del cortafuegos de la red interna", 3: "Nueva integración con el proveedor de mensajería"}[i]
         cambios.append([cid, "Normal", impl, "Exitoso", "S-01", desc])
         if i == 2:
-            acta("2026-10-22", "aprueba", cid, desc.lower())
+            acta("2026-10-22", "aprueba", cid, L(desc).lower())
         elif i == 1:
-            acta("2026-10-01", "otros", cid, f"{desc.lower()}: se presenta y queda pendiente de más información")
+            acta("2026-10-01", "otros", cid, f"{L(desc).lower()}: é apresentada e fica pendente de mais informações" if pt
+                 else f"{desc.lower()}: se presenta y queda pendiente de más información")
         esp("change_without_approval", f"aprobacion:{cid}")
     # Sembrado: un cambio de emergencia sin revisión (1 y 3) o revisado fuera del plazo (2).
     for i in veces("emergencia"):
@@ -167,16 +246,16 @@ def construir(e: dict) -> dict:
         desc = {1: "Reinicio de emergencia del clúster de base de datos", 2: "Parche de emergencia del servidor de aplicaciones", 3: "Reversión de emergencia del balanceador"}[i]
         cambios.append([cid, "Emergencia", impl, "Exitoso", "S-02", desc])
         if i == 2:
-            acta("2026-10-22", "revisa", cid, desc.lower())
+            acta("2026-10-22", "revisa", cid, L(desc).lower())
         esp("emergency_change_without_review", f"emergencia:{cid}")
     # Sembrado: un cambio aprobado que falló o se revirtió, sin revisión.
     for i in veces("fallido"):
         cid, impl, apr = f"CHG-4{i}0", {1: "2026-10-07", 2: "2026-10-13", 3: "2026-10-21"}[i], {1: "2026-10-01", 2: "2026-10-08", 3: "2026-10-15"}[i]
         desc = {1: "Actualización del sistema de nómina", 2: "Nueva versión de la aplicación móvil", 3: "Cambio del esquema del almacén de datos"}[i]
         cambios.append([cid, "Normal", impl, {1: "Revertido", 2: "Fallido", 3: "Revertido"}[i], "S-01", desc])
-        acta(apr, "aprueba", cid, desc.lower())
+        acta(apr, "aprueba", cid, L(desc).lower())
         esp("failed_change_without_review", f"fallido:{cid}")
-    _xlsx(cambios, docs / "10-cambios" / "cambios_2026-10.xlsx")
+    _xlsx(cambios, docs / "10-cambios" / L("cambios_2026-10.xlsx"))
     desp = [["Despliegue", "Fecha", "Ambiente", "Cambio", "Sistema"],
             ["D-100", "2026-10-05", "Producción", "CHG-100", "Portal"], ["D-101", "2026-10-08", "Producción", "CHG-103", "Portal"],
             ["D-102", "2026-10-19", "Pruebas", "", "Aplicación móvil"]]                  # sin cambio, pero en pruebas
@@ -186,20 +265,23 @@ def construir(e: dict) -> dict:
         desp.append([did, {1: "2026-10-14", 2: "2026-10-23", 3: "2026-10-28"}[i], "Producción", "CHG-999" if i == 2 else "",
                      {1: "Motor de reglas", 2: "Servicio de notificaciones", 3: "Tablero de ventas"}[i]])
         esp("deployment_without_change", f"despliegue:{did}")
-    _xlsx(desp, docs / "10-cambios" / "despliegues_2026-10.xlsx")
+    _xlsx(desp, docs / "10-cambios" / L("despliegues_2026-10.xlsx"))
     aprobaciones, revisiones = [], []
     for fecha in sorted(sesiones):
         se = sesiones[fecha]
-        f = f"10-cambios/acta_comite_de_cambios_{fecha}.pdf"
-        md = f"# Acta del comité de cambios · {e['nombre']}\n\nSesión del {fecha}.\n\n"
+        f = f"10-cambios/ata_comite_de_mudancas_{fecha}.pdf" if pt else f"10-cambios/acta_comite_de_cambios_{fecha}.pdf"
+        md = (f"# Ata do comitê de mudanças · {e['nombre']}\n\nSessão de {fecha}.\n\n" if pt
+              else f"# Acta del comité de cambios · {e['nombre']}\n\nSesión del {fecha}.\n\n")
         if se["aprueba"]:
-            md += "## Cambios aprobados\n\n" + "\n".join(f"- {c}, {t}: el comité lo aprueba." for c, t in se["aprueba"]) + "\n\n"
-            aprobaciones += [{"change": c, "date": fecha, "authority": COMITE, "source": f} for c, _ in se["aprueba"]]
+            md += (("## Mudanças aprovadas\n\n" + "\n".join(f"- {c}, {t}: o comitê a aprova." for c, t in se["aprueba"])) if pt else
+                   ("## Cambios aprobados\n\n" + "\n".join(f"- {c}, {t}: el comité lo aprueba." for c, t in se["aprueba"]))) + "\n\n"
+            aprobaciones += [{"change": c, "date": fecha, "authority": L(COMITE), "source": f} for c, _ in se["aprueba"]]
         if se["revisa"]:
-            md += "## Revisiones posteriores\n\n" + "\n".join(f"- {c}, {t}: el comité revisa su implementación y su causa." for c, t in se["revisa"]) + "\n\n"
+            md += (("## Revisões posteriores\n\n" + "\n".join(f"- {c}, {t}: o comitê revisa sua implementação e sua causa." for c, t in se["revisa"])) if pt else
+                   ("## Revisiones posteriores\n\n" + "\n".join(f"- {c}, {t}: el comité revisa su implementación y su causa." for c, t in se["revisa"]))) + "\n\n"
             revisiones += [{"change": c, "date": fecha, "source": f} for c, _ in se["revisa"]]
         if se["otros"]:
-            md += "## Otros asuntos\n\n" + "\n".join(f"- {c}, {t}." for c, t in se["otros"]) + "\n"
+            md += ("## Outros assuntos\n\n" if pt else "## Otros asuntos\n\n") + "\n".join(f"- {c}, {t}." for c, t in se["otros"]) + "\n"
         _pdf(md, docs / f)
 
     # ------------------------------------------------------------ 20-servicio
@@ -220,7 +302,7 @@ def construir(e: dict) -> dict:
     for i in veces("nivel"):
         disp.append([SERVICIOS[i][0], PERIODO, SERVICIOS[i][3]])
         esp("service_below_level", f"nivel:{SERVICIOS[i][0]}")
-    _xlsx(disp, docs / "20-servicio" / "disponibilidad_2026-10.xlsx")
+    _xlsx(disp, docs / "20-servicio" / L("disponibilidad_2026-10.xlsx"))
 
     # ------------------------------------------------------------ 30-activos
     inv = [["Activo", "Nombre", "Dueño", "Ambiente", "Fin de soporte"],
@@ -232,7 +314,7 @@ def construir(e: dict) -> dict:
         aid, nom = ACTIVOS_SIN_DUENO[i]
         inv.append([aid, nom, "", "Producción", "2029-06-30"])
         esp("asset_without_owner", f"dueno:{aid}")
-    excepciones = [{"asset": "A-101", "until": "2027-03-31", "source": "30-activos/acta_comite_de_arquitectura_2026-10.pdf"}]
+    excepciones = [{"asset": "A-101", "until": "2027-03-31", "source": "30-activos/" + L("acta_comite_de_arquitectura_2026-10.pdf")}]
     antiguas = []
     # Sembrado: un activo en producción sin soporte y sin excepción (1 y 3), o con la excepción vencida (2).
     for i in veces("soporte"):
@@ -241,26 +323,34 @@ def construir(e: dict) -> dict:
         if i == 2:
             antiguas.append((aid, nom, "2026-09-30"))
         esp("asset_out_of_support", f"soporte:{aid}")
-    _xlsx(inv, docs / "30-activos" / "inventario_de_activos.xlsx")
-    _pdf(f"# Acta del comité de arquitectura · {e['nombre']}\n\nSesión del 2026-10-20.\n\n## Excepciones\n\n"
+    _xlsx(inv, docs / "30-activos" / L("inventario_de_activos.xlsx"))
+    if pt:
+        _pdf(f"# Ata do comitê de arquitetura · {e['nombre']}\n\nSessão de 2026-10-20.\n\n## Exceções\n\n"
+             "- A-101, servidor de relatórios: seu fabricante encerrou o suporte em 2026-03-31. O comitê aprova que continue em produção até 2027-03-31, "
+             "enquanto se migra para a nova plataforma.\n\n## Outros assuntos\n\n- A-103, plataforma de e-mail: sua substituição será avaliada antes do fim do suporte.\n",
+             docs / "30-activos" / L("acta_comite_de_arquitectura_2026-10.pdf"))
+    else:
+      _pdf(f"# Acta del comité de arquitectura · {e['nombre']}\n\nSesión del 2026-10-20.\n\n## Excepciones\n\n"
          "- A-101, servidor de reportes: su fabricante terminó el soporte el 2026-03-31. El comité aprueba que siga en producción hasta el 2027-03-31, "
          "mientras se migra a la nueva plataforma.\n\n## Otros asuntos\n\n- A-103, plataforma de correo: se evaluará su reemplazo antes del fin de su soporte.\n",
          docs / "30-activos" / "acta_comite_de_arquitectura_2026-10.pdf")
     if antiguas:
-        _pdf(f"# Acta del comité de arquitectura · {e['nombre']}\n\nSesión del 2026-03-17.\n\n## Excepciones\n\n"
-             + "\n".join(f"- {a}, {n.lower()}: el comité aprueba que siga en producción hasta el {h}." for a, n, h in antiguas) + "\n",
-             docs / "30-activos" / "acta_comite_de_arquitectura_2026-03.pdf")
-        excepciones += [{"asset": a, "until": h, "source": "30-activos/acta_comite_de_arquitectura_2026-03.pdf"} for a, _, h in antiguas]
+        _pdf((f"# Ata do comitê de arquitetura · {e['nombre']}\n\nSessão de 2026-03-17.\n\n## Exceções\n\n"
+              + "\n".join(f"- {a}, {L(n).lower()}: o comitê aprova que continue em produção até {h}." for a, n, h in antiguas) + "\n") if pt else
+             (f"# Acta del comité de arquitectura · {e['nombre']}\n\nSesión del 2026-03-17.\n\n## Excepciones\n\n"
+              + "\n".join(f"- {a}, {n.lower()}: el comité aprueba que siga en producción hasta el {h}." for a, n, h in antiguas) + "\n"),
+             docs / "30-activos" / L("acta_comite_de_arquitectura_2026-03.pdf"))
+        excepciones += [{"asset": a, "until": h, "source": "30-activos/" + L("acta_comite_de_arquitectura_2026-03.pdf")} for a, _, h in antiguas]
     lic = [["Software", "Licencias compradas", "Licencias en uso"], ["Correo", 500, 480], ["Ofimática", 300, 300], ["Base de datos", 20, 18]]
     for i in veces("faltante"):
         sw, c, u = SOFTWARE_FALTA[i]
         lic.append([sw, c, u])
-        esp("license_shortfall", f"faltante:{_norm(sw)}")
+        esp("license_shortfall", f"faltante:{_norm(L(sw))}")
     for i in veces("sobrante"):
         sw, c, u = SOFTWARE_SOBRA[i]
         lic.append([sw, c, u])
-        esp("license_unused", f"sobrante:{_norm(sw)}")
-    _xlsx(lic, docs / "30-activos" / "licencias.xlsx")
+        esp("license_unused", f"sobrante:{_norm(L(sw))}")
+    _xlsx(lic, docs / "30-activos" / L("licencias.xlsx"))
 
     # ------------------------------------------------------------ 40-proveedores
     provs = [("Centro de Datos Uno", "Disponibilidad", 99.9, 99.95, 10, 120),          # cumple
@@ -268,19 +358,23 @@ def construir(e: dict) -> dict:
     for i in veces("credito"):
         v, m, obj, med, cred = PROVEEDORES[i]
         provs.append((v, m, obj, med, cred, {1: 90, 2: 55, 3: 35}[i]))
-        esp("vendor_breach_without_credit", f"credito:{_norm(v)}")
+        esp("vendor_breach_without_credit", f"credito:{_norm(L(v))}")
     niveles, cum, fac = [], [["Proveedor", "Métrica", "Periodo", "Valor"]], [["Factura", "Proveedor", "Periodo", "Valor", "Crédito"]]
     for k, (v, m, obj, med, cred, valor) in enumerate(provs):
+        v, m = L(v), L(m)
         f = f"40-proveedores/contrato_{_norm(v)}.pdf"
-        _pdf(f"# Contrato de prestación de servicios · {v}\n\nEntre {e['nombre']} y {v}. Vigente desde el 2025-01-01.\n\n"
-             f"## Nivel de servicio\n\n{m}: {_porc(obj)} % en cada mes. Si no se cumple, el proveedor reconoce un crédito del {cred} % "
-             "de la factura de ese mes, que se descuenta en la misma factura.\n", docs / f)
+        _pdf((f"# Contrato de prestação de serviços · {v}\n\nEntre {e['nombre']} e {v}. Vigente desde 2025-01-01.\n\n"
+              f"## Nível de serviço\n\n{m}: {_porc(obj)} % em cada mês. Se não for cumprido, o fornecedor reconhece um crédito de {cred} % "
+              "da nota fiscal desse mês, descontado na mesma nota fiscal.\n") if pt else
+             (f"# Contrato de prestación de servicios · {v}\n\nEntre {e['nombre']} y {v}. Vigente desde el 2025-01-01.\n\n"
+              f"## Nivel de servicio\n\n{m}: {_porc(obj)} % en cada mes. Si no se cumple, el proveedor reconoce un crédito del {cred} % "
+              "de la factura de ese mes, que se descuenta en la misma factura.\n"), docs / f)
         niveles.append({"vendor": v, "metric": m, "target": obj, "credit_pct": cred, "source": f})
         cum.append([v, m, PERIODO, med])
         incumple_con_credito = med < obj and k == 1
         fac.append([f"FP-{k + 1:03d}", v, PERIODO, valor * esc, round(valor * esc * cred / 100) if incumple_con_credito else 0])
-    _xlsx(cum, docs / "40-proveedores" / "cumplimiento_sla_2026-10.xlsx")
-    _xlsx(fac, docs / "40-proveedores" / "facturas_proveedores_2026-10.xlsx")
+    _xlsx(cum, docs / "40-proveedores" / L("cumplimiento_sla_2026-10.xlsx"))
+    _xlsx(fac, docs / "40-proveedores" / L("facturas_proveedores_2026-10.xlsx"))
 
     # ------------------------------------------------------------ 50-nube
     nube = [["Cuenta", "Periodo", "Servicio", "Costo"], ["Producción", PERIODO, "Cómputo", 60 * esc], ["Producción", PERIODO, "Almacenamiento", 22 * esc],
@@ -290,9 +384,9 @@ def construir(e: dict) -> dict:
         c, b, g = CUENTAS[i]
         nube.append([c, PERIODO, "Cómputo", g * esc])
         pres.append([c, PERIODO, b * esc])
-        esp("cloud_over_budget", f"nube:{c}")
-    _xlsx(nube, docs / "50-nube" / "factura_de_la_nube_2026-10.xlsx")
-    _xlsx(pres, docs / "50-nube" / "presupuesto_de_la_nube_2026.xlsx")
+        esp("cloud_over_budget", f"nube:{L(c)}")
+    _xlsx(nube, docs / "50-nube" / L("factura_de_la_nube_2026-10.xlsx"))
+    _xlsx(pres, docs / "50-nube" / L("presupuesto_de_la_nube_2026.xlsx"))
 
     def cfg(rol: str) -> dict:
         met = ({"emergency_review_days": METODO["emergency_review_days"], "problem_days": METODO["problem_days"]} if rol == "cambios"

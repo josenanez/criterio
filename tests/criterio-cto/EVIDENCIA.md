@@ -21,6 +21,13 @@ problemas y la disponibilidad de octubre en Excel; el inventario de activos y la
 actas del comité de arquitectura en PDF; el contrato de cada proveedor en PDF, con su cumplimiento y sus
 facturas en Excel; y la factura y el presupuesto de la nube en Excel.
 
+**Brasil, en portugués.** `banca-br` es la misma carpeta escrita como la tendría un banco brasileño: las
+exportaciones con sus columnas en portugués —«Mudança», «Data de implementação», «Incidente maior»,
+«Licenças em uso», «Nota fiscal», «Orçamento»—, los valores como «Emergencial», «Revertida», «Produção» o
+«Sim», y las actas, la política y los contratos en portugués. El motor reconoce esas columnas y esos
+valores por sus nombres en portugués (`tecnologia.py`, ALIAS y PATRONES); nada se mapea a mano en la
+configuración. Trae las doce señales dos veces y los mismos casos que se parecen a un defecto.
+
 ## Lo que se siembra, y la señal que tiene que levantar
 
 La lista exacta está en la clave de cada entidad, en `esperado`. Las tres entidades sembradas traen las doce
