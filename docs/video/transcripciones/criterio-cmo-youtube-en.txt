@@ -9,13 +9,13 @@
 0:11  Media Each campaign against its budget and its invoice
 0:13  Results Each report result against the platform
 0:17  Where it was tested
-0:17  3
+0:17  7
 0:17  countries
-0:17  5
+0:17  9
 0:17  test entities
-0:18  Colombia Peru Mexico
-0:19  Banking Manufacturing Retail
-0:19  and 2 control entities
+0:18  Colombia Ecuador Peru Chile Mexico Brazil Panama
+0:20  Banking Manufacturing Retail Insurance
+0:21  and 2 control entities
 0:27  Two agents and a portal
 0:28  Lucía
 0:28  What is advertised
@@ -30,17 +30,17 @@
 0:35  ✓ Matching each media invoice with its campaign and order
 0:36  What does it cost? Work it out with your numbers on the page.
 0:42  The evidence
-0:42  85.1%
+0:42  97.8%
 0:43  caught at least, with 95% confidence
-0:43  22cases tested
-0:45  Claims 4
-0:45  Promotions 2
-0:46  Approval 6
-0:46  Budget 6
-0:47  Media 2
-0:47  Results 2
+0:43  176cases tested
+0:45  Claims 32
+0:45  Promotions 16
+0:46  Approval 48
+0:46  Budget 48
+0:47  Media 16
+0:47  Results 16
 0:49  2 of 2 control entities without a single false alarm
-0:49  2 defects found in one round: all fixed and verified
+0:49  2 defects found in 6 rounds: all fixed and verified
 0:56  What it found
 0:56  The Colombian retailer in October with 6 open signals: «The lowest price on the market» with no source or date, «9 out of 10 customers recommend us» without its survey, the double-points promotion with no end date, a paid review not identified as advertising, a piece published before approval and a contact base used without cons
 1:03  The same retailer: the year-end season with 108 million invoiced on a budget of 100, a radio invoice with no campaign or purchase order, a campaign with no goal, sales in the report above the platform’s and outdoor media invoiced after its campaign ended.
@@ -52,6 +52,7 @@
 1:17  2
 1:17  Install the family
 1:17  /plugin install criterio-cmo@criterio
+1:18  3
 1:18  Set up and accept the terms
 1:18  /criterio-cmo:cmo-setup
 1:20  josenanez.com/agents/criterio-cmo

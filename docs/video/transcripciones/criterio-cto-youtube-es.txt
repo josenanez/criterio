@@ -1,0 +1,58 @@
+0:00  Datos de prueba
+0:00  La migración del servidor de archivos implementada sin aprobación.
+0:03  Fausto lo detectó antes de la decisión.
+0:06  Criterio CTO
+0:06  Chief Technology Officer
+0:08  Los cambios Cada cambio en producción con su aprobación y su revisión
+0:08  ServiceNow o Jira, exportados en Excel o CSV ISO/IEC 20000 incidentes y disponibilidad en Excel ISO/IEC 19770 inventario y licencias en Excel Contratos en PDF; facturas en Excel o CSV
+0:10  El servicio Cada incidente mayor con su causa; cada servicio contra su nivel
+0:11  Los activos Cada activo con su dueño, su soporte y su licencia
+0:13  Los proveedores y la nube Cada proveedor contra su nivel; la nube contra su presupuesto
+0:17  Dónde se probó
+0:17  7
+0:17  países
+0:17  9
+0:17  entidades de prueba
+0:18  Colombia Ecuador Perú Chile México Brasil Panamá
+0:20  Banca Retail Tecnología
+0:21  y 2 entidades de control
+0:27  Dos agentes y un portal
+0:28  Fausto
+0:28  Los cambios y el servicio
+0:29  Domingo
+0:29  Los activos y los proveedores
+0:29  Rostrum
+0:29  El portal
+0:33  Lo que hoy hace tu equipo, a mano
+0:34  ✓ Cruzar cada cambio y cada despliegue con su aprobación en las actas
+0:34  ✓ Seguir la causa de cada incidente mayor
+0:35  ✓ Revisar el dueño y el soporte de cada activo
+0:35  ✓ Cuadrar las licencias compradas con las que están en uso
+0:36  ¿Cuánto le cuesta? Calcúlalo con tus números en la página.
+0:42  La evidencia
+0:42  98,0 %
+0:43  detectado como mínimo, con 95 % de confianza
+0:43  192casos probados
+0:45  Los cambios 64
+0:45  Los incidentes 16
+0:46  El servicio 16
+0:46  Los activos 32
+0:47  Las licencias 32
+0:47  Los proveedores y la nube 32
+0:49  2 de 2 entidades de control sin una sola alarma falsa
+0:49  1 defecto encontrado en 4 rondas: corregido y verificado
+0:56  Lo que encontró
+0:56  El banco de Colombia en octubre con 18 señales abiertas: la migración del servidor de archivos implementada sin aprobación, un reinicio de emergencia sin revisión, la actualización de nómina revertida sin revisión, un despliegue sin cambio, un incidente mayor sin su problema y los pagos en línea por debajo de su nivel.
+1:03  El mismo banco: el servidor de integración sin dueño, el de la base de datos de clientes sin soporte ni excepción, 46 licencias de diseño gráfico en uso con 40 compradas, 190 de videoconferencia sin uso, un proveedor de nube por debajo de su nivel sin el crédito y la cuenta de analítica por encima de su presupuesto.
+1:10  Publica el estado de los cambios, del servicio y de los activos para la dirección. No recalcula nada.
+1:15  Código abierto · Apache 2.0
+1:16  1
+1:16  Agregar el marketplace
+1:16  /plugin marketplace add josenanez/criterio
+1:17  2
+1:17  Instalar la familia
+1:17  /plugin install criterio-cto@criterio
+1:18  3
+1:18  Configurar y aceptar los términos
+1:18  /criterio-cto:cto-setup
+1:20  josenanez.com/agents/criterio-cto

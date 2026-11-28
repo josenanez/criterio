@@ -1,0 +1,58 @@
+0:00  Test data
+0:00  The file server migration implemented without approval.
+0:02  Fausto caught it before the decision.
+0:06  Criterio CTO
+0:06  Chief Technology Officer
+0:08  Changes Each production change with its approval and review
+0:08  ServiceNow or Jira, exported in Excel or CSV ISO/IEC 20000 incidents and availability in Excel ISO/IEC 19770 inventory and licences in Excel Contracts in PDF; invoices in Excel or CSV
+0:10  Service Each major incident with its cause; each service against its level
+0:11  Assets Each asset with its owner, support and licence
+0:13  Vendors and cloud Each vendor against its level; the cloud against its budget
+0:17  Where it was tested
+0:17  7
+0:17  countries
+0:17  9
+0:17  test entities
+0:18  Colombia Ecuador Peru Chile Mexico Brazil Panama
+0:20  Banking Retail Technology
+0:21  and 2 control entities
+0:27  Two agents and a portal
+0:28  Fausto
+0:28  Changes and service
+0:29  Domingo
+0:29  Assets and vendors
+0:29  Rostrum
+0:29  The portal
+0:33  What your team does by hand today
+0:34  ✓ Matching each change and deployment with its approval in the minutes
+0:34  ✓ Following the cause of each major incident
+0:35  ✓ Checking each asset’s owner and support
+0:35  ✓ Reconciling the purchased licences with those in use
+0:36  What does it cost? Work it out with your numbers on the page.
+0:42  The evidence
+0:42  98.0%
+0:43  caught at least, with 95% confidence
+0:43  192cases tested
+0:45  Changes 64
+0:45  Incidents 16
+0:46  Service 16
+0:46  Assets 32
+0:47  Licences 32
+0:47  Vendors and cloud 32
+0:49  2 of 2 control entities without a single false alarm
+0:49  1 defect found in 4 rounds: fixed and verified
+0:56  What it found
+0:56  The Colombian bank in October with 18 open signals: the file server migration implemented without approval, an emergency restart with no review, the payroll update rolled back with no review, a deployment with no change, a major incident with no problem and online payments below their level.
+1:03  The same bank: the integration server with no owner, the customer database server with no support or exception, 46 graphic design licences in use with 40 purchased, 190 unused videoconferencing licences, a cloud vendor below its level with no credit and the analytics account above its budget.
+1:10  Publishes the state of changes, service and assets for management. It recalculates nothing.
+1:15  Open source · Apache 2.0
+1:16  1
+1:16  Add the marketplace
+1:16  /plugin marketplace add josenanez/criterio
+1:17  2
+1:17  Install the family
+1:17  /plugin install criterio-cto@criterio
+1:18  3
+1:18  Set up and accept the terms
+1:18  /criterio-cto:cto-setup
+1:20  josenanez.com/agents/criterio-cto

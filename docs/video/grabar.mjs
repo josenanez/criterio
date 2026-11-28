@@ -40,7 +40,7 @@ const TRAER = {
   ...['agentsMapa.ts', 'agentsTextos.ts'].map((f) => path.join('components', 'agents', f))],
   lib: [path.join('difusion', 'criterio-2-7-0', 'una-pagina.json'), ...['criterioImpresora', 'criterioNivelC', 'criterioRondas', 'criterioHojaDeRuta', 'criterioIndustrias', 'criterioRegistro',
     'criterioPaises', 'criterioSectores', 'criterioMapaGeo', 'criterioCfo', 'criterioClo', 'criterioEa', 'criterioCco', 'criterioCiso', 'criterioChro', 'criterioCae',
-    'criterioCdo', 'criterioCro', 'criterioCmo', 'criterioAnonimato'].map((f) => path.join('lib', `${f}.ts`))],
+    'criterioCdo', 'criterioCro', 'criterioCmo', 'criterioCto', 'criterioAnonimato'].map((f) => path.join('lib', `${f}.ts`))],
 };
 for (const [destino, archivos] of Object.entries(TRAER)) {
   fs.mkdirSync(path.join(AQUI, 'src', destino), { recursive: true });
@@ -63,13 +63,13 @@ if (spawnSync('ffmpeg', ['-version']).status !== 0) {
 // ni encabezado, solo el piso y la hoja: el README ya tiene su propio título.
 // El video es de la PMO y de la CFO: su tarjeta final lleva las cifras de sus rondas. Las familias
 // CFO, CLO y EA salen en GIF. FAMILIAS=cfo,clo graba solo esas.
-const FAMILIAS = (process.env.FAMILIAS || 'pmo,cfo,clo,ea,cco,ciso,chro,cae,cdo,cro,cmo,criterio').split(',');
+const FAMILIAS = (process.env.FAMILIAS || 'pmo,cfo,clo,ea,cco,ciso,chro,cae,cdo,cro,cmo,cto,criterio').split(',');
 const PIEZAS = (process.env.PIEZAS || 'video,gif,youtube,criterio,hoja,equipos,mapa').split(',');
 const IDIOMAS = (process.env.IDIOMAS || 'es,en').split(',');
 // Las familias con video, cada una con su tarjeta final en src/main.jsx.
 const VIDEOS = ['pmo', 'cfo'];
 // Las familias con video de YouTube: las que el portal publica con sus agentes (lib/criterio<Sigla>.ts).
-const YOUTUBE = ['pmo', 'cfo', 'clo', 'ea', 'cco', 'ciso', 'chro', 'cae', 'cdo', 'cro', 'cmo'];
+const YOUTUBE = ['pmo', 'cfo', 'clo', 'ea', 'cco', 'ciso', 'chro', 'cae', 'cdo', 'cro', 'cmo', 'cto'];
 const TOMAS = [
   ...VIDEOS.flatMap((familia) => IDIOMAS.map((idioma) =>
     ({ familia, idioma, tipo: 'video', ancho: 1080, alto: 1350, zoom: 1.38 }))),

@@ -9,13 +9,13 @@
 0:11  Las cifras Cada cifra del informe contra su fuente y su corte
 0:13  La calidad El linaje y las reglas contra su umbral
 0:17  Dónde se probó
-0:17  3
+0:17  6
 0:17  países
-0:17  5
+0:17  8
 0:17  entidades de prueba
-0:18  Colombia Perú México
-0:19  Banca Retail Seguros
-0:19  y 2 entidades de control
+0:18  Colombia Ecuador Perú Chile México Panamá
+0:20  Banca Cooperativas Retail Seguros
+0:20  y 2 entidades de control
 0:27  Dos agentes y un portal
 0:28  Custodia
 0:28  El gobierno
@@ -30,15 +30,15 @@
 0:35  ✓ Seguir el linaje de cada cifra hasta su sistema de origen
 0:36  ¿Cuánto le cuesta? Calcúlalo con tus números en la página.
 0:42  La evidencia
-0:42  87,9 %
+0:42  97,8 %
 0:43  detectado como mínimo, con 95 % de confianza
-0:43  28casos probados
-0:45  El catálogo 4
-0:45  Las políticas 4
-0:46  El glosario y el registro 6
-0:46  Las cifras 6
-0:47  El linaje 2
-0:47  Las reglas de calidad 6
+0:43  175casos probados
+0:45  El catálogo 26
+0:45  Las políticas 26
+0:46  El glosario y el registro 32
+0:46  Las cifras 39
+0:47  El linaje 13
+0:47  Las reglas de calidad 39
 0:49  2 de 2 entidades de control sin una sola alarma falsa
 0:56  El gobierno de los datos
 0:56  Lo que encontró
@@ -53,6 +53,7 @@
 1:17  2
 1:17  Instalar la familia
 1:17  /plugin install criterio-cdo@criterio
+1:18  3
 1:18  Configurar y aceptar los términos
 1:18  /criterio-cdo:cdo-setup
 1:20  josenanez.com/agents/criterio-cdo

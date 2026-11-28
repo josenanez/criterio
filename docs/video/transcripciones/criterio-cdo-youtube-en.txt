@@ -9,13 +9,13 @@
 0:11  Figures Each report figure against its source and cut-off
 0:13  Quality The lineage and the rules against their threshold
 0:17  Where it was tested
-0:17  3
+0:17  6
 0:17  countries
-0:17  5
+0:17  8
 0:17  test entities
-0:18  Colombia Peru Mexico
-0:19  Banking Retail Insurance
-0:19  and 2 control entities
+0:18  Colombia Ecuador Peru Chile Mexico Panama
+0:20  Banking Credit unions Retail Insurance
+0:20  and 2 control entities
 0:27  Two agents and a portal
 0:28  Custodia
 0:28  Governance
@@ -30,15 +30,15 @@
 0:35  ✓ Following each figure’s lineage to its source system
 0:36  What does it cost? Work it out with your numbers on the page.
 0:42  The evidence
-0:42  87.9%
+0:42  97.8%
 0:43  caught at least, with 95% confidence
-0:43  28cases tested
-0:45  The catalog 4
-0:45  Policies 4
-0:46  Glossary and register 6
-0:46  Figures 6
-0:47  Lineage 2
-0:47  Quality rules 6
+0:43  175cases tested
+0:45  The catalog 26
+0:45  Policies 26
+0:46  Glossary and register 32
+0:46  Figures 39
+0:47  Lineage 13
+0:47  Quality rules 39
 0:49  2 of 2 control entities without a single false alarm
 0:56  Data governance
 0:56  What it found
@@ -53,6 +53,7 @@
 1:17  2
 1:17  Install the family
 1:17  /plugin install criterio-cdo@criterio
+1:18  3
 1:18  Set up and accept the terms
 1:18  /criterio-cdo:cdo-setup
 1:20  josenanez.com/agents/criterio-cdo

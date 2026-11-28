@@ -9,13 +9,13 @@
 0:11  Indicators Each key indicator against its threshold and action
 0:13  Events Each loss event against its record and the register
 0:17  Where it was tested
-0:17  3
+0:17  7
 0:17  countries
-0:17  5
+0:17  9
 0:17  test entities
-0:18  Colombia Peru Brazil
-0:19  Banking Credit unions Insurance
-0:19  and 2 control entities
+0:18  Colombia Ecuador Peru Chile Mexico Brazil Panama
+0:20  Banking Credit unions Insurance
+0:21  and 2 control entities
 0:27  Two agents and a portal
 0:28  Severo
 0:28  Appetite
@@ -30,15 +30,15 @@
 0:35  ✓ Checking each loss event against its record
 0:36  What does it cost? Work it out with your numbers on the page.
 0:42  The evidence
-0:42  86.2%
+0:42  97.8%
 0:43  caught at least, with 95% confidence
-0:43  24cases tested
-0:45  Limits 4
-0:45  The framework 6
-0:46  Coverage 2
-0:46  Indicators 4
-0:47  Events 4
-0:47  Patterns 4
+0:43  172cases tested
+0:45  Limits 30
+0:45  The framework 37
+0:46  Coverage 15
+0:46  Indicators 30
+0:47  Events 30
+0:47  Patterns 30
 0:49  2 of 2 control entities without a single false alarm
 0:56  Risk appetite
 0:56  What it found
@@ -53,6 +53,7 @@
 1:17  2
 1:17  Install the family
 1:17  /plugin install criterio-cro@criterio
+1:18  3
 1:18  Set up and accept the terms
 1:18  /criterio-cro:cro-setup
 1:20  josenanez.com/agents/criterio-cro
