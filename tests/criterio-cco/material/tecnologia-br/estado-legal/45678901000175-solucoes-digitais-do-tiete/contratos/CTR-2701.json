@@ -1,0 +1,13 @@
+{
+  "code": "CTR-2701",
+  "counterparty": {
+    "name": "Banco Ipiranga S.A.",
+    "id": "61027000000170"
+  },
+  "value": 600000,
+  "start": "2026-10-13",
+  "end": "2027-12-31",
+  "signed_on": "2026-10-13",
+  "signed_by_both": true,
+  "source": "contratos/CTR-2701/10-contrato/contrato.pdf"
+}

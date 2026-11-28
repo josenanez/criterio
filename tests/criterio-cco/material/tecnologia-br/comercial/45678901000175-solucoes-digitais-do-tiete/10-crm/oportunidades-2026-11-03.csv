@@ -1,0 +1,21 @@
+Id,Name,AccountId,Amount,CloseDate,StageName,Probability,IsClosed,IsWon,LastActivityDate,OwnerId,CreatedDate,Contact_Email__c
+OPP-2701,Renovação de licenças,001A0000270000AaQZ,600000.00,2026-10-10,Ganha,100,true,true,2026-10-10,005A0000julian,2026-08-15T10:00:00.000Z,compras@banco_ipiran.com
+OPP-2702,Projeto de expansão,001A0000270001AaQZ,900000.00,2026-10-22,Ganha,100,true,true,2026-10-22,005A0000rafael,2026-08-15T10:00:00.000Z,compras@seguradora_p.com
+OPP-2703,Fornecimento anual,001A0000270002AaQZ,1250000.00,2026-11-20,Compromisso,80,false,false,2026-10-30,005A0000beatri,2026-08-15T10:00:00.000Z,compras@telecomunica.com
+OPP-2704,Serviço de suporte,001A0000270003AaQZ,450000.00,2026-12-15,Proposta,30,false,false,2026-10-29,005A0000julian,2026-08-15T10:00:00.000Z,compras@universidade.com
+OPP-2705,Ampliação de contrato,001A0000270004AaQZ,350000.00,2026-12-20,Qualificação,10,false,false,2026-09-12,005A0000rafael,2026-08-15T10:00:00.000Z,compras@logistica_sa.com
+OPP-2706,Piloto regional,001A0000270005AaQZ,300000.00,2026-10-28,Perdida,0,true,false,2026-10-28,005A0000beatri,2026-08-15T10:00:00.000Z,compras@energia_sola.com
+OPP-2707,Implementação por fases,001A0000270006AaQZ,550000.00,2026-12-18,Negociação,60,false,false,2026-10-31,005A0000julian,2026-08-15T10:00:00.000Z,compras@laboratorios.com
+OPP-2720,Pedido-quadro 20,001A0000270006AaQZ,400000.00,2026-12-12,Compromisso,80,false,false,2026-10-30,005A0000julian,2026-08-15T10:00:00.000Z,compras@laboratorios.com
+OPP-2721,Pedido-quadro 21,001A0000270000AaQZ,450000.00,2026-12-12,Compromisso,80,false,false,2026-10-30,005A0000julian,2026-08-15T10:00:00.000Z,compras@banco_ipiran.com
+OPP-2722,Pedido-quadro 22,001A0000270001AaQZ,500000.00,2026-12-12,Compromisso,80,false,false,2026-10-30,005A0000julian,2026-08-15T10:00:00.000Z,compras@seguradora_p.com
+OPP-2723,Prospecção 23,001A0000270002AaQZ,400000.00,2026-12-18,Qualificação,10,false,false,2026-09-05,005A0000rafael,2026-08-15T10:00:00.000Z,compras@telecomunica.com
+OPP-2724,Prospecção 24,001A0000270003AaQZ,250000.00,2026-12-18,Qualificação,10,false,false,2026-09-05,005A0000rafael,2026-08-15T10:00:00.000Z,compras@universidade.com
+OPP-2725,Prospecção 25,001A0000270004AaQZ,300000.00,2026-12-18,Qualificação,10,false,false,2026-09-05,005A0000rafael,2026-08-15T10:00:00.000Z,compras@logistica_sa.com
+OPP-2726,Renovação anual 26,001A0000270005AaQZ,400000.00,2026-12-20,Qualificação,10,false,false,2026-10-31,005A0000julian,2026-08-15T10:00:00.000Z,compras@energia_sola.com
+OPP-2727,Renovação anual 27,001A0000270006AaQZ,300000.00,2026-12-20,Qualificação,10,false,false,2026-10-31,005A0000julian,2026-08-15T10:00:00.000Z,compras@laboratorios.com
+OPP-2728,Renovação anual 28,001A0000270000AaQZ,350000.00,2026-12-20,Qualificação,10,false,false,2026-10-31,005A0000julian,2026-08-15T10:00:00.000Z,compras@banco_ipiran.com
+OPP-2729,Cotação especial 29,001A0000270001AaQZ,500000.00,2026-12-10,Negociação,60,false,false,2026-10-29,005A0000rafael,2026-08-15T10:00:00.000Z,compras@seguradora_p.com
+OPP-2730,Cotação especial 30,001A0000270002AaQZ,550000.00,2026-12-10,Negociação,60,false,false,2026-10-29,005A0000rafael,2026-08-15T10:00:00.000Z,compras@telecomunica.com
+OPP-2731,Venda direta 31,001A0000270007AaQZ,150000.00,2026-10-06,Ganha,100,true,true,2026-10-06,005A0000beatri,2026-08-15T10:00:00.000Z,compras@cliente_come.com
+OPP-2732,Venda direta 32,001A0000270008AaQZ,200000.00,2026-10-07,Ganha,100,true,true,2026-10-07,005A0000beatri,2026-08-15T10:00:00.000Z,compras@cliente_come.com

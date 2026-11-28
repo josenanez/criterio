@@ -1,0 +1,13 @@
+{
+  "code": "CTR-2705",
+  "counterparty": {
+    "name": "Energia Solar Minas S.A.",
+    "id": "61027005000100"
+  },
+  "value": 400000,
+  "start": "2026-09-10",
+  "end": "2027-12-31",
+  "signed_on": "2026-09-10",
+  "signed_by_both": true,
+  "source": "contratos/CTR-2705/10-contrato/contrato.pdf"
+}

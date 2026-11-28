@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """El material de prueba de la familia CCO: dos industrias por país y una entidad de control, en
-Colombia, México, Ecuador, Perú y Chile.
+Colombia, México, Ecuador, Perú y Chile; un retail en Panamá y una empresa de tecnología en Brasil, en
+portugués.
 
     python3 tests/criterio-cco/generar.py          escribe tests/criterio-cco/material/
 
@@ -71,9 +72,52 @@ TASA = 3.0
 
 # Lo que cambia de un país a otro en el material: la forma de la sociedad de un cliente nuevo, el
 # prefijo de un teléfono y cómo se escribe una cifra. El IVA de cada factura sale del registro de países.
-FORMA = {"CO": "S.A.S.", "MX": "S.A. de C.V.", "EC": "S.A.", "PE": "S.A.C.", "CL": "SpA", "PA": "S.A."}
-PREFIJO = {"CO": "+57 601", "MX": "+57 601", "EC": "+593 2", "PE": "+51 1", "CL": "+56 2", "PA": "+507"}
-SIMBOLO = {"PE": "S/"}
+FORMA = {"CO": "S.A.S.", "MX": "S.A. de C.V.", "EC": "S.A.", "PE": "S.A.C.", "CL": "SpA", "PA": "S.A.", "BR": "Ltda."}
+PREFIJO = {"CO": "+57 601", "MX": "+57 601", "EC": "+593 2", "PE": "+51 1", "CL": "+56 2", "PA": "+507", "BR": "+55 11"}
+SIMBOLO = {"PE": "S/", "BR": "R$"}
+
+# Brasil: la misma carpeta, en portugués. Las tablas de referencia, la exportación, la liquidación y
+# los documentos escritos llevan sus nombres y sus textos en portugués; el motor los reconoce por esos
+# nombres (ventas.py, ALIAS, ARCHIVOS, TIPOS_DOC). Salesforce exporta por la API los mismos nombres de
+# campo en cualquier idioma; lo que cambia son los valores de la etapa, que son los de la entidad.
+PT = [False]
+TR = {
+    # las columnas de las tablas de referencia y de la liquidación
+    "orden": "ordem", "probabilidad": "probabilidade", "tope": "teto", "aprueba": "aprova", "cuenta": "conta", "nombre": "nome",
+    "identificacion": "cnpj", "linea": "linha", "tasa": "taxa", "responsable": "responsavel", "liquidado": "valor_apurado",
+    # las etapas, lo que exigen y su tipo
+    "Calificación": "Qualificação", "Propuesta": "Proposta", "Negociación": "Negociação", "Compromiso": "Compromisso", "Ganada": "Ganha",
+    "Perdida": "Perdida", "propuesta": "proposta", "orden de compra": "pedido de compra", "abierta": "aberta", "ganada": "ganha", "perdida": "perdida",
+    # la matriz de descuentos y los cargos que aprueban
+    "ninguno": "nenhum", "gerente comercial": "gerente comercial", "gerente general": "diretor geral",
+    "Gerente comercial": "Gerente comercial", "Gerente general": "Diretor geral",
+    # las oportunidades
+    "Renovación de licencias": "Renovação de licenças", "Proyecto de expansión": "Projeto de expansão", "Suministro anual": "Fornecimento anual",
+    "Servicio de soporte": "Serviço de suporte", "Ampliación de contrato": "Ampliação de contrato", "Piloto regional": "Piloto regional",
+    "Implementación por fases": "Implementação por fases", "Venta de equipos": "Venda de equipamentos",
+    "Pedido marco": "Pedido-quadro", "Prospecto": "Prospecção", "Renovación anual": "Renovação anual", "Licencias adicionales": "Licenças adicionais",
+    "Cotización especial": "Cotação especial", "Venta directa": "Venda direta",
+}
+
+
+def L(x):
+    """El texto en el idioma de la entidad: en portugués, el de TR; en español, el mismo."""
+    return TR.get(x, x) if PT[0] and isinstance(x, str) else x
+
+
+def T(es: str, pt: str) -> str:
+    """Un texto largo, o un nombre de archivo, en el idioma de la entidad."""
+    return pt if PT[0] else es
+
+
+def cnpj(raiz: int, i: int = 0) -> str:
+    """Un CNPJ ficticio de catorce dígitos, con la raíz, la sucursal 0001 y sus dos dígitos
+    verificadores por módulo 11, como el del material de la CFO. Ninguno corresponde a una empresa."""
+    base = [int(c) for c in f"{(raiz + i) % 100_000_000:08d}0001"]
+    for pesos in ((5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2), (6, 5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2)):
+        r = sum(a * b for a, b in zip(base, pesos)) % 11
+        base.append(0 if r < 2 else 11 - r)
+    return "".join(map(str, base))
 
 
 def ruc_pe(tipo: int, semilla: int, i: int) -> str:
@@ -205,6 +249,15 @@ ENTIDADES = [
                   "Clínica San Fernando Sintética S.A.", "Colegio del Istmo S.A.", "Constructora Azuero S.A."],
      "siembra": ["etapa_sin_evidencia", "detenida", "pronostico_sin_respaldo", "descuento_sin_aprobacion", "ganado_sin_contrato"],
      "lote": {"etapa_sin_evidencia": 4, "detenida": 3, "descuento_sin_aprobacion": 2, "ganado_sin_contrato": 2, "firmado_sin_factura": 2}},
+    # Brasil, con la tecnología y en portugués: Salesforce por la API, con su historial de campos.
+    {"carpeta": "tecnologia-br", "industria": "tecnologia", "pais": "BR", "id": cnpj(45678901), "nombre": "Soluções Digitais do Tietê", "moneda": "BRL",
+     "lengua": "pt", "u": 50_000, "n0": 2700, "crm": "salesforce-api", "personas": ("Juliana Almeida", "Rafael Carvalho", "Beatriz Nogueira"),
+     "clientes": ["Banco Ipiranga S.A.", "Seguradora Paulista S.A.", "Telecomunicações do Paraná S.A.", "Universidade do Vale",
+                  "Logística Santos Ltda.", "Energia Solar Minas S.A.", "Laboratórios da Bahia Ltda."],
+     "siembra": ["etapa_sin_evidencia", "detenida", "cierre_historial", "pronostico_sin_respaldo", "meta_lejos", "descuento_sin_aprobacion",
+                 "firmado_sin_factura", "comision_distinta"],
+     "lote": {"etapa_sin_evidencia": 3, "detenida": 3, "cierre_historial": 3, "descuento_sin_aprobacion": 2, "ganado_sin_contrato": 2,
+              "firmado_sin_factura": 2}},
 ]
 
 
@@ -219,12 +272,15 @@ def tid(e: dict, i: int) -> str:
         return ruc_pe(20, e["n0"] // 100, 100 + i)
     if e["pais"] == "CL":
         return rut(78000000 + e["n0"] * 10 + i)
+    if e["pais"] == "BR":
+        return cnpj(61000000 + e["n0"] * 10, i)
     return f"{830000000 + e['n0'] * 10 + i}"
 
 
 def id_proveedor(e: dict) -> str:
     return {"CO": f"{870000000 + e['n0']}", "MX": f"PRV{e['n0']}0101AB1", "EC": ruc_ec(9, e["n0"]),
-            "PE": ruc_pe(20, e["n0"] // 100, 900), "CL": rut(79000000 + e["n0"]), "PA": f"1557{e['n0']:05d}-2-2021"}[e["pais"]]
+            "PE": ruc_pe(20, e["n0"] // 100, 900), "CL": rut(79000000 + e["n0"]), "PA": f"1557{e['n0']:05d}-2-2021",
+            "BR": cnpj(62000000 + e["n0"])}[e["pais"]]
 
 
 def responsable(e: dict, nombre: str) -> str:
@@ -266,23 +322,23 @@ def escenario(e: dict) -> dict:
     # Cada oportunidad: su cuenta, su responsable, su monto y su estado en cada corte —etapa, fecha de
     # cierre y última actividad—; con `historia`, las veces que el historial de Salesforce dice que se corrió.
     ops = [
-        {"k": 1, "nombre": "Renovación de licencias", "c": 0, "resp": p1, "monto": 12 * u,
+        {"k": 1, "nombre": L("Renovación de licencias"), "c": 0, "resp": p1, "monto": 12 * u,
          "cortes": [("Compromiso", "2026-10-10", "2026-09-28"), ("Ganada", "2026-10-10", "2026-10-10"), ("Ganada", "2026-10-10", "2026-10-10")]},
-        {"k": 2, "nombre": "Proyecto de expansión", "c": 1, "resp": p2, "monto": 18 * u,
+        {"k": 2, "nombre": L("Proyecto de expansión"), "c": 1, "resp": p2, "monto": 18 * u,
          "cortes": [("Negociación", "2026-10-25", "2026-09-30"), ("Compromiso", "2026-10-22", "2026-10-14"), ("Ganada", "2026-10-22", "2026-10-22")]},
-        {"k": 3, "nombre": "Suministro anual", "c": 2, "resp": p3, "monto": 25 * u,
+        {"k": 3, "nombre": L("Suministro anual"), "c": 2, "resp": p3, "monto": 25 * u,
          "cortes": [("Propuesta", "2026-11-20", "2026-09-25"), ("Negociación", "2026-11-20", "2026-10-15"), ("Compromiso", "2026-11-20", "2026-10-30")]},
-        {"k": 4, "nombre": "Servicio de soporte", "c": 3, "resp": p1, "monto": 9 * u,
+        {"k": 4, "nombre": L("Servicio de soporte"), "c": 3, "resp": p1, "monto": 9 * u,
          "cortes": [("Calificación", "2026-12-10", "2026-09-29"), ("Propuesta", "2026-12-10", "2026-10-12"), ("Propuesta", "2026-12-15", "2026-10-29")]},
-        {"k": 5, "nombre": "Ampliación de contrato", "c": 4, "resp": p2, "monto": 7 * u,
+        {"k": 5, "nombre": L("Ampliación de contrato"), "c": 4, "resp": p2, "monto": 7 * u,
          "cortes": [("Calificación", "2026-12-20", "2026-09-26"), ("Calificación", "2026-12-20", "2026-10-11"), ("Calificación", "2026-12-20", "2026-10-27")],
          # Una exportación sin la última actividad (Dynamics): la gestión se ve en el monto, que se
          # revisa en cada corte; sin eso, la oportunidad que se gestiona parecería detenida.
          **({"montos": [7 * u, 7.5 * u, 8 * u]} if e["crm"].startswith("dynamics") else {})},
-        {"k": 6, "nombre": "Piloto regional", "c": 5, "resp": p3, "monto": 6 * u,
+        {"k": 6, "nombre": L("Piloto regional"), "c": 5, "resp": p3, "monto": 6 * u,
          "cortes": [("Propuesta", "2026-10-30", "2026-09-27"), ("Negociación", "2026-10-30", "2026-10-13"), ("Perdida", "2026-10-28", "2026-10-28")]},
         # Un cierre que se corrió una vez: el parecido a una señal, en todas las entidades.
-        {"k": 7, "nombre": "Implementación por fases", "c": 6, "resp": p1, "monto": 11 * u,
+        {"k": 7, "nombre": L("Implementación por fases"), "c": 6, "resp": p1, "monto": 11 * u,
          "cortes": [("Negociación", "2026-11-30", "2026-09-30"), ("Negociación", "2026-11-30", "2026-10-15"), ("Negociación", "2026-12-18", "2026-10-31")]},
     ]
     evid = {op(1): ["propuesta", "orden_compra"], op(2): ["propuesta", "orden_compra"], op(3): ["propuesta", "orden_compra"],
@@ -334,7 +390,7 @@ def escenario(e: dict) -> dict:
         cot[2] = dict(cot[2], pct=35)
         esperado.append(("discount_outside_policy", f"descuento:COT-{n0 + 3}"))
     if "ganado_sin_contrato" in s:      # una venta ganada el 5 de octubre, sin contrato ni factura
-        ops.append({"k": 8, "nombre": "Venta de equipos", "c": 2, "resp": p3, "monto": 5 * u,
+        ops.append({"k": 8, "nombre": L("Venta de equipos"), "c": 2, "resp": p3, "monto": 5 * u,
                     "cortes": [("Compromiso", "2026-10-05", "2026-09-30"), ("Ganada", "2026-10-05", "2026-10-05"), ("Ganada", "2026-10-05", "2026-10-05")]})
         evid[op(8)] = ["propuesta", "orden_compra"]
         cerrado += 5 * u
@@ -350,30 +406,30 @@ def escenario(e: dict) -> dict:
     # El lote: las señales que se repiten, cada una en su oportunidad, su cotización o su contrato.
     lote, k, nuevo = e.get("lote") or {}, 20, 7
     for _ in range(lote.get("etapa_sin_evidencia", 0)):      # en compromiso, con la propuesta y sin la orden de compra
-        ops.append({"k": k, "nombre": f"Pedido marco {k}", "c": k % 7, "resp": p1, "monto": (8 + k % 5) * u,
+        ops.append({"k": k, "nombre": f"{L('Pedido marco')} {k}", "c": k % 7, "resp": p1, "monto": (8 + k % 5) * u,
                     "cortes": [("Negociación", "2026-12-12", "2026-09-30"), ("Compromiso", "2026-12-12", "2026-10-15"), ("Compromiso", "2026-12-12", "2026-10-30")]})
         evid[op(k)] = ["propuesta"]
         esperado.append(("stage_without_evidence", f"etapa:{op(k)}"))
         k += 1
     for _ in range(lote.get("detenida", 0)):                 # sin actividad desde el 5 de septiembre
-        ops.append({"k": k, "nombre": f"Prospecto {k}", "c": k % 7, "resp": p2, "monto": (5 + k % 4) * u,
+        ops.append({"k": k, "nombre": f"{L('Prospecto')} {k}", "c": k % 7, "resp": p2, "monto": (5 + k % 4) * u,
                     "cortes": [("Calificación", "2026-12-18", "2026-09-05")] * 3})
         esperado.append(("stalled_opportunity", f"detenida:{op(k)}"))
         k += 1
     for _ in range(lote.get("cierre_historial", 0)):         # el historial de Salesforce: tres veces
-        ops.append({"k": k, "nombre": f"Renovación anual {k}", "c": k % 7, "resp": p1, "monto": (6 + k % 3) * u,
+        ops.append({"k": k, "nombre": f"{L('Renovación anual')} {k}", "c": k % 7, "resp": p1, "monto": (6 + k % 3) * u,
                     "cortes": [("Calificación", "2026-12-01", "2026-09-29"), ("Calificación", "2026-12-01", "2026-10-14"), ("Calificación", "2026-12-20", "2026-10-31")],
                     "historia": [("2026-11-08", "2026-11-20"), ("2026-11-20", "2026-12-01"), ("2026-12-01", "2026-12-20")]})
         esperado.append(("close_date_slipped", f"corre:{op(k)}"))
         k += 1
     for _ in range(lote.get("cierre_cortes", 0)):            # dos veces de un corte a otro, con el umbral de una
-        ops.append({"k": k, "nombre": f"Licencias adicionales {k}", "c": k % 7, "resp": p1, "monto": (6 + k % 3) * u,
+        ops.append({"k": k, "nombre": f"{L('Licencias adicionales')} {k}", "c": k % 7, "resp": p1, "monto": (6 + k % 3) * u,
                     "cortes": [("Calificación", "2026-11-20", "2026-09-29"), ("Calificación", "2026-12-04", "2026-10-14"), ("Calificación", "2026-12-18", "2026-10-31")]})
         esperado.append(("close_date_slipped", f"corre:{op(k)}"))
         k += 1
     for sig in ("descuento_sin_aprobacion", "descuento_fuera_de_matriz"):
         for _ in range(lote.get(sig, 0)):                    # cada cotización, en su oportunidad en negociación
-            ops.append({"k": k, "nombre": f"Cotización especial {k}", "c": k % 7, "resp": p2, "monto": (9 + k % 4) * u,
+            ops.append({"k": k, "nombre": f"{L('Cotización especial')} {k}", "c": k % 7, "resp": p2, "monto": (9 + k % 4) * u,
                         "cortes": [("Propuesta", "2026-12-10", "2026-09-28"), ("Negociación", "2026-12-10", "2026-10-13"), ("Negociación", "2026-12-10", "2026-10-29")]})
             evid[op(k)] = ["propuesta"]
             n = len(cot) + 1
@@ -384,7 +440,7 @@ def escenario(e: dict) -> dict:
             k += 1
     for j in range(lote.get("ganado_sin_contrato", 0)):      # ganada en octubre con un cliente nuevo, sin contrato
         cierre = f"2026-10-{6 + j:02d}"
-        ops.append({"k": k, "nombre": f"Venta directa {k}", "c": nuevo, "resp": p3, "monto": (3 + j) * u,
+        ops.append({"k": k, "nombre": f"{L('Venta directa')} {k}", "c": nuevo, "resp": p3, "monto": (3 + j) * u,
                     "cortes": [("Compromiso", cierre, "2026-09-30"), ("Ganada", cierre, cierre), ("Ganada", cierre, cierre)]})
         evid[op(k)] = ["propuesta", "orden_compra"]
         cerrado += (3 + j) * u
@@ -440,7 +496,7 @@ def exportacion(e: dict, esc: dict, corte: int) -> list[list]:
                           st, PROB[st], o["resp"], f"{fmt_fecha(act, crm)} 10:30", f"Contacto {c + 1}"])
             continue
         if crm == "salesforce-api":
-            filas.append([oid, o["nombre"], cuenta_crm(e, c), f"{o['monto']:.2f}", fmt_fecha(ci, crm), st, PROB[st],
+            filas.append([oid, o["nombre"], cuenta_crm(e, c), f"{o['monto']:.2f}", fmt_fecha(ci, crm), L(st), PROB[st],
                           "true" if st in ("Ganada", "Perdida") else "false", "true" if st == "Ganada" else "false",
                           fmt_fecha(act, crm), responsable(e, o["resp"]), "2026-08-15T10:00:00.000Z",
                           f"compras@{N.norm(e['clientes'][c])[:12]}.com"])
@@ -490,6 +546,11 @@ def _csv(ruta: Path, filas: list[list], sep: str = ",") -> None:
         csv.writer(f, delimiter=sep).writerows(filas)
 
 
+def _ref(ruta: Path, filas: list[list], sep: str) -> None:
+    """Una tabla de referencia o la liquidación: sus columnas y sus valores, en el idioma de la entidad."""
+    _csv(ruta, [[L(x) for x in f] for f in filas], sep)
+
+
 def md(ruta: Path, texto: str) -> Path:
     """Un documento escrito, en el formato de su extensión: Markdown, Word o PDF con capa de texto."""
     ruta.parent.mkdir(parents=True, exist_ok=True)
@@ -511,26 +572,31 @@ def mon(x: float, e: dict) -> str:
 
 
 def una(e: dict) -> dict:
+    PT[0] = e.get("lengua") == "pt"
     e = con_lote(e)
     esc = escenario(e)
     base = SALIDA / e["carpeta"]
     nombre_dir = f"{e['id']}-{N.norm(e['nombre']).replace('_', '-')}"
     docs = base / "comercial" / nombre_dir
     sep = ";" if N.PAISES[e["pais"]]["decimal"] == "," else ","  # donde la coma es el decimal, el punto y coma separa
-    _csv(docs / "00-referencia" / "etapas.csv", [["etapa", "orden", "probabilidad", "exige", "tipo"]] + [list(x) for x in ETAPAS], sep)
-    _csv(docs / "00-referencia" / "metas.csv", [["periodo", "meta"], ["2026-09", esc["meta"]], [PERIODO, esc["meta"]], ["2026-11", esc["meta"]]], sep)
-    _csv(docs / "00-referencia" / "matriz-descuentos.csv", [["nivel", "tope", "aprueba"]] + [list(x) for x in NIVELES], sep)
-    _csv(docs / "00-referencia" / "cuentas.csv", [["cuenta", "nombre", "identificacion"]] +
+    _ref(docs / "00-referencia" / "etapas.csv", [["etapa", "orden", "probabilidad", "exige", "tipo"]] + [list(x) for x in ETAPAS], sep)
+    _ref(docs / "00-referencia" / "metas.csv", [["periodo", "meta"], ["2026-09", esc["meta"]], [PERIODO, esc["meta"]], ["2026-11", esc["meta"]]], sep)
+    _ref(docs / "00-referencia" / T("matriz-descuentos.csv", "matriz-de-descontos.csv"), [["nivel", "tope", "aprueba"]] + [list(x) for x in NIVELES], sep)
+    _ref(docs / "00-referencia" / T("cuentas.csv", "contas.csv"), [["cuenta", "nombre", "identificacion"]] +
          [[cuenta_crm(e, i), c, tid(e, i)] for i, c in enumerate(e["clientes"])], sep)
-    _csv(docs / "00-referencia" / "plan-comisiones.csv", [["linea", "tasa"], ["todas", TASA]], sep)
+    _ref(docs / "00-referencia" / T("plan-comisiones.csv", "plano-de-comissoes.csv"), [["linea", "tasa"], ["todas", TASA]], sep)
     # La política comercial: los dos umbrales que el setup pregunta, escritos donde la entidad los
     # tiene. Sin ella, un umbral distinto del de omisión solo estaba en la clave (CCO-2).
     mueve = esc["umbrales"].get("max_close_moves", 2)
-    md(docs / "00-referencia" / "politica-comercial.md",
+    md(docs / "00-referencia" / "politica-comercial.md", T(
        "# Política comercial\n\n"
        "1. Una oportunidad abierta sin ninguna gestión en 30 días se considera detenida y se revisa en el comité comercial.\n"
        f"2. La fecha estimada de cierre de una oportunidad puede correrse hasta {mueve} {'vez' if mueve == 1 else 'veces'}; "
-       "si se corre una vez más, la oportunidad se revisa en el comité comercial.\n")
+       "si se corre una vez más, la oportunidad se revisa en el comité comercial.\n",
+       "# Política comercial\n\n"
+       "1. Uma oportunidade aberta sem nenhuma atividade em 30 dias é considerada parada e é revisada no comitê comercial.\n"
+       f"2. A data prevista de fechamento de uma oportunidade pode ser adiada até {mueve} {'vez' if mueve == 1 else 'vezes'}; "
+       "se for adiada mais uma vez, a oportunidade é revisada no comitê comercial.\n"))
     # Las tres exportaciones, en el formato de su CRM.
     for k, corte in enumerate(CORTES):
         filas = exportacion(e, esc, k)
@@ -553,12 +619,27 @@ def una(e: dict) -> dict:
             _csv(docs / "10-crm" / nombre, filas, "," if e["crm"].startswith(("salesforce", "hubspot", "zoho")) else sep)
     hist = [(esc["op"](o["k"]), a, b) for o in esc["ops"] for a, b in o.get("historia", [])]
     if e["crm"] == "salesforce-api":
-        _csv(docs / "10-crm" / f"historial-{CORTES[-1].isoformat()}.csv",
+        _csv(docs / "10-crm" / f"{T('historial', 'historico')}-{CORTES[-1].isoformat()}.csv",
              [["OpportunityId", "Field", "OldValue", "NewValue", "CreatedDate"]] +
              [[i, "CloseDate", a, b, f"{a}T12:00:00.000Z"] for i, a, b in hist] +
-             [[esc["op"](2), "StageName", "Negociación", "Compromiso", "2026-10-14T12:00:00.000Z"]], ",")
+             [[esc["op"](2), "StageName", L("Negociación"), L("Compromiso"), "2026-10-14T12:00:00.000Z"]], ",")
     # El acta del comité: el comprometido y, a su lado, el mejor escenario, que no es el comprometido.
-    acta = md(docs / "20-comite" / "acta-comite-2026-10-02.docx", f"""
+    acta = md(docs / "20-comite" / "ata-comite-comercial-2026-10-02.docx", f"""
+# Ata do comitê comercial · {e['nombre']}
+
+Data: 2 de outubro de 2026. Participantes: {', '.join(e['personas'])} e a diretoria comercial.
+
+## Previsão de outubro
+
+Foi revisado o funil com a exportação de 1 de outubro. **O comitê se compromete com uma previsão de
+vendas para outubro de {mon(esc['comite']['comprometido'], e)}.** O melhor cenário, se fecharem todas
+as negociações abertas, é de {mon(esc['comite']['mejor'], e)}; não é um compromisso.
+
+## Compromissos
+
+- Enviar as propostas pendentes antes de 15 de outubro.
+- Revisar no próximo comitê as oportunidades que mudaram de data de fechamento.
+""") if PT[0] else md(docs / "20-comite" / "acta-comite-2026-10-02.docx", f"""
 # Acta del comité comercial · {e['nombre']}
 
 Fecha: 2 de octubre de 2026. Asistentes: {', '.join(e['personas'])} y la gerencia comercial.
@@ -579,15 +660,22 @@ todas las negociaciones abiertas, es de {mon(esc['comite']['mejor'], e)}; no se 
     for o in esc["ops"]:
         oid = esc["op"](o["k"])
         for tipo in esc["evid"].get(oid, []):
-            nombre = "propuesta" if tipo == "propuesta" else "orden-compra"
+            nombre = T("propuesta", "proposta") if tipo == "propuesta" else T("orden-compra", "pedido-de-compra")
             fecha_doc = "2026-09-18" if tipo == "propuesta" else o["cortes"][-1][1] if o["cortes"][-1][0] == "Ganada" else "2026-10-28"
             monto = o["monto"] if tipo == "orden_compra" else round(o["monto"] * 1.08)
             ruta = docs / "30-evidencia" / f"{oid}_{nombre}.{'md' if tipo == 'propuesta' else 'pdf'}"
             cliente = e["clientes"][o["c"]]
-            if tipo == "propuesta":
+            if tipo == "propuesta" and PT[0]:
+                texto = (f"# Proposta comercial\n\nOportunidade: {oid} · {o['nombre']}\nCliente: {cliente}\n"
+                         f"Data de envio: {fecha_doc}\nValor da proposta: {mon(monto, e)}\n\n"
+                         f"Contato do cliente: compras@{N.norm(cliente)[:10]}.com.br · {PREFIJO[e['pais']]} 5555 01{o['k']:02d}\n")
+            elif tipo == "propuesta":
                 texto = (f"# Propuesta comercial\n\nOportunidad: {oid} · {o['nombre']}\nCliente: {cliente}\n"
                          f"Fecha de envío: {fecha_doc}\nValor de la propuesta: {mon(monto, e)}\n\n"
                          f"Contacto del cliente: compras@{N.norm(cliente)[:10]}.com · {PREFIJO[e['pais']]} 555 01{o['k']:02d}\n")
+            elif PT[0]:
+                texto = (f"# Pedido de compra\n\nEmitido por: {cliente}\nReferência da oportunidade: {oid}\n"
+                         f"Data: {fecha_doc}\nValor total: {mon(monto, e)}\n")
             else:
                 texto = (f"# Orden de compra\n\nEmitida por: {cliente}\nReferencia de la oportunidad: {oid}\n"
                          f"Fecha: {fecha_doc}\nValor total: {mon(monto, e)}\n")
@@ -598,20 +686,19 @@ todas las negociaciones abiertas, es de {mon(esc['comite']['mejor'], e)}; no se 
     quotes = []
     for q in esc["cot"]:
         qid, oid = f"COT-{e['n0'] + q['n']}", esc["op"](q["k"])
-        apr = (f"Aprobó el descuento: {q['aprobo']}, {q['cargo'].lower()}, el {q['fecha']}." if q["aprobo"] else
-               "Descuento dentro del nivel sin aprobación.")
-        cot_ruta = md(docs / "40-cotizaciones" / f"{qid}_cotizacion.pdf", f"""
-# Cotización {qid}
-
-Oportunidad: {oid}
-Precio de lista: {mon(q['lista'], e)}
-Descuento: {q['pct']} %
-{apr}
-""")
+        cargo = L(q["cargo"]) if q["cargo"] else None
+        if PT[0]:
+            apr = f"Aprovou o desconto: {q['aprobo']}, {cargo.lower()}, em {q['fecha']}." if q["aprobo"] else "Desconto dentro do nível sem aprovação."
+            cuerpo = f"# Cotação {qid}\n\nOportunidade: {oid}\nPreço de lista: {mon(q['lista'], e)}\nDesconto: {q['pct']} %\n{apr}\n"
+        else:
+            apr = (f"Aprobó el descuento: {q['aprobo']}, {cargo.lower()}, el {q['fecha']}." if q["aprobo"] else
+                   "Descuento dentro del nivel sin aprobación.")
+            cuerpo = f"# Cotización {qid}\n\nOportunidad: {oid}\nPrecio de lista: {mon(q['lista'], e)}\nDescuento: {q['pct']} %\n{apr}\n"
+        cot_ruta = md(docs / "40-cotizaciones" / f"{qid}_{T('cotizacion', 'cotacao')}.pdf", cuerpo)
         quotes.append({"id": qid, "opportunity": oid, "list_amount": round(q["lista"]), "discount_pct": q["pct"],
-                       "approved_by": q["aprobo"], "approver_role": q["cargo"].lower() if q["cargo"] else None,
+                       "approved_by": q["aprobo"], "approver_role": cargo.lower() if cargo else None,
                        "approved_on": q["fecha"], "source": f"40-cotizaciones/{cot_ruta.name}"})
-    _csv(docs / "50-comisiones" / f"liquidacion-{PERIODO}.csv", [["responsable", "liquidado"]] +
+    _ref(docs / "50-comisiones" / T(f"liquidacion-{PERIODO}.csv", f"apuracao-de-comissoes-{PERIODO}.csv"), [["responsable", "liquidado"]] +
          [[responsable(e, r), round(v)] for r, v in esc["liq"].items()], sep)
     # Las fichas de Fidel y de Clara, como ellos las escriben.
     legal = base / "estado-legal" / nombre_dir / "contratos"

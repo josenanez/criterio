@@ -13,16 +13,16 @@ description: "Qué documentos procesa la familia CCO, dónde va cada uno, qué t
 
 ## Las columnas de una tabla
 
-El motor reconoce las columnas por su nombre y por sus variantes más comunes:
+El motor reconoce las columnas por su nombre y por sus variantes más comunes, también en portugués (`ordem`, `probabilidade`, `teto`, `aprova`, `conta`, `cnpj`, `taxa`, `valor_apurado`; las etapas `aberta`, `ganha` o `perdida`):
 
 | Tabla | Archivo, por cómo empieza su nombre | Columnas que necesita | Opcionales |
 |---|---|---|---|
 | `stages` | `00-referencia/etapas` | `etapa`, `orden`, `probabilidad` | `exige` (los documentos que pide, separados por coma o `+`), `tipo` (`abierta`, `ganada` o `perdida`) |
 | `targets` | `00-referencia/metas` | `periodo` (AAAA-MM), `meta` | `linea` |
-| `discounts` | `00-referencia/matriz-descuentos` | `nivel`, `tope` (el descuento máximo del nivel, en %) | `aprueba` (el cargo que lo aprueba; `ninguno` si no pide aprobación) |
-| `accounts` | `00-referencia/cuentas` | `cuenta` (el id o el nombre de la cuenta en el CRM), `identificacion` (el NIT o el RFC del cliente) | `nombre` |
-| `commission_plan` | `00-referencia/plan-comisiones` | `tasa` (en %) | `linea` (`todas` si es una sola) |
-| `commission_settlement` | `50-comisiones/liquidacion-<AAAA-MM>` | `responsable`, `liquidado` | — |
+| `discounts` | `00-referencia/matriz-descuentos` (o `matriz-de-descontos`) | `nivel`, `tope` (el descuento máximo del nivel, en %) | `aprueba` (el cargo que lo aprueba; `ninguno` o `nenhum` si no pide aprobación) |
+| `accounts` | `00-referencia/cuentas` (o `contas`) | `cuenta` (el id o el nombre de la cuenta en el CRM), `identificacion` (el NIT, el RFC o el CNPJ del cliente) | `nombre` |
+| `commission_plan` | `00-referencia/plan-comisiones` (o `plano-de-comissoes`) | `tasa` (en %) | `linea` (`todas` si es una sola) |
+| `commission_settlement` | `50-comisiones/liquidacion-<AAAA-MM>` (o `apuracao-de-comissoes-<AAAA-MM>`) | `responsable`, `liquidado` | — |
 
 Cuando una tabla las llama de otra forma, el motor dice cuáles faltan. **No adivines**: pregúntale a la persona cómo se llama la columna y regístralo en `columns` de la configuración, por tabla. Los números llegan con coma o con punto decimal; las fechas en ISO, `dd/mm/aaaa` o como número de serie de Excel. El motor los normaliza; un valor que no puede procesar lo reporta.
 

@@ -152,7 +152,7 @@ CAMPOS_GENERICO = {
     "probabilidad": ["probabilidad"],
 }
 REQUERIDOS = ("id", "etapa", "monto", "cierre")
-VERDAD = ("true", "1", "si", "sí", "yes", "x", "verdadero")
+VERDAD = ("true", "1", "si", "sí", "yes", "x", "verdadero", "sim")
 FECHA_EN_NOMBRE = re.compile(r"(\d{4})[-_](\d{2})[-_](\d{2})")
 
 
@@ -313,27 +313,36 @@ def exportaciones(cfg: dict) -> tuple[list[dict], list[dict], list[dict]]:
 
 ALIAS.update({
     "etapa": ["etapa", "stage", "fase"],
-    "orden": ["orden", "order", "posicion"],
-    "probabilidad": ["probabilidad", "probability"],
+    "orden": ["orden", "order", "posicion", "ordem"],
+    "probabilidad": ["probabilidad", "probability", "probabilidade"],
     "exige": ["exige", "documento", "documentos", "evidencia"],
     "tipo_etapa": ["tipo", "estado_etapa", "clase"],
     "periodo": ["periodo", "mes", "period"],
     "meta": ["meta", "objetivo", "cuota", "target"],
-    "linea": ["linea", "linea_negocio", "linea_de_negocio"],
+    "linea": ["linea", "linea_negocio", "linea_de_negocio", "linha", "linha_de_negocio"],
     "nivel": ["nivel", "level"],
-    "tope": ["tope", "tope_pct", "descuento_maximo", "maximo"],
-    "aprueba": ["aprueba", "aprobador", "cargo_aprueba"],
-    "cuenta": ["cuenta", "id_cuenta", "account_id", "record_id", "cuenta_crm"],
-    "nombre_cuenta": ["nombre", "nombre_cuenta", "razon_social"],
-    "identificacion": ["identificacion", "nit", "rfc", "id_fiscal"],
-    "tasa": ["tasa", "tasa_pct", "porcentaje", "comision_pct"],
-    "liquidado": ["liquidado", "comision", "valor_liquidado", "monto"],
+    "tope": ["tope", "tope_pct", "descuento_maximo", "maximo", "teto", "desconto_maximo"],
+    "aprueba": ["aprueba", "aprobador", "cargo_aprueba", "aprova", "aprovador"],
+    "cuenta": ["cuenta", "id_cuenta", "account_id", "record_id", "cuenta_crm", "conta", "id_conta"],
+    "nombre_cuenta": ["nombre", "nombre_cuenta", "razon_social", "nome", "razao_social"],
+    "identificacion": ["identificacion", "nit", "rfc", "id_fiscal", "cnpj", "cpf_cnpj"],
+    "tasa": ["tasa", "tasa_pct", "porcentaje", "comision_pct", "taxa", "percentual"],
+    "liquidado": ["liquidado", "comision", "valor_liquidado", "monto", "comissao", "valor_apurado", "apurado"],
 })
+# Una carpeta en portugués: cada tabla de referencia con su nombre en portugués (buscar los prueba todos).
+N.ARCHIVOS.update({"matriz_descuentos": ["matriz_de_descontos", "matriz_descontos"], "cuentas": ["contas"],
+                   "plan_comisiones": ["plano_de_comissoes", "plano_comissoes"]})
 GANADA, PERDIDA, ABIERTA = "ganada", "perdida", "abierta"
 TIPOS_DOC = {"propuesta": "propuesta", "orden_compra": "orden_compra", "orden_de_compra": "orden_compra",
-             "acta_aceptacion": "acta_aceptacion", "acta_de_aceptacion": "acta_aceptacion"}
+             "acta_aceptacion": "acta_aceptacion", "acta_de_aceptacion": "acta_aceptacion",
+             "proposta": "propuesta", "proposta_comercial": "propuesta", "pedido_de_compra": "orden_compra", "ordem_de_compra": "orden_compra",
+             "termo_de_aceite": "acta_aceptacion"}
 # Cómo se dice cada uno en un reporte: «la orden de compra», no «orden compra».
 NOMBRE_DOC = {"propuesta": "la propuesta", "orden_compra": "la orden de compra", "acta_aceptacion": "el acta de aceptación"}
+
+
+# Un nivel de la matriz que no pide aprobación.
+NADIE = ("", "ninguno", "ninguna", "no", "nenhum", "nenhuma", "nao")
 
 
 def pct(x) -> str:
@@ -365,7 +374,8 @@ def etapas(cfg: dict, no_proc: list) -> dict[str, dict]:
     out, acumulado = {}, []
     for x in filas:
         tipo = norm(x.get("tipo_etapa")) or ABIERTA
-        tipo = GANADA if tipo in ("ganada", "ganado", "won", "closed_won") else PERDIDA if tipo in ("perdida", "perdido", "lost", "closed_lost") else ABIERTA
+        tipo = (GANADA if tipo in ("ganada", "ganado", "won", "closed_won", "ganha", "ganho") else
+                PERDIDA if tipo in ("perdida", "perdido", "lost", "closed_lost") else ABIERTA)
         propios = [tipo_doc(d) for d in re.split(r"[+,;/]", str(x.get("exige") or "")) if norm(d)]
         if tipo != PERDIDA:
             acumulado = acumulado + [d for d in propios if d not in acumulado]
@@ -800,9 +810,9 @@ def valeria(cfg: dict, periodo: str, hoy: dt.date) -> dict:
         k = next((i for i, n in enumerate(niveles) if n["tope"] + 1e-9 >= d), None)
         nivel = niveles[k] if k is not None else None
         pide = nivel["aprueba"] if nivel else None
-        validos = {n["aprueba"] for n in niveles[k:]} - {"", "ninguno", "ninguna", "no"} if k is not None else set()
+        validos = {n["aprueba"] for n in niveles[k:]} - set(NADIE) if k is not None else set()
         tiene = norm(q.get("approver_role"))
-        ok_ = bool(niveles) and nivel is not None and (pide in ("", "ninguno", "ninguna", "no") or tiene in validos)
+        ok_ = bool(niveles) and nivel is not None and (pide in NADIE or tiene in validos)
         lista = numero(q.get("list_amount"))
         cotizaciones.append({"id": q.get("id"), "oportunidad": q.get("opportunity"), "descuento_pct": d, "nivel": nivel["nivel"] if nivel else None,
                              "pide": pide or None, "aprobo": q.get("approved_by"), "cargo": q.get("approver_role"), "dentro": ok_})
@@ -891,7 +901,7 @@ def valeria(cfg: dict, periodo: str, hoy: dt.date) -> dict:
             plan = {norm(x.get("linea")) or "todas": numero(x["tasa"]) or 0.0 for x in t.filas}
     else:
         no_proc.append({"archivo": "00-referencia/", "motivo": "no está el plan de comisiones"})
-    lf = buscar(docs / "50-comisiones", f"liquidacion-{periodo}")
+    lf = buscar(docs / "50-comisiones", f"liquidacion-{periodo}") or buscar(docs / "50-comisiones", f"apuracao-de-comissoes-{periodo}")
     if lf and plan:
         t = Tabla(lf[0], ["responsable", "liquidado"], [], cols.get("commission_settlement"))
         if t.faltan:

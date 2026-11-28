@@ -1,0 +1,7 @@
+etapa;ordem;probabilidade;exige;tipo
+Qualificação;1;10;;aberta
+Proposta;2;30;proposta;aberta
+Negociação;3;60;;aberta
+Compromisso;4;80;pedido de compra;aberta
+Ganha;5;100;;ganha
+Perdida;6;0;;perdida

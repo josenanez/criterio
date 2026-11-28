@@ -17,7 +17,7 @@ Todas las familias en un solo documento. Se genera con `scripts/hoja.py` desde l
 | Criterio CFO · El área financiera | Clara, Tomás, Áurea | 1.7.2 | Estable | Incremento 13 · Más exportaciones de ERP |
 | Criterio CLO · Contratos y cumplimiento | Fidel, Constanza | 1.9.1 | Estable | — |
 | Criterio EA · Dirección | Ofelia | 1.6.0 | Estable | Incremento 8 · Las juntas en Claude Meetings |
-| Criterio CCO · El área comercial | Augusto, Valeria | 1.5.0 | Estable | — |
+| Criterio CCO · El área comercial | Augusto, Valeria | 1.5.0 | Laboratorio | — |
 | Criterio CISO · La seguridad de la información | Alexis, Guillermo, Amparo | 1.6.0 | Estable | Incremento 8 · Qualys y Rapid7, cuando tengan su fuente |
 | Rostrum · el portal de todas las familias | — | 1.6.0 | — | — |
 

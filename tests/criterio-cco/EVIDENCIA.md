@@ -24,6 +24,8 @@ cifras son sintéticos.
 | `retail-cl` | Chile | Retail | Zoho CRM, en Excel, con la última actividad por el mapeo | 5 + 14 | 19 |
 | `tecnologia-cl` | Chile | Tecnología | HubSpot, en CSV | 5 + 15 | 20 |
 | `control-cl` | Chile | Retail | Dynamics 365 Sales, en Excel, sin la última actividad | 0 | 0 |
+| `retail-pa` | Panamá | Retail | HubSpot, en CSV | 5 + 13 | 18 |
+| `tecnologia-br` | Brasil | Tecnología, en portugués | Salesforce por API, en CSV, con el historial de campos | 8 + 15 | 23 |
 
 Colombia y México son el material de la ronda 1, con **80 señales sembradas**. Ecuador, Perú y Chile
 son el del incremento 3, con **117**: cada uno, más de las 73 que pide un piso del 95 % sin fallas
@@ -37,6 +39,17 @@ octubre, en Word, con el pronóstico comprometido; la evidencia de cada oportuni
 Markdown, la orden de compra en PDF—; las cotizaciones en PDF; y la liquidación de comisiones de
 octubre. Trae además, como las dejarían los otros agentes, las fichas de los contratos de Fidel y
 las facturas emitidas de los cierres de septiembre y octubre de Clara.
+
+**Brasil, en portugués.** `tecnologia-br` es la misma carpeta escrita como la tendría una empresa de
+tecnología brasileña: las tablas de referencia con sus nombres y sus columnas en portugués
+—`matriz-de-descontos` con `teto` y `aprova`, `contas` con el CNPJ de cada cliente, `plano-de-comissoes`
+con `linha` y `taxa`, `apuracao-de-comissoes` con `responsavel` y `valor_apurado`—, las etapas del CRM en
+portugués —«Qualificação», «Negociação», «Ganha»—, que exigen la `proposta` y el `pedido de compra`, y
+el acta del comité, las propuestas, los pedidos de compra y las cotizaciones en portugués, con los montos
+en reales. Salesforce exporta por la API los mismos nombres de campo en cualquier idioma. El motor
+reconoce esas tablas, esas columnas y esos valores por sus nombres en portugués (`ventas.py`, ALIAS,
+ARCHIVOS y TIPOS_DOC); nada se mapea a mano en la configuración. Trae las nueve señales: ocho en la
+siembra y la venta ganada sin contrato en el lote.
 
 ## Lo que se siembra, y la señal que tiene que levantar
 

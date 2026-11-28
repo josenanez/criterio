@@ -1,0 +1,13 @@
+{
+  "code": "CTR-2703",
+  "counterparty": {
+    "name": "Logística Santos Ltda.",
+    "id": "61027004000158"
+  },
+  "value": 250000,
+  "start": "2026-10-20",
+  "end": "2027-12-31",
+  "signed_on": "2026-10-20",
+  "signed_by_both": true,
+  "source": "contratos/CTR-2703/10-contrato/contrato.pdf"
+}

@@ -1,0 +1,13 @@
+{
+  "code": "CTR-2702",
+  "counterparty": {
+    "name": "Seguradora Paulista S.A.",
+    "id": "61027001000114"
+  },
+  "value": 900000,
+  "start": "2026-10-24",
+  "end": "2027-12-31",
+  "signed_on": "2026-10-24",
+  "signed_by_both": true,
+  "source": "contratos/CTR-2702/10-contrato/contrato.pdf"
+}
