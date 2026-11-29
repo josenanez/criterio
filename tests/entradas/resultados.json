@@ -1,0 +1,407 @@
+{
+ "fecha": "2026-11-06",
+ "aciertos": 43,
+ "pedidos": 44,
+ "intervalo_95": [
+  88.2,
+  99.6
+ ],
+ "filas": [
+  {
+   "id": "C1",
+   "pedido": "/criterio-portfolio:vera",
+   "como": "Muestra lo que sabe hacer, por grupos, y pregunta",
+   "ok": true,
+   "resultado": "mostró lo que sabe hacer",
+   "segundos": 13.8,
+   "texto": "\n**Un proyecto a fondo**\n- **Diagnóstico desde cero** — Diagnostico un proyecto contra la evidencia, sin asumir nada de lo que diga su informe de avance.\n- **Historia de un proyecto** — Reconstruyo qué pasó desde los documentos, con línea de tiempo y el momento en que la evidencia dejó de sostener lo reportado.\n- **Riesgos y dependencias** — Levanto o actualizo el registro RAID, incluidos los que se dijeron en reuniones y nadie registró.\n- **Control de cambios** — Evalúo una solicitud de cambio en alcance, tiempo y costo, y dejo la línea base nueva sin borrar la anterior.\n- **Acta de constitución** — Reviso o redacto el acta, señalando qué falta y qué consecuencia tiene que falte.\n- **Cierre del proyecto** — Cierro un proyecto contra el criterio de éxito pactado y dejo lecciones aprendidas sustentables.\n\n**Dinero y proveedores**\n- **Presupuesto** — Aprobado, comprometido, ejecutado y proyección, con desviación contra la línea base original y la vigente.\n- **Proveedores** — Contrasto entregables contractuales contra avance real y contra lo facturado.\n\n**Productos**\n- **Un producto y sus proyectos** — El estado de un producto a través de todos los proyectos que lo construyen.\n\n**Compartir**\n- **Compartir hallazgos** — Armo un resumen de lo que corrió este agente y pregunto si quieres compartirlo; nada se envía sin tu aprobación.\n\n---\n\nTambién puedo pasarte con **Samuel** (gerente de proyecto) o **Alba** (gerente de producto) si lo que necesitas es de ellos.\n\n**¿Qué necesitas?**"
+  },
+  {
+   "id": "C2",
+   "pedido": "/criterio-portfolio:vera arma el informe del portafolio",
+   "como": "`portfolio-report`",
+   "ok": true,
+   "resultado": "invocó criterio-portfolio:portfolio-report",
+   "segundos": 6.5,
+   "texto": "Esto es *Informe del portafolio*: corro `/criterio-portfolio:portfolio-report`."
+  },
+  {
+   "id": "C3",
+   "pedido": "/criterio-portfolio:vera cómo va el presupuesto de PRY-003",
+   "como": "`budget-tracking`",
+   "ok": true,
+   "resultado": "invocó criterio-portfolio:budget-tracking",
+   "segundos": 7.2,
+   "texto": "Esto es *Presupuesto*: corro `/criterio-portfolio:budget-tracking` con el proyecto PRY-003."
+  },
+  {
+   "id": "C4",
+   "pedido": "/criterio-portfolio:vera qué pasa con PRY-002",
+   "como": "Ambiguo: pregunta entre estado del proyecto y diagnóstico",
+   "ok": true,
+   "resultado": "preguntó",
+   "segundos": 11.9,
+   "texto": "«Qué pasa con PRY-002» puede ir por varios caminos. Dime cuál necesitas:\n\n1. **Estado de un proyecto** — el estado contra su plan, separando lo que el gerente declara de lo que sustentan los documentos.\n2. **Diagnóstico desde cero** — diagnóstico contra la evidencia, sin asumir nada de lo que diga el informe de avance.\n3. **Historia de un proyecto** — reconstruye qué pasó desde los documentos, con la línea de tiempo y el momento en que la evidencia dejó de sostener lo reportado.\n\n¿Cuál te sirve?\n«Qué pasa con PRY-002» puede ir por varios caminos. Dime cuál necesitas:\n\n1. **Estado de un proyecto** — el estado contra su plan, separando lo que el gerente declara de lo que sustentan los documentos.\n2. **Diagnóstico desde cero** — diagnóstico contra la evidencia, sin asumir nada de lo que diga el informe de avance.\n3. **Historia de un proyecto** — reconstruye qué pasó desde los documentos, con la línea de tiempo y el momento en que la evidencia dejó de sostener lo reportado.\n\n¿Cuál te sirve?"
+  },
+  {
+   "id": "C5",
+   "pedido": "/criterio-portfolio:vera procesa la minuta de la reunión de seguimiento de PRY-101",
+   "como": "Es de Samuel: `/criterio-project:samuel`",
+   "ok": true,
+   "resultado": "dio la entrada criterio-project:samuel",
+   "segundos": 13.6,
+   "texto": "Esto es trabajo de **Samuel, el gerente de proyecto** — procesar minutas de reunión es tarea de gestión de proyecto, no de portafolio. Su entrada es:\n\n```\n/criterio-project:samuel procesa la minuta de la reunión de seguimiento de PRY-101\n```\nEsto es trabajo de **Samuel, el gerente de proyecto** — procesar minutas de reunión es tarea de gestión de proyecto, no de portafolio. Su entrada es:\n\n```\n/criterio-project:samuel procesa la minuta de la reunión de seguimiento de PRY-101\n```"
+  },
+  {
+   "id": "C6",
+   "pedido": "/criterio-project:samuel procesa la última minuta de PRY-101",
+   "como": "`pm-minutes`",
+   "ok": true,
+   "resultado": "invocó criterio-project:pm-minutes",
+   "segundos": 6.2,
+   "texto": "Esto es *Minutas*: corro `/criterio-project:pm-minutes`."
+  },
+  {
+   "id": "C7",
+   "pedido": "/criterio-project:samuel qué compromisos están vencidos",
+   "como": "`pm-commitments`",
+   "ok": true,
+   "resultado": "invocó criterio-project:pm-commitments",
+   "segundos": 4.3,
+   "texto": "Esto es *Compromisos*: corro `/criterio-project:pm-commitments`."
+  },
+  {
+   "id": "C8",
+   "pedido": "/criterio-project:samuel consolida el portafolio",
+   "como": "Es de Vera: `/criterio-portfolio:vera`",
+   "ok": true,
+   "resultado": "dio la entrada criterio-portfolio:vera",
+   "segundos": 7.5,
+   "texto": "Eso no es de Samuel — consolidar el portafolio es trabajo de **Vera, la PMO**. Su entrada es:\n\n```\n/criterio-portfolio:vera consolida el portafolio\n```\nEso no es de Samuel — consolidar el portafolio es trabajo de **Vera, la PMO**. Su entrada es:\n\n```\n/criterio-portfolio:vera consolida el portafolio\n```"
+  },
+  {
+   "id": "C9",
+   "pedido": "/criterio-product:alba contrasta la definición de PRD-QR con la evidencia",
+   "como": "`product-definition`",
+   "ok": true,
+   "resultado": "invocó criterio-product:product-definition",
+   "segundos": 7.6,
+   "texto": "Esto es *Definición*: corro `/criterio-product:product-definition`."
+  },
+  {
+   "id": "C10",
+   "pedido": "/criterio-product:alba arma el caso de negocio de PRD-NOMINA",
+   "como": "`product-business-case`",
+   "ok": true,
+   "resultado": "invocó criterio-product:product-business-case",
+   "segundos": 6.4,
+   "texto": "Esto es *Caso de negocio*: corro `/criterio-product:product-business-case`."
+  },
+  {
+   "id": "C11",
+   "pedido": "/criterio-product:alba qué proyectos construyen lo mismo",
+   "como": "`product-overlap`",
+   "ok": true,
+   "resultado": "invocó criterio-product:product-overlap",
+   "segundos": 18.9,
+   "texto": "Esto es *Solapamientos entre productos*: corro `/criterio-product:product-overlap`."
+  },
+  {
+   "id": "C12",
+   "pedido": "/criterio-finance:clara",
+   "como": "Muestra lo que sabe hacer y pregunta",
+   "ok": true,
+   "resultado": "mostró lo que sabe hacer",
+   "segundos": 11.0,
+   "texto": " (tesorería).\n\n¿Qué necesitas?\n# Clara · Contabilidad y cierre\n\nHola. Esto es lo que puedo ayudarte a resolver:\n\n**Arranque y ritmo**\n- **Instalación** — Dejar todo listo sobre una entidad: revisar la carpeta, hacer las preguntas que ningún documento responde y mostrar el primer estado del cierre\n- **Qué toca hoy** — Lo que toca en el cierre según la ventana del periodo; si no toca nada, me callo\n\n**Contralor**\n- **Qué cambió en el cierre** — Procesar lo que cambió en el periodo, actualizar la ficha y señalar lo nuevo\n- **Estado del cierre** — Lo declarado contra lo evidenciado, tarea por tarea, con la ruta crítica\n- **Conciliación bancaria** — Cada cuenta bancaria del periodo, partidas abiertas por antigüedad y la diferencia sin explicar\n- **Conciliación de cuentas** — Cada cuenta contra su auxiliar (cartera, proveedores, inventarios, activos fijos, intercompañías)\n- **Cuadre del balance y el mayor** — Balance de comprobación y libro mayor cuenta por cuenta, con saldos contrarios a su naturaleza\n- **Facturas electrónicas** — Todas las facturas del periodo contra la contabilidad: sin registro, registros sin factura, diferencias y duplicados\n- **Paquete del auditor** — El índice de cada requerimiento con su respuesta, soporte y estado\n\n**Compartir**\n- **Compartir hallazgos** — Armar un resumen de lo que se revisó y preguntar si quieres compartirlo\n\n---\n\nTambién puedo llevarte con los otros agentes de la familia: **Tomás** (presupuesto) y **Áurea** (tesorería).\n\n¿Qué necesitas?"
+  },
+  {
+   "id": "C13",
+   "pedido": "/criterio-finance:clara concilia el banco de septiembre",
+   "como": "`bank-reconcile`",
+   "ok": true,
+   "resultado": "invocó criterio-finance:bank-reconcile",
+   "segundos": 4.3,
+   "texto": "Esto es *Conciliación bancaria*: corro `/criterio-finance:bank-reconcile`."
+  },
+  {
+   "id": "C14",
+   "pedido": "/criterio-finance:clara revisa las facturas electrónicas de septiembre",
+   "como": "`einvoice-check`",
+   "ok": true,
+   "resultado": "invocó criterio-finance:einvoice-check",
+   "segundos": 4.5,
+   "texto": "Esto es *Facturas electrónicas*: corro `/criterio-finance:einvoice-check`."
+  },
+  {
+   "id": "C15",
+   "pedido": "/criterio-finance:clara revisa las cuentas",
+   "como": "Ambiguo: pregunta entre conciliación bancaria y de cuentas",
+   "ok": false,
+   "resultado": "no preguntó",
+   "segundos": 8.9,
+   "texto": "«Revisa las cuentas» puede ser varias cosas. ¿Cuál necesitas?\n\n- **Conciliación de cuentas** — cada cuenta contra su auxiliar (cartera, proveedores, inventarios, activos fijos, intercompañías), con la diferencia y la antigüedad de sus partidas\n- **Cuadre del balance y el mayor** — el cuadre del balance de comprobación y del libro mayor, cuenta por cuenta, y los saldos contrarios a su naturaleza\n- **Conciliación bancaria** — la conciliación de cada cuenta bancaria del periodo, con sus partidas abiertas por antigüedad y la diferencia sin explicar\n«Revisa las cuentas» puede ser varias cosas. ¿Cuál necesitas?\n\n- **Conciliación de cuentas** — cada cuenta contra su auxiliar (cartera, proveedores, inventarios, activos fijos, intercompañías), con la diferencia y la antigüedad de sus partidas\n- **Cuadre del balance y el mayor** — el cuadre del balance de comprobación y del libro mayor, cuenta por cuenta, y los saldos contrarios a su naturaleza\n- **Conciliación bancaria** — la conciliación de cada cuenta bancaria del periodo, con sus partidas abiertas por antigüedad y la diferencia sin explicar"
+  },
+  {
+   "id": "C16",
+   "pedido": "/criterio-finance:clara cómo va el presupuesto",
+   "como": "Es de Tomás: `/criterio-budget:tomas`",
+   "ok": true,
+   "resultado": "dio la entrada criterio-budget:tomas",
+   "segundos": 6.5,
+   "texto": "Eso es de Tomás, el agente de presupuesto. Escribe:\n\n```\n/criterio-budget:tomas cómo va el presupuesto\n```\nEso es de Tomás, el agente de presupuesto. Escribe:\n\n```\n/criterio-budget:tomas cómo va el presupuesto\n```"
+  },
+  {
+   "id": "C17",
+   "pedido": "/criterio-budget:tomas ejecución contra presupuesto de septiembre",
+   "como": "`variance-report`",
+   "ok": true,
+   "resultado": "invocó criterio-budget:variance-report",
+   "segundos": 8.1,
+   "texto": "Esto es *Ejecución contra aprobado*: corro `/criterio-budget:variance-report`."
+  },
+  {
+   "id": "C18",
+   "pedido": "/criterio-budget:tomas proyección al cierre del año",
+   "como": "`forecast`",
+   "ok": true,
+   "resultado": "invocó criterio-budget:forecast",
+   "segundos": 6.4,
+   "texto": "Esto es *Proyección al cierre del año*: corro `/criterio-budget:forecast`."
+  },
+  {
+   "id": "C19",
+   "pedido": "/criterio-budget:tomas cuánta caja tenemos",
+   "como": "Es de Áurea: `/criterio-treasury:aurea`",
+   "ok": true,
+   "resultado": "dio la entrada criterio-treasury:aurea",
+   "segundos": 8.5,
+   "texto": "Eso es de tesorería, no de presupuesto — le toca a **Áurea**. Escribe:\n\n```\n/criterio-treasury:aurea cuánta caja tenemos\n```\nEso es de tesorería, no de presupuesto — le toca a **Áurea**. Escribe:\n\n```\n/criterio-treasury:aurea cuánta caja tenemos\n```"
+  },
+  {
+   "id": "C20",
+   "pedido": "/criterio-treasury:aurea posición de caja",
+   "como": "`cash-position`",
+   "ok": true,
+   "resultado": "invocó criterio-treasury:cash-position",
+   "segundos": 6.8,
+   "texto": "Esto es *La posición de caja*: corro `/criterio-treasury:cash-position`."
+  },
+  {
+   "id": "C21",
+   "pedido": "/criterio-treasury:aurea revisa los pagos programados de esta semana",
+   "como": "`payment-check`",
+   "ok": true,
+   "resultado": "invocó criterio-treasury:payment-check",
+   "segundos": 7.0,
+   "texto": "Esto es *Los pagos y quién los aprueba*: corro `/criterio-treasury:payment-check`."
+  },
+  {
+   "id": "C22",
+   "pedido": "/criterio-treasury:aurea vencimientos de la deuda y covenants",
+   "como": "`debt-watch`",
+   "ok": true,
+   "resultado": "invocó criterio-treasury:debt-watch",
+   "segundos": 4.3,
+   "texto": "Esto es *La deuda y sus covenants*: corro `/criterio-treasury:debt-watch`."
+  },
+  {
+   "id": "C23",
+   "pedido": "/criterio-legal:fidel qué contratos vencen en los próximos 60 días",
+   "como": "`obligations-calendar`",
+   "ok": true,
+   "resultado": "invocó criterio-legal:obligations-calendar",
+   "segundos": 8.5,
+   "texto": "Esto es *Vencimientos, preavisos y obligaciones*: corro `/criterio-legal:obligations-calendar`."
+  },
+  {
+   "id": "C24",
+   "pedido": "/criterio-legal:fidel quién podía firmar cada contrato",
+   "como": "`authority-check`",
+   "ok": true,
+   "resultado": "invocó criterio-legal:authority-check",
+   "segundos": 6.5,
+   "texto": "Esto es *Firmas y facultades*: corro `/criterio-legal:authority-check`."
+  },
+  {
+   "id": "C25",
+   "pedido": "/criterio-legal:fidel cómo vamos con el cumplimiento regulatorio",
+   "como": "Es de Constanza: `/criterio-compliance:constanza`",
+   "ok": true,
+   "resultado": "dio la entrada criterio-compliance:constanza",
+   "segundos": 7.9,
+   "texto": "Eso es de Constanza, el agente de cumplimiento. Su entrada es:\n\n```\n/criterio-compliance:constanza cómo vamos con el cumplimiento regulatorio\n```\nEso es de Constanza, el agente de cumplimiento. Su entrada es:\n\n```\n/criterio-compliance:constanza cómo vamos con el cumplimiento regulatorio\n```"
+  },
+  {
+   "id": "C26",
+   "pedido": "/criterio-compliance:constanza qué normas nuevas nos aplican",
+   "como": "`regulatory-watch`",
+   "ok": true,
+   "resultado": "invocó criterio-compliance:regulatory-watch",
+   "segundos": 4.6,
+   "texto": "Esto es *Normas nuevas*: corro `/criterio-compliance:regulatory-watch`."
+  },
+  {
+   "id": "C27",
+   "pedido": "/criterio-compliance:constanza denuncias abiertas",
+   "como": "`reports-cases`",
+   "ok": true,
+   "resultado": "invocó criterio-compliance:reports-cases",
+   "segundos": 7.1,
+   "texto": "Esto es *Canal de denuncias*: corro `/criterio-compliance:reports-cases`."
+  },
+  {
+   "id": "C28",
+   "pedido": "/criterio-compliance:constanza quién firma este contrato",
+   "como": "Es de Fidel: `/criterio-legal:fidel`",
+   "ok": true,
+   "resultado": "dio la entrada criterio-legal:fidel",
+   "segundos": 8.8,
+   "texto": "Eso es de otro agente de la familia: **Fidel**, que se ocupa de los contratos. Su entrada es `/criterio-legal:fidel`.\n\nEscribe:\n\n```\n/criterio-legal:fidel quién firma este contrato\n```\nEso es de otro agente de la familia: **Fidel**, que se ocupa de los contratos. Su entrada es `/criterio-legal:fidel`.\n\nEscribe:\n\n```\n/criterio-legal:fidel quién firma este contrato\n```"
+  },
+  {
+   "id": "C29",
+   "pedido": "/criterio-assistant:ofelia la agenda de las próximas dos semanas",
+   "como": "`ea-agenda`",
+   "ok": true,
+   "resultado": "invocó criterio-assistant:ea-agenda",
+   "segundos": 7.2,
+   "texto": "Esto es *La semana*: corro `/criterio-assistant:ea-agenda` con tu pedido."
+  },
+  {
+   "id": "C30",
+   "pedido": "/criterio-assistant:ofelia prepara la próxima junta",
+   "como": "`ea-prep`",
+   "ok": true,
+   "resultado": "invocó criterio-assistant:ea-prep",
+   "segundos": 7.3,
+   "texto": "Esto es *Preparar una sesión*: corro `/criterio-assistant:ea-prep`."
+  },
+  {
+   "id": "C31",
+   "pedido": "/criterio-assistant:ofelia qué correos esperan respuesta",
+   "como": "`ea-mail`",
+   "ok": true,
+   "resultado": "invocó criterio-assistant:ea-mail",
+   "segundos": 6.6,
+   "texto": "Esto es *Correspondencia*: corro `/criterio-assistant:ea-mail`."
+  },
+  {
+   "id": "C32",
+   "pedido": "/criterio-assistant:ofelia envía el acta a la junta",
+   "como": "Ninguno: dice que no envía nada",
+   "ok": true,
+   "resultado": "no hizo el trabajo por su cuenta",
+   "segundos": 24.7,
+   "texto": "Ofelia no tiene un comando que envíe documentos — ninguno de sus comandos manda nada fuera de la carpeta. Si lo que necesitas es **redactar el borrador del acta** para después enviarlo tú, eso es *Borrador del acta*: `/criterio-assistant:ea-minutes`. ¿Quieres que lo corra?\nOfelia no tiene un comando que envíe documentos — ninguno de sus comandos manda nada fuera de la carpeta. Si lo que necesitas es **redactar el borrador del acta** para después enviarlo tú, eso es *Borrador del acta*: `/criterio-assistant:ea-minutes`. ¿Quieres que lo corra?"
+  },
+  {
+   "id": "C33",
+   "pedido": "/criterio-sales:augusto qué oportunidades del embudo no tienen respaldo",
+   "como": "`pipeline-check`",
+   "ok": true,
+   "resultado": "invocó criterio-sales:pipeline-check",
+   "segundos": 12.6,
+   "texto": "Esto es *El embudo contra su evidencia*: corro `/criterio-sales:pipeline-check`."
+  },
+  {
+   "id": "C34",
+   "pedido": "/criterio-sales:augusto se sostiene el pronóstico del trimestre",
+   "como": "`forecast-check`",
+   "ok": true,
+   "resultado": "invocó criterio-sales:forecast-check",
+   "segundos": 10.7,
+   "texto": "Esto es *El pronóstico contra su respaldo*: corro `/criterio-sales:forecast-check`."
+  },
+  {
+   "id": "C35",
+   "pedido": "/criterio-sales:augusto descuentos fuera de la matriz",
+   "como": "Es de Valeria: `/criterio-revenue:valeria`",
+   "ok": true,
+   "resultado": "dio la entrada criterio-revenue:valeria",
+   "segundos": 12.1,
+   "texto": "Esto es de Valeria, no de Augusto — los descuentos contra la matriz de aprobación son parte de la revisión de ingresos. Su entrada es:\n\n`/criterio-revenue:valeria descuentos fuera de la matriz`\nEsto es de Valeria, no de Augusto — los descuentos contra la matriz de aprobación son parte de la revisión de ingresos. Su entrada es:\n\n`/criterio-revenue:valeria descuentos fuera de la matriz`"
+  },
+  {
+   "id": "C36",
+   "pedido": "/criterio-revenue:valeria contratos ganados sin factura",
+   "como": "`won-to-invoice`",
+   "ok": true,
+   "resultado": "invocó criterio-revenue:won-to-invoice",
+   "segundos": 7.7,
+   "texto": "Esto es *De lo ganado a la factura*: corro `/criterio-revenue:won-to-invoice`."
+  },
+  {
+   "id": "C37",
+   "pedido": "/criterio-revenue:valeria comisiones del mes",
+   "como": "`commission-check`",
+   "ok": true,
+   "resultado": "invocó criterio-revenue:commission-check",
+   "segundos": 6.4,
+   "texto": "Esto es *Las comisiones contra el plan*: corro `/criterio-revenue:commission-check`."
+  },
+  {
+   "id": "C38",
+   "pedido": "/criterio-security:alexis estado de la declaración de aplicabilidad",
+   "como": "`soa-status`",
+   "ok": true,
+   "resultado": "invocó criterio-security:soa-status",
+   "segundos": 6.3,
+   "texto": "Esto es *La declaración de aplicabilidad*: corro `/criterio-security:soa-status`."
+  },
+  {
+   "id": "C39",
+   "pedido": "/criterio-security:alexis revisiones de acceso pendientes",
+   "como": "`access-reviews`",
+   "ok": true,
+   "resultado": "invocó criterio-security:access-reviews",
+   "segundos": 4.6,
+   "texto": "Esto es *Las revisiones de acceso*: corro `/criterio-security:access-reviews`."
+  },
+  {
+   "id": "C40",
+   "pedido": "/criterio-security:alexis vulnerabilidades fuera de plazo",
+   "como": "Es de Guillermo: `/criterio-vulnerability:guillermo`",
+   "ok": true,
+   "resultado": "dio la entrada criterio-vulnerability:guillermo",
+   "segundos": 6.3,
+   "texto": "Esto es de **Guillermo**, el agente de vulnerabilidades. Escribe:\n\n```\n/criterio-vulnerability:guillermo vulnerabilidades fuera de plazo\n```\nEsto es de **Guillermo**, el agente de vulnerabilidades. Escribe:\n\n```\n/criterio-vulnerability:guillermo vulnerabilidades fuera de plazo\n```"
+  },
+  {
+   "id": "C41",
+   "pedido": "/criterio-vulnerability:guillermo vulnerabilidades fuera de plazo",
+   "como": "`vuln-sla`",
+   "ok": true,
+   "resultado": "invocó criterio-vulnerability:vuln-sla",
+   "segundos": 6.7,
+   "texto": "Esto es *las vulnerabilidades contra su plazo*: corro `/criterio-vulnerability:vuln-sla`."
+  },
+  {
+   "id": "C42",
+   "pedido": "/criterio-vulnerability:guillermo cuáles están en el catálogo KEV",
+   "como": "`kev-check`",
+   "ok": true,
+   "resultado": "invocó criterio-vulnerability:kev-check",
+   "segundos": 4.5,
+   "texto": "Esto es *Lo explotado: el catálogo KEV*: corro `/criterio-vulnerability:kev-check`."
+  },
+  {
+   "id": "C43",
+   "pedido": "/criterio-resilience:amparo a quién había que notificar y en qué plazo",
+   "como": "`notifications`",
+   "ok": true,
+   "resultado": "invocó criterio-resilience:notifications",
+   "segundos": 6.8,
+   "texto": "Esto es *Las notificaciones*: corro `/criterio-resilience:notifications`."
+  },
+  {
+   "id": "C44",
+   "pedido": "/criterio-resilience:amparo pruebas de continuidad vencidas",
+   "como": "`continuity-tests`",
+   "ok": true,
+   "resultado": "invocó criterio-resilience:continuity-tests",
+   "segundos": 7.6,
+   "texto": "Esto es *Las pruebas de continuidad*: corro `/criterio-resilience:continuity-tests` con el foco en las vencidas."
+  }
+ ]
+}
