@@ -44,8 +44,10 @@ o en inglés —el idioma del video— y su traducción al otro, desde lo que ya
 estándar de anonimato de [`docs/anonimato.json`](../anonimato.json). `--check`, en la verificación, falla si el
 catálogo no es el que sale del repositorio o no cumple las reglas de YouTube. [`sync_youtube.py`](sync_youtube.py)
 lo sube: lo corre el dueño del canal en su equipo, con su propia autorización; sin `--aplicar` solo muestra qué
-cambiaría. Un video nuevo se agrega en `videos.json` con su transcripción, y `python3 scripts/youtube.py --medir`
-anota su duración del mp4.
+cambiaría. Un video recién grabado va a [`por_subir.json`](por_subir.json), con su archivo, su título y su
+transcripción, sin identificador: `sync_youtube.py --subir --aplicar` lo sube, anota su identificador en `videos.json`,
+rehace el catálogo, sincroniza el canal y, con `--portal`, regenera los videos del portal; deja un commit en cada
+repositorio. `python3 scripts/youtube.py --medir` anota la duración de cada video desde su mp4.
 
 `FAMILIAS=cfo,clo` graba solo esas (`criterio`, el de Criterio); `PIEZAS=youtube` solo el video de YouTube de cada familia (o `video`, `gif`, `criterio`, `hoja`, `equipos`);
 `IDIOMAS=es` solo ese idioma. `EQUIPOS=cae,cdo` graba, en lugar de todos los equipos, solo esos, con la portada de los equipos nuevos:

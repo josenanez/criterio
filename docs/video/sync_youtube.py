@@ -6,6 +6,18 @@ español llevan su traducción al inglés, y los que están en inglés, al espa�
     python3 docs/video/sync_youtube.py --secreto client_secret.json            muestra qué cambiaría; no sube nada
     python3 docs/video/sync_youtube.py --secreto client_secret.json --aplicar  sube los cambios
     python3 docs/video/sync_youtube.py ... --solo EXM3bMVS09s                  solo ese video
+    python3 docs/video/sync_youtube.py --secreto client_secret.json --subir --aplicar --videos .pruebas/videos/youtube \
+        --portal ~/Projects/JoseNanez/jf-amplify-portal                         sube los videos nuevos y deja todo al día
+
+**Los videos nuevos (--subir).** `por_subir.json` dice qué videos están grabados y todavía no están en el
+canal, con su archivo, su título y su transcripción; el archivo se busca en `--videos` (por omisión,
+docs/video/youtube/, que no se versiona). Cada uno se sube completo —el título, la descripción con sus
+capítulos, las etiquetas y la categoría de los demás—, su identificador queda en videos.json y sale de
+por_subir.json. Después se rehace el catálogo (scripts/youtube.py), así que la descripción de cada video
+enlaza a su gemelo en el otro idioma, y se sincroniza todo el canal como siempre. Con `--portal`, se
+regenera también lib/criterioVideos.ts del portal. En los dos repositorios queda un commit con lo que
+cambió; nada se empuja: eso lo hace quien lo corre. Subir un video cuesta 1 unidad de su propia cuota
+(100 subidas al día); un video que ya tiene identificador nunca se vuelve a subir.
 
 Lo corre el dueño del canal en su equipo. La primera vez abre el navegador para que autorice el acceso
 (OAuth 2.0, alcance youtube.force-ssl); el permiso queda en ~/.config/criterio-youtube/token.json, fuera
@@ -25,10 +37,14 @@ import argparse
 import difflib
 import json
 import sys
+import subprocess
 from pathlib import Path
 
 AQUI = Path(__file__).resolve().parent
+RAIZ = AQUI.parent.parent
 CATALOGO = AQUI / "youtube_catalog.json"
+REGISTRO = AQUI / "videos.json"
+POR_SUBIR = AQUI / "por_subir.json"
 TOKEN = Path.home() / ".config" / "criterio-youtube" / "token.json"
 ALCANCE = ["https://www.googleapis.com/auth/youtube.force-ssl"]
 
@@ -153,19 +169,137 @@ def ordenar_listas(yt, listas: dict, videos: dict, aplicar: bool, HttpError) -> 
     return fallas
 
 
+def _escribir(ruta: Path, datos: dict) -> None:
+    ruta.write_text(json.dumps(datos, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+
+
+def subir(yt, carpetas: list[Path], aplicar: bool, privacidad: str, MediaFileUpload, HttpError) -> tuple[list[str], int]:
+    """Los videos de por_subir.json que todavía no están en el canal. Cada uno sube con la descripción que le
+    da scripts/youtube.py; su identificador se anota en videos.json en cuanto YouTube lo devuelve, así que un
+    corte a mitad de camino no vuelve a subir lo que ya subió. El de inglés sube solo si el de español ya
+está en el canal: el gemelo en inglés cuelga del español en videos.json. Devuelve (identificadores, fallas)."""
+    sys.path.insert(0, str(RAIZ / "scripts"))
+    import youtube as Y
+
+    pend = json.loads(POR_SUBIR.read_text(encoding="utf-8")) if POR_SUBIR.exists() else {"videos": []}
+    if not pend["videos"]:
+        print("Nada por subir: por_subir.json está vacío")
+        return [], 0
+    reg = json.loads(REGISTRO.read_text(encoding="utf-8"))
+    # La categoría de los demás videos del canal: la del de Criterio.
+    cat = yt.videos().list(id=reg["criterio"]["id"], part="snippet").execute()["items"][0]["snippet"]["categoryId"]
+    subidos, fallas = [], 0
+    quedan = []
+    for p in pend["videos"]:
+        s, tipo = p["familia"], p["tipo"]
+        actual = reg["familias"].setdefault(s, {}).get(tipo) or {}
+        hecho = {"es": actual.get("id"), "en": (actual.get("en") or {}).get("id")}
+        for idioma in ("es", "en"):
+            x = p.get(idioma)
+            if not x or hecho[idioma]:
+                continue
+            if idioma == "en" and not hecho["es"] and aplicar:
+                print(f"· {s}/{tipo}/en: espera a que suba el de español")
+                continue
+            archivo = next((c / x["archivo"] for c in carpetas if (c / x["archivo"]).is_file()), None)
+            if not archivo:
+                print(f"✗ {s}/{tipo}/{idioma}: no está {x['archivo']} en {', '.join(str(c) for c in carpetas)}")
+                fallas += 1
+                continue
+            v = {k: x[k] for k in ("titulo", "transcripcion", "duracion")}
+            meta = Y.presentacion(s, v, reg["familias"][s].get("uso"), idioma, None) if tipo == "presentacion" else \
+                Y.de_uso(s, v, reg["familias"][s].get("presentacion"), idioma, None)
+            cuerpo = {"snippet": {"title": meta[idioma]["title"], "description": meta[idioma]["description"], "tags": meta["tags"],
+                                  "categoryId": cat, "defaultLanguage": idioma, "defaultAudioLanguage": idioma},
+                      "localizations": {l: {"title": meta[l]["title"], "description": meta[l]["description"]} for l in meta["localizaciones"]},
+                      "status": {"privacyStatus": privacidad, "selfDeclaredMadeForKids": False}}
+            print(f"↑ {s}/{tipo}/{idioma}: {archivo.name} · «{cuerpo['snippet']['title']}» · {privacidad}")
+            if not aplicar:
+                continue
+            try:
+                pedido = yt.videos().insert(part="snippet,status,localizations", body=cuerpo,
+                                            media_body=MediaFileUpload(str(archivo), mimetype="video/mp4", chunksize=8 * 1024 * 1024, resumable=True))
+                r = None
+                while r is None:
+                    estado, r = pedido.next_chunk()
+                    if estado:
+                        print(f"  {int(estado.progress() * 100)} %")
+            except HttpError as e:
+                print(f"  ✗ no se subió: {e}")
+                fallas += 1
+                continue
+            vid = r["id"]
+            print(f"  subido: https://youtu.be/{vid}")
+            subidos.append(vid)
+            hecho[idioma] = vid
+            # El identificador se anota ya: si algo falla después, este video no se sube otra vez.
+            nuevo = {"id": vid, **v}
+            if idioma == "es":
+                actual = {**nuevo, **({"en": actual["en"]} if actual.get("en") else {})}
+            else:
+                actual = {**actual, "en": nuevo}
+            reg["familias"][s][tipo] = actual
+            _escribir(REGISTRO, reg)
+        if not all(hecho[i] for i in ("es", "en") if p.get(i)):
+            quedan.append(p)
+    if aplicar:
+        _escribir(POR_SUBIR, {**pend, "videos": quedan})
+    return subidos, fallas
+
+
+def _git(repo: Path, *args: str) -> str:
+    return subprocess.run(["git", "-C", str(repo), *args], capture_output=True, text=True, check=True).stdout
+
+
+def al_dia(portal: Path | None) -> None:
+    """Después de subir: el catálogo con los identificadores nuevos, y el portal si se dijo dónde está."""
+    subprocess.run([sys.executable, str(RAIZ / "scripts" / "youtube.py")], check=True)
+    if portal:
+        subprocess.run(["node", "scripts/criterio-videos.mjs", str(RAIZ)], cwd=portal, check=True)
+
+
+def commit(portal: Path | None, subidos: list[str]) -> None:
+    msg = "Videos de YouTube: " + ", ".join(subidos)
+    for repo, rutas in ((RAIZ, ["docs/video"]), (portal, ["lib/criterioVideos.ts"])):
+        if not repo:
+            continue
+        _git(repo, "add", *rutas)
+        if _git(repo, "diff", "--cached", "--name-only").strip():
+            _git(repo, "commit", "-q", "-m", msg)
+            print(f"  commit en {repo}: {msg}")
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--secreto", type=Path, required=True, help="client_secret.json de la aplicación de escritorio")
     ap.add_argument("--aplicar", action="store_true", help="sube los cambios; sin esto solo los muestra")
     ap.add_argument("--solo", action="append", default=[], help="el identificador de un video (se puede repetir)")
+    ap.add_argument("--subir", action="store_true", help="sube antes los videos de por_subir.json")
+    ap.add_argument("--videos", type=Path, action="append", default=[], help="dónde están los .mp4 por subir (se puede repetir)")
+    ap.add_argument("--privacidad", default="public", choices=["public", "unlisted", "private"])
+    ap.add_argument("--portal", type=Path, help="el repositorio del portal: regenera allí lib/criterioVideos.ts")
     a = ap.parse_args()
 
     from googleapiclient.discovery import build
     from googleapiclient.errors import HttpError
+    from googleapiclient.http import MediaFileUpload
+
+    yt = build("youtube", "v3", credentials=credenciales(a.secreto))
+    fallas_subida = 0
+    if a.subir:
+        carpetas = [c.expanduser().resolve() for c in a.videos] or [AQUI / "youtube", RAIZ / ".pruebas" / "videos" / "youtube"]
+        nuevos, fallas_subida = subir(yt, carpetas, a.aplicar, a.privacidad, MediaFileUpload, HttpError)
+        if not a.aplicar:
+            print("\nNada se subió: agrega --aplicar para subirlos.")
+            return 1 if fallas_subida else 0
+        portal = a.portal.expanduser().resolve() if a.portal else None
+        if nuevos:
+            al_dia(portal)
+            commit(portal, nuevos)
+        print(f"\n{len(nuevos)} video(s) subidos" + (f" · {fallas_subida} con error" if fallas_subida else "") + "\n")
 
     cat = json.loads(CATALOGO.read_text(encoding="utf-8"))
     videos = {i: v for i, v in cat["videos"].items() if not a.solo or i in a.solo}
-    yt = build("youtube", "v3", credentials=credenciales(a.secreto))
     publicados = {}
     ids = list(videos)
     for k in range(0, len(ids), 50):
@@ -196,7 +330,7 @@ def main() -> int:
           + (f" · {fallas} con error" if fallas else ""))
     if not a.solo:
         fallas += ordenar_listas(yt, cat.get("listas") or {}, cat["videos"], a.aplicar, HttpError)
-    return 1 if fallas else 0
+    return 1 if fallas or fallas_subida else 0
 
 
 if __name__ == "__main__":

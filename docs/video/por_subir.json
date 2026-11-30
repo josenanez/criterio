@@ -1,0 +1,69 @@
+{
+ "nota": "Los videos grabados que todavía no están en YouTube: cada uno con su archivo, su título y su transcripción. docs/video/sync_youtube.py --subir los sube, anota su identificador en videos.json y los quita de aquí. Lo escribe quien graba el video; no lleva identificadores.",
+ "videos": [
+  {
+   "familia": "cdo",
+   "tipo": "presentacion",
+   "es": {
+    "archivo": "criterio-cdo-youtube-es.mp4",
+    "titulo": "Criterio CDO · Agentes de IA para los datos",
+    "transcripcion": "criterio-cdo-youtube-es.txt",
+    "duracion": 86.4
+   },
+   "en": {
+    "archivo": "criterio-cdo-youtube-en.mp4",
+    "titulo": "Criterio CDO · AI agents for data",
+    "transcripcion": "criterio-cdo-youtube-en.txt",
+    "duracion": 86.4
+   }
+  },
+  {
+   "familia": "cro",
+   "tipo": "presentacion",
+   "es": {
+    "archivo": "criterio-cro-youtube-es.mp4",
+    "titulo": "Criterio CRO · Agentes de IA para los riesgos",
+    "transcripcion": "criterio-cro-youtube-es.txt",
+    "duracion": 86.4
+   },
+   "en": {
+    "archivo": "criterio-cro-youtube-en.mp4",
+    "titulo": "Criterio CRO · AI agents for risk",
+    "transcripcion": "criterio-cro-youtube-en.txt",
+    "duracion": 86.4
+   }
+  },
+  {
+   "familia": "cmo",
+   "tipo": "presentacion",
+   "es": {
+    "archivo": "criterio-cmo-youtube-es.mp4",
+    "titulo": "Criterio CMO · Agentes de IA para el mercadeo",
+    "transcripcion": "criterio-cmo-youtube-es.txt",
+    "duracion": 86.4
+   },
+   "en": {
+    "archivo": "criterio-cmo-youtube-en.mp4",
+    "titulo": "Criterio CMO · AI agents for marketing",
+    "transcripcion": "criterio-cmo-youtube-en.txt",
+    "duracion": 86.4
+   }
+  },
+  {
+   "familia": "cto",
+   "tipo": "presentacion",
+   "es": {
+    "archivo": "criterio-cto-youtube-es.mp4",
+    "titulo": "Criterio CTO · Agentes de IA para la tecnología",
+    "transcripcion": "criterio-cto-youtube-es.txt",
+    "duracion": 86.4
+   },
+   "en": {
+    "archivo": "criterio-cto-youtube-en.mp4",
+    "titulo": "Criterio CTO · AI agents for technology",
+    "transcripcion": "criterio-cto-youtube-en.txt",
+    "duracion": 86.4
+   }
+  }
+ ]
+}
