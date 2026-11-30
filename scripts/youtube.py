@@ -68,6 +68,16 @@ CRITERIO = [
     {"rotulo": {"es": r"^Hacia dónde vamos$", "en": r"^Where we are going$"}, "es": "Hacia dónde vamos", "en": "Where we are heading"},
     {"rotulo": {"es": r"^Instala Criterio\.$", "en": r"^Install Criterio\.$"}, "es": "Cómo se instala", "en": "How to install it"},
 ]
+# El video del alcance (docs/video/src/mapa.jsx en horizontal): el mapa, las industrias y las familias.
+ALCANCE = [
+    {"rotulo": {"es": r"^Agentes de IA para cada área de la dirección$", "en": r"^AI agents for every C-level area$"},
+     "es": "Agentes de IA para cada área de la dirección", "en": "AI agents for every C-level area"},
+    {"rotulo": {"es": r"^Con qué sistemas$", "en": r"^Which systems$"},
+     "es": "Con qué sistemas y sobre qué marcos", "en": "Which systems and which frameworks"},
+    {"rotulo": {"es": r"^Con qué rigor$", "en": r"^How rigorous$"}, "es": "Cuándo una familia es estable", "en": "When a family is stable"},
+    {"rotulo": {"es": r"^Cada línea, una prueba publicada\.$", "en": r"^Every line, a published test\.$"},
+     "es": "Cada línea, una prueba publicada, y lo que viene", "en": "Every line a published test, and what comes next"},
+]
 # Los capítulos de una familia con una sola agente, en singular.
 UNA = {"Los agentes y lo que preparan": {"es": "La agente y lo que prepara", "en": "The agent and what she prepares"},
        "Lo que encontró cada agente": {"es": "Lo que encontró", "en": "What she found"}}
@@ -104,6 +114,9 @@ T = {
         "familias": "Las familias de hoy:",
         "familia": "• Criterio {SIGLA} · {rol}: {agentes}",
         "agentes_url": "Todas las familias, con su evidencia: {url}",
+        "alcance_que": "Dónde se probó Criterio: cada línea del video une una industria, un país y una familia de agentes de IA, "
+                       "y cada una es una prueba publicada, con su evidencia.",
+        "alcance_paises": "Dónde se probó: {paises}. La PMO, por industria.",
         "capitulos": "Capítulos",
         "llm": "Lo ejecuta un modelo de lenguaje (LLM), que puede equivocarse: por eso ningún dato llega sin su fuente, y la decisión es de quien la firma.",
         "pantalla": "Texto en pantalla en inglés.",
@@ -141,6 +154,9 @@ T = {
         "familias": "Today's families:",
         "familia": "• Criterio {SIGLA} · {rol}: {agentes}",
         "agentes_url": "Every family, with its evidence: {url}",
+        "alcance_que": "Where Criterio was tested: every line in the video joins an industry, a country and a family of AI agents, "
+                       "and each one is a published test, with its evidence.",
+        "alcance_paises": "Where it was tested: {paises}. The PMO, by industry.",
         "capitulos": "Chapters",
         "llm": "It is run by a language model (LLM), which can be wrong: that is why no data point arrives without its source, and the decision belongs to whoever signs it.",
         "pantalla": "On-screen text in Spanish.",
@@ -442,6 +458,33 @@ def de_criterio(v: dict, publicadas: list[str], idioma: str = "es", par: dict | 
     return out
 
 
+def de_alcance(v: dict, publicadas: list[str], idioma: str = "es", par: dict | None = None) -> dict:
+    """El video del alcance: lo que es Criterio, sus familias, dónde se probó y cómo se instala."""
+    caps = capitulos(marcas_de(v["transcripcion"], ALCANCE, idioma), v["duracion"], v["transcripcion"])
+    out = {"idioma": idioma, "localizaciones": [otro(idioma)]}
+    for l in ("es", "en"):
+        t = T[l]
+        vistos: list[str] = []
+        for s in publicadas:
+            vistos += [x for x in paises(s, l) if x not in vistos]
+        partes = aviso(l, idioma)
+        partes += [t["alcance_que"], "", t["criterio_que"], "", t["familias"]]
+        for s in publicadas:
+            f = familia(s)
+            partes.append(t["familia"].format(SIGLA=s.upper(), rol=f["nivel_c"]["portada"]["rol"],
+                                              agentes=unir([a["nombre"] for a in f["agentes"]], l)))
+        partes += ["", t["alcance_paises"].format(paises=unir(vistos, l)), anonimato(l), "",
+                   t["agentes_url"].format(url=f"{PORTAL}{'/es' if l == 'es' else ''}/agents"),
+                   *gemelo(l, idioma, par), t["codigo"].format(url=REPO), "", t["instalar"], f"/plugin marketplace add {MARKETPLACE}", ""]
+        partes += bloque_capitulos(caps, l) + ["", t["llm"], "", t["hashtags"]]
+        out[l] = {"title": titulo_de(v, par, idioma, l) or f"Criterio · {ALCANCE[0][l]}", "description": "\n".join(partes)}
+    roles = [familia(s)["nivel_c"]["portada"]["rol"] for s in publicadas]
+    out["tags"] = etiquetas(T["es"]["base_tags"] + ["nivel C", "C-level", "América Latina", "Latin America"],
+                            [f"Criterio {s.upper()}" for s in publicadas] + roles)
+    out["chapters"] = [{"t": _hms(t), "es": m["es"], "en": m["en"]} for t, m in caps]
+    return out
+
+
 def revisar(cat: dict) -> list[str]:
     malos = []
     for i, v in cat["videos"].items():
@@ -459,16 +502,26 @@ def revisar(cat: dict) -> list[str]:
     return malos
 
 
+def publicadas() -> list[str]:
+    """Las familias de la última versión, en el orden del portal."""
+    ultima = _j(RAIZ / "registro" / "versiones.json")["versiones"][-1]
+    return [s for s in sorted(ultima["familias"], key=lambda s: familia(s)["orden"] if (RAIZ / "families" / f"criterio-{s}").is_dir() else 999)
+            if (RAIZ / "families" / f"criterio-{s}").is_dir()]
+
+
 def generar() -> dict:
     reg = _j(REGISTRO)
-    ultima = _j(RAIZ / "registro" / "versiones.json")["versiones"][-1]
-    publicadas = [s for s in sorted(ultima["familias"], key=lambda s: familia(s)["orden"] if (RAIZ / "families" / f"criterio-{s}").is_dir() else 999)
-                  if (RAIZ / "families" / f"criterio-{s}").is_dir()]
+    publicadas_ = publicadas()
     videos = {}
+    a = reg.get("alcance")
+    if a:
+        videos[a["id"]] = {"video": "alcance", **de_alcance(a, publicadas_, "es", a.get("en"))}
+        if a.get("en"):
+            videos[a["en"]["id"]] = {"video": "alcance/en", **de_alcance(a["en"], publicadas_, "en", a)}
     c = reg["criterio"]
-    videos[c["id"]] = {"video": "criterio", **de_criterio(c, publicadas, "es", c.get("en"))}
+    videos[c["id"]] = {"video": "criterio", **de_criterio(c, publicadas_, "es", c.get("en"))}
     if c.get("en"):
-        videos[c["en"]["id"]] = {"video": "criterio/en", **de_criterio(c["en"], publicadas, "en", c)}
+        videos[c["en"]["id"]] = {"video": "criterio/en", **de_criterio(c["en"], publicadas_, "en", c)}
     for s, par in reg["familias"].items():
         pres, uso = par.get("presentacion"), par.get("uso")
         if pres:
@@ -483,8 +536,9 @@ def generar() -> dict:
     # primero y, después, la presentación y el uso de cada familia, cada lista con los de su idioma.
     orden = sorted(reg["familias"], key=lambda s: familia(s)["orden"])
     pares = [v for s in orden for v in (reg["familias"][s].get("presentacion"), reg["familias"][s].get("uso")) if v]
-    listas = {"es": [c["id"]] + [v["id"] for v in pares],
-              "en": ([c["en"]["id"]] if c.get("en") else []) + [v["en"]["id"] for v in pares if v.get("en")]}
+    # El video del alcance va primero: es el que presenta Criterio hoy.
+    listas = {"es": ([a["id"]] if a else []) + [c["id"]] + [v["id"] for v in pares],
+              "en": ([a["en"]["id"]] if a and a.get("en") else []) + ([c["en"]["id"]] if c.get("en") else []) + [v["en"]["id"] for v in pares if v.get("en")]}
     listas = {l: {"id": (reg.get("listas") or {}).get(l), "videos": ids} for l, ids in listas.items()}
     return {"nota": "Generado por scripts/youtube.py desde el repositorio; no se edita a mano. Lo sube docs/video/sync_youtube.py.",
             "videos": videos, "listas": listas}
@@ -501,7 +555,7 @@ def medir() -> int:
             return next(iter(sorted((VIDEO / "uso" / "tomas").glob(f"{s}-*/{n}"))), VIDEO / "uso" / "tomas" / n)
         return VIDEO / "youtube" / n
 
-    todos = [reg["criterio"]] + [v for par in reg["familias"].values() for v in par.values()]
+    todos = [reg["criterio"]] + ([reg["alcance"]] if reg.get("alcance") else []) + [v for par in reg["familias"].values() for v in par.values()]
     todos += [v["en"] for v in todos if v.get("en")]
     for v in todos:
         p = mp4(v)

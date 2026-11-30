@@ -1,0 +1,69 @@
+0:00  Criterio
+0:00  Probados de México a Argentina
+0:00  Agentes de IA para cada área de la dirección
+0:01  Industrias
+0:01  Familias
+0:01  Banca
+0:01  Cooperativas
+0:01  Seguros
+0:01  PMO Gobierno de proyectos
+0:01  CFO El área financiera
+0:01  CLO Contratos y cumplimiento
+0:01  Retail
+0:01  Manufactura
+0:01  Servicios
+0:01  Minería
+0:01  Energía
+0:01  CCO El área comercial
+0:01  CISO La seguridad de la información
+0:01  CHRO El talento
+0:01  CAE La auditoría interna
+0:01  CDO Los datos
+0:01  Oil & gas
+0:01  Construcción e infraestructura
+0:01  Telecomunicaciones
+0:01  Logística
+0:01  Salud
+0:01  CRO Los riesgos
+0:01  CMO El mercadeo
+0:01  CTO La tecnología
+0:01  EA Dirección
+0:01  Tecnología
+0:01  Sector público
+0:02  Qué hacen
+0:02  Procesan toda la documentación del área —actas, contratos, conciliaciones, informes— y contrastan cada cifra contra su evidencia.
+0:03  México
+0:03  finanzas · contratos · comercial · seguridad · talento · auditoría interna · datos · riesgos · mercadeo · tecnología · la oficina del presidente
+0:06  Guatemala
+0:06  finanzas · contratos
+0:08  Honduras
+0:08  Qué encuentran
+0:08  La exposición por encima de su límite sin plan, la afirmación sin soporte, el hallazgo cerrado sin evidencia, la cifra sin su fuente.
+0:11  Costa Rica
+0:13  Panamá
+0:15  Con qué sistemas
+0:15  Las exportaciones de cualquier sistema —ERP, CRM, gestión de riesgos— en Excel o CSV, y los documentos en Word o PDF.
+0:16  Colombia
+0:19  Ecuador
+0:21  Sobre qué marcos
+0:21  PMI, ISO 37301, ISO 31000, las Normas Globales del IIA, DAMA-DMBOK, BCBS 239, el Código ICC.
+0:21  Perú
+0:24  Brasil
+0:24  finanzas · contratos · comercial · seguridad · auditoría interna · riesgos · mercadeo · tecnología · la oficina del presidente
+0:26  Paraguay
+0:27  Con qué rigor
+0:27  Una familia es estable cuando su evidencia sostiene 95 % de efectividad mínima con 95 % de confianza.
+0:29  Chile
+0:32  Argentina
+0:34  Quién decide
+0:34  El modelo de lenguaje (LLM) extrae con su cita y el código calcula. La decisión sigue siendo de la persona.
+0:34  PMO
+0:34  Probada por industria
+0:37  Cada línea, una prueba publicada.
+0:40  Vienen más países y más capacidades.
+0:40  Qué viene
+0:40  Más países, más industrias y nuevas familias para más áreas de la dirección.
+0:45  Instala Criterio.
+0:45  El nivel C, soportado por familias de agentes de IA.
+0:46  josenanez.com/es/agents
+0:46  Código abierto · Apache 2.0

@@ -49,6 +49,10 @@ transcripción, sin identificador: `sync_youtube.py --subir --aplicar` lo sube, 
 rehace el catálogo, sincroniza el canal y, con `--portal`, regenera los videos del portal; deja un commit en cada
 repositorio. `python3 scripts/youtube.py --medir` anota la duración de cada video desde su mp4.
 
+**El video del alcance** es el mapa de [`src/mapa.jsx`](src/mapa.jsx) en horizontal (`PIEZAS=mapa-ancho`,
+1920×1080, en `youtube/criterio-mapa-youtube-{es,en}.mp4`): el mismo que va a LinkedIn en vertical, para YouTube y
+para la página de agentes, que lo muestra en lugar del de Criterio en cuanto está en `videos.json` (`alcance`).
+
 `FAMILIAS=cfo,clo` graba solo esas (`criterio`, el de Criterio); `PIEZAS=youtube` solo el video de YouTube de cada familia (o `video`, `gif`, `criterio`, `hoja`, `equipos`);
 `IDIOMAS=es` solo ese idioma. `EQUIPOS=cae,cdo` graba, en lugar de todos los equipos, solo esos, con la portada de los equipos nuevos:
 `linkedin/criterio-equipos-nuevos-{es,en}.mp4`, para el post que los anuncia.

@@ -21,7 +21,13 @@ import MAPA from './mapa-contornos.json';
 
    Abajo, una franja con lo que hace igual a todas: sus agentes, la regla de estable, lo que procesan, los
    marcos, las políticas y la decisión. Sin totales ni cifras con fecha. Los contornos, de Natural Earth
-   (mapa-contornos.mjs). */
+   (mapa-contornos.mjs).
+
+   Con `?formato=16x9`, el mismo video en horizontal, 1920×1080, para YouTube y para la página de agentes:
+   las industrias, el mapa y las familias a la izquierda, y a la derecha el país encendido y la franja. */
+
+const ANCHO = new URLSearchParams(location.search).get('formato') === '16x9';
+if (ANCHO) document.documentElement.classList.add('ancho');
 
 const TEXTO = {
   es: {
@@ -72,14 +78,17 @@ const TEXTO = {
   },
 };
 
-// El lienzo: 1080×1350. Las industrias a la izquierda, las familias a la derecha y el mapa entre ellas.
-const CUERPO = { arriba: 276, abajo: 1070 };
-const IZQ = { x: 44, borde: 286 };
-const DER = { x: 800, borde: 790 };
-const MAPA_ANCHO = 488;
+// El lienzo: 1080×1350 (o 1920×1080). Las industrias a la izquierda, las familias a la derecha y el mapa entre ellas.
+const LIENZO = ANCHO ? { w: 1920, h: 1080 } : { w: 1080, h: 1350 };
+const CUERPO = ANCHO ? { arriba: 262, abajo: 1010 } : { arriba: 276, abajo: 1070 };
+const IZQ = ANCHO ? { x: 56, borde: 300 } : { x: 44, borde: 286 };
+const MAPA_ANCHO = ANCHO ? Math.min(560, ((CUERPO.abajo - CUERPO.arriba - 6) * MAPA.ancho) / MAPA.alto) : 488;
 const ESCALA = MAPA_ANCHO / MAPA.ancho;
 const MAPA_ALTO = MAPA.alto * ESCALA;
-const MAPA_X = 296;
+const MAPA_X = ANCHO ? 330 : 296;
+const DER = ANCHO ? { x: MAPA_X + MAPA_ANCHO + 26, borde: MAPA_X + MAPA_ANCHO + 16 } : { x: 800, borde: 790 };
+// En horizontal, el país encendido y la franja van en su propio panel, a la derecha de las familias.
+const PANEL = DER.x + 300;
 const MAPA_Y = CUERPO.abajo - MAPA_ALTO - 4;
 
 // Los tiempos: la entrada, cada país, la PMO y el cierre del mapa.
@@ -144,7 +153,7 @@ const LINEAS = PAISES.flatMap((pais, k) => {
 const LINEAS_PMO = PMO.map((s) => {
   const [x1, y1] = [IZQ.borde, yIndustria[s]];
   const [x2, y2] = [DER.borde, yFamilia.pmo];
-  return `M${x1},${y1} C${x1 + 180},${y1} ${x1 + 120},${CUERPO.arriba - 8} 540,${CUERPO.arriba - 8} S${x2 - 180},${y2} ${x2},${y2}`;
+  return `M${x1},${y1} C${x1 + 180},${y1} ${x1 + 120},${CUERPO.arriba - 8} ${MAPA_X + MAPA_ANCHO / 2},${CUERPO.arriba - 8} S${x2 - 180},${y2} ${x2},${y2}`;
 });
 
 function Mapa({ l, lt }) {
@@ -176,10 +185,10 @@ function Mapa({ l, lt }) {
         <h1>{t.titulo}</h1>
       </div>
 
-      <p className="mp-col izq" style={{ top: CUERPO.arriba - 46, ...sube(lt, 0.7) }}>{t.industrias}</p>
-      <p className="mp-col der" style={{ top: CUERPO.arriba - 46, ...sube(lt, 0.7) }}>{t.familias}</p>
+      <p className="mp-col izq" style={{ top: CUERPO.arriba - 46, left: IZQ.x, ...sube(lt, 0.7) }}>{t.industrias}</p>
+      <p className="mp-col der" style={{ top: CUERPO.arriba - 46, left: DER.x, ...sube(lt, 0.7) }}>{t.familias}</p>
 
-      <svg className="mp-svg" viewBox="0 0 1080 1350" width="1080" height="1350">
+      <svg className="mp-svg" viewBox={`0 0 ${LIENZO.w} ${LIENZO.h}`} width={LIENZO.w} height={LIENZO.h}>
         <g transform={`translate(${MAPA_X},${MAPA_Y}) scale(${ESCALA})`} style={{ opacity: avance(lt, 0.6, 1) }}>
           {MAPA.paises.map((p) => {
             const c = p.iso && vistos.has(p.iso) ? (p.iso === actual ? 'activo' : 'visto') : p.iso && PAISES.includes(p.iso) ? 'probado' : lt >= VIENE ? 'viene' : '';
@@ -212,7 +221,7 @@ function Mapa({ l, lt }) {
       {SECTORES.map((s, i) => {
         const activo = (actual && deActual.some((p) => p.sector === s.id)) || (enPmo && PMO.includes(s.id));
         return (
-          <div key={s.id} className={`mp-ind ${estado(activo, vistosS.has(s.id))}`} style={{ top: yIndustria[s.id] - 22, ...sube(lt, 0.8 + i * 0.05, 0.4) }}>
+          <div key={s.id} className={`mp-ind ${estado(activo, vistosS.has(s.id))}`} style={{ top: yIndustria[s.id] - 22, left: IZQ.x, ...sube(lt, 0.8 + i * 0.05, 0.4) }}>
             <svg viewBox="-4 -4 56 56" aria-hidden="true"><path d={s.icono} /></svg>
             <span>{s.nombre[l]}</span>
           </div>
@@ -221,7 +230,7 @@ function Mapa({ l, lt }) {
       {FAMILIAS.map((f, i) => {
         const activo = (actual && deActual.some((p) => p.sigla === f.sigla)) || (enPmo && f.sigla === 'pmo');
         return (
-          <div key={f.sigla} className={`mp-fam ${estado(activo, vistosF.has(f.sigla))} ${f.rondas || f.sigla === 'pmo' ? '' : 'sin'}`} style={{ top: yFamilia[f.sigla] - 27, ...sube(lt, 0.8 + i * 0.05, 0.4) }}>
+          <div key={f.sigla} className={`mp-fam ${estado(activo, vistosF.has(f.sigla))} ${f.rondas || f.sigla === 'pmo' ? '' : 'sin'}`} style={{ top: yFamilia[f.sigla] - 27, left: DER.x, ...sube(lt, 0.8 + i * 0.05, 0.4) }}>
             <b>{f.sigla.toUpperCase()}</b>
             <span>{f.nombre[l]}{f.etiqueta === 'laboratorio' ? <em>{t.lab}</em> : null}</span>
           </div>
@@ -229,7 +238,7 @@ function Mapa({ l, lt }) {
       })}
 
       {/* El país encendido: su nombre y las familias que se probaron allí. */}
-      <div className="mp-rotulo">
+      <div className="mp-rotulo" style={ANCHO ? { left: PANEL, width: LIENZO.w - PANEL - 56 } : undefined}>
         {actual ? (
           <div key={actual} style={sube(lt, inicio(k), 0.35)}>
             <p className="n">{nombrePais(actual)}</p>
@@ -252,7 +261,7 @@ function Mapa({ l, lt }) {
       </div>
 
       {/* La franja: lo que hace igual a todas las familias. */}
-      <div className="mp-franja" style={{ opacity: avance(lt, 1.6, 0.6) }}>
+      <div className="mp-franja" style={{ opacity: avance(lt, 1.6, 0.6), ...(ANCHO ? { left: PANEL } : {}) }}>
         <div key={punto} style={sube(lt, desdePunto, 0.45)}>
           <p className="k">{franja[0]}</p>
           <p className="v">{franja[1]}</p>
@@ -271,7 +280,7 @@ function escenas(l) {
       oscuro: true,
       sinMarca: true,
       render: (lt) => (
-        <div className="hj-cierre">
+        <div className="hj-cierre" style={ANCHO ? { height: 880 } : undefined}>
           <div style={sube(lt, 0.1)}><CriterioLogo locale={l} oscuro /></div>
           <p className="yt-instala hj-instala" style={sube(lt, 0.5, 0.6)}>{t.instala}</p>
           <p className="hj-invita" style={sube(lt, 1.2)}>{t.lema}</p>

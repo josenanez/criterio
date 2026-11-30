@@ -88,6 +88,8 @@ const TOMAS = [
     : { familia: 'criterio', idioma, tipo: 'equipos', pagina: 'equipos.html', ancho: 1080, alto: 1350, carpeta: 'linkedin', nombre: 'criterio-equipos' })),
   // Dónde se probó: el mapa, las industrias y las familias, con una línea por cada entidad de las rondas.
   ...IDIOMAS.map((idioma) => ({ familia: 'criterio', idioma, tipo: 'mapa', pagina: 'mapa.html', ancho: 1080, alto: 1350, carpeta: 'linkedin', nombre: 'criterio-mapa' })),
+  // El mismo mapa en horizontal, para YouTube y la página de agentes: PIEZAS=mapa-ancho.
+  ...IDIOMAS.map((idioma) => ({ familia: 'criterio', idioma, tipo: 'mapa-ancho', pagina: 'mapa.html', query: '&formato=16x9', ancho: 1920, alto: 1080, nombre: 'criterio-mapa-youtube' })),
 ].filter((t) => FAMILIAS.includes(t.familia) && PIEZAS.includes(t.tipo));
 
 // Las descargas que citan el video de Criterio y la hoja, con la regla de scripts/descargas.py: el CSV de la rama
@@ -223,7 +225,7 @@ async function youtube(navegador, url, toma) {
   fs.rmSync(carpeta, { recursive: true, force: true });
   fs.mkdirSync(carpeta, { recursive: true });
   const pagina = await navegador.newPage({ viewport: { width: toma.ancho, height: toma.alto } });
-  await pagina.goto(`${url}${toma.pagina}?l=${toma.idioma}&f=${toma.familia}${toma.equipos ? `&e=${toma.equipos}` : ''}`, { waitUntil: 'networkidle' });
+  await pagina.goto(`${url}${toma.pagina}?l=${toma.idioma}&f=${toma.familia}${toma.equipos ? `&e=${toma.equipos}` : ''}${toma.query ?? ''}`, { waitUntil: 'networkidle' });
   await pagina.evaluate(() => document.fonts.ready);
   const total = await pagina.evaluate(() => window.__duracion);
   const n = Math.round(total * CUADROS);
@@ -247,7 +249,7 @@ async function youtube(navegador, url, toma) {
 async function transcribir(navegador, url, toma) {
   const nombre = toma.nombre ?? (toma.familia === 'criterio' ? 'criterio-youtube' : `criterio-${toma.familia}-youtube`);
   const pagina = await navegador.newPage({ viewport: { width: toma.ancho, height: toma.alto } });
-  await pagina.goto(`${url}${toma.pagina}?l=${toma.idioma}&f=${toma.familia}${toma.equipos ? `&e=${toma.equipos}` : ''}`, { waitUntil: 'networkidle' });
+  await pagina.goto(`${url}${toma.pagina}?l=${toma.idioma}&f=${toma.familia}${toma.equipos ? `&e=${toma.equipos}` : ''}${toma.query ?? ''}`, { waitUntil: 'networkidle' });
   await pagina.evaluate(() => document.fonts.ready);
   const total = await pagina.evaluate(() => window.__duracion);
   const bloques = [];          // { s, texto }, en orden de aparición
@@ -314,13 +316,13 @@ const navegador = await chromium.launch(process.env.CHROMIUM ? { executablePath:
 try {
   for (const toma of TOMAS) {
     if (process.env.TRANSCRIBIR) {
-      if (toma.tipo === 'youtube' || toma.tipo === 'criterio' || toma.tipo === 'equipos') {
+      if (toma.tipo === 'youtube' || toma.tipo === 'criterio' || toma.tipo === 'equipos' || toma.tipo === 'mapa-ancho') {
         const r = await transcribir(navegador, url, toma);
         console.log(`${path.relative(RAIZ, r.salida)}  ${r.lineas} líneas`);
       }
       continue;
     }
-    if (toma.tipo === 'youtube' || toma.tipo === 'criterio' || toma.tipo === 'hoja' || toma.tipo === 'equipos' || toma.tipo === 'mapa') {
+    if (['youtube', 'criterio', 'hoja', 'equipos', 'mapa', 'mapa-ancho'].includes(toma.tipo)) {
       const r = await youtube(navegador, url, toma);
       console.log(`${path.relative(RAIZ, r.salida)}  ${r.cuadros} cuadros, ${r.segundos} s, ${Math.round(fs.statSync(r.salida).size / 1024)} KB`);
       continue;

@@ -192,7 +192,9 @@ está en el canal: el gemelo en inglés cuelga del español en videos.json. Devu
     quedan = []
     for p in pend["videos"]:
         s, tipo = p["familia"], p["tipo"]
-        actual = reg["familias"].setdefault(s, {}).get(tipo) or {}
+        # El video del alcance es de Criterio, no de una familia: va en su propia clave de videos.json.
+        alcance = tipo == "alcance"
+        actual = (reg.get("alcance") if alcance else reg["familias"].setdefault(s, {}).get(tipo)) or {}
         hecho = {"es": actual.get("id"), "en": (actual.get("en") or {}).get("id")}
         for idioma in ("es", "en"):
             x = p.get(idioma)
@@ -207,8 +209,12 @@ está en el canal: el gemelo en inglés cuelga del español en videos.json. Devu
                 fallas += 1
                 continue
             v = {k: x[k] for k in ("titulo", "transcripcion", "duracion")}
-            meta = Y.presentacion(s, v, reg["familias"][s].get("uso"), idioma, None) if tipo == "presentacion" else \
-                Y.de_uso(s, v, reg["familias"][s].get("presentacion"), idioma, None)
+            if alcance:
+                meta = Y.de_alcance(v, Y.publicadas(), idioma, None)
+            elif tipo == "presentacion":
+                meta = Y.presentacion(s, v, reg["familias"][s].get("uso"), idioma, None)
+            else:
+                meta = Y.de_uso(s, v, reg["familias"][s].get("presentacion"), idioma, None)
             cuerpo = {"snippet": {"title": meta[idioma]["title"], "description": meta[idioma]["description"], "tags": meta["tags"],
                                   "categoryId": cat, "defaultLanguage": idioma, "defaultAudioLanguage": idioma},
                       "localizations": {l: {"title": meta[l]["title"], "description": meta[l]["description"]} for l in meta["localizaciones"]},
@@ -238,7 +244,10 @@ está en el canal: el gemelo en inglés cuelga del español en videos.json. Devu
                 actual = {**nuevo, **({"en": actual["en"]} if actual.get("en") else {})}
             else:
                 actual = {**actual, "en": nuevo}
-            reg["familias"][s][tipo] = actual
+            if alcance:
+                reg["alcance"] = actual
+            else:
+                reg["familias"][s][tipo] = actual
             _escribir(REGISTRO, reg)
         if not all(hecho[i] for i in ("es", "en") if p.get(i)):
             quedan.append(p)

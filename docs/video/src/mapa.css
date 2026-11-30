@@ -48,3 +48,16 @@
 .mp-franja .v { margin-top: 12px; font: 400 29px/1.32 var(--font-inter-tight); letter-spacing: -.01em; color: #f5f4ef; min-height: 116px; }
 /* El rótulo va sobre las líneas, con su fondo: nunca se cruzan. */
 .mp-rotulo > div { display: inline-block; padding: 12px 22px 14px; border-radius: 12px; background: rgba(17, 17, 17, .86); }
+
+/* En horizontal (?formato=16x9): 1920×1080, para YouTube y la página de agentes. Las columnas van en línea
+   (mapa.jsx); aquí, el lienzo, el panel de la derecha —el país encendido arriba y la franja abajo— y el título. */
+html.ancho, html.ancho body { width: 1920px; height: 1080px; }
+html.ancho .yt { width: 1920px; height: 1080px; }
+html.ancho .mp-titulo h1 { font-size: 46px; }
+html.ancho .mp-rotulo { top: 262px; text-align: left; }
+html.ancho .mp-rotulo > div { padding: 0; background: none; }
+html.ancho .mp-rotulo .n { font-size: 58px; }
+html.ancho .mp-rotulo .n.fin { font-size: 44px; }
+html.ancho .mp-rotulo .s { font-size: 24px; margin-top: 16px; }
+html.ancho .mp-franja { right: 56px; top: 640px; }
+html.ancho .mp-franja .v { font-size: 30px; min-height: 0; }

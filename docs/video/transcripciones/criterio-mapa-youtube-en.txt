@@ -1,0 +1,69 @@
+0:00  Criterio
+0:00  Tested from Mexico to Argentina
+0:00  AI agents for every C-level area
+0:01  Industries
+0:01  Families
+0:01  Banking
+0:01  Credit unions
+0:01  Insurance
+0:01  PMO Project governance
+0:01  CFO The finance area
+0:01  CLO Contracts and compliance
+0:01  Retail
+0:01  Manufacturing
+0:01  Services
+0:01  Mining
+0:01  Energy
+0:01  CCO The commercial area
+0:01  CISO Information security
+0:01  CHRO Talent
+0:01  CAE Internal audit
+0:01  CDO Data
+0:01  Oil & gas
+0:01  Construction and infrastructure
+0:01  Telecommunications
+0:01  Logistics
+0:01  Healthcare
+0:01  CRO Risk
+0:01  CMO Marketing
+0:01  CTO Technology
+0:01  EA Executive office
+0:01  Technology
+0:01  Public sector
+0:02  What they do
+0:02  They process the area’s whole documentation —minutes, contracts, reconciliations, reports— and check every figure against its evidence.
+0:03  Mexico
+0:03  finance · contracts · sales · security · talent · internal audit · data · risk · marketing · technology · the chief executive’s office
+0:06  Guatemala
+0:06  finance · contracts
+0:08  Honduras
+0:08  What they find
+0:08  The exposure over its limit with no plan, the claim with no substantiation, the finding closed with no evidence, the figure with no source.
+0:11  Costa Rica
+0:13  Panama
+0:15  Which systems
+0:15  Exports from any system —ERP, CRM, risk management— in Excel or CSV, and documents in Word or PDF.
+0:16  Colombia
+0:19  Ecuador
+0:21  Which frameworks
+0:21  PMI, ISO 37301, ISO 31000, the IIA’s Global Standards, DAMA-DMBOK, BCBS 239, the ICC Code.
+0:21  Peru
+0:24  Brazil
+0:24  finance · contracts · sales · security · internal audit · risk · marketing · technology · the chief executive’s office
+0:26  Paraguay
+0:27  How rigorous
+0:27  A family is stable when its evidence supports 95% minimum effectiveness at 95% confidence.
+0:29  Chile
+0:32  Argentina
+0:34  Who decides
+0:34  The language model (LLM) extracts with its citation and the code calculates. The decision stays with the person.
+0:34  PMO
+0:34  Tested by industry
+0:37  Every line, a published test.
+0:40  More countries and more capabilities are coming.
+0:40  What comes next
+0:40  More countries, more industries and new families for more C-level areas.
+0:45  Install Criterio.
+0:45  The C-level, supported by families of AI agents.
+0:46  josenanez.com/agents
+0:46  Open source · Apache 2.0
