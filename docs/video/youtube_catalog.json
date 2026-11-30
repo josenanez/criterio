@@ -1,6 +1,146 @@
 {
  "nota": "Generado por scripts/youtube.py desde el repositorio; no se edita a mano. Lo sube docs/video/sync_youtube.py.",
  "videos": {
+  "boIzEPfg8Cc": {
+   "video": "alcance",
+   "idioma": "es",
+   "localizaciones": [
+    "en"
+   ],
+   "es": {
+    "title": "Criterio · Agentes de IA para cada área de la dirección",
+    "description": "Dónde se probó Criterio: cada línea del video une una industria, un país y una familia de agentes de IA, y cada una es una prueba publicada, con su evidencia.\n\nCriterio es un conjunto de familias de agentes de IA de código abierto (Apache 2.0) para Claude Code, una por cada rol del nivel C. Cada familia procesa los documentos de su área y entrega cada señal con la cita del documento del que sale; ninguna se anuncia antes de pasar su prueba.\n\nLas familias de hoy:\n• Criterio PMO · Project Management Office: Vera, Samuel y Alba\n• Criterio CFO · Chief Financial Officer: Clara, Tomás y Áurea\n• Criterio CLO · Chief Legal Officer: Fidel y Constanza\n• Criterio EA · Executive Assistant: Ofelia\n• Criterio CCO · Chief Commercial Officer: Augusto y Valeria\n• Criterio CISO · Chief Information Security Officer: Alexis, Guillermo y Amparo\n• Criterio CHRO · Chief Human Resources Officer: Norma y Cándido\n• Criterio CAE · Chief Audit Executive: Prudencia, Justo y Remedios\n• Criterio CDO · Chief Data Officer: Custodia y Ariadna\n• Criterio CRO · Chief Risk Officer: Severo y Casandra\n• Criterio CMO · Chief Marketing Officer: Lucía y Próspero\n• Criterio CTO · Chief Technology Officer: Fausto y Domingo\n\nDónde se probó: Colombia, Ecuador, Perú, Chile, México, Brasil, Argentina, Panamá, Guatemala, Costa Rica, Honduras y Paraguay. La PMO, por industria.\nLas pruebas usan material sintético construido sobre información real de empresas, anonimizada antes de procesarse: ningún nombre, identificación, cifra ni dato personal que permita reconocer a una empresa o a una persona se conserva ni se publica. Lo que se publica de cada prueba son sus resultados, sin datos.\n\nTodas las familias, con su evidencia: https://www.josenanez.com/es/agents\nEn inglés: https://youtu.be/GB4XrN6ODRw\nEl código: https://github.com/josenanez/criterio\n\nPara instalarla, en Claude Code o Cowork:\n/plugin marketplace add josenanez/criterio\n\nCapítulos\n0:00 Agentes de IA para cada área de la dirección\n0:15 Con qué sistemas y sobre qué marcos\n0:27 Cuándo una familia es estable\n0:37 Cada línea, una prueba publicada, y lo que viene\n\nLo ejecuta un modelo de lenguaje (LLM), que puede equivocarse: por eso ningún dato llega sin su fuente, y la decisión es de quien la firma.\n\n#Criterio #AgentesDeIA #ClaudeCode"
+   },
+   "en": {
+    "title": "Criterio · AI agents for every C-level area",
+    "description": "On-screen text in Spanish.\nWhere Criterio was tested: every line in the video joins an industry, a country and a family of AI agents, and each one is a published test, with its evidence.\n\nCriterio is a set of open-source (Apache 2.0) families of AI agents for Claude Code, one for each C-level role. Each family processes its area's documents and delivers every signal with a citation to the document it comes from; none is announced before it passes its test.\n\nToday's families:\n• Criterio PMO · Project Management Office: Vera, Samuel and Alba\n• Criterio CFO · Chief Financial Officer: Clara, Tomás and Áurea\n• Criterio CLO · Chief Legal Officer: Fidel and Constanza\n• Criterio EA · Executive Assistant: Ofelia\n• Criterio CCO · Chief Commercial Officer: Augusto and Valeria\n• Criterio CISO · Chief Information Security Officer: Alexis, Guillermo and Amparo\n• Criterio CHRO · Chief Human Resources Officer: Norma and Cándido\n• Criterio CAE · Chief Audit Executive: Prudencia, Justo and Remedios\n• Criterio CDO · Chief Data Officer: Custodia and Ariadna\n• Criterio CRO · Chief Risk Officer: Severo and Casandra\n• Criterio CMO · Chief Marketing Officer: Lucía and Próspero\n• Criterio CTO · Chief Technology Officer: Fausto and Domingo\n\nWhere it was tested: Colombia, Ecuador, Peru, Chile, Mexico, Brazil, Argentina, Panama, Guatemala, Costa Rica, Honduras and Paraguay. The PMO, by industry.\nTests use synthetic material built on real company information, anonymised before processing: no name, identifier, figure or personal data that could identify a company or a person is kept or published. What is published from each test is its results, without data.\n\nEvery family, with its evidence: https://www.josenanez.com/agents\nIn English: https://youtu.be/GB4XrN6ODRw\nThe code: https://github.com/josenanez/criterio\n\nTo install it, in Claude Code or Cowork:\n/plugin marketplace add josenanez/criterio\n\nChapters\n0:00 AI agents for every C-level area\n0:15 Which systems and which frameworks\n0:27 When a family is stable\n0:37 Every line a published test, and what comes next\n\nIt is run by a language model (LLM), which can be wrong: that is why no data point arrives without its source, and the decision belongs to whoever signs it.\n\n#Criterio #AIAgents #ClaudeCode"
+   },
+   "tags": [
+    "Criterio",
+    "José Ñáñez",
+    "Jose Nanez",
+    "josenanez.com",
+    "agentes de IA",
+    "AI agents",
+    "Claude Code",
+    "código abierto",
+    "gobernanza de IA",
+    "AI governance",
+    "nivel C",
+    "C-level",
+    "América Latina",
+    "Latin America",
+    "Criterio PMO",
+    "Criterio CFO",
+    "Criterio CLO",
+    "Criterio EA",
+    "Criterio CCO",
+    "Criterio CISO",
+    "Criterio CHRO",
+    "Criterio CAE",
+    "Criterio CDO",
+    "Criterio CRO",
+    "Criterio CMO",
+    "Criterio CTO",
+    "Project Management Office",
+    "Chief Financial Officer",
+    "Chief Legal Officer",
+    "Executive Assistant",
+    "Chief Commercial Officer"
+   ],
+   "chapters": [
+    {
+     "t": "0:00",
+     "es": "Agentes de IA para cada área de la dirección",
+     "en": "AI agents for every C-level area"
+    },
+    {
+     "t": "0:15",
+     "es": "Con qué sistemas y sobre qué marcos",
+     "en": "Which systems and which frameworks"
+    },
+    {
+     "t": "0:27",
+     "es": "Cuándo una familia es estable",
+     "en": "When a family is stable"
+    },
+    {
+     "t": "0:37",
+     "es": "Cada línea, una prueba publicada, y lo que viene",
+     "en": "Every line a published test, and what comes next"
+    }
+   ]
+  },
+  "GB4XrN6ODRw": {
+   "video": "alcance/en",
+   "idioma": "en",
+   "localizaciones": [
+    "es"
+   ],
+   "es": {
+    "title": "Criterio · Agentes de IA para cada área de la dirección",
+    "description": "Texto en pantalla en inglés.\nDónde se probó Criterio: cada línea del video une una industria, un país y una familia de agentes de IA, y cada una es una prueba publicada, con su evidencia.\n\nCriterio es un conjunto de familias de agentes de IA de código abierto (Apache 2.0) para Claude Code, una por cada rol del nivel C. Cada familia procesa los documentos de su área y entrega cada señal con la cita del documento del que sale; ninguna se anuncia antes de pasar su prueba.\n\nLas familias de hoy:\n• Criterio PMO · Project Management Office: Vera, Samuel y Alba\n• Criterio CFO · Chief Financial Officer: Clara, Tomás y Áurea\n• Criterio CLO · Chief Legal Officer: Fidel y Constanza\n• Criterio EA · Executive Assistant: Ofelia\n• Criterio CCO · Chief Commercial Officer: Augusto y Valeria\n• Criterio CISO · Chief Information Security Officer: Alexis, Guillermo y Amparo\n• Criterio CHRO · Chief Human Resources Officer: Norma y Cándido\n• Criterio CAE · Chief Audit Executive: Prudencia, Justo y Remedios\n• Criterio CDO · Chief Data Officer: Custodia y Ariadna\n• Criterio CRO · Chief Risk Officer: Severo y Casandra\n• Criterio CMO · Chief Marketing Officer: Lucía y Próspero\n• Criterio CTO · Chief Technology Officer: Fausto y Domingo\n\nDónde se probó: Colombia, Ecuador, Perú, Chile, México, Brasil, Argentina, Panamá, Guatemala, Costa Rica, Honduras y Paraguay. La PMO, por industria.\nLas pruebas usan material sintético construido sobre información real de empresas, anonimizada antes de procesarse: ningún nombre, identificación, cifra ni dato personal que permita reconocer a una empresa o a una persona se conserva ni se publica. Lo que se publica de cada prueba son sus resultados, sin datos.\n\nTodas las familias, con su evidencia: https://www.josenanez.com/es/agents\nEn español: https://youtu.be/boIzEPfg8Cc\nEl código: https://github.com/josenanez/criterio\n\nPara instalarla, en Claude Code o Cowork:\n/plugin marketplace add josenanez/criterio\n\nCapítulos\n0:00 Agentes de IA para cada área de la dirección\n0:15 Con qué sistemas y sobre qué marcos\n0:27 Cuándo una familia es estable\n0:37 Cada línea, una prueba publicada, y lo que viene\n\nLo ejecuta un modelo de lenguaje (LLM), que puede equivocarse: por eso ningún dato llega sin su fuente, y la decisión es de quien la firma.\n\n#Criterio #AgentesDeIA #ClaudeCode"
+   },
+   "en": {
+    "title": "Criterio · AI agents for every C-level area",
+    "description": "Where Criterio was tested: every line in the video joins an industry, a country and a family of AI agents, and each one is a published test, with its evidence.\n\nCriterio is a set of open-source (Apache 2.0) families of AI agents for Claude Code, one for each C-level role. Each family processes its area's documents and delivers every signal with a citation to the document it comes from; none is announced before it passes its test.\n\nToday's families:\n• Criterio PMO · Project Management Office: Vera, Samuel and Alba\n• Criterio CFO · Chief Financial Officer: Clara, Tomás and Áurea\n• Criterio CLO · Chief Legal Officer: Fidel and Constanza\n• Criterio EA · Executive Assistant: Ofelia\n• Criterio CCO · Chief Commercial Officer: Augusto and Valeria\n• Criterio CISO · Chief Information Security Officer: Alexis, Guillermo and Amparo\n• Criterio CHRO · Chief Human Resources Officer: Norma and Cándido\n• Criterio CAE · Chief Audit Executive: Prudencia, Justo and Remedios\n• Criterio CDO · Chief Data Officer: Custodia and Ariadna\n• Criterio CRO · Chief Risk Officer: Severo and Casandra\n• Criterio CMO · Chief Marketing Officer: Lucía and Próspero\n• Criterio CTO · Chief Technology Officer: Fausto and Domingo\n\nWhere it was tested: Colombia, Ecuador, Peru, Chile, Mexico, Brazil, Argentina, Panama, Guatemala, Costa Rica, Honduras and Paraguay. The PMO, by industry.\nTests use synthetic material built on real company information, anonymised before processing: no name, identifier, figure or personal data that could identify a company or a person is kept or published. What is published from each test is its results, without data.\n\nEvery family, with its evidence: https://www.josenanez.com/agents\nIn Spanish: https://youtu.be/boIzEPfg8Cc\nThe code: https://github.com/josenanez/criterio\n\nTo install it, in Claude Code or Cowork:\n/plugin marketplace add josenanez/criterio\n\nChapters\n0:00 AI agents for every C-level area\n0:15 Which systems and which frameworks\n0:27 When a family is stable\n0:37 Every line a published test, and what comes next\n\nIt is run by a language model (LLM), which can be wrong: that is why no data point arrives without its source, and the decision belongs to whoever signs it.\n\n#Criterio #AIAgents #ClaudeCode"
+   },
+   "tags": [
+    "Criterio",
+    "José Ñáñez",
+    "Jose Nanez",
+    "josenanez.com",
+    "agentes de IA",
+    "AI agents",
+    "Claude Code",
+    "código abierto",
+    "gobernanza de IA",
+    "AI governance",
+    "nivel C",
+    "C-level",
+    "América Latina",
+    "Latin America",
+    "Criterio PMO",
+    "Criterio CFO",
+    "Criterio CLO",
+    "Criterio EA",
+    "Criterio CCO",
+    "Criterio CISO",
+    "Criterio CHRO",
+    "Criterio CAE",
+    "Criterio CDO",
+    "Criterio CRO",
+    "Criterio CMO",
+    "Criterio CTO",
+    "Project Management Office",
+    "Chief Financial Officer",
+    "Chief Legal Officer",
+    "Executive Assistant",
+    "Chief Commercial Officer"
+   ],
+   "chapters": [
+    {
+     "t": "0:00",
+     "es": "Agentes de IA para cada área de la dirección",
+     "en": "AI agents for every C-level area"
+    },
+    {
+     "t": "0:15",
+     "es": "Con qué sistemas y sobre qué marcos",
+     "en": "Which systems and which frameworks"
+    },
+    {
+     "t": "0:27",
+     "es": "Cuándo una familia es estable",
+     "en": "When a family is stable"
+    },
+    {
+     "t": "0:37",
+     "es": "Cada línea, una prueba publicada, y lo que viene",
+     "en": "Every line a published test, and what comes next"
+    }
+   ]
+  },
   "6IWK2XlaPKI": {
    "video": "criterio",
    "idioma": "es",
@@ -2876,6 +3016,7 @@
   "es": {
    "id": null,
    "videos": [
+    "boIzEPfg8Cc",
     "6IWK2XlaPKI",
     "WIydrxGMB-E",
     "lwAg17hdsY4",
@@ -2901,6 +3042,7 @@
   "en": {
    "id": null,
    "videos": [
+    "GB4XrN6ODRw",
     "DUYvTphxVBs",
     "A0W3TbIuoNk",
     "12RWLHiwnW8",

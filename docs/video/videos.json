@@ -269,5 +269,17 @@
  "listas": {
   "es": null,
   "en": null
+ },
+ "alcance": {
+  "id": "boIzEPfg8Cc",
+  "titulo": "Criterio · Agentes de IA para cada área de la dirección",
+  "transcripcion": "criterio-mapa-youtube-es.txt",
+  "duracion": 50.2,
+  "en": {
+   "id": "GB4XrN6ODRw",
+   "titulo": "Criterio · AI agents for every C-level area",
+   "transcripcion": "criterio-mapa-youtube-en.txt",
+   "duracion": 50.2
+  }
  }
 }
