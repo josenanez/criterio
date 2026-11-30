@@ -49,6 +49,10 @@ transcripción, sin identificador: `sync_youtube.py --subir --aplicar` lo sube, 
 rehace el catálogo, sincroniza el canal y, con `--portal`, regenera los videos del portal; deja un commit en cada
 repositorio. `python3 scripts/youtube.py --medir` anota la duración de cada video desde su mp4.
 
+**Los videos retirados** van en [`retirados.json`](retirados.json), con su motivo y el que los reemplaza:
+`sync_youtube.py` los pasa a privado y los saca de las listas. Borrarlos para siempre pide `--borrar` y escribir el
+identificador de cada uno en la terminal.
+
 **El video del alcance** es el mapa de [`src/mapa.jsx`](src/mapa.jsx) en horizontal (`PIEZAS=mapa-ancho`,
 1920×1080, en `youtube/criterio-mapa-youtube-{es,en}.mp4`): el mismo que va a LinkedIn en vertical, para YouTube y
 para la página de agentes, que lo muestra en lugar del de Criterio en cuanto está en `videos.json` (`alcance`).

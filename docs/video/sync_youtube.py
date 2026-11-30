@@ -9,6 +9,12 @@ español llevan su traducción al inglés, y los que están en inglés, al espa�
     python3 docs/video/sync_youtube.py --secreto client_secret.json --subir --aplicar --videos .pruebas/videos/youtube \
         --portal ~/Projects/JoseNanez/jf-amplify-portal                         sube los videos nuevos y deja todo al día
 
+**Los videos retirados.** `retirados.json` dice qué videos ya no van: cada uno con su motivo y, si lo
+reemplaza otro, cuál. Al sincronizar, cada uno pasa a privado —sigue en el canal y se puede volver a
+publicar desde YouTube Studio— y sale de las listas de reproducción. Borrarlo para siempre pide
+`--borrar` y, en la terminal, escribir el identificador de cada video: sin eso, nada se borra. Pasar a
+privado o sacar de una lista cuesta 50 unidades; borrar, 50.
+
 **Los videos nuevos (--subir).** `por_subir.json` dice qué videos están grabados y todavía no están en el
 canal, con su archivo, su título y su transcripción; el archivo se busca en `--videos` (por omisión,
 docs/video/youtube/, que no se versiona). Cada uno se sube completo —el título, la descripción con sus
@@ -45,6 +51,7 @@ RAIZ = AQUI.parent.parent
 CATALOGO = AQUI / "youtube_catalog.json"
 REGISTRO = AQUI / "videos.json"
 POR_SUBIR = AQUI / "por_subir.json"
+RETIRADOS = AQUI / "retirados.json"
 TOKEN = Path.home() / ".config" / "criterio-youtube" / "token.json"
 ALCANCE = ["https://www.googleapis.com/auth/youtube.force-ssl"]
 
@@ -106,7 +113,7 @@ def diferencias(actual: dict, sn: dict, loc: dict) -> list[str]:
     return out
 
 
-def ordenar_listas(yt, listas: dict, videos: dict, aplicar: bool, HttpError) -> int:
+def ordenar_listas(yt, listas: dict, videos: dict, aplicar: bool, HttpError, retirados: set[str] = frozenset()) -> int:
     """Cada lista de reproducción, en el orden del catálogo: lo que falta se agrega en su lugar y lo que
     está en otro lugar se mueve. Lo que la lista tiene y el catálogo no —un video viejo— queda al final
     y se nombra; no se quita. Cada movimiento o inserción cuesta 50 unidades de la cuota."""
@@ -137,6 +144,17 @@ def ordenar_listas(yt, listas: dict, videos: dict, aplicar: bool, HttpError) -> 
         actual = [x["snippet"]["resourceId"]["videoId"] for x in items]
         de = {x["snippet"]["resourceId"]["videoId"]: x for x in items}
         deseado = lista["videos"]
+        # Un video retirado sale de la lista; uno que no está en el catálogo ni en retirados.json, se nombra y se deja.
+        for vid in [v for v in actual if v in retirados]:
+            print(f"\n− Lista en {idioma}: {vid} es un video retirado: sale de la lista")
+            if aplicar:
+                try:
+                    yt.playlistItems().delete(id=de[vid]["id"]).execute()
+                except HttpError as e:
+                    print(f"     ✗ {e}")
+                    fallas += 1
+                    continue
+            actual = [v for v in actual if v != vid]
         sobran = [v for v in actual if v not in deseado]
         if actual[:len(deseado)] == deseado:
             print(f"\n= Lista en {idioma}: en orden" + (f" · al final, fuera del catálogo: {', '.join(sobran)}" if sobran else ""))
@@ -166,6 +184,53 @@ def ordenar_listas(yt, listas: dict, videos: dict, aplicar: bool, HttpError) -> 
                     fallas += 1
         if sobran:
             print(f"  al final, fuera del catálogo (no se quitan): {', '.join(sobran)}")
+    return fallas
+
+
+def retirar(yt, aplicar: bool, borrar: bool, HttpError) -> int:
+    """Cada video de retirados.json, en privado; con --borrar y el identificador escrito en la terminal,
+    borrado. Devuelve las fallas."""
+    lista = json.loads(RETIRADOS.read_text(encoding="utf-8"))["videos"] if RETIRADOS.exists() else []
+    if not lista:
+        return 0
+    ids = [x["id"] for x in lista]
+    publicados = {x["id"]: x for x in yt.videos().list(id=",".join(ids), part="status,snippet").execute().get("items", [])}
+    fallas = 0
+    print()
+    for x in lista:
+        i, v = x["id"], publicados.get(x["id"])
+        if not v:
+            print(f"= {i}: ya no está en el canal")
+            continue
+        titulo, estado = v["snippet"]["title"], v["status"]["privacyStatus"]
+        if borrar:
+            print(f"✗ {i} «{titulo}»: se borra para siempre · {x.get('motivo', '')}")
+            if not aplicar:
+                continue
+            if not sys.stdin.isatty() or input(f"  Para borrarlo, escribe su identificador ({i}): ").strip() != i:
+                print("  no se borró")
+                continue
+            try:
+                yt.videos().delete(id=i).execute()
+                print("  borrado")
+            except HttpError as e:
+                print(f"  ✗ no se borró: {e}")
+                fallas += 1
+            continue
+        if estado == "private":
+            print(f"= {i} «{titulo}»: ya es privado")
+            continue
+        print(f"~ {i} «{titulo}»: pasa de {estado} a privado · {x.get('motivo', '')}")
+        if aplicar:
+            try:
+                # Solo los campos que se escriben; los demás de status los pone YouTube.
+                escribibles = {k: v["status"][k] for k in ("embeddable", "license", "publicStatsViewable", "selfDeclaredMadeForKids",
+                                                           "containsSyntheticMedia") if k in v["status"]}
+                yt.videos().update(part="status", body={"id": i, "status": {**escribibles, "privacyStatus": "private"}}).execute()
+                print("  privado")
+            except HttpError as e:
+                print(f"  ✗ no cambió: {e}")
+                fallas += 1
     return fallas
 
 
@@ -287,6 +352,7 @@ def main() -> int:
     ap.add_argument("--videos", type=Path, action="append", default=[], help="dónde están los .mp4 por subir (se puede repetir)")
     ap.add_argument("--privacidad", default="public", choices=["public", "unlisted", "private"])
     ap.add_argument("--portal", type=Path, help="el repositorio del portal: regenera allí lib/criterioVideos.ts")
+    ap.add_argument("--borrar", action="store_true", help="borra para siempre los videos de retirados.json, uno por uno, si escribes su identificador")
     a = ap.parse_args()
 
     from googleapiclient.discovery import build
@@ -338,7 +404,9 @@ def main() -> int:
     print(f"\n{cambian} de {len(videos)} cambian" + ("" if a.aplicar else " · nada se subió: agrega --aplicar para subirlos")
           + (f" · {fallas} con error" if fallas else ""))
     if not a.solo:
-        fallas += ordenar_listas(yt, cat.get("listas") or {}, cat["videos"], a.aplicar, HttpError)
+        retirados = {x["id"] for x in json.loads(RETIRADOS.read_text(encoding="utf-8"))["videos"]} if RETIRADOS.exists() else set()
+        fallas += ordenar_listas(yt, cat.get("listas") or {}, cat["videos"], a.aplicar, HttpError, retirados)
+        fallas += retirar(yt, a.aplicar, a.borrar, HttpError)
     return 1 if fallas or fallas_subida else 0
 
 

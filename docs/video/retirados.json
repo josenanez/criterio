@@ -1,0 +1,15 @@
+{
+ "nota": "Los videos que ya no van en el canal, con su motivo y el que los reemplaza. sync_youtube.py los pasa a privado y los saca de las listas; con --borrar, y escribiendo cada identificador, los borra. Un video que se quiere de vuelta sale de aquí y se publica otra vez en YouTube Studio.",
+ "videos": [
+  {
+   "id": "DNWD6eMfWrc",
+   "motivo": "La presentación anterior de la CISO, en español",
+   "reemplazo": "BiEpT0LQ_AI"
+  },
+  {
+   "id": "zu7J11HHLm0",
+   "motivo": "La presentación anterior de la CISO, en inglés",
+   "reemplazo": "HRqqTtYWYcE"
+  }
+ ]
+}
