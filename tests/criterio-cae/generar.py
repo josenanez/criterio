@@ -79,6 +79,12 @@ ENTIDADES = [
      "siembra": {"riesgo", "unidad", "evaluacion", "area:fraude", "area:cumplimiento", "cambio", "atraso", "horas", "tematico", "externa",
                  "programa", "elementos", "papel", "paso", "revision", "informe", "prioridad", "objetividad",
                  "sin_plan", "vencido", "reprogramado", "cierre", "repetido", "aceptado", "externo"}},
+    # Grupo F: industrias nuevas. México con la manufactura: el universo, los riesgos y los hallazgos de una planta.
+    {"carpeta": "manufactura-mx", "industria": "manufactura", "pais": "MX", "id": "MPB160512QR8", "nombre": "Manufacturas del Pacífico Sintéticas", "moneda": "MXN",
+     "textos": "manufactura",
+     "siembra": {"riesgo", "unidad", "evaluacion", "area:fraude", "area:cumplimiento", "cambio", "atraso", "horas", "tematico", "externa",
+                 "programa", "elementos", "papel", "paso", "revision", "informe", "prioridad", "objetividad",
+                 "sin_plan", "vencido", "reprogramado", "cierre", "repetido", "aceptado", "externo"}},
 ]
 
 METODOLOGIA = """# Metodología de auditoría interna · {nombre}
@@ -108,14 +114,69 @@ de calidad terminó el {externa}.
 """
 
 
+# La manufactura: el mismo plan, los mismos trabajos y el mismo seguimiento, con el universo, los riesgos y los
+# hallazgos de una planta. Cada frase de un banco tiene aquí la suya; se reemplaza en cada documento, en cada
+# tabla, en cada ruta y en la clave, así que todo dice lo mismo. Las más largas van primero.
+INDUSTRIA = {
+    "manufactura": [
+        ("12 de 60 créditos desembolsados sin garantía constituida", "12 de 60 ajustes de inventario sin acta del conteo físico"),
+        ("Créditos desembolsados sin garantía constituida", "Ajustes de inventario sin acta del conteo físico"),
+        ("Procedimiento de desembolso con la constancia de la garantía como requisito.", "Procedimiento de ajustes con el acta del conteo físico como requisito."),
+        ("Procedimiento de desembolso actualizado", "Procedimiento de ajustes de inventario actualizado"),
+        ("El desembolso no espera la constancia de la garantía", "El ajuste no espera el acta del conteo físico"),
+        ("Bloquear el desembolso sin constancia", "Bloquear el ajuste sin acta"),
+        ("La gerencia no entregó el registro de avalúos a tiempo", "La gerencia no entregó el registro de rotación a tiempo"),
+        ("El sistema no avisa el vencimiento del avalúo", "El sistema no avisa los materiales sin rotación"),
+        ("Avalúos con más de tres años sin actualizar", "Materiales con más de tres años sin rotación ni revisión"),
+        ("Garantías con valor desactualizado", "Inventario con valor desactualizado"),
+        ("Pérdida esperada sin cobertura", "Pérdida de inventario sin registrar"),
+        ("Actualizar los avalúos", "Revisar los materiales sin rotación"),
+        ("Política de crédito, numeral 4.2", "Política de inventarios, numeral 4.2"),
+        ("Manual de garantías, numeral 2", "Manual del almacén, numeral 2"),
+        ("Gerencia de garantías", "Gerencia del almacén"),
+        ("Gerencia de crédito", "Gerencia de planta"),
+        ("Pérdida por riesgo de crédito", "Pérdida de inventario en la planta"),
+        ("Ataque a los canales digitales", "Ataque a los sistemas de control de la planta"),
+        ("Ciberseguridad de canales", "Ciberseguridad de la planta"),
+        ("Pérdida de información de clientes", "Pérdida de información de clientes y proveedores"),
+        ("Cumplimiento; SARLAFT", "Cumplimiento; ambiental"),
+        ("Prevención de lavado", "Gestión ambiental"),
+        ("Lavado de activos", "Sanción ambiental"),
+        ("Revisar las provisiones", "Revisar las mermas"),
+        ("Revisar los castigos", "Revisar las bajas de inventario"),
+        ("No hubo castigos en el periodo", "No hubo bajas de inventario en el periodo"),
+        ("Crédito comercial", "Inventarios de planta"),
+        ("credito-comercial", "inventarios-de-planta"),
+        ("Canales físicos", "Centros de distribución"),
+        ("informe_revisor_fiscal", "informe_auditor_externo"),
+        ("Informe del revisor fiscal", "Informe del auditor externo"),
+        ("Revisor fiscal", "Auditor externo"),
+        ("Garantías", "Almacén"),
+        ("Crédito", "Inventarios"),
+    ],
+}
+SUST: list[tuple[str, str]] = []
+
+
+def S(x):
+    """El texto con las frases de la industria de la entidad."""
+    if not isinstance(x, str):
+        return x
+    for a, b in SUST:
+        x = x.replace(a, b)
+    return x
+
+
 def _pdf(md: str, ruta: Path) -> None:
+    ruta = Path(S(str(ruta)))
     ruta.parent.mkdir(parents=True, exist_ok=True)
-    FMT.a_pdf(md, ruta)
+    FMT.a_pdf(S(md), ruta)
 
 
 def _xlsx(filas: list[list], ruta: Path) -> None:
+    ruta = Path(S(str(ruta)))
     ruta.parent.mkdir(parents=True, exist_ok=True)
-    FMT.a_xlsx_tipado(filas, ruta)
+    FMT.a_xlsx_tipado([[S(c) for c in f] for f in filas], ruta)
 
 
 def _pesos(x: int) -> str:
@@ -140,6 +201,7 @@ def construir(e: dict) -> dict:
     """La carpeta de una entidad y su clave."""
     s = e["siembra"]
     control = not s
+    SUST[:] = INDUSTRIA.get(e.get("textos", ""), [])
     raiz = SALIDA / e["carpeta"]
     nombre_carpeta = f"{e['id']}-{e['nombre'].lower().replace(' ', '-').replace('á', 'a').replace('â', 'a').replace('í', 'i').replace('é', 'e').replace('ó', 'o').replace('ú', 'u')}"
     docs = raiz / "auditoria" / nombre_carpeta
@@ -377,6 +439,7 @@ def construir(e: dict) -> dict:
                             "seguimiento": {"evidence": evidencias, "delay_explanations": explicaciones, "external_findings": externos,
                                             "reviewed": [], "questions": []}},
              "esperado": sorted(esperado, key=lambda x: (x["signal"], x["key"]))}
+    clave = json.loads(S(json.dumps(clave, ensure_ascii=False)))
     (raiz / "clave.json").write_text(json.dumps(clave, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return clave
 

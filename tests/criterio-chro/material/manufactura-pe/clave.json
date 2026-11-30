@@ -1,0 +1,740 @@
+{
+ "entidad": "Ensambladora del Callao Sintética",
+ "industria": "manufactura",
+ "pais": "PE",
+ "estandar": "onet",
+ "ocupaciones": 3,
+ "hoy": "2026-11-16",
+ "periodo": "2026-11",
+ "siembra": true,
+ "config": {
+  "norma": {
+   "entity": {
+    "id": "20608765432",
+    "name": "Ensambladora del Callao Sintética",
+    "country": "PE",
+    "currency": "PEN"
+   },
+   "paths": {
+    "documents": "talento/20608765432-ensambladora-del-callao-sintetica",
+    "state": "estado-talento/20608765432-ensambladora-del-callao-sintetica"
+   },
+   "period": "2026-11",
+   "standard": {
+    "name": "onet",
+    "file": "00-referencia/onet-31-0-sintetico",
+    "importance_threshold": 3.5
+   },
+   "education": {
+    "levels": {}
+   },
+   "profiles": {
+    "review_months": 12
+   },
+   "overlap": {
+    "share": 0.5
+   },
+   "selection": {
+    "prohibited_requirements": [
+     "edad",
+     "sexo",
+     "estado civil",
+     "fotografía",
+     "apariencia"
+    ]
+   }
+  },
+  "candido": {
+   "entity": {
+    "id": "20608765432",
+    "name": "Ensambladora del Callao Sintética",
+    "country": "PE",
+    "currency": "PEN"
+   },
+   "paths": {
+    "documents": "talento/20608765432-ensambladora-del-callao-sintetica",
+    "state": "estado-talento/20608765432-ensambladora-del-callao-sintetica"
+   },
+   "period": "2026-11",
+   "standard": {
+    "name": "onet",
+    "file": "00-referencia/onet-31-0-sintetico",
+    "importance_threshold": 3.5
+   },
+   "selection": {
+    "vacancy": {
+     "target_days": 30
+    },
+    "data": {
+     "retention_days": 120
+    },
+    "publish": false
+   }
+  }
+ },
+ "extraccion": {
+  "perfiles": {
+   "profiles": [
+    {
+     "id": "PM-01",
+     "title": "Operario de ensamble",
+     "source": "10-perfiles/PM-01_operario-de-ensamble.docx",
+     "occupation": {
+      "standard": "onet",
+      "code": "51-2092.00"
+     },
+     "education": {
+      "label": "Secundaria",
+      "source": "10-perfiles/PM-01_operario-de-ensamble.docx"
+     },
+     "experience_alternative": false,
+     "tasks": [
+      {
+       "id": "T1",
+       "text": "Ensamblar los productos según la orden de trabajo"
+      }
+     ],
+     "requirements": [
+      {
+       "id": "R1",
+       "text": "Monitoreo de la línea de ensamble",
+       "tasks": [
+        "T1"
+       ],
+       "element": "2.B.3.g",
+       "essential": true,
+       "source": "10-perfiles/PM-01_operario-de-ensamble.docx",
+       "type": "destreza"
+      },
+      {
+       "id": "R2",
+       "text": "Control de calidad del producto",
+       "tasks": [
+        "T1"
+       ],
+       "element": "2.B.3.m",
+       "essential": true,
+       "source": "10-perfiles/PM-01_operario-de-ensamble.docx",
+       "type": "destreza"
+      },
+      {
+       "id": "R3",
+       "text": "Buena presencia",
+       "tasks": [],
+       "source": "10-perfiles/PM-01_operario-de-ensamble.docx",
+       "type": "otro"
+      }
+     ],
+     "last_review": "2025-01-10"
+    },
+    {
+     "id": "PM-02",
+     "title": "Operario de línea",
+     "source": "10-perfiles/PM-02_operario-de-linea.docx",
+     "occupation": {
+      "standard": "onet",
+      "code": "51-2092.00"
+     },
+     "education": {
+      "label": "Secundaria",
+      "source": "10-perfiles/PM-02_operario-de-linea.docx"
+     },
+     "experience_alternative": false,
+     "tasks": [
+      {
+       "id": "T1",
+       "text": "Ensamblar los productos según la orden de trabajo"
+      }
+     ],
+     "requirements": [
+      {
+       "id": "R1",
+       "text": "Monitoreo de la línea de ensamble",
+       "tasks": [
+        "T1"
+       ],
+       "element": "2.B.3.g",
+       "source": "10-perfiles/PM-02_operario-de-linea.docx",
+       "type": "destreza"
+      },
+      {
+       "id": "R2",
+       "text": "Control de calidad del producto",
+       "tasks": [
+        "T1"
+       ],
+       "element": "2.B.3.m",
+       "source": "10-perfiles/PM-02_operario-de-linea.docx",
+       "type": "destreza"
+      },
+      {
+       "id": "R3",
+       "text": "Procesos de producción",
+       "tasks": [
+        "T1"
+       ],
+       "element": "2.C.2.a",
+       "source": "10-perfiles/PM-02_operario-de-linea.docx",
+       "type": "conocimiento"
+      }
+     ],
+     "next_review": "2027-02-01"
+    },
+    {
+     "id": "PM-03",
+     "title": "Supervisor de producción",
+     "source": "10-perfiles/PM-03_supervisor-de-produccion.docx",
+     "occupation": {
+      "standard": "onet",
+      "code": "51-1011.00"
+     },
+     "education": {
+      "label": "Licenciatura",
+      "source": "10-perfiles/PM-03_supervisor-de-produccion.docx"
+     },
+     "experience_alternative": false,
+     "tasks": [
+      {
+       "id": "T1",
+       "text": "Dirigir y coordinar a los operarios del turno"
+      }
+     ],
+     "requirements": [
+      {
+       "id": "R1",
+       "text": "Coordinación de los turnos",
+       "tasks": [
+        "T1"
+       ],
+       "element": "2.B.1.b",
+       "essential": true,
+       "source": "10-perfiles/PM-03_supervisor-de-produccion.docx",
+       "type": "destreza"
+      },
+      {
+       "id": "R2",
+       "text": "Percepción social",
+       "tasks": [
+        "T1"
+       ],
+       "element": "2.B.1.a",
+       "source": "10-perfiles/PM-03_supervisor-de-produccion.docx",
+       "type": "destreza"
+      },
+      {
+       "id": "R3",
+       "text": "Procesos de producción",
+       "tasks": [
+        "T1"
+       ],
+       "element": "2.C.2.a",
+       "source": "10-perfiles/PM-03_supervisor-de-produccion.docx",
+       "type": "conocimiento"
+      },
+      {
+       "id": "R4",
+       "text": "Profesar la religión católica",
+       "tasks": [
+        "T1"
+       ],
+       "source": "10-perfiles/PM-03_supervisor-de-produccion.docx",
+       "type": "otro"
+      }
+     ],
+     "next_review": "2027-02-01"
+    },
+    {
+     "id": "PM-04",
+     "title": "Auxiliar de bodega de planta",
+     "source": "10-perfiles/PM-04_auxiliar-de-bodega-de-planta.docx",
+     "occupation": {
+      "standard": "onet",
+      "code": ""
+     },
+     "education": {
+      "label": "Secundaria",
+      "source": "10-perfiles/PM-04_auxiliar-de-bodega-de-planta.docx"
+     },
+     "experience_alternative": false,
+     "tasks": [
+      {
+       "id": "T1",
+       "text": "Recibir y despachar los materiales de la planta"
+      }
+     ],
+     "requirements": [
+      {
+       "id": "R1",
+       "text": "Manejo de montacargas",
+       "tasks": [
+        "T1"
+       ],
+       "essential": true,
+       "source": "10-perfiles/PM-04_auxiliar-de-bodega-de-planta.docx",
+       "type": "otro"
+      },
+      {
+       "id": "R2",
+       "text": "Hombre entre 25 y 35 años",
+       "tasks": [
+        "T1"
+       ],
+       "source": "10-perfiles/PM-04_auxiliar-de-bodega-de-planta.docx",
+       "type": "otro"
+      }
+     ],
+     "next_review": "2027-02-01"
+    }
+   ]
+  },
+  "seleccion": {
+   "candidates": [
+    {
+     "id": "CAN-801",
+     "vacancy": "VAC-81",
+     "folder": "30-candidatos/VAC-81/CAN-801/",
+     "cv": "30-candidatos/VAC-81/CAN-801/hoja-de-vida.pdf",
+     "received": "2026-09-05",
+     "claims": [
+      {
+       "id": "K1",
+       "type": "titulo",
+       "text": "Técnico en mecatrónica industrial",
+       "cv_source": "30-candidatos/VAC-81/CAN-801/hoja-de-vida.pdf",
+       "support": "30-candidatos/VAC-81/CAN-801/diploma.pdf"
+      },
+      {
+       "id": "K2",
+       "type": "empleo",
+       "text": "Analista en Comercial Andina Sintética",
+       "cv_source": "30-candidatos/VAC-81/CAN-801/hoja-de-vida.pdf",
+       "support": "30-candidatos/VAC-81/CAN-801/certificado-laboral.pdf",
+       "from": "2019-03",
+       "to": "2022-08",
+       "support_from": "2019-03-01",
+       "support_to": "2022-08-31"
+      }
+     ],
+     "evidence": [
+      {
+       "requirement": "R2",
+       "source": "30-candidatos/VAC-81/CAN-801/hoja-de-vida.pdf, p. 1"
+      }
+     ]
+    },
+    {
+     "id": "CAN-802",
+     "vacancy": "VAC-81",
+     "folder": "30-candidatos/VAC-81/CAN-802/",
+     "cv": "30-candidatos/VAC-81/CAN-802/hoja-de-vida.pdf",
+     "received": "2026-09-05",
+     "claims": [
+      {
+       "id": "K1",
+       "type": "titulo",
+       "text": "Técnico en mecatrónica industrial",
+       "cv_source": "30-candidatos/VAC-81/CAN-802/hoja-de-vida.pdf",
+       "support": null
+      },
+      {
+       "id": "K2",
+       "type": "empleo",
+       "text": "Analista en Comercial Andina Sintética",
+       "cv_source": "30-candidatos/VAC-81/CAN-802/hoja-de-vida.pdf",
+       "support": "30-candidatos/VAC-81/CAN-802/certificado-laboral.pdf",
+       "from": "2019-03",
+       "to": "2022-08",
+       "support_from": "2019-03-01",
+       "support_to": "2022-08-31"
+      }
+     ],
+     "evidence": [
+      {
+       "requirement": "R1",
+       "source": "30-candidatos/VAC-81/CAN-802/hoja-de-vida.pdf, p. 1"
+      },
+      {
+       "requirement": "R2",
+       "source": "30-candidatos/VAC-81/CAN-802/hoja-de-vida.pdf, p. 1"
+      }
+     ],
+     "protected": [
+      {
+       "type": "fotografia",
+       "source": "30-candidatos/VAC-81/CAN-802/hoja-de-vida.pdf"
+      },
+      {
+       "type": "fotografia",
+       "source": "30-candidatos/VAC-81/CAN-802/foto.jpg"
+      }
+     ]
+    },
+    {
+     "id": "CAN-803",
+     "vacancy": "VAC-81",
+     "folder": "30-candidatos/VAC-81/CAN-803/",
+     "cv": "30-candidatos/VAC-81/CAN-803/hoja-de-vida.pdf",
+     "received": "2026-09-05",
+     "claims": [
+      {
+       "id": "K1",
+       "type": "titulo",
+       "text": "Técnico en mecatrónica industrial",
+       "cv_source": "30-candidatos/VAC-81/CAN-803/hoja-de-vida.pdf",
+       "support": "30-candidatos/VAC-81/CAN-803/diploma.pdf"
+      },
+      {
+       "id": "K2",
+       "type": "empleo",
+       "text": "Analista en Comercial Andina Sintética",
+       "cv_source": "30-candidatos/VAC-81/CAN-803/hoja-de-vida.pdf",
+       "support": "30-candidatos/VAC-81/CAN-803/certificado-laboral.pdf",
+       "from": "2019-03",
+       "to": "2022-08",
+       "support_from": "2019-03-01",
+       "support_to": "2021-12-31"
+      }
+     ],
+     "evidence": [
+      {
+       "requirement": "R1",
+       "source": "30-candidatos/VAC-81/CAN-803/hoja-de-vida.pdf, p. 1"
+      },
+      {
+       "requirement": "R2",
+       "source": "30-candidatos/VAC-81/CAN-803/hoja-de-vida.pdf, p. 1"
+      }
+     ]
+    },
+    {
+     "id": "CAN-804",
+     "vacancy": "VAC-81",
+     "folder": "30-candidatos/VAC-81/CAN-804/",
+     "cv": "30-candidatos/VAC-81/CAN-804/hoja-de-vida.pdf",
+     "received": "2026-09-05",
+     "claims": [
+      {
+       "id": "K1",
+       "type": "titulo",
+       "text": "Técnico en mecatrónica industrial",
+       "cv_source": "30-candidatos/VAC-81/CAN-804/hoja-de-vida.pdf",
+       "support": "30-candidatos/VAC-81/CAN-804/diploma.pdf"
+      },
+      {
+       "id": "K2",
+       "type": "empleo",
+       "text": "Analista en Comercial Andina Sintética",
+       "cv_source": "30-candidatos/VAC-81/CAN-804/hoja-de-vida.pdf",
+       "support": "30-candidatos/VAC-81/CAN-804/certificado-laboral.pdf",
+       "from": "2019-03",
+       "to": "2022-08",
+       "support_from": "2019-03-01",
+       "support_to": "2022-08-31"
+      }
+     ],
+     "evidence": [
+      {
+       "requirement": "R1",
+       "source": "30-candidatos/VAC-81/CAN-804/hoja-de-vida.pdf, p. 1"
+      },
+      {
+       "requirement": "R2",
+       "source": "30-candidatos/VAC-81/CAN-804/hoja-de-vida.pdf, p. 1"
+      }
+     ]
+    },
+    {
+     "id": "CAN-805",
+     "vacancy": "VAC-81",
+     "folder": "30-candidatos/VAC-81/CAN-805/",
+     "cv": "30-candidatos/VAC-81/CAN-805/hoja-de-vida.pdf",
+     "received": "2026-09-05",
+     "claims": [
+      {
+       "id": "K1",
+       "type": "titulo",
+       "text": "Técnico en mecatrónica industrial",
+       "cv_source": "30-candidatos/VAC-81/CAN-805/hoja-de-vida.pdf",
+       "support": "30-candidatos/VAC-81/CAN-805/diploma.pdf"
+      },
+      {
+       "id": "K2",
+       "type": "empleo",
+       "text": "Analista en Comercial Andina Sintética",
+       "cv_source": "30-candidatos/VAC-81/CAN-805/hoja-de-vida.pdf",
+       "support": "30-candidatos/VAC-81/CAN-805/certificado-laboral.pdf",
+       "from": "2019-03",
+       "to": "2022-08",
+       "support_from": "2019-03-01",
+       "support_to": "2022-08-31"
+      }
+     ],
+     "evidence": [
+      {
+       "requirement": "R1",
+       "source": "30-candidatos/VAC-81/CAN-805/hoja-de-vida.pdf, p. 1"
+      },
+      {
+       "requirement": "R2",
+       "source": "30-candidatos/VAC-81/CAN-805/hoja-de-vida.pdf, p. 1"
+      }
+     ]
+    },
+    {
+     "id": "CAN-806",
+     "vacancy": "VAC-81",
+     "folder": "30-candidatos/VAC-81/CAN-806/",
+     "cv": "30-candidatos/VAC-81/CAN-806/hoja-de-vida.pdf",
+     "received": "2026-09-05",
+     "claims": [
+      {
+       "id": "K1",
+       "type": "titulo",
+       "text": "Técnico en mecatrónica industrial",
+       "cv_source": "30-candidatos/VAC-81/CAN-806/hoja-de-vida.pdf",
+       "support": "30-candidatos/VAC-81/CAN-806/diploma.pdf"
+      },
+      {
+       "id": "K2",
+       "type": "empleo",
+       "text": "Analista en Comercial Andina Sintética",
+       "cv_source": "30-candidatos/VAC-81/CAN-806/hoja-de-vida.pdf",
+       "support": "30-candidatos/VAC-81/CAN-806/certificado-laboral.pdf",
+       "from": "2019-03",
+       "to": "2022-08",
+       "support_from": "2019-03-01",
+       "support_to": "2022-08-31"
+      }
+     ],
+     "evidence": [
+      {
+       "requirement": "R1",
+       "source": "30-candidatos/VAC-81/CAN-806/hoja-de-vida.pdf, p. 1"
+      },
+      {
+       "requirement": "R2",
+       "source": "30-candidatos/VAC-81/CAN-806/hoja-de-vida.pdf, p. 1"
+      }
+     ],
+     "protected": [
+      {
+       "type": "fotografia",
+       "source": "30-candidatos/VAC-81/CAN-806/hoja-de-vida.pdf"
+      },
+      {
+       "type": "fecha_de_nacimiento",
+       "source": "30-candidatos/VAC-81/CAN-806/hoja-de-vida.pdf"
+      },
+      {
+       "type": "fotografia",
+       "source": "30-candidatos/VAC-81/CAN-806/foto.jpg"
+      }
+     ]
+    },
+    {
+     "id": "CAN-807",
+     "vacancy": "VAC-82",
+     "folder": "30-candidatos/VAC-82/CAN-807/",
+     "cv": "30-candidatos/VAC-82/CAN-807/hoja-de-vida.pdf",
+     "received": "2026-09-05",
+     "claims": [
+      {
+       "id": "K1",
+       "type": "titulo",
+       "text": "Técnico en mecatrónica industrial",
+       "cv_source": "30-candidatos/VAC-82/CAN-807/hoja-de-vida.pdf",
+       "support": "30-candidatos/VAC-82/CAN-807/diploma.pdf"
+      },
+      {
+       "id": "K2",
+       "type": "empleo",
+       "text": "Analista en Comercial Andina Sintética",
+       "cv_source": "30-candidatos/VAC-82/CAN-807/hoja-de-vida.pdf",
+       "support": "30-candidatos/VAC-82/CAN-807/certificado-laboral.pdf",
+       "from": "2019-03",
+       "to": "2022-08",
+       "support_from": "2019-03-01",
+       "support_to": "2022-08-31"
+      }
+     ],
+     "evidence": [
+      {
+       "requirement": "R1",
+       "source": "30-candidatos/VAC-82/CAN-807/hoja-de-vida.pdf, p. 1"
+      }
+     ]
+    },
+    {
+     "id": "CAN-808",
+     "vacancy": "VAC-82",
+     "folder": "30-candidatos/VAC-82/CAN-808/",
+     "cv": "30-candidatos/VAC-82/CAN-808/hoja-de-vida.pdf",
+     "received": "2026-09-05",
+     "claims": [],
+     "evidence": []
+    },
+    {
+     "id": "CAN-809",
+     "vacancy": "VAC-83",
+     "folder": "30-candidatos/VAC-83/CAN-809/",
+     "cv": "30-candidatos/VAC-83/CAN-809/hoja-de-vida.pdf",
+     "received": "2026-03-01",
+     "claims": [
+      {
+       "id": "K1",
+       "type": "titulo",
+       "text": "Técnico en mecatrónica industrial",
+       "cv_source": "30-candidatos/VAC-83/CAN-809/hoja-de-vida.pdf",
+       "support": "30-candidatos/VAC-83/CAN-809/diploma.pdf"
+      },
+      {
+       "id": "K2",
+       "type": "empleo",
+       "text": "Analista en Comercial Andina Sintética",
+       "cv_source": "30-candidatos/VAC-83/CAN-809/hoja-de-vida.pdf",
+       "support": "30-candidatos/VAC-83/CAN-809/certificado-laboral.pdf",
+       "from": "2019-03",
+       "to": "2022-08",
+       "support_from": "2019-03-01",
+       "support_to": "2022-08-31"
+      }
+     ],
+     "evidence": []
+    },
+    {
+     "id": "CAN-810",
+     "vacancy": "VAC-81",
+     "folder": "30-candidatos/VAC-81/CAN-810/",
+     "cv": "30-candidatos/VAC-81/CAN-810/hoja-de-vida.pdf",
+     "received": "2026-09-05",
+     "claims": [
+      {
+       "id": "K1",
+       "type": "titulo",
+       "text": "Técnico en mecatrónica industrial",
+       "cv_source": "30-candidatos/VAC-81/CAN-810/hoja-de-vida.pdf",
+       "support": "30-candidatos/VAC-81/CAN-810/diploma.pdf"
+      },
+      {
+       "id": "K2",
+       "type": "empleo",
+       "text": "Analista en Comercial Andina Sintética",
+       "cv_source": "30-candidatos/VAC-81/CAN-810/hoja-de-vida.pdf",
+       "support": "30-candidatos/VAC-81/CAN-810/certificado-laboral.pdf",
+       "from": "2018-01",
+       "to": "2022-08",
+       "support_from": "2018-06-01",
+       "support_to": "2022-08-31"
+      }
+     ],
+     "evidence": [
+      {
+       "requirement": "R1",
+       "source": "30-candidatos/VAC-81/CAN-810/hoja-de-vida.pdf, p. 1"
+      },
+      {
+       "requirement": "R2",
+       "source": "30-candidatos/VAC-81/CAN-810/hoja-de-vida.pdf, p. 1"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "pares": [
+  [
+   "CAN-805",
+   "CAN-806"
+  ]
+ ],
+ "esperado": [
+  {
+   "signal": "essential_skill_missing",
+   "key": "elemento:PM-01:2_c_2_a"
+  },
+  {
+   "signal": "profile_review_overdue",
+   "key": "revision:PM-01"
+  },
+  {
+   "signal": "requirement_not_allowed",
+   "key": "prohibido:PM-01:R3:apariencia"
+  },
+  {
+   "signal": "requirement_without_task",
+   "key": "tarea:PM-01:R3"
+  },
+  {
+   "signal": "profiles_overlap",
+   "key": "solape:PM-01:PM-02"
+  },
+  {
+   "signal": "requirement_not_allowed",
+   "key": "prohibido:PM-03:R4:religion"
+  },
+  {
+   "signal": "profile_without_occupation",
+   "key": "ocupacion:PM-04"
+  },
+  {
+   "signal": "requirement_not_allowed",
+   "key": "prohibido:PM-04:R2:edad"
+  },
+  {
+   "signal": "requirement_not_allowed",
+   "key": "prohibido:PM-04:R2:sexo"
+  },
+  {
+   "signal": "vacancy_past_target",
+   "key": "vacante:vac_81"
+  },
+  {
+   "signal": "vacancy_past_target",
+   "key": "vacante:vac_84"
+  },
+  {
+   "signal": "requirement_not_evidenced",
+   "key": "requisito:CAN-801:R1"
+  },
+  {
+   "signal": "claim_without_support",
+   "key": "soporte:CAN-802:K1"
+  },
+  {
+   "signal": "protected_data_received",
+   "key": "protegido:CAN-802:fotografia"
+  },
+  {
+   "signal": "employment_dates_differ",
+   "key": "fechas:CAN-803:K2"
+  },
+  {
+   "signal": "consent_missing",
+   "key": "autorizacion:CAN-804"
+  },
+  {
+   "signal": "protected_data_received",
+   "key": "protegido:CAN-806:fotografia"
+  },
+  {
+   "signal": "protected_data_received",
+   "key": "protegido:CAN-806:fecha_de_nacimiento"
+  },
+  {
+   "signal": "consent_missing",
+   "key": "autorizacion:CAN-807"
+  },
+  {
+   "signal": "requirement_not_evidenced",
+   "key": "requisito:CAN-808:R1"
+  },
+  {
+   "signal": "retention_exceeded",
+   "key": "conservacion:CAN-809"
+  },
+  {
+   "signal": "employment_dates_differ",
+   "key": "fechas:CAN-810:K2"
+  }
+ ]
+}

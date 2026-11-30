@@ -16,6 +16,7 @@ inventados, y el estándar de ocupaciones es sintético con la forma exacta de s
 | `tecnologia-cl` | Chile | tecnologia | O*NET 31.0 (F-02), en una carpeta con sus archivos y sus columnas | 20 | 1 |
 | `retail-ec` | Ecuador | retail | O*NET 31.0 (F-02), en una carpeta con sus archivos y sus columnas | 22 | 1 |
 | `retail-pa` | Panamá | retail | O*NET 31.0 (F-02), en una carpeta con sus archivos y sus columnas | 22 | 1 |
+| `manufactura-pe` | Perú | manufactura | O*NET 31.0 (F-02), en una carpeta con sus archivos y sus columnas | 22 | 1 |
 
 Cada una trae su carpeta de talento al 16 de noviembre de 2026, con el periodo de noviembre: la
 política de selección en PDF, con su plazo de cobertura, su conservación de los datos y lo que no se
@@ -24,6 +25,8 @@ ocupación, sus funciones, sus requisitos y su revisión; el registro de vacante
 por candidato con su hoja de vida en PDF y sus soportes —el diploma, el certificado laboral, la
 certificación—; el registro de autorizaciones; la exportación del ATS con cabeceras en inglés y la base
 de talento interna.
+
+**La manufactura.** `manufactura-pe` es una ensambladora: los perfiles de los operarios de ensamble, de su supervisor y del auxiliar de bodega de planta contra O*NET —el monitoreo de la línea, el control de calidad, los procesos de producción—, con lo mismo que se siembra en el retail y la ley de datos del Perú (Ley 29733).
 
 ## Lo que se siembra, y la señal que tiene que levantar
 

@@ -18,6 +18,7 @@ inventados.
 | `banca-pa` | Panamá | banca | 26 |
 | `cooperativa-ec` | Ecuador | cooperativas | 26 |
 | `seguros-cl` | Chile | seguros | 26 |
+| `manufactura-mx` | México | manufactura | 26 |
 
 Cada una trae su carpeta de auditoría interna al 24 de noviembre de 2026, con el periodo de noviembre:
 el estatuto y la metodología en PDF, el equipo con sus horas y los cargos anteriores; el universo
@@ -25,6 +26,8 @@ auditable, la matriz de riesgos, el plan anual en Excel y las actas del comité 
 su programa y su índice de papeles en Excel, sus papeles, la aprobación del programa y el informe en PDF,
 y las asignaciones; y el registro de hallazgos, el de riesgos aceptados, las evidencias, la explicación
 de un atraso y el informe del revisor fiscal.
+
+**La manufactura.** `manufactura-mx` es una planta: el universo auditable, los riesgos, los trabajos y los hallazgos son los de una manufacturera —los inventarios de la planta, los ajustes sin acta del conteo físico, los materiales sin rotación, la gestión ambiental y el informe del auditor externo—. El plan, los papeles, el seguimiento y lo que se siembra son los mismos de las demás entidades.
 
 ## Lo que se siembra, y la señal que tiene que levantar
 

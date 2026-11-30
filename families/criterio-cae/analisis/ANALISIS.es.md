@@ -6,7 +6,7 @@ No se edita a mano: cada cifra sale de la evidencia y el análisis se regenera c
 
 ## En una mirada
 
-La ronda más reciente, la 5, parcial, sobre 2 de las 9 entidades del material: 52 de 52 señales sembradas encontradas (margen del 95 %: 93,1–100 %) y 0 de más; 144 de 144 datos extraídos bien (100 %, margen del 95 %: 97,4–100 %); y 0 de 0 entidades de control sin ninguna señal.
+La ronda más reciente, la 5, parcial, sobre 2 de las 10 entidades del material: 52 de 52 señales sembradas encontradas (margen del 95 %: 93,1–100 %) y 0 de más; 144 de 144 datos extraídos bien (100 %, margen del 95 %: 97,4–100 %); y 0 de 0 entidades de control sin ninguna señal.
 
 Sumando las rondas 1–5, 228 de 231 señales encontradas, 2 de más y 950 de 988 datos bien. Las rondas repiten el mismo material: no son muestras independientes, y el margen se calcula sobre los casos de cada una.
 

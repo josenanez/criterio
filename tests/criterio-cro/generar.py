@@ -72,6 +72,9 @@ ENTIDADES = [
      "lengua": "es", "siembra": set(TODAS), "veces": 2},
     {"carpeta": "banca-pa", "industria": "banca", "pais": "PA", "id": "155676543-2-2014", "nombre": "Banco Bahía de Panamá Sintético", "moneda": "USD",
      "lengua": "es", "siembra": set(TODAS), "veces": 2},
+    # Grupo F: industrias nuevas. Chile con la energía: una generadora y distribuidora, con su propio marco de apetito.
+    {"carpeta": "energia-cl", "industria": "energia", "pais": "CL", "id": "96512378-4", "nombre": "Energía del Maule Sintética", "moneda": "CLP",
+     "lengua": "es", "textos": "es-energia", "siembra": set(TODAS), "veces": 2},
 ]
 
 # Lo que cambia entre el español y el portugués: los nombres de los archivos, las columnas y los valores.
@@ -179,6 +182,55 @@ T = {
 }
 
 
+# La energía: el mismo marco, con los riesgos, las métricas, los indicadores y los eventos de una
+# generadora y distribuidora de energía. Lo demás —columnas, archivos, plazos— es el del español.
+import copy  # noqa: E402
+
+T["es-energia"] = copy.deepcopy(T["es"])
+T["es-energia"].update({
+    "riesgos": {"R-01": ("Riesgo de precio de la energía en bolsa", "Comercialización", "Gerencia comercial"), "R-02": ("Riesgo de liquidez", "Tesorería", "Tesorería"),
+                "R-03": ("Pérdidas no técnicas y conexiones ilegales", "Distribución", "Operaciones"),
+                "R-04": ("Continuidad de la operación de la red", "Tecnología", "Tecnología"),
+                "R-05": ("Riesgo reputacional", "Comunicaciones", "Comunicaciones"), "R-06": ("Riesgo de contraparte", "Tesorería", "Tesorería")},
+    "metricas": {"L-01": "Cartera vencida de clientes industriales", "L-02": "Cobertura de caja a 90 días", "L-03": "Concentración en el mayor comprador de energía",
+                 "L-04": "Pérdidas por conexiones ilegales sobre ingresos", "L-05": "Exposición a contrapartes sin garantía"},
+    "kri": {"KRI-01": "Conexiones ilegales detectadas por cada 10.000 usuarios", "KRI-02": "Disponibilidad del sistema SCADA",
+            "KRI-03": "Rotación del personal de operación", "KRI-04": "Días sin una prueba del plan de continuidad",
+            "KRI-05": "Concentración de las ventas en los 20 mayores clientes"},
+    "procesos": {"canales": "Distribución", "sucursales": "Subestaciones", "tesoreria": "Tesorería", "mercadeo": "Comunicaciones",
+                 "tecnologia": "Tecnología", "credito": "Facturación"},
+    "tipos": {"fraude": "Conexión ilegal", "liquidacion": "Error de facturación", "multa": "Multa ambiental", "caida": "Caída del sistema SCADA",
+              "desembolso": "Pago a proveedor errado"},
+    "causas": {"fraude": "Manipulación del medidor", "liquidacion": "Lectura mal digitada", "multa": "Vertimiento sin permiso",
+               "caida": "Falla del proveedor de nube", "desembolso": "Cuenta de destino errada"},
+    "areas": {"L-01": "Facturación", "L-02": "Tesorería", "L-03": "Comercialización", "L-04": "Operaciones", "L-05": "Tesorería"},
+    "planes_txt": ("Contrato de venta con un segundo comprador y cupo congelado", "Gerencia comercial"),
+    "accion_tabla": "Diversificación de la cartera de clientes industriales",
+    "l07": "Exposición al mayor proveedor de combustible",
+    "rep": {
+        "exceso": {2: "Cartera vencida de clientes residenciales", 3: "Cartera vencida de clientes comerciales"},
+        "dueno": {2: "Concentración de la generación en una planta", 3: "Descalce de caja a 30 días"},
+        "revision": {2: "Exposición en moneda extranjera", 3: "Inversiones de baja liquidez"},
+        "tarde_reporte": {2: "Cupos de contraparte utilizados", 3: "Pérdidas por errores operativos sobre ingresos"},
+        "sin_limite": {2: ("Riesgo hidrológico", "Generación", "Gerencia de generación"), 3: ("Riesgo regulatorio de la tarifa", "Regulación", "Gerencia de regulación")},
+        "alerta": {2: "Reclamos por cada 10.000 usuarios", 3: "Incidentes de seguridad por mes"},
+        "sin_reporte": {2: "Interrupciones del servicio por circuito", 3: "Lecturas con errores de digitación"},
+        "incompleto": {2: ("Subestaciones", "Transformador averiado sin reporte", "Mantenimiento omitido"),
+                       3: ("", "Reverso de pago tardío", "Proceso manual de reversos")},
+        "tarde_evento": {2: ("Distribución", "Robo de cable en la red", "Vigilancia insuficiente"),
+                         3: ("Tecnología", "Falla del sistema de medición", "Mantenimiento vencido")},
+        "repetido": {2: ("Subestaciones", "Faltante de repuestos en el almacén", "Conteo sin doble firma"),
+                     3: ("Tesorería", "Error de conciliación", "Cuenta puente sin revisión")},
+        "sin_riesgo": {2: ("Comunicaciones", "Sanción por tratamiento de datos", "Base usada sin autorización", "R-08"),
+                       3: ("Gestión humana", "Pérdida de un litigio laboral", "Horas extra sin pagar", "R-07")},
+    },
+    # Las frases del acta que son de un banco.
+    "sust": [("mientras se refuerza el monitoreo transaccional", "mientras se refuerzan las inspecciones de los medidores"),
+             ("mientras se abre la cuenta en el segundo corresponsal", "mientras se contrata un segundo proveedor de combustible"),
+             ("el bloqueo preventivo de los BIN comprometidos", "el corte preventivo de las conexiones ilegales detectadas")],
+})
+
+
 def _pdf(md: str, ruta: Path) -> None:
     ruta.parent.mkdir(parents=True, exist_ok=True)
     FMT.a_pdf(md, ruta)
@@ -202,7 +254,7 @@ def _monto(x: float, lengua: str) -> str:
 
 def construir(e: dict) -> dict:
     """La carpeta de una entidad y su clave."""
-    s, t, pt = e["siembra"], T[e["lengua"]], e["lengua"] == "pt"
+    s, t, pt = e["siembra"], T[e.get("textos", e["lengua"])], e["lengua"] == "pt"
     R = t["rep"]
 
     def veces(tipo: str) -> list[int]:
@@ -401,6 +453,8 @@ def construir(e: dict) -> dict:
                  + ("El indicador KRI-01 está en alerta. El comité aprueba el bloqueo preventivo de los BIN comprometidos.\n\n" if con_accion else
                     "El indicador KRI-01 subió en el mes. Se revisará en la próxima sesión.\n\n")
                  + f"El indicador KRI-06 está en alerta. El comité aprueba la {t['accion06'][0].lower() + t['accion06'][1:]}.\n")
+    for a, b in t.get("sust", []):
+        texto = texto.replace(a, b)
     _pdf(texto, docs / acta)
 
     def cfg(rol: str) -> dict:

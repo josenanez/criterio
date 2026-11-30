@@ -73,6 +73,9 @@ ENTIDADES = [
      "siembra": set(TODAS), "veces": 2, "escala": 2_000},
     {"carpeta": "tecnologia-ec", "industria": "tecnologia", "pais": "EC", "id": "1792468135001", "nombre": "Software del Guayas Sintético", "moneda": "USD",
      "siembra": set(TODAS), "veces": 2, "escala": 500},
+    # Grupo F: industrias nuevas. México con las telecomunicaciones.
+    {"carpeta": "telecomunicaciones-mx", "industria": "telecomunicaciones", "pais": "MX", "id": "TPS150310AB7", "nombre": "Telecomunicaciones del Pacífico Sintéticas",
+     "moneda": "MXN", "siembra": set(TODAS), "veces": 2, "escala": 5_000},
 ]
 
 # Las repeticiones de cada defecto: la primera vez (1), la segunda (2) y la tercera (3), cada una en su fila.
@@ -211,7 +214,8 @@ def construir(e: dict) -> dict:
          f"El gasto de cada cuenta de la nube no supera su presupuesto en más del {METODO['cloud_tolerance_pct']} %.\n",
          docs / "00-politica" / "politica_de_cambios_y_niveles_de_servicio.pdf")
     cat = [["Servicio", "Nombre", "Disponibilidad acordada", "Dueño"],
-           ["S-01", "Banca en línea" if e["industria"] == "banca" else "Tienda en línea", 99.9, "Canales digitales"],
+           ["S-01", {"banca": "Banca en línea", "telecomunicaciones": "Portal de autogestión"}.get(e["industria"], "Tienda en línea"), 99.9,
+            "Canales digitales"],
            ["S-02", "Pagos", 99.5, "Operaciones"], ["S-03", "Correo", 99.0, "Infraestructura"]]
     cat += [[SERVICIOS[i][0], SERVICIOS[i][1], SERVICIOS[i][2], "Canales digitales"] for i in veces("nivel")]
     _xlsx(cat, docs / "00-politica" / L("catalogo_de_servicios.xlsx"))

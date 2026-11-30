@@ -17,6 +17,7 @@ sembrar cada defecto; el motor no la ve. Los nombres, las empresas y los documen
 | `banca-mx` | México | banca | español | 23 |
 | `banca-pa` | Panamá | banca | español | 23 |
 | `seguros-cl` | Chile | seguros | español | 23 |
+| `energia-cl` | Chile | energía | español | 23 |
 
 Cada una trae su carpeta de riesgos al 25 de noviembre de 2026, con octubre como el último periodo cerrado:
 la declaración de apetito y la política de riesgo operacional en PDF, y la matriz de riesgos, los límites y
@@ -24,6 +25,8 @@ los indicadores clave en Excel; la exposición de octubre y los planes de acció
 indicadores y sus acciones en Excel; la base de eventos de pérdida en Excel, y el acta del comité de riesgos
 de octubre en PDF. La cooperativa de Brasil y su control traen los nombres de los archivos, las columnas y
 los valores en portugués.
+
+**La energía.** `energia-cl` es una generadora y distribuidora de energía con su propio marco de apetito: el precio de la energía en bolsa, las pérdidas por conexiones ilegales, la disponibilidad del sistema SCADA, la concentración en el mayor comprador, el riesgo hidrológico y los eventos de una red —conexiones ilegales, robo de cable, transformadores averiados—. Las columnas, los archivos y los plazos son los mismos; trae todas las señales dos veces.
 
 ## Lo que se siembra, y la señal que tiene que levantar
 

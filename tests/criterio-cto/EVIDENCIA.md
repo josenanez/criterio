@@ -17,6 +17,7 @@ sembrar cada defecto; el motor no la ve. Los nombres, las empresas y los documen
 | `banca-pa` | Panamá | banca | 24 |
 | `retail-pe` | Perú | retail | 24 |
 | `tecnologia-ec` | Ecuador | tecnología | 24 |
+| `telecomunicaciones-mx` | México | telecomunicaciones | 24 |
 
 Cada una trae su carpeta de tecnología al 25 de noviembre de 2026, con octubre como el periodo que se evalúa:
 la política de cambios y de niveles de servicio en PDF y el catálogo de servicios en Excel; la exportación de
@@ -31,6 +32,8 @@ exportaciones con sus columnas en portugués —«Mudança», «Data de implemen
 «Sim», y las actas, la política y los contratos en portugués. El motor reconoce esas columnas y esos
 valores por sus nombres en portugués (`tecnologia.py`, ALIAS y PATRONES); nada se mapea a mano en la
 configuración. Trae las doce señales dos veces y los mismos casos que se parecen a un defecto.
+
+**Las telecomunicaciones.** `telecomunicaciones-mx` es la misma carpeta de tecnología en una empresa de telecomunicaciones: el servicio principal del catálogo es el portal de autogestión de los clientes, y los cambios, los incidentes, los activos, los proveedores y la nube son los de cualquier área de tecnología. Trae las doce señales dos veces.
 
 ## Lo que se siembra, y la señal que tiene que levantar
 
