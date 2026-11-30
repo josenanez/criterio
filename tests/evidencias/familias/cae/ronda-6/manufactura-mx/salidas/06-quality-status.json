@@ -1,0 +1,28 @@
+{
+  "n": 6,
+  "agente": "prudencia",
+  "comando": "quality-status",
+  "argumento": "",
+  "inicio": "2026-11-30T20:38:28",
+  "estado": "success",
+  "error": false,
+  "segundos": 24,
+  "turnos": 10,
+  "tokens": 507446,
+  "tokens_salida": 2365,
+  "costo_usd": 0.15876370000000004,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-auditoria/MPB160512QR8-manufacturas-del-pacifico-sinteticas/corridas/2026-11-24-quality-status-1.md",
+      "estado-auditoria/MPB160512QR8-manufacturas-del-pacifico-sinteticas/corridas/salida-quality-status.md",
+      "estado-auditoria/MPB160512QR8-manufacturas-del-pacifico-sinteticas/plan/2026-11/reporte-quality-status.md"
+    ],
+    "modificados": [
+      ".criterio/rastro-errores.log",
+      "estado-auditoria/MPB160512QR8-manufacturas-del-pacifico-sinteticas/corridas.json"
+    ],
+    "borrados": []
+  }
+}

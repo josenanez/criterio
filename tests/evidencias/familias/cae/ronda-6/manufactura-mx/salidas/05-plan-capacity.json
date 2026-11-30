@@ -1,0 +1,28 @@
+{
+  "n": 5,
+  "agente": "prudencia",
+  "comando": "plan-capacity",
+  "argumento": "",
+  "inicio": "2026-11-30T20:38:00",
+  "estado": "success",
+  "error": false,
+  "segundos": 28,
+  "turnos": 8,
+  "tokens": 406739,
+  "tokens_salida": 3440,
+  "costo_usd": 0.16196039999999998,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-auditoria/MPB160512QR8-manufacturas-del-pacifico-sinteticas/corridas/2026-11-24-plan-capacity-1.md",
+      "estado-auditoria/MPB160512QR8-manufacturas-del-pacifico-sinteticas/corridas/salida-plan-capacity.md",
+      "estado-auditoria/MPB160512QR8-manufacturas-del-pacifico-sinteticas/plan/2026-11/reporte-plan-capacity.md"
+    ],
+    "modificados": [
+      ".criterio/rastro-errores.log",
+      "estado-auditoria/MPB160512QR8-manufacturas-del-pacifico-sinteticas/corridas.json"
+    ],
+    "borrados": []
+  }
+}

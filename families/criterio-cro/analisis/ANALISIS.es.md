@@ -1,14 +1,14 @@
 # Análisis estadístico de las pruebas · familia CRO
 
-Generado por `scripts/analisis_familias.py` desde `tests/evidencias/familias/cro/` · ronda más reciente: 5 · [English](ANALISIS.md)
+Generado por `scripts/analisis_familias.py` desde `tests/evidencias/familias/cro/` · ronda más reciente: 6 · [English](ANALISIS.md)
 
 No se edita a mano: cada cifra sale de la evidencia y el análisis se regenera con cada ronda.
 
 ## En una mirada
 
-La ronda más reciente, la 5, parcial, sobre 2 de las 10 entidades del material: 46 de 46 señales sembradas encontradas (margen del 95 %: 92,2–100 %) y 0 de más; 34 de 34 datos extraídos bien (100 %, margen del 95 %: 89,8–100 %); y 0 de 0 entidades de control sin ninguna señal.
+La ronda más reciente, la 6, parcial, sobre 1 de las 10 entidades del material: 23 de 23 señales sembradas encontradas (margen del 95 %: 85,6–100 %) y 0 de más; 17 de 17 datos extraídos bien (100 %, margen del 95 %: 81,5–100 %); y 0 de 0 entidades de control sin ninguna señal.
 
-Sumando las rondas 1–5, 196 de 196 señales encontradas, 0 de más y 194 de 194 datos bien. Las rondas repiten el mismo material: no son muestras independientes, y el margen se calcula sobre los casos de cada una.
+Sumando las rondas 1–6, 219 de 219 señales encontradas, 0 de más y 211 de 211 datos bien. Las rondas repiten el mismo material: no son muestras independientes, y el margen se calcula sobre los casos de cada una.
 
 ## Qué se probó y cómo
 
@@ -18,20 +18,20 @@ Cobertura: de las señales sembradas, cuántas encontró. Precisión: de las que
 
 |   |   |
 |---|---|
-| Rondas | 5; la más reciente, la 5, es parcial |
-| Material | Banca · Panamá, Seguros · Chile |
+| Rondas | 6; la más reciente, la 6, es parcial |
+| Material | energia · Chile |
 | Entidades de control |  |
-| Corridas de una entidad | 14 |
-| Señales sembradas | 196 |
-| Datos calificados | 194 |
+| Corridas de una entidad | 15 |
+| Señales sembradas | 219 |
+| Datos calificados | 211 |
 
-## Resultados acumulados · rondas 1–5
+## Resultados acumulados · rondas 1–6
 
 | Métrica | Casos | Resultado | Margen del 95 % |
 |---|---|---|---|
-| Señales · cobertura | 196 de 196 | 100 % | 98–100 % |
-| Señales · precisión | 196 de 196 | 100 % | 98–100 % |
-| Extracción · datos correctos | 194 de 194 | 100 % | 98–100 % |
+| Señales · cobertura | 219 de 219 | 100 % | 98,2–100 % |
+| Señales · precisión | 219 de 219 | 100 % | 98,2–100 % |
+| Extracción · datos correctos | 211 de 211 | 100 % | 98,2–100 % |
 | Control · sin ninguna señal | 4 de 4 | 100 % | 51–100 % |
 
 ## Evolución por ronda
@@ -47,24 +47,24 @@ Una ronda que no corre todas las entidades es parcial: la primera, pequeña, ant
 | 3 | 1 | 100 % | 100 % | 100 % | 0 de 0 | 6,8 M | 0 |
 | 4 | 1 | 100 % | 100 % | 100 % | 0 de 0 | 6,8 M | 0 |
 | 5 | 2 | 100 % | 100 % | 100 % | 0 de 0 | 13,8 M | 0 |
+| 6 | 1 | 100 % | 100 % | 100 % | 0 de 0 | 6,9 M | 0 |
 
-## La ronda más reciente · ronda 5
+## La ronda más reciente · ronda 6
 
 | Métrica | Casos | Resultado | Margen del 95 % |
 |---|---|---|---|
-| Señales · cobertura | 46 de 46 | 100 % | 92,2–100 % |
-| Señales · precisión | 46 de 46 | 100 % | 92,2–100 % |
-| Extracción · datos correctos | 34 de 34 | 100 % | 89,8–100 % |
+| Señales · cobertura | 23 de 23 | 100 % | 85,6–100 % |
+| Señales · precisión | 23 de 23 | 100 % | 85,6–100 % |
+| Extracción · datos correctos | 17 de 17 | 100 % | 81,5–100 % |
 | Control · sin ninguna señal | 0 de 0 | — | — |
 
-## Por industria y país · ronda 5
+## Por industria y país · ronda 6
 
 | Material | Agentes | Señales | De más | Extracción | Tokens |
 |---|---|---|---|---|---|
-| Banca · Panamá | Casandra, Severo | 23 de 23 | 0 | 17 de 17 | 7,2 M |
-| Seguros · Chile | Casandra, Severo | 23 de 23 | 0 | 17 de 17 | 6,6 M |
+| energia · Chile | Casandra, Severo | 23 de 23 | 0 | 17 de 17 | 6,9 M |
 
-## Lo que falló, uno por uno · rondas 1–5
+## Lo que falló, uno por uno · rondas 1–6
 
 Ninguna falla.
 
@@ -85,7 +85,7 @@ Ninguna falla.
 
 ## Consumo y próximo paso
 
-Las 5 rondas usaron 93,4 millones de tokens: 93,4 millones en las corridas calificadas y 0 en las que se repitieron después de corregir un defecto. En promedio, 6,7 millones por entidad.
+Las 6 rondas usaron 100,3 millones de tokens: 100,3 millones en las corridas calificadas y 0 en las que se repitieron después de corregir un defecto. En promedio, 6,7 millones por entidad.
 
 El material es sintético. Si una versión es estable o de laboratorio lo dice esta evidencia, no su número: estable, con el piso del margen del 95 % en 95 % o más en señales y en datos sobre la corrida más reciente de cada entidad, y ninguna señal en los controles (decisión 0020).
 

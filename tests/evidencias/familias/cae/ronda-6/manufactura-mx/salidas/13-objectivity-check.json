@@ -1,0 +1,27 @@
+{
+  "n": 13,
+  "agente": "justo",
+  "comando": "objectivity-check",
+  "argumento": "",
+  "inicio": "2026-11-30T20:43:07",
+  "estado": "success",
+  "error": false,
+  "segundos": 26,
+  "turnos": 9,
+  "tokens": 456687,
+  "tokens_salida": 2325,
+  "costo_usd": 0.15259380000000003,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-auditoria/MPB160512QR8-manufacturas-del-pacifico-sinteticas/corridas/2026-11-24-objectivity-check-1.md",
+      "estado-auditoria/MPB160512QR8-manufacturas-del-pacifico-sinteticas/corridas/salida-objectivity-check.md",
+      "estado-auditoria/MPB160512QR8-manufacturas-del-pacifico-sinteticas/trabajos/2026-11/reporte-objectivity-check.md"
+    ],
+    "modificados": [
+      "estado-auditoria/MPB160512QR8-manufacturas-del-pacifico-sinteticas/corridas.json"
+    ],
+    "borrados": []
+  }
+}

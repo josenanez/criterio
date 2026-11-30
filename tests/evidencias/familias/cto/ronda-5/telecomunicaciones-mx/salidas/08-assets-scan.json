@@ -1,0 +1,28 @@
+{
+  "n": 8,
+  "agente": "domingo",
+  "comando": "assets-scan",
+  "argumento": "",
+  "inicio": "2026-11-30T20:22:20",
+  "estado": "success",
+  "error": false,
+  "segundos": 45,
+  "turnos": 15,
+  "tokens": 731214,
+  "tokens_salida": 4976,
+  "costo_usd": 0.49636160000000007,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-tecnologia/tps150310ab7-telecomunicaciones-del-pacifico-sinteticas/activos/2026-10/reporte-assets-scan.md",
+      "estado-tecnologia/tps150310ab7-telecomunicaciones-del-pacifico-sinteticas/corridas/2026-11-25-assets-scan-1.md",
+      "estado-tecnologia/tps150310ab7-telecomunicaciones-del-pacifico-sinteticas/corridas/salida-assets-scan.md"
+    ],
+    "modificados": [
+      ".criterio/rastro-errores.log",
+      "estado-tecnologia/tps150310ab7-telecomunicaciones-del-pacifico-sinteticas/corridas.json"
+    ],
+    "borrados": []
+  }
+}

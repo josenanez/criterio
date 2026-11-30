@@ -1,0 +1,29 @@
+{
+  "n": 2,
+  "agente": "prudencia",
+  "comando": "plan-scan",
+  "argumento": "",
+  "inicio": "2026-11-30T20:36:26",
+  "estado": "success",
+  "error": false,
+  "segundos": 45,
+  "turnos": 17,
+  "tokens": 769751,
+  "tokens_salida": 4811,
+  "costo_usd": 0.47786199999999995,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-auditoria/MPB160512QR8-manufacturas-del-pacifico-sinteticas/corridas/2026-11-24-plan-scan-1.md",
+      "estado-auditoria/MPB160512QR8-manufacturas-del-pacifico-sinteticas/corridas/salida-plan-scan.md",
+      "estado-auditoria/MPB160512QR8-manufacturas-del-pacifico-sinteticas/indice.json",
+      "estado-auditoria/MPB160512QR8-manufacturas-del-pacifico-sinteticas/plan/2026-11/reporte-plan-scan.md"
+    ],
+    "modificados": [
+      ".criterio/rastro-errores.log",
+      "estado-auditoria/MPB160512QR8-manufacturas-del-pacifico-sinteticas/corridas.json"
+    ],
+    "borrados": []
+  }
+}

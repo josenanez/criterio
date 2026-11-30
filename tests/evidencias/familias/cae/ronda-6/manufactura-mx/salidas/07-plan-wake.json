@@ -1,0 +1,29 @@
+{
+  "n": 7,
+  "agente": "prudencia",
+  "comando": "plan-wake",
+  "argumento": "",
+  "inicio": "2026-11-30T20:38:53",
+  "estado": "success",
+  "error": false,
+  "segundos": 46,
+  "turnos": 13,
+  "tokens": 546572,
+  "tokens_salida": 5199,
+  "costo_usd": 0.4315104,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-auditoria/MPB160512QR8-manufacturas-del-pacifico-sinteticas/corridas/2026-11-24-plan-scan-2.md",
+      "estado-auditoria/MPB160512QR8-manufacturas-del-pacifico-sinteticas/corridas/2026-11-24-plan-wake-1.md",
+      "estado-auditoria/MPB160512QR8-manufacturas-del-pacifico-sinteticas/corridas/salida-plan-wake.md"
+    ],
+    "modificados": [
+      ".criterio/rastro-errores.log",
+      "estado-auditoria/MPB160512QR8-manufacturas-del-pacifico-sinteticas/corridas.json",
+      "estado-auditoria/MPB160512QR8-manufacturas-del-pacifico-sinteticas/corridas/salida-plan-scan.md"
+    ],
+    "borrados": []
+  }
+}

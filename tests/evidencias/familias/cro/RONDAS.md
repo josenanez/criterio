@@ -20,3 +20,4 @@ Cada fila es una entidad del material corrida por los agentes con `tests/ronda_f
 | ronda-4 | [banca-ec](ronda-4/banca-ec/) | banca · EC | casandra, severo | 23 de 23 · 0 de más | 17 de 17 | 6.81 M |
 | ronda-5 | [banca-pa](ronda-5/banca-pa/) | banca · PA | casandra, severo | 23 de 23 · 0 de más | 17 de 17 | 7.20 M |
 | ronda-5 | [seguros-cl](ronda-5/seguros-cl/) | seguros · CL | casandra, severo | 23 de 23 · 0 de más | 17 de 17 | 6.63 M |
+| ronda-6 | [energia-cl](ronda-6/energia-cl/) | energia · CL | casandra, severo | 23 de 23 · 0 de más | 17 de 17 | 6.92 M |

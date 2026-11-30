@@ -1,0 +1,27 @@
+{
+  "n": 12,
+  "agente": "candido",
+  "comando": "candidate-fit",
+  "argumento": "",
+  "inicio": "2026-11-30T20:14:37",
+  "estado": "success",
+  "error": false,
+  "segundos": 31,
+  "turnos": 7,
+  "tokens": 359336,
+  "tokens_salida": 4299,
+  "costo_usd": 0.1678108,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-talento/20608765432-ensambladora-del-callao-sintetica/corridas/2026-11-16-candidate-fit-1.md",
+      "estado-talento/20608765432-ensambladora-del-callao-sintetica/corridas/salida-candidate-fit.md",
+      "estado-talento/20608765432-ensambladora-del-callao-sintetica/seleccion/2026-11/reporte-candidate-fit.md"
+    ],
+    "modificados": [
+      "estado-talento/20608765432-ensambladora-del-callao-sintetica/corridas.json"
+    ],
+    "borrados": []
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "n": 2,
+  "agente": "severo",
+  "comando": "appetite-scan",
+  "argumento": "",
+  "inicio": "2026-11-30T20:26:48",
+  "estado": "success",
+  "error": false,
+  "segundos": 45,
+  "turnos": 15,
+  "tokens": 713427,
+  "tokens_salida": 4980,
+  "costo_usd": 0.47102,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-riesgos/96512378-4-energia-del-maule-sintetica/apetito/2026-10/reporte-appetite-scan.md",
+      "estado-riesgos/96512378-4-energia-del-maule-sintetica/corridas/2026-11-25-appetite-scan-1.md",
+      "estado-riesgos/96512378-4-energia-del-maule-sintetica/corridas/salida-appetite-scan.md",
+      "estado-riesgos/96512378-4-energia-del-maule-sintetica/indice.json"
+    ],
+    "modificados": [
+      ".criterio/rastro-errores.log",
+      "estado-riesgos/96512378-4-energia-del-maule-sintetica/corridas.json"
+    ],
+    "borrados": []
+  }
+}

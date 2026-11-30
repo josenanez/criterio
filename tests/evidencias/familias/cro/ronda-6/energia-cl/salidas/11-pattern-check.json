@@ -1,0 +1,28 @@
+{
+  "n": 11,
+  "agente": "casandra",
+  "comando": "pattern-check",
+  "argumento": "",
+  "inicio": "2026-11-30T20:33:21",
+  "estado": "success",
+  "error": false,
+  "segundos": 31,
+  "turnos": 11,
+  "tokens": 520976,
+  "tokens_salida": 4368,
+  "costo_usd": 0.19273840000000003,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-riesgos/96512378-4-energia-del-maule-sintetica/corridas/2026-11-25-pattern-check-1.md",
+      "estado-riesgos/96512378-4-energia-del-maule-sintetica/corridas/salida-pattern-check.md",
+      "estado-riesgos/96512378-4-energia-del-maule-sintetica/eventos/2026-10/reporte-pattern-check.md"
+    ],
+    "modificados": [
+      ".criterio/rastro-errores.log",
+      "estado-riesgos/96512378-4-energia-del-maule-sintetica/corridas.json"
+    ],
+    "borrados": []
+  }
+}

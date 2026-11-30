@@ -236,6 +236,35 @@
   },
   {
    "incremento": 7,
+   "version": "1.4.0",
+   "estado": "en curso",
+   "industrias": [],
+   "paises": [
+    {
+     "codigo": "CL",
+     "nombre": {
+      "es": "Chile",
+      "en": "Chile"
+     }
+    }
+   ],
+   "es": {
+    "titulo": "La energía",
+    "entra": [
+     "Una entidad de la energía en Chile, con todas las señales sembradas, corrida por Severo y Casandra"
+    ],
+    "prueba": "La ronda 6 en Chile: 23 de 23 señales y 17 de 17 datos"
+   },
+   "en": {
+    "titulo": "Energy",
+    "entra": [
+     "An energy entity in Chile, with every signal seeded, run by Severo and Casandra"
+    ],
+    "prueba": "Round 6 in Chile: 23 of 23 signals and 17 of 17 data items"
+   }
+  },
+  {
+   "incremento": 8,
    "version": null,
    "estado": "siguiente",
    "industrias": [],

@@ -1,0 +1,28 @@
+{
+  "n": 5,
+  "agente": "fausto",
+  "comando": "service-check",
+  "argumento": "",
+  "inicio": "2026-11-30T20:19:43",
+  "estado": "success",
+  "error": false,
+  "segundos": 30,
+  "turnos": 8,
+  "tokens": 414782,
+  "tokens_salida": 3786,
+  "costo_usd": 0.18014819999999998,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-tecnologia/tps150310ab7-telecomunicaciones-del-pacifico-sinteticas/cambios/2026-10/reporte-service-check.md",
+      "estado-tecnologia/tps150310ab7-telecomunicaciones-del-pacifico-sinteticas/cambios/2026-11/reporte-service-check.md",
+      "estado-tecnologia/tps150310ab7-telecomunicaciones-del-pacifico-sinteticas/corridas/2026-11-25-service-check-1.md",
+      "estado-tecnologia/tps150310ab7-telecomunicaciones-del-pacifico-sinteticas/corridas/salida-service-check.md"
+    ],
+    "modificados": [
+      "estado-tecnologia/tps150310ab7-telecomunicaciones-del-pacifico-sinteticas/corridas.json"
+    ],
+    "borrados": []
+  }
+}

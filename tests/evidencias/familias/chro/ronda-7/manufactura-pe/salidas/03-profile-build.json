@@ -1,0 +1,27 @@
+{
+  "n": 3,
+  "agente": "norma",
+  "comando": "profile-build",
+  "argumento": "",
+  "inicio": "2026-11-30T20:07:34",
+  "estado": "success",
+  "error": false,
+  "segundos": 69,
+  "turnos": 16,
+  "tokens": 852946,
+  "tokens_salida": 7443,
+  "costo_usd": 0.6323056,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-talento/20608765432-ensambladora-del-callao-sintetica/corridas/2026-11-16-profile-build-1.md",
+      "estado-talento/20608765432-ensambladora-del-callao-sintetica/corridas/salida-profile-build.md",
+      "estado-talento/20608765432-ensambladora-del-callao-sintetica/perfiles/borradores/53-7062.00-2026-11-16.md"
+    ],
+    "modificados": [
+      "estado-talento/20608765432-ensambladora-del-callao-sintetica/corridas.json"
+    ],
+    "borrados": []
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "n": 7,
+  "agente": "domingo",
+  "comando": "assets-setup",
+  "argumento": "tecnologia/tps150310ab7-telecomunicaciones-del-pacifico-sinteticas",
+  "inicio": "2026-11-30T20:20:59",
+  "estado": "success",
+  "error": false,
+  "segundos": 81,
+  "turnos": 21,
+  "tokens": 776533,
+  "tokens_salida": 10189,
+  "costo_usd": 0.7061508,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/activos/TPS150310AB7/config.json",
+      ".criterio/en-curso/<sesion>.json",
+      ".criterio/terminos/aceptacion-criterio-assets-0.5.0-2026-11-25.md",
+      ".criterio/terminos/aceptacion-criterio-assets-0.5.0-2026-11-25.pdf",
+      ".criterio/terminos/aceptacion-criterio-assets-0.5.0-2026-11-25.sha256",
+      "estado-tecnologia/tps150310ab7-telecomunicaciones-del-pacifico-sinteticas/activos/2026-10/ficha.json",
+      "estado-tecnologia/tps150310ab7-telecomunicaciones-del-pacifico-sinteticas/activos/2026-10/reporte-asset-check.md",
+      "estado-tecnologia/tps150310ab7-telecomunicaciones-del-pacifico-sinteticas/activos/2026-10/resultados.json",
+      "estado-tecnologia/tps150310ab7-telecomunicaciones-del-pacifico-sinteticas/cache/30-activos/acta_comite_de_arquitectura_2026-03.pdf.md",
+      "estado-tecnologia/tps150310ab7-telecomunicaciones-del-pacifico-sinteticas/cache/30-activos/acta_comite_de_arquitectura_2026-10.pdf.md",
+      "estado-tecnologia/tps150310ab7-telecomunicaciones-del-pacifico-sinteticas/cache/30-activos/inventario_de_activos.xlsx.md",
+      "estado-tecnologia/tps150310ab7-telecomunicaciones-del-pacifico-sinteticas/cache/30-activos/licencias.xlsx.md",
+      "estado-tecnologia/tps150310ab7-telecomunicaciones-del-pacifico-sinteticas/cache/40-proveedores/contrato_centro_de_datos_uno.pdf.md",
+      "estado-tecnologia/tps150310ab7-telecomunicaciones-del-pacifico-sinteticas/cache/40-proveedores/contrato_enlaces_del_pacifico.pdf.md",
+      "estado-tecnologia/tps150310ab7-telecomunicaciones-del-pacifico-sinteticas/cache/40-proveedores/contrato_mesa_de_ayuda_sintetica.pdf.md",
+      "estado-tecnologia/tps150310ab7-telecomunicaciones-del-pacifico-sinteticas/cache/40-proveedores/contrato_nube_andina.pdf.md",
+      "estado-tecnologia/tps150310ab7-telecomunicaciones-del-pacifico-sinteticas/cache/40-proveedores/cumplimiento_sla_2026-10.xlsx.md",
+      "estado-tecnologia/tps150310ab7-telecomunicaciones-del-pacifico-sinteticas/cache/40-proveedores/facturas_proveedores_2026-10.xlsx.md",
+      "estado-tecnologia/tps150310ab7-telecomunicaciones-del-pacifico-sinteticas/corridas/2026-11-25-assets-setup-1.md",
+      "estado-tecnologia/tps150310ab7-telecomunicaciones-del-pacifico-sinteticas/corridas/salida-assets-setup.md"
+    ],
+    "modificados": [
+      ".criterio/terminos/aceptaciones.json",
+      "estado-tecnologia/tps150310ab7-telecomunicaciones-del-pacifico-sinteticas/cache/manifest.json",
+      "estado-tecnologia/tps150310ab7-telecomunicaciones-del-pacifico-sinteticas/corridas.json"
+    ],
+    "borrados": []
+  }
+}

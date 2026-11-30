@@ -1,0 +1,29 @@
+{
+  "n": 14,
+  "agente": "justo",
+  "comando": "work-wake",
+  "argumento": "",
+  "inicio": "2026-11-30T20:43:33",
+  "estado": "success",
+  "error": false,
+  "segundos": 49,
+  "turnos": 15,
+  "tokens": 748687,
+  "tokens_salida": 5150,
+  "costo_usd": 0.5200323999999998,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-auditoria/MPB160512QR8-manufacturas-del-pacifico-sinteticas/corridas/2026-11-24-work-scan-2.md",
+      "estado-auditoria/MPB160512QR8-manufacturas-del-pacifico-sinteticas/corridas/2026-11-24-work-wake-1.md",
+      "estado-auditoria/MPB160512QR8-manufacturas-del-pacifico-sinteticas/corridas/salida-work-wake.md"
+    ],
+    "modificados": [
+      ".criterio/rastro-errores.log",
+      "estado-auditoria/MPB160512QR8-manufacturas-del-pacifico-sinteticas/corridas.json",
+      "estado-auditoria/MPB160512QR8-manufacturas-del-pacifico-sinteticas/corridas/salida-work-scan.md"
+    ],
+    "borrados": []
+  }
+}

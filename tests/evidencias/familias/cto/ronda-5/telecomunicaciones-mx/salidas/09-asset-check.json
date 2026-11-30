@@ -1,0 +1,29 @@
+{
+  "n": 9,
+  "agente": "domingo",
+  "comando": "asset-check",
+  "argumento": "",
+  "inicio": "2026-11-30T20:23:05",
+  "estado": "success",
+  "error": false,
+  "segundos": 22,
+  "turnos": 7,
+  "tokens": 351976,
+  "tokens_salida": 2336,
+  "costo_usd": 0.1404573,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-tecnologia/tps150310ab7-telecomunicaciones-del-pacifico-sinteticas/activos/2026-11/reporte-asset-check.md",
+      "estado-tecnologia/tps150310ab7-telecomunicaciones-del-pacifico-sinteticas/activos/2026-11/resultados.json",
+      "estado-tecnologia/tps150310ab7-telecomunicaciones-del-pacifico-sinteticas/corridas/2026-11-25-asset-check-1.md",
+      "estado-tecnologia/tps150310ab7-telecomunicaciones-del-pacifico-sinteticas/corridas/salida-asset-check.md"
+    ],
+    "modificados": [
+      ".criterio/rastro-errores.log",
+      "estado-tecnologia/tps150310ab7-telecomunicaciones-del-pacifico-sinteticas/corridas.json"
+    ],
+    "borrados": []
+  }
+}

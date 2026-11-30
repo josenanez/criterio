@@ -1,0 +1,29 @@
+{
+  "n": 3,
+  "agente": "severo",
+  "comando": "limit-check",
+  "argumento": "",
+  "inicio": "2026-11-30T20:27:33",
+  "estado": "success",
+  "error": false,
+  "segundos": 38,
+  "turnos": 9,
+  "tokens": 418304,
+  "tokens_salida": 5806,
+  "costo_usd": 0.203868,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-riesgos/96512378-4-energia-del-maule-sintetica/apetito/2026-11/reporte-limit-check.md",
+      "estado-riesgos/96512378-4-energia-del-maule-sintetica/apetito/2026-11/resultados.json",
+      "estado-riesgos/96512378-4-energia-del-maule-sintetica/corridas/2026-11-25-limit-check-1.md",
+      "estado-riesgos/96512378-4-energia-del-maule-sintetica/corridas/salida-limit-check.md"
+    ],
+    "modificados": [
+      ".criterio/rastro-errores.log",
+      "estado-riesgos/96512378-4-energia-del-maule-sintetica/corridas.json"
+    ],
+    "borrados": []
+  }
+}

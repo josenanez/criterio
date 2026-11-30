@@ -238,6 +238,35 @@
   },
   {
    "incremento": 7,
+   "version": "1.4.0",
+   "estado": "en curso",
+   "industrias": [],
+   "paises": [
+    {
+     "codigo": "MX",
+     "nombre": {
+      "es": "México",
+      "en": "Mexico"
+     }
+    }
+   ],
+   "es": {
+    "titulo": "La manufactura",
+    "entra": [
+     "Una entidad de la manufactura en México, con todas las señales sembradas, corrida por Prudencia, Justo y Remedios"
+    ],
+    "prueba": "La ronda 6 en México: 26 de 26 señales y 72 de 72 datos"
+   },
+   "en": {
+    "titulo": "Manufacturing",
+    "entra": [
+     "A manufacturing entity in Mexico, with every signal seeded, run by Prudencia, Justo and Remedios"
+    ],
+    "prueba": "Round 6 in Mexico: 26 of 26 signals and 72 of 72 data items"
+   }
+  },
+  {
+   "incremento": 8,
    "version": null,
    "estado": "siguiente",
    "industrias": [],

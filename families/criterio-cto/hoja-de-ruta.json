@@ -189,6 +189,35 @@
   },
   {
    "incremento": 6,
+   "version": "0.6.0",
+   "estado": "en curso",
+   "industrias": [],
+   "paises": [
+    {
+     "codigo": "MX",
+     "nombre": {
+      "es": "México",
+      "en": "Mexico"
+     }
+    }
+   ],
+   "es": {
+    "titulo": "Las telecomunicaciones",
+    "entra": [
+     "Una entidad de las telecomunicaciones en México, con todas las señales sembradas, corrida por Fausto y Domingo"
+    ],
+    "prueba": "La ronda 5 en México: 24 de 24 señales y 61 de 61 datos"
+   },
+   "en": {
+    "titulo": "Telecommunications",
+    "entra": [
+     "A telecommunications entity in Mexico, with every signal seeded, run by Fausto and Domingo"
+    ],
+    "prueba": "Round 5 in Mexico: 24 of 24 signals and 61 of 61 data items"
+   }
+  },
+  {
+   "incremento": 7,
    "version": null,
    "estado": "siguiente",
    "industrias": [],

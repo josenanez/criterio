@@ -1,0 +1,29 @@
+{
+  "n": 9,
+  "agente": "casandra",
+  "comando": "kri-check",
+  "argumento": "",
+  "inicio": "2026-11-30T20:32:39",
+  "estado": "success",
+  "error": false,
+  "segundos": 21,
+  "turnos": 7,
+  "tokens": 351729,
+  "tokens_salida": 2315,
+  "costo_usd": 0.1399556,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-riesgos/96512378-4-energia-del-maule-sintetica/corridas/2026-11-25-kri-check-1.md",
+      "estado-riesgos/96512378-4-energia-del-maule-sintetica/corridas/salida-kri-check.md",
+      "estado-riesgos/96512378-4-energia-del-maule-sintetica/eventos/2026-11/reporte-kri-check.md",
+      "estado-riesgos/96512378-4-energia-del-maule-sintetica/eventos/2026-11/resultados.json"
+    ],
+    "modificados": [
+      ".criterio/rastro-errores.log",
+      "estado-riesgos/96512378-4-energia-del-maule-sintetica/corridas.json"
+    ],
+    "borrados": []
+  }
+}

@@ -191,6 +191,35 @@
   },
   {
    "incremento": 6,
+   "version": "1.3.0",
+   "estado": "en curso",
+   "industrias": [],
+   "paises": [
+    {
+     "codigo": "PE",
+     "nombre": {
+      "es": "Perú",
+      "en": "Peru"
+     }
+    }
+   ],
+   "es": {
+    "titulo": "La manufactura",
+    "entra": [
+     "Una entidad de la manufactura en Perú, con todas las señales sembradas, corrida por Norma y Cándido"
+    ],
+    "prueba": "La ronda 7 en Perú: 22 de 22 señales y 305 de 305 datos"
+   },
+   "en": {
+    "titulo": "Manufacturing",
+    "entra": [
+     "A manufacturing entity in Peru, with every signal seeded, run by Norma and Cándido"
+    ],
+    "prueba": "Round 7 in Peru: 22 of 22 signals and 305 of 305 data items"
+   }
+  },
+  {
+   "incremento": 7,
    "version": null,
    "estado": "siguiente",
    "industrias": [],

@@ -2,7 +2,7 @@
 
 **el agente del gobierno y los controles de la familia CISO** · plugin `criterio-security`
 
-Corrida del 2026-11-30, sobre el commit `0b61e4b9`, con cambios en el árbol todavía sin confirmar. **2 puertas · 43 comprobaciones · todas en verde.**
+Corrida del 2026-11-30, sobre el commit `6e5085d7`, con cambios en el árbol todavía sin confirmar. **2 puertas · 43 comprobaciones · todas en verde.**
 
 > Este archivo lo escribe `python3 scripts/resultados.py` desde una corrida real. No se edita a mano: la corrida siguiente lo reemplaza.
 
@@ -10,8 +10,8 @@ Corrida del 2026-11-30, sobre el commit `0b61e4b9`, con cambios en el árbol tod
 
 | Puerta | Qué prueba | Comprob. | Tiempo | |
 |---|---|---:|---:|---|
-| `criterio-security/seguridad.py selftest` | El motor de Alexis, Guillermo y Amparo: la escala del CVSS, el catálogo KEV, lo que nunca se abre y una entidad mínima con todo mal | 29 | 140 ms | verde |
-| `criterio-ciso/evaluar.py` | Que Alexis levante cada señal sembrada en los controles, los accesos, los terceros y los riesgos, y ninguna en los controles | 14 | 179 ms | verde |
+| `criterio-security/seguridad.py selftest` | El motor de Alexis, Guillermo y Amparo: la escala del CVSS, el catálogo KEV, lo que nunca se abre y una entidad mínima con todo mal | 29 | 124 ms | verde |
+| `criterio-ciso/evaluar.py` | Que Alexis levante cada señal sembrada en los controles, los accesos, los terceros y los riesgos, y ninguna en los controles | 14 | 231 ms | verde |
 
 Una puerta sin comprobaciones no es una puerta vacía: **genera el material sintético** o verifica una estructura completa, y falla entera si algo no está.
 
@@ -84,7 +84,7 @@ El detalle del corpus —qué planta cada proyecto o producto, por qué, y cuál
 | `criterio-cro/generar.py` | El material CRO: banca, seguros y una cooperativa en Colombia, Perú y Brasil y dos controles, con su clave | — | verde |
 | `criterio-cmo/generar.py` | El material CMO: retail, banca y consumo masivo en Colombia, Perú y México y dos controles, con su clave | — | verde |
 | `criterio-cto/generar.py` | El material CTO: banca, retail y tecnología en Colombia, México y Chile y dos controles, con su clave | — | verde |
-| `scripts/familias.py` | Que el diseño de cada familia salga de sus fuentes y no se apoye en una por verificar | — | verde |
+| `scripts/familias.py` | Que el diseño de cada familia salga de sus fuentes y no se apoye en una por verificar | — | **0 EN ROJO** |
 | `scripts/resultados.py` | Que la página de resultados no deje una puerta sin dueño | 16 | verde |
 | `scripts/descargas.py selftest` | el historial de descargas conserva cada día que sale de la ventana de GitHub | 22 | verde |
 

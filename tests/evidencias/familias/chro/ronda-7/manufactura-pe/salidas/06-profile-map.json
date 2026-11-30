@@ -1,0 +1,27 @@
+{
+  "n": 6,
+  "agente": "norma",
+  "comando": "profile-map",
+  "argumento": "",
+  "inicio": "2026-11-30T20:09:36",
+  "estado": "success",
+  "error": false,
+  "segundos": 25,
+  "turnos": 7,
+  "tokens": 351702,
+  "tokens_salida": 2820,
+  "costo_usd": 0.146294,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-talento/20608765432-ensambladora-del-callao-sintetica/corridas/2026-11-16-profile-map-1.md",
+      "estado-talento/20608765432-ensambladora-del-callao-sintetica/corridas/salida-profile-map.md",
+      "estado-talento/20608765432-ensambladora-del-callao-sintetica/perfiles/2026-11/reporte-profile-map.md"
+    ],
+    "modificados": [
+      "estado-talento/20608765432-ensambladora-del-callao-sintetica/corridas.json"
+    ],
+    "borrados": []
+  }
+}

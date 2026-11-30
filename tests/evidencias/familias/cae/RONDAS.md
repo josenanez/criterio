@@ -20,6 +20,7 @@ Cada fila es una entidad del material corrida por los agentes con `tests/ronda_f
 | ronda-4 | [cooperativa-ec](ronda-4/cooperativa-ec/) | cooperativas · EC | justo, prudencia, remedios | 26 de 26 · 0 de más | 72 de 72 | 11.26 M |
 | ronda-5 | [banca-pa](ronda-5/banca-pa/) | banca · PA | justo, prudencia, remedios | 26 de 26 · 0 de más | 72 de 72 | 10.62 M |
 | ronda-5 | [seguros-cl](ronda-5/seguros-cl/) | seguros · CL | justo, prudencia, remedios | 26 de 26 · 0 de más | 72 de 72 | 11.00 M |
+| ronda-6 | [manufactura-mx](ronda-6/manufactura-mx/) | manufactura · MX | justo, prudencia, remedios | 26 de 26 · 0 de más | 72 de 72 | 11.40 M |
 
 ## Los defectos que encontraron
 

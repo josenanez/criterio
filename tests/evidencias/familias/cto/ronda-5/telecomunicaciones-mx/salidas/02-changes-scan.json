@@ -1,0 +1,28 @@
+{
+  "n": 2,
+  "agente": "fausto",
+  "comando": "changes-scan",
+  "argumento": "",
+  "inicio": "2026-11-30T20:18:12",
+  "estado": "success",
+  "error": false,
+  "segundos": 45,
+  "turnos": 13,
+  "tokens": 668243,
+  "tokens_salida": 4998,
+  "costo_usd": 0.4775186,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-tecnologia/tps150310ab7-telecomunicaciones-del-pacifico-sinteticas/cambios/2026-10/reporte-changes-scan.md",
+      "estado-tecnologia/tps150310ab7-telecomunicaciones-del-pacifico-sinteticas/corridas/2026-11-25-changes-scan-1.md",
+      "estado-tecnologia/tps150310ab7-telecomunicaciones-del-pacifico-sinteticas/corridas/salida-changes-scan.md",
+      "estado-tecnologia/tps150310ab7-telecomunicaciones-del-pacifico-sinteticas/indice.json"
+    ],
+    "modificados": [
+      "estado-tecnologia/tps150310ab7-telecomunicaciones-del-pacifico-sinteticas/corridas.json"
+    ],
+    "borrados": []
+  }
+}

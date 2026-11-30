@@ -1,0 +1,29 @@
+{
+  "n": 7,
+  "agente": "norma",
+  "comando": "roles-wake",
+  "argumento": "",
+  "inicio": "2026-11-30T20:10:01",
+  "estado": "success",
+  "error": false,
+  "segundos": 54,
+  "turnos": 14,
+  "tokens": 617299,
+  "tokens_salida": 6513,
+  "costo_usd": 0.48378620000000006,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-talento/20608765432-ensambladora-del-callao-sintetica/corridas/2026-11-16-roles-scan-2.md",
+      "estado-talento/20608765432-ensambladora-del-callao-sintetica/corridas/2026-11-16-roles-wake-1.md",
+      "estado-talento/20608765432-ensambladora-del-callao-sintetica/corridas/salida-roles-wake.md"
+    ],
+    "modificados": [
+      ".criterio/rastro-errores.log",
+      "estado-talento/20608765432-ensambladora-del-callao-sintetica/corridas.json",
+      "estado-talento/20608765432-ensambladora-del-callao-sintetica/corridas/salida-roles-scan.md"
+    ],
+    "borrados": []
+  }
+}

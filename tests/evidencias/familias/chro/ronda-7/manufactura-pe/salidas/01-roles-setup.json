@@ -1,0 +1,40 @@
+{
+  "n": 1,
+  "agente": "norma",
+  "comando": "roles-setup",
+  "argumento": "talento/20608765432-ensambladora-del-callao-sintetica",
+  "inicio": "2026-11-30T20:04:54",
+  "estado": "success",
+  "error": false,
+  "segundos": 107,
+  "turnos": 28,
+  "tokens": 1170507,
+  "tokens_salida": 12734,
+  "costo_usd": 0.8608334000000001,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      ".criterio/perfiles/20608765432/config.json",
+      ".criterio/rastro-errores.log",
+      ".criterio/terminos/aceptacion-criterio-roles-1.2.0-2026-11-16.md",
+      ".criterio/terminos/aceptacion-criterio-roles-1.2.0-2026-11-16.pdf",
+      ".criterio/terminos/aceptacion-criterio-roles-1.2.0-2026-11-16.sha256",
+      ".criterio/terminos/aceptaciones.json",
+      "estado-talento/20608765432-ensambladora-del-callao-sintetica/cache/10-perfiles/PM-01_operario-de-ensamble.docx.md",
+      "estado-talento/20608765432-ensambladora-del-callao-sintetica/cache/10-perfiles/PM-02_operario-de-linea.docx.md",
+      "estado-talento/20608765432-ensambladora-del-callao-sintetica/cache/10-perfiles/PM-03_supervisor-de-produccion.docx.md",
+      "estado-talento/20608765432-ensambladora-del-callao-sintetica/cache/10-perfiles/PM-04_auxiliar-de-bodega-de-planta.docx.md",
+      "estado-talento/20608765432-ensambladora-del-callao-sintetica/cache/manifest.json",
+      "estado-talento/20608765432-ensambladora-del-callao-sintetica/corridas.json",
+      "estado-talento/20608765432-ensambladora-del-callao-sintetica/corridas/2026-11-16-roles-setup-1.md",
+      "estado-talento/20608765432-ensambladora-del-callao-sintetica/corridas/salida-roles-setup.md",
+      "estado-talento/20608765432-ensambladora-del-callao-sintetica/perfiles/2026-11/ficha.json",
+      "estado-talento/20608765432-ensambladora-del-callao-sintetica/perfiles/2026-11/reporte-profile-check.md",
+      "estado-talento/20608765432-ensambladora-del-callao-sintetica/perfiles/2026-11/resultados.json",
+      "talento/20608765432-ensambladora-del-callao-sintetica/_CRITERIO_TALENTO.txt"
+    ],
+    "modificados": [],
+    "borrados": []
+  }
+}

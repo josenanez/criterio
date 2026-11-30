@@ -1,0 +1,50 @@
+{
+  "n": 8,
+  "agente": "justo",
+  "comando": "work-setup",
+  "argumento": "auditoria/MPB160512QR8-manufacturas-del-pacifico-sinteticas",
+  "inicio": "2026-11-30T20:39:39",
+  "estado": "success",
+  "error": false,
+  "segundos": 82,
+  "turnos": 22,
+  "tokens": 898966,
+  "tokens_salida": 10077,
+  "costo_usd": 0.7953748,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      ".criterio/terminos/aceptacion-criterio-audit-work-1.3.0-2026-11-24.md",
+      ".criterio/terminos/aceptacion-criterio-audit-work-1.3.0-2026-11-24.pdf",
+      ".criterio/terminos/aceptacion-criterio-audit-work-1.3.0-2026-11-24.sha256",
+      ".criterio/trabajos/MPB160512QR8/config.json",
+      "estado-auditoria/MPB160512QR8-manufacturas-del-pacifico-sinteticas/cache/20-trabajos/TR-01_inventarios-de-planta/PT-01.pdf.md",
+      "estado-auditoria/MPB160512QR8-manufacturas-del-pacifico-sinteticas/cache/20-trabajos/TR-01_inventarios-de-planta/PT-02.pdf.md",
+      "estado-auditoria/MPB160512QR8-manufacturas-del-pacifico-sinteticas/cache/20-trabajos/TR-01_inventarios-de-planta/PT-03.pdf.md",
+      "estado-auditoria/MPB160512QR8-manufacturas-del-pacifico-sinteticas/cache/20-trabajos/TR-01_inventarios-de-planta/aprobacion-del-programa.pdf.md",
+      "estado-auditoria/MPB160512QR8-manufacturas-del-pacifico-sinteticas/cache/20-trabajos/TR-01_inventarios-de-planta/indice_de_papeles.xlsx.md",
+      "estado-auditoria/MPB160512QR8-manufacturas-del-pacifico-sinteticas/cache/20-trabajos/TR-01_inventarios-de-planta/informe.pdf.md",
+      "estado-auditoria/MPB160512QR8-manufacturas-del-pacifico-sinteticas/cache/20-trabajos/TR-01_inventarios-de-planta/programa_de_trabajo.xlsx.md",
+      "estado-auditoria/MPB160512QR8-manufacturas-del-pacifico-sinteticas/cache/20-trabajos/TR-02_ciberseguridad/PT-01.pdf.md",
+      "estado-auditoria/MPB160512QR8-manufacturas-del-pacifico-sinteticas/cache/20-trabajos/TR-02_ciberseguridad/PT-02.pdf.md",
+      "estado-auditoria/MPB160512QR8-manufacturas-del-pacifico-sinteticas/cache/20-trabajos/TR-02_ciberseguridad/PT-03.pdf.md",
+      "estado-auditoria/MPB160512QR8-manufacturas-del-pacifico-sinteticas/cache/20-trabajos/TR-02_ciberseguridad/aprobacion-del-programa.pdf.md",
+      "estado-auditoria/MPB160512QR8-manufacturas-del-pacifico-sinteticas/cache/20-trabajos/TR-02_ciberseguridad/indice_de_papeles.xlsx.md",
+      "estado-auditoria/MPB160512QR8-manufacturas-del-pacifico-sinteticas/cache/20-trabajos/TR-02_ciberseguridad/informe.pdf.md",
+      "estado-auditoria/MPB160512QR8-manufacturas-del-pacifico-sinteticas/cache/20-trabajos/TR-02_ciberseguridad/programa_de_trabajo.xlsx.md",
+      "estado-auditoria/MPB160512QR8-manufacturas-del-pacifico-sinteticas/cache/20-trabajos/asignaciones.xlsx.md",
+      "estado-auditoria/MPB160512QR8-manufacturas-del-pacifico-sinteticas/corridas/2026-11-24-work-setup-1.md",
+      "estado-auditoria/MPB160512QR8-manufacturas-del-pacifico-sinteticas/corridas/salida-work-setup.md",
+      "estado-auditoria/MPB160512QR8-manufacturas-del-pacifico-sinteticas/trabajos/2026-11/ficha.json",
+      "estado-auditoria/MPB160512QR8-manufacturas-del-pacifico-sinteticas/trabajos/2026-11/reporte-finding-check.md",
+      "estado-auditoria/MPB160512QR8-manufacturas-del-pacifico-sinteticas/trabajos/2026-11/resultados.json"
+    ],
+    "modificados": [
+      ".criterio/terminos/aceptaciones.json",
+      "estado-auditoria/MPB160512QR8-manufacturas-del-pacifico-sinteticas/cache/manifest.json",
+      "estado-auditoria/MPB160512QR8-manufacturas-del-pacifico-sinteticas/corridas.json"
+    ],
+    "borrados": []
+  }
+}
