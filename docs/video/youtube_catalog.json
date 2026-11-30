@@ -2304,6 +2304,572 @@
      "en": "5 · Day to day, in your own words"
     }
    ]
+  },
+  "AG82Oja8jg8": {
+   "video": "cdo/presentacion",
+   "idioma": "es",
+   "localizaciones": [
+    "en"
+   ],
+   "es": {
+    "title": "Criterio CDO · Agentes de IA para los datos",
+    "description": "Criterio CDO es una familia de agentes de IA de código abierto (Apache 2.0) que trabaja en Claude Code: procesa los documentos del área y entrega cada señal con la cita del documento del que sale.\n\nQué hace, área por área:\n• El catálogo: cada conjunto con su dueño y su clasificación. Con exportación del catálogo en Excel o CSV.\n• Las políticas: las revisiones, los plazos de conservación y el glosario. Con DAMA-DMBOK, políticas en Word o PDF.\n• Las cifras: cada cifra del informe contra su fuente y su corte. Con BCBS 239, informes en PDF, Excel o Word.\n• La calidad: el linaje y las reglas contra su umbral. Con ISO/IEC 25012, linaje y reglas en Excel o CSV.\n\nLos agentes: Custodia, el gobierno de los datos · Ariadna, la calidad y el linaje de los datos. Y Rostrum, el portal que publica lo que escriben.\nDónde se probó: Colombia, Ecuador, Perú, Chile, México y Panamá.\nLas pruebas usan material sintético construido sobre información real de empresas, anonimizada antes de procesarse: ningún nombre, identificación, cifra ni dato personal que permita reconocer a una empresa o a una persona se conserva ni se publica. Lo que se publica de cada prueba son sus resultados, sin datos.\n\nLa familia, su evidencia y la calculadora: https://www.josenanez.com/es/agents/criterio-cdo\nEl análisis de las pruebas: https://www.josenanez.com/es/agents/criterio-cdo/analisis\nEn inglés: https://youtu.be/aFP75bq4fXY\nEl código: https://github.com/josenanez/criterio\n\nCapítulos\n0:00 Qué hace Criterio CDO, área por área\n0:17 Dónde se probó\n0:27 Los agentes y lo que preparan\n0:42 La evidencia de las pruebas\n0:56 Lo que encontró cada agente\n1:15 Cómo se instala\n\nLo ejecuta un modelo de lenguaje (LLM), que puede equivocarse: por eso ningún dato llega sin su fuente, y la decisión es de quien la firma.\n\n#Criterio #AgentesDeIA #ClaudeCode"
+   },
+   "en": {
+    "title": "Criterio CDO · AI agents for data",
+    "description": "On-screen text in Spanish.\nCriterio CDO is an open-source (Apache 2.0) family of AI agents that works in Claude Code: it processes the area's documents and delivers every signal with a citation to the document it comes from.\n\nWhat it does, area by area:\n• The catalog: each dataset with its owner and classification. With catalog export in Excel or CSV.\n• Policies: reviews, retention periods and the glossary. With DAMA-DMBOK, policies in Word or PDF.\n• Figures: each report figure against its source and cut-off. With BCBS 239, reports in PDF, Excel or Word.\n• Quality: the lineage and the rules against their threshold. With ISO/IEC 25012, lineage and rules in Excel or CSV.\n\nThe agents: Custodia, Data governance · Ariadna, Quality and lineage. And Rostrum, the portal that publishes what they write.\nWhere it was tested: Colombia, Ecuador, Peru, Chile, Mexico and Panama.\nTests use synthetic material built on real company information, anonymised before processing: no name, identifier, figure or personal data that could identify a company or a person is kept or published. What is published from each test is its results, without data.\n\nThe family, its evidence and the calculator: https://www.josenanez.com/agents/criterio-cdo\nThe analysis of the tests: https://www.josenanez.com/agents/criterio-cdo/analisis\nIn English: https://youtu.be/aFP75bq4fXY\nThe code: https://github.com/josenanez/criterio\n\nChapters\n0:00 What Criterio CDO does, area by area\n0:17 Where it was tested\n0:27 The agents and what they prepare\n0:42 The test evidence\n0:56 What each agent found\n1:15 How to install it\n\nIt is run by a language model (LLM), which can be wrong: that is why no data point arrives without its source, and the decision belongs to whoever signs it.\n\n#Criterio #AIAgents #ClaudeCode"
+   },
+   "tags": [
+    "Criterio",
+    "José Ñáñez",
+    "Jose Nanez",
+    "josenanez.com",
+    "agentes de IA",
+    "AI agents",
+    "Claude Code",
+    "código abierto",
+    "gobernanza de IA",
+    "AI governance",
+    "Criterio CDO",
+    "Chief Data Officer",
+    "Los datos",
+    "Data",
+    "El catálogo",
+    "Las políticas",
+    "Las cifras",
+    "La calidad",
+    "Custodia",
+    "Ariadna",
+    "DAMA-DMBOK",
+    "BCBS 239",
+    "ISO/IEC 25012"
+   ],
+   "chapters": [
+    {
+     "t": "0:00",
+     "es": "Qué hace Criterio CDO, área por área",
+     "en": "What Criterio CDO does, area by area"
+    },
+    {
+     "t": "0:17",
+     "es": "Dónde se probó",
+     "en": "Where it was tested"
+    },
+    {
+     "t": "0:27",
+     "es": "Los agentes y lo que preparan",
+     "en": "The agents and what they prepare"
+    },
+    {
+     "t": "0:42",
+     "es": "La evidencia de las pruebas",
+     "en": "The test evidence"
+    },
+    {
+     "t": "0:56",
+     "es": "Lo que encontró cada agente",
+     "en": "What each agent found"
+    },
+    {
+     "t": "1:15",
+     "es": "Cómo se instala",
+     "en": "How to install it"
+    }
+   ]
+  },
+  "aFP75bq4fXY": {
+   "video": "cdo/presentacion/en",
+   "idioma": "en",
+   "localizaciones": [
+    "es"
+   ],
+   "es": {
+    "title": "Criterio CDO · Agentes de IA para los datos",
+    "description": "Texto en pantalla en inglés.\nCriterio CDO es una familia de agentes de IA de código abierto (Apache 2.0) que trabaja en Claude Code: procesa los documentos del área y entrega cada señal con la cita del documento del que sale.\n\nQué hace, área por área:\n• El catálogo: cada conjunto con su dueño y su clasificación. Con exportación del catálogo en Excel o CSV.\n• Las políticas: las revisiones, los plazos de conservación y el glosario. Con DAMA-DMBOK, políticas en Word o PDF.\n• Las cifras: cada cifra del informe contra su fuente y su corte. Con BCBS 239, informes en PDF, Excel o Word.\n• La calidad: el linaje y las reglas contra su umbral. Con ISO/IEC 25012, linaje y reglas en Excel o CSV.\n\nLos agentes: Custodia, el gobierno de los datos · Ariadna, la calidad y el linaje de los datos. Y Rostrum, el portal que publica lo que escriben.\nDónde se probó: Colombia, Ecuador, Perú, Chile, México y Panamá.\nLas pruebas usan material sintético construido sobre información real de empresas, anonimizada antes de procesarse: ningún nombre, identificación, cifra ni dato personal que permita reconocer a una empresa o a una persona se conserva ni se publica. Lo que se publica de cada prueba son sus resultados, sin datos.\n\nLa familia, su evidencia y la calculadora: https://www.josenanez.com/es/agents/criterio-cdo\nEl análisis de las pruebas: https://www.josenanez.com/es/agents/criterio-cdo/analisis\nEn español: https://youtu.be/AG82Oja8jg8\nEl código: https://github.com/josenanez/criterio\n\nCapítulos\n0:00 Qué hace Criterio CDO, área por área\n0:17 Dónde se probó\n0:27 Los agentes y lo que preparan\n0:42 La evidencia de las pruebas\n0:56 Lo que encontró cada agente\n1:15 Cómo se instala\n\nLo ejecuta un modelo de lenguaje (LLM), que puede equivocarse: por eso ningún dato llega sin su fuente, y la decisión es de quien la firma.\n\n#Criterio #AgentesDeIA #ClaudeCode"
+   },
+   "en": {
+    "title": "Criterio CDO · AI agents for data",
+    "description": "Criterio CDO is an open-source (Apache 2.0) family of AI agents that works in Claude Code: it processes the area's documents and delivers every signal with a citation to the document it comes from.\n\nWhat it does, area by area:\n• The catalog: each dataset with its owner and classification. With catalog export in Excel or CSV.\n• Policies: reviews, retention periods and the glossary. With DAMA-DMBOK, policies in Word or PDF.\n• Figures: each report figure against its source and cut-off. With BCBS 239, reports in PDF, Excel or Word.\n• Quality: the lineage and the rules against their threshold. With ISO/IEC 25012, lineage and rules in Excel or CSV.\n\nThe agents: Custodia, Data governance · Ariadna, Quality and lineage. And Rostrum, the portal that publishes what they write.\nWhere it was tested: Colombia, Ecuador, Peru, Chile, Mexico and Panama.\nTests use synthetic material built on real company information, anonymised before processing: no name, identifier, figure or personal data that could identify a company or a person is kept or published. What is published from each test is its results, without data.\n\nThe family, its evidence and the calculator: https://www.josenanez.com/agents/criterio-cdo\nThe analysis of the tests: https://www.josenanez.com/agents/criterio-cdo/analisis\nIn Spanish: https://youtu.be/AG82Oja8jg8\nThe code: https://github.com/josenanez/criterio\n\nChapters\n0:00 What Criterio CDO does, area by area\n0:17 Where it was tested\n0:27 The agents and what they prepare\n0:42 The test evidence\n0:56 What each agent found\n1:15 How to install it\n\nIt is run by a language model (LLM), which can be wrong: that is why no data point arrives without its source, and the decision belongs to whoever signs it.\n\n#Criterio #AIAgents #ClaudeCode"
+   },
+   "tags": [
+    "Criterio",
+    "José Ñáñez",
+    "Jose Nanez",
+    "josenanez.com",
+    "agentes de IA",
+    "AI agents",
+    "Claude Code",
+    "código abierto",
+    "gobernanza de IA",
+    "AI governance",
+    "Criterio CDO",
+    "Chief Data Officer",
+    "Los datos",
+    "Data",
+    "El catálogo",
+    "Las políticas",
+    "Las cifras",
+    "La calidad",
+    "Custodia",
+    "Ariadna",
+    "DAMA-DMBOK",
+    "BCBS 239",
+    "ISO/IEC 25012"
+   ],
+   "chapters": [
+    {
+     "t": "0:00",
+     "es": "Qué hace Criterio CDO, área por área",
+     "en": "What Criterio CDO does, area by area"
+    },
+    {
+     "t": "0:17",
+     "es": "Dónde se probó",
+     "en": "Where it was tested"
+    },
+    {
+     "t": "0:27",
+     "es": "Los agentes y lo que preparan",
+     "en": "The agents and what they prepare"
+    },
+    {
+     "t": "0:42",
+     "es": "La evidencia de las pruebas",
+     "en": "The test evidence"
+    },
+    {
+     "t": "0:56",
+     "es": "Lo que encontró cada agente",
+     "en": "What each agent found"
+    },
+    {
+     "t": "1:15",
+     "es": "Cómo se instala",
+     "en": "How to install it"
+    }
+   ]
+  },
+  "O10XQtkmLwc": {
+   "video": "cro/presentacion",
+   "idioma": "es",
+   "localizaciones": [
+    "en"
+   ],
+   "es": {
+    "title": "Criterio CRO · Agentes de IA para los riesgos",
+    "description": "Criterio CRO es una familia de agentes de IA de código abierto (Apache 2.0) que trabaja en Claude Code: procesa los documentos del área y entrega cada señal con la cita del documento del que sale.\n\nQué hace, área por área:\n• Los límites: cada exposición contra su límite y su plan. Con límites y exposición en Excel o CSV.\n• El marco: la declaración de apetito y la revisión de la junta. Con ISO 31000, declaración y actas en Word o PDF.\n• Los indicadores: cada indicador clave contra su umbral y su acción. Con indicadores y valores en Excel o CSV.\n• Los eventos: cada evento de pérdida contra su registro y la matriz. Con base de eventos en Excel o CSV.\n\nLos agentes: Severo, el apetito por riesgo y sus límites · Casandra, los indicadores clave y los eventos de pérdida. Y Rostrum, el portal que publica lo que escriben.\nDónde se probó: Colombia, Ecuador, Perú, Chile, México, Brasil y Panamá.\nLas pruebas usan material sintético construido sobre información real de empresas, anonimizada antes de procesarse: ningún nombre, identificación, cifra ni dato personal que permita reconocer a una empresa o a una persona se conserva ni se publica. Lo que se publica de cada prueba son sus resultados, sin datos.\n\nLa familia, su evidencia y la calculadora: https://www.josenanez.com/es/agents/criterio-cro\nEl análisis de las pruebas: https://www.josenanez.com/es/agents/criterio-cro/analisis\nEn inglés: https://youtu.be/AVF_vdE893g\nEl código: https://github.com/josenanez/criterio\n\nCapítulos\n0:00 Qué hace Criterio CRO, área por área\n0:17 Dónde se probó\n0:27 Los agentes y lo que preparan\n0:42 La evidencia de las pruebas\n0:56 Lo que encontró cada agente\n1:15 Cómo se instala\n\nLo ejecuta un modelo de lenguaje (LLM), que puede equivocarse: por eso ningún dato llega sin su fuente, y la decisión es de quien la firma.\n\n#Criterio #AgentesDeIA #ClaudeCode"
+   },
+   "en": {
+    "title": "Criterio CRO · AI agents for risk",
+    "description": "On-screen text in Spanish.\nCriterio CRO is an open-source (Apache 2.0) family of AI agents that works in Claude Code: it processes the area's documents and delivers every signal with a citation to the document it comes from.\n\nWhat it does, area by area:\n• Limits: each exposure against its limit and plan. With limits and exposure in Excel or CSV.\n• The framework: the appetite statement and the board's review. With ISO 31000, statement and minutes in Word or PDF.\n• Indicators: each key indicator against its threshold and action. With indicators and values in Excel or CSV.\n• Events: each loss event against its record and the register. With event database in Excel or CSV.\n\nThe agents: Severo, Risk appetite · Casandra, Indicators and events. And Rostrum, the portal that publishes what they write.\nWhere it was tested: Colombia, Ecuador, Peru, Chile, Mexico, Brazil and Panama.\nTests use synthetic material built on real company information, anonymised before processing: no name, identifier, figure or personal data that could identify a company or a person is kept or published. What is published from each test is its results, without data.\n\nThe family, its evidence and the calculator: https://www.josenanez.com/agents/criterio-cro\nThe analysis of the tests: https://www.josenanez.com/agents/criterio-cro/analisis\nIn English: https://youtu.be/AVF_vdE893g\nThe code: https://github.com/josenanez/criterio\n\nChapters\n0:00 What Criterio CRO does, area by area\n0:17 Where it was tested\n0:27 The agents and what they prepare\n0:42 The test evidence\n0:56 What each agent found\n1:15 How to install it\n\nIt is run by a language model (LLM), which can be wrong: that is why no data point arrives without its source, and the decision belongs to whoever signs it.\n\n#Criterio #AIAgents #ClaudeCode"
+   },
+   "tags": [
+    "Criterio",
+    "José Ñáñez",
+    "Jose Nanez",
+    "josenanez.com",
+    "agentes de IA",
+    "AI agents",
+    "Claude Code",
+    "código abierto",
+    "gobernanza de IA",
+    "AI governance",
+    "Criterio CRO",
+    "Chief Risk Officer",
+    "Los riesgos",
+    "Risk",
+    "Los límites",
+    "El marco",
+    "Los indicadores",
+    "Los eventos",
+    "Severo",
+    "Casandra",
+    "ISO 31000"
+   ],
+   "chapters": [
+    {
+     "t": "0:00",
+     "es": "Qué hace Criterio CRO, área por área",
+     "en": "What Criterio CRO does, area by area"
+    },
+    {
+     "t": "0:17",
+     "es": "Dónde se probó",
+     "en": "Where it was tested"
+    },
+    {
+     "t": "0:27",
+     "es": "Los agentes y lo que preparan",
+     "en": "The agents and what they prepare"
+    },
+    {
+     "t": "0:42",
+     "es": "La evidencia de las pruebas",
+     "en": "The test evidence"
+    },
+    {
+     "t": "0:56",
+     "es": "Lo que encontró cada agente",
+     "en": "What each agent found"
+    },
+    {
+     "t": "1:15",
+     "es": "Cómo se instala",
+     "en": "How to install it"
+    }
+   ]
+  },
+  "AVF_vdE893g": {
+   "video": "cro/presentacion/en",
+   "idioma": "en",
+   "localizaciones": [
+    "es"
+   ],
+   "es": {
+    "title": "Criterio CRO · Agentes de IA para los riesgos",
+    "description": "Texto en pantalla en inglés.\nCriterio CRO es una familia de agentes de IA de código abierto (Apache 2.0) que trabaja en Claude Code: procesa los documentos del área y entrega cada señal con la cita del documento del que sale.\n\nQué hace, área por área:\n• Los límites: cada exposición contra su límite y su plan. Con límites y exposición en Excel o CSV.\n• El marco: la declaración de apetito y la revisión de la junta. Con ISO 31000, declaración y actas en Word o PDF.\n• Los indicadores: cada indicador clave contra su umbral y su acción. Con indicadores y valores en Excel o CSV.\n• Los eventos: cada evento de pérdida contra su registro y la matriz. Con base de eventos en Excel o CSV.\n\nLos agentes: Severo, el apetito por riesgo y sus límites · Casandra, los indicadores clave y los eventos de pérdida. Y Rostrum, el portal que publica lo que escriben.\nDónde se probó: Colombia, Ecuador, Perú, Chile, México, Brasil y Panamá.\nLas pruebas usan material sintético construido sobre información real de empresas, anonimizada antes de procesarse: ningún nombre, identificación, cifra ni dato personal que permita reconocer a una empresa o a una persona se conserva ni se publica. Lo que se publica de cada prueba son sus resultados, sin datos.\n\nLa familia, su evidencia y la calculadora: https://www.josenanez.com/es/agents/criterio-cro\nEl análisis de las pruebas: https://www.josenanez.com/es/agents/criterio-cro/analisis\nEn español: https://youtu.be/O10XQtkmLwc\nEl código: https://github.com/josenanez/criterio\n\nCapítulos\n0:00 Qué hace Criterio CRO, área por área\n0:17 Dónde se probó\n0:27 Los agentes y lo que preparan\n0:42 La evidencia de las pruebas\n0:56 Lo que encontró cada agente\n1:15 Cómo se instala\n\nLo ejecuta un modelo de lenguaje (LLM), que puede equivocarse: por eso ningún dato llega sin su fuente, y la decisión es de quien la firma.\n\n#Criterio #AgentesDeIA #ClaudeCode"
+   },
+   "en": {
+    "title": "Criterio CRO · AI agents for risk",
+    "description": "Criterio CRO is an open-source (Apache 2.0) family of AI agents that works in Claude Code: it processes the area's documents and delivers every signal with a citation to the document it comes from.\n\nWhat it does, area by area:\n• Limits: each exposure against its limit and plan. With limits and exposure in Excel or CSV.\n• The framework: the appetite statement and the board's review. With ISO 31000, statement and minutes in Word or PDF.\n• Indicators: each key indicator against its threshold and action. With indicators and values in Excel or CSV.\n• Events: each loss event against its record and the register. With event database in Excel or CSV.\n\nThe agents: Severo, Risk appetite · Casandra, Indicators and events. And Rostrum, the portal that publishes what they write.\nWhere it was tested: Colombia, Ecuador, Peru, Chile, Mexico, Brazil and Panama.\nTests use synthetic material built on real company information, anonymised before processing: no name, identifier, figure or personal data that could identify a company or a person is kept or published. What is published from each test is its results, without data.\n\nThe family, its evidence and the calculator: https://www.josenanez.com/agents/criterio-cro\nThe analysis of the tests: https://www.josenanez.com/agents/criterio-cro/analisis\nIn Spanish: https://youtu.be/O10XQtkmLwc\nThe code: https://github.com/josenanez/criterio\n\nChapters\n0:00 What Criterio CRO does, area by area\n0:17 Where it was tested\n0:27 The agents and what they prepare\n0:42 The test evidence\n0:56 What each agent found\n1:15 How to install it\n\nIt is run by a language model (LLM), which can be wrong: that is why no data point arrives without its source, and the decision belongs to whoever signs it.\n\n#Criterio #AIAgents #ClaudeCode"
+   },
+   "tags": [
+    "Criterio",
+    "José Ñáñez",
+    "Jose Nanez",
+    "josenanez.com",
+    "agentes de IA",
+    "AI agents",
+    "Claude Code",
+    "código abierto",
+    "gobernanza de IA",
+    "AI governance",
+    "Criterio CRO",
+    "Chief Risk Officer",
+    "Los riesgos",
+    "Risk",
+    "Los límites",
+    "El marco",
+    "Los indicadores",
+    "Los eventos",
+    "Severo",
+    "Casandra",
+    "ISO 31000"
+   ],
+   "chapters": [
+    {
+     "t": "0:00",
+     "es": "Qué hace Criterio CRO, área por área",
+     "en": "What Criterio CRO does, area by area"
+    },
+    {
+     "t": "0:17",
+     "es": "Dónde se probó",
+     "en": "Where it was tested"
+    },
+    {
+     "t": "0:27",
+     "es": "Los agentes y lo que preparan",
+     "en": "The agents and what they prepare"
+    },
+    {
+     "t": "0:42",
+     "es": "La evidencia de las pruebas",
+     "en": "The test evidence"
+    },
+    {
+     "t": "0:56",
+     "es": "Lo que encontró cada agente",
+     "en": "What each agent found"
+    },
+    {
+     "t": "1:15",
+     "es": "Cómo se instala",
+     "en": "How to install it"
+    }
+   ]
+  },
+  "Gh8plUMm0Xk": {
+   "video": "cmo/presentacion",
+   "idioma": "es",
+   "localizaciones": [
+    "en"
+   ],
+   "es": {
+    "title": "Criterio CMO · Agentes de IA para el mercadeo",
+    "description": "Criterio CMO es una familia de agentes de IA de código abierto (Apache 2.0) que trabaja en Claude Code: procesa los documentos del área y entrega cada señal con la cita del documento del que sale.\n\nQué hace, área por área:\n• Las afirmaciones: cada afirmación de una pieza contra su soporte. Con código ICC, piezas en PDF o Word.\n• Las promociones y las bases: cada promoción con sus condiciones; cada base con su autorización. Con bases en PDF; registro en Excel.\n• La pauta: cada campaña contra su presupuesto y su factura. Con plan y facturas en Excel o CSV.\n• Los resultados: cada resultado del informe contra la plataforma. Con MRC, exportaciones en Excel o CSV.\n\nLos agentes: Lucía, lo que se anuncia y su soporte · Próspero, lo que se invierte en las campañas. Y Rostrum, el portal que publica lo que escriben.\nDónde se probó: Colombia, Ecuador, Perú, Chile, México, Brasil y Panamá.\nLas pruebas usan material sintético construido sobre información real de empresas, anonimizada antes de procesarse: ningún nombre, identificación, cifra ni dato personal que permita reconocer a una empresa o a una persona se conserva ni se publica. Lo que se publica de cada prueba son sus resultados, sin datos.\n\nLa familia, su evidencia y la calculadora: https://www.josenanez.com/es/agents/criterio-cmo\nEl análisis de las pruebas: https://www.josenanez.com/es/agents/criterio-cmo/analisis\nEn inglés: https://youtu.be/iiYcYrpBBEk\nEl código: https://github.com/josenanez/criterio\n\nCapítulos\n0:00 Qué hace Criterio CMO, área por área\n0:17 Dónde se probó\n0:27 Los agentes y lo que preparan\n0:42 La evidencia de las pruebas\n0:56 Lo que encontró cada agente\n1:15 Cómo se instala\n\nLo ejecuta un modelo de lenguaje (LLM), que puede equivocarse: por eso ningún dato llega sin su fuente, y la decisión es de quien la firma.\n\n#Criterio #AgentesDeIA #ClaudeCode"
+   },
+   "en": {
+    "title": "Criterio CMO · AI agents for marketing",
+    "description": "On-screen text in Spanish.\nCriterio CMO is an open-source (Apache 2.0) family of AI agents that works in Claude Code: it processes the area's documents and delivers every signal with a citation to the document it comes from.\n\nWhat it does, area by area:\n• Claims: each claim in a piece against its substantiation. With ICC Code, pieces in PDF or Word.\n• Promotions and bases: each promotion with its terms; each base with its consent. With terms in PDF; register in Excel.\n• Media: each campaign against its budget and its invoice. With plan and invoices in Excel or CSV.\n• Results: each report result against the platform. With MRC, exports in Excel or CSV.\n\nThe agents: Lucía, What is advertised · Próspero, What is invested. And Rostrum, the portal that publishes what they write.\nWhere it was tested: Colombia, Ecuador, Peru, Chile, Mexico, Brazil and Panama.\nTests use synthetic material built on real company information, anonymised before processing: no name, identifier, figure or personal data that could identify a company or a person is kept or published. What is published from each test is its results, without data.\n\nThe family, its evidence and the calculator: https://www.josenanez.com/agents/criterio-cmo\nThe analysis of the tests: https://www.josenanez.com/agents/criterio-cmo/analisis\nIn English: https://youtu.be/iiYcYrpBBEk\nThe code: https://github.com/josenanez/criterio\n\nChapters\n0:00 What Criterio CMO does, area by area\n0:17 Where it was tested\n0:27 The agents and what they prepare\n0:42 The test evidence\n0:56 What each agent found\n1:15 How to install it\n\nIt is run by a language model (LLM), which can be wrong: that is why no data point arrives without its source, and the decision belongs to whoever signs it.\n\n#Criterio #AIAgents #ClaudeCode"
+   },
+   "tags": [
+    "Criterio",
+    "José Ñáñez",
+    "Jose Nanez",
+    "josenanez.com",
+    "agentes de IA",
+    "AI agents",
+    "Claude Code",
+    "código abierto",
+    "gobernanza de IA",
+    "AI governance",
+    "Criterio CMO",
+    "Chief Marketing Officer",
+    "El mercadeo",
+    "Marketing",
+    "Las afirmaciones",
+    "Las promociones y las bases",
+    "La pauta",
+    "Los resultados",
+    "Lucía",
+    "Próspero",
+    "MRC"
+   ],
+   "chapters": [
+    {
+     "t": "0:00",
+     "es": "Qué hace Criterio CMO, área por área",
+     "en": "What Criterio CMO does, area by area"
+    },
+    {
+     "t": "0:17",
+     "es": "Dónde se probó",
+     "en": "Where it was tested"
+    },
+    {
+     "t": "0:27",
+     "es": "Los agentes y lo que preparan",
+     "en": "The agents and what they prepare"
+    },
+    {
+     "t": "0:42",
+     "es": "La evidencia de las pruebas",
+     "en": "The test evidence"
+    },
+    {
+     "t": "0:56",
+     "es": "Lo que encontró cada agente",
+     "en": "What each agent found"
+    },
+    {
+     "t": "1:15",
+     "es": "Cómo se instala",
+     "en": "How to install it"
+    }
+   ]
+  },
+  "iiYcYrpBBEk": {
+   "video": "cmo/presentacion/en",
+   "idioma": "en",
+   "localizaciones": [
+    "es"
+   ],
+   "es": {
+    "title": "Criterio CMO · Agentes de IA para el mercadeo",
+    "description": "Texto en pantalla en inglés.\nCriterio CMO es una familia de agentes de IA de código abierto (Apache 2.0) que trabaja en Claude Code: procesa los documentos del área y entrega cada señal con la cita del documento del que sale.\n\nQué hace, área por área:\n• Las afirmaciones: cada afirmación de una pieza contra su soporte. Con código ICC, piezas en PDF o Word.\n• Las promociones y las bases: cada promoción con sus condiciones; cada base con su autorización. Con bases en PDF; registro en Excel.\n• La pauta: cada campaña contra su presupuesto y su factura. Con plan y facturas en Excel o CSV.\n• Los resultados: cada resultado del informe contra la plataforma. Con MRC, exportaciones en Excel o CSV.\n\nLos agentes: Lucía, lo que se anuncia y su soporte · Próspero, lo que se invierte en las campañas. Y Rostrum, el portal que publica lo que escriben.\nDónde se probó: Colombia, Ecuador, Perú, Chile, México, Brasil y Panamá.\nLas pruebas usan material sintético construido sobre información real de empresas, anonimizada antes de procesarse: ningún nombre, identificación, cifra ni dato personal que permita reconocer a una empresa o a una persona se conserva ni se publica. Lo que se publica de cada prueba son sus resultados, sin datos.\n\nLa familia, su evidencia y la calculadora: https://www.josenanez.com/es/agents/criterio-cmo\nEl análisis de las pruebas: https://www.josenanez.com/es/agents/criterio-cmo/analisis\nEn español: https://youtu.be/Gh8plUMm0Xk\nEl código: https://github.com/josenanez/criterio\n\nCapítulos\n0:00 Qué hace Criterio CMO, área por área\n0:17 Dónde se probó\n0:27 Los agentes y lo que preparan\n0:42 La evidencia de las pruebas\n0:56 Lo que encontró cada agente\n1:15 Cómo se instala\n\nLo ejecuta un modelo de lenguaje (LLM), que puede equivocarse: por eso ningún dato llega sin su fuente, y la decisión es de quien la firma.\n\n#Criterio #AgentesDeIA #ClaudeCode"
+   },
+   "en": {
+    "title": "Criterio CMO · AI agents for marketing",
+    "description": "Criterio CMO is an open-source (Apache 2.0) family of AI agents that works in Claude Code: it processes the area's documents and delivers every signal with a citation to the document it comes from.\n\nWhat it does, area by area:\n• Claims: each claim in a piece against its substantiation. With ICC Code, pieces in PDF or Word.\n• Promotions and bases: each promotion with its terms; each base with its consent. With terms in PDF; register in Excel.\n• Media: each campaign against its budget and its invoice. With plan and invoices in Excel or CSV.\n• Results: each report result against the platform. With MRC, exports in Excel or CSV.\n\nThe agents: Lucía, What is advertised · Próspero, What is invested. And Rostrum, the portal that publishes what they write.\nWhere it was tested: Colombia, Ecuador, Peru, Chile, Mexico, Brazil and Panama.\nTests use synthetic material built on real company information, anonymised before processing: no name, identifier, figure or personal data that could identify a company or a person is kept or published. What is published from each test is its results, without data.\n\nThe family, its evidence and the calculator: https://www.josenanez.com/agents/criterio-cmo\nThe analysis of the tests: https://www.josenanez.com/agents/criterio-cmo/analisis\nIn Spanish: https://youtu.be/Gh8plUMm0Xk\nThe code: https://github.com/josenanez/criterio\n\nChapters\n0:00 What Criterio CMO does, area by area\n0:17 Where it was tested\n0:27 The agents and what they prepare\n0:42 The test evidence\n0:56 What each agent found\n1:15 How to install it\n\nIt is run by a language model (LLM), which can be wrong: that is why no data point arrives without its source, and the decision belongs to whoever signs it.\n\n#Criterio #AIAgents #ClaudeCode"
+   },
+   "tags": [
+    "Criterio",
+    "José Ñáñez",
+    "Jose Nanez",
+    "josenanez.com",
+    "agentes de IA",
+    "AI agents",
+    "Claude Code",
+    "código abierto",
+    "gobernanza de IA",
+    "AI governance",
+    "Criterio CMO",
+    "Chief Marketing Officer",
+    "El mercadeo",
+    "Marketing",
+    "Las afirmaciones",
+    "Las promociones y las bases",
+    "La pauta",
+    "Los resultados",
+    "Lucía",
+    "Próspero",
+    "MRC"
+   ],
+   "chapters": [
+    {
+     "t": "0:00",
+     "es": "Qué hace Criterio CMO, área por área",
+     "en": "What Criterio CMO does, area by area"
+    },
+    {
+     "t": "0:17",
+     "es": "Dónde se probó",
+     "en": "Where it was tested"
+    },
+    {
+     "t": "0:27",
+     "es": "Los agentes y lo que preparan",
+     "en": "The agents and what they prepare"
+    },
+    {
+     "t": "0:42",
+     "es": "La evidencia de las pruebas",
+     "en": "The test evidence"
+    },
+    {
+     "t": "0:56",
+     "es": "Lo que encontró cada agente",
+     "en": "What each agent found"
+    },
+    {
+     "t": "1:15",
+     "es": "Cómo se instala",
+     "en": "How to install it"
+    }
+   ]
+  },
+  "Ic4dgn9Ij3A": {
+   "video": "cto/presentacion",
+   "idioma": "es",
+   "localizaciones": [
+    "en"
+   ],
+   "es": {
+    "title": "Criterio CTO · Agentes de IA para la tecnología",
+    "description": "Criterio CTO es una familia de agentes de IA de código abierto (Apache 2.0) que trabaja en Claude Code: procesa los documentos del área y entrega cada señal con la cita del documento del que sale.\n\nQué hace, área por área:\n• Los cambios: cada cambio en producción con su aprobación y su revisión. Con ServiceNow o Jira, exportados en Excel o CSV.\n• El servicio: cada incidente mayor con su causa; cada servicio contra su nivel. Con ISO/IEC 20000, incidentes y disponibilidad en Excel.\n• Los activos: cada activo con su dueño, su soporte y su licencia. Con ISO/IEC 19770, inventario y licencias en Excel.\n• Los proveedores y la nube: cada proveedor contra su nivel; la nube contra su presupuesto. Con contratos en PDF; facturas en Excel o CSV.\n\nLos agentes: Fausto, los cambios en producción y el nivel de servicio · Domingo, los activos, las licencias, los proveedores y la nube. Y Rostrum, el portal que publica lo que escriben.\nDónde se probó: Colombia, Ecuador, Perú, Chile, México, Brasil y Panamá.\nLas pruebas usan material sintético construido sobre información real de empresas, anonimizada antes de procesarse: ningún nombre, identificación, cifra ni dato personal que permita reconocer a una empresa o a una persona se conserva ni se publica. Lo que se publica de cada prueba son sus resultados, sin datos.\n\nLa familia, su evidencia y la calculadora: https://www.josenanez.com/es/agents/criterio-cto\nEl análisis de las pruebas: https://www.josenanez.com/es/agents/criterio-cto/analisis\nEn inglés: https://youtu.be/zNPyqxoTZA4\nEl código: https://github.com/josenanez/criterio\n\nCapítulos\n0:00 Qué hace Criterio CTO, área por área\n0:17 Dónde se probó\n0:27 Los agentes y lo que preparan\n0:42 La evidencia de las pruebas\n0:56 Lo que encontró cada agente\n1:15 Cómo se instala\n\nLo ejecuta un modelo de lenguaje (LLM), que puede equivocarse: por eso ningún dato llega sin su fuente, y la decisión es de quien la firma.\n\n#Criterio #AgentesDeIA #ClaudeCode"
+   },
+   "en": {
+    "title": "Criterio CTO · AI agents for technology",
+    "description": "On-screen text in Spanish.\nCriterio CTO is an open-source (Apache 2.0) family of AI agents that works in Claude Code: it processes the area's documents and delivers every signal with a citation to the document it comes from.\n\nWhat it does, area by area:\n• Changes: each production change with its approval and review. With ServiceNow or Jira, exported in Excel or CSV.\n• Service: each major incident with its cause; each service against its level. With ISO/IEC 20000, incidents and availability in Excel.\n• Assets: each asset with its owner, support and licence. With ISO/IEC 19770, inventory and licences in Excel.\n• Vendors and cloud: each vendor against its level; the cloud against its budget. With contracts in PDF; invoices in Excel or CSV.\n\nThe agents: Fausto, Changes and service · Domingo, Assets and vendors. And Rostrum, the portal that publishes what they write.\nWhere it was tested: Colombia, Ecuador, Peru, Chile, Mexico, Brazil and Panama.\nTests use synthetic material built on real company information, anonymised before processing: no name, identifier, figure or personal data that could identify a company or a person is kept or published. What is published from each test is its results, without data.\n\nThe family, its evidence and the calculator: https://www.josenanez.com/agents/criterio-cto\nThe analysis of the tests: https://www.josenanez.com/agents/criterio-cto/analisis\nIn English: https://youtu.be/zNPyqxoTZA4\nThe code: https://github.com/josenanez/criterio\n\nChapters\n0:00 What Criterio CTO does, area by area\n0:17 Where it was tested\n0:27 The agents and what they prepare\n0:42 The test evidence\n0:56 What each agent found\n1:15 How to install it\n\nIt is run by a language model (LLM), which can be wrong: that is why no data point arrives without its source, and the decision belongs to whoever signs it.\n\n#Criterio #AIAgents #ClaudeCode"
+   },
+   "tags": [
+    "Criterio",
+    "José Ñáñez",
+    "Jose Nanez",
+    "josenanez.com",
+    "agentes de IA",
+    "AI agents",
+    "Claude Code",
+    "código abierto",
+    "gobernanza de IA",
+    "AI governance",
+    "Criterio CTO",
+    "Chief Technology Officer",
+    "La tecnología",
+    "Technology",
+    "Los cambios",
+    "El servicio",
+    "Los activos",
+    "Los proveedores y la nube",
+    "Fausto",
+    "Domingo",
+    "ISO/IEC 20000",
+    "ISO/IEC 19770"
+   ],
+   "chapters": [
+    {
+     "t": "0:00",
+     "es": "Qué hace Criterio CTO, área por área",
+     "en": "What Criterio CTO does, area by area"
+    },
+    {
+     "t": "0:17",
+     "es": "Dónde se probó",
+     "en": "Where it was tested"
+    },
+    {
+     "t": "0:27",
+     "es": "Los agentes y lo que preparan",
+     "en": "The agents and what they prepare"
+    },
+    {
+     "t": "0:42",
+     "es": "La evidencia de las pruebas",
+     "en": "The test evidence"
+    },
+    {
+     "t": "0:56",
+     "es": "Lo que encontró cada agente",
+     "en": "What each agent found"
+    },
+    {
+     "t": "1:15",
+     "es": "Cómo se instala",
+     "en": "How to install it"
+    }
+   ]
+  },
+  "zNPyqxoTZA4": {
+   "video": "cto/presentacion/en",
+   "idioma": "en",
+   "localizaciones": [
+    "es"
+   ],
+   "es": {
+    "title": "Criterio CTO · Agentes de IA para la tecnología",
+    "description": "Texto en pantalla en inglés.\nCriterio CTO es una familia de agentes de IA de código abierto (Apache 2.0) que trabaja en Claude Code: procesa los documentos del área y entrega cada señal con la cita del documento del que sale.\n\nQué hace, área por área:\n• Los cambios: cada cambio en producción con su aprobación y su revisión. Con ServiceNow o Jira, exportados en Excel o CSV.\n• El servicio: cada incidente mayor con su causa; cada servicio contra su nivel. Con ISO/IEC 20000, incidentes y disponibilidad en Excel.\n• Los activos: cada activo con su dueño, su soporte y su licencia. Con ISO/IEC 19770, inventario y licencias en Excel.\n• Los proveedores y la nube: cada proveedor contra su nivel; la nube contra su presupuesto. Con contratos en PDF; facturas en Excel o CSV.\n\nLos agentes: Fausto, los cambios en producción y el nivel de servicio · Domingo, los activos, las licencias, los proveedores y la nube. Y Rostrum, el portal que publica lo que escriben.\nDónde se probó: Colombia, Ecuador, Perú, Chile, México, Brasil y Panamá.\nLas pruebas usan material sintético construido sobre información real de empresas, anonimizada antes de procesarse: ningún nombre, identificación, cifra ni dato personal que permita reconocer a una empresa o a una persona se conserva ni se publica. Lo que se publica de cada prueba son sus resultados, sin datos.\n\nLa familia, su evidencia y la calculadora: https://www.josenanez.com/es/agents/criterio-cto\nEl análisis de las pruebas: https://www.josenanez.com/es/agents/criterio-cto/analisis\nEn español: https://youtu.be/Ic4dgn9Ij3A\nEl código: https://github.com/josenanez/criterio\n\nCapítulos\n0:00 Qué hace Criterio CTO, área por área\n0:17 Dónde se probó\n0:27 Los agentes y lo que preparan\n0:42 La evidencia de las pruebas\n0:56 Lo que encontró cada agente\n1:15 Cómo se instala\n\nLo ejecuta un modelo de lenguaje (LLM), que puede equivocarse: por eso ningún dato llega sin su fuente, y la decisión es de quien la firma.\n\n#Criterio #AgentesDeIA #ClaudeCode"
+   },
+   "en": {
+    "title": "Criterio CTO · AI agents for technology",
+    "description": "Criterio CTO is an open-source (Apache 2.0) family of AI agents that works in Claude Code: it processes the area's documents and delivers every signal with a citation to the document it comes from.\n\nWhat it does, area by area:\n• Changes: each production change with its approval and review. With ServiceNow or Jira, exported in Excel or CSV.\n• Service: each major incident with its cause; each service against its level. With ISO/IEC 20000, incidents and availability in Excel.\n• Assets: each asset with its owner, support and licence. With ISO/IEC 19770, inventory and licences in Excel.\n• Vendors and cloud: each vendor against its level; the cloud against its budget. With contracts in PDF; invoices in Excel or CSV.\n\nThe agents: Fausto, Changes and service · Domingo, Assets and vendors. And Rostrum, the portal that publishes what they write.\nWhere it was tested: Colombia, Ecuador, Peru, Chile, Mexico, Brazil and Panama.\nTests use synthetic material built on real company information, anonymised before processing: no name, identifier, figure or personal data that could identify a company or a person is kept or published. What is published from each test is its results, without data.\n\nThe family, its evidence and the calculator: https://www.josenanez.com/agents/criterio-cto\nThe analysis of the tests: https://www.josenanez.com/agents/criterio-cto/analisis\nIn Spanish: https://youtu.be/Ic4dgn9Ij3A\nThe code: https://github.com/josenanez/criterio\n\nChapters\n0:00 What Criterio CTO does, area by area\n0:17 Where it was tested\n0:27 The agents and what they prepare\n0:42 The test evidence\n0:56 What each agent found\n1:15 How to install it\n\nIt is run by a language model (LLM), which can be wrong: that is why no data point arrives without its source, and the decision belongs to whoever signs it.\n\n#Criterio #AIAgents #ClaudeCode"
+   },
+   "tags": [
+    "Criterio",
+    "José Ñáñez",
+    "Jose Nanez",
+    "josenanez.com",
+    "agentes de IA",
+    "AI agents",
+    "Claude Code",
+    "código abierto",
+    "gobernanza de IA",
+    "AI governance",
+    "Criterio CTO",
+    "Chief Technology Officer",
+    "La tecnología",
+    "Technology",
+    "Los cambios",
+    "El servicio",
+    "Los activos",
+    "Los proveedores y la nube",
+    "Fausto",
+    "Domingo",
+    "ISO/IEC 20000",
+    "ISO/IEC 19770"
+   ],
+   "chapters": [
+    {
+     "t": "0:00",
+     "es": "Qué hace Criterio CTO, área por área",
+     "en": "What Criterio CTO does, area by area"
+    },
+    {
+     "t": "0:17",
+     "es": "Dónde se probó",
+     "en": "Where it was tested"
+    },
+    {
+     "t": "0:27",
+     "es": "Los agentes y lo que preparan",
+     "en": "The agents and what they prepare"
+    },
+    {
+     "t": "0:42",
+     "es": "La evidencia de las pruebas",
+     "en": "The test evidence"
+    },
+    {
+     "t": "0:56",
+     "es": "Lo que encontró cada agente",
+     "en": "What each agent found"
+    },
+    {
+     "t": "1:15",
+     "es": "Cómo se instala",
+     "en": "How to install it"
+    }
+   ]
   }
  },
  "listas": {
@@ -2325,7 +2891,11 @@
     "63hkeQWxHLE",
     "C9tPSPVgc9g",
     "RNCWsMdySdA",
-    "egEWVPu7djM"
+    "egEWVPu7djM",
+    "AG82Oja8jg8",
+    "O10XQtkmLwc",
+    "Gh8plUMm0Xk",
+    "Ic4dgn9Ij3A"
    ]
   },
   "en": {
@@ -2346,7 +2916,11 @@
     "61CNrCWOG1Q",
     "Ohlwj9HtHh0",
     "7XSjPZNd_Hw",
-    "OPp0l0bFRUw"
+    "OPp0l0bFRUw",
+    "aFP75bq4fXY",
+    "AVF_vdE893g",
+    "iiYcYrpBBEk",
+    "zNPyqxoTZA4"
    ]
   }
  }

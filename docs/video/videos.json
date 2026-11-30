@@ -206,6 +206,62 @@
      "duracion": 181.4
     }
    }
+  },
+  "cdo": {
+   "presentacion": {
+    "id": "AG82Oja8jg8",
+    "titulo": "Criterio CDO · Agentes de IA para los datos",
+    "transcripcion": "criterio-cdo-youtube-es.txt",
+    "duracion": 86.4,
+    "en": {
+     "id": "aFP75bq4fXY",
+     "titulo": "Criterio CDO · AI agents for data",
+     "transcripcion": "criterio-cdo-youtube-en.txt",
+     "duracion": 86.4
+    }
+   }
+  },
+  "cro": {
+   "presentacion": {
+    "id": "O10XQtkmLwc",
+    "titulo": "Criterio CRO · Agentes de IA para los riesgos",
+    "transcripcion": "criterio-cro-youtube-es.txt",
+    "duracion": 86.4,
+    "en": {
+     "id": "AVF_vdE893g",
+     "titulo": "Criterio CRO · AI agents for risk",
+     "transcripcion": "criterio-cro-youtube-en.txt",
+     "duracion": 86.4
+    }
+   }
+  },
+  "cmo": {
+   "presentacion": {
+    "id": "Gh8plUMm0Xk",
+    "titulo": "Criterio CMO · Agentes de IA para el mercadeo",
+    "transcripcion": "criterio-cmo-youtube-es.txt",
+    "duracion": 86.4,
+    "en": {
+     "id": "iiYcYrpBBEk",
+     "titulo": "Criterio CMO · AI agents for marketing",
+     "transcripcion": "criterio-cmo-youtube-en.txt",
+     "duracion": 86.4
+    }
+   }
+  },
+  "cto": {
+   "presentacion": {
+    "id": "Ic4dgn9Ij3A",
+    "titulo": "Criterio CTO · Agentes de IA para la tecnología",
+    "transcripcion": "criterio-cto-youtube-es.txt",
+    "duracion": 86.4,
+    "en": {
+     "id": "zNPyqxoTZA4",
+     "titulo": "Criterio CTO · AI agents for technology",
+     "transcripcion": "criterio-cto-youtube-en.txt",
+     "duracion": 86.4
+    }
+   }
   }
  },
  "listas": {
