@@ -6,9 +6,9 @@ Not edited by hand: every figure comes from the evidence and the analysis is reg
 
 ## At a glance
 
-The most recent round, round 5, partial, on 1 of the material's 17 entities: 23 of 23 seeded signals found (95% margin: 85.6–100%) and 0 extra; 5 of 5 data items extracted right (100%, 95% margin: 56.5–100%); and 0 of 0 control entities with no signal at all.
+The most recent round, round 5, partial, on 1 of the material's 17 entities: 23 of 23 seeded signals found (95% margin: 85.6–100%) and 0 extra; 123 of 123 data items extracted right (100%, 95% margin: 96.9–100%); and 0 of 0 control entities with no signal at all.
 
-Across rounds 1–5, 289 of 297 signals found, 3 extra and 115 of 115 data items right. The rounds repeat the same material: they are not independent samples, and the margin is computed over each round's cases.
+Across rounds 1–5, 289 of 297 signals found, 3 extra and 366 of 366 data items right. The rounds repeat the same material: they are not independent samples, and the margin is computed over each round's cases.
 
 ## What was tested and how
 
@@ -23,7 +23,7 @@ Coverage: of the seeded signals, how many were found. Precision: of those raised
 | Control entities |  |
 | Entity runs | 23 |
 | Seeded signals | 297 |
-| Data items graded | 115 |
+| Data items graded | 366 |
 
 ## Cumulative results · rounds 1–5
 
@@ -31,7 +31,7 @@ Coverage: of the seeded signals, how many were found. Precision: of those raised
 |---|---|---|---|
 | Signals · coverage | 289 of 297 | 97.3% | 94.7–98.7% |
 | Signals · precision | 289 of 292 | 99% | 97–99.7% |
-| Extraction · data right | 115 of 115 | 100% | 96.7–100% |
+| Extraction · data right | 366 of 366 | 100% | 98.9–100% |
 | Control · with no signal | 6 of 8 | 75% | 40.9–92.9% |
 
 ## Round by round
@@ -54,14 +54,14 @@ A round that does not run every entity is partial: the first, small one, before 
 |---|---|---|---|
 | Signals · coverage | 23 of 23 | 100% | 85.6–100% |
 | Signals · precision | 23 of 23 | 100% | 85.6–100% |
-| Extraction · data right | 5 of 5 | 100% | 56.5–100% |
+| Extraction · data right | 123 of 123 | 100% | 96.9–100% |
 | Control · with no signal | 0 of 0 | — | — |
 
 ## By industry and country · round 5
 
 | Material | Agents | Signals | Extra | Extraction | Tokens |
 |---|---|---|---|---|---|
-| Technology · Brazil | Augusto, Valeria | 23 of 23 | 0 | 5 of 5 | 6.2 M |
+| Technology · Brazil | Augusto, Valeria | 23 of 23 | 0 | 123 of 123 | 6.2 M |
 
 ## What failed, one by one · rounds 1–5
 

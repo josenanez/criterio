@@ -6,9 +6,9 @@ No se edita a mano: cada cifra sale de la evidencia y el análisis se regenera c
 
 ## En una mirada
 
-La ronda más reciente, la 6, parcial, sobre 1 de las 13 entidades del material: 25 de 25 señales sembradas encontradas (margen del 95 %: 86,6–100 %) y 0 de más; 8 de 8 datos extraídos bien (100 %, margen del 95 %: 67,5–100 %); y 0 de 0 entidades de control sin ninguna señal.
+La ronda más reciente, la 6, parcial, sobre 1 de las 13 entidades del material: 25 de 25 señales sembradas encontradas (margen del 95 %: 86,6–100 %) y 0 de más; 141 de 141 datos extraídos bien (100 %, margen del 95 %: 97,3–100 %); y 0 de 0 entidades de control sin ninguna señal.
 
-Sumando las rondas 1–6, 249 de 249 señales encontradas, 0 de más y 112 de 112 datos bien. Las rondas repiten el mismo material: no son muestras independientes, y el margen se calcula sobre los casos de cada una.
+Sumando las rondas 1–6, 249 de 249 señales encontradas, 0 de más y 378 de 378 datos bien. Las rondas repiten el mismo material: no son muestras independientes, y el margen se calcula sobre los casos de cada una.
 
 ## Qué se probó y cómo
 
@@ -23,7 +23,7 @@ Cobertura: de las señales sembradas, cuántas encontró. Precisión: de las que
 | Entidades de control |  |
 | Corridas de una entidad | 14 |
 | Señales sembradas | 249 |
-| Datos calificados | 112 |
+| Datos calificados | 378 |
 
 ## Resultados acumulados · rondas 1–6
 
@@ -31,7 +31,7 @@ Cobertura: de las señales sembradas, cuántas encontró. Precisión: de las que
 |---|---|---|---|
 | Señales · cobertura | 249 de 249 | 100 % | 98,4–100 % |
 | Señales · precisión | 249 de 249 | 100 % | 98,4–100 % |
-| Extracción · datos correctos | 112 de 112 | 100 % | 96,6–100 % |
+| Extracción · datos correctos | 378 de 378 | 100 % | 98,9–100 % |
 | Control · sin ninguna señal | 4 de 4 | 100 % | 51–100 % |
 
 ## Evolución por ronda
@@ -55,14 +55,14 @@ Una ronda que no corre todas las entidades es parcial: la primera, pequeña, ant
 |---|---|---|---|
 | Señales · cobertura | 25 de 25 | 100 % | 86,6–100 % |
 | Señales · precisión | 25 de 25 | 100 % | 86,6–100 % |
-| Extracción · datos correctos | 8 de 8 | 100 % | 67,5–100 % |
+| Extracción · datos correctos | 141 de 141 | 100 % | 97,3–100 % |
 | Control · sin ninguna señal | 0 de 0 | — | — |
 
 ## Por industria y país · ronda 6
 
 | Material | Agentes | Señales | De más | Extracción | Tokens |
 |---|---|---|---|---|---|
-| Banca · Panamá | Alexis, Amparo, Guillermo | 25 de 25 | 0 | 8 de 8 | 11,6 M |
+| Banca · Panamá | Alexis, Amparo, Guillermo | 25 de 25 | 0 | 141 de 141 | 11,6 M |
 
 ## Lo que falló, uno por uno · rondas 1–6
 

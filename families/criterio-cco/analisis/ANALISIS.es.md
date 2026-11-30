@@ -6,9 +6,9 @@ No se edita a mano: cada cifra sale de la evidencia y el análisis se regenera c
 
 ## En una mirada
 
-La ronda más reciente, la 5, parcial, sobre 1 de las 17 entidades del material: 23 de 23 señales sembradas encontradas (margen del 95 %: 85,6–100 %) y 0 de más; 5 de 5 datos extraídos bien (100 %, margen del 95 %: 56,5–100 %); y 0 de 0 entidades de control sin ninguna señal.
+La ronda más reciente, la 5, parcial, sobre 1 de las 17 entidades del material: 23 de 23 señales sembradas encontradas (margen del 95 %: 85,6–100 %) y 0 de más; 123 de 123 datos extraídos bien (100 %, margen del 95 %: 96,9–100 %); y 0 de 0 entidades de control sin ninguna señal.
 
-Sumando las rondas 1–5, 289 de 297 señales encontradas, 3 de más y 115 de 115 datos bien. Las rondas repiten el mismo material: no son muestras independientes, y el margen se calcula sobre los casos de cada una.
+Sumando las rondas 1–5, 289 de 297 señales encontradas, 3 de más y 366 de 366 datos bien. Las rondas repiten el mismo material: no son muestras independientes, y el margen se calcula sobre los casos de cada una.
 
 ## Qué se probó y cómo
 
@@ -23,7 +23,7 @@ Cobertura: de las señales sembradas, cuántas encontró. Precisión: de las que
 | Entidades de control |  |
 | Corridas de una entidad | 23 |
 | Señales sembradas | 297 |
-| Datos calificados | 115 |
+| Datos calificados | 366 |
 
 ## Resultados acumulados · rondas 1–5
 
@@ -31,7 +31,7 @@ Cobertura: de las señales sembradas, cuántas encontró. Precisión: de las que
 |---|---|---|---|
 | Señales · cobertura | 289 de 297 | 97,3 % | 94,7–98,7 % |
 | Señales · precisión | 289 de 292 | 99 % | 97–99,7 % |
-| Extracción · datos correctos | 115 de 115 | 100 % | 96,7–100 % |
+| Extracción · datos correctos | 366 de 366 | 100 % | 98,9–100 % |
 | Control · sin ninguna señal | 6 de 8 | 75 % | 40,9–92,9 % |
 
 ## Evolución por ronda
@@ -54,14 +54,14 @@ Una ronda que no corre todas las entidades es parcial: la primera, pequeña, ant
 |---|---|---|---|
 | Señales · cobertura | 23 de 23 | 100 % | 85,6–100 % |
 | Señales · precisión | 23 de 23 | 100 % | 85,6–100 % |
-| Extracción · datos correctos | 5 de 5 | 100 % | 56,5–100 % |
+| Extracción · datos correctos | 123 de 123 | 100 % | 96,9–100 % |
 | Control · sin ninguna señal | 0 de 0 | — | — |
 
 ## Por industria y país · ronda 5
 
 | Material | Agentes | Señales | De más | Extracción | Tokens |
 |---|---|---|---|---|---|
-| Tecnología · Brasil | Augusto, Valeria | 23 de 23 | 0 | 5 de 5 | 6,2 M |
+| Tecnología · Brasil | Augusto, Valeria | 23 de 23 | 0 | 123 de 123 | 6,2 M |
 
 ## Lo que falló, uno por uno · rondas 1–5
 

@@ -53,11 +53,17 @@ FAMILIAS = {
     "clo": {"resultados": {"fidel": "contratos/resultados.json", "constanza": "cumplimiento/{periodo}/resultados.json"},
             "fichas": {"contratos": ("fidel", "contratos/{k}.json"), "cumplimiento": ("constanza", "cumplimiento/{periodo}/ficha.json")},
             "periodos": lambda c: {"periodo": c["periodo"]}},
-    "cco": {"normalizar": lambda ficha, espacio, clave: _cco_tipos(ficha),
+    "cco": {"normalizar": lambda ficha, espacio, clave: _cco_tipos(_citas_sin_pagina(ficha)),
+            # Cada evidencia, por su archivo; cada cotización, por su id: cada dato cuenta, no la lista entera.
+            "registros": {"evidence": "source", "quotes": "id"},
             "resultados": {"augusto": "comercial/{periodo}/resultados.json", "valeria": "ingresos/{periodo}/resultados.json"},
             "fichas": {"comercial": ("augusto", "comercial/{periodo}/ficha.json"), "ingresos": ("valeria", "ingresos/{periodo}/ficha.json")},
             "periodos": lambda c: {"periodo": c["periodo"]}},
-    "ciso": {"resultados": {"alexis": "seguridad/{periodo}/resultados.json", "guillermo": "vulnerabilidades/{periodo}/resultados.json",
+    "ciso": {"normalizar": lambda ficha, espacio, clave: _citas_sin_pagina(ficha),
+             # Cada registro de la ficha, por lo que lo identifica: cada dato cuenta, no la lista entera.
+             "registros": {"evidence": "source", "access_reviews": "system", "third_party_assessments": "third_party", "incidents": "id",
+                           "reviews": "incident", "tests": "test"},
+             "resultados": {"alexis": "seguridad/{periodo}/resultados.json", "guillermo": "vulnerabilidades/{periodo}/resultados.json",
                             "amparo": "resiliencia/{periodo}/resultados.json"},
              "fichas": {"seguridad": ("alexis", "seguridad/{periodo}/ficha.json"), "vulnerabilidades": ("guillermo", "vulnerabilidades/{periodo}/ficha.json"),
                         "resiliencia": ("amparo", "resiliencia/{periodo}/ficha.json")},
@@ -99,6 +105,17 @@ FAMILIAS = {
 COMUNES = {"share-findings"}
 # Lo que el agente escribe de suyo y no extrae de un documento: no se califica contra la clave.
 PROPIOS = {"questions"}
+
+
+def _citas_sin_pagina(ficha: dict) -> dict:
+    """Una lista que se abre registro por registro por su archivo necesita el archivo solo: la cita que
+    el agente escribe con su página o su línea —«30-evidencia/OPP-1042_propuesta.pdf, p. 1»— señala el
+    mismo documento."""
+    for v in ficha.values():
+        for x in v if isinstance(v, list) else []:
+            if isinstance(x, dict) and isinstance(x.get("source"), str):
+                x["source"] = x["source"].split(",")[0].strip().removeprefix("./")
+    return ficha
 
 
 def _cco_tipos(ficha: dict) -> dict:

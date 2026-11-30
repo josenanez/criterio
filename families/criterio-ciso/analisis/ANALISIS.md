@@ -6,9 +6,9 @@ Not edited by hand: every figure comes from the evidence and the analysis is reg
 
 ## At a glance
 
-The most recent round, round 6, partial, on 1 of the material's 13 entities: 25 of 25 seeded signals found (95% margin: 86.6–100%) and 0 extra; 8 of 8 data items extracted right (100%, 95% margin: 67.5–100%); and 0 of 0 control entities with no signal at all.
+The most recent round, round 6, partial, on 1 of the material's 13 entities: 25 of 25 seeded signals found (95% margin: 86.6–100%) and 0 extra; 141 of 141 data items extracted right (100%, 95% margin: 97.3–100%); and 0 of 0 control entities with no signal at all.
 
-Across rounds 1–6, 249 of 249 signals found, 0 extra and 112 of 112 data items right. The rounds repeat the same material: they are not independent samples, and the margin is computed over each round's cases.
+Across rounds 1–6, 249 of 249 signals found, 0 extra and 378 of 378 data items right. The rounds repeat the same material: they are not independent samples, and the margin is computed over each round's cases.
 
 ## What was tested and how
 
@@ -23,7 +23,7 @@ Coverage: of the seeded signals, how many were found. Precision: of those raised
 | Control entities |  |
 | Entity runs | 14 |
 | Seeded signals | 249 |
-| Data items graded | 112 |
+| Data items graded | 378 |
 
 ## Cumulative results · rounds 1–6
 
@@ -31,7 +31,7 @@ Coverage: of the seeded signals, how many were found. Precision: of those raised
 |---|---|---|---|
 | Signals · coverage | 249 of 249 | 100% | 98.4–100% |
 | Signals · precision | 249 of 249 | 100% | 98.4–100% |
-| Extraction · data right | 112 of 112 | 100% | 96.6–100% |
+| Extraction · data right | 378 of 378 | 100% | 98.9–100% |
 | Control · with no signal | 4 of 4 | 100% | 51–100% |
 
 ## Round by round
@@ -55,14 +55,14 @@ A round that does not run every entity is partial: the first, small one, before 
 |---|---|---|---|
 | Signals · coverage | 25 of 25 | 100% | 86.6–100% |
 | Signals · precision | 25 of 25 | 100% | 86.6–100% |
-| Extraction · data right | 8 of 8 | 100% | 67.5–100% |
+| Extraction · data right | 141 of 141 | 100% | 97.3–100% |
 | Control · with no signal | 0 of 0 | — | — |
 
 ## By industry and country · round 6
 
 | Material | Agents | Signals | Extra | Extraction | Tokens |
 |---|---|---|---|---|---|
-| Banking · Panama | Alexis, Amparo, Guillermo | 25 of 25 | 0 | 8 of 8 | 11.6 M |
+| Banking · Panama | Alexis, Amparo, Guillermo | 25 of 25 | 0 | 141 of 141 | 11.6 M |
 
 ## What failed, one by one · rounds 1–6
 
