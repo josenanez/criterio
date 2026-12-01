@@ -229,6 +229,10 @@ def correr(a) -> int:
             return 2
         arg = docs if cmd.endswith("-setup") else ""
         prompt = f"/{plugin}:{cmd} {arg}".strip() + "\n\n" + NOTA.format(hoy=clave["hoy"])
+        # Lo que la persona contesta en la instalación cuando ningún documento lo dice —la metodología de
+        # la auditoría, el NIT que la exportación no trae—: la prueba lo da como lo daría ella.
+        if cmd.endswith("-setup") and (clave.get("respuestas") or {}).get(agente):
+            prompt += "\n\n(Lo que responde la persona a las preguntas que los documentos no contestan: " + clave["respuestas"][agente] + ")"
         antes, t0 = manifiesto(espacio), time.time()
         try:
             r = subprocess.run(["claude", "-p", prompt, "--permission-mode", "bypassPermissions",

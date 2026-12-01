@@ -49,6 +49,7 @@ SI = ("si", "sí", "x", "yes", "true", "1", "s", "sim")
 REGULADOR = {"CO": "F-10"}
 EMERGENCIA = ("emergencia", "emergency", "urgente", "emergencial")
 ESTANDAR = ("estandar", "standard", "preaprobado", "pre_aprobado", "padrao")
+APROBADO = ("aprobado", "aprobada", "approved", "aprovado", "aprovada")
 FALLIDO = ("fallido", "fallo", "revertido", "failed", "rolled_back", "rollback", "falhou", "revertida", "fallida")
 PRODUCCION = ("produccion", "production", "prod", "producao")
 MAYOR = ("p1", "1", "critica", "critico", "mayor", "major", "critical")
@@ -117,11 +118,15 @@ ALIAS = {
                  "nivel": ["disponibilidad_acordada", "nivel_de_disponibilidad", "disponibilidad_objetivo", "objetivo", "sla", "target_availability",
                            "availability_target", "disponibilidade_acordada"],
                  "dueno": ["dueno", "responsable", "owner", "responsavel"]},
-    "cambios": {"cambio": ["cambio", "id_cambio", "numero", "change", "change_id", "number", "mudanca"],
-                "tipo": ["tipo", "tipo_de_cambio", "type", "change_type", "tipo_de_mudanca"],
-                "implementado": ["fecha_de_implementacion", "implementado", "implementado_el", "implemented", "implemented_on", "end_date", "data_de_implementacao"],
+    "cambios": {"cambio": ["cambio", "id_cambio", "numero", "change", "change_id", "number", "mudanca", "issue_key"],
+                "tipo": ["tipo", "tipo_de_cambio", "type", "change_type", "tipo_de_mudanca", "custom_field_change_type"],
+                "implementado": ["fecha_de_implementacion", "implementado", "implementado_el", "implemented", "implemented_on", "work_end", "custom_field_actual_end", "end_date", "data_de_implementacao"],
                 "resultado": ["resultado", "estado_de_cierre", "close_code", "outcome", "result"],
-                "servicio": ["servicio", "service", "ci", "servico"],
+                "servicio": ["servicio", "service", "ci", "servico", "cmdb_ci", "affected_services", "custom_field_affected_ci"],
+                # La aprobación que registra el propio ITSM —ServiceNow, Jira Service Management—: quién y cuándo (CTO-11).
+                "aprobacion": ["aprobacion", "estado_de_aprobacion", "approval", "approval_status", "custom_field_approval_status"],
+                "aprobado_por": ["aprobado_por", "aprobador", "approver", "approved_by", "custom_field_approved_by", "custom_field_approvers"],
+                "aprobado_el": ["fecha_de_aprobacion", "aprobado_el", "approval_set", "approval_date", "approved_on", "custom_field_approval_date", "custom_field_approval_timestamp"],
                 "descripcion": ["descripcion", "resumen", "short_description", "description", "descricao"]},
     "despliegues": {"despliegue": ["despliegue", "id_despliegue", "deployment", "deployment_id", "release", "implantacao"],
                     "fecha": ["fecha", "fecha_de_despliegue", "date", "deployed_on", "data"],
@@ -140,13 +145,13 @@ ALIAS = {
     "disponibilidad": {"servicio": ["servicio", "service", "servico"],
                        "periodo": ["periodo", "mes", "period", "month"],
                        "valor": ["disponibilidad", "disponibilidad_medida", "valor", "availability", "value", "disponibilidade"]},
-    "inventario": {"activo": ["activo", "id_activo", "codigo", "asset", "asset_id", "ci", "ativo"],
+    "inventario": {"activo": ["activo", "id_activo", "codigo", "asset", "asset_id", "ci", "ativo", "ci_id", "asset_tag"],
                    "nombre": ["nombre", "descripcion", "name", "nome"],
-                   "dueno": ["dueno", "responsable", "owner", "responsavel"],
+                   "dueno": ["dueno", "responsable", "owner", "responsavel", "owned_by"],
                    "ambiente": ["ambiente", "entorno", "environment", "env"],
                    "fin_soporte": ["fin_de_soporte", "fin_soporte", "end_of_support", "eos", "fim_do_suporte"]},
-    "licencias": {"software": ["software", "producto", "product", "programa"],
-                  "compradas": ["licencias_compradas", "compradas", "purchased", "entitlements", "licencas_compradas"],
+    "licencias": {"software": ["software", "producto", "product", "programa", "application", "product_name"],
+                  "compradas": ["licencias_compradas", "compradas", "purchased", "purchased_licenses", "entitlements", "licencas_compradas"],
                   "en_uso": ["licencias_en_uso", "en_uso", "instaladas", "asignadas", "in_use", "installed", "assigned", "em_uso", "licencas_em_uso"]},
     "cumplimiento": {"proveedor": ["proveedor", "vendor", "fornecedor"],
                      "metrica": ["metrica", "indicador", "metric", "kpi"],
@@ -157,10 +162,11 @@ ALIAS = {
                  "periodo": ["periodo", "mes", "period", "month"],
                  "valor": ["valor", "total", "monto", "amount"],
                  "credito": ["credito", "credito_por_nivel_de_servicio", "nota_credito", "credit", "service_credit", "desconto"]},
-    "nube": {"cuenta": ["cuenta", "cuenta_de_nube", "suscripcion", "proyecto", "account", "subscription", "project", "conta"],
-             "periodo": ["periodo", "mes", "period", "month"],
-             "costo": ["costo", "valor", "cost", "amount", "custo"],
-             "servicio": ["servicio", "service", "servico"]},
+    "nube": {"cuenta": ["cuenta", "cuenta_de_nube", "suscripcion", "proyecto", "account", "subscription", "project", "conta",
+                        "lineitem_usageaccountid", "subscriptionid", "project_id", "billing_account_id"],
+             "periodo": ["periodo", "mes", "period", "month", "lineitem_usagestartdate", "usage_start_time"],
+             "costo": ["costo", "valor", "cost", "amount", "custo", "lineitem_unblendedcost", "costinbillingcurrency"],
+             "servicio": ["servicio", "service", "servico", "lineitem_productcode", "metercategory", "service_description"]},
     "presupuesto_nube": {"cuenta": ["cuenta", "cuenta_de_nube", "suscripcion", "proyecto", "account", "subscription", "project", "conta"],
                          "periodo": ["periodo", "mes", "period", "month"],
                          "presupuesto": ["presupuesto", "budget", "orcamento"]},
@@ -178,7 +184,9 @@ PATRONES = {"catalogo": ("catalogo_de_servicios", "catalogo_servicios", "service
             "licencias": ("licencias", "licenses", "licences", "licencas"),
             "cumplimiento": ("cumplimiento", "sla", "compliance"),
             "facturas": ("facturas", "invoices", "notas_fiscais"),
-            "nube": ("factura_de_la_nube", "factura_nube", "costos_nube", "cloud_bill", "billing", "fatura_da_nuvem", "fatura_nuvem", "custos_nuvem"),
+            "nube": ("factura_de_la_nube", "factura_nube", "costos_nube", "cloud_bill", "billing", "fatura_da_nuvem", "fatura_nuvem", "custos_nuvem",
+                     # Las exportaciones de los proveedores de nube, por su nombre: AWS (CUR), Azure, Google Cloud (CTO-12).
+                     "aws", "azure", "gcp", "google_cloud", "cost_and_usage"),
             "presupuesto_nube": ("presupuesto_de_la_nube", "presupuesto_nube", "cloud_budget", "orcamento_da_nuvem", "orcamento_nuvem")}
 CARPETA = {"catalogo": "00-politica", "cambios": "10-cambios", "despliegues": "10-cambios", "incidentes": "20-servicio", "problemas": "20-servicio",
            "disponibilidad": "20-servicio", "inventario": "30-activos", "licencias": "30-activos", "cumplimiento": "40-proveedores",
@@ -187,17 +195,36 @@ CARPETA = {"catalogo": "00-politica", "cambios": "10-cambios", "despliegues": "1
 EXCLUYE = {"cambios": ("despliegues",), "facturas": ("nube", "nuvem"), "nube": ("presupuesto", "orcamento")}
 
 
-def tabla(cfg: dict, que: str, no_proc: list) -> Hoja | None:
+class Varias:
+    """Las tablas de un mismo tipo en varios archivos —la exportación de ServiceNow y la de Jira, el
+    cumplimiento de licencias y las instalaciones—, leídas juntas: cada fila lleva su archivo para
+    citarla. Antes se tomaba solo el último archivo, y los demás quedaban fuera sin aviso (CTO-12)."""
+
+    def __init__(self, hojas: list):
+        self.hojas, self.ruta = hojas, hojas[0].ruta
+        self.filas = [dict(x, _hoja=i) for i, h in enumerate(hojas) for x in h.filas]
+        self.mapa = hojas[0].mapa
+
+    def cita(self, x: dict, docs: Path) -> dict:
+        return self.hojas[x.get("_hoja", 0)].cita(x, docs)
+
+
+def tabla(cfg: dict, que: str, no_proc: list) -> Hoja | Varias | None:
     docs = cfg["_docs"]
     rutas = [r for r in hallar(docs / CARPETA[que], *PATRONES[que]) if not any(x in norm(r.stem) for x in EXCLUYE.get(que, ()))]
     if not rutas:
         return None
-    t = Hoja(rutas[-1], REQ[que], [c for c in ALIAS[que] if c not in REQ[que]], ALIAS[que], (cfg.get("columns") or {}).get(que))
-    if t.faltan:
-        no_proc.append({"archivo": rel(t.ruta, docs), "motivo": f"{que}: no trae una columna reconocible para {', '.join(t.faltan)}; "
-                                                                f"di cuál es en la configuración (columns.{que})"})
+    hojas = []
+    for r in rutas:
+        t = Hoja(r, REQ[que], [c for c in ALIAS[que] if c not in REQ[que]], ALIAS[que], (cfg.get("columns") or {}).get(que))
+        if t.faltan:
+            no_proc.append({"archivo": rel(t.ruta, docs), "motivo": f"{que}: no trae una columna reconocible para {', '.join(t.faltan)}; "
+                                                                    f"di cuál es en la configuración (columns.{que})"})
+            continue
+        hojas.append(t)
+    if not hojas:
         return None
-    return t
+    return hojas[0] if len(hojas) == 1 else Varias(hojas)
 
 
 # ================================================================ la configuración
@@ -346,8 +373,16 @@ def fausto(cfg: dict, periodo: str, hoy: dt.date) -> dict:
     for x in cam.filas if cam else []:
         cid, cita, k = x["cambio"], cam.cita(x, docs), norm(x["cambio"])
         impl = fecha(x.get("implementado"))
+        # Una exportación de varios meses: se evalúa lo implementado en el periodo (CTO-13).
+        if impl and iso(impl)[:7] != periodo:
+            continue
         emerg, estd, fall = _es(x.get("tipo"), EMERGENCIA), _es(x.get("tipo"), ESTANDAR), _es(x.get("resultado"), FALLIDO)
         apr, rev = aprobado.get(k), revisado.get(k)
+        # La aprobación registrada en el ITSM, con quién y cuándo, también es la de su autoridad de cambio
+        # (CTO-11). «Not Requested», «Rejected» o una aprobación sin aprobador no lo son.
+        itsm = fecha(x.get("aprobado_el")) if (x.get("aprobado_por") and _es(x.get("aprobacion") or "aprobado", APROBADO)) else None
+        if itsm and (not apr or itsm < apr):
+            apr = itsm
         cambios.append({"cambio": cid, "tipo": x.get("tipo") or None, "implementado": iso(impl), "resultado": x.get("resultado") or None,
                         "aprobado": iso(apr), "revisado": iso(rev), "servicio": x.get("servicio") or None})
         if not impl or impl > hoy:

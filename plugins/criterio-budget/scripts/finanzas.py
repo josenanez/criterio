@@ -806,8 +806,13 @@ def revisar_config(cfg: dict, rol: str) -> list[str]:
             pass
     if rol == "clara":
         c = cfg.get("accounts") or {}
+        # Las cuentas de las facturas solo hacen falta si hay facturas que cruzar. Una entidad que no
+        # entregó ninguna —ni XML ni documento en 30-facturacion de ningún periodo— se instala igual:
+        # el cruce no corre y el reporte lo dice (CFO-13, los paquetes de los ERP).
+        hay_facturas = bool(cfg.get("_docs")) and cfg["_docs"].is_dir() and any(
+            f.is_file() for f in cfg["_docs"].glob("*/30-facturacion/**/*"))
         for k in ("sales", "purchases", "vat_generated", "vat_deductible"):
-            if not c.get(k):
+            if not c.get(k) and hay_facturas:
                 p.append(f"accounts.{k} vacío: sin él no se cruzan las facturas con la contabilidad")
     if rol == "aurea" and not cfg.get("period"):
         p.append("period vacío: Áurea trabaja sobre el periodo del cierre")
@@ -1187,12 +1192,19 @@ def cuentas(cfg: dict, periodo: str) -> dict:
              "por_tramo": {k: redondo(sum(p["valor"] for p in partidas if p["tramo"] == k)) for k in ("0-30", "31-60", "61-90", "más de 90")},
              "cita": [sm[1] if sm else None, {"archivo": rel(f, docs)}]}
         out["cuentas"].append(c)
+        # Un auxiliar por edades lista lo que se debe en positivo; el balance da la cuenta de naturaleza
+        # crédito —proveedores, 2205— en negativo. Con signos contrarios se compara la magnitud: así la
+        # diferencia es la que se busca, no la suma de las dos (CFO-14, los paquetes de los ERP).
+        aux_cmp = -aux if (mayor_v is not None and mayor_v < 0 < aux) else aux
+        if mayor_v is not None:
+            c["diferencia"] = redondo(mayor_v - aux_cmp)
         if mayor_v is None:
             out["no_procesado"].append({"archivo": rel(f, docs), "motivo": f"la cuenta {cta} no está en el balance del periodo"})
-        elif abs(mayor_v - aux) > tol:
+        elif abs(mayor_v - aux_cmp) > tol:
             out["alertas"].append(alerta("account_unreconciled",
-                                         f"cuenta {cta}: el mayor dice {mon(mayor_v)} y el auxiliar suma {mon(aux)}",
-                                         c["cita"], mayor_v - aux, clave=f"cuenta:{cta}"))
+                                         f"cuenta {cta}: el mayor dice {mon(mayor_v)} y el auxiliar suma {mon(aux)}"
+                                         + (f" (una cuenta de naturaleza crédito: la diferencia es {mon(abs(mayor_v) - aux)})" if aux_cmp != aux else ""),
+                                         c["cita"], mayor_v - aux_cmp, clave=f"cuenta:{cta}"))
     # Una cuenta de la configuración puede ser un prefijo (1305) y sus auxiliares, de sus subcuentas
     # (13050501): la cubre cualquier auxiliar de una cuenta que empiece por ella.
     for cta in sorted(c for c in set(conciliar) if not any(v.startswith(c) for v in vistas)):
@@ -1716,7 +1728,9 @@ def tomas(cfg: dict, anio: str, corte: str, hoy: dt.date) -> dict:
             no_proc.append({"archivo": v["archivo"], "motivo": v["error"]})
     vig = vigente(vs, ficha, cfg)
     if vig is None:
-        return {"agente": "tomas", "anio": anio, "corte": corte, "alertas": [], "no_procesado": no_proc + [{"archivo": f"presupuesto-{anio}/10-aprobado/", "motivo": "no hay un presupuesto que procesar"}],
+        # Sin presupuesto el reporte también lleva la entidad y la fecha: nada de «None» (CFO-15).
+        return {"agente": "tomas", "entidad": cfg.get("entity"), "anio": anio, "corte": corte, "hoy": iso(hoy), "alertas": [],
+                "no_procesado": no_proc + [{"archivo": f"presupuesto-{anio}/10-aprobado/", "motivo": "no hay un presupuesto que procesar"}],
                 "record_issues": problemas, "partes": {}}
     ej = ejecucion(cfg, anio, corte)
     no_proc += ej["no_procesado"]
@@ -2748,6 +2762,16 @@ def selftest() -> int:
     ok("fecha dd/mm/aaaa", fecha("21/10/2012"), dt.date(2012, 10, 21))
     ok("fecha serie de Excel", fecha("45930"), dt.date(2025, 9, 30))
     ok("D+3 en días hábiles", _limite("D+3", "2026-09", set()), dt.date(2026, 10, 5))
+    # CFO-13: sin facturas que cruzar, las cuentas de las facturas no detienen la instalación.
+    import tempfile as _tf0
+    with _tf0.TemporaryDirectory() as t0:
+        d0 = Path(t0) / "docs"
+        (d0 / "2026-11" / "10-contabilidad").mkdir(parents=True)
+        base0 = {"entity": {"id": "1", "name": "E", "country": "CO", "currency": "COP"}, "_docs": d0, "_estado": Path(t0) / "estado", "accounts": {}}
+        ok("sin facturas, sin cuentas de facturas: instala", [x for x in revisar_config(base0, "clara") if x.startswith("accounts.")], [])
+        (d0 / "2026-11" / "30-facturacion" / "emitidas").mkdir(parents=True)
+        (d0 / "2026-11" / "30-facturacion" / "emitidas" / "fe-1.xml").write_text("<x/>", encoding="utf-8")
+        ok("con facturas, las cuentas de facturas hacen falta", len([x for x in revisar_config(base0, "clara") if x.startswith("accounts.")]), 4)
     # Las columnas con los nombres que pide la solicitud de información a la empresa.
     import tempfile as _tf
     with _tf.TemporaryDirectory() as t:
@@ -2773,6 +2797,17 @@ def selftest() -> int:
         rc = cuentas({"_docs": dd, "accounts": {"reconcile": ["1305", "2205"]}}, "2026-10")
         ok("el prefijo 1305 lo cubre el auxiliar de 13050501; el 2205, sin auxiliar, no",
            sorted(a_["key"] for a_ in rc["alertas"] if a_["signal"] == "reconciliation_stale"), ["cuenta:2205"])
+        # CFO-14: proveedores en negativo en el balance y en positivo en su auxiliar por edades.
+        (dd / "2026-10" / "10-contabilidad" / "balance-comprobacion.csv").write_text(
+            "cuenta;nombre;saldo_inicial;debito;credito;saldo_final\n13050501;Clientes;0;100;0;100\n220505;Proveedores;0;0;300;-300\n", encoding="utf-8")
+        (dd / "2026-10" / "10-contabilidad" / "auxiliares" / "220505-proveedores.csv").write_text(
+            "fecha;tercero;documento;valor\n2026-10-01;2;FC-1;300\n", encoding="utf-8")
+        rc = cuentas({"_docs": dd, "accounts": {"reconcile": ["1305", "2205"]}}, "2026-10")
+        ok("proveedores: -300 en el balance y 300 en el auxiliar cuadran", [a_["key"] for a_ in rc["alertas"] if a_["signal"] == "account_unreconciled"], [])
+        (dd / "2026-10" / "10-contabilidad" / "auxiliares" / "220505-proveedores.csv").write_text(
+            "fecha;tercero;documento;valor\n2026-10-01;2;FC-1;700\n", encoding="utf-8")
+        rc = cuentas({"_docs": dd, "accounts": {"reconcile": ["1305", "2205"]}}, "2026-10")
+        ok("proveedores: -300 contra 700, la diferencia es 400", [abs(a_["amount"]) for a_ in rc["alertas"] if a_["signal"] == "account_unreconciled"], [400.0])
         # «Cuenta» como código en un sistema y como nombre en otro: decide el contenido.
         for nombre, cab, fila in (("codigo_y_cuenta", "Código Cuenta;Cuenta;Débito;Crédito", "145601;Cartera;10;0"),
                                   ("code_y_account", "Code;Account;Debit;Credit", "111005;Bancos;0;10"),

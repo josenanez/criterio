@@ -114,20 +114,25 @@ def hallar(carpeta: Path, *patrones: str) -> list[Path]:
                   and not p.name.startswith((".", "~$")) and any(x in norm(p.stem) for x in patrones))
 
 
+PERSONAL_CLASES = {"personal", "personales", "sensible", "sensibles", "sensitive", "dato_personal", "datos_personales", "pii", "dato_sensible"}
+
 ALIAS = {
-    "catalogo": {"conjunto": ["conjunto", "conjunto_de_datos", "dataset", "id", "codigo", "tabla", "asset"],
-                 "nombre": ["nombre", "descripcion", "name", "description"],
+    "catalogo": {"conjunto": ["conjunto", "conjunto_de_datos", "dataset", "id", "codigo", "tabla", "asset", "asset_id"],
+                 "nombre": ["nombre", "descripcion", "name", "description", "full_name"],
                  "dueno": ["dueno", "dueno_de_negocio", "propietario", "responsable", "owner", "data_owner", "business_owner"],
-                 "clasificacion": ["clasificacion", "confidencialidad", "nivel_de_clasificacion", "classification", "sensitivity"],
-                 "tipo": ["tipo", "tipo_de_dato", "categoria", "type", "category"],
+                 "clasificacion": ["clasificacion", "confidencialidad", "nivel_de_clasificacion", "classification", "sensitivity", "data_classification"],
+                 "tipo": ["tipo", "tipo_de_dato", "categoria", "type", "category", "asset_type"],
                  "personales": ["datos_personales", "personales", "contiene_datos_personales", "pii", "personal_data"],
                  "antiguo": ["dato_mas_antiguo", "registro_mas_antiguo", "desde", "fecha_mas_antigua", "oldest_record"],
+                 # Si el propio catálogo dice que el conjunto está en el registro de bases personales (Collibra) (CDO-12).
+                 "en_registro": ["en_registro", "registrado", "in_personal_data_registry", "in_registry", "registered"],
                  "sistema": ["sistema", "sistema_de_origen", "fuente", "system", "source_system"]},
-    "registro": {"conjunto": ["conjunto", "conjunto_de_datos", "base", "base_de_datos", "dataset"],
-                 "numero": ["numero_de_registro", "registro", "radicado", "registration_number"],
-                 "fecha": ["fecha_de_registro", "fecha", "registered_on"]},
-    "glosario": {"termino": ["termino", "indicador", "concepto", "term"],
+    "registro": {"conjunto": ["conjunto", "conjunto_de_datos", "base", "base_de_datos", "dataset", "nombre_base_de_datos", "nombre_de_la_base_de_datos", "database_name"],
+                 "numero": ["numero_de_registro", "registro", "radicado", "registration_number", "radicado_rnbd"],
+                 "fecha": ["fecha_de_registro", "fecha", "registered_on", "fecha_actualizacion_sic"]},
+    "glosario": {"termino": ["termino", "indicador", "concepto", "term", "term_id", "name"],
                  "definicion": ["definicion", "descripcion", "definition"],
+                 "estado": ["estado", "status", "approval_status"],
                  "dueno": ["dueno", "responsable", "owner"]},
     "linaje": {"indicador": ["indicador", "cifra", "metrica", "indicator", "metric"],
                "paso": ["paso", "orden", "step"],
@@ -137,11 +142,11 @@ ALIAS = {
                "corte": ["corte", "fecha_de_corte", "periodo", "cutoff", "as_of"],
                "valor": ["valor", "cifra_fuente", "value"]},
     "reglas": {"regla": ["regla", "id", "codigo", "rule", "rule_id"],
-               "dato": ["dato", "campo", "elemento", "data_element", "field"],
-               "umbral": ["umbral", "minimo", "meta", "threshold"]},
+               "dato": ["dato", "campo", "elemento", "data_element", "field", "target_asset", "target", "asset"],
+               "umbral": ["umbral", "minimo", "meta", "threshold", "threshold_pct", "threshold_"]},
     "resultados": {"regla": ["regla", "id_regla", "rule", "rule_id"],
-                   "periodo": ["periodo", "mes", "corte", "period"],
-                   "resultado": ["resultado", "porcentaje", "cumplimiento", "score", "result"]},
+                   "periodo": ["periodo", "mes", "corte", "period", "execution_date", "run_date"],
+                   "resultado": ["resultado", "porcentaje", "cumplimiento", "score", "result", "pass_rate", "pass_rate_pct"]},
     "criticos": {"dato": ["dato", "dato_critico", "elemento", "campo", "critical_data_element", "data_element"],
                  "dueno": ["dueno", "responsable", "owner"]},
 }
@@ -320,9 +325,10 @@ def custodia(cfg: dict, periodo: str, hoy: dt.date) -> dict:
     registrados = {norm(x["conjunto"]) for x in (reg.filas if reg else [])}
     personales = []
     for x in filas:
-        if not _si(x.get("personales")):
+        # Datos personales: lo dice la columna, o la clasificación (personal, sensible) (CDO-12).
+        if not (_si(x.get("personales")) or norm(x.get("clasificacion")) in PERSONAL_CLASES):
             continue
-        dentro = norm(x["conjunto"]) in registrados
+        dentro = norm(x["conjunto"]) in registrados or _si(x.get("en_registro"))
         personales.append({"conjunto": x["conjunto"], "nombre": x.get("nombre"), "registrado": dentro})
         if reg is None:
             continue

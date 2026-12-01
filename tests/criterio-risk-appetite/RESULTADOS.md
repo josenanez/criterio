@@ -2,7 +2,7 @@
 
 **el agente del apetito por riesgo de la familia CRO** · plugin `criterio-risk-appetite`
 
-Corrida del 2026-12-01, sobre el commit `e350c80b`, con cambios en el árbol todavía sin confirmar (sin regenerar el material sintético). **1 puertas · 11 comprobaciones · todas en verde.**
+Corrida del 2026-12-01, sobre el commit `a4d9db3d`, con cambios en el árbol todavía sin confirmar (sin regenerar el material sintético). **1 puertas · 11 comprobaciones · todas en verde.**
 
 > Este archivo lo escribe `python3 scripts/resultados.py` desde una corrida real. No se edita a mano: la corrida siguiente lo reemplaza.
 
@@ -10,7 +10,7 @@ Corrida del 2026-12-01, sobre el commit `e350c80b`, con cambios en el árbol tod
 
 | Puerta | Qué prueba | Comprob. | Tiempo | |
 |---|---|---:|---:|---|
-| `criterio-risk-appetite/riesgos.py selftest` | El motor de Severo y Casandra: cada exposición contra su límite, el marco y la matriz, y cada indicador y evento contra su umbral y su registro | 11 | 80 ms | verde |
+| `criterio-risk-appetite/riesgos.py selftest` | El motor de Severo y Casandra: cada exposición contra su límite, el marco y la matriz, y cada indicador y evento contra su umbral y su registro | 11 | 74 ms | verde |
 
 Una puerta sin comprobaciones no es una puerta vacía: **genera el material sintético** o verifica una estructura completa, y falla entera si algo no está.
 

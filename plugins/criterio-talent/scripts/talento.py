@@ -672,11 +672,11 @@ ALIAS_VACANTES = {"vacante": ["vacante", "id", "codigo", "id_vacante", "requisic
 ALIAS_AUTORIZACIONES = {"candidato": ["candidato", "id_candidato", "titular", "candidate", "candidate_id", "id"],
                         "fecha": ["fecha", "fecha_autorizacion", "otorgada_el", "date", "consent_date"],
                         "finalidad": ["finalidad", "proposito", "purpose"], "fuente": ["fuente", "soporte", "documento", "source"]}
-ALIAS_ATS = {"candidato": ["candidato", "id_candidato", "candidate", "candidate_id", "id"],
+ALIAS_ATS = {"candidato": ["candidato", "id_candidato", "candidate", "candidate_id", "id", "candidate_code", "application_id"],
              "vacante": ["vacante", "id_vacante", "requisicion", "vacancy", "job_id", "requisition_id"],
              "fecha": ["fecha", "fecha_postulacion", "postulacion", "aplicacion", "applied", "application_date", "applied_date"],
-             "estado": ["estado", "etapa", "status", "stage"],
-             "fecha_estado": ["fecha_estado", "ultima_actividad", "actualizado", "last_activity", "status_date", "updated"]}
+             "estado": ["estado", "etapa", "status", "stage", "current_stage", "outcome"],
+             "fecha_estado": ["fecha_estado", "ultima_actividad", "actualizado", "last_activity", "status_date", "updated", "stage_entry_date"]}
 ALIAS_BASE = {"persona": ["persona", "id", "id_persona", "colaborador", "candidato", "person_id"],
               "ocupacion": ["ocupacion", "codigo_ocupacion", "cuoc", "occupation", "onet_soc"],
               "cargo": ["cargo", "cargo_actual", "title", "job_title"], "area": ["area", "dependencia", "department"]}

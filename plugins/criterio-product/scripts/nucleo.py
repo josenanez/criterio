@@ -326,17 +326,17 @@ ALIAS = {
     "nombre": ["nombre_cuenta_contable", "nombre", "nombre_cuenta", "nombre_de_la_cuenta", "acctname", "descripcion_cuenta", "account_name", "nome", "nome_conta", "descricao_conta", "g_l_account_name", "name", "cuenta_contable", "cuenta", "account", "descripcion"],
     "naturaleza": ["naturaleza", "nature", "natureza"],
     "saldo_inicial": ["opening_balance_lc", "saldo_inicial", "saldo_anterior", "opening_balance", "initial_balance"],
-    "debito": ["movimiento_debito", "debito", "debitos", "debitos_del_mes", "debit_lc", "debe", "cargos", "debit", "debit_amount"],
-    "credito": ["movimiento_credito", "credito", "creditos", "creditos_del_mes", "credit_lc", "haber", "abonos", "credit", "credit_amount"],
+    "debito": ["movimiento_debito", "debito", "debitos", "debitos_del_mes", "debit_lc", "debe", "cargos", "debit", "debit_amount", "ingresos_debito", "entrada"],
+    "credito": ["movimiento_credito", "credito", "creditos", "creditos_del_mes", "credit_lc", "haber", "abonos", "credit", "credit_amount", "egresos_credito", "salida"],
     "saldo_final": ["closing_balance_lc", "end_balance", "saldo_final", "nuevo_saldo", "saldo", "closing_balance", "balance_at_date", "balance", "saldo_atual"],
-    "fecha": ["fecha_elaboracion", "fecha", "fecha_movimiento", "fecha_contable", "fecha_documento", "fecha_del_documento", "fecha_dd_mm_aaaa", "fecha_de_la_solicitud", "date", "data", "data_lancamento", "data_movimento", "posting_date"],
+    "fecha": ["fecha_elaboracion", "fecha", "fecha_movimiento", "fecha_contable", "fecha_documento", "fecha_del_documento", "fecha_dd_mm_aaaa", "fecha_de_la_solicitud", "date", "data", "data_lancamento", "data_movimento", "posting_date", "due_date"],
     "tercero": ["identificacion_tercero", "identificacion_contacto", "bp_code", "partner_ref", "tercero", "nit", "ruc", "identificacion", "id_tercero", "nit_tercero", "terceiro", "cnpj", "cpf_cnpj", "source_no", "contacto_nit", "identificacion_nit_cc", "partner_vat", "bp_code_federal_tax_id", "partner"],
     "documento": ["documento", "documento_de_soporte", "numero_documento", "num_documento", "factura", "doc", "numero", "nota_fiscal", "external_document_no", "document_no"],
     "comprobante": ["asiento_documento", "comprobante", "asiento", "numero_asiento", "numero_de_comprobante_o_asiento", "numero_de_comprobante", "tipo_y_numero_de_comprobante", "journal_entry", "trans_id_ref_1", "trans_id", "voucher", "lancamento", "numero_lancamento", "transaction_no", "document_no"],
     "centro_costo": ["profit_center", "analytic_distribution", "centro_costo", "centro_de_costo", "cc", "cost_center", "centro_de_custo", "centro_custo", "global_dimension_1_code"],
     "descripcion": ["observaciones", "line_memo", "label", "descripcion", "descripcion_o_concepto", "detalle", "concepto", "description", "historico", "descricao"],
     "referencia": ["referencia", "ref", "numero_referencia", "reference"],
-    "valor": ["valor", "monto", "importe", "amount", "valor_comprometido"],
+    "valor": ["valor", "monto", "importe", "amount", "valor_comprometido", "saldo_total", "por_cobrar", "por_pagar", "saldo_por_pagar", "balance_due_lc", "amount_due"],
     "moneda": ["moneda", "divisa", "currency", "moeda"],
     "tasa": ["tasa", "tasa_de_cambio", "tasa_cambio", "trm", "tipo_de_cambio", "tipo_cambio", "exchange_rate", "taxa_de_cambio", "taxa_cambio"],
     "id": ["id", "codigo_tarea", "codigo_de_la_tarea", "codigo_del_pago", "codigo", "tarea_id", "codigo_tarefa"],
@@ -746,7 +746,8 @@ def marco_reporte(r: dict, comando: str, version: str, *, agente: str, senales: 
         l.append("Nada abierto en lo que procesa este comando.")
     l += ["", "## El resultado", ""]
     p = (r.get("partes") or {}).get(comando)
-    l += cuerpo(r, comando, p)
+    # Un comando sin resultado propio —el barrido— lo dice, en lugar de dejar la sección vacía (CFO-16).
+    l += cuerpo(r, comando, p) or ["Este comando no tiene un resultado propio: lo que encontró está arriba, y cada revisión tiene su comando.", ""]
     no = list(r.get("no_procesado") or []) + list((p or {}).get("no_procesado") or [])
     l += ["## Lo que no se pudo procesar", ""]
     l += [f"- `{x['archivo']}`: {x['motivo']}" for x in no] or ["Todo lo que llegó se procesó."]

@@ -30,6 +30,7 @@ from __future__ import annotations
 
 import datetime as dt
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -114,25 +115,28 @@ ALIAS = {
                "identificada": ["identificada_como_publicidad", "identificada", "etiqueta_publicidad", "disclosed", "identificado",
                                 "identificada_como_publicidade"],
                "influenciador": ["influenciador", "creador", "influencer", "creator", "criador"]},
-    "bases": {"base": ["base", "base_de_contactos", "id_base", "codigo", "contact_base", "base_de_contatos"],
-              "registros": ["registros", "contactos", "records", "contatos"],
+    "bases": {"base": ["base", "base_de_contactos", "id_base", "codigo", "contact_base", "base_de_contatos", "audience_id", "audience_name", "audiencia"],
+              "registros": ["registros", "contactos", "records", "contatos", "size", "tamano"],
               "autorizacion": ["autorizacion_para_mercadeo", "autorizacion_mercadeo", "autorizacion", "consentimiento", "marketing_consent", "consent",
-                               "autorizacao_para_marketing", "autorizacao", "consentimento"],
+                               "autorizacao_para_marketing", "autorizacao", "consentimento", "opt_in_consent_verified", "opt_in", "consent_verified"],
               "fecha": ["fecha_de_autorizacion", "fecha_autorizacion", "consent_date", "data_de_autorizacao"],
+              # La base cargada a una plataforma de pauta ya se está usando, la nombre o no una campaña (CMO-11).
+              "cargada": ["fecha_de_carga", "cargada_el", "upload_date", "uploaded_on"],
               "finalidad": ["finalidad", "proposito", "purpose", "finalidade"]},
     "plan": {"campana": ["campana", "id_campana", "codigo", "id", "campaign", "campaign_id", "campanha"],
              "nombre": ["nombre", "descripcion", "name", "nome"],
-             "presupuesto": ["presupuesto", "presupuesto_aprobado", "budget", "orcamento"],
+             "presupuesto": ["presupuesto", "presupuesto_aprobado", "budget", "orcamento", "monto_aprobado", "monto_aprobado_usd", "approved_amount", "valor_aprobado"],
              "inicio": ["inicio", "fecha_de_inicio", "fecha_inicio", "start", "start_date", "data_de_inicio"],
              "fin": ["fin", "fecha_de_fin", "fecha_fin", "end", "end_date", "data_de_fim", "fim"],
              "meta": ["meta", "objetivo", "goal", "target"],
              "indicador": ["indicador", "kpi", "metrica", "indicator", "metric"],
+             "orden": ["oc", "orden_de_compra", "orden", "purchase_order", "po", "pedido_de_compra"],
              "base": ["base_de_contactos", "base", "contact_base", "base_de_contatos"]},
     "facturas": {"factura": ["factura", "numero_de_factura", "id_factura", "invoice", "invoice_number", "nota_fiscal"],
-                 "valor": ["valor", "total", "monto", "amount", "valor_total"],
+                 "valor": ["valor", "total", "monto", "amount", "valor_total", "monto_facturado", "monto_facturado_usd", "invoiced_amount"],
                  "campana": ["campana", "id_campana", "campaign", "campanha"],
                  "orden": ["orden_de_compra", "orden", "oc", "purchase_order", "po", "pedido_de_compra", "pedido"],
-                 "proveedor": ["proveedor", "medio", "agencia", "vendor", "fornecedor", "veiculo"],
+                 "proveedor": ["proveedor", "medio", "agencia", "vendor", "fornecedor", "veiculo", "plataforma", "platform"],
                  "fecha": ["fecha", "fecha_de_factura", "invoice_date", "data", "data_de_emissao"],
                  "servicio": ["pauta_hasta", "fecha_de_servicio", "servicio_hasta", "service_date", "flight_end", "veiculacao_ate"]},
     "plataforma": {"campana": ["campana", "id_campana", "campaign", "campaign_id", "campanha"],
@@ -143,7 +147,9 @@ ALIAS = {
 REQ = {"piezas": ["pieza"], "bases": ["base"], "plan": ["campana"], "facturas": ["factura", "valor"], "plataforma": ["campana", "indicador", "valor"]}
 PATRONES = {"piezas": ("registro_de_piezas", "registro_piezas", "piece_register", "registro_de_pecas"),
             "bases": ("bases_de_contactos", "registro_de_bases", "contact_bases", "bases_de_contatos"),
-            "plan": ("plan_de_mercadeo", "plan_mercadeo", "marketing_plan", "plano_de_marketing"),
+            "plan": ("plan_de_mercadeo", "plan_mercadeo", "marketing_plan", "plano_de_marketing",
+                     # Las órdenes de compra aprobadas de la pauta también fijan el presupuesto de cada campaña (CMO-11).
+                     "pedidos_de_compra", "ordenes_de_compra", "purchase_orders"),
             "facturas": ("facturas", "media_invoices", "notas_fiscais", "faturas"),
             "plataforma": ("plataforma", "platform")}
 CARPETA = {"piezas": "10-piezas", "bases": "40-bases", "plan": "50-campanas", "facturas": "50-campanas", "plataforma": "50-campanas"}
@@ -326,6 +332,10 @@ def lucia(cfg: dict, periodo: str, hoy: dt.date) -> dict:
     for x in pla.filas if pla else []:
         if x.get("base"):
             usadas.setdefault(norm(x["base"]), (x["base"], x["campana"], pla.cita(x, docs)))
+    # Una base cargada a una plataforma de pauta está en uso aunque ninguna campaña la nombre (CMO-11).
+    for x in bas.filas if bas else []:
+        if x.get("cargada") and norm(x["base"]) not in usadas:
+            usadas[norm(x["base"])] = (x["base"], f"de pauta (cargada el {iso(fecha(x['cargada'])) or x['cargada']})", bas.cita(x, docs))
     if usadas and bas is None:
         no_proc.append({"archivo": "40-bases", "motivo": "no está el registro de bases de contactos: sin él no se sabe qué base tiene autorización"})
     for k, (nombre, camp, cita) in sorted(usadas.items()):
@@ -348,6 +358,52 @@ def lucia(cfg: dict, periodo: str, hoy: dt.date) -> dict:
 
 
 # ================================================================ Próspero · lo que se invierte
+
+# ---------------------------------------------------------------- la exportación ancha de una plataforma
+
+# Google Ads, Meta y LinkedIn exportan una fila por día o por campaña con una columna por métrica. Se
+# lleva a campaña · indicador · valor, sumado en el periodo (CMO-11, los paquetes de pauta digital).
+ANCHA = {"campana": ["campaign", "campaign_name", "campana", "nombre_de_la_campana", "campanha"],
+         "fecha": ["day", "date", "reporting_starts", "start_date", "fecha", "dia"],
+         "gasto": ["cost", "amount_spent_usd", "amount_spent", "total_spent", "spend", "costo", "gasto", "importe_gastado"],
+         "impresiones": ["impressions", "impresiones", "impressoes"],
+         "clics": ["clicks", "link_clicks", "clics", "cliques"],
+         "conversiones": ["conversions", "leads", "conversiones", "conversoes", "resultados"]}
+
+
+def _campanas(texto) -> list[str]:
+    """«CAMP-GADS-01..04» son cuatro campañas: CAMP-GADS-01 a CAMP-GADS-04. Sin rango, la misma."""
+    t = str(texto or "").strip()
+    m = re.fullmatch(r"(.*?)(\d+)\s*\.\.\s*(\d+)", t)
+    if not m:
+        return [t] if t else []
+    base, a, b = m.group(1), int(m.group(2)), int(m.group(3))
+    return [f"{base}{k:0{len(m.group(2))}d}" for k in range(a, b + 1)] if b >= a and b - a < 200 else [t]
+
+
+def plataforma_ancha(cfg: dict, periodo: str, no_proc: list) -> dict:
+    """El gasto y los resultados de cada campaña en las exportaciones anchas de las plataformas:
+    {campaña: {indicador: valor}, "_citas": {campaña: [cita]}}."""
+    docs = cfg["_docs"]
+    out, citas, leidas = {}, {}, set()
+    for ruta in hallar(docs / CARPETA["plataforma"], *PATRONES["plataforma"]):
+        t = Hoja(ruta, ["campana", "gasto"], ["fecha", "impresiones", "clics", "conversiones"], ANCHA, None)
+        if t.faltan:
+            continue
+        for x in t.filas:
+            f = fecha(x.get("fecha"))
+            if f and iso(f)[:7] != periodo:
+                continue
+            k = norm(x["campana"])
+            d = out.setdefault(k, {"_nombre": x["campana"]})
+            for ind in ("gasto", "impresiones", "clics", "conversiones"):
+                v = numero(x.get(ind))
+                if v is not None:
+                    d[ind] = d.get(ind, 0.0) + v
+            citas.setdefault(k, {"archivo": rel(ruta, docs)})
+        leidas.add(rel(ruta, docs))
+    return {"campanas": out, "citas": citas, "leidas": leidas}
+
 
 def prospero(cfg: dict, periodo: str, hoy: dt.date) -> dict:
     N._PAIS[0] = N.pais_de(cfg)
@@ -375,15 +431,17 @@ def prospero(cfg: dict, periodo: str, hoy: dt.date) -> dict:
         fid, cita, v = x["factura"], fac.cita(x, docs), numero(x.get("valor"))
         k = norm(x.get("campana"))
         enplan = bool(k) and k in plan
-        lista_fac.append({"factura": fid, "campana": x.get("campana") or None, "orden": x.get("orden") or None, "proveedor": x.get("proveedor"),
+        # La orden de compra de la campaña cubre su factura cuando la factura no la cita (CMO-11).
+        orden = x.get("orden") or (plan[k].get("orden") if enplan else None)
+        lista_fac.append({"factura": fid, "campana": x.get("campana") or None, "orden": orden or None, "proveedor": x.get("proveedor"),
                           "valor": v, "en_plan": enplan})
-        if not enplan or not x.get("orden"):
+        if not enplan or not orden:
             falta = []
             if not x.get("campana"):
                 falta.append("no dice a qué campaña pertenece")
             elif not enplan:
                 falta.append(f"su campaña, {x.get('campana')}, no está en el plan de mercadeo")
-            if not x.get("orden"):
+            if not orden:
                 falta.append("no tiene orden de compra")
             al.append(alerta("media_invoice_unmatched", f"{fid} · {x.get('proveedor') or ''}: " + " y ".join(falta), cita, monto=v, clave=f"factura:{fid}"))
         if enplan and v is not None:
@@ -391,6 +449,17 @@ def prospero(cfg: dict, periodo: str, hoy: dt.date) -> dict:
             fin, serv = fecha(plan[k].get("fin")), fecha(x.get("servicio")) or fecha(x.get("fecha"))
             if fin and serv and serv > fin:
                 tarde.setdefault(k, []).append((serv, x, v))
+    # El gasto que registran las plataformas en el periodo, por campaña del plan (una línea del plan
+    # puede ser un rango: «CAMP-GADS-01..04»).
+    ancha = plataforma_ancha(cfg, periodo, no_proc)
+    # La exportación ancha ya se leyó: no va a lo no procesado por no tener el formato largo.
+    no_proc[:] = [x for x in no_proc if x.get("archivo") not in ancha["leidas"]]
+    en_plataforma = {}
+    for k, x in plan.items():
+        ks = [norm(c) for c in _campanas(x["campana"])]
+        vs = [ancha["campanas"][c]["gasto"] for c in ks if "gasto" in ancha["campanas"].get(c, {})]
+        if vs:
+            en_plataforma[k] = (sum(vs), [ancha["citas"][c] for c in ks if c in ancha["citas"]])
     # 2, 3 y 4 · Cada campaña contra su presupuesto, su meta y su fecha de fin.
     campanas = []
     for k, x in plan.items():
@@ -398,16 +467,27 @@ def prospero(cfg: dict, periodo: str, hoy: dt.date) -> dict:
         pres, g = numero(x.get("presupuesto")), gasto.get(k, 0.0)
         campanas.append({"campana": cid, "nombre": x.get("nombre"), "presupuesto": pres, "facturado": g, "inicio": iso(fecha(x.get("inicio"))),
                          "fin": iso(fecha(x.get("fin"))), "meta": x.get("meta") or None, "indicador": x.get("indicador") or None})
+        gp, cp = en_plataforma.get(k, (None, []))
+        campanas[-1]["en_plataforma"] = gp
         if pres is not None and g > pres * (1 + tol_p / 100):
-            al.append(alerta("campaign_over_budget", f"{cid} · {x.get('nombre') or ''}: la pauta facturada suma {_num(g)} y el presupuesto es {_num(pres)}; "
-                             f"la política tolera un {tol_p:g} % más", cita, monto=g - pres, clave=f"presupuesto:{cid}"))
+            al.append(alerta("campaign_over_budget", f"{cid}{(' · ' + x['nombre']) if x.get('nombre') else ''}: la pauta facturada suma {_num(g)} y el presupuesto es {_num(pres)}; "
+                             + (f"la plataforma registra aún más, {_num(gp)} en {periodo}; " if gp is not None and gp > g else "")
+                             + f"la política tolera un {tol_p:g} % más", [cita] + (cp if gp is not None and gp > g else []),
+                             monto=max(g, gp or 0) - pres, clave=f"presupuesto:{cid}"))
+        elif pres is not None and gp is not None and gp > pres * (1 + tol_p / 100):
+            # Lo que la plataforma ya gastó también consume el presupuesto, esté facturado o no (CMO-11).
+            al.append(alerta("campaign_over_budget", f"{cid}{(' · ' + x['nombre']) if x.get('nombre') else ''}: la plataforma registra un gasto de {_num(gp)} en {periodo} "
+                             f"y el presupuesto es {_num(pres)}; la política tolera un {tol_p:g} % más", [cita] + cp, monto=gp - pres, clave=f"presupuesto:{cid}"))
+        if gp is not None and g and not _iguales(g, gp, tol_p):
+            al.append(alerta("media_invoice_unmatched", f"{cid}{(' · ' + x['nombre']) if x.get('nombre') else ''}: lo facturado suma {_num(g)} y la plataforma registra {_num(gp)} en {periodo}",
+                             [cita] + cp, monto=abs(gp - g), clave=f"plataforma:{cid}"))
         if not x.get("meta") or not x.get("indicador"):
-            al.append(alerta("campaign_without_goal", f"{cid} · {x.get('nombre') or ''}: el plan no le fija "
+            al.append(alerta("campaign_without_goal", f"{cid}{(' · ' + x['nombre']) if x.get('nombre') else ''}: el plan no le fija "
                              + ("meta ni indicador" if not x.get("meta") and not x.get("indicador") else ("meta" if not x.get("meta") else "indicador")),
                              cita, clave=f"meta:{cid}"))
         if k in tarde:
             ult = max(tarde[k], key=lambda t: t[0])
-            al.append(alerta("campaign_ran_past_end", f"{cid} · {x.get('nombre') or ''}: terminaba el {iso(fecha(x.get('fin')))} y hay pauta facturada hasta el "
+            al.append(alerta("campaign_ran_past_end", f"{cid}{(' · ' + x['nombre']) if x.get('nombre') else ''}: terminaba el {iso(fecha(x.get('fin')))} y hay pauta facturada hasta el "
                              f"{iso(ult[0])} ({', '.join(f[1]['factura'] for f in tarde[k])})", [cita] + [fac.cita(f[1], docs) for f in tarde[k]],
                              monto=sum(f[2] or 0 for f in tarde[k]), dias=(ult[0] - fecha(x.get("fin"))).days, clave=f"fin:{cid}"))
     # 5 · Cada resultado reportado contra la exportación de la plataforma al mismo corte.

@@ -2,7 +2,7 @@
 
 **el agente del pronóstico de la familia CCO** · plugin `criterio-sales`
 
-Corrida del 2026-12-01, sobre el commit `e350c80b`, con cambios en el árbol todavía sin confirmar (sin regenerar el material sintético). **1 puertas · 31 comprobaciones · todas en verde.**
+Corrida del 2026-12-01, sobre el commit `a4d9db3d`, con cambios en el árbol todavía sin confirmar (sin regenerar el material sintético). **1 puertas · 31 comprobaciones · todas en verde.**
 
 > Este archivo lo escribe `python3 scripts/resultados.py` desde una corrida real. No se edita a mano: la corrida siguiente lo reemplaza.
 
@@ -10,7 +10,7 @@ Corrida del 2026-12-01, sobre el commit `e350c80b`, con cambios en el árbol tod
 
 | Puerta | Qué prueba | Comprob. | Tiempo | |
 |---|---|---:|---:|---|
-| `criterio-sales/ventas.py selftest` | El motor de Augusto y Valeria: los lectores de Salesforce, de HubSpot y de cualquier CRM, las fechas mes/día y una entidad mínima con todo mal | 31 | 84 ms | verde |
+| `criterio-sales/ventas.py selftest` | El motor de Augusto y Valeria: los lectores de Salesforce, de HubSpot y de cualquier CRM, las fechas mes/día y una entidad mínima con todo mal | 31 | 77 ms | verde |
 
 Una puerta sin comprobaciones no es una puerta vacía: **genera el material sintético** o verifica una estructura completa, y falla entera si algo no está.
 

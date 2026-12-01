@@ -186,7 +186,7 @@ def dias_de(v) -> int | None:
 
 SEVERIDADES = ("critica", "alta", "media", "baja")
 SEV_SINONIMOS = {"critica": "critica", "critical": "critica", "critico": "critica", "urgente": "critica", "urgent": "critica",
-                 "alta": "alta", "high": "alta", "alto": "alta", "importante": "alta",
+                 "alta": "alta", "high": "alta", "alto": "alta", "importante": "alta", "severe": "alta",
                  "media": "media", "medium": "media", "moderada": "media", "moderate": "media", "medio": "media",
                  "baja": "baja", "low": "baja", "bajo": "baja",
                  "ninguna": "ninguna", "none": "ninguna", "info": "ninguna", "informational": "ninguna",
@@ -276,10 +276,10 @@ ALIAS_ESCANER = {
     "titulo": ["titulo", "title", "name", "plugin_name", "definition_name", "vulnerability", "nombre", "vulnerability_title"],
     "severidad": ["severidad", "severity", "vulnerabilityseveritylevel", "risk", "riesgo", "risk_factor", "vulnerability_severity_level"],
     "cvss": ["cvss", "cvss_score", "cvssscore", "cvss_base_score", "cvss_v4", "cvss_v4_0_base_score", "definition_cvss4_base_score",
-             "cvss_v3_base_score", "definition_cvss3_base_score", "cvss_v3", "puntaje_cvss", "vulnerability_cvss_score"],
+             "cvss_v3_base_score", "definition_cvss3_base_score", "cvss_v3", "puntaje_cvss", "vulnerability_cvss_score", "cvss_base", "cvss3_base", "vulnerability_cvssv3_score"],
     "primera": ["primera_deteccion", "first_found", "first_seen", "first_observed", "firstseentimestamp", "first_detected", "first_discovered", "date_first_discovered", "detectada"],
     "fecha": ["fecha_escaneo", "scan_date", "fecha", "last_seen", "lastseentimestamp", "last_found", "last_detected", "date_most_recently_discovered"],
-    "estado": ["estado", "state", "status", "vulnerability_status"],
+    "estado": ["estado", "state", "status", "vulnerability_status", "vuln_status"],
     # El identificador del fabricante, para el hallazgo sin CVE: Plugin ID en Tenable (F-08), QID en Qualys.
     "plugin": ["plugin_id", "definition_id", "plugin", "qid"],
 }
@@ -696,13 +696,15 @@ def alexis(cfg: dict, periodo: str, hoy: dt.date) -> dict:
 
 # ================================================================ Guillermo · las vulnerabilidades
 
-ALIAS_ACTIVOS = {"activo": ["activo", "host", "hostname", "asset", "nombre", "equipo"], "alcance": ["alcance", "en_alcance", "in_scope", "escanear"],
+ALIAS_ACTIVOS = {"activo": ["activo", "host", "hostname", "asset", "nombre", "equipo"],
+                 # La IP del activo: los escáneres lo identifican por ella cuando el inventario lo nombra por su hostname (CISO-14).
+                 "ip": ["ip", "ip_address", "direccion_ip", "asset_ip_address"], "alcance": ["alcance", "en_alcance", "in_scope", "escanear"],
                  "criticidad": ["criticidad", "criticality"], "responsable": ["responsable", "owner", "dueno"], "tipo": ["tipo", "type"]}
 ALIAS_SEGUIMIENTO = {"activo": ALIAS_ESCANER["activo"], "vulnerabilidad": ALIAS_ESCANER["vulnerabilidad"],
                      "estado": ["estado", "status", "state"], "cierre": ["fecha_cierre", "cerrada_el", "closed_on", "resuelta_el", "cierre"],
                      "ticket": ["ticket", "caso", "id_ticket", "solicitud"]}
 ALIAS_EXCEPCIONES = {"vulnerabilidad": ALIAS_ESCANER["vulnerabilidad"], "activo": ALIAS_ESCANER["activo"],
-                     "vence": ["vence", "vencimiento", "valida_hasta", "expira", "expires"], "aprobada_por": ["aprobada_por", "aprobo", "approved_by"]}
+                     "vence": ["vence", "vencimiento", "valida_hasta", "expira", "expires", "expiration_date", "expiry_date", "valid_until", "vigencia_hasta", "vigente_hasta"], "aprobada_por": ["aprobada_por", "aprobo", "approved_by"]}
 CERRADA = ("cerrada", "cerrado", "closed", "resuelta", "resuelto", "remediada", "remediado", "fixed", "corregida", "corregido")
 
 
@@ -747,7 +749,7 @@ def guillermo(cfg: dict, periodo: str, hoy: dt.date) -> dict:
     # Las excepciones aprobadas.
     excepciones = []
     t = leer_tabla(docs, "60-remediacion", ("excepciones",), ["vulnerabilidad", "vence"], ["activo", "aprobada_por"], ALIAS_EXCEPCIONES,
-                   cols.get("exceptions"), [], "el registro de excepciones")
+                   cols.get("exceptions"), no_proc, "el registro de excepciones")   # sin columnas, se dice (CISO-15)
     for x in t.filas if t else []:
         excepciones.append({"vuln": vuln_id(x["vulnerabilidad"]), "a": norm(x.get("activo")), "activo": x.get("activo") or "",
                             "vence": fecha(x["vence"]), "aprobada_por": x.get("aprobada_por") or "", "cita": t.cita(x, docs)})
@@ -818,7 +820,7 @@ def guillermo(cfg: dict, periodo: str, hoy: dt.date) -> dict:
     ventana = int(umbral(cfg, "scan_window_days"))
     desde = hoy - dt.timedelta(days=ventana)
     cobertura = []
-    inv = leer_tabla(docs, "00-referencia", ("inventario", "activos"), ["activo"], ["alcance", "criticidad", "responsable", "tipo"], ALIAS_ACTIVOS,
+    inv = leer_tabla(docs, "00-referencia", ("inventario", "activos"), ["activo"], ["ip", "alcance", "criticidad", "responsable", "tipo"], ALIAS_ACTIVOS,
                      cols.get("assets"), no_proc, "el inventario de activos")
     # Solo cuentan las exportaciones que dicen qué equipos se escanearon: la de Defender lista
     # vulnerabilidades, y un equipo sin ninguna no aparece en ella (F-09).
@@ -826,12 +828,13 @@ def guillermo(cfg: dict, periodo: str, hoy: dt.date) -> dict:
     if scans and not cubren:
         no_proc.append({"archivo": "50-escaneos/", "motivo": "las exportaciones de Microsoft Defender listan vulnerabilidades, no los equipos escaneados: "
                                                              "la cobertura del inventario no se calcula sin otra exportación que lo diga"})
-    inventariados = {norm(x["activo"]) for x in (inv.filas if inv else [])}
+    inventariados = {norm(x["activo"]) for x in (inv.filas if inv else [])} | {norm(x.get("ip")) for x in (inv.filas if inv else []) if x.get("ip")}
     for x in inv.filas if inv and (cubren or not scans) else []:
         a = norm(x["activo"])
         if x.get("alcance") not in (None, "") and not si(x["alcance"]):
             continue
-        visto = max((e["fecha"] for e in cubren if a in e["activos"]), default=None)
+        ip = norm(x.get("ip")) if x.get("ip") else None
+        visto = max((e["fecha"] for e in cubren if a in e["activos"] or (ip and ip in e["activos"])), default=None)
         cobertura.append({"activo": x["activo"], "criticidad": x.get("criticidad") or "", "ultimo_escaneo": iso(visto),
                           "en_ventana": bool(visto and visto >= desde)})
         if not visto or visto < desde:
