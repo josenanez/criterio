@@ -2,7 +2,7 @@
 
 **la agente contralora de la familia CFO** · plugin `criterio-finance`
 
-Corrida del 2026-12-01, sobre el commit `e8a38b69`, con cambios en el árbol todavía sin confirmar (sin regenerar el material sintético). **1 puertas · 125 comprobaciones · todas en verde.**
+Corrida del 2026-12-01, sobre el commit `2cd4e929`, con cambios en el árbol todavía sin confirmar (sin regenerar el material sintético). **1 puertas · 125 comprobaciones · todas en verde.**
 
 > Este archivo lo escribe `python3 scripts/resultados.py` desde una corrida real. No se edita a mano: la corrida siguiente lo reemplaza.
 
@@ -10,7 +10,7 @@ Corrida del 2026-12-01, sobre el commit `e8a38b69`, con cambios en el árbol tod
 
 | Puerta | Qué prueba | Comprob. | Tiempo | |
 |---|---|---:|---:|---|
-| `criterio-finance/finanzas.py selftest` | El motor de Clara y Tomás: números, fechas, lectores de la DIAN y del SRI, y una entidad mínima | 125 | 164 ms | verde |
+| `criterio-finance/finanzas.py selftest` | El motor de Clara y Tomás: números, fechas, lectores de la DIAN y del SRI, y una entidad mínima | 125 | 231 ms | verde |
 
 Una puerta sin comprobaciones no es una puerta vacía: **genera el material sintético** o verifica una estructura completa, y falla entera si algo no está.
 

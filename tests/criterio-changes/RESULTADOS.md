@@ -2,7 +2,7 @@
 
 **el agente de los cambios y el servicio de la familia CTO** · plugin `criterio-changes`
 
-Corrida del 2026-12-01, sobre el commit `e8a38b69`, con cambios en el árbol todavía sin confirmar (sin regenerar el material sintético). **1 puertas · 8 comprobaciones · todas en verde.**
+Corrida del 2026-12-01, sobre el commit `2cd4e929`, con cambios en el árbol todavía sin confirmar (sin regenerar el material sintético). **1 puertas · 8 comprobaciones · todas en verde.**
 
 > Este archivo lo escribe `python3 scripts/resultados.py` desde una corrida real. No se edita a mano: la corrida siguiente lo reemplaza.
 
@@ -10,7 +10,7 @@ Corrida del 2026-12-01, sobre el commit `e8a38b69`, con cambios en el árbol tod
 
 | Puerta | Qué prueba | Comprob. | Tiempo | |
 |---|---|---:|---:|---|
-| `criterio-changes/tecnologia.py selftest` | El motor de Fausto y Domingo: cada cambio contra su aprobación y cada servicio contra su nivel, y cada activo, licencia, proveedor y cuenta de la nube contra lo que le corresponde | 8 | 72 ms | verde |
+| `criterio-changes/tecnologia.py selftest` | El motor de Fausto y Domingo: cada cambio contra su aprobación y cada servicio contra su nivel, y cada activo, licencia, proveedor y cuenta de la nube contra lo que le corresponde | 8 | 70 ms | verde |
 
 Una puerta sin comprobaciones no es una puerta vacía: **genera el material sintético** o verifica una estructura completa, y falla entera si algo no está.
 

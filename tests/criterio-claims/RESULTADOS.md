@@ -2,7 +2,7 @@
 
 **la agente de lo que se anuncia de la familia CMO** · plugin `criterio-claims`
 
-Corrida del 2026-12-01, sobre el commit `e8a38b69`, con cambios en el árbol todavía sin confirmar (sin regenerar el material sintético). **1 puertas · 9 comprobaciones · todas en verde.**
+Corrida del 2026-12-01, sobre el commit `2cd4e929`, con cambios en el árbol todavía sin confirmar (sin regenerar el material sintético). **1 puertas · 9 comprobaciones · todas en verde.**
 
 > Este archivo lo escribe `python3 scripts/resultados.py` desde una corrida real. No se edita a mano: la corrida siguiente lo reemplaza.
 
@@ -10,7 +10,7 @@ Corrida del 2026-12-01, sobre el commit `e8a38b69`, con cambios en el árbol tod
 
 | Puerta | Qué prueba | Comprob. | Tiempo | |
 |---|---|---:|---:|---|
-| `criterio-claims/mercadeo.py selftest` | El motor de Lucía y Próspero: cada afirmación contra su soporte y cada pieza contra su aprobación, y cada campaña contra su presupuesto y su resultado | 9 | 73 ms | verde |
+| `criterio-claims/mercadeo.py selftest` | El motor de Lucía y Próspero: cada afirmación contra su soporte y cada pieza contra su aprobación, y cada campaña contra su presupuesto y su resultado | 9 | 67 ms | verde |
 
 Una puerta sin comprobaciones no es una puerta vacía: **genera el material sintético** o verifica una estructura completa, y falla entera si algo no está.
 
