@@ -196,30 +196,6 @@
    }
   },
   {
-   "incremento": 12,
-   "version": "1.8.0",
-   "estado": "en curso",
-   "industrias": [],
-   "es": {
-    "titulo": "Qualys VMDR y Rapid7 InsightVM",
-    "entra": [
-     "Las detecciones de Qualys VMDR y de Rapid7 InsightVM con su estado, su severidad y su CVSS, el inventario de activos de Qualys y el registro de excepciones, desde exportaciones reales",
-     "El inventario se cruza con los escaneos también por la IP; un registro de excepciones con columnas que no se reconocen se dice, no se descarta",
-     "El catálogo KEV oficial de CISA"
-    ],
-    "prueba": "Guillermo sobre dos escaneos de cada escáner: 29 vulnerabilidades fuera de plazo, 26 del catálogo KEV vencidas y 2 activos sin escaneo, con la excepción vigente respetada; exacto contra la clave del analista; la prueba de José con exportaciones reales sintetizadas (2026-12-01)"
-   },
-   "en": {
-    "titulo": "Qualys VMDR and Rapid7 InsightVM",
-    "entra": [
-     "Qualys VMDR and Rapid7 InsightVM detections with their status, severity and CVSS, the Qualys asset inventory and the exceptions register, from real exports",
-     "The inventory is matched to the scans by IP as well; an exceptions register with unrecognised columns is reported, not dropped",
-     "CISA's official KEV catalog"
-    ],
-    "prueba": "Guillermo on two scans from each scanner: 29 vulnerabilities past SLA, 26 overdue KEV entries and 2 unscanned assets, honouring the live exception; exactly the analyst's key; José's test with synthesised real exports (2026-12-01)"
-   }
-  },
-  {
    "incremento": 9,
    "version": "1.5.0",
    "estado": "liberada",
@@ -308,6 +284,30 @@
      "A banking entity in Panama, with every signal seeded, run by Alexis, Guillermo and Amparo"
     ],
     "prueba": "Round 6 in Panama: 25 of 25 signals and 8 of 8 data items"
+   }
+  },
+  {
+   "incremento": 12,
+   "version": "1.8.0",
+   "estado": "en curso",
+   "industrias": [],
+   "es": {
+    "titulo": "Qualys VMDR y Rapid7 InsightVM",
+    "entra": [
+     "Las detecciones de Qualys VMDR y de Rapid7 InsightVM con su estado, su severidad y su CVSS, el inventario de activos de Qualys y el registro de excepciones, desde exportaciones reales",
+     "El inventario se cruza con los escaneos también por la IP; un registro de excepciones con columnas que no se reconocen se dice, no se descarta",
+     "El catálogo KEV oficial de CISA"
+    ],
+    "prueba": "Guillermo sobre dos escaneos de cada escáner: 29 vulnerabilidades fuera de plazo, 26 del catálogo KEV vencidas y 2 activos sin escaneo, con la excepción vigente respetada; exacto contra la clave del analista; la prueba de José con exportaciones reales sintetizadas (2026-12-01)"
+   },
+   "en": {
+    "titulo": "Qualys VMDR and Rapid7 InsightVM",
+    "entra": [
+     "Qualys VMDR and Rapid7 InsightVM detections with their status, severity and CVSS, the Qualys asset inventory and the exceptions register, from real exports",
+     "The inventory is matched to the scans by IP as well; an exceptions register with unrecognised columns is reported, not dropped",
+     "CISA's official KEV catalog"
+    ],
+    "prueba": "Guillermo on two scans from each scanner: 29 vulnerabilities past SLA, 26 overdue KEV entries and 2 unscanned assets, honouring the live exception; exactly the analyst's key; José's test with synthesised real exports (2026-12-01)"
    }
   }
  ]
