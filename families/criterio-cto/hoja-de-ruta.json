@@ -218,8 +218,8 @@
   },
   {
    "incremento": 7,
-   "version": null,
-   "estado": "siguiente",
+   "version": "0.7.0",
+   "estado": "en curso",
    "industrias": [],
    "paises": [
     {
@@ -245,18 +245,42 @@
     }
    ],
    "es": {
-    "titulo": "Las exportaciones de las herramientas y la norma de cada país",
+    "titulo": "ServiceNow, Jira Service Management, Flexera y la facturación de AWS",
     "entra": [
-     "ServiceNow, Jira Service Management, Flexera y la facturación de AWS, Azure y Google Cloud, cada una con su fuente verificada o con los encabezados de una exportación real",
-     "La guía de ITIL 4, los objetivos de COBIT 2019, la norma de la SBS y la Resolución CMN 4.893, verificadas"
+     "Los cambios, los incidentes y la CMDB de ServiceNow, los cambios de Jira Service Management, el cumplimiento de licencias de Flexera y la facturación de AWS (CUR), desde exportaciones reales",
+     "La aprobación que registra el ITSM, con quién y cuándo, cuenta como la de su autoridad de cambio",
+     "Se leen todos los archivos de un tipo, no solo el último; una exportación de varios meses se evalúa en su periodo"
+    ],
+    "prueba": "Fausto y Domingo sobre un trimestre de ServiceNow y Jira: 10 cambios de emergencia de noviembre sin revisión, 3 licencias faltantes y 8 activos en producción sin soporte; exacto contra la clave del analista; la prueba de José con exportaciones reales sintetizadas (2026-12-01)"
+   },
+   "en": {
+    "titulo": "ServiceNow, Jira Service Management, Flexera and AWS billing",
+    "entra": [
+     "ServiceNow changes, incidents and CMDB, Jira Service Management changes, Flexera licence compliance and AWS billing (CUR), from real exports",
+     "The approval the ITSM records, with who and when, counts as the change authority's",
+     "Every file of a kind is read, not only the last; a multi-month export is assessed in its period"
+    ],
+    "prueba": "Fausto and Domingo on a quarter of ServiceNow and Jira: 10 November emergency changes without review, 3 licence shortfalls and 8 production assets out of support; exactly the analyst's key; José's test with synthesised real exports (2026-12-01)"
+   }
+  },
+  {
+   "incremento": 8,
+   "version": null,
+   "estado": "siguiente",
+   "industrias": [],
+   "es": {
+    "titulo": "La norma de cada país y la nube completa",
+    "entra": [
+     "La guía de ITIL 4, los objetivos de COBIT 2019, la norma de la SBS y la Resolución CMN 4.893, verificadas",
+     "La facturación de Azure y de Google Cloud con su presupuesto, desde una exportación real"
     ],
     "prueba": "Cada exportación procesada contra su clave"
    },
    "en": {
-    "titulo": "The tools' exports and each country's regulation",
+    "titulo": "Each country's standard and the full cloud",
     "entra": [
-     "ServiceNow, Jira Service Management, Flexera and AWS, Azure and Google Cloud billing, each with its verified source or the headers of a real export",
-     "The ITIL 4 guide, the COBIT 2019 objectives, the SBS regulation and CMN Resolution 4,893, verified"
+     "The ITIL 4 guidance, the COBIT 2019 objectives, the SBS rule and CMN Resolution 4,893, verified",
+     "Azure and Google Cloud billing with its budget, from a real export"
     ],
     "prueba": "Each export processed against its key"
    }

@@ -378,22 +378,28 @@
   },
   {
    "incremento": 13,
-   "version": null,
-   "estado": "siguiente",
+   "version": "1.8.0",
+   "estado": "en curso",
    "industrias": [],
    "es": {
-    "titulo": "Más exportaciones de ERP",
+    "titulo": "Las exportaciones de Siigo, Alegra, SAP Business One y Odoo",
     "entra": [
-     "Siigo, Alegra, SAP Business One y Odoo, cuando sus encabezados de exportación estén entre las fuentes verificadas"
+     "El balance de prueba, el libro auxiliar, el plan de cuentas, la cartera y las cuentas por pagar por edades y la conciliación bancaria de Siigo Nube, Alegra, SAP Business One y Odoo, leídos sin preguntar desde los encabezados de exportaciones reales, con sus filas de título",
+     "Clara levanta el saldo contrario a la naturaleza de una cuenta —un banco o un inventario en crédito—, cuando la naturaleza es la de la cuenta y no la de su clase",
+     "Tomás procesa el informe de ejecución presupuestal que exporta el ERP cuando no hay versión aprobada mes a mes; Áurea da la caja según libros cuando falta el extracto",
+     "Clara se instala sin facturas que cruzar; proveedores se concilian por su magnitud; el checklist recomendado sin aprobar no levanta tareas vencidas"
     ],
-    "prueba": "Una ronda por ERP, sobre su exportación real"
+    "prueba": "Clara, Tomás y Áurea sobre los cuatro ERP: la cartera y los proveedores que no cuadran con su auxiliar, el extracto que falta, el banco y el inventario en crédito en Siigo y Alegra, la ejecución del ERP leída línea por línea; lo mismo que el analista escribió antes de correr; la prueba de José con exportaciones reales sintetizadas (2026-12-01)"
    },
    "en": {
-    "titulo": "More ERP exports",
+    "titulo": "Siigo, Alegra, SAP Business One and Odoo exports",
     "entra": [
-     "Siigo, Alegra, SAP Business One and Odoo, once their export headers are among the verified sources"
+     "The trial balance, ledger, chart of accounts, receivables and payables ageing and bank reconciliation of Siigo Nube, Alegra, SAP Business One and Odoo, read without asking from the headers of real exports, title rows included",
+     "Clara raises a balance contrary to an account's nature —a bank or inventory with a credit balance— when the nature is the account's own, not its class's",
+     "Tomás processes the budget execution report the ERP exports when there is no approved monthly version; Áurea gives the book cash position when the statement is missing",
+     "Clara installs with no invoices to match; payables reconcile by magnitude; an unapproved recommended checklist raises no overdue tasks"
     ],
-    "prueba": "One round per ERP, on its real export"
+    "prueba": "Clara, Tomás and Áurea on the four ERPs: receivables and payables that do not tie to their subledger, the missing statement, the bank and inventory with credit balances in Siigo and Alegra, the ERP budget execution read line by line; what the analyst wrote before running; José's test with synthesised real exports (2026-12-01)"
    }
   }
  ]

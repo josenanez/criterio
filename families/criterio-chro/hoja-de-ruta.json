@@ -220,25 +220,45 @@
   },
   {
    "incremento": 7,
-   "version": null,
-   "estado": "siguiente",
+   "version": "1.4.0",
+   "estado": "en curso",
    "industrias": [],
    "paises": [],
    "es": {
-    "titulo": "ESCO y las exportaciones de los ATS",
+    "titulo": "La CUOC del DANE y las exportaciones del ATS",
     "entra": [
-     "ESCO como tercer estándar, cuando se verifiquen su descarga en español y portugués y sus términos de reutilización",
-     "Las exportaciones de los ATS más usados en la región, cada una desde su fuente verificada o desde una exportación real"
+     "La CUOC 2026 del DANE, la descarga oficial, como estándar de los perfiles en Colombia",
+     "Las vacantes, las postulaciones y las ofertas que exporta el ATS, sin datos personales"
     ],
-    "prueba": "Una entidad con ESCO y una exportación real de un ATS, con su clave"
+    "prueba": "Norma y Cándido: dos perfiles con códigos que no existen en la CUOC (25291 y 24331), los conocimientos y destrezas que la CUOC exige y los perfiles no traen, y las 7 vacantes abiertas dentro de su plazo; la prueba de José con exportaciones reales sintetizadas (2026-12-01)"
    },
    "en": {
-    "titulo": "ESCO and ATS exports",
+    "titulo": "DANE's CUOC and ATS exports",
     "entra": [
-     "ESCO as a third standard, once its Spanish and Portuguese download and its reuse terms are verified",
-     "The exports of the most used ATS in the region, each from its verified source or from a real export"
+     "DANE's CUOC 2026, the official download, as the profile standard in Colombia",
+     "Requisitions, applications and offers as the ATS exports them, with no personal data"
     ],
-    "prueba": "An entity with ESCO and a real ATS export, with its key"
+    "prueba": "Norma and Cándido: two profiles citing codes that do not exist in the CUOC (25291 and 24331), the knowledge and skills the CUOC requires and the profiles lack, and the 7 open requisitions within their target; José's test with synthesised real exports (2026-12-01)"
+   }
+  },
+  {
+   "incremento": 8,
+   "version": null,
+   "estado": "siguiente",
+   "industrias": [],
+   "es": {
+    "titulo": "ESCO",
+    "entra": [
+     "ESCO como tercer estándar, cuando se verifiquen su descarga en español y portugués y sus términos de reutilización"
+    ],
+    "prueba": "Una entidad con ESCO, con su clave"
+   },
+   "en": {
+    "titulo": "ESCO",
+    "entra": [
+     "ESCO as a third standard, once its Spanish and Portuguese download and its reuse terms are verified"
+    ],
+    "prueba": "An entity with ESCO, with its key"
    }
   }
  ]

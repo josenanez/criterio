@@ -256,8 +256,8 @@
   },
   {
    "incremento": 8,
-   "version": null,
-   "estado": "siguiente",
+   "version": "1.5.0",
+   "estado": "en curso",
    "industrias": [],
    "paises": [
     {
@@ -283,20 +283,40 @@
     }
    ],
    "es": {
-    "titulo": "Las exportaciones de las plataformas y la ley de cada país",
+    "titulo": "Google Ads, Meta y LinkedIn",
     "entra": [
-     "Google Ads, Meta y LinkedIn, cada una con su fuente verificada o con los encabezados de una exportación real",
-     "La Ley 2300 de 2023, lo que pide la Ley 1581 para el mercadeo, y la ley de publicidad de México, el Perú y Brasil, verificadas"
+     "Las exportaciones de rendimiento de Google Ads, Meta y LinkedIn Campaign Manager, las órdenes de compra de la pauta y las audiencias cargadas, desde exportaciones reales",
+     "El gasto de la plataforma contra el presupuesto aprobado y contra lo facturado; una audiencia cargada se revisa contra su autorización aunque ninguna campaña la nombre"
     ],
-    "prueba": "Cada exportación procesada contra su clave"
+    "prueba": "Lucía y Próspero: las tres plataformas por encima de su orden de compra, lo facturado distinto de lo que registra cada una y 1 audiencia sin consentimiento; exacto contra la clave del analista; la prueba de José con exportaciones reales sintetizadas (2026-12-01)"
    },
    "en": {
-    "titulo": "The platforms' exports and each country's law",
+    "titulo": "Google Ads, Meta and LinkedIn",
     "entra": [
-     "Google Ads, Meta and LinkedIn, each with its verified source or the headers of a real export",
+     "Google Ads, Meta and LinkedIn Campaign Manager performance exports, media purchase orders and uploaded audiences, from real exports",
+     "Platform spend against the approved budget and against what was invoiced; an uploaded audience is checked for consent even if no campaign names it"
+    ],
+    "prueba": "Lucía and Próspero: all three platforms over their purchase order, invoiced amounts that differ from each platform and 1 audience without consent; exactly the analyst's key; José's test with synthesised real exports (2026-12-01)"
+   }
+  },
+  {
+   "incremento": 9,
+   "version": null,
+   "estado": "siguiente",
+   "industrias": [],
+   "es": {
+    "titulo": "La ley de cada país",
+    "entra": [
+     "La Ley 2300 de 2023, lo que pide la Ley 1581 para el mercadeo, y la ley de publicidad de México, el Perú y Brasil, verificadas"
+    ],
+    "prueba": "Su material y su ronda"
+   },
+   "en": {
+    "titulo": "Each country's law",
+    "entra": [
      "Law 2300 of 2023, what Law 1581 requires for marketing, and the advertising law of Mexico, Peru and Brazil, verified"
     ],
-    "prueba": "Each export processed against its key"
+    "prueba": "Their material and their round"
    }
   }
  ]

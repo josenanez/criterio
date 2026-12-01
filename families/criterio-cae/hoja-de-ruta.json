@@ -267,8 +267,8 @@
   },
   {
    "incremento": 8,
-   "version": null,
-   "estado": "siguiente",
+   "version": "1.5.0",
+   "estado": "en curso",
    "industrias": [],
    "paises": [
     {
@@ -294,16 +294,40 @@
     }
    ],
    "es": {
-    "titulo": "Las exportaciones de las herramientas de auditoría",
+    "titulo": "TeamMate+ y AuditBoard",
     "entra": [
-     "TeamMate+, AuditBoard, Ideagen (Pentana) y SAP Audit Management, cada una con su fuente verificada o con los encabezados de una exportación real"
+     "El universo auditable y el plan anual de TeamMate+, y los hallazgos y los planes de acción de AuditBoard con sus prórrogas, desde exportaciones reales",
+     "Sin matriz de riesgos, Prudencia toma el riesgo inherente del universo para la cobertura del plan",
+     "Remedios toma la evidencia que la herramienta adjunta a cada acción"
+    ],
+    "prueba": "Prudencia, Justo y Remedios: 9 unidades de riesgo alto sin trabajo, 10 trabajos atrasados, 4 unidades con el ciclo vencido, 15 planes vencidos y 30 con prórrogas repetidas; exacto contra la clave del analista; la prueba de José con exportaciones reales sintetizadas (2026-12-01)"
+   },
+   "en": {
+    "titulo": "TeamMate+ and AuditBoard",
+    "entra": [
+     "The TeamMate+ audit universe and annual plan, and AuditBoard findings and action plans with their extensions, from real exports",
+     "With no risk matrix, Prudencia takes the universe's inherent risk for plan coverage",
+     "Remedios takes the evidence the tool attaches to each action"
+    ],
+    "prueba": "Prudencia, Justo and Remedios: 9 high-risk units without an engagement, 10 engagements behind, 4 units past their cycle, 15 overdue plans and 30 repeatedly extended; exactly the analyst's key; José's test with synthesised real exports (2026-12-01)"
+   }
+  },
+  {
+   "incremento": 9,
+   "version": null,
+   "estado": "siguiente",
+   "industrias": [],
+   "es": {
+    "titulo": "Ideagen y SAP Audit Management",
+    "entra": [
+     "Las exportaciones de Ideagen (Pentana) y de SAP Audit Management, con los encabezados de una exportación real"
     ],
     "prueba": "Cada exportación procesada contra su clave"
    },
    "en": {
-    "titulo": "Audit tool exports",
+    "titulo": "Ideagen and SAP Audit Management",
     "entra": [
-     "TeamMate+, AuditBoard, Ideagen (Pentana) and SAP Audit Management, each with its verified source or the headers of a real export"
+     "Ideagen (Pentana) and SAP Audit Management exports, with the headers of a real export"
     ],
     "prueba": "Each export processed against its key"
    }

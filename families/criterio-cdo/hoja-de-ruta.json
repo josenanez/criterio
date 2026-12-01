@@ -227,8 +227,8 @@
   },
   {
    "incremento": 7,
-   "version": null,
-   "estado": "siguiente",
+   "version": "1.4.0",
+   "estado": "en curso",
    "industrias": [],
    "paises": [
     {
@@ -254,18 +254,40 @@
     }
    ],
    "es": {
-    "titulo": "Las exportaciones de los catálogos de datos",
+    "titulo": "Collibra, Alation, Informatica y el RNBD",
     "entra": [
-     "Collibra, Alation, Microsoft Purview e Informatica, cada una con su fuente verificada o con los encabezados de una exportación real",
-     "El registro de bases de datos personales que exige la ley de cada país, verificado país por país"
+     "Los activos del catálogo de Collibra, el glosario de Alation, las reglas y los resultados de calidad de Informatica, y el Registro Nacional de Bases de Datos de Colombia, desde exportaciones reales",
+     "Un dato clasificado personal o sensible es dato personal, y la marca de registro del propio catálogo cuenta"
+    ],
+    "prueba": "Custodia y Ariadna: 1 dato sensible fuera del registro y 6 reglas de calidad bajo su umbral; exacto contra la clave del analista; la prueba de José con exportaciones reales sintetizadas (2026-12-01)"
+   },
+   "en": {
+    "titulo": "Collibra, Alation, Informatica and the RNBD",
+    "entra": [
+     "Collibra catalog assets, the Alation glossary, Informatica quality rules and results, and Colombia's national database register, from real exports",
+     "Data classified as personal or sensitive is personal data, and the catalog's own register flag counts"
+    ],
+    "prueba": "Custodia and Ariadna: 1 sensitive data element outside the register and 6 quality rules below threshold; exactly the analyst's key; José's test with synthesised real exports (2026-12-01)"
+   }
+  },
+  {
+   "incremento": 8,
+   "version": null,
+   "estado": "siguiente",
+   "industrias": [],
+   "es": {
+    "titulo": "Microsoft Purview y el registro de cada país",
+    "entra": [
+     "La exportación de Microsoft Purview, con los encabezados de una exportación real",
+     "El registro de bases de datos personales que exige la ley de México y del Perú, verificado"
     ],
     "prueba": "Cada exportación procesada contra su clave"
    },
    "en": {
-    "titulo": "Data catalog exports",
+    "titulo": "Microsoft Purview and each country's register",
     "entra": [
-     "Collibra, Alation, Microsoft Purview and Informatica, each with its verified source or the headers of a real export",
-     "The register of personal databases each country's law requires, verified country by country"
+     "The Microsoft Purview export, with the headers of a real export",
+     "The personal database register Mexican and Peruvian law requires, verified"
     ],
     "prueba": "Each export processed against its key"
    }
