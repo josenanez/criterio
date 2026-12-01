@@ -217,20 +217,26 @@ ALIAS = {
                   "discutido": ["discutido_alta_direccion", "alta_direccion", "discussed_senior_management"],
                   "resuelto": ["resuelto", "resolved"],
                   "consejo": ["escalado_consejo", "consejo", "junta", "escalated_board"]},
+    # Los planes de acción exportados de la herramienta —AuditBoard, TeamMate+—, con la marca de su evidencia (CAE-12).
+    "acciones": {"accion": ["accion", "id_accion", "action_id", "action"],
+                 "hallazgo": ["hallazgo", "id_hallazgo", "issue_id", "finding_id", "finding"],
+                 "evidencia": ["evidencia", "evidencia_adjunta", "evidence_attached", "evidence", "con_evidencia"],
+                 "avance": ["avance", "porcentaje_de_avance", "completion", "completion_pct", "progress"]},
 }
 REQ = {
     "universo": ["unidad"], "matriz": ["riesgo", "calificacion"], "plan": ["trabajo"], "equipo": ["auditor", "horas"],
     "cargos": ["auditor", "unidad"], "asignaciones": ["trabajo", "auditor"], "programa": ["paso"], "papeles": ["papel"],
-    "hallazgos": ["hallazgo"], "aceptados": ["riesgo"],
+    "hallazgos": ["hallazgo"], "aceptados": ["riesgo"], "acciones": ["accion", "hallazgo"],
 }
 PATRONES = {
     "universo": ("universo", "universe"), "matriz": ("matriz", "risk_matrix", "riesgos_de"), "plan": ("plan_anual", "plan_de_auditoria", "plan"),
     "equipo": ("equipo", "team"), "cargos": ("cargos", "historia"), "asignaciones": ("asignaciones", "assignments"),
     "programa": ("programa", "program"), "papeles": ("indice", "papeles", "workpapers"),
     "hallazgos": ("registro_hallazgos", "hallazgos", "findings"), "aceptados": ("riesgos_aceptados", "accepted"),
+    "acciones": ("planes_de_accion", "action_plans", "acciones"),
 }
 CARPETA = {"universo": "10-plan", "matriz": "10-plan", "plan": "10-plan", "equipo": "00-referencia", "cargos": "00-referencia",
-           "asignaciones": "20-trabajos", "hallazgos": "30-seguimiento", "aceptados": "30-seguimiento"}
+           "asignaciones": "20-trabajos", "hallazgos": "30-seguimiento", "aceptados": "30-seguimiento", "acciones": "30-seguimiento"}
 
 
 def tabla(cfg: dict, que: str, no_proc: list, ruta: Path | None = None) -> Hoja | None:
@@ -390,6 +396,16 @@ def prudencia(cfg: dict, periodo: str, hoy: dt.date) -> dict:
         if cal in alto and not cubre:
             al.append(alerta("high_risk_not_covered", f"{r['riesgo']} · {r.get('descripcion') or ''}: calificado {r.get('calificacion')} en la matriz y "
                              f"ningún trabajo del plan lo cubre (norma 9.4)", matriz.cita(r, docs), clave=f"riesgo:{r['riesgo']}"))
+    # Sin matriz de riesgos, el riesgo de cada unidad es el que le da el universo (el riesgo inherente
+    # de TeamMate+, de Ideagen): una unidad de riesgo alto sin trabajo en el plan (CAE-13).
+    if matriz is None and universo is not None:
+        en_plan = {norm(x.get("unidad")) for x in activos if x.get("unidad")}
+        for u in universo.filas:
+            cal = norm(u.get("nivel"))
+            if cal in alto and norm(u["unidad"]) not in en_plan:
+                riesgos.append({"riesgo": u["unidad"], "descripcion": u.get("nombre"), "calificacion": u.get("nivel"), "unidad": u["unidad"], "trabajos": [], "alto": True})
+                al.append(alerta("high_risk_not_covered", f"{u['unidad']}{' · ' + u['nombre'] if u.get('nombre') else ''}: calificada {u.get('nivel')} en el universo auditable "
+                                 f"—no hay matriz de riesgos— y ningún trabajo del plan la cubre (norma 9.4)", universo.cita(u, docs), clave=f"riesgo:{u['unidad']}"))
     # 2 · Cada unidad del universo contra su ciclo.
     cic = ciclos(cfg)
     unidades = []
@@ -669,6 +685,15 @@ def remedios(cfg: dict, periodo: str, hoy: dt.date) -> dict:
     evid = {}
     for x in ficha.get("evidence") or []:
         evid.setdefault(norm(x.get("finding")), []).append(x)
+    # Un hallazgo cuyas acciones están todas al 100 % y con su evidencia adjunta en la herramienta tiene
+    # la evidencia de su implementación; la cita es la fila de cada acción (CAE-12).
+    acc = tabla(cfg, "acciones", no_proc)
+    por_h = {}
+    for x in acc.filas if acc else []:
+        por_h.setdefault(norm(x["hallazgo"]), []).append(x)
+    for h, xs in por_h.items():
+        if h not in evid and all(_si(x.get("evidencia")) and (numero(str(x.get("avance") or "").rstrip("%")) or 0) >= 100 for x in xs):
+            evid[h] = [{"finding": xs[0]["hallazgo"], "source": acc.cita(x, docs)} for x in xs]
     expl = {}
     for x in ficha.get("delay_explanations") or []:
         expl.setdefault(norm(x.get("finding")), []).append(x)
