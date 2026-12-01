@@ -120,6 +120,8 @@ T = {
         "capitulos": "Capítulos",
         "llm": "Lo ejecuta un modelo de lenguaje (LLM), que puede equivocarse: por eso ningún dato llega sin su fuente, y la decisión es de quien la firma.",
         "pantalla": "Texto en pantalla en inglés.",
+        # El video no tiene voz: quien no ve la pantalla lo tiene completo en la transcripción (WCAG 1.2.1).
+        "sin_voz": "Sin voz: todo lo que dice el video está escrito, completo, en su transcripción: {url}",
         "pantalla_uso": "Los textos en pantalla están en inglés; la sesión de Claude Code, en español.",
         "gemelo": {"en": "En inglés: {url}", "es": "En español: {url}"},
         "y": " y ",
@@ -160,6 +162,7 @@ T = {
         "capitulos": "Chapters",
         "llm": "It is run by a language model (LLM), which can be wrong: that is why no data point arrives without its source, and the decision belongs to whoever signs it.",
         "pantalla": "On-screen text in Spanish.",
+        "sin_voz": "No voice-over: everything the video says is written out in full in its transcript: {url}",
         "pantalla_uso": "The on-screen text is in English; the Claude Code session, in Spanish.",
         "gemelo": {"es": "In Spanish: {url}", "en": "In English: {url}"},
         "y": " and ",
@@ -395,7 +398,8 @@ def presentacion(sigla: str, v: dict, uso: dict | None, idioma: str = "es", par:
         ps = paises(sigla, l)
         if ps:
             partes += [t["donde"].format(paises=unir(ps, l))]
-        partes += [anonimato(l), "", t["pagina"].format(url=url_familia(sigla, l)),
+        partes += [anonimato(l), "", t["sin_voz"].format(url=url_familia(sigla, l) + "#videos"),
+                   t["pagina"].format(url=url_familia(sigla, l)),
                    t["analisis"].format(url=url_familia(sigla, l) + "/analisis")]
         if uso:
             # El video de uso en el idioma de la descripción, si está publicado en ese idioma.
@@ -425,7 +429,8 @@ def de_uso(sigla: str, v: dict, pres: dict, idioma: str = "es", par: dict | None
         pres_l = pres.get("en") if l == "en" and pres.get("en") else pres
         partes += [t["uso_que"].format(SIGLA=sigla.upper()), "", t["instalar"],
                    f"/plugin marketplace add {MARKETPLACE}", f"/plugin install criterio-{sigla}@criterio", setup_de(f), "",
-                   anonimato(l), "", t["pagina"].format(url=url_familia(sigla, l)),
+                   anonimato(l), "", t["sin_voz"].format(url=url_familia(sigla, l) + "#videos"),
+                   t["pagina"].format(url=url_familia(sigla, l)),
                    t["presentacion"].format(url=yt(pres_l["id"])), *gemelo(l, idioma, par), t["codigo"].format(url=REPO), ""]
         partes += bloque_capitulos(caps, l) + ["", t["llm"], "", t["hashtags"]]
         out[l] = {"title": titulo_de(v, par, idioma, l) or T["en"]["titulo_uso_en"].format(SIGLA=sigla.upper()), "description": "\n".join(partes)}
@@ -474,6 +479,7 @@ def de_alcance(v: dict, publicadas: list[str], idioma: str = "es", par: dict | N
             partes.append(t["familia"].format(SIGLA=s.upper(), rol=f["nivel_c"]["portada"]["rol"],
                                               agentes=unir([a["nombre"] for a in f["agentes"]], l)))
         partes += ["", t["alcance_paises"].format(paises=unir(vistos, l)), anonimato(l), "",
+                   t["sin_voz"].format(url=f"{PORTAL}{'/es' if l == 'es' else ''}/agents#videos"),
                    t["agentes_url"].format(url=f"{PORTAL}{'/es' if l == 'es' else ''}/agents"),
                    *gemelo(l, idioma, par), t["codigo"].format(url=REPO), "", t["instalar"], f"/plugin marketplace add {MARKETPLACE}", ""]
         partes += bloque_capitulos(caps, l) + ["", t["llm"], "", t["hashtags"]]

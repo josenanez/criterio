@@ -106,7 +106,7 @@ The marketplace is added once, and after that you install what you need.
 from GitHub → `josenanez/criterio`.
 
 **To see it working before opening your own documents**, the demo: a test organisation with the
-agents of six families already run and Rostrum on it, in about five minutes.
+agents of all twelve families already run and Rostrum on it, in about five minutes.
 
 ```
 /plugin install criterio-server@criterio

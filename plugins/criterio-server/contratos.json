@@ -69,7 +69,7 @@
    }
   },
   "server-demo": {
-   "funcion": "Deja una organización de prueba con los agentes de seis familias ya corridos y levanta Rostrum sobre ella; no procesa ningún documento de la persona (decisión 0029).",
+   "funcion": "Deja una organización de prueba con los agentes de las doce familias ya corridos y levanta Rostrum sobre ella; no procesa ningún documento de la persona (decisión 0029).",
    "entrada": {
     "argumento": "[carpeta donde dejarla] o vacío",
     "lee": [

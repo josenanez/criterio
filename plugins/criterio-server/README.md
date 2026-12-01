@@ -46,7 +46,7 @@ changes how it gets used — **it lets anyone leave any agent a written question
 |---|---|
 | `/criterio-server:server-setup` | The map: which agents of which families are in the working folder and where each one's state is |
 | `/criterio-server:server-start` | The portal running on the map, and what to ask the organisation for to publish it |
-| `/criterio-server:server-demo` | The five-minute demo: a test organisation with the agents of six families already run, and Rostrum on it, without processing any document of yours |
+| `/criterio-server:server-demo` | The five-minute demo: a test organisation with the agents of all twelve families already run, and Rostrum on it, without processing any document of yours |
 
 ## Install
 
@@ -466,9 +466,15 @@ Acceptance criteria in [ACCEPTANCE.md](ACCEPTANCE.md).
 
 The full walk, with Chromium, axe-core and the W3C validator (Nu Html Checker, needs Java), is
 in [`tests/criterio-server/accesibilidad/`](../../tests/criterio-server/accesibilidad/).
-`npm ci && npm run auditar` starts the demo —six families— and walks every linked page at 1280,
+`npm ci && npm run auditar` starts the demo —all twelve families— and walks every linked page at 1280,
 768, 390 and 320 px, and validates its HTML; with `BASE=http://127.0.0.1:<port>` it walks a
 Rostrum that is already running. It also checks the keyboard, the phone menu, the form and motion.
+
+**Latest run, 2026-12-01: everything passes.** 470 pages of the demo, at the four widths, no axe or
+W3C validator failure. It found two things, now fixed: on a phone, a long column label overflowed its
+row in tables that stack, and that box could not be reached with the keyboard. What the audit cannot
+tell —whether a blind person gets to what they need with a screen reader— is tested by hand, with the
+tasks in [`LECTOR.md`](../../tests/criterio-server/accesibilidad/LECTOR.md).
 
 ## The menu, the agents' pages and the case pages
 

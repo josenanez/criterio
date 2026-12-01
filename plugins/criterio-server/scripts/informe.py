@@ -149,8 +149,8 @@ h2.t{{font-size:1.06rem;font-weight:600;margin:1.8em 0 .5em;padding:0;border:0}}
   table.apila thead{{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}}
   table.apila tr{{padding:10px 0;border-bottom:1px solid {FILETE}}}
   table.apila td{{border:0;padding:3px 0}}
-  table.apila td[data-col]{{position:relative;padding-left:8.2em;min-height:1.6em}}
-  table.apila td[data-col]::before{{content:attr(data-col);position:absolute;left:0;top:.45em;width:7.6em;
+  table.apila td[data-col]{{display:flow-root;padding-left:8.2em;min-height:1.6em}}
+  table.apila td[data-col]::before{{content:attr(data-col);float:left;margin:.45em 0 0 -8.2em;width:7.6em;
     font-size:.75rem;line-height:1.25;letter-spacing:.04em;text-transform:uppercase;color:{APAGADO};font-weight:600}}}}
 .decision dt{{color:{APAGADO};font-size:.82rem;text-transform:uppercase;
   letter-spacing:.06em;font-weight:600;padding-top:2px}}
@@ -490,8 +490,10 @@ def barra(seccion, org):
 # la página de paradas inútiles.
 # La caja que se desliza se alcanza con el teclado. Una tabla que se desliza ella misma —la de una
 # corrida guardada, cuya hoja la vuelve bloque en un teléfono— también (ronda 11, todas las familias).
+# Y la que se pasa de alto: en el teléfono, una etiqueta de columna larga ya no se sale de su fila
+# (la etiqueta flota dentro de la celda, que la contiene; auditoría del 2026-12-01).
 DESLIZA = ("<script>(function(){function f(){document.querySelectorAll('.tabla, table').forEach(function(t){"
-           "if(t.scrollWidth>t.clientWidth+1){t.tabIndex=0}else{t.removeAttribute('tabindex')}})}"
+           "if(t.scrollWidth>t.clientWidth+1||t.scrollHeight>t.clientHeight+1){t.tabIndex=0}else{t.removeAttribute('tabindex')}})}"
            "f();addEventListener('resize',f)})()</script>")
 
 

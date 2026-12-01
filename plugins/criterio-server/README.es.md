@@ -47,7 +47,7 @@ que cambia cómo se usa— **deja dejarle preguntas escritas a cualquier agente*
 |---|---|
 | `/criterio-server:server-setup` | El mapa: qué agentes de qué familias hay en la carpeta de trabajo y dónde está el estado de cada uno |
 | `/criterio-server:server-start` | El portal levantado sobre el mapa, y qué pedirle a la organización para publicarlo |
-| `/criterio-server:server-demo` | La demostración en cinco minutos: una organización de prueba con los agentes de seis familias ya corridos, y Rostrum sobre ella, sin procesar ningún documento tuyo |
+| `/criterio-server:server-demo` | La demostración en cinco minutos: una organización de prueba con los agentes de las doce familias ya corridos, y Rostrum sobre ella, sin procesar ningún documento tuyo |
 
 ## Instalación
 
@@ -467,10 +467,17 @@ volver atrás:
 
 El recorrido completo, con Chromium, axe-core y el validador del W3C (Nu Html Checker, pide
 Java), está en [`tests/criterio-server/accesibilidad/`](../../tests/criterio-server/accesibilidad/).
-`npm ci && npm run auditar` levanta la demostración —seis familias— y recorre cada página enlazada
+`npm ci && npm run auditar` levanta la demostración —las doce familias— y recorre cada página enlazada
 a 1280, 768, 390 y 320 px, y valida su HTML; con `BASE=http://127.0.0.1:<puerto>` recorre un
 Rostrum que ya está corriendo. Revisa también el teclado, el menú del teléfono, el
 formulario y el movimiento.
+
+**La última corrida, el 2026-12-01: todo cumple.** 470 páginas de la demostración, a los cuatro anchos,
+ninguna falla de axe ni del validador del W3C. Encontró dos cosas, ya corregidas: en el teléfono, una
+etiqueta de columna larga se salía de su fila en las tablas que se apilan, y esa caja quedaba sin
+alcance con el teclado. Lo que la auditoría no puede decir —si una persona ciega llega a lo que busca
+con un lector de pantalla— se prueba a mano, con las tareas de
+[`LECTOR.md`](../../tests/criterio-server/accesibilidad/LECTOR.md).
 
 ## El menú, las páginas de los agentes y las de cada caso
 

@@ -107,7 +107,7 @@ marketplace se agrega una vez, y después se instala lo que haga falta.
 marketplace desde GitHub → `josenanez/criterio`.
 
 **Para verlo funcionar antes de abrir tus documentos**, la demostración: una organización de prueba
-con los agentes de seis familias ya corridos y Rostrum sobre ella, en unos cinco minutos.
+con los agentes de las doce familias ya corridos y Rostrum sobre ella, en unos cinco minutos.
 
 ```
 /plugin install criterio-server@criterio

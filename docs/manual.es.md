@@ -1936,7 +1936,7 @@ Este manual se genera con `scripts/manual.py` desde la tabla del README de cada 
 
 ### `/criterio-server:server-demo`
 
-**Qué hace.** La demostración en cinco minutos: una organización de prueba con los agentes de seis familias ya corridos, y Rostrum sobre ella, sin procesar ningún documento tuyo
+**Qué hace.** La demostración en cinco minutos: una organización de prueba con los agentes de las doce familias ya corridos, y Rostrum sobre ella, sin procesar ningún documento tuyo
 
 **Argumento.** `[carpeta donde dejarla] o vacío`
 

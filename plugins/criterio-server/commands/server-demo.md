@@ -1,5 +1,5 @@
 ---
-description: La demostración de Criterio en cinco minutos — una organización de prueba con los agentes de seis familias ya corridos y Rostrum levantado sobre ella, sin procesar ningún documento tuyo
+description: La demostración de Criterio en cinco minutos — una organización de prueba con los agentes de las doce familias ya corridos y Rostrum levantado sobre ella, sin procesar ningún documento tuyo
 argument-hint: "[carpeta donde dejarla] o vacío para ./criterio-demo"
 allowed-tools: Read, Glob, Bash(python3:*), Bash(ls:*)
 ---
@@ -12,7 +12,7 @@ allowed-tools: Read, Glob, Bash(python3:*), Bash(ls:*)
 
 Quien instala Criterio quiere verlo funcionar antes de abrirle sus propios documentos. Esto es eso:
 una organización de prueba —un banco, una cadena de almacenes, un banco de la región andina y una
-presidencia— con los agentes de seis familias ya corridos sobre ella, y Rostrum mostrándolo
+presidencia— con los agentes de las doce familias ya corridos sobre ella, y Rostrum mostrándolo
 ([decisión 0029](https://github.com/josenanez/criterio/blob/main/docs/decisions/0029-la-demostracion.md)).
 
 **Nada tuyo se procesa.** El material es sintético, sale de las pruebas del repositorio y viene

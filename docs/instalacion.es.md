@@ -65,7 +65,7 @@ GitHub → `josenanez/criterio`.
 
 ## 3 · La demostración, antes de abrir tus documentos
 
-Opcional, y recomendable: una organización de prueba con los agentes de seis familias ya corridos y
+Opcional, y recomendable: una organización de prueba con los agentes de las doce familias ya corridos y
 Rostrum sobre ella, en unos cinco minutos. Ábrela en una carpeta vacía:
 
 ```

@@ -65,7 +65,7 @@ In **Claude Cowork**: Customise → Explore plugins → Personal → **+** → A
 
 ## 3 · The demo, before opening your documents
 
-Optional, and recommended: a test organisation with the agents of six families already run and
+Optional, and recommended: a test organisation with the agents of all twelve families already run and
 Rostrum on it, in about five minutes. Open it in an empty folder:
 
 ```

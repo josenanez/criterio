@@ -37,7 +37,7 @@ estado—, y una carpeta en `.criterio/` que no es de ningún agente. Comprueba 
 
 ## La auditoría de accesibilidad y el validador del W3C, 2026-11-13
 
-Sobre la demostración de seis familias (`plugins/criterio-server/demo/criterio-demo.zip`), con
+Sobre la demostración de las doce familias (`plugins/criterio-server/demo/criterio-demo.zip`), con
 `accesibilidad/auditar.mjs`, que desde hoy también valida el HTML de cada página con el validador
 del W3C (Nu Html Checker 26.10.12) y levanta la demostración solo.
 
