@@ -823,7 +823,7 @@ SEVERIDAD = {
     "ledger_vs_trial_balance": 1, "einvoice_not_recorded": 2, "recorded_without_einvoice": 2,
     "einvoice_amount_mismatch": 2, "einvoice_duplicate": 2, "invoice_outside_authorization": 2, "bank_unreconciled": 2,
     "account_unreconciled": 2, "transfer_without_approval": 2, "forecast_over_approved": 2,
-    "variance_over_threshold": 2, "budget_version_mismatch": 2, "spend_without_budget_line": 2,
+    "variance_over_threshold": 2, "balance_contrary_to_nature": 2, "budget_version_mismatch": 2, "spend_without_budget_line": 2,
     "project_budget_mismatch": 3, "committed_near_approved": 3, "close_task_overdue": 2,
     "close_task_done_without_evidence": 2, "audit_request_unanswered": 2, "reconciling_item_aged": 3,
     "reconciliation_stale": 3, "forecast_stale": 3,
@@ -845,7 +845,7 @@ def cuadre(cfg: dict, periodo: str) -> dict:
     if not tb_f:
         out["no_procesado"].append({"archivo": f"{periodo}/10-contabilidad/", "motivo": "no está el balance de comprobación"})
         return out
-    tb = Tabla(tb_f[0], ["cuenta", "debito", "credito"], ["nombre", "saldo_inicial", "saldo_final"], cols.get("trial_balance"))
+    tb = Tabla(tb_f[0], ["cuenta", "debito", "credito"], ["nombre", "saldo_inicial", "saldo_final", "naturaleza"], cols.get("trial_balance"))
     if tb.faltan:
         out["no_procesado"].append({"archivo": rel(tb.ruta, docs), "motivo": f"faltan las columnas {', '.join(tb.faltan)}"})
         return out
@@ -854,7 +854,7 @@ def cuadre(cfg: dict, periodo: str) -> dict:
     if pf:
         pc = Tabla(pf[0], ["cuenta", "naturaleza"], ["nombre"], cols.get("chart"))
         for f in pc.filas:
-            plan[str(f["cuenta"]).strip()] = (str(f.get("naturaleza") or "").strip().upper()[:1])
+            plan[str(f["cuenta"]).strip()] = _nat(f.get("naturaleza")) or (str(f.get("naturaleza") or "").strip().upper()[:1] if str(f.get("naturaleza") or "").strip().upper()[:1] in ("D", "C") else None)
     td = tc = 0.0
     saldos = {}
     for f in tb.filas:
@@ -866,7 +866,15 @@ def cuadre(cfg: dict, periodo: str) -> dict:
                 "saldo_inicial": si, "saldo_final": sf, "cita": tb.cita(f, docs)}
         if si is not None and sf is not None:
             fila["descuadre_saldo"] = redondo(si + d - c - sf)
-        nat = plan.get(cta) or next((plan[k] for k in sorted(plan, key=len, reverse=True) if cta.startswith(k)), None)
+        # La naturaleza de la cuenta: la del propio balance (Siigo, Alegra la traen), la del plan de
+        # cuentas para esa cuenta, o la de su grupo más cercano. Solo la de la cuenta —o la de un grupo de
+        # cuatro dígitos o más— es precisa: la de la clase (1 = débito) no ve las cuentas correctoras,
+        # como la depreciación acumulada, que es crédito dentro del activo (CFO-17).
+        prop = _nat(f.get("naturaleza"))
+        pref = next((k for k in sorted(plan, key=len, reverse=True) if cta.startswith(k) and plan[k]), None)
+        nat = prop or (plan.get(pref) if pref else None)
+        fila["_precisa"] = bool(prop) or bool(pref and (pref == cta or len(pref) >= 4))
+        fila["_nat"] = nat
         if nat and sf is not None and ((nat == "D" and sf < -0.005) or (nat == "C" and sf > 0.005)):
             fila["contraria_a_naturaleza"] = nat
         saldos[cta] = fila
@@ -917,8 +925,38 @@ def cuadre(cfg: dict, periodo: str) -> dict:
                                              {"archivo": rel(my.ruta, docs)}, mov[k][0] - mov[k][1], clave=f"mayor:{k}"))
     else:
         out["no_procesado"].append({"archivo": f"{periodo}/10-contabilidad/", "motivo": "no está el libro mayor"})
+    # El signo del balance: casi todos lo dan con el débito positivo y el crédito negativo; otros dan
+    # cada saldo positivo según su naturaleza. Se decide por las cuentas crédito con saldo: si la mayoría
+    # es positiva, el balance da cada saldo por su naturaleza, y lo contrario es un saldo negativo.
+    cred = [f["saldo_final"] for f in out["cuentas"] if f.get("_nat") == "C" and f.get("saldo_final")]
+    por_naturaleza = bool(cred) and sum(1 for v in cred if v > 0) > len(cred) / 2
+    for f in out["cuentas"]:
+        sf = f.get("saldo_final")
+        if por_naturaleza:
+            f.pop("contraria_a_naturaleza", None)
+            if f.get("_nat") and sf is not None and sf < -0.005:
+                f["contraria_a_naturaleza"] = f["_nat"]
+        # La señal, solo con la naturaleza precisa y por encima de la tolerancia (CFO-17).
+        if f.get("contraria_a_naturaleza") and f.get("_precisa") and abs(sf) > tol:
+            nat = f["contraria_a_naturaleza"]
+            out["alertas"].append(alerta("balance_contrary_to_nature",
+                                         f"cuenta {f['cuenta']}{' · ' + f['nombre'] if f.get('nombre') else ''}: es de naturaleza {'débito' if nat == 'D' else 'crédito'} "
+                                         f"y cierra el periodo con saldo {'crédito' if nat == 'D' else 'débito'} de {mon(abs(sf))}",
+                                         f["cita"], sf, clave=f"naturaleza:{f['cuenta']}"))
+        f.pop("_precisa", None)
+        f.pop("_nat", None)
     out["contrarias"] = [f for f in out["cuentas"] if f.get("contraria_a_naturaleza")]
     return out
+
+
+def _nat(v) -> str | None:
+    """D o C, como la escriba el sistema: D, Débito, Deudora, Debit; C, Crédito, Acreedora, Credit."""
+    n = norm(v)
+    if n in ("d", "db", "dr", "debito", "debitos", "deudora", "deudor", "debit", "debtor", "devedora", "debito_natureza"):
+        return "D"
+    if n in ("c", "cr", "credito", "creditos", "acreedora", "acreedor", "credit", "creditor", "credora"):
+        return "C"
+    return None
 
 
 def saldos_balance(cfg: dict, periodo: str) -> dict:
@@ -1420,7 +1458,12 @@ def checklist(cfg: dict, periodo: str, hoy: dt.date) -> dict:
     out["ruta_critica"] = max((cadena(k) for k in pendientes), key=len, default=[])
     orden = {"vencida": 0, "cumplida sin evidencia": 1, "bloqueada por otra": 2, "en plazo": 3, "cumplida con evidencia": 4}
     out["tareas"] = sorted(tareas.values(), key=lambda x: (CRITICIDAD.get(x["criticidad"], 2), orden[x["estado"]], x["limite"] or "9999", x["id"]))
-    for x in out["tareas"]:
+    # El checklist recomendado del plugin, mientras nadie lo apruebe, es un borrador: sus tareas no son
+    # compromisos de nadie, y una vencida no es una señal. Se calcula y se muestra, sin alertas (CFO-18).
+    borrador = cc.get("source") == "recomendado" and not out["aprobado"]
+    if borrador:
+        out["borrador"] = True
+    for x in out["tareas"] if not borrador else []:
         dias = (hoy - fecha(x["limite"])).days if x["limite"] else None
         if x["estado"] == "vencida" or (x["estado"] == "bloqueada por otra" and dias and dias > 0):
             out["alertas"].append(alerta("close_task_overdue", f"{x['id']} · {x['tarea']}: venció el {x['limite']} y no tiene evidencia",
@@ -1707,6 +1750,42 @@ def traslados(vs: list[dict], ficha: dict) -> dict:
     return out
 
 
+def ejecucion_erp(cfg: dict, anio: str, corte: str) -> dict | None:
+    """Sin una versión aprobada mes a mes, el informe de ejecución que exporta el ERP —el Budget Report
+    de SAP Business One, el análisis presupuestal de Odoo, la ejecución acumulada de Siigo—: lo aprobado
+    y lo real al corte, por cuenta y centro de costo. Cada línea contra el umbral de desviación (CFO-20).
+    No reemplaza el presupuesto aprobado: no trae versiones, ni meses, ni actas."""
+    docs = cfg["_docs"]
+    base = docs / f"presupuesto-{anio}"
+    rutas = sorted(p for p in base.rglob("*") if p.is_file() and p.suffix.lower() in TABLAS
+                   and any(x in norm(p.stem) for x in ("ejecucion", "budget_report", "budget_analysis", "presupuesto_vs", "budget_vs"))) if base.is_dir() else []
+    if not rutas:
+        return None
+    t = Tabla(rutas[-1], ["cuenta", "presupuestado", "ejecutado"], ["centro_costo", "linea", "nombre"], (cfg.get("columns") or {}).get("budget_execution"))
+    if t.faltan:
+        return None
+    var_pct = umbral(cfg, "variance_pct")
+    lineas, alertas = [], []
+    for x in t.filas:
+        pres, ejec = numero(x.get("presupuestado")), numero(x.get("ejecutado"))
+        if pres is None or ejec is None:
+            continue
+        desv = ejec - pres
+        pct = 100 * desv / abs(pres) if pres else None
+        nom = x.get("linea") or x.get("nombre")
+        area, linea = x.get("centro_costo") or "—", f"{x['cuenta']}" + (f" · {nom}" if nom else "")
+        f = {"area": area, "linea": linea, "aprobado": None, "aprobado_al_corte": redondo(pres), "ejecutado": redondo(ejec), "comprometido": None,
+             "disponible": None, "desviacion": redondo(desv), "desviacion_pct": redondo(pct), "cita": [t.cita(x, docs)]}
+        lineas.append(f)
+        if pct is not None and abs(pct) > var_pct:
+            alertas.append(alerta("variance_over_threshold", f"{area} · {linea}: ejecutado {mon(ejec)} contra {mon(pres)} aprobado al corte ({pc(pct, signo=True)} %), "
+                                  "según el informe de ejecución del ERP", f["cita"], desv, clave=f"var:{area}:{x['cuenta']}"))
+    return {"version_vigente": "el informe de ejecución del ERP", "archivo_vigente": rel(t.ruta, docs), "periodos": [corte], "lineas": lineas,
+            "umbral": var_pct, "alertas": alertas, "fuentes": [],
+            "no_procesado": [{"archivo": f"presupuesto-{anio}/10-aprobado/", "motivo": "no hay versión aprobada mes a mes: la ejecución sale del informe del ERP, "
+                                                                                   "sin comprometido, sin proyección y sin actas que revisar"}]}
+
+
 def tomas(cfg: dict, anio: str, corte: str, hoy: dt.date) -> dict:
     _PAIS[0] = N.pais_de(cfg)
     estado = cfg["_estado"] / "presupuesto" / anio
@@ -1718,6 +1797,10 @@ def tomas(cfg: dict, anio: str, corte: str, hoy: dt.date) -> dict:
         if "error" in v:
             no_proc.append({"archivo": v["archivo"], "motivo": v["error"]})
     vig = vigente(vs, ficha, cfg)
+    if vig is None and (erp := ejecucion_erp(cfg, anio, corte)):
+        return {"agente": "tomas", "entidad": cfg.get("entity"), "anio": anio, "corte": corte, "hoy": iso(hoy),
+                "alertas": ordenar(erp.pop("alertas")), "no_procesado": no_proc + erp.pop("no_procesado"),
+                "record_issues": problemas, "partes": {"variance-report": erp}}
     if vig is None:
         # Sin presupuesto el reporte también lleva la entidad y la fecha: nada de «None» (CFO-15).
         return {"agente": "tomas", "entidad": cfg.get("entity"), "anio": anio, "corte": corte, "hoy": iso(hoy), "alertas": [],
@@ -1976,19 +2059,29 @@ def caja(cfg: dict, periodo: str, pol: dict) -> dict:
         else:
             proy = {str(f["cuenta"]).strip().lower(): (numero(f["saldo_proyectado"]), tp.cita(f, docs)) for f in tp.filas}
     consolidado, exposicion = 0.0, {}
+    libros = None
     for sub in sorted(x for x in carpeta.iterdir() if x.is_dir()) if carpeta.is_dir() else []:
         ex = buscar(sub, "extracto", pdf=True)
+        fuente = "extracto"
         if not ex:
-            out["no_procesado"].append({"archivo": rel(sub, docs), "motivo": "no está el extracto"})
-            continue
-        saldo, fila, del_extracto = _saldo_final(ex[0])
-        if saldo is None:
-            out["no_procesado"].append({"archivo": rel(ex[0], docs), "motivo": "el extracto no trae saldo"})
-            continue
+            # Sin extracto, el saldo según libros: el del balance de comprobación del periodo para la
+            # cuenta de la carpeta (111005). Se dice de dónde sale; el extracto sigue faltando (CFO-19).
+            libros = saldos_balance(cfg, periodo) if libros is None else libros
+            k = next((c for c in sorted(libros, key=len, reverse=True) if c == sub.name or sub.name.startswith(c) or c.startswith(sub.name)), None)
+            out["no_procesado"].append({"archivo": rel(sub, docs), "motivo": "no está el extracto" + (": la posición sale del saldo según libros" if k else "")})
+            if not k or libros[k][0] is None:
+                continue
+            saldo, del_extracto, fuente = libros[k][0], None, "libros"
+            cita = libros[k][1]
+        else:
+            saldo, fila, del_extracto = _saldo_final(ex[0])
+            if saldo is None:
+                out["no_procesado"].append({"archivo": rel(ex[0], docs), "motivo": "el extracto no trae saldo"})
+                continue
+            cita = {"archivo": rel(ex[0], docs), "fila": fila}
         # La moneda: la que fija la configuración; si no, la que dice el extracto; si no, la funcional.
         cuenta = sub.name.lower()
         moneda = monedas.get(cuenta) or del_extracto or funcional
-        cita = {"archivo": rel(ex[0], docs), "fila": fila}
         tasa = 1.0 if moneda == funcional else pol["tasa"].get(moneda)
         en_funcional = saldo * tasa if tasa else None
         if en_funcional is not None:
@@ -1999,7 +2092,7 @@ def caja(cfg: dict, periodo: str, pol: dict) -> dict:
             exposicion[moneda][1].append(cita)
         minimo = pol["caja_minima"].get(cuenta)
         p, pcita = proy.get(cuenta, (None, None))
-        fila_c = {"cuenta": sub.name, "moneda": moneda, "saldo": redondo(saldo), "minimo": minimo, "proyectado": p,
+        fila_c = {"cuenta": sub.name, "moneda": moneda, "saldo": redondo(saldo), "fuente": fuente, "minimo": minimo, "proyectado": p,
                   "desviacion_pct": redondo(100 * (saldo - p) / abs(p)) if p else None, "cita": cita}
         out["cuentas"].append(fila_c)
         if minimo is not None and saldo < minimo:
@@ -2136,7 +2229,7 @@ def aurea(cfg: dict, periodo: str, hoy: dt.date) -> dict:
 
 NOMBRE = {"clara": "Clara", "tomas": "Tomás", "aurea": "Áurea"}
 SENALES_DE = {
-    "ledger-check": {"trial_balance_unbalanced", "ledger_vs_trial_balance"},
+    "ledger-check": {"trial_balance_unbalanced", "ledger_vs_trial_balance", "balance_contrary_to_nature"},
     "bank-reconcile": {"bank_unreconciled", "reconciling_item_aged", "reconciliation_stale"},
     "account-reconcile": {"account_unreconciled", "reconciliation_stale"},
     "einvoice-check": {"einvoice_not_recorded", "recorded_without_einvoice", "einvoice_amount_mismatch", "einvoice_duplicate", "invoice_outside_authorization"},
@@ -2193,7 +2286,8 @@ def _cuerpo(r: dict, comando: str, p: dict | None) -> list[str]:
         l += [f"**Estado declarado:** {dec.get('status') or 'nadie lo ha declarado'}" + (f" ({_cita({'archivo': dec.get('source')})}, {dec.get('date')})" if dec.get("source") else "") +
               f" · **Avance con evidencia:** {_m(p.get('avance_con_evidencia_pct'))} % · **Avance declarado:** {_m(p.get('avance_declarado_pct'))} % (ponderados por criticidad)", ""]
         if not p.get("aprobado"):
-            l += ["El checklist no está aprobado: el estado se calcula, y una persona tiene que aprobarlo antes de darlo por bueno.", ""]
+            l += ["El checklist no está aprobado: el estado se calcula, y una persona tiene que aprobarlo antes de darlo por bueno."
+                  + (" Es el recomendado del plugin: mientras nadie lo apruebe, sus tareas vencidas no son señales." if p.get("borrador") else ""), ""]
         l += ["| Id | Tarea | Responsable | Vence | Criticidad | Estado | Evidencia |", "|---|---|---|---|---|---|---|"]
         l += [f"| {x['id']} | {x['tarea']} | {x['responsable']} | {x['limite'] or '—'} | {x['criticidad']} | {x['estado']}{' (' + ', '.join(x['bloqueada_por']) + ')' if x.get('bloqueada_por') else ''} | {', '.join('`' + e + '`' for e in x['evidencia']) or '—'} |" for x in p["tareas"]]
         l += ["", f"**Ruta crítica del cierre:** {' → '.join(p['ruta_critica']) or 'no queda nada pendiente'}", ""]
@@ -2219,8 +2313,8 @@ def _cuerpo(r: dict, comando: str, p: dict | None) -> list[str]:
         l.append("")
     elif comando == "cash-position" and p:
         l += [f"**Caja consolidada:** {_m(p.get('consolidado'))}", "",
-              "| Cuenta | Moneda | Saldo | Mínimo | Proyectado | Desviación % |", "|---|---|---|---|---|---|"]
-        l += [f"| {c['cuenta']} | {c['moneda']} | {_m(c['saldo'])} | {_m(c['minimo'])} | {_m(c['proyectado'])} | {_m(c['desviacion_pct'])} |" for c in p["cuentas"]]
+              "| Cuenta | Moneda | Saldo | Según | Mínimo | Proyectado | Desviación % |", "|---|---|---|---|---|---|---|"]
+        l += [f"| {c['cuenta']} | {c['moneda']} | {_m(c['saldo'])} | {'libros (sin extracto)' if c.get('fuente') == 'libros' else 'extracto'} | {_m(c['minimo'])} | {_m(c['proyectado'])} | {_m(c['desviacion_pct'])} |" for c in p["cuentas"]]
         if p.get("exposicion"):
             l += ["", "| Moneda | Posición en moneda funcional | Límite |", "|---|---|---|"]
             l += [f"| {x['moneda']} | {_m(x['en_funcional'])} | {_m(x['limite'])} |" for x in p["exposicion"]]
@@ -2753,6 +2847,28 @@ def selftest() -> int:
     ok("fecha dd/mm/aaaa", fecha("21/10/2012"), dt.date(2012, 10, 21))
     ok("fecha serie de Excel", fecha("45930"), dt.date(2025, 9, 30))
     ok("D+3 en días hábiles", _limite("D+3", "2026-09", set()), dt.date(2026, 10, 5))
+    # CFO-20: sin versión aprobada, el informe de ejecución del ERP; una línea sobre el umbral es señal.
+    import tempfile as _tf2
+    with _tf2.TemporaryDirectory() as t2:
+        d2 = Path(t2) / "docs"
+        (d2 / "presupuesto-2026").mkdir(parents=True)
+        (d2 / "presupuesto-2026" / "ejecucion-presupuestal-2026-11.csv").write_text(
+            "Cuenta;Rubro Presupuestal;Centro de Costo;Presupuesto Acumulado;Ejecución Real\n510506;Sueldos;CC-ADM;100;120\n512010;Arriendo;CC-ADM;100;105\n", encoding="utf-8")
+        e2 = ejecucion_erp({"_docs": d2}, "2026", "2026-11")
+        ok("ejecución del ERP: 2 líneas, 1 sobre el 10 %", (len(e2["lineas"]), [a_["key"] for a_ in e2["alertas"]]), (2, ["var:CC-ADM:510506"]))
+    # CFO-18: el checklist recomendado sin aprobar no levanta tareas vencidas; aprobado, sí.
+    import tempfile as _tf1
+    with _tf1.TemporaryDirectory() as t1:
+        d1 = Path(t1) / "docs"
+        (d1 / "2026-11").mkdir(parents=True)
+        c1 = {"_docs": d1, "_estado": Path(t1) / "estado", "checklist": {"source": "recomendado", "industry": "retail", "approved": False}}
+        ok("checklist recomendado sin aprobar: ninguna tarea vencida es señal",
+           [a_["signal"] for a_ in checklist(c1, "2026-11", dt.date(2026, 12, 31))["alertas"] if a_["signal"] == "close_task_overdue"], [])
+        c1["checklist"]["approved"] = True
+        # El recomendado vive en el plugin de Clara; en las copias de Tomás y Áurea no está.
+        if RECOMENDADO.is_file():
+            ok("checklist recomendado aprobado: las vencidas son señal",
+               bool([a_ for a_ in checklist(c1, "2026-11", dt.date(2026, 12, 31))["alertas"] if a_["signal"] == "close_task_overdue"]), True)
     # CFO-13: sin facturas que cruzar, las cuentas de las facturas no detienen la instalación.
     import tempfile as _tf0
     with _tf0.TemporaryDirectory() as t0:

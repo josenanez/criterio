@@ -14,6 +14,7 @@
     "comprometido_al_limite",
     "factura_recibida_sin_registro",
     "requerimiento_en_carta",
+    "saldo_contrario",
     "covenant_riesgo",
     "pago_sin_aprobacion",
     "caja_desviada"
@@ -167,6 +168,10 @@
     {
       "signal": "audit_request_unanswered",
       "key": "req:R-05"
+    },
+    {
+      "signal": "balance_contrary_to_nature",
+      "key": "naturaleza:1330"
     },
     {
       "signal": "bank_unreconciled",

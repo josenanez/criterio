@@ -66,7 +66,8 @@ ENTIDADES = [
                  "gasto_sin_linea", "proyeccion_sobre_lo_aprobado", "cuenta_sin_auxiliar"]},
     {"carpeta": "mineria", "industria": "mineria", "pais": "EC", "id": "0990054321001", "nombre": "Minera Cóndor", "moneda": "USD", "escala": 2_000, "semilla": 41,
      "siembra": ["tarea_vencida", "tarea_sin_soporte", "comision_sin_registrar", "cheque_viejo", "requerimiento_vencido",
-                 "desviacion", "traslado_sin_acta", "comprometido_al_limite", "factura_recibida_sin_registro", "requerimiento_en_carta"]},
+                 "desviacion", "traslado_sin_acta", "comprometido_al_limite", "factura_recibida_sin_registro", "requerimiento_en_carta",
+                 "saldo_contrario"]},
     {"carpeta": "control-co", "industria": "retail", "pais": "CO", "id": "900000001", "nombre": "Distribuidora Control", "moneda": "COP", "escala": 500_000, "semilla": 53, "siembra": []},
     {"carpeta": "control-ec", "industria": "cooperativas", "pais": "EC", "id": "1790000001001", "nombre": "Comercial Control", "moneda": "USD", "escala": 1_500, "semilla": 67, "siembra": []},
     {"carpeta": "banca-pe", "industria": "banca", "pais": "PE", "id": ruc(20, 71, 1), "nombre": "Banco Ribera", "moneda": "PEN", "escala": 4_000, "semilla": 71,
@@ -908,6 +909,10 @@ def generar(e: dict) -> dict:
         tb.append([c, NOMBRES[c], si, d, cr, sf])
     if "balance_descuadrado" in s:
         esperado += [("trial_balance_unbalanced", "balance"), ("ledger_vs_trial_balance", "saldo:5305"), ("ledger_vs_trial_balance", "mayor:5305")]
+    # CFO-17: un anticipo que cierra en crédito, sin movimiento en el mes; el plan de cuentas lo declara débito.
+    if "saldo_contrario" in s:
+        tb.append(["1330", "Anticipos y avances", -r2(3 * esc), 0.0, 0.0, -r2(3 * esc)])
+        esperado.append(("balance_contrary_to_nature", "naturaleza:1330"))
     cont = p / "10-contabilidad"
     csv_(cont / "balance-comprobacion.csv", tb)
     csv_(cont / "libro-mayor.csv", [["fecha", "comprobante", "cuenta", "tercero", "documento", "debito", "credito", "centro_costo", "descripcion"]] + mayor_sep + mayor_extra)
@@ -1003,8 +1008,10 @@ def generar(e: dict) -> dict:
                 md(p / "30-facturacion" / lado / nombre, contenido)
 
     # ------------------------------------------------ el checklist, los soportes y la auditoría
-    md(docs / "00-referencia" / "plan-de-cuentas.csv", doc("cuenta;nombre;naturaleza\n1;Activo;D\n2;Pasivo;C\n3;Patrimonio;C\n4;Ingresos;C\n5;Gastos;D\n6;Costos;D",
-                                                            "conta;nome;natureza\n1;Ativo;D\n2;Passivo;C\n3;Patrimônio líquido;C\n4;Receitas;C\n5;Despesas;D\n6;Custos;D"))
+    extra_es = "\n1330;Anticipos y avances;D" if "saldo_contrario" in s else ""
+    extra_pt = "\n1330;Adiantamentos;D" if "saldo_contrario" in s else ""
+    md(docs / "00-referencia" / "plan-de-cuentas.csv", doc("cuenta;nombre;naturaleza\n1;Activo;D\n2;Pasivo;C\n3;Patrimonio;C\n4;Ingresos;C\n5;Gastos;D\n6;Costos;D" + extra_es,
+                                                            "conta;nome;natureza\n1;Ativo;D\n2;Passivo;C\n3;Patrimônio líquido;C\n4;Receitas;C\n5;Despesas;D\n6;Custos;D" + extra_pt))
     tareas = [
         ("C-01", "Cerrar los módulos de ventas, compras e inventarios", "Contabilidad", "Lucía Mora", "D+1", "", "alta"),
         ("C-02", "Conciliar cada cuenta bancaria", "Tesorería", "Andrés Paz", "D+2", "C-01", "alta"),

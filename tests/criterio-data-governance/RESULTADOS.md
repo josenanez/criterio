@@ -2,7 +2,7 @@
 
 **la agente del gobierno de los datos de la familia CDO** · plugin `criterio-data-governance`
 
-Corrida del 2026-12-01, sobre el commit `a4d9db3d`, con cambios en el árbol todavía sin confirmar (sin regenerar el material sintético). **1 puertas · 10 comprobaciones · todas en verde.**
+Corrida del 2026-12-01, sobre el commit `e8a38b69`, con cambios en el árbol todavía sin confirmar (sin regenerar el material sintético). **1 puertas · 10 comprobaciones · todas en verde.**
 
 > Este archivo lo escribe `python3 scripts/resultados.py` desde una corrida real. No se edita a mano: la corrida siguiente lo reemplaza.
 
@@ -10,7 +10,7 @@ Corrida del 2026-12-01, sobre el commit `a4d9db3d`, con cambios en el árbol tod
 
 | Puerta | Qué prueba | Comprob. | Tiempo | |
 |---|---|---:|---:|---|
-| `criterio-data-governance/datos.py selftest` | El motor de Custodia y Ariadna: el catálogo contra sus dueños, sus políticas y su registro, y cada cifra contra su fuente, su corte y su linaje | 10 | 66 ms | verde |
+| `criterio-data-governance/datos.py selftest` | El motor de Custodia y Ariadna: el catálogo contra sus dueños, sus políticas y su registro, y cada cifra contra su fuente, su corte y su linaje | 10 | 64 ms | verde |
 
 Una puerta sin comprobaciones no es una puerta vacía: **genera el material sintético** o verifica una estructura completa, y falla entera si algo no está.
 

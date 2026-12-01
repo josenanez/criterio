@@ -82,6 +82,7 @@ rule 2). Where each document goes, in the [recommended folder structure](README.
 | `close_task_done_without_evidence` | A task is marked done and no document supports it |
 | `trial_balance_unbalanced` | Debits and credits in the trial balance do not add up to the same amount |
 | `ledger_vs_trial_balance` | An account's ledger balance differs from the trial balance |
+| `balance_contrary_to_nature` | An account closes with a balance contrary to its nature: a bank or inventory with a credit balance, a payable with a debit balance |
 | `bank_unreconciled` | There are statement movements with no entry, or entries with no movement |
 | `reconciling_item_aged` | A reconciling item is older than the configured days |
 | `reconciliation_stale` | An account's reconciliation was not updated in the period |

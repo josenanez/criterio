@@ -2486,6 +2486,7 @@
     "audit_request_unanswered": "Un requerimiento del auditor no tiene respuesta con soporte",
     "auditable_unit_overdue": "Una unidad del universo auditable pasó su ciclo de rotación sin un trabajo",
     "auditor_reviews_own_work": "Un auditor asignado a un trabajo de aseguramiento tuvo a su cargo la actividad auditada en los doce meses anteriores (norma 2.2)",
+    "balance_contrary_to_nature": "Una cuenta cierra con un saldo contrario a su naturaleza: un banco o un inventario en crédito, un proveedor en débito",
     "bank_unreconciled": "Hay movimientos del extracto sin su registro, o registros sin su movimiento",
     "budget_version_mismatch": "El informe usa una versión del presupuesto distinta de la aprobada",
     "campaign_over_budget": "La pauta facturada de una campaña supera su presupuesto más la tolerancia de la política",

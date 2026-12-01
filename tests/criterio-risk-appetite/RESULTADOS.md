@@ -2,7 +2,7 @@
 
 **el agente del apetito por riesgo de la familia CRO** · plugin `criterio-risk-appetite`
 
-Corrida del 2026-12-01, sobre el commit `a4d9db3d`, con cambios en el árbol todavía sin confirmar (sin regenerar el material sintético). **1 puertas · 11 comprobaciones · todas en verde.**
+Corrida del 2026-12-01, sobre el commit `e8a38b69`, con cambios en el árbol todavía sin confirmar (sin regenerar el material sintético). **1 puertas · 11 comprobaciones · todas en verde.**
 
 > Este archivo lo escribe `python3 scripts/resultados.py` desde una corrida real. No se edita a mano: la corrida siguiente lo reemplaza.
 

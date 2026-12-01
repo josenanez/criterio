@@ -237,8 +237,8 @@
     "tambien": []
    },
    "prueba": {
-    "sembrado": "balance descuadrado en una industria, cuenta del mayor fuera del balance",
-    "esperado": "trial_balance_unbalanced y ledger_vs_trial_balance de la clave"
+    "sembrado": "balance descuadrado en una industria, cuenta del mayor fuera del balance, una cuenta con saldo contrario a su naturaleza",
+    "esperado": "trial_balance_unbalanced, ledger_vs_trial_balance y balance_contrary_to_nature de la clave"
    }
   },
   "einvoice-check": {
@@ -464,7 +464,8 @@
    "escribe": [],
    "alimenta": [
     "trial_balance_unbalanced",
-    "ledger_vs_trial_balance"
+    "ledger_vs_trial_balance",
+    "balance_contrary_to_nature"
    ]
   },
   "einvoice-matching": {

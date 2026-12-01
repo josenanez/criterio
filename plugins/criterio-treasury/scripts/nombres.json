@@ -5,6 +5,7 @@
     "close_task_done_without_evidence": "Una tarea figura cumplida y ningún documento la sostiene",
     "trial_balance_unbalanced": "Los débitos y los créditos del balance de comprobación no suman lo mismo",
     "ledger_vs_trial_balance": "El saldo de una cuenta en el mayor no es el del balance de comprobación",
+    "balance_contrary_to_nature": "Una cuenta cierra con un saldo contrario a su naturaleza: un banco o un inventario en crédito, un proveedor en débito",
     "bank_unreconciled": "Hay movimientos del extracto sin su registro, o registros sin su movimiento",
     "reconciling_item_aged": "Una partida conciliatoria lleva más días de los configurados",
     "reconciliation_stale": "La conciliación de una cuenta no se actualizó en el periodo",
