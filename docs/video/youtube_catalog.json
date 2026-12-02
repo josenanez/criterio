@@ -4,9 +4,7 @@
   "boIzEPfg8Cc": {
    "video": "alcance",
    "idioma": "es",
-   "localizaciones": [
-    "en"
-   ],
+   "localizaciones": [],
    "es": {
     "title": "Criterio · Agentes de IA para cada área de la dirección",
     "description": "Dónde se probó Criterio: cada línea del video une una industria, un país y una familia de agentes de IA, y cada una es una prueba publicada, con su evidencia.\n\nCriterio es un conjunto de familias de agentes de IA de código abierto (Apache 2.0) para Claude Code, una por cada rol del nivel C. Cada familia procesa los documentos de su área y entrega cada señal con la cita del documento del que sale; ninguna se anuncia antes de pasar su prueba.\n\nLas familias de hoy:\n• Criterio PMO · Project Management Office: Vera, Samuel y Alba\n• Criterio CFO · Chief Financial Officer: Clara, Tomás y Áurea\n• Criterio CLO · Chief Legal Officer: Fidel y Constanza\n• Criterio EA · Executive Assistant: Ofelia\n• Criterio CCO · Chief Commercial Officer: Augusto y Valeria\n• Criterio CISO · Chief Information Security Officer: Alexis, Guillermo y Amparo\n• Criterio CHRO · Chief Human Resources Officer: Norma y Cándido\n• Criterio CAE · Chief Audit Executive: Prudencia, Justo y Remedios\n• Criterio CDO · Chief Data Officer: Custodia y Ariadna\n• Criterio CRO · Chief Risk Officer: Severo y Casandra\n• Criterio CMO · Chief Marketing Officer: Lucía y Próspero\n• Criterio CTO · Chief Technology Officer: Fausto y Domingo\n\nDónde se probó: Colombia, Ecuador, Perú, Chile, México, Brasil, Argentina, Panamá, Guatemala, Costa Rica, Honduras y Paraguay. La PMO, por industria.\nLas pruebas usan material sintético construido sobre información real de empresas, anonimizada antes de procesarse: ningún nombre, identificación, cifra ni dato personal que permita reconocer a una empresa o a una persona se conserva ni se publica. Lo que se publica de cada prueba son sus resultados, sin datos.\n\nSin voz: todo lo que dice el video está escrito, completo, en su transcripción: https://www.josenanez.com/es/agents#videos\nTodas las familias, con su evidencia: https://www.josenanez.com/es/agents\nEn inglés: https://youtu.be/GB4XrN6ODRw\nEl código: https://github.com/josenanez/criterio\n\nPara instalarla, en Claude Code o Cowork:\n/plugin marketplace add josenanez/criterio\n\nCapítulos\n0:00 Agentes de IA para cada área de la dirección\n0:15 Con qué sistemas y sobre qué marcos\n0:27 Cuándo una familia es estable\n0:37 Cada línea, una prueba publicada, y lo que viene\n\nLo ejecuta un modelo de lenguaje (LLM), que puede equivocarse: por eso ningún dato llega sin su fuente, y la decisión es de quien la firma.\n\n#Criterio #AgentesDeIA #ClaudeCode"
@@ -74,9 +72,7 @@
   "GB4XrN6ODRw": {
    "video": "alcance/en",
    "idioma": "en",
-   "localizaciones": [
-    "es"
-   ],
+   "localizaciones": [],
    "es": {
     "title": "Criterio · Agentes de IA para cada área de la dirección",
     "description": "Texto en pantalla en inglés.\nDónde se probó Criterio: cada línea del video une una industria, un país y una familia de agentes de IA, y cada una es una prueba publicada, con su evidencia.\n\nCriterio es un conjunto de familias de agentes de IA de código abierto (Apache 2.0) para Claude Code, una por cada rol del nivel C. Cada familia procesa los documentos de su área y entrega cada señal con la cita del documento del que sale; ninguna se anuncia antes de pasar su prueba.\n\nLas familias de hoy:\n• Criterio PMO · Project Management Office: Vera, Samuel y Alba\n• Criterio CFO · Chief Financial Officer: Clara, Tomás y Áurea\n• Criterio CLO · Chief Legal Officer: Fidel y Constanza\n• Criterio EA · Executive Assistant: Ofelia\n• Criterio CCO · Chief Commercial Officer: Augusto y Valeria\n• Criterio CISO · Chief Information Security Officer: Alexis, Guillermo y Amparo\n• Criterio CHRO · Chief Human Resources Officer: Norma y Cándido\n• Criterio CAE · Chief Audit Executive: Prudencia, Justo y Remedios\n• Criterio CDO · Chief Data Officer: Custodia y Ariadna\n• Criterio CRO · Chief Risk Officer: Severo y Casandra\n• Criterio CMO · Chief Marketing Officer: Lucía y Próspero\n• Criterio CTO · Chief Technology Officer: Fausto y Domingo\n\nDónde se probó: Colombia, Ecuador, Perú, Chile, México, Brasil, Argentina, Panamá, Guatemala, Costa Rica, Honduras y Paraguay. La PMO, por industria.\nLas pruebas usan material sintético construido sobre información real de empresas, anonimizada antes de procesarse: ningún nombre, identificación, cifra ni dato personal que permita reconocer a una empresa o a una persona se conserva ni se publica. Lo que se publica de cada prueba son sus resultados, sin datos.\n\nSin voz: todo lo que dice el video está escrito, completo, en su transcripción: https://www.josenanez.com/es/agents#videos\nTodas las familias, con su evidencia: https://www.josenanez.com/es/agents\nEn español: https://youtu.be/boIzEPfg8Cc\nEl código: https://github.com/josenanez/criterio\n\nPara instalarla, en Claude Code o Cowork:\n/plugin marketplace add josenanez/criterio\n\nCapítulos\n0:00 Agentes de IA para cada área de la dirección\n0:15 Con qué sistemas y sobre qué marcos\n0:27 Cuándo una familia es estable\n0:37 Cada línea, una prueba publicada, y lo que viene\n\nLo ejecuta un modelo de lenguaje (LLM), que puede equivocarse: por eso ningún dato llega sin su fuente, y la decisión es de quien la firma.\n\n#Criterio #AgentesDeIA #ClaudeCode"
@@ -144,9 +140,7 @@
   "6IWK2XlaPKI": {
    "video": "criterio",
    "idioma": "es",
-   "localizaciones": [
-    "en"
-   ],
+   "localizaciones": [],
    "es": {
     "title": "Criterio · El nivel C, soportado por familias de agentes de IA",
     "description": "Criterio es un conjunto de familias de agentes de IA de código abierto (Apache 2.0) para Claude Code, una por cada rol del nivel C. Cada familia procesa los documentos de su área y entrega cada señal con la cita del documento del que sale; ninguna se anuncia antes de pasar su prueba.\n\nLas familias de hoy:\n• Criterio PMO · Project Management Office: Vera, Samuel y Alba\n• Criterio CFO · Chief Financial Officer: Clara, Tomás y Áurea\n• Criterio CLO · Chief Legal Officer: Fidel y Constanza\n• Criterio EA · Executive Assistant: Ofelia\n• Criterio CCO · Chief Commercial Officer: Augusto y Valeria\n• Criterio CISO · Chief Information Security Officer: Alexis, Guillermo y Amparo\n• Criterio CHRO · Chief Human Resources Officer: Norma y Cándido\n• Criterio CAE · Chief Audit Executive: Prudencia, Justo y Remedios\n• Criterio CDO · Chief Data Officer: Custodia y Ariadna\n• Criterio CRO · Chief Risk Officer: Severo y Casandra\n• Criterio CMO · Chief Marketing Officer: Lucía y Próspero\n• Criterio CTO · Chief Technology Officer: Fausto y Domingo\n\nLas pruebas usan material sintético construido sobre información real de empresas, anonimizada antes de procesarse: ningún nombre, identificación, cifra ni dato personal que permita reconocer a una empresa o a una persona se conserva ni se publica. Lo que se publica de cada prueba son sus resultados, sin datos.\n\nTodas las familias, con su evidencia: https://www.josenanez.com/es/agents\nEn inglés: https://youtu.be/DUYvTphxVBs\nEl código: https://github.com/josenanez/criterio\n\nPara instalarla, en Claude Code o Cowork:\n/plugin marketplace add josenanez/criterio\n\nCapítulos\n0:00 Qué es Criterio\n0:19 Las familias y sus agentes\n0:32 Dónde se probó\n0:47 La evidencia de las pruebas\n0:57 Cómo madura cada familia\n1:07 Hacia dónde vamos\n1:17 Cómo se instala\n\nLo ejecuta un modelo de lenguaje (LLM), que puede equivocarse: por eso ningún dato llega sin su fuente, y la decisión es de quien la firma.\n\n#Criterio #AgentesDeIA #ClaudeCode"
@@ -227,9 +221,7 @@
   "DUYvTphxVBs": {
    "video": "criterio/en",
    "idioma": "en",
-   "localizaciones": [
-    "es"
-   ],
+   "localizaciones": [],
    "es": {
     "title": "Criterio · El nivel C, soportado por familias de agentes de IA",
     "description": "Texto en pantalla en inglés.\nCriterio es un conjunto de familias de agentes de IA de código abierto (Apache 2.0) para Claude Code, una por cada rol del nivel C. Cada familia procesa los documentos de su área y entrega cada señal con la cita del documento del que sale; ninguna se anuncia antes de pasar su prueba.\n\nLas familias de hoy:\n• Criterio PMO · Project Management Office: Vera, Samuel y Alba\n• Criterio CFO · Chief Financial Officer: Clara, Tomás y Áurea\n• Criterio CLO · Chief Legal Officer: Fidel y Constanza\n• Criterio EA · Executive Assistant: Ofelia\n• Criterio CCO · Chief Commercial Officer: Augusto y Valeria\n• Criterio CISO · Chief Information Security Officer: Alexis, Guillermo y Amparo\n• Criterio CHRO · Chief Human Resources Officer: Norma y Cándido\n• Criterio CAE · Chief Audit Executive: Prudencia, Justo y Remedios\n• Criterio CDO · Chief Data Officer: Custodia y Ariadna\n• Criterio CRO · Chief Risk Officer: Severo y Casandra\n• Criterio CMO · Chief Marketing Officer: Lucía y Próspero\n• Criterio CTO · Chief Technology Officer: Fausto y Domingo\n\nLas pruebas usan material sintético construido sobre información real de empresas, anonimizada antes de procesarse: ningún nombre, identificación, cifra ni dato personal que permita reconocer a una empresa o a una persona se conserva ni se publica. Lo que se publica de cada prueba son sus resultados, sin datos.\n\nTodas las familias, con su evidencia: https://www.josenanez.com/es/agents\nEn español: https://youtu.be/6IWK2XlaPKI\nEl código: https://github.com/josenanez/criterio\n\nPara instalarla, en Claude Code o Cowork:\n/plugin marketplace add josenanez/criterio\n\nCapítulos\n0:00 Qué es Criterio\n0:19 Las familias y sus agentes\n0:32 Dónde se probó\n0:47 La evidencia de las pruebas\n0:57 Cómo madura cada familia\n1:07 Hacia dónde vamos\n1:17 Cómo se instala\n\nLo ejecuta un modelo de lenguaje (LLM), que puede equivocarse: por eso ningún dato llega sin su fuente, y la decisión es de quien la firma.\n\n#Criterio #AgentesDeIA #ClaudeCode"
@@ -310,9 +302,7 @@
   "EXM3bMVS09s": {
    "video": "cfo/presentacion",
    "idioma": "es",
-   "localizaciones": [
-    "en"
-   ],
+   "localizaciones": [],
    "es": {
     "title": "Criterio CFO · Agentes de IA para el área financiera",
     "description": "Criterio CFO es una familia de agentes de IA de código abierto (Apache 2.0) que trabaja en Claude Code: procesa los documentos del área y entrega cada señal con la cita del documento del que sale.\n\nQué hace, área por área:\n• Conciliación: bancos y cuentas contra sus soportes. Con extractos de cualquier banco, ERP en Excel o CSV.\n• Factura electrónica: cada factura contra la contabilidad. Con DIAN, SRI, SUNAT, SII, SAT, NF-e, ARCA, DGI, FEL, Hacienda, SAR, SIFEN.\n• Presupuesto: ejecución contra lo aprobado y proyección al cierre. Con ERP y presupuesto en Excel.\n• Tesorería: pagos, caja y deuda contra la política. Con programa de pagos y matriz de firmas en Excel.\n• Auditoría: el paquete para el auditor. Con requerimientos en Word y PDF.\n\nLos agentes: Clara, el cierre · Tomás, el presupuesto · Áurea, la tesorería. Y Rostrum, el portal que publica lo que escriben.\nDónde se probó: Colombia, Ecuador, Perú, Chile, México, Brasil, Argentina, Panamá, Guatemala, Costa Rica, Honduras y Paraguay.\nLas pruebas usan material sintético construido sobre información real de empresas, anonimizada antes de procesarse: ningún nombre, identificación, cifra ni dato personal que permita reconocer a una empresa o a una persona se conserva ni se publica. Lo que se publica de cada prueba son sus resultados, sin datos.\n\nSin voz: todo lo que dice el video está escrito, completo, en su transcripción: https://www.josenanez.com/es/agents/criterio-cfo#videos\nLa familia, su evidencia y la calculadora: https://www.josenanez.com/es/agents/criterio-cfo\nEl análisis de las pruebas: https://www.josenanez.com/es/agents/criterio-cfo/analisis\nCómo se usa, de la instalación al primer resultado: https://youtu.be/PVCGjoRmNVo\nEn inglés: https://youtu.be/z7Gj1uS5TOU\nEl código: https://github.com/josenanez/criterio\n\nCapítulos\n0:00 Qué hace Criterio CFO, área por área\n0:19 Dónde se probó\n0:29 Los agentes y lo que preparan\n0:44 La evidencia de las pruebas\n0:58 Lo que encontró cada agente\n1:24 Cómo se instala\n\nLo ejecuta un modelo de lenguaje (LLM), que puede equivocarse: por eso ningún dato llega sin su fuente, y la decisión es de quien la firma.\n\n#Criterio #AgentesDeIA #ClaudeCode"
@@ -392,9 +382,7 @@
   "z7Gj1uS5TOU": {
    "video": "cfo/presentacion/en",
    "idioma": "en",
-   "localizaciones": [
-    "es"
-   ],
+   "localizaciones": [],
    "es": {
     "title": "Criterio CFO · Agentes de IA para el área financiera",
     "description": "Texto en pantalla en inglés.\nCriterio CFO es una familia de agentes de IA de código abierto (Apache 2.0) que trabaja en Claude Code: procesa los documentos del área y entrega cada señal con la cita del documento del que sale.\n\nQué hace, área por área:\n• Conciliación: bancos y cuentas contra sus soportes. Con extractos de cualquier banco, ERP en Excel o CSV.\n• Factura electrónica: cada factura contra la contabilidad. Con DIAN, SRI, SUNAT, SII, SAT, NF-e, ARCA, DGI, FEL, Hacienda, SAR, SIFEN.\n• Presupuesto: ejecución contra lo aprobado y proyección al cierre. Con ERP y presupuesto en Excel.\n• Tesorería: pagos, caja y deuda contra la política. Con programa de pagos y matriz de firmas en Excel.\n• Auditoría: el paquete para el auditor. Con requerimientos en Word y PDF.\n\nLos agentes: Clara, el cierre · Tomás, el presupuesto · Áurea, la tesorería. Y Rostrum, el portal que publica lo que escriben.\nDónde se probó: Colombia, Ecuador, Perú, Chile, México, Brasil, Argentina, Panamá, Guatemala, Costa Rica, Honduras y Paraguay.\nLas pruebas usan material sintético construido sobre información real de empresas, anonimizada antes de procesarse: ningún nombre, identificación, cifra ni dato personal que permita reconocer a una empresa o a una persona se conserva ni se publica. Lo que se publica de cada prueba son sus resultados, sin datos.\n\nSin voz: todo lo que dice el video está escrito, completo, en su transcripción: https://www.josenanez.com/es/agents/criterio-cfo#videos\nLa familia, su evidencia y la calculadora: https://www.josenanez.com/es/agents/criterio-cfo\nEl análisis de las pruebas: https://www.josenanez.com/es/agents/criterio-cfo/analisis\nCómo se usa, de la instalación al primer resultado: https://youtu.be/PVCGjoRmNVo\nEn español: https://youtu.be/EXM3bMVS09s\nEl código: https://github.com/josenanez/criterio\n\nCapítulos\n0:00 Qué hace Criterio CFO, área por área\n0:19 Dónde se probó\n0:29 Los agentes y lo que preparan\n0:44 La evidencia de las pruebas\n0:58 Lo que encontró cada agente\n1:24 Cómo se instala\n\nLo ejecuta un modelo de lenguaje (LLM), que puede equivocarse: por eso ningún dato llega sin su fuente, y la decisión es de quien la firma.\n\n#Criterio #AgentesDeIA #ClaudeCode"
@@ -474,9 +462,7 @@
   "PVCGjoRmNVo": {
    "video": "cfo/uso",
    "idioma": "es",
-   "localizaciones": [
-    "en"
-   ],
+   "localizaciones": [],
    "es": {
     "title": "Criterio CFO · Cómo se usa, de la instalación al primer resultado",
     "description": "Una sesión real de Claude Code, acelerada y sin voz: Criterio CFO se instala con dos comandos, se configura en una conversación y entrega su primer resultado.\n\nPara instalarla, en Claude Code o Cowork:\n/plugin marketplace add josenanez/criterio\n/plugin install criterio-cfo@criterio\n/criterio-cfo:cfo-setup\n\nLas pruebas usan material sintético construido sobre información real de empresas, anonimizada antes de procesarse: ningún nombre, identificación, cifra ni dato personal que permita reconocer a una empresa o a una persona se conserva ni se publica. Lo que se publica de cada prueba son sus resultados, sin datos.\n\nSin voz: todo lo que dice el video está escrito, completo, en su transcripción: https://www.josenanez.com/es/agents/criterio-cfo#videos\nLa familia, su evidencia y la calculadora: https://www.josenanez.com/es/agents/criterio-cfo\nQué hace la familia, en noventa segundos: https://youtu.be/EXM3bMVS09s\nEn inglés: https://youtu.be/Y045HsCb0Qo\nEl código: https://github.com/josenanez/criterio\n\nCapítulos\n0:00 1 · Instalar la familia\n0:21 2 · Configurarla: Clara, el cierre\n2:10 Tomás, el presupuesto\n3:03 Áurea, la tesorería\n3:27 3 · El primer resultado, en una tabla\n3:39 4 · El reloj, solo con un sí\n3:53 5 · El día a día, en tus palabras\n\nLo ejecuta un modelo de lenguaje (LLM), que puede equivocarse: por eso ningún dato llega sin su fuente, y la decisión es de quien la firma.\n\n#Criterio #AgentesDeIA #ClaudeCode"
@@ -546,9 +532,7 @@
   "Y045HsCb0Qo": {
    "video": "cfo/uso/en",
    "idioma": "en",
-   "localizaciones": [
-    "es"
-   ],
+   "localizaciones": [],
    "es": {
     "title": "Criterio CFO · Cómo se usa, de la instalación al primer resultado",
     "description": "Los textos en pantalla están en inglés; la sesión de Claude Code, en español.\nUna sesión real de Claude Code, acelerada y sin voz: Criterio CFO se instala con dos comandos, se configura en una conversación y entrega su primer resultado.\n\nPara instalarla, en Claude Code o Cowork:\n/plugin marketplace add josenanez/criterio\n/plugin install criterio-cfo@criterio\n/criterio-cfo:cfo-setup\n\nLas pruebas usan material sintético construido sobre información real de empresas, anonimizada antes de procesarse: ningún nombre, identificación, cifra ni dato personal que permita reconocer a una empresa o a una persona se conserva ni se publica. Lo que se publica de cada prueba son sus resultados, sin datos.\n\nSin voz: todo lo que dice el video está escrito, completo, en su transcripción: https://www.josenanez.com/es/agents/criterio-cfo#videos\nLa familia, su evidencia y la calculadora: https://www.josenanez.com/es/agents/criterio-cfo\nQué hace la familia, en noventa segundos: https://youtu.be/EXM3bMVS09s\nEn español: https://youtu.be/PVCGjoRmNVo\nEl código: https://github.com/josenanez/criterio\n\nCapítulos\n0:00 1 · Instalar la familia\n0:21 2 · Configurarla: Clara, el cierre\n2:10 Tomás, el presupuesto\n3:03 Áurea, la tesorería\n3:27 3 · El primer resultado, en una tabla\n3:39 4 · El reloj, solo con un sí\n3:53 5 · El día a día, en tus palabras\n\nLo ejecuta un modelo de lenguaje (LLM), que puede equivocarse: por eso ningún dato llega sin su fuente, y la decisión es de quien la firma.\n\n#Criterio #AgentesDeIA #ClaudeCode"
@@ -618,9 +602,7 @@
   "BiEpT0LQ_AI": {
    "video": "ciso/presentacion",
    "idioma": "es",
-   "localizaciones": [
-    "en"
-   ],
+   "localizaciones": [],
    "es": {
     "title": "Criterio CISO · Agentes de IA para la seguridad de la información",
     "description": "Criterio CISO es una familia de agentes de IA de código abierto (Apache 2.0) que trabaja en Claude Code: procesa los documentos del área y entrega cada señal con la cita del documento del que sale.\n\nQué hace, área por área:\n• Controles: cada control de la declaración de aplicabilidad, contra su evidencia. Con NIST CSF 2.0, declaración de aplicabilidad en Excel.\n• Accesos y terceros: revisiones de acceso, terceros críticos y riesgos aceptados. Con registros en Excel o CSV.\n• Vulnerabilidades: cada una contra su plazo y el catálogo KEV. Con Tenable, Microsoft Defender, KEV de CISA, CVSS v4.0.\n• Escaneos: cobertura sobre el inventario de activos. Con Tenable, Microsoft Defender, cualquier otro en CSV o Excel.\n• Incidentes y continuidad: respuesta, notificaciones y pruebas de continuidad. Con NIST SP 800-61.\n\nLos agentes: Alexis, el gobierno y los controles · Guillermo, las vulnerabilidades · Amparo, la respuesta y la recuperación. Y Rostrum, el portal que publica lo que escriben.\nDónde se probó: Colombia, Ecuador, Perú, Chile, México, Brasil y Panamá.\nLas pruebas usan material sintético construido sobre información real de empresas, anonimizada antes de procesarse: ningún nombre, identificación, cifra ni dato personal que permita reconocer a una empresa o a una persona se conserva ni se publica. Lo que se publica de cada prueba son sus resultados, sin datos.\n\nSin voz: todo lo que dice el video está escrito, completo, en su transcripción: https://www.josenanez.com/es/agents/criterio-ciso#videos\nLa familia, su evidencia y la calculadora: https://www.josenanez.com/es/agents/criterio-ciso\nEl análisis de las pruebas: https://www.josenanez.com/es/agents/criterio-ciso/analisis\nCómo se usa, de la instalación al primer resultado: https://youtu.be/63hkeQWxHLE\nEn inglés: https://youtu.be/HRqqTtYWYcE\nEl código: https://github.com/josenanez/criterio\n\nCapítulos\n0:00 Qué hace Criterio CISO, área por área\n0:19 Dónde se probó\n0:29 Los agentes y lo que preparan\n0:44 La evidencia de las pruebas\n0:58 Lo que encontró cada agente\n1:24 Cómo se instala\n\nLo ejecuta un modelo de lenguaje (LLM), que puede equivocarse: por eso ningún dato llega sin su fuente, y la decisión es de quien la firma.\n\n#Criterio #AgentesDeIA #ClaudeCode"
@@ -695,9 +677,7 @@
   "HRqqTtYWYcE": {
    "video": "ciso/presentacion/en",
    "idioma": "en",
-   "localizaciones": [
-    "es"
-   ],
+   "localizaciones": [],
    "es": {
     "title": "Criterio CISO · Agentes de IA para la seguridad de la información",
     "description": "Texto en pantalla en inglés.\nCriterio CISO es una familia de agentes de IA de código abierto (Apache 2.0) que trabaja en Claude Code: procesa los documentos del área y entrega cada señal con la cita del documento del que sale.\n\nQué hace, área por área:\n• Controles: cada control de la declaración de aplicabilidad, contra su evidencia. Con NIST CSF 2.0, declaración de aplicabilidad en Excel.\n• Accesos y terceros: revisiones de acceso, terceros críticos y riesgos aceptados. Con registros en Excel o CSV.\n• Vulnerabilidades: cada una contra su plazo y el catálogo KEV. Con Tenable, Microsoft Defender, KEV de CISA, CVSS v4.0.\n• Escaneos: cobertura sobre el inventario de activos. Con Tenable, Microsoft Defender, cualquier otro en CSV o Excel.\n• Incidentes y continuidad: respuesta, notificaciones y pruebas de continuidad. Con NIST SP 800-61.\n\nLos agentes: Alexis, el gobierno y los controles · Guillermo, las vulnerabilidades · Amparo, la respuesta y la recuperación. Y Rostrum, el portal que publica lo que escriben.\nDónde se probó: Colombia, Ecuador, Perú, Chile, México, Brasil y Panamá.\nLas pruebas usan material sintético construido sobre información real de empresas, anonimizada antes de procesarse: ningún nombre, identificación, cifra ni dato personal que permita reconocer a una empresa o a una persona se conserva ni se publica. Lo que se publica de cada prueba son sus resultados, sin datos.\n\nSin voz: todo lo que dice el video está escrito, completo, en su transcripción: https://www.josenanez.com/es/agents/criterio-ciso#videos\nLa familia, su evidencia y la calculadora: https://www.josenanez.com/es/agents/criterio-ciso\nEl análisis de las pruebas: https://www.josenanez.com/es/agents/criterio-ciso/analisis\nCómo se usa, de la instalación al primer resultado: https://youtu.be/63hkeQWxHLE\nEn español: https://youtu.be/BiEpT0LQ_AI\nEl código: https://github.com/josenanez/criterio\n\nCapítulos\n0:00 Qué hace Criterio CISO, área por área\n0:19 Dónde se probó\n0:29 Los agentes y lo que preparan\n0:44 La evidencia de las pruebas\n0:58 Lo que encontró cada agente\n1:24 Cómo se instala\n\nLo ejecuta un modelo de lenguaje (LLM), que puede equivocarse: por eso ningún dato llega sin su fuente, y la decisión es de quien la firma.\n\n#Criterio #AgentesDeIA #ClaudeCode"
@@ -772,9 +752,7 @@
   "63hkeQWxHLE": {
    "video": "ciso/uso",
    "idioma": "es",
-   "localizaciones": [
-    "en"
-   ],
+   "localizaciones": [],
    "es": {
     "title": "Criterio CISO · Cómo se usa, de la instalación al primer resultado",
     "description": "Una sesión real de Claude Code, acelerada y sin voz: Criterio CISO se instala con dos comandos, se configura en una conversación y entrega su primer resultado.\n\nPara instalarla, en Claude Code o Cowork:\n/plugin marketplace add josenanez/criterio\n/plugin install criterio-ciso@criterio\n/criterio-ciso:ciso-setup\n\nLas pruebas usan material sintético construido sobre información real de empresas, anonimizada antes de procesarse: ningún nombre, identificación, cifra ni dato personal que permita reconocer a una empresa o a una persona se conserva ni se publica. Lo que se publica de cada prueba son sus resultados, sin datos.\n\nSin voz: todo lo que dice el video está escrito, completo, en su transcripción: https://www.josenanez.com/es/agents/criterio-ciso#videos\nLa familia, su evidencia y la calculadora: https://www.josenanez.com/es/agents/criterio-ciso\nQué hace la familia, en noventa segundos: https://youtu.be/BiEpT0LQ_AI\nEn inglés: https://youtu.be/61CNrCWOG1Q\nEl código: https://github.com/josenanez/criterio\n\nCapítulos\n0:00 1 · Instalar la familia\n0:27 2 · Configurarla: Alexis, el gobierno y los controles\n1:10 Guillermo, las vulnerabilidades\n1:29 Amparo, la respuesta y la recuperación\n2:03 3 · El primer resultado, en una tabla\n2:17 4 · El reloj, solo con un sí\n2:27 5 · El día a día, en tus palabras\n\nLo ejecuta un modelo de lenguaje (LLM), que puede equivocarse: por eso ningún dato llega sin su fuente, y la decisión es de quien la firma.\n\n#Criterio #AgentesDeIA #ClaudeCode"
@@ -844,9 +822,7 @@
   "61CNrCWOG1Q": {
    "video": "ciso/uso/en",
    "idioma": "en",
-   "localizaciones": [
-    "es"
-   ],
+   "localizaciones": [],
    "es": {
     "title": "Criterio CISO · Cómo se usa, de la instalación al primer resultado",
     "description": "Los textos en pantalla están en inglés; la sesión de Claude Code, en español.\nUna sesión real de Claude Code, acelerada y sin voz: Criterio CISO se instala con dos comandos, se configura en una conversación y entrega su primer resultado.\n\nPara instalarla, en Claude Code o Cowork:\n/plugin marketplace add josenanez/criterio\n/plugin install criterio-ciso@criterio\n/criterio-ciso:ciso-setup\n\nLas pruebas usan material sintético construido sobre información real de empresas, anonimizada antes de procesarse: ningún nombre, identificación, cifra ni dato personal que permita reconocer a una empresa o a una persona se conserva ni se publica. Lo que se publica de cada prueba son sus resultados, sin datos.\n\nSin voz: todo lo que dice el video está escrito, completo, en su transcripción: https://www.josenanez.com/es/agents/criterio-ciso#videos\nLa familia, su evidencia y la calculadora: https://www.josenanez.com/es/agents/criterio-ciso\nQué hace la familia, en noventa segundos: https://youtu.be/BiEpT0LQ_AI\nEn español: https://youtu.be/63hkeQWxHLE\nEl código: https://github.com/josenanez/criterio\n\nCapítulos\n0:00 1 · Instalar la familia\n0:27 2 · Configurarla: Alexis, el gobierno y los controles\n1:10 Guillermo, las vulnerabilidades\n1:29 Amparo, la respuesta y la recuperación\n2:03 3 · El primer resultado, en una tabla\n2:17 4 · El reloj, solo con un sí\n2:27 5 · El día a día, en tus palabras\n\nLo ejecuta un modelo de lenguaje (LLM), que puede equivocarse: por eso ningún dato llega sin su fuente, y la decisión es de quien la firma.\n\n#Criterio #AgentesDeIA #ClaudeCode"
@@ -916,9 +892,7 @@
   "feftu7T91zQ": {
    "video": "clo/presentacion",
    "idioma": "es",
-   "localizaciones": [
-    "en"
-   ],
+   "localizaciones": [],
    "es": {
     "title": "Criterio CLO · Agentes de IA para contratos y cumplimiento",
     "description": "Criterio CLO es una familia de agentes de IA de código abierto (Apache 2.0) que trabaja en Claude Code: procesa los documentos del área y entrega cada señal con la cita del documento del que sale.\n\nQué hace, área por área:\n• Contratos: vencimientos, preavisos y obligaciones. Con Word y PDF, registro en Excel.\n• Firmas: quién tenía facultad para firmar. Con matriz de atribuciones en Excel.\n• Pagos y garantías: pagos y pólizas contra lo pactado. Con ERP en Excel o CSV, pólizas en PDF.\n• Contratación pública: publicación y garantías según la ley. Con SECOP, ChileCompra.\n• Cumplimiento: programa, normas nuevas y canal de denuncias. Con ISO 37301, matrices en Excel.\n\nLos agentes: Fidel, los contratos · Constanza, el cumplimiento. Y Rostrum, el portal que publica lo que escriben.\nDónde se probó: Colombia, Ecuador, Perú, Chile, México, Brasil, Argentina, Panamá, Guatemala, Costa Rica, Honduras y Paraguay.\nLas pruebas usan material sintético construido sobre información real de empresas, anonimizada antes de procesarse: ningún nombre, identificación, cifra ni dato personal que permita reconocer a una empresa o a una persona se conserva ni se publica. Lo que se publica de cada prueba son sus resultados, sin datos.\n\nSin voz: todo lo que dice el video está escrito, completo, en su transcripción: https://www.josenanez.com/es/agents/criterio-clo#videos\nLa familia, su evidencia y la calculadora: https://www.josenanez.com/es/agents/criterio-clo\nEl análisis de las pruebas: https://www.josenanez.com/es/agents/criterio-clo/analisis\nCómo se usa, de la instalación al primer resultado: https://youtu.be/rZSoJvgoAiQ\nEn inglés: https://youtu.be/9kJPN4TTUtY\nEl código: https://github.com/josenanez/criterio\n\nCapítulos\n0:00 Qué hace Criterio CLO, área por área\n0:19 Dónde se probó\n0:29 Los agentes y lo que preparan\n0:44 La evidencia de las pruebas\n0:58 Lo que encontró cada agente\n1:17 Cómo se instala\n\nLo ejecuta un modelo de lenguaje (LLM), que puede equivocarse: por eso ningún dato llega sin su fuente, y la decisión es de quien la firma.\n\n#Criterio #AgentesDeIA #ClaudeCode"
@@ -989,9 +963,7 @@
   "9kJPN4TTUtY": {
    "video": "clo/presentacion/en",
    "idioma": "en",
-   "localizaciones": [
-    "es"
-   ],
+   "localizaciones": [],
    "es": {
     "title": "Criterio CLO · Agentes de IA para contratos y cumplimiento",
     "description": "Texto en pantalla en inglés.\nCriterio CLO es una familia de agentes de IA de código abierto (Apache 2.0) que trabaja en Claude Code: procesa los documentos del área y entrega cada señal con la cita del documento del que sale.\n\nQué hace, área por área:\n• Contratos: vencimientos, preavisos y obligaciones. Con Word y PDF, registro en Excel.\n• Firmas: quién tenía facultad para firmar. Con matriz de atribuciones en Excel.\n• Pagos y garantías: pagos y pólizas contra lo pactado. Con ERP en Excel o CSV, pólizas en PDF.\n• Contratación pública: publicación y garantías según la ley. Con SECOP, ChileCompra.\n• Cumplimiento: programa, normas nuevas y canal de denuncias. Con ISO 37301, matrices en Excel.\n\nLos agentes: Fidel, los contratos · Constanza, el cumplimiento. Y Rostrum, el portal que publica lo que escriben.\nDónde se probó: Colombia, Ecuador, Perú, Chile, México, Brasil, Argentina, Panamá, Guatemala, Costa Rica, Honduras y Paraguay.\nLas pruebas usan material sintético construido sobre información real de empresas, anonimizada antes de procesarse: ningún nombre, identificación, cifra ni dato personal que permita reconocer a una empresa o a una persona se conserva ni se publica. Lo que se publica de cada prueba son sus resultados, sin datos.\n\nSin voz: todo lo que dice el video está escrito, completo, en su transcripción: https://www.josenanez.com/es/agents/criterio-clo#videos\nLa familia, su evidencia y la calculadora: https://www.josenanez.com/es/agents/criterio-clo\nEl análisis de las pruebas: https://www.josenanez.com/es/agents/criterio-clo/analisis\nCómo se usa, de la instalación al primer resultado: https://youtu.be/rZSoJvgoAiQ\nEn español: https://youtu.be/feftu7T91zQ\nEl código: https://github.com/josenanez/criterio\n\nCapítulos\n0:00 Qué hace Criterio CLO, área por área\n0:19 Dónde se probó\n0:29 Los agentes y lo que preparan\n0:44 La evidencia de las pruebas\n0:58 Lo que encontró cada agente\n1:17 Cómo se instala\n\nLo ejecuta un modelo de lenguaje (LLM), que puede equivocarse: por eso ningún dato llega sin su fuente, y la decisión es de quien la firma.\n\n#Criterio #AgentesDeIA #ClaudeCode"
@@ -1062,9 +1034,7 @@
   "rZSoJvgoAiQ": {
    "video": "clo/uso",
    "idioma": "es",
-   "localizaciones": [
-    "en"
-   ],
+   "localizaciones": [],
    "es": {
     "title": "Criterio CLO · Cómo se usa, de la instalación al primer resultado",
     "description": "Una sesión real de Claude Code, acelerada y sin voz: Criterio CLO se instala con dos comandos, se configura en una conversación y entrega su primer resultado.\n\nPara instalarla, en Claude Code o Cowork:\n/plugin marketplace add josenanez/criterio\n/plugin install criterio-clo@criterio\n/criterio-clo:clo-setup\n\nLas pruebas usan material sintético construido sobre información real de empresas, anonimizada antes de procesarse: ningún nombre, identificación, cifra ni dato personal que permita reconocer a una empresa o a una persona se conserva ni se publica. Lo que se publica de cada prueba son sus resultados, sin datos.\n\nSin voz: todo lo que dice el video está escrito, completo, en su transcripción: https://www.josenanez.com/es/agents/criterio-clo#videos\nLa familia, su evidencia y la calculadora: https://www.josenanez.com/es/agents/criterio-clo\nQué hace la familia, en noventa segundos: https://youtu.be/feftu7T91zQ\nEn inglés: https://youtu.be/HpzsuyXuPqc\nEl código: https://github.com/josenanez/criterio\n\nCapítulos\n0:00 1 · Instalar la familia\n0:27 2 · Configurarla: Fidel, los contratos\n1:33 Constanza, el cumplimiento\n2:12 3 · El primer resultado, en una tabla\n2:24 4 · El reloj, solo con un sí\n2:34 5 · El día a día, en tus palabras\n\nLo ejecuta un modelo de lenguaje (LLM), que puede equivocarse: por eso ningún dato llega sin su fuente, y la decisión es de quien la firma.\n\n#Criterio #AgentesDeIA #ClaudeCode"
@@ -1128,9 +1098,7 @@
   "HpzsuyXuPqc": {
    "video": "clo/uso/en",
    "idioma": "en",
-   "localizaciones": [
-    "es"
-   ],
+   "localizaciones": [],
    "es": {
     "title": "Criterio CLO · Cómo se usa, de la instalación al primer resultado",
     "description": "Los textos en pantalla están en inglés; la sesión de Claude Code, en español.\nUna sesión real de Claude Code, acelerada y sin voz: Criterio CLO se instala con dos comandos, se configura en una conversación y entrega su primer resultado.\n\nPara instalarla, en Claude Code o Cowork:\n/plugin marketplace add josenanez/criterio\n/plugin install criterio-clo@criterio\n/criterio-clo:clo-setup\n\nLas pruebas usan material sintético construido sobre información real de empresas, anonimizada antes de procesarse: ningún nombre, identificación, cifra ni dato personal que permita reconocer a una empresa o a una persona se conserva ni se publica. Lo que se publica de cada prueba son sus resultados, sin datos.\n\nSin voz: todo lo que dice el video está escrito, completo, en su transcripción: https://www.josenanez.com/es/agents/criterio-clo#videos\nLa familia, su evidencia y la calculadora: https://www.josenanez.com/es/agents/criterio-clo\nQué hace la familia, en noventa segundos: https://youtu.be/feftu7T91zQ\nEn español: https://youtu.be/rZSoJvgoAiQ\nEl código: https://github.com/josenanez/criterio\n\nCapítulos\n0:00 1 · Instalar la familia\n0:27 2 · Configurarla: Fidel, los contratos\n1:33 Constanza, el cumplimiento\n2:12 3 · El primer resultado, en una tabla\n2:24 4 · El reloj, solo con un sí\n2:34 5 · El día a día, en tus palabras\n\nLo ejecuta un modelo de lenguaje (LLM), que puede equivocarse: por eso ningún dato llega sin su fuente, y la decisión es de quien la firma.\n\n#Criterio #AgentesDeIA #ClaudeCode"
@@ -1194,9 +1162,7 @@
   "LggEjBDdf_s": {
    "video": "cco/presentacion",
    "idioma": "es",
-   "localizaciones": [
-    "en"
-   ],
+   "localizaciones": [],
    "es": {
     "title": "Criterio CCO · Agentes de IA para el área comercial",
     "description": "Criterio CCO es una familia de agentes de IA de código abierto (Apache 2.0) que trabaja en Claude Code: procesa los documentos del área y entrega cada señal con la cita del documento del que sale.\n\nQué hace, área por área:\n• Embudo: cada oportunidad contra la evidencia que exige su etapa. Con Salesforce, HubSpot, Dynamics 365, Zoho, CSV o Excel.\n• Pronóstico: lo que sostiene el pronóstico comprometido. Con exportación del CRM.\n• Meta: la meta contra lo cerrado, por línea. Con meta en Excel, exportación del CRM.\n• Descuentos: cada descuento contra la matriz aprobada. Con cotizaciones, matriz de descuentos en Excel.\n• Contrato y comisión: lo ganado hasta el contrato, la factura y la comisión. Con órdenes de compra, contratos, plan de comisiones.\n\nLos agentes: Augusto, el pronóstico · Valeria, de la venta a la factura. Y Rostrum, el portal que publica lo que escriben.\nDónde se probó: Colombia, Ecuador, Perú, Chile, México, Brasil y Panamá.\nLas pruebas usan material sintético construido sobre información real de empresas, anonimizada antes de procesarse: ningún nombre, identificación, cifra ni dato personal que permita reconocer a una empresa o a una persona se conserva ni se publica. Lo que se publica de cada prueba son sus resultados, sin datos.\n\nSin voz: todo lo que dice el video está escrito, completo, en su transcripción: https://www.josenanez.com/es/agents/criterio-cco#videos\nLa familia, su evidencia y la calculadora: https://www.josenanez.com/es/agents/criterio-cco\nEl análisis de las pruebas: https://www.josenanez.com/es/agents/criterio-cco/analisis\nCómo se usa, de la instalación al primer resultado: https://youtu.be/n4YqX8pDRwI\nEn inglés: https://youtu.be/1xSnCYvDicw\nEl código: https://github.com/josenanez/criterio\n\nCapítulos\n0:00 Qué hace Criterio CCO, área por área\n0:19 Dónde se probó\n0:29 Los agentes y lo que preparan\n0:44 La evidencia de las pruebas\n0:58 Lo que encontró cada agente\n1:17 Cómo se instala\n\nLo ejecuta un modelo de lenguaje (LLM), que puede equivocarse: por eso ningún dato llega sin su fuente, y la decisión es de quien la firma.\n\n#Criterio #AgentesDeIA #ClaudeCode"
@@ -1268,9 +1234,7 @@
   "1xSnCYvDicw": {
    "video": "cco/presentacion/en",
    "idioma": "en",
-   "localizaciones": [
-    "es"
-   ],
+   "localizaciones": [],
    "es": {
     "title": "Criterio CCO · Agentes de IA para el área comercial",
     "description": "Texto en pantalla en inglés.\nCriterio CCO es una familia de agentes de IA de código abierto (Apache 2.0) que trabaja en Claude Code: procesa los documentos del área y entrega cada señal con la cita del documento del que sale.\n\nQué hace, área por área:\n• Embudo: cada oportunidad contra la evidencia que exige su etapa. Con Salesforce, HubSpot, Dynamics 365, Zoho, CSV o Excel.\n• Pronóstico: lo que sostiene el pronóstico comprometido. Con exportación del CRM.\n• Meta: la meta contra lo cerrado, por línea. Con meta en Excel, exportación del CRM.\n• Descuentos: cada descuento contra la matriz aprobada. Con cotizaciones, matriz de descuentos en Excel.\n• Contrato y comisión: lo ganado hasta el contrato, la factura y la comisión. Con órdenes de compra, contratos, plan de comisiones.\n\nLos agentes: Augusto, el pronóstico · Valeria, de la venta a la factura. Y Rostrum, el portal que publica lo que escriben.\nDónde se probó: Colombia, Ecuador, Perú, Chile, México, Brasil y Panamá.\nLas pruebas usan material sintético construido sobre información real de empresas, anonimizada antes de procesarse: ningún nombre, identificación, cifra ni dato personal que permita reconocer a una empresa o a una persona se conserva ni se publica. Lo que se publica de cada prueba son sus resultados, sin datos.\n\nSin voz: todo lo que dice el video está escrito, completo, en su transcripción: https://www.josenanez.com/es/agents/criterio-cco#videos\nLa familia, su evidencia y la calculadora: https://www.josenanez.com/es/agents/criterio-cco\nEl análisis de las pruebas: https://www.josenanez.com/es/agents/criterio-cco/analisis\nCómo se usa, de la instalación al primer resultado: https://youtu.be/n4YqX8pDRwI\nEn español: https://youtu.be/LggEjBDdf_s\nEl código: https://github.com/josenanez/criterio\n\nCapítulos\n0:00 Qué hace Criterio CCO, área por área\n0:19 Dónde se probó\n0:29 Los agentes y lo que preparan\n0:44 La evidencia de las pruebas\n0:58 Lo que encontró cada agente\n1:17 Cómo se instala\n\nLo ejecuta un modelo de lenguaje (LLM), que puede equivocarse: por eso ningún dato llega sin su fuente, y la decisión es de quien la firma.\n\n#Criterio #AgentesDeIA #ClaudeCode"
@@ -1342,9 +1306,7 @@
   "n4YqX8pDRwI": {
    "video": "cco/uso",
    "idioma": "es",
-   "localizaciones": [
-    "en"
-   ],
+   "localizaciones": [],
    "es": {
     "title": "Criterio CCO · Cómo se usa, de la instalación al primer resultado",
     "description": "Una sesión real de Claude Code, acelerada y sin voz: Criterio CCO se instala con dos comandos, se configura en una conversación y entrega su primer resultado.\n\nPara instalarla, en Claude Code o Cowork:\n/plugin marketplace add josenanez/criterio\n/plugin install criterio-cco@criterio\n/criterio-cco:cco-setup\n\nLas pruebas usan material sintético construido sobre información real de empresas, anonimizada antes de procesarse: ningún nombre, identificación, cifra ni dato personal que permita reconocer a una empresa o a una persona se conserva ni se publica. Lo que se publica de cada prueba son sus resultados, sin datos.\n\nSin voz: todo lo que dice el video está escrito, completo, en su transcripción: https://www.josenanez.com/es/agents/criterio-cco#videos\nLa familia, su evidencia y la calculadora: https://www.josenanez.com/es/agents/criterio-cco\nQué hace la familia, en noventa segundos: https://youtu.be/LggEjBDdf_s\nEn inglés: https://youtu.be/f4a7l0-OfaA\nEl código: https://github.com/josenanez/criterio\n\nCapítulos\n0:00 1 · Instalar la familia\n0:27 2 · Configurarla: Augusto, el pronóstico\n1:35 Valeria, de la venta a la factura\n2:14 3 · El primer resultado, en una tabla\n2:28 4 · El reloj, solo con un sí\n2:38 5 · El día a día, en tus palabras\n\nLo ejecuta un modelo de lenguaje (LLM), que puede equivocarse: por eso ningún dato llega sin su fuente, y la decisión es de quien la firma.\n\n#Criterio #AgentesDeIA #ClaudeCode"
@@ -1408,9 +1370,7 @@
   "f4a7l0-OfaA": {
    "video": "cco/uso/en",
    "idioma": "en",
-   "localizaciones": [
-    "es"
-   ],
+   "localizaciones": [],
    "es": {
     "title": "Criterio CCO · Cómo se usa, de la instalación al primer resultado",
     "description": "Los textos en pantalla están en inglés; la sesión de Claude Code, en español.\nUna sesión real de Claude Code, acelerada y sin voz: Criterio CCO se instala con dos comandos, se configura en una conversación y entrega su primer resultado.\n\nPara instalarla, en Claude Code o Cowork:\n/plugin marketplace add josenanez/criterio\n/plugin install criterio-cco@criterio\n/criterio-cco:cco-setup\n\nLas pruebas usan material sintético construido sobre información real de empresas, anonimizada antes de procesarse: ningún nombre, identificación, cifra ni dato personal que permita reconocer a una empresa o a una persona se conserva ni se publica. Lo que se publica de cada prueba son sus resultados, sin datos.\n\nSin voz: todo lo que dice el video está escrito, completo, en su transcripción: https://www.josenanez.com/es/agents/criterio-cco#videos\nLa familia, su evidencia y la calculadora: https://www.josenanez.com/es/agents/criterio-cco\nQué hace la familia, en noventa segundos: https://youtu.be/LggEjBDdf_s\nEn español: https://youtu.be/n4YqX8pDRwI\nEl código: https://github.com/josenanez/criterio\n\nCapítulos\n0:00 1 · Instalar la familia\n0:27 2 · Configurarla: Augusto, el pronóstico\n1:35 Valeria, de la venta a la factura\n2:14 3 · El primer resultado, en una tabla\n2:28 4 · El reloj, solo con un sí\n2:38 5 · El día a día, en tus palabras\n\nLo ejecuta un modelo de lenguaje (LLM), que puede equivocarse: por eso ningún dato llega sin su fuente, y la decisión es de quien la firma.\n\n#Criterio #AgentesDeIA #ClaudeCode"
@@ -1474,9 +1434,7 @@
   "pQv48xMVVYg": {
    "video": "ea/presentacion",
    "idioma": "es",
-   "localizaciones": [
-    "en"
-   ],
+   "localizaciones": [],
    "es": {
     "title": "Criterio EA · Un agente de IA para la oficina del ejecutivo",
     "description": "Criterio EA es una familia de agentes de IA de código abierto (Apache 2.0) que trabaja en Claude Code: procesa los documentos del área y entrega cada señal con la cita del documento del que sale.\n\nQué hace, área por área:\n• Agenda: cruces de reuniones, también durante los viajes. Con Outlook, Google Calendar (.ics).\n• Juntas y comités: cada sesión con su material y su acta. Con convocatorias, material y actas.\n• Compromisos: cada acuerdo con responsable y fecha, hasta su cierre. Con actas y notas de reunión.\n• Correo: lo que espera respuesta y las decisiones con plazo. Con Outlook (.msg), .eml.\n• Semana: el resumen para el ejecutivo. Con agenda, correo y actas.\n\nLa agente: Ofelia, la oficina de dirección. Y Rostrum, el portal que publica lo que escribe.\nDónde se probó: Colombia, Ecuador, Perú, Chile, México, Brasil y Panamá.\nLas pruebas usan material sintético construido sobre información real de empresas, anonimizada antes de procesarse: ningún nombre, identificación, cifra ni dato personal que permita reconocer a una empresa o a una persona se conserva ni se publica. Lo que se publica de cada prueba son sus resultados, sin datos.\n\nSin voz: todo lo que dice el video está escrito, completo, en su transcripción: https://www.josenanez.com/es/agents/criterio-ea#videos\nLa familia, su evidencia y la calculadora: https://www.josenanez.com/es/agents/criterio-ea\nEl análisis de las pruebas: https://www.josenanez.com/es/agents/criterio-ea/analisis\nCómo se usa, de la instalación al primer resultado: https://youtu.be/S6Y3oNbzwzs\nEn inglés: https://youtu.be/MVXBxgZ74VY\nEl código: https://github.com/josenanez/criterio\n\nCapítulos\n0:00 Qué hace Criterio EA, área por área\n0:19 Dónde se probó\n0:29 La agente y lo que prepara\n0:44 La evidencia de las pruebas\n0:58 Lo que encontró\n1:10 Cómo se instala\n\nLo ejecuta un modelo de lenguaje (LLM), que puede equivocarse: por eso ningún dato llega sin su fuente, y la decisión es de quien la firma.\n\n#Criterio #AgentesDeIA #ClaudeCode"
@@ -1545,9 +1503,7 @@
   "MVXBxgZ74VY": {
    "video": "ea/presentacion/en",
    "idioma": "en",
-   "localizaciones": [
-    "es"
-   ],
+   "localizaciones": [],
    "es": {
     "title": "Criterio EA · Un agente de IA para la oficina del ejecutivo",
     "description": "Texto en pantalla en inglés.\nCriterio EA es una familia de agentes de IA de código abierto (Apache 2.0) que trabaja en Claude Code: procesa los documentos del área y entrega cada señal con la cita del documento del que sale.\n\nQué hace, área por área:\n• Agenda: cruces de reuniones, también durante los viajes. Con Outlook, Google Calendar (.ics).\n• Juntas y comités: cada sesión con su material y su acta. Con convocatorias, material y actas.\n• Compromisos: cada acuerdo con responsable y fecha, hasta su cierre. Con actas y notas de reunión.\n• Correo: lo que espera respuesta y las decisiones con plazo. Con Outlook (.msg), .eml.\n• Semana: el resumen para el ejecutivo. Con agenda, correo y actas.\n\nLa agente: Ofelia, la oficina de dirección. Y Rostrum, el portal que publica lo que escribe.\nDónde se probó: Colombia, Ecuador, Perú, Chile, México, Brasil y Panamá.\nLas pruebas usan material sintético construido sobre información real de empresas, anonimizada antes de procesarse: ningún nombre, identificación, cifra ni dato personal que permita reconocer a una empresa o a una persona se conserva ni se publica. Lo que se publica de cada prueba son sus resultados, sin datos.\n\nSin voz: todo lo que dice el video está escrito, completo, en su transcripción: https://www.josenanez.com/es/agents/criterio-ea#videos\nLa familia, su evidencia y la calculadora: https://www.josenanez.com/es/agents/criterio-ea\nEl análisis de las pruebas: https://www.josenanez.com/es/agents/criterio-ea/analisis\nCómo se usa, de la instalación al primer resultado: https://youtu.be/S6Y3oNbzwzs\nEn español: https://youtu.be/pQv48xMVVYg\nEl código: https://github.com/josenanez/criterio\n\nCapítulos\n0:00 Qué hace Criterio EA, área por área\n0:19 Dónde se probó\n0:29 La agente y lo que prepara\n0:44 La evidencia de las pruebas\n0:58 Lo que encontró\n1:10 Cómo se instala\n\nLo ejecuta un modelo de lenguaje (LLM), que puede equivocarse: por eso ningún dato llega sin su fuente, y la decisión es de quien la firma.\n\n#Criterio #AgentesDeIA #ClaudeCode"
@@ -1616,9 +1572,7 @@
   "S6Y3oNbzwzs": {
    "video": "ea/uso",
    "idioma": "es",
-   "localizaciones": [
-    "en"
-   ],
+   "localizaciones": [],
    "es": {
     "title": "Criterio EA · Cómo se usa, de la instalación al primer resultado",
     "description": "Una sesión real de Claude Code, acelerada y sin voz: Criterio EA se instala con dos comandos, se configura en una conversación y entrega su primer resultado.\n\nPara instalarla, en Claude Code o Cowork:\n/plugin marketplace add josenanez/criterio\n/plugin install criterio-ea@criterio\n/criterio-assistant:ea-setup\n\nLas pruebas usan material sintético construido sobre información real de empresas, anonimizada antes de procesarse: ningún nombre, identificación, cifra ni dato personal que permita reconocer a una empresa o a una persona se conserva ni se publica. Lo que se publica de cada prueba son sus resultados, sin datos.\n\nSin voz: todo lo que dice el video está escrito, completo, en su transcripción: https://www.josenanez.com/es/agents/criterio-ea#videos\nLa familia, su evidencia y la calculadora: https://www.josenanez.com/es/agents/criterio-ea\nQué hace la familia, en noventa segundos: https://youtu.be/pQv48xMVVYg\nEn inglés: https://youtu.be/U1lkt-IJDr4\nEl código: https://github.com/josenanez/criterio\n\nCapítulos\n0:00 1 · Instalar la familia\n0:27 2 · Configurarla: Ofelia, la oficina de dirección\n0:57 3 · El primer resultado\n1:11 4 · El reloj, solo con un sí\n1:21 5 · El día a día, en tus palabras\n\nLo ejecuta un modelo de lenguaje (LLM), que puede equivocarse: por eso ningún dato llega sin su fuente, y la decisión es de quien la firma.\n\n#Criterio #AgentesDeIA #ClaudeCode"
@@ -1676,9 +1630,7 @@
   "U1lkt-IJDr4": {
    "video": "ea/uso/en",
    "idioma": "en",
-   "localizaciones": [
-    "es"
-   ],
+   "localizaciones": [],
    "es": {
     "title": "Criterio EA · Cómo se usa, de la instalación al primer resultado",
     "description": "Los textos en pantalla están en inglés; la sesión de Claude Code, en español.\nUna sesión real de Claude Code, acelerada y sin voz: Criterio EA se instala con dos comandos, se configura en una conversación y entrega su primer resultado.\n\nPara instalarla, en Claude Code o Cowork:\n/plugin marketplace add josenanez/criterio\n/plugin install criterio-ea@criterio\n/criterio-assistant:ea-setup\n\nLas pruebas usan material sintético construido sobre información real de empresas, anonimizada antes de procesarse: ningún nombre, identificación, cifra ni dato personal que permita reconocer a una empresa o a una persona se conserva ni se publica. Lo que se publica de cada prueba son sus resultados, sin datos.\n\nSin voz: todo lo que dice el video está escrito, completo, en su transcripción: https://www.josenanez.com/es/agents/criterio-ea#videos\nLa familia, su evidencia y la calculadora: https://www.josenanez.com/es/agents/criterio-ea\nQué hace la familia, en noventa segundos: https://youtu.be/pQv48xMVVYg\nEn español: https://youtu.be/S6Y3oNbzwzs\nEl código: https://github.com/josenanez/criterio\n\nCapítulos\n0:00 1 · Instalar la familia\n0:27 2 · Configurarla: Ofelia, la oficina de dirección\n0:57 3 · El primer resultado\n1:11 4 · El reloj, solo con un sí\n1:21 5 · El día a día, en tus palabras\n\nLo ejecuta un modelo de lenguaje (LLM), que puede equivocarse: por eso ningún dato llega sin su fuente, y la decisión es de quien la firma.\n\n#Criterio #AgentesDeIA #ClaudeCode"
@@ -1736,9 +1688,7 @@
   "WIydrxGMB-E": {
    "video": "pmo/presentacion",
    "idioma": "es",
-   "localizaciones": [
-    "en"
-   ],
+   "localizaciones": [],
    "es": {
     "title": "Criterio PMO · Agentes de IA para el portafolio, los proyectos y los productos",
     "description": "Criterio PMO es una familia de agentes de IA de código abierto (Apache 2.0) que trabaja en Claude Code: procesa los documentos del área y entrega cada señal con la cita del documento del que sale.\n\nQué hace, área por área:\n• Portafolio: lo reportado por cada proyecto, contra sus documentos. Con Microsoft Project (XML y .mpp), Excel, CSV.\n• Comité: informe del portafolio y paquete del comité. Con Word, PowerPoint, PDF con texto.\n• Proyecto: minutas, compromisos y plan contra la línea base. Con cronograma en Microsoft Project o Excel, actas en Word.\n• Control: presupuesto, proveedores, riesgos y cambios. Con Excel, CSV.\n• Producto: definición del producto y proyectos que construyen lo mismo. Con Word, PDF con texto.\n\nLos agentes: Vera, la PMO · Samuel, gerente de proyecto · Alba, gerente de producto. Y Rostrum, el portal que publica lo que escriben.\nLas pruebas usan material sintético construido sobre información real de empresas, anonimizada antes de procesarse: ningún nombre, identificación, cifra ni dato personal que permita reconocer a una empresa o a una persona se conserva ni se publica. Lo que se publica de cada prueba son sus resultados, sin datos.\n\nSin voz: todo lo que dice el video está escrito, completo, en su transcripción: https://www.josenanez.com/es/agents/criterio-pmo#videos\nLa familia, su evidencia y la calculadora: https://www.josenanez.com/es/agents/criterio-pmo\nEl análisis de las pruebas: https://www.josenanez.com/es/agents/criterio-pmo/analisis\nCómo se usa, de la instalación al primer resultado: https://youtu.be/lwAg17hdsY4\nEn inglés: https://youtu.be/A0W3TbIuoNk\nEl código: https://github.com/josenanez/criterio\n\nCapítulos\n0:00 Qué hace Criterio PMO, área por área\n0:19 Dónde se probó\n0:29 Los agentes y lo que preparan\n0:44 La evidencia de las pruebas\n0:58 Lo que encontró cada agente\n1:24 Cómo se instala\n\nLo ejecuta un modelo de lenguaje (LLM), que puede equivocarse: por eso ningún dato llega sin su fuente, y la decisión es de quien la firma.\n\n#Criterio #AgentesDeIA #ClaudeCode"
@@ -1809,9 +1759,7 @@
   "A0W3TbIuoNk": {
    "video": "pmo/presentacion/en",
    "idioma": "en",
-   "localizaciones": [
-    "es"
-   ],
+   "localizaciones": [],
    "es": {
     "title": "Criterio PMO · Agentes de IA para el portafolio, los proyectos y los productos",
     "description": "Texto en pantalla en inglés.\nCriterio PMO es una familia de agentes de IA de código abierto (Apache 2.0) que trabaja en Claude Code: procesa los documentos del área y entrega cada señal con la cita del documento del que sale.\n\nQué hace, área por área:\n• Portafolio: lo reportado por cada proyecto, contra sus documentos. Con Microsoft Project (XML y .mpp), Excel, CSV.\n• Comité: informe del portafolio y paquete del comité. Con Word, PowerPoint, PDF con texto.\n• Proyecto: minutas, compromisos y plan contra la línea base. Con cronograma en Microsoft Project o Excel, actas en Word.\n• Control: presupuesto, proveedores, riesgos y cambios. Con Excel, CSV.\n• Producto: definición del producto y proyectos que construyen lo mismo. Con Word, PDF con texto.\n\nLos agentes: Vera, la PMO · Samuel, gerente de proyecto · Alba, gerente de producto. Y Rostrum, el portal que publica lo que escriben.\nLas pruebas usan material sintético construido sobre información real de empresas, anonimizada antes de procesarse: ningún nombre, identificación, cifra ni dato personal que permita reconocer a una empresa o a una persona se conserva ni se publica. Lo que se publica de cada prueba son sus resultados, sin datos.\n\nSin voz: todo lo que dice el video está escrito, completo, en su transcripción: https://www.josenanez.com/es/agents/criterio-pmo#videos\nLa familia, su evidencia y la calculadora: https://www.josenanez.com/es/agents/criterio-pmo\nEl análisis de las pruebas: https://www.josenanez.com/es/agents/criterio-pmo/analisis\nCómo se usa, de la instalación al primer resultado: https://youtu.be/lwAg17hdsY4\nEn español: https://youtu.be/WIydrxGMB-E\nEl código: https://github.com/josenanez/criterio\n\nCapítulos\n0:00 Qué hace Criterio PMO, área por área\n0:19 Dónde se probó\n0:29 Los agentes y lo que preparan\n0:44 La evidencia de las pruebas\n0:58 Lo que encontró cada agente\n1:24 Cómo se instala\n\nLo ejecuta un modelo de lenguaje (LLM), que puede equivocarse: por eso ningún dato llega sin su fuente, y la decisión es de quien la firma.\n\n#Criterio #AgentesDeIA #ClaudeCode"
@@ -1882,9 +1830,7 @@
   "lwAg17hdsY4": {
    "video": "pmo/uso",
    "idioma": "es",
-   "localizaciones": [
-    "en"
-   ],
+   "localizaciones": [],
    "es": {
     "title": "Criterio PMO · Cómo se usa, de la instalación al primer resultado",
     "description": "Una sesión real de Claude Code, acelerada y sin voz: Criterio PMO se instala con dos comandos, se configura en una conversación y entrega su primer resultado.\n\nPara instalarla, en Claude Code o Cowork:\n/plugin marketplace add josenanez/criterio\n/plugin install criterio-pmo@criterio\n/criterio-pmo:pmo-setup\n\nLas pruebas usan material sintético construido sobre información real de empresas, anonimizada antes de procesarse: ningún nombre, identificación, cifra ni dato personal que permita reconocer a una empresa o a una persona se conserva ni se publica. Lo que se publica de cada prueba son sus resultados, sin datos.\n\nSin voz: todo lo que dice el video está escrito, completo, en su transcripción: https://www.josenanez.com/es/agents/criterio-pmo#videos\nLa familia, su evidencia y la calculadora: https://www.josenanez.com/es/agents/criterio-pmo\nQué hace la familia, en noventa segundos: https://youtu.be/WIydrxGMB-E\nEn inglés: https://youtu.be/12RWLHiwnW8\nEl código: https://github.com/josenanez/criterio\n\nCapítulos\n0:00 1 · Instalar la familia\n0:27 2 · Configurarla: Vera, la PMO\n1:40 Samuel, gerente de proyecto\n2:36 Alba, gerente de producto\n3:19 3 · El primer resultado, en una tabla\n3:34 4 · El reloj, solo con un sí\n\nLo ejecuta un modelo de lenguaje (LLM), que puede equivocarse: por eso ningún dato llega sin su fuente, y la decisión es de quien la firma.\n\n#Criterio #AgentesDeIA #ClaudeCode"
@@ -1949,9 +1895,7 @@
   "12RWLHiwnW8": {
    "video": "pmo/uso/en",
    "idioma": "en",
-   "localizaciones": [
-    "es"
-   ],
+   "localizaciones": [],
    "es": {
     "title": "Criterio PMO · Cómo se usa, de la instalación al primer resultado",
     "description": "Los textos en pantalla están en inglés; la sesión de Claude Code, en español.\nUna sesión real de Claude Code, acelerada y sin voz: Criterio PMO se instala con dos comandos, se configura en una conversación y entrega su primer resultado.\n\nPara instalarla, en Claude Code o Cowork:\n/plugin marketplace add josenanez/criterio\n/plugin install criterio-pmo@criterio\n/criterio-pmo:pmo-setup\n\nLas pruebas usan material sintético construido sobre información real de empresas, anonimizada antes de procesarse: ningún nombre, identificación, cifra ni dato personal que permita reconocer a una empresa o a una persona se conserva ni se publica. Lo que se publica de cada prueba son sus resultados, sin datos.\n\nSin voz: todo lo que dice el video está escrito, completo, en su transcripción: https://www.josenanez.com/es/agents/criterio-pmo#videos\nLa familia, su evidencia y la calculadora: https://www.josenanez.com/es/agents/criterio-pmo\nQué hace la familia, en noventa segundos: https://youtu.be/WIydrxGMB-E\nEn español: https://youtu.be/lwAg17hdsY4\nEl código: https://github.com/josenanez/criterio\n\nCapítulos\n0:00 1 · Instalar la familia\n0:27 2 · Configurarla: Vera, la PMO\n1:40 Samuel, gerente de proyecto\n2:36 Alba, gerente de producto\n3:19 3 · El primer resultado, en una tabla\n3:34 4 · El reloj, solo con un sí\n\nLo ejecuta un modelo de lenguaje (LLM), que puede equivocarse: por eso ningún dato llega sin su fuente, y la decisión es de quien la firma.\n\n#Criterio #AgentesDeIA #ClaudeCode"
@@ -2016,9 +1960,7 @@
   "C9tPSPVgc9g": {
    "video": "chro/presentacion",
    "idioma": "es",
-   "localizaciones": [
-    "en"
-   ],
+   "localizaciones": [],
    "es": {
     "title": "Criterio CHRO · Agentes de IA para el talento",
     "description": "Criterio CHRO es una familia de agentes de IA de código abierto (Apache 2.0) que trabaja en Claude Code: procesa los documentos del área y entrega cada señal con la cita del documento del que sale.\n\nQué hace, área por área:\n• Perfiles de cargo: cada perfil contra la ocupación de su estándar. Con CUOC del DANE, O*NET 31.0, CIUO-08.\n• Lo que no se puede pedir: cada requisito contra la ley de datos del país y la política. Con leyes de datos personales de 8 países.\n• Hojas de vida: cada afirmación contra su soporte, y cada candidato contra el perfil. Con hojas de vida y soportes en PDF o Word.\n• Datos de candidatos: autorización, conservación y lo que no se trata. Con registro de autorizaciones, exportación del ATS en Excel o CSV.\n• Vacantes: cada vacante contra su plazo de cobertura. Con registro de vacantes en Excel o CSV.\n\nLos agentes: Norma, los perfiles de cargo · Cándido, la selección. Y Rostrum, el portal que publica lo que escriben.\nDónde se probó: Colombia, Ecuador, Perú, Chile, México y Panamá.\nLas pruebas usan material sintético construido sobre información real de empresas, anonimizada antes de procesarse: ningún nombre, identificación, cifra ni dato personal que permita reconocer a una empresa o a una persona se conserva ni se publica. Lo que se publica de cada prueba son sus resultados, sin datos.\n\nSin voz: todo lo que dice el video está escrito, completo, en su transcripción: https://www.josenanez.com/es/agents/criterio-chro#videos\nLa familia, su evidencia y la calculadora: https://www.josenanez.com/es/agents/criterio-chro\nEl análisis de las pruebas: https://www.josenanez.com/es/agents/criterio-chro/analisis\nEn inglés: https://youtu.be/Ohlwj9HtHh0\nEl código: https://github.com/josenanez/criterio\n\nCapítulos\n0:00 Qué hace Criterio CHRO, área por área\n0:19 Dónde se probó\n0:29 Los agentes y lo que preparan\n0:44 La evidencia de las pruebas\n0:58 Lo que encontró cada agente\n1:17 Cómo se instala\n\nLo ejecuta un modelo de lenguaje (LLM), que puede equivocarse: por eso ningún dato llega sin su fuente, y la decisión es de quien la firma.\n\n#Criterio #AgentesDeIA #ClaudeCode"
@@ -2089,9 +2031,7 @@
   "Ohlwj9HtHh0": {
    "video": "chro/presentacion/en",
    "idioma": "en",
-   "localizaciones": [
-    "es"
-   ],
+   "localizaciones": [],
    "es": {
     "title": "Criterio CHRO · Agentes de IA para el talento",
     "description": "Texto en pantalla en inglés.\nCriterio CHRO es una familia de agentes de IA de código abierto (Apache 2.0) que trabaja en Claude Code: procesa los documentos del área y entrega cada señal con la cita del documento del que sale.\n\nQué hace, área por área:\n• Perfiles de cargo: cada perfil contra la ocupación de su estándar. Con CUOC del DANE, O*NET 31.0, CIUO-08.\n• Lo que no se puede pedir: cada requisito contra la ley de datos del país y la política. Con leyes de datos personales de 8 países.\n• Hojas de vida: cada afirmación contra su soporte, y cada candidato contra el perfil. Con hojas de vida y soportes en PDF o Word.\n• Datos de candidatos: autorización, conservación y lo que no se trata. Con registro de autorizaciones, exportación del ATS en Excel o CSV.\n• Vacantes: cada vacante contra su plazo de cobertura. Con registro de vacantes en Excel o CSV.\n\nLos agentes: Norma, los perfiles de cargo · Cándido, la selección. Y Rostrum, el portal que publica lo que escriben.\nDónde se probó: Colombia, Ecuador, Perú, Chile, México y Panamá.\nLas pruebas usan material sintético construido sobre información real de empresas, anonimizada antes de procesarse: ningún nombre, identificación, cifra ni dato personal que permita reconocer a una empresa o a una persona se conserva ni se publica. Lo que se publica de cada prueba son sus resultados, sin datos.\n\nSin voz: todo lo que dice el video está escrito, completo, en su transcripción: https://www.josenanez.com/es/agents/criterio-chro#videos\nLa familia, su evidencia y la calculadora: https://www.josenanez.com/es/agents/criterio-chro\nEl análisis de las pruebas: https://www.josenanez.com/es/agents/criterio-chro/analisis\nEn español: https://youtu.be/C9tPSPVgc9g\nEl código: https://github.com/josenanez/criterio\n\nCapítulos\n0:00 Qué hace Criterio CHRO, área por área\n0:19 Dónde se probó\n0:29 Los agentes y lo que preparan\n0:44 La evidencia de las pruebas\n0:58 Lo que encontró cada agente\n1:17 Cómo se instala\n\nLo ejecuta un modelo de lenguaje (LLM), que puede equivocarse: por eso ningún dato llega sin su fuente, y la decisión es de quien la firma.\n\n#Criterio #AgentesDeIA #ClaudeCode"
@@ -2162,9 +2102,7 @@
   "RNCWsMdySdA": {
    "video": "cae/presentacion",
    "idioma": "es",
-   "localizaciones": [
-    "en"
-   ],
+   "localizaciones": [],
    "es": {
     "title": "Criterio CAE · Agentes de IA para la auditoría interna",
     "description": "Criterio CAE es una familia de agentes de IA de código abierto (Apache 2.0) que trabaja en Claude Code: procesa los documentos del área y entrega cada señal con la cita del documento del que sale.\n\nQué hace, área por área:\n• El plan de auditoría: el plan contra los riesgos, el universo y su capacidad. Con normas Globales de Auditoría Interna, requisitos temáticos.\n• Los trabajos: cada hallazgo contra su criterio y sus papeles. Con programas, papeles e informes en Excel, Word o PDF.\n• El seguimiento: cada hallazgo hasta su cierre, con su evidencia. Con registro de hallazgos en Excel o CSV.\n• El comité de auditoría: lo vencido, lo repetido y los riesgos aceptados. Con modelo de las Tres Líneas, COSO 2013.\n\nLos agentes: Prudencia, el plan de auditoría · Justo, los trabajos de auditoría · Remedios, el seguimiento de los hallazgos. Y Rostrum, el portal que publica lo que escriben.\nDónde se probó: Colombia, Ecuador, Perú, Chile, México, Brasil y Panamá.\nLas pruebas usan material sintético construido sobre información real de empresas, anonimizada antes de procesarse: ningún nombre, identificación, cifra ni dato personal que permita reconocer a una empresa o a una persona se conserva ni se publica. Lo que se publica de cada prueba son sus resultados, sin datos.\n\nSin voz: todo lo que dice el video está escrito, completo, en su transcripción: https://www.josenanez.com/es/agents/criterio-cae#videos\nLa familia, su evidencia y la calculadora: https://www.josenanez.com/es/agents/criterio-cae\nEl análisis de las pruebas: https://www.josenanez.com/es/agents/criterio-cae/analisis\nCómo se usa, de la instalación al primer resultado: https://youtu.be/egEWVPu7djM\nEn inglés: https://youtu.be/7XSjPZNd_Hw\nEl código: https://github.com/josenanez/criterio\n\nCapítulos\n0:00 Qué hace Criterio CAE, área por área\n0:17 Dónde se probó\n0:27 Los agentes y lo que preparan\n0:42 La evidencia de las pruebas\n0:56 Lo que encontró cada agente\n1:22 Cómo se instala\n\nLo ejecuta un modelo de lenguaje (LLM), que puede equivocarse: por eso ningún dato llega sin su fuente, y la decisión es de quien la firma.\n\n#Criterio #AgentesDeIA #ClaudeCode"
@@ -2233,9 +2171,7 @@
   "7XSjPZNd_Hw": {
    "video": "cae/presentacion/en",
    "idioma": "en",
-   "localizaciones": [
-    "es"
-   ],
+   "localizaciones": [],
    "es": {
     "title": "Criterio CAE · Agentes de IA para la auditoría interna",
     "description": "Texto en pantalla en inglés.\nCriterio CAE es una familia de agentes de IA de código abierto (Apache 2.0) que trabaja en Claude Code: procesa los documentos del área y entrega cada señal con la cita del documento del que sale.\n\nQué hace, área por área:\n• El plan de auditoría: el plan contra los riesgos, el universo y su capacidad. Con normas Globales de Auditoría Interna, requisitos temáticos.\n• Los trabajos: cada hallazgo contra su criterio y sus papeles. Con programas, papeles e informes en Excel, Word o PDF.\n• El seguimiento: cada hallazgo hasta su cierre, con su evidencia. Con registro de hallazgos en Excel o CSV.\n• El comité de auditoría: lo vencido, lo repetido y los riesgos aceptados. Con modelo de las Tres Líneas, COSO 2013.\n\nLos agentes: Prudencia, el plan de auditoría · Justo, los trabajos de auditoría · Remedios, el seguimiento de los hallazgos. Y Rostrum, el portal que publica lo que escriben.\nDónde se probó: Colombia, Ecuador, Perú, Chile, México, Brasil y Panamá.\nLas pruebas usan material sintético construido sobre información real de empresas, anonimizada antes de procesarse: ningún nombre, identificación, cifra ni dato personal que permita reconocer a una empresa o a una persona se conserva ni se publica. Lo que se publica de cada prueba son sus resultados, sin datos.\n\nSin voz: todo lo que dice el video está escrito, completo, en su transcripción: https://www.josenanez.com/es/agents/criterio-cae#videos\nLa familia, su evidencia y la calculadora: https://www.josenanez.com/es/agents/criterio-cae\nEl análisis de las pruebas: https://www.josenanez.com/es/agents/criterio-cae/analisis\nCómo se usa, de la instalación al primer resultado: https://youtu.be/egEWVPu7djM\nEn español: https://youtu.be/RNCWsMdySdA\nEl código: https://github.com/josenanez/criterio\n\nCapítulos\n0:00 Qué hace Criterio CAE, área por área\n0:17 Dónde se probó\n0:27 Los agentes y lo que preparan\n0:42 La evidencia de las pruebas\n0:56 Lo que encontró cada agente\n1:22 Cómo se instala\n\nLo ejecuta un modelo de lenguaje (LLM), que puede equivocarse: por eso ningún dato llega sin su fuente, y la decisión es de quien la firma.\n\n#Criterio #AgentesDeIA #ClaudeCode"
@@ -2304,9 +2240,7 @@
   "egEWVPu7djM": {
    "video": "cae/uso",
    "idioma": "es",
-   "localizaciones": [
-    "en"
-   ],
+   "localizaciones": [],
    "es": {
     "title": "Criterio CAE · Cómo se usa, de la instalación al primer resultado",
     "description": "Una sesión real de Claude Code, acelerada y sin voz: Criterio CAE se instala con dos comandos, se configura en una conversación y entrega su primer resultado.\n\nPara instalarla, en Claude Code o Cowork:\n/plugin marketplace add josenanez/criterio\n/plugin install criterio-cae@criterio\n/criterio-cae:cae-setup\n\nLas pruebas usan material sintético construido sobre información real de empresas, anonimizada antes de procesarse: ningún nombre, identificación, cifra ni dato personal que permita reconocer a una empresa o a una persona se conserva ni se publica. Lo que se publica de cada prueba son sus resultados, sin datos.\n\nSin voz: todo lo que dice el video está escrito, completo, en su transcripción: https://www.josenanez.com/es/agents/criterio-cae#videos\nLa familia, su evidencia y la calculadora: https://www.josenanez.com/es/agents/criterio-cae\nQué hace la familia, en noventa segundos: https://youtu.be/RNCWsMdySdA\nEn inglés: https://youtu.be/OPp0l0bFRUw\nEl código: https://github.com/josenanez/criterio\n\nCapítulos\n0:00 1 · Instalar la familia\n0:27 2 · Configurarla: Prudencia, el plan de auditoría\n0:58 Justo, los trabajos de auditoría\n1:20 Remedios, el seguimiento de los hallazgos\n1:41 3 · El primer resultado, en una tabla\n1:58 4 · El reloj, solo con un sí\n2:12 5 · El día a día, en tus palabras\n\nLo ejecuta un modelo de lenguaje (LLM), que puede equivocarse: por eso ningún dato llega sin su fuente, y la decisión es de quien la firma.\n\n#Criterio #AgentesDeIA #ClaudeCode"
@@ -2376,9 +2310,7 @@
   "OPp0l0bFRUw": {
    "video": "cae/uso/en",
    "idioma": "en",
-   "localizaciones": [
-    "es"
-   ],
+   "localizaciones": [],
    "es": {
     "title": "Criterio CAE · Cómo se usa, de la instalación al primer resultado",
     "description": "Los textos en pantalla están en inglés; la sesión de Claude Code, en español.\nUna sesión real de Claude Code, acelerada y sin voz: Criterio CAE se instala con dos comandos, se configura en una conversación y entrega su primer resultado.\n\nPara instalarla, en Claude Code o Cowork:\n/plugin marketplace add josenanez/criterio\n/plugin install criterio-cae@criterio\n/criterio-cae:cae-setup\n\nLas pruebas usan material sintético construido sobre información real de empresas, anonimizada antes de procesarse: ningún nombre, identificación, cifra ni dato personal que permita reconocer a una empresa o a una persona se conserva ni se publica. Lo que se publica de cada prueba son sus resultados, sin datos.\n\nSin voz: todo lo que dice el video está escrito, completo, en su transcripción: https://www.josenanez.com/es/agents/criterio-cae#videos\nLa familia, su evidencia y la calculadora: https://www.josenanez.com/es/agents/criterio-cae\nQué hace la familia, en noventa segundos: https://youtu.be/RNCWsMdySdA\nEn español: https://youtu.be/egEWVPu7djM\nEl código: https://github.com/josenanez/criterio\n\nCapítulos\n0:00 1 · Instalar la familia\n0:27 2 · Configurarla: Prudencia, el plan de auditoría\n0:58 Justo, los trabajos de auditoría\n1:20 Remedios, el seguimiento de los hallazgos\n1:41 3 · El primer resultado, en una tabla\n1:58 4 · El reloj, solo con un sí\n2:12 5 · El día a día, en tus palabras\n\nLo ejecuta un modelo de lenguaje (LLM), que puede equivocarse: por eso ningún dato llega sin su fuente, y la decisión es de quien la firma.\n\n#Criterio #AgentesDeIA #ClaudeCode"
@@ -2448,9 +2380,7 @@
   "AG82Oja8jg8": {
    "video": "cdo/presentacion",
    "idioma": "es",
-   "localizaciones": [
-    "en"
-   ],
+   "localizaciones": [],
    "es": {
     "title": "Criterio CDO · Agentes de IA para los datos",
     "description": "Criterio CDO es una familia de agentes de IA de código abierto (Apache 2.0) que trabaja en Claude Code: procesa los documentos del área y entrega cada señal con la cita del documento del que sale.\n\nQué hace, área por área:\n• El catálogo: cada conjunto con su dueño y su clasificación. Con exportación del catálogo en Excel o CSV.\n• Las políticas: las revisiones, los plazos de conservación y el glosario. Con DAMA-DMBOK, políticas en Word o PDF.\n• Las cifras: cada cifra del informe contra su fuente y su corte. Con BCBS 239, informes en PDF, Excel o Word.\n• La calidad: el linaje y las reglas contra su umbral. Con ISO/IEC 25012, linaje y reglas en Excel o CSV.\n\nLos agentes: Custodia, el gobierno de los datos · Ariadna, la calidad y el linaje de los datos. Y Rostrum, el portal que publica lo que escriben.\nDónde se probó: Colombia, Ecuador, Perú, Chile, México y Panamá.\nLas pruebas usan material sintético construido sobre información real de empresas, anonimizada antes de procesarse: ningún nombre, identificación, cifra ni dato personal que permita reconocer a una empresa o a una persona se conserva ni se publica. Lo que se publica de cada prueba son sus resultados, sin datos.\n\nSin voz: todo lo que dice el video está escrito, completo, en su transcripción: https://www.josenanez.com/es/agents/criterio-cdo#videos\nLa familia, su evidencia y la calculadora: https://www.josenanez.com/es/agents/criterio-cdo\nEl análisis de las pruebas: https://www.josenanez.com/es/agents/criterio-cdo/analisis\nEn inglés: https://youtu.be/aFP75bq4fXY\nEl código: https://github.com/josenanez/criterio\n\nCapítulos\n0:00 Qué hace Criterio CDO, área por área\n0:17 Dónde se probó\n0:27 Los agentes y lo que preparan\n0:42 La evidencia de las pruebas\n0:56 Lo que encontró cada agente\n1:15 Cómo se instala\n\nLo ejecuta un modelo de lenguaje (LLM), que puede equivocarse: por eso ningún dato llega sin su fuente, y la decisión es de quien la firma.\n\n#Criterio #AgentesDeIA #ClaudeCode"
@@ -2520,9 +2450,7 @@
   "aFP75bq4fXY": {
    "video": "cdo/presentacion/en",
    "idioma": "en",
-   "localizaciones": [
-    "es"
-   ],
+   "localizaciones": [],
    "es": {
     "title": "Criterio CDO · Agentes de IA para los datos",
     "description": "Texto en pantalla en inglés.\nCriterio CDO es una familia de agentes de IA de código abierto (Apache 2.0) que trabaja en Claude Code: procesa los documentos del área y entrega cada señal con la cita del documento del que sale.\n\nQué hace, área por área:\n• El catálogo: cada conjunto con su dueño y su clasificación. Con exportación del catálogo en Excel o CSV.\n• Las políticas: las revisiones, los plazos de conservación y el glosario. Con DAMA-DMBOK, políticas en Word o PDF.\n• Las cifras: cada cifra del informe contra su fuente y su corte. Con BCBS 239, informes en PDF, Excel o Word.\n• La calidad: el linaje y las reglas contra su umbral. Con ISO/IEC 25012, linaje y reglas en Excel o CSV.\n\nLos agentes: Custodia, el gobierno de los datos · Ariadna, la calidad y el linaje de los datos. Y Rostrum, el portal que publica lo que escriben.\nDónde se probó: Colombia, Ecuador, Perú, Chile, México y Panamá.\nLas pruebas usan material sintético construido sobre información real de empresas, anonimizada antes de procesarse: ningún nombre, identificación, cifra ni dato personal que permita reconocer a una empresa o a una persona se conserva ni se publica. Lo que se publica de cada prueba son sus resultados, sin datos.\n\nSin voz: todo lo que dice el video está escrito, completo, en su transcripción: https://www.josenanez.com/es/agents/criterio-cdo#videos\nLa familia, su evidencia y la calculadora: https://www.josenanez.com/es/agents/criterio-cdo\nEl análisis de las pruebas: https://www.josenanez.com/es/agents/criterio-cdo/analisis\nEn español: https://youtu.be/AG82Oja8jg8\nEl código: https://github.com/josenanez/criterio\n\nCapítulos\n0:00 Qué hace Criterio CDO, área por área\n0:17 Dónde se probó\n0:27 Los agentes y lo que preparan\n0:42 La evidencia de las pruebas\n0:56 Lo que encontró cada agente\n1:15 Cómo se instala\n\nLo ejecuta un modelo de lenguaje (LLM), que puede equivocarse: por eso ningún dato llega sin su fuente, y la decisión es de quien la firma.\n\n#Criterio #AgentesDeIA #ClaudeCode"
@@ -2592,9 +2520,7 @@
   "O10XQtkmLwc": {
    "video": "cro/presentacion",
    "idioma": "es",
-   "localizaciones": [
-    "en"
-   ],
+   "localizaciones": [],
    "es": {
     "title": "Criterio CRO · Agentes de IA para los riesgos",
     "description": "Criterio CRO es una familia de agentes de IA de código abierto (Apache 2.0) que trabaja en Claude Code: procesa los documentos del área y entrega cada señal con la cita del documento del que sale.\n\nQué hace, área por área:\n• Los límites: cada exposición contra su límite y su plan. Con límites y exposición en Excel o CSV.\n• El marco: la declaración de apetito y la revisión de la junta. Con ISO 31000, declaración y actas en Word o PDF.\n• Los indicadores: cada indicador clave contra su umbral y su acción. Con indicadores y valores en Excel o CSV.\n• Los eventos: cada evento de pérdida contra su registro y la matriz. Con base de eventos en Excel o CSV.\n\nLos agentes: Severo, el apetito por riesgo y sus límites · Casandra, los indicadores clave y los eventos de pérdida. Y Rostrum, el portal que publica lo que escriben.\nDónde se probó: Colombia, Ecuador, Perú, Chile, México, Brasil y Panamá.\nLas pruebas usan material sintético construido sobre información real de empresas, anonimizada antes de procesarse: ningún nombre, identificación, cifra ni dato personal que permita reconocer a una empresa o a una persona se conserva ni se publica. Lo que se publica de cada prueba son sus resultados, sin datos.\n\nSin voz: todo lo que dice el video está escrito, completo, en su transcripción: https://www.josenanez.com/es/agents/criterio-cro#videos\nLa familia, su evidencia y la calculadora: https://www.josenanez.com/es/agents/criterio-cro\nEl análisis de las pruebas: https://www.josenanez.com/es/agents/criterio-cro/analisis\nEn inglés: https://youtu.be/AVF_vdE893g\nEl código: https://github.com/josenanez/criterio\n\nCapítulos\n0:00 Qué hace Criterio CRO, área por área\n0:17 Dónde se probó\n0:27 Los agentes y lo que preparan\n0:42 La evidencia de las pruebas\n0:56 Lo que encontró cada agente\n1:15 Cómo se instala\n\nLo ejecuta un modelo de lenguaje (LLM), que puede equivocarse: por eso ningún dato llega sin su fuente, y la decisión es de quien la firma.\n\n#Criterio #AgentesDeIA #ClaudeCode"
@@ -2662,9 +2588,7 @@
   "AVF_vdE893g": {
    "video": "cro/presentacion/en",
    "idioma": "en",
-   "localizaciones": [
-    "es"
-   ],
+   "localizaciones": [],
    "es": {
     "title": "Criterio CRO · Agentes de IA para los riesgos",
     "description": "Texto en pantalla en inglés.\nCriterio CRO es una familia de agentes de IA de código abierto (Apache 2.0) que trabaja en Claude Code: procesa los documentos del área y entrega cada señal con la cita del documento del que sale.\n\nQué hace, área por área:\n• Los límites: cada exposición contra su límite y su plan. Con límites y exposición en Excel o CSV.\n• El marco: la declaración de apetito y la revisión de la junta. Con ISO 31000, declaración y actas en Word o PDF.\n• Los indicadores: cada indicador clave contra su umbral y su acción. Con indicadores y valores en Excel o CSV.\n• Los eventos: cada evento de pérdida contra su registro y la matriz. Con base de eventos en Excel o CSV.\n\nLos agentes: Severo, el apetito por riesgo y sus límites · Casandra, los indicadores clave y los eventos de pérdida. Y Rostrum, el portal que publica lo que escriben.\nDónde se probó: Colombia, Ecuador, Perú, Chile, México, Brasil y Panamá.\nLas pruebas usan material sintético construido sobre información real de empresas, anonimizada antes de procesarse: ningún nombre, identificación, cifra ni dato personal que permita reconocer a una empresa o a una persona se conserva ni se publica. Lo que se publica de cada prueba son sus resultados, sin datos.\n\nSin voz: todo lo que dice el video está escrito, completo, en su transcripción: https://www.josenanez.com/es/agents/criterio-cro#videos\nLa familia, su evidencia y la calculadora: https://www.josenanez.com/es/agents/criterio-cro\nEl análisis de las pruebas: https://www.josenanez.com/es/agents/criterio-cro/analisis\nEn español: https://youtu.be/O10XQtkmLwc\nEl código: https://github.com/josenanez/criterio\n\nCapítulos\n0:00 Qué hace Criterio CRO, área por área\n0:17 Dónde se probó\n0:27 Los agentes y lo que preparan\n0:42 La evidencia de las pruebas\n0:56 Lo que encontró cada agente\n1:15 Cómo se instala\n\nLo ejecuta un modelo de lenguaje (LLM), que puede equivocarse: por eso ningún dato llega sin su fuente, y la decisión es de quien la firma.\n\n#Criterio #AgentesDeIA #ClaudeCode"
@@ -2732,9 +2656,7 @@
   "Gh8plUMm0Xk": {
    "video": "cmo/presentacion",
    "idioma": "es",
-   "localizaciones": [
-    "en"
-   ],
+   "localizaciones": [],
    "es": {
     "title": "Criterio CMO · Agentes de IA para el mercadeo",
     "description": "Criterio CMO es una familia de agentes de IA de código abierto (Apache 2.0) que trabaja en Claude Code: procesa los documentos del área y entrega cada señal con la cita del documento del que sale.\n\nQué hace, área por área:\n• Las afirmaciones: cada afirmación de una pieza contra su soporte. Con código ICC, piezas en PDF o Word.\n• Las promociones y las bases: cada promoción con sus condiciones; cada base con su autorización. Con bases en PDF; registro en Excel.\n• La pauta: cada campaña contra su presupuesto y su factura. Con plan y facturas en Excel o CSV.\n• Los resultados: cada resultado del informe contra la plataforma. Con MRC, exportaciones en Excel o CSV.\n\nLos agentes: Lucía, lo que se anuncia y su soporte · Próspero, lo que se invierte en las campañas. Y Rostrum, el portal que publica lo que escriben.\nDónde se probó: Colombia, Ecuador, Perú, Chile, México, Brasil y Panamá.\nLas pruebas usan material sintético construido sobre información real de empresas, anonimizada antes de procesarse: ningún nombre, identificación, cifra ni dato personal que permita reconocer a una empresa o a una persona se conserva ni se publica. Lo que se publica de cada prueba son sus resultados, sin datos.\n\nSin voz: todo lo que dice el video está escrito, completo, en su transcripción: https://www.josenanez.com/es/agents/criterio-cmo#videos\nLa familia, su evidencia y la calculadora: https://www.josenanez.com/es/agents/criterio-cmo\nEl análisis de las pruebas: https://www.josenanez.com/es/agents/criterio-cmo/analisis\nEn inglés: https://youtu.be/iiYcYrpBBEk\nEl código: https://github.com/josenanez/criterio\n\nCapítulos\n0:00 Qué hace Criterio CMO, área por área\n0:17 Dónde se probó\n0:27 Los agentes y lo que preparan\n0:42 La evidencia de las pruebas\n0:56 Lo que encontró cada agente\n1:15 Cómo se instala\n\nLo ejecuta un modelo de lenguaje (LLM), que puede equivocarse: por eso ningún dato llega sin su fuente, y la decisión es de quien la firma.\n\n#Criterio #AgentesDeIA #ClaudeCode"
@@ -2802,9 +2724,7 @@
   "iiYcYrpBBEk": {
    "video": "cmo/presentacion/en",
    "idioma": "en",
-   "localizaciones": [
-    "es"
-   ],
+   "localizaciones": [],
    "es": {
     "title": "Criterio CMO · Agentes de IA para el mercadeo",
     "description": "Texto en pantalla en inglés.\nCriterio CMO es una familia de agentes de IA de código abierto (Apache 2.0) que trabaja en Claude Code: procesa los documentos del área y entrega cada señal con la cita del documento del que sale.\n\nQué hace, área por área:\n• Las afirmaciones: cada afirmación de una pieza contra su soporte. Con código ICC, piezas en PDF o Word.\n• Las promociones y las bases: cada promoción con sus condiciones; cada base con su autorización. Con bases en PDF; registro en Excel.\n• La pauta: cada campaña contra su presupuesto y su factura. Con plan y facturas en Excel o CSV.\n• Los resultados: cada resultado del informe contra la plataforma. Con MRC, exportaciones en Excel o CSV.\n\nLos agentes: Lucía, lo que se anuncia y su soporte · Próspero, lo que se invierte en las campañas. Y Rostrum, el portal que publica lo que escriben.\nDónde se probó: Colombia, Ecuador, Perú, Chile, México, Brasil y Panamá.\nLas pruebas usan material sintético construido sobre información real de empresas, anonimizada antes de procesarse: ningún nombre, identificación, cifra ni dato personal que permita reconocer a una empresa o a una persona se conserva ni se publica. Lo que se publica de cada prueba son sus resultados, sin datos.\n\nSin voz: todo lo que dice el video está escrito, completo, en su transcripción: https://www.josenanez.com/es/agents/criterio-cmo#videos\nLa familia, su evidencia y la calculadora: https://www.josenanez.com/es/agents/criterio-cmo\nEl análisis de las pruebas: https://www.josenanez.com/es/agents/criterio-cmo/analisis\nEn español: https://youtu.be/Gh8plUMm0Xk\nEl código: https://github.com/josenanez/criterio\n\nCapítulos\n0:00 Qué hace Criterio CMO, área por área\n0:17 Dónde se probó\n0:27 Los agentes y lo que preparan\n0:42 La evidencia de las pruebas\n0:56 Lo que encontró cada agente\n1:15 Cómo se instala\n\nLo ejecuta un modelo de lenguaje (LLM), que puede equivocarse: por eso ningún dato llega sin su fuente, y la decisión es de quien la firma.\n\n#Criterio #AgentesDeIA #ClaudeCode"
@@ -2872,9 +2792,7 @@
   "Ic4dgn9Ij3A": {
    "video": "cto/presentacion",
    "idioma": "es",
-   "localizaciones": [
-    "en"
-   ],
+   "localizaciones": [],
    "es": {
     "title": "Criterio CTO · Agentes de IA para la tecnología",
     "description": "Criterio CTO es una familia de agentes de IA de código abierto (Apache 2.0) que trabaja en Claude Code: procesa los documentos del área y entrega cada señal con la cita del documento del que sale.\n\nQué hace, área por área:\n• Los cambios: cada cambio en producción con su aprobación y su revisión. Con ServiceNow o Jira, exportados en Excel o CSV.\n• El servicio: cada incidente mayor con su causa; cada servicio contra su nivel. Con ISO/IEC 20000, incidentes y disponibilidad en Excel.\n• Los activos: cada activo con su dueño, su soporte y su licencia. Con ISO/IEC 19770, inventario y licencias en Excel.\n• Los proveedores y la nube: cada proveedor contra su nivel; la nube contra su presupuesto. Con contratos en PDF; facturas en Excel o CSV.\n\nLos agentes: Fausto, los cambios en producción y el nivel de servicio · Domingo, los activos, las licencias, los proveedores y la nube. Y Rostrum, el portal que publica lo que escriben.\nDónde se probó: Colombia, Ecuador, Perú, Chile, México, Brasil y Panamá.\nLas pruebas usan material sintético construido sobre información real de empresas, anonimizada antes de procesarse: ningún nombre, identificación, cifra ni dato personal que permita reconocer a una empresa o a una persona se conserva ni se publica. Lo que se publica de cada prueba son sus resultados, sin datos.\n\nSin voz: todo lo que dice el video está escrito, completo, en su transcripción: https://www.josenanez.com/es/agents/criterio-cto#videos\nLa familia, su evidencia y la calculadora: https://www.josenanez.com/es/agents/criterio-cto\nEl análisis de las pruebas: https://www.josenanez.com/es/agents/criterio-cto/analisis\nEn inglés: https://youtu.be/zNPyqxoTZA4\nEl código: https://github.com/josenanez/criterio\n\nCapítulos\n0:00 Qué hace Criterio CTO, área por área\n0:17 Dónde se probó\n0:27 Los agentes y lo que preparan\n0:42 La evidencia de las pruebas\n0:56 Lo que encontró cada agente\n1:15 Cómo se instala\n\nLo ejecuta un modelo de lenguaje (LLM), que puede equivocarse: por eso ningún dato llega sin su fuente, y la decisión es de quien la firma.\n\n#Criterio #AgentesDeIA #ClaudeCode"
@@ -2943,9 +2861,7 @@
   "zNPyqxoTZA4": {
    "video": "cto/presentacion/en",
    "idioma": "en",
-   "localizaciones": [
-    "es"
-   ],
+   "localizaciones": [],
    "es": {
     "title": "Criterio CTO · Agentes de IA para la tecnología",
     "description": "Texto en pantalla en inglés.\nCriterio CTO es una familia de agentes de IA de código abierto (Apache 2.0) que trabaja en Claude Code: procesa los documentos del área y entrega cada señal con la cita del documento del que sale.\n\nQué hace, área por área:\n• Los cambios: cada cambio en producción con su aprobación y su revisión. Con ServiceNow o Jira, exportados en Excel o CSV.\n• El servicio: cada incidente mayor con su causa; cada servicio contra su nivel. Con ISO/IEC 20000, incidentes y disponibilidad en Excel.\n• Los activos: cada activo con su dueño, su soporte y su licencia. Con ISO/IEC 19770, inventario y licencias en Excel.\n• Los proveedores y la nube: cada proveedor contra su nivel; la nube contra su presupuesto. Con contratos en PDF; facturas en Excel o CSV.\n\nLos agentes: Fausto, los cambios en producción y el nivel de servicio · Domingo, los activos, las licencias, los proveedores y la nube. Y Rostrum, el portal que publica lo que escriben.\nDónde se probó: Colombia, Ecuador, Perú, Chile, México, Brasil y Panamá.\nLas pruebas usan material sintético construido sobre información real de empresas, anonimizada antes de procesarse: ningún nombre, identificación, cifra ni dato personal que permita reconocer a una empresa o a una persona se conserva ni se publica. Lo que se publica de cada prueba son sus resultados, sin datos.\n\nSin voz: todo lo que dice el video está escrito, completo, en su transcripción: https://www.josenanez.com/es/agents/criterio-cto#videos\nLa familia, su evidencia y la calculadora: https://www.josenanez.com/es/agents/criterio-cto\nEl análisis de las pruebas: https://www.josenanez.com/es/agents/criterio-cto/analisis\nEn español: https://youtu.be/Ic4dgn9Ij3A\nEl código: https://github.com/josenanez/criterio\n\nCapítulos\n0:00 Qué hace Criterio CTO, área por área\n0:17 Dónde se probó\n0:27 Los agentes y lo que preparan\n0:42 La evidencia de las pruebas\n0:56 Lo que encontró cada agente\n1:15 Cómo se instala\n\nLo ejecuta un modelo de lenguaje (LLM), que puede equivocarse: por eso ningún dato llega sin su fuente, y la decisión es de quien la firma.\n\n#Criterio #AgentesDeIA #ClaudeCode"

@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Sube a YouTube el catálogo que genera scripts/youtube.py: el título, la descripción con sus
-capítulos y las etiquetas de cada video, en el idioma del video y su traducción al otro: los videos en
-español llevan su traducción al inglés, y los que están en inglés, al español.
+capítulos y las etiquetas de cada video, cada uno solo en su idioma: el video en español y su gemelo
+grabado en inglés no llevan la traducción del otro —con ella, quien tiene YouTube en español veía el
+video en inglés con el título en español, y el canal parecía tener videos repetidos—. Si un video ya
+tiene esa traducción publicada, la sincronización la quita.
 
     python3 docs/video/sync_youtube.py --secreto client_secret.json            muestra qué cambiaría; no sube nada
     python3 docs/video/sync_youtube.py --secreto client_secret.json --aplicar  sube los cambios
@@ -80,13 +82,19 @@ def credenciales(secreto: Path):
     return cred
 
 
+# Los idiomas de los videos del catálogo: su traducción la decide el catálogo, también para quitarla.
+MANEJADOS = ("es", "en")
+
+
 def deseado(actual: dict, v: dict, idioma: str, otros: list[str]) -> tuple[dict, dict]:
     sn = dict(actual["snippet"])
     for k in ("thumbnails", "localized", "channelTitle", "publishedAt", "channelId", "liveBroadcastContent"):
         sn.pop(k, None)
     sn.update(title=v[idioma]["title"], description=v[idioma]["description"], tags=v["tags"],
               defaultLanguage=idioma, defaultAudioLanguage=idioma)
-    loc = dict(actual.get("localizations") or {})
+    # Las traducciones que el catálogo maneja (español e inglés) quedan solo si el catálogo las pide; una
+    # de otro idioma que alguien agregó en YouTube Studio se conserva.
+    loc = {l: x for l, x in (actual.get("localizations") or {}).items() if l not in MANEJADOS or l in otros}
     for l in otros:
         loc[l] = {"title": v[l]["title"], "description": v[l]["description"]}
     return sn, loc
@@ -110,6 +118,9 @@ def diferencias(actual: dict, sn: dict, loc: dict) -> list[str]:
         antes = (actual.get("localizations") or {}).get(l)
         if antes != x:
             out.append(f"  localización {l}: {'nueva' if not antes else 'cambia'} · título {x['title']!r}")
+    for l, x in (actual.get("localizations") or {}).items():
+        if l not in loc:
+            out.append(f"  localización {l}: se quita · título {x.get('title')!r}")
     return out
 
 
