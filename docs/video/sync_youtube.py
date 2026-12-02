@@ -3,7 +3,8 @@
 capítulos y las etiquetas de cada video, cada uno solo en su idioma: el video en español y su gemelo
 grabado en inglés no llevan la traducción del otro —con ella, quien tiene YouTube en español veía el
 video en inglés con el título en español, y el canal parecía tener videos repetidos—. Si un video ya
-tiene esa traducción publicada, la sincronización la quita.
+tiene esa traducción publicada, la sincronización la quita: cada video queda con la de su propio
+idioma, igual a su título y su descripción, porque YouTube no toma una lista de traducciones vacía.
 
     python3 docs/video/sync_youtube.py --secreto client_secret.json            muestra qué cambiaría; no sube nada
     python3 docs/video/sync_youtube.py --secreto client_secret.json --aplicar  sube los cambios

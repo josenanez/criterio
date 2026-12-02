@@ -40,8 +40,9 @@ CAPITULO_MIN = 10
 # Cada video va solo en su idioma: el canal tiene un video en español y su gemelo grabado en inglés. Si
 # el video en inglés llevara su título en español como traducción, quien tiene YouTube en español vería
 # dos videos con el mismo título —uno con la imagen en inglés— y parecería repetido. Por eso ninguno
-# lleva la traducción del otro: el gemelo es el otro video, y la descripción lo enlaza.
-LOCALIZACIONES: list[str] = []
+# lleva la traducción del otro: el gemelo es el otro video, y la descripción lo enlaza. Cada uno lleva
+# solo la «traducción» a su propio idioma, igual a su título y su descripción: YouTube ignora una lista
+# de traducciones vacía, y solo reemplazándola por una que no lo esté se quita la del otro idioma.
 # Las marcas con que empieza alguna integración de `nivel_c`: no se pasan a minúscula.
 MARCAS = {"Excel", "Microsoft", "Outlook", "Salesforce", "Tenable", "Word", "Zoho", "Google", "Dynamics", "ChileCompra"}
 
@@ -392,7 +393,7 @@ def presentacion(sigla: str, v: dict, uso: dict | None, idioma: str = "es", par:
     una = len(f["agentes"]) == 1
     caps = capitulos([(t, {**m, **(UNA.get(m["es"], {}) if una else {}), "_sigla": sigla.upper()})
                       for t, m in marcas_de(v["transcripcion"], PRESENTACION, idioma, sigla)], v["duracion"], v["transcripcion"])
-    out = {"idioma": idioma, "localizaciones": LOCALIZACIONES}
+    out = {"idioma": idioma, "localizaciones": [idioma]}
     for l in ("es", "en"):
         t = T[l]
         partes = aviso(l, idioma)
@@ -426,7 +427,7 @@ def de_uso(sigla: str, v: dict, pres: dict, idioma: str = "es", par: dict | None
     f = familia(sigla)
     es = v if idioma == "es" else par
     caps = capitulos(marcas_uso(es["transcripcion"], f), es["duracion"], es["transcripcion"])
-    out = {"idioma": idioma, "localizaciones": LOCALIZACIONES}
+    out = {"idioma": idioma, "localizaciones": [idioma]}
     for l in ("es", "en"):
         t = T[l]
         partes = [t["pantalla_uso"]] if idioma == "en" else aviso(l, idioma)
@@ -449,7 +450,7 @@ def de_criterio(v: dict, publicadas: list[str], idioma: str = "es", par: dict | 
     caps = capitulos(marcas_de(v["transcripcion"], CRITERIO, idioma), v["duracion"], v["transcripcion"])
     base = v["transcripcion"].replace("-en.", "-es.")
     lema = {"es": lineas(base)[1][1].rstrip("."), "en": lineas(base.replace("-es.", "-en."))[1][1].rstrip(".")}
-    out = {"idioma": idioma, "localizaciones": LOCALIZACIONES}
+    out = {"idioma": idioma, "localizaciones": [idioma]}
     for l in ("es", "en"):
         t = T[l]
         partes = aviso(l, idioma)
@@ -471,7 +472,7 @@ def de_criterio(v: dict, publicadas: list[str], idioma: str = "es", par: dict | 
 def de_alcance(v: dict, publicadas: list[str], idioma: str = "es", par: dict | None = None) -> dict:
     """El video del alcance: lo que es Criterio, sus familias, dónde se probó y cómo se instala."""
     caps = capitulos(marcas_de(v["transcripcion"], ALCANCE, idioma), v["duracion"], v["transcripcion"])
-    out = {"idioma": idioma, "localizaciones": LOCALIZACIONES}
+    out = {"idioma": idioma, "localizaciones": [idioma]}
     for l in ("es", "en"):
         t = T[l]
         vistos: list[str] = []
