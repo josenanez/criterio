@@ -999,7 +999,10 @@ def amparo(cfg: dict, periodo: str, hoy: dt.date) -> dict:
             else:                  # hasta el final del día hábil n después de la detección
                 tope = dt.datetime.combine(N.dia_habil(i["det"].date(), r["dias_habiles"], feriados), dt.time(23, 59))
             d = norm(r["destinatario"])
-            hecha = sorted((n for n in i["notifs"] if n["cuando"] and (d in norm(n["a"]) or norm(n["a"]) in d)), key=lambda n: n["cuando"])
+            # El destinatario por sus palabras completas: «ANP» (el regulador del petróleo) no es «ANPD» (el de los datos).
+            dp = set(d.split("_"))
+            hecha = sorted((n for n in i["notifs"] if n["cuando"] and (dp <= set(norm(n["a"]).split("_")) or set(norm(n["a"]).split("_")) <= dp)),
+                           key=lambda n: n["cuando"])
             n = hecha[0] if hecha else None
             notifs.append({"incidente": i["id"], "destinatario": r["destinatario"], "tope": tope.isoformat(timespec="minutes"),
                            "hecha": n["cuando"].isoformat(timespec="minutes") if n else None, "norma": r["norma"],

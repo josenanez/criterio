@@ -169,6 +169,11 @@ ENTIDADES = [
      "sla": {"critica": 15, "alta": 30, "media": 90, "baja": 180}, "contencion": {"critica": 4, "alta": 24, "media": 72, "baja": 168}, "revision": 15,
      "escaner": "tenable-csv", "excel": True, "pref": "ogl", "sistema": "SCADA de producción",
      "supervisor": "Agencia Nacional de Hidrocarburos", "datos": "Autoridad de protección de datos", "siembra": True},
+    # El petróleo y el gas en Brasil, en portugués: uma operadora do pré-sal, com o SCADA das plataformas.
+    {"carpeta": "oil-gas-br", "industria": "oil-gas", "pais": "BR", "id": cnpj("456789120001"), "nombre": "Petroleira da Bacia de Santos Sintética", "moneda": "BRL",
+     "sla": {"critica": 15, "alta": 30, "media": 90, "baja": 180}, "contencion": {"critica": 4, "alta": 24, "media": 72, "baja": 168}, "revision": 15,
+     "escaner": "ingles-csv", "excel": False, "pref": "pbs", "sistema": "SCADA das plataformas",
+     "supervisor": "ANP", "datos": "ANPD", "siembra": True, "brasil": True},
     # Fase 2: Chile con la minería. Una minera de cobre, con el sistema de control de su planta concentradora.
     {"carpeta": "mineria-cl", "industria": "mineria", "pais": "CL", "id": "76612345-8", "nombre": "Minera del Desierto de Atacama Sintética", "moneda": "CLP",
      "sla": {"critica": 15, "alta": 30, "media": 90, "baja": 180}, "contencion": {"critica": 4, "alta": 24, "media": 72, "baja": 168}, "revision": 15,

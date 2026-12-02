@@ -1,0 +1,269 @@
+{
+  "entidad": "Petroleira do Espírito Santo Sintética",
+  "industria": "oil-gas",
+  "pais": "BR",
+  "hoy": "2026-11-25",
+  "periodo": "2026-10",
+  "siembra": true,
+  "config": {
+    "fausto": {
+      "version": "0.1",
+      "role": "cambios",
+      "entity": {
+        "id": "61234567000188",
+        "name": "Petroleira do Espírito Santo Sintética",
+        "country": "BR",
+        "currency": "BRL"
+      },
+      "paths": {
+        "documents": "tecnologia/61234567000188-petroleira-do-espirito-santo-sintetica",
+        "state": "estado-tecnologia/61234567000188-petroleira-do-espirito-santo-sintetica"
+      },
+      "period": "2026-10",
+      "publish_rostrum": true,
+      "methodology": {
+        "emergency_review_days": 5,
+        "problem_days": 10
+      },
+      "columns": {},
+      "report": {
+        "language": "es"
+      },
+      "execution": {
+        "workers": 1
+      }
+    },
+    "domingo": {
+      "version": "0.1",
+      "role": "activos",
+      "entity": {
+        "id": "61234567000188",
+        "name": "Petroleira do Espírito Santo Sintética",
+        "country": "BR",
+        "currency": "BRL"
+      },
+      "paths": {
+        "documents": "tecnologia/61234567000188-petroleira-do-espirito-santo-sintetica",
+        "state": "estado-tecnologia/61234567000188-petroleira-do-espirito-santo-sintetica"
+      },
+      "period": "2026-10",
+      "publish_rostrum": true,
+      "methodology": {
+        "unused_license_pct": 15,
+        "cloud_tolerance_pct": 5
+      },
+      "columns": {},
+      "report": {
+        "language": "es"
+      },
+      "execution": {
+        "workers": 1
+      }
+    }
+  },
+  "extraccion": {
+    "cambios": {
+      "approvals": [
+        {
+          "change": "CHG-100",
+          "date": "2026-10-01",
+          "authority": "Comitê de mudanças",
+          "source": "10-cambios/ata_comite_de_mudancas_2026-10-01.pdf"
+        },
+        {
+          "change": "CHG-410",
+          "date": "2026-10-01",
+          "authority": "Comitê de mudanças",
+          "source": "10-cambios/ata_comite_de_mudancas_2026-10-01.pdf"
+        },
+        {
+          "change": "CHG-103",
+          "date": "2026-10-08",
+          "authority": "Comitê de mudanças",
+          "source": "10-cambios/ata_comite_de_mudancas_2026-10-08.pdf"
+        },
+        {
+          "change": "CHG-104",
+          "date": "2026-10-08",
+          "authority": "Comitê de mudanças",
+          "source": "10-cambios/ata_comite_de_mudancas_2026-10-08.pdf"
+        },
+        {
+          "change": "CHG-420",
+          "date": "2026-10-08",
+          "authority": "Comitê de mudanças",
+          "source": "10-cambios/ata_comite_de_mudancas_2026-10-08.pdf"
+        },
+        {
+          "change": "CHG-220",
+          "date": "2026-10-22",
+          "authority": "Comitê de mudanças",
+          "source": "10-cambios/ata_comite_de_mudancas_2026-10-22.pdf"
+        }
+      ],
+      "reviews": [
+        {
+          "change": "CHG-102",
+          "date": "2026-10-15",
+          "source": "10-cambios/ata_comite_de_mudancas_2026-10-15.pdf"
+        },
+        {
+          "change": "CHG-104",
+          "date": "2026-10-15",
+          "source": "10-cambios/ata_comite_de_mudancas_2026-10-15.pdf"
+        },
+        {
+          "change": "CHG-320",
+          "date": "2026-10-22",
+          "source": "10-cambios/ata_comite_de_mudancas_2026-10-22.pdf"
+        }
+      ],
+      "reviewed": [],
+      "questions": []
+    },
+    "activos": {
+      "exceptions": [
+        {
+          "asset": "A-101",
+          "until": "2027-03-31",
+          "source": "30-activos/ata_comite_de_arquitetura_2026-10.pdf"
+        },
+        {
+          "asset": "A-320",
+          "until": "2026-09-30",
+          "source": "30-activos/ata_comite_de_arquitetura_2026-03.pdf"
+        }
+      ],
+      "service_levels": [
+        {
+          "vendor": "Centro de Dados Um",
+          "metric": "Disponibilidade",
+          "target": 99.9,
+          "credit_pct": 10,
+          "source": "40-proveedores/contrato_centro_de_dados_um.pdf"
+        },
+        {
+          "vendor": "Central de Atendimento Sintética",
+          "metric": "Chamados resolvidos no prazo",
+          "target": 95,
+          "credit_pct": 5,
+          "source": "40-proveedores/contrato_central_de_atendimento_sintetica.pdf"
+        },
+        {
+          "vendor": "Nuvem Paulista",
+          "metric": "Disponibilidade",
+          "target": 99.95,
+          "credit_pct": 10,
+          "source": "40-proveedores/contrato_nuvem_paulista.pdf"
+        },
+        {
+          "vendor": "Enlaces do Atlântico",
+          "metric": "Disponibilidade",
+          "target": 99.8,
+          "credit_pct": 8,
+          "source": "40-proveedores/contrato_enlaces_do_atlantico.pdf"
+        }
+      ],
+      "reviewed": [],
+      "questions": []
+    }
+  },
+  "esperado": [
+    {
+      "signal": "asset_out_of_support",
+      "key": "soporte:A-310"
+    },
+    {
+      "signal": "asset_out_of_support",
+      "key": "soporte:A-320"
+    },
+    {
+      "signal": "asset_without_owner",
+      "key": "dueno:A-210"
+    },
+    {
+      "signal": "asset_without_owner",
+      "key": "dueno:A-220"
+    },
+    {
+      "signal": "change_without_approval",
+      "key": "aprobacion:CHG-210"
+    },
+    {
+      "signal": "change_without_approval",
+      "key": "aprobacion:CHG-220"
+    },
+    {
+      "signal": "cloud_over_budget",
+      "key": "nube:Analytics"
+    },
+    {
+      "signal": "cloud_over_budget",
+      "key": "nube:Canais digitais"
+    },
+    {
+      "signal": "deployment_without_change",
+      "key": "despliegue:D-510"
+    },
+    {
+      "signal": "deployment_without_change",
+      "key": "despliegue:D-520"
+    },
+    {
+      "signal": "emergency_change_without_review",
+      "key": "emergencia:CHG-310"
+    },
+    {
+      "signal": "emergency_change_without_review",
+      "key": "emergencia:CHG-320"
+    },
+    {
+      "signal": "failed_change_without_review",
+      "key": "fallido:CHG-410"
+    },
+    {
+      "signal": "failed_change_without_review",
+      "key": "fallido:CHG-420"
+    },
+    {
+      "signal": "license_shortfall",
+      "key": "faltante:design_grafico"
+    },
+    {
+      "signal": "license_shortfall",
+      "key": "faltante:ferramenta_de_analytics"
+    },
+    {
+      "signal": "license_unused",
+      "key": "sobrante:assinatura_eletronica"
+    },
+    {
+      "signal": "license_unused",
+      "key": "sobrante:videoconferencia"
+    },
+    {
+      "signal": "major_incident_without_problem",
+      "key": "problema:INC-610"
+    },
+    {
+      "signal": "major_incident_without_problem",
+      "key": "problema:INC-620"
+    },
+    {
+      "signal": "service_below_level",
+      "key": "nivel:S-11"
+    },
+    {
+      "signal": "service_below_level",
+      "key": "nivel:S-12"
+    },
+    {
+      "signal": "vendor_breach_without_credit",
+      "key": "credito:enlaces_do_atlantico"
+    },
+    {
+      "signal": "vendor_breach_without_credit",
+      "key": "credito:nuvem_paulista"
+    }
+  ]
+}

@@ -86,6 +86,9 @@ ENTIDADES = [
     # El petróleo y el gas: México, una operadora de campos en tierra.
     {"carpeta": "oil-gas-mx", "industria": "oil-gas", "pais": "MX", "id": "OCT160421AB5", "nombre": "Operadora de Campos del Tabasco Sintética",
      "moneda": "MXN", "siembra": set(TODAS), "veces": 2, "escala": 5_000},
+    # El petróleo y el gas en Brasil, en portugués.
+    {"carpeta": "oil-gas-br", "industria": "oil-gas", "pais": "BR", "id": "61234567000188", "nombre": "Petroleira do Espírito Santo Sintética", "moneda": "BRL",
+     "lengua": "pt", "siembra": set(TODAS), "veces": 2, "escala": 5_000},
     # Fase 2: Colombia con la energía.
     {"carpeta": "energia-co", "industria": "energia", "pais": "CO", "id": "900555698", "nombre": "Comercializadora de Energía del Caribe Sintética",
      "moneda": "COP", "siembra": set(TODAS), "veces": 2, "escala": 1_000_000},

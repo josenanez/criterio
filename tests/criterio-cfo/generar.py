@@ -173,6 +173,11 @@ ENTIDADES = [
      "escala": 3_500_000, "semilla": 173,
      "siembra": ["balance_descuadrado", "comision_sin_registrar", "registro_sin_factura", "requerimiento_vencido", "tarea_sin_soporte",
                  "desviacion", "comprometido_al_limite", "version_distinta"]},
+    # El gas en el Perú: una productora y transportadora de gas natural.
+    {"carpeta": "oil-gas-pe", "industria": "oil-gas", "pais": "PE", "id": ruc(20, 77, 1), "nombre": "Gas Natural del Cusco Sintética", "moneda": "PEN",
+     "escala": 5_000, "semilla": 179,
+     "siembra": ["iva_distinto", "xml_duplicado", "consignacion_en_transito", "cierre_declarado", "tarea_sin_soporte",
+                 "desviacion", "area_declara_dentro", "traslado_sin_acta"]},
     # Fase 2: Costa Rica con la energía.
     {"carpeta": "energia-cr", "industria": "energia", "pais": "CR", "id": F.cedula_cr(778341), "nombre": "Generadora Eólica de Guanacaste Sintética", "moneda": "CRC",
      "escala": 900_000, "semilla": 167,
@@ -496,6 +501,7 @@ TESORERIA = {
     "logistica-py": ["exposicion", "caja_bajo_minimo", "firmante_sin_facultad"],
     "energia-cr": ["covenant_riesgo", "vencimiento_cercano", "pago_sin_aprobacion"],
     "oil-gas-ar": ["exposicion", "covenant_riesgo", "caja_desviada"],
+    "oil-gas-pe": ["caja_bajo_minimo", "firmante_sin_facultad", "vencimiento_cercano"],
     "mineria-gt": ["covenant_riesgo", "caja_bajo_minimo", "firmante_sin_facultad"],
     "banca-cr": ["exposicion", "firmante_sin_facultad", "covenant_riesgo"],
     "retail-cr": ["caja_bajo_minimo", "pago_sin_aprobacion", "vencimiento_cercano"],
