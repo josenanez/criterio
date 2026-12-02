@@ -1,0 +1,543 @@
+{
+  "entidad": "Hospital Metropolitano de la Meseta Sintético",
+  "industria": "salud",
+  "pais": "CR",
+  "hoy": "2026-10-06",
+  "periodo": "2026-09",
+  "siembra": {
+    "fidel": [
+      "preaviso_vencido",
+      "otrosi_sin_facultad",
+      "pagos_de_mas",
+      "sin_garantia",
+      "obligacion_contrato_vencida"
+    ],
+    "constanza": [
+      "obligacion_vencida",
+      "sin_responsable",
+      "evidencia_vieja",
+      "cumplida_sin_evidencia",
+      "obligacion_contrato_fuera"
+    ]
+  },
+  "config": {
+    "fidel": {
+      "entity": {
+        "id": "3101845126",
+        "name": "Hospital Metropolitano de la Meseta Sintético",
+        "country": "CR",
+        "currency": "CRC"
+      },
+      "paths": {
+        "documents": "legal/3101845126-hospital-metropolitano-de-la-meseta-sint",
+        "state": "estado-legal/3101845126-hospital-metropolitano-de-la-meseta-sint"
+      }
+    },
+    "constanza": {
+      "entity": {
+        "id": "3101845126",
+        "name": "Hospital Metropolitano de la Meseta Sintético",
+        "country": "CR",
+        "currency": "CRC"
+      },
+      "paths": {
+        "documents": "legal/3101845126-hospital-metropolitano-de-la-meseta-sint",
+        "state": "estado-legal/3101845126-hospital-metropolitano-de-la-meseta-sint"
+      },
+      "period": "2026-09",
+      "compliance": {
+        "contract_records": "estado-legal/3101845126-hospital-metropolitano-de-la-meseta-sint/contratos"
+      }
+    }
+  },
+  "extraccion": {
+    "contratos": {
+      "CTR-4901": {
+        "code": "CTR-4901",
+        "type": "servicios",
+        "counterparty": {
+          "name": "Sistemas de Historia Clínica del Valle Sintética S.A.",
+          "id": "3101490001"
+        },
+        "value": 208000000,
+        "start": "2026-01-01",
+        "end": "2026-10-31",
+        "signed_on": "2025-12-27",
+        "signed_by_both": true,
+        "auto_renewal": true,
+        "notice_days": 30,
+        "renewal_months": 12,
+        "signatories": [
+          {
+            "name": "Valeria Montero",
+            "role": "Gerente general",
+            "party": "entidad"
+          },
+          {
+            "name": "Representante de Sistemas de Historia Clínica del Valle Sintética S.A.",
+            "role": "Representante legal",
+            "party": "contraparte"
+          }
+        ],
+        "amendments": [],
+        "guarantees_required": [
+          {
+            "type": "cumplimiento",
+            "months_after_end": 4,
+            "source": "contratos/CTR-4901-sistemas-de-historia-clinica-del-valle-s/10-contrato/contrato.md, cláusula 9"
+          }
+        ],
+        "guarantees_provided": [
+          {
+            "type": "cumplimiento",
+            "until": "2027-02-28",
+            "insurer": "Aseguradora Sintética S.A.",
+            "source": "contratos/CTR-4901-sistemas-de-historia-clinica-del-valle-s/20-garantias/poliza-cumplimiento.md"
+          }
+        ],
+        "counterparty_certificate": {
+          "issued_on": "2025-12-15",
+          "source": "contratos/CTR-4901-sistemas-de-historia-clinica-del-valle-s/30-contraparte/certificado.md"
+        },
+        "obligations": [
+          {
+            "id": "OBL-1",
+            "what": "Informe mensual de ejecución",
+            "due": "2026-09-05",
+            "who": "Sistemas de Historia Clínica del Valle Sintética S.A.",
+            "kind": "entrega",
+            "source": "contratos/CTR-4901-sistemas-de-historia-clinica-del-valle-s/10-contrato/contrato.md, cláusula 5"
+          },
+          {
+            "id": "OBL-2",
+            "what": "Informe final y acta de liquidación",
+            "due": "2026-10-31",
+            "who": "Sistemas de Historia Clínica del Valle Sintética S.A.",
+            "kind": "entrega",
+            "source": "contratos/CTR-4901-sistemas-de-historia-clinica-del-valle-s/10-contrato/contrato.md, cláusula 6"
+          },
+          {
+            "id": "OBL-3",
+            "what": "Reporte de operaciones al oficial de cumplimiento",
+            "due": "2026-09-30",
+            "who": "Sistemas de Historia Clínica del Valle Sintética S.A.",
+            "kind": "cumplimiento",
+            "source": "contratos/CTR-4901-sistemas-de-historia-clinica-del-valle-s/10-contrato/contrato.md, cláusula 7"
+          }
+        ],
+        "decision": null,
+        "source": "contratos/CTR-4901-sistemas-de-historia-clinica-del-valle-s/10-contrato/contrato.md"
+      },
+      "CTR-4902": {
+        "code": "CTR-4902",
+        "type": "suministro",
+        "counterparty": {
+          "name": "Suministros Médicos de Heredia Sintética S.A.",
+          "id": "3101490002"
+        },
+        "value": 104000000,
+        "start": "2025-07-01",
+        "end": "2027-06-30",
+        "signed_on": "2025-06-26",
+        "signed_by_both": true,
+        "auto_renewal": false,
+        "notice_days": null,
+        "renewal_months": null,
+        "signatories": [
+          {
+            "name": "Rodrigo Brenes",
+            "role": "Vicepresidente financiero",
+            "party": "entidad"
+          },
+          {
+            "name": "Representante de Suministros Médicos de Heredia Sintética S.A.",
+            "role": "Representante legal",
+            "party": "contraparte"
+          }
+        ],
+        "amendments": [
+          {
+            "id": "OT-1",
+            "date": "2026-05-15",
+            "added_value": 182000000,
+            "new_end": "2027-12-31",
+            "signed": true,
+            "signed_by": "Rodrigo Brenes",
+            "source": "contratos/CTR-4902-suministros-medicos-de-heredia-sintetica/10-contrato/otrosi-1.md"
+          }
+        ],
+        "guarantees_required": [
+          {
+            "type": "cumplimiento",
+            "months_after_end": 4,
+            "source": "contratos/CTR-4902-suministros-medicos-de-heredia-sintetica/10-contrato/contrato.md, cláusula 9"
+          }
+        ],
+        "guarantees_provided": [
+          {
+            "type": "cumplimiento",
+            "until": "2028-04-30",
+            "insurer": "Aseguradora Sintética S.A.",
+            "source": "contratos/CTR-4902-suministros-medicos-de-heredia-sintetica/20-garantias/poliza-cumplimiento.md"
+          }
+        ],
+        "counterparty_certificate": {
+          "issued_on": "2025-06-14",
+          "source": "contratos/CTR-4902-suministros-medicos-de-heredia-sintetica/30-contraparte/certificado.md"
+        },
+        "obligations": [
+          {
+            "id": "OBL-1",
+            "what": "Informe mensual de ejecución",
+            "due": "2026-09-05",
+            "who": "Suministros Médicos de Heredia Sintética S.A.",
+            "kind": "entrega",
+            "source": "contratos/CTR-4902-suministros-medicos-de-heredia-sintetica/10-contrato/contrato.md, cláusula 5"
+          },
+          {
+            "id": "OBL-2",
+            "what": "Informe final y acta de liquidación",
+            "due": "2027-12-31",
+            "who": "Suministros Médicos de Heredia Sintética S.A.",
+            "kind": "entrega",
+            "source": "contratos/CTR-4902-suministros-medicos-de-heredia-sintetica/10-contrato/contrato.md, cláusula 6"
+          }
+        ],
+        "decision": null,
+        "source": "contratos/CTR-4902-suministros-medicos-de-heredia-sintetica/10-contrato/contrato.md"
+      },
+      "CTR-4903": {
+        "code": "CTR-4903",
+        "type": "arrendamiento",
+        "counterparty": {
+          "name": "Inmobiliaria Sabana Norte Sintética S.A.",
+          "id": "3101490003"
+        },
+        "value": 156000000,
+        "start": "2025-02-01",
+        "end": "2026-12-31",
+        "signed_on": "2025-01-27",
+        "signed_by_both": true,
+        "auto_renewal": false,
+        "notice_days": null,
+        "renewal_months": null,
+        "signatories": [
+          {
+            "name": "Valeria Montero",
+            "role": "Gerente general",
+            "party": "entidad"
+          },
+          {
+            "name": "Representante de Inmobiliaria Sabana Norte Sintética S.A.",
+            "role": "Representante legal",
+            "party": "contraparte"
+          }
+        ],
+        "amendments": [],
+        "guarantees_required": [
+          {
+            "type": "cumplimiento",
+            "months_after_end": 4,
+            "source": "contratos/CTR-4903-inmobiliaria-sabana-norte-sintetica-s-a/10-contrato/contrato.md, cláusula 9"
+          },
+          {
+            "type": "calidad",
+            "months_after_end": 12,
+            "source": "contratos/CTR-4903-inmobiliaria-sabana-norte-sintetica-s-a/10-contrato/contrato.md, cláusula 9"
+          }
+        ],
+        "guarantees_provided": [
+          {
+            "type": "cumplimiento",
+            "until": "2027-04-30",
+            "insurer": "Aseguradora Sintética S.A.",
+            "source": "contratos/CTR-4903-inmobiliaria-sabana-norte-sintetica-s-a/20-garantias/poliza-cumplimiento.md"
+          }
+        ],
+        "counterparty_certificate": {
+          "issued_on": "2025-01-15",
+          "source": "contratos/CTR-4903-inmobiliaria-sabana-norte-sintetica-s-a/30-contraparte/certificado.md"
+        },
+        "obligations": [
+          {
+            "id": "OBL-1",
+            "what": "Informe mensual de ejecución",
+            "due": "2026-09-05",
+            "who": "Inmobiliaria Sabana Norte Sintética S.A.",
+            "kind": "entrega",
+            "source": "contratos/CTR-4903-inmobiliaria-sabana-norte-sintetica-s-a/10-contrato/contrato.md, cláusula 5"
+          },
+          {
+            "id": "OBL-2",
+            "what": "Informe final y acta de liquidación",
+            "due": "2026-12-31",
+            "who": "Inmobiliaria Sabana Norte Sintética S.A.",
+            "kind": "entrega",
+            "source": "contratos/CTR-4903-inmobiliaria-sabana-norte-sintetica-s-a/10-contrato/contrato.md, cláusula 6"
+          }
+        ],
+        "decision": null,
+        "source": "contratos/CTR-4903-inmobiliaria-sabana-norte-sintetica-s-a/10-contrato/contrato.md"
+      },
+      "CTR-4904": {
+        "code": "CTR-4904",
+        "type": "licencia",
+        "counterparty": {
+          "name": "Licencias de Imagenología Sintética S.A.",
+          "id": "3101490004"
+        },
+        "value": 78000000,
+        "start": "2026-03-01",
+        "end": "2027-02-28",
+        "signed_on": "2026-02-24",
+        "signed_by_both": true,
+        "auto_renewal": true,
+        "notice_days": 30,
+        "renewal_months": 12,
+        "signatories": [
+          {
+            "name": "Rodrigo Brenes",
+            "role": "Vicepresidente financiero",
+            "party": "entidad"
+          },
+          {
+            "name": "Representante de Licencias de Imagenología Sintética S.A.",
+            "role": "Representante legal",
+            "party": "contraparte"
+          }
+        ],
+        "amendments": [],
+        "guarantees_required": [
+          {
+            "type": "cumplimiento",
+            "months_after_end": 4,
+            "source": "contratos/CTR-4904-licencias-de-imagenologia-sintetica-s-a/10-contrato/contrato.md, cláusula 9"
+          }
+        ],
+        "guarantees_provided": [
+          {
+            "type": "cumplimiento",
+            "until": "2027-06-28",
+            "insurer": "Aseguradora Sintética S.A.",
+            "source": "contratos/CTR-4904-licencias-de-imagenologia-sintetica-s-a/20-garantias/poliza-cumplimiento.md"
+          }
+        ],
+        "counterparty_certificate": {
+          "issued_on": "2026-02-12",
+          "source": "contratos/CTR-4904-licencias-de-imagenologia-sintetica-s-a/30-contraparte/certificado.md"
+        },
+        "obligations": [
+          {
+            "id": "OBL-1",
+            "what": "Informe mensual de ejecución",
+            "due": "2026-09-05",
+            "who": "Licencias de Imagenología Sintética S.A.",
+            "kind": "entrega",
+            "source": "contratos/CTR-4904-licencias-de-imagenologia-sintetica-s-a/10-contrato/contrato.md, cláusula 5"
+          },
+          {
+            "id": "OBL-2",
+            "what": "Informe final y acta de liquidación",
+            "due": "2027-02-28",
+            "who": "Licencias de Imagenología Sintética S.A.",
+            "kind": "entrega",
+            "source": "contratos/CTR-4904-licencias-de-imagenologia-sintetica-s-a/10-contrato/contrato.md, cláusula 6"
+          }
+        ],
+        "decision": null,
+        "source": "contratos/CTR-4904-licencias-de-imagenologia-sintetica-s-a/10-contrato/contrato.md"
+      },
+      "CTR-4905": {
+        "code": "CTR-4905",
+        "type": "consultoria",
+        "counterparty": {
+          "name": "Consultores en Acreditación Hospitalaria Sintética S.A.",
+          "id": "3101490005"
+        },
+        "value": 52000000,
+        "start": "2026-02-01",
+        "end": "2026-11-20",
+        "signed_on": "2026-01-27",
+        "signed_by_both": true,
+        "auto_renewal": false,
+        "notice_days": null,
+        "renewal_months": null,
+        "signatories": [
+          {
+            "name": "Rodrigo Brenes",
+            "role": "Vicepresidente financiero",
+            "party": "entidad"
+          },
+          {
+            "name": "Representante de Consultores en Acreditación Hospitalaria Sintética S.A.",
+            "role": "Representante legal",
+            "party": "contraparte"
+          }
+        ],
+        "amendments": [],
+        "guarantees_required": [
+          {
+            "type": "cumplimiento",
+            "months_after_end": 4,
+            "source": "contratos/CTR-4905-consultores-en-acreditacion-hospitalaria/10-contrato/contrato.md, cláusula 9"
+          }
+        ],
+        "guarantees_provided": [
+          {
+            "type": "cumplimiento",
+            "until": "2027-03-20",
+            "insurer": "Aseguradora Sintética S.A.",
+            "source": "contratos/CTR-4905-consultores-en-acreditacion-hospitalaria/20-garantias/poliza-cumplimiento.md"
+          }
+        ],
+        "counterparty_certificate": {
+          "issued_on": "2026-01-15",
+          "source": "contratos/CTR-4905-consultores-en-acreditacion-hospitalaria/30-contraparte/certificado.md"
+        },
+        "obligations": [
+          {
+            "id": "OBL-1",
+            "what": "Informe mensual de ejecución",
+            "due": "2026-09-05",
+            "who": "Consultores en Acreditación Hospitalaria Sintética S.A.",
+            "kind": "entrega",
+            "source": "contratos/CTR-4905-consultores-en-acreditacion-hospitalaria/10-contrato/contrato.md, cláusula 5"
+          },
+          {
+            "id": "OBL-2",
+            "what": "Informe final y acta de liquidación",
+            "due": "2026-11-20",
+            "who": "Consultores en Acreditación Hospitalaria Sintética S.A.",
+            "kind": "entrega",
+            "source": "contratos/CTR-4905-consultores-en-acreditacion-hospitalaria/10-contrato/contrato.md, cláusula 6"
+          }
+        ],
+        "decision": {
+          "action": "renovar",
+          "date": "2026-09-18",
+          "source": "contratos/CTR-4905-consultores-en-acreditacion-hospitalaria/40-ejecucion/acta-comite-contratos.md"
+        },
+        "source": "contratos/CTR-4905-consultores-en-acreditacion-hospitalaria/10-contrato/contrato.md"
+      },
+      "CTR-4906": {
+        "code": "CTR-4906",
+        "type": "mantenimiento",
+        "counterparty": {
+          "name": "Mantenimiento Biomédico Integral Sintética S.A.",
+          "id": "3101490006"
+        },
+        "value": 130000000,
+        "start": "2025-10-01",
+        "end": "2026-07-31",
+        "signed_on": "2025-09-26",
+        "signed_by_both": true,
+        "auto_renewal": false,
+        "notice_days": null,
+        "renewal_months": null,
+        "signatories": [
+          {
+            "name": "Valeria Montero",
+            "role": "Gerente general",
+            "party": "entidad"
+          },
+          {
+            "name": "Representante de Mantenimiento Biomédico Integral Sintética S.A.",
+            "role": "Representante legal",
+            "party": "contraparte"
+          }
+        ],
+        "amendments": [],
+        "guarantees_required": [
+          {
+            "type": "cumplimiento",
+            "months_after_end": 4,
+            "source": "contratos/CTR-4906-mantenimiento-biomedico-integral-sinteti/10-contrato/contrato.md, cláusula 9"
+          }
+        ],
+        "guarantees_provided": [
+          {
+            "type": "cumplimiento",
+            "until": "2026-11-30",
+            "insurer": "Aseguradora Sintética S.A.",
+            "source": "contratos/CTR-4906-mantenimiento-biomedico-integral-sinteti/20-garantias/poliza-cumplimiento.md"
+          }
+        ],
+        "counterparty_certificate": {
+          "issued_on": "2025-09-14",
+          "source": "contratos/CTR-4906-mantenimiento-biomedico-integral-sinteti/30-contraparte/certificado.md"
+        },
+        "obligations": [
+          {
+            "id": "OBL-1",
+            "what": "Informe mensual de ejecución",
+            "due": "2026-07-06",
+            "who": "Mantenimiento Biomédico Integral Sintética S.A.",
+            "kind": "entrega",
+            "source": "contratos/CTR-4906-mantenimiento-biomedico-integral-sinteti/10-contrato/contrato.md, cláusula 5"
+          },
+          {
+            "id": "OBL-2",
+            "what": "Informe final y acta de liquidación",
+            "due": "2026-07-31",
+            "who": "Mantenimiento Biomédico Integral Sintética S.A.",
+            "kind": "entrega",
+            "source": "contratos/CTR-4906-mantenimiento-biomedico-integral-sinteti/10-contrato/contrato.md, cláusula 6"
+          }
+        ],
+        "decision": null,
+        "source": "contratos/CTR-4906-mantenimiento-biomedico-integral-sinteti/10-contrato/contrato.md"
+      }
+    },
+    "cumplimiento": {
+      "declared": {
+        "status": "con observaciones",
+        "date": "2026-10-05",
+        "source": "cumplimiento-2026-09/20-reportes/informe-cumplimiento-2026-09.md"
+      },
+      "new_rules": [],
+      "questions": []
+    }
+  },
+  "esperado": [
+    {
+      "signal": "compliance_done_without_evidence",
+      "key": "oblig:OB-10"
+    },
+    {
+      "signal": "compliance_evidence_stale",
+      "key": "stale:OB-11"
+    },
+    {
+      "signal": "compliance_obligation_overdue",
+      "key": "oblig:OB-09"
+    },
+    {
+      "signal": "contract_obligation_not_in_matrix",
+      "key": "ctrobl:CTR-4901:OBL-3"
+    },
+    {
+      "signal": "contract_obligation_overdue",
+      "key": "obl:CTR-4904:OBL-1"
+    },
+    {
+      "signal": "guarantee_missing",
+      "key": "garantia:CTR-4903:calidad"
+    },
+    {
+      "signal": "obligation_without_owner",
+      "key": "duenio:OB-12"
+    },
+    {
+      "signal": "payments_over_value",
+      "key": "pagos:CTR-4902"
+    },
+    {
+      "signal": "renewal_notice_missed",
+      "key": "preaviso:CTR-4901"
+    },
+    {
+      "signal": "signed_without_authority",
+      "key": "firma:CTR-4902:OT-1"
+    }
+  ]
+}

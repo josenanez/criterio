@@ -1,0 +1,1104 @@
+{
+ "entidad": "Clínica Altos del Valle Sintética",
+ "industria": "salud",
+ "pais": "CO",
+ "estandar": "cuoc",
+ "ocupaciones": 4,
+ "hoy": "2026-11-16",
+ "periodo": "2026-11",
+ "siembra": true,
+ "config": {
+  "norma": {
+   "entity": {
+    "id": "900888321",
+    "name": "Clínica Altos del Valle Sintética",
+    "country": "CO",
+    "currency": "COP"
+   },
+   "paths": {
+    "documents": "talento/900888321-clinica-altos-del-valle-sintetica",
+    "state": "estado-talento/900888321-clinica-altos-del-valle-sintetica"
+   },
+   "period": "2026-11",
+   "standard": {
+    "name": "cuoc",
+    "file": "00-referencia/estandar/PerfilesOcupacionales-Excel-CUOC-2026-sintetico.xlsx"
+   },
+   "education": {
+    "levels": {
+     "Bachiller": 3,
+     "Técnico laboral": 4,
+     "Tecnólogo": 5,
+     "Profesional": 6,
+     "Especialización": 7
+    }
+   },
+   "profiles": {
+    "review_months": 12
+   },
+   "overlap": {
+    "share": 0.5
+   },
+   "selection": {
+    "prohibited_requirements": [
+     "edad",
+     "sexo",
+     "estado civil",
+     "fotografía"
+    ]
+   }
+  },
+  "candido": {
+   "entity": {
+    "id": "900888321",
+    "name": "Clínica Altos del Valle Sintética",
+    "country": "CO",
+    "currency": "COP"
+   },
+   "paths": {
+    "documents": "talento/900888321-clinica-altos-del-valle-sintetica",
+    "state": "estado-talento/900888321-clinica-altos-del-valle-sintetica"
+   },
+   "period": "2026-11",
+   "standard": {
+    "name": "cuoc",
+    "file": "00-referencia/estandar/PerfilesOcupacionales-Excel-CUOC-2026-sintetico.xlsx"
+   },
+   "selection": {
+    "vacancy": {
+     "target_days": 30
+    },
+    "data": {
+     "retention_days": 180
+    },
+    "publish": false
+   }
+  }
+ },
+ "extraccion": {
+  "perfiles": {
+   "profiles": [
+    {
+     "id": "PS-01",
+     "title": "Enfermero jefe de hospitalización",
+     "source": "10-perfiles/PS-01_enfermero-jefe-de-hospitalizacion.docx",
+     "occupation": {
+      "standard": "cuoc",
+      "code": "22211"
+     },
+     "education": {
+      "label": "Profesional",
+      "source": "10-perfiles/PS-01_enfermero-jefe-de-hospitalizacion.docx"
+     },
+     "experience_alternative": false,
+     "tasks": [
+      {
+       "id": "T1",
+       "text": "Valorar y cuidar a los pacientes hospitalizados"
+      },
+      {
+       "id": "T2",
+       "text": "Administrar los medicamentos prescritos"
+      }
+     ],
+     "requirements": [
+      {
+       "id": "R1",
+       "text": "Cuidado de pacientes hospitalizados",
+       "tasks": [
+        "T1"
+       ],
+       "element": "D31",
+       "essential": true,
+       "source": "10-perfiles/PS-01_enfermero-jefe-de-hospitalizacion.docx",
+       "type": "destreza"
+      },
+      {
+       "id": "R2",
+       "text": "Conocimientos clínicos de enfermería",
+       "tasks": [
+        "T1",
+        "T2"
+       ],
+       "element": "C45",
+       "essential": true,
+       "source": "10-perfiles/PS-01_enfermero-jefe-de-hospitalizacion.docx",
+       "type": "conocimiento"
+      },
+      {
+       "id": "R3",
+       "text": "Comunicación asertiva con pacientes y familias",
+       "tasks": [
+        "T1"
+       ],
+       "element": "D4",
+       "source": "10-perfiles/PS-01_enfermero-jefe-de-hospitalizacion.docx",
+       "type": "destreza"
+      },
+      {
+       "id": "R4",
+       "text": "Tarjeta profesional de enfermería inscrita en el ReTHUS",
+       "tasks": [
+        "T2"
+       ],
+       "type": "certificacion",
+       "essential": true,
+       "source": "10-perfiles/PS-01_enfermero-jefe-de-hospitalizacion.docx"
+      }
+     ],
+     "last_review": "2025-02-01"
+    },
+    {
+     "id": "PS-02",
+     "title": "Enfermero de urgencias",
+     "source": "10-perfiles/PS-02_enfermero-de-urgencias.docx",
+     "occupation": {
+      "standard": "cuoc",
+      "code": "22211"
+     },
+     "education": {
+      "label": "Profesional",
+      "source": "10-perfiles/PS-02_enfermero-de-urgencias.docx"
+     },
+     "experience_alternative": false,
+     "tasks": [
+      {
+       "id": "T1",
+       "text": "Valorar y cuidar a los pacientes hospitalizados"
+      },
+      {
+       "id": "T2",
+       "text": "Administrar los medicamentos prescritos"
+      }
+     ],
+     "requirements": [
+      {
+       "id": "R1",
+       "text": "Cuidado de pacientes hospitalizados",
+       "tasks": [
+        "T1"
+       ],
+       "element": "D31",
+       "source": "10-perfiles/PS-02_enfermero-de-urgencias.docx",
+       "type": "destreza"
+      },
+      {
+       "id": "R2",
+       "text": "Conocimientos clínicos de enfermería",
+       "tasks": [
+        "T1",
+        "T2"
+       ],
+       "element": "C45",
+       "source": "10-perfiles/PS-02_enfermero-de-urgencias.docx",
+       "type": "conocimiento"
+      },
+      {
+       "id": "R3",
+       "text": "Comunicación asertiva con pacientes y familias",
+       "tasks": [
+        "T1"
+       ],
+       "element": "D4",
+       "source": "10-perfiles/PS-02_enfermero-de-urgencias.docx",
+       "type": "destreza"
+      },
+      {
+       "id": "R4",
+       "text": "Normas de habilitación del servicio de urgencias",
+       "tasks": [
+        "T1"
+       ],
+       "element": "C46",
+       "source": "10-perfiles/PS-02_enfermero-de-urgencias.docx",
+       "type": "conocimiento"
+      },
+      {
+       "id": "R5",
+       "text": "Mujer menor de 30 años",
+       "tasks": [],
+       "source": "10-perfiles/PS-02_enfermero-de-urgencias.docx",
+       "type": "otro"
+      }
+     ],
+     "next_review": "2027-03-01"
+    },
+    {
+     "id": "PS-03",
+     "title": "Auxiliar de enfermería",
+     "source": "10-perfiles/PS-03_auxiliar-de-enfermeria.docx",
+     "occupation": {
+      "standard": "cuoc",
+      "code": "32211"
+     },
+     "education": {
+      "label": "Profesional",
+      "source": "10-perfiles/PS-03_auxiliar-de-enfermeria.docx"
+     },
+     "experience_alternative": false,
+     "tasks": [
+      {
+       "id": "T1",
+       "text": "Asistir el cuidado básico de los pacientes"
+      }
+     ],
+     "requirements": [
+      {
+       "id": "R1",
+       "text": "Cuidado básico de los pacientes",
+       "tasks": [
+        "T1"
+       ],
+       "element": "D31",
+       "source": "10-perfiles/PS-03_auxiliar-de-enfermeria.docx",
+       "type": "destreza"
+      },
+      {
+       "id": "R2",
+       "text": "Conocimientos básicos de salud",
+       "tasks": [
+        "T1"
+       ],
+       "element": "C45",
+       "essential": true,
+       "source": "10-perfiles/PS-03_auxiliar-de-enfermeria.docx",
+       "type": "conocimiento"
+      }
+     ],
+     "next_review": "2027-02-01"
+    },
+    {
+     "id": "PS-04",
+     "title": "Médico general de consulta externa",
+     "source": "10-perfiles/PS-04_medico-general-de-consulta-externa.docx",
+     "occupation": {
+      "standard": "cuoc",
+      "code": "22110"
+     },
+     "education": {
+      "label": "Profesional",
+      "source": "10-perfiles/PS-04_medico-general-de-consulta-externa.docx"
+     },
+     "experience_alternative": false,
+     "tasks": [
+      {
+       "id": "T1",
+       "text": "Diagnosticar y tratar a los pacientes"
+      },
+      {
+       "id": "T2",
+       "text": "Remitir a los pacientes al especialista"
+      }
+     ],
+     "requirements": [
+      {
+       "id": "R1",
+       "text": "Diagnóstico y tratamiento en consulta",
+       "tasks": [
+        "T1"
+       ],
+       "element": "D28",
+       "essential": true,
+       "source": "10-perfiles/PS-04_medico-general-de-consulta-externa.docx",
+       "type": "destreza"
+      },
+      {
+       "id": "R2",
+       "text": "Medicina general",
+       "tasks": [
+        "T1",
+        "T2"
+       ],
+       "element": "C45",
+       "essential": true,
+       "source": "10-perfiles/PS-04_medico-general-de-consulta-externa.docx",
+       "type": "conocimiento"
+      },
+      {
+       "id": "R3",
+       "text": "Biología humana",
+       "tasks": [
+        "T1"
+       ],
+       "element": "C47",
+       "source": "10-perfiles/PS-04_medico-general-de-consulta-externa.docx",
+       "type": "conocimiento"
+      },
+      {
+       "id": "R4",
+       "text": "Gozar de buen estado de salud",
+       "tasks": [
+        "T2"
+       ],
+       "source": "10-perfiles/PS-04_medico-general-de-consulta-externa.docx",
+       "type": "otro"
+      }
+     ],
+     "next_review": "2027-04-01"
+    },
+    {
+     "id": "PS-05",
+     "title": "Camillero",
+     "source": "10-perfiles/PS-05_camillero.docx",
+     "occupation": {
+      "standard": "cuoc",
+      "code": "32999"
+     },
+     "education": {
+      "label": "Bachiller",
+      "source": "10-perfiles/PS-05_camillero.docx"
+     },
+     "experience_alternative": false,
+     "tasks": [
+      {
+       "id": "T1",
+       "text": "Trasladar a los pacientes dentro de la clínica"
+      }
+     ],
+     "requirements": [
+      {
+       "id": "R1",
+       "text": "Traslado seguro de pacientes",
+       "tasks": [
+        "T1"
+       ],
+       "essential": true,
+       "source": "10-perfiles/PS-05_camillero.docx",
+       "type": "otro"
+      }
+     ],
+     "next_review": "2027-05-01"
+    },
+    {
+     "id": "PS-06",
+     "title": "Coordinador de citas",
+     "source": "10-perfiles/PS-06_coordinador-de-citas.docx",
+     "occupation": {
+      "standard": "cuoc",
+      "code": ""
+     },
+     "education": {
+      "label": "Profesional",
+      "source": "10-perfiles/PS-06_coordinador-de-citas.docx"
+     },
+     "experience_alternative": false,
+     "tasks": [
+      {
+       "id": "T1",
+       "text": "Coordinar la agenda de citas de la consulta externa"
+      }
+     ],
+     "requirements": [
+      {
+       "id": "R1",
+       "text": "Experiencia en agendamiento de citas médicas",
+       "tasks": [
+        "T1"
+       ],
+       "essential": true,
+       "source": "10-perfiles/PS-06_coordinador-de-citas.docx",
+       "type": "experiencia"
+      },
+      {
+       "id": "R2",
+       "text": "Estado civil soltero",
+       "tasks": [
+        "T1"
+       ],
+       "source": "10-perfiles/PS-06_coordinador-de-citas.docx",
+       "type": "otro"
+      }
+     ],
+     "next_review": "2027-05-01"
+    },
+    {
+     "id": "PS-07",
+     "title": "Director médico",
+     "source": "10-perfiles/PS-07_director-medico.docx",
+     "occupation": {
+      "standard": "cuoc",
+      "code": "13421"
+     },
+     "education": {
+      "label": "Bachiller",
+      "source": "10-perfiles/PS-07_director-medico.docx"
+     },
+     "experience_alternative": false,
+     "tasks": [
+      {
+       "id": "T1",
+       "text": "Dirigir los servicios de salud de la institución"
+      }
+     ],
+     "requirements": [
+      {
+       "id": "R1",
+       "text": "Gerencia de servicios de salud",
+       "tasks": [
+        "T1"
+       ],
+       "element": "C1",
+       "source": "10-perfiles/PS-07_director-medico.docx",
+       "type": "conocimiento"
+      },
+      {
+       "id": "R2",
+       "text": "Medicina y salud",
+       "tasks": [
+        "T1"
+       ],
+       "element": "C45",
+       "source": "10-perfiles/PS-07_director-medico.docx",
+       "type": "conocimiento"
+      },
+      {
+       "id": "R3",
+       "text": "Criterio y toma de decisiones",
+       "tasks": [
+        "T1"
+       ],
+       "element": "D28",
+       "source": "10-perfiles/PS-07_director-medico.docx",
+       "type": "destreza"
+      },
+      {
+       "id": "R4",
+       "text": "Dominio del inglés técnico",
+       "tasks": [],
+       "source": "10-perfiles/PS-07_director-medico.docx",
+       "type": "otro"
+      }
+     ],
+     "next_review": "2027-01-15"
+    }
+   ]
+  },
+  "seleccion": {
+   "candidates": [
+    {
+     "id": "CAN-901",
+     "vacancy": "VAC-91",
+     "folder": "30-candidatos/VAC-91/CAN-901/",
+     "cv": "30-candidatos/VAC-91/CAN-901/hoja-de-vida.pdf",
+     "received": "2026-09-05",
+     "claims": [
+      {
+       "id": "K1",
+       "type": "titulo",
+       "text": "Enfermería",
+       "cv_source": "30-candidatos/VAC-91/CAN-901/hoja-de-vida.pdf",
+       "support": "30-candidatos/VAC-91/CAN-901/diploma.pdf"
+      },
+      {
+       "id": "K2",
+       "type": "empleo",
+       "text": "Analista en Comercial Andina Sintética",
+       "cv_source": "30-candidatos/VAC-91/CAN-901/hoja-de-vida.pdf",
+       "support": "30-candidatos/VAC-91/CAN-901/certificado-laboral.pdf",
+       "from": "2019-03",
+       "to": "2022-08",
+       "support_from": "2019-03-01",
+       "support_to": "2022-08-31"
+      },
+      {
+       "id": "K3",
+       "type": "certificacion",
+       "text": "Tarjeta profesional de enfermería inscrita en el ReTHUS",
+       "cv_source": "30-candidatos/VAC-91/CAN-901/hoja-de-vida.pdf",
+       "support": "30-candidatos/VAC-91/CAN-901/tarjeta-profesional.pdf",
+       "requirement": "R4",
+       "expires": "2027-06-30"
+      }
+     ],
+     "evidence": [
+      {
+       "requirement": "R2",
+       "source": "30-candidatos/VAC-91/CAN-901/hoja-de-vida.pdf, p. 1"
+      },
+      {
+       "requirement": "R4",
+       "source": "30-candidatos/VAC-91/CAN-901/tarjeta-profesional.pdf"
+      }
+     ]
+    },
+    {
+     "id": "CAN-902",
+     "vacancy": "VAC-91",
+     "folder": "30-candidatos/VAC-91/CAN-902/",
+     "cv": "30-candidatos/VAC-91/CAN-902/hoja-de-vida.pdf",
+     "received": "2026-09-05",
+     "claims": [
+      {
+       "id": "K1",
+       "type": "titulo",
+       "text": "Enfermería",
+       "cv_source": "30-candidatos/VAC-91/CAN-902/hoja-de-vida.pdf",
+       "support": null
+      },
+      {
+       "id": "K2",
+       "type": "empleo",
+       "text": "Analista en Comercial Andina Sintética",
+       "cv_source": "30-candidatos/VAC-91/CAN-902/hoja-de-vida.pdf",
+       "support": "30-candidatos/VAC-91/CAN-902/certificado-laboral.pdf",
+       "from": "2019-03",
+       "to": "2022-08",
+       "support_from": "2019-03-01",
+       "support_to": "2022-08-31"
+      },
+      {
+       "id": "K3",
+       "type": "certificacion",
+       "text": "Tarjeta profesional de enfermería inscrita en el ReTHUS",
+       "cv_source": "30-candidatos/VAC-91/CAN-902/hoja-de-vida.pdf",
+       "support": "30-candidatos/VAC-91/CAN-902/tarjeta-profesional.pdf",
+       "requirement": "R4",
+       "expires": "2027-06-30"
+      }
+     ],
+     "evidence": [
+      {
+       "requirement": "R1",
+       "source": "30-candidatos/VAC-91/CAN-902/hoja-de-vida.pdf, p. 1"
+      },
+      {
+       "requirement": "R2",
+       "source": "30-candidatos/VAC-91/CAN-902/hoja-de-vida.pdf, p. 1"
+      },
+      {
+       "requirement": "R4",
+       "source": "30-candidatos/VAC-91/CAN-902/tarjeta-profesional.pdf"
+      }
+     ],
+     "protected": [
+      {
+       "type": "fotografia",
+       "source": "30-candidatos/VAC-91/CAN-902/hoja-de-vida.pdf"
+      },
+      {
+       "type": "fotografia",
+       "source": "30-candidatos/VAC-91/CAN-902/foto.jpg"
+      }
+     ]
+    },
+    {
+     "id": "CAN-903",
+     "vacancy": "VAC-91",
+     "folder": "30-candidatos/VAC-91/CAN-903/",
+     "cv": "30-candidatos/VAC-91/CAN-903/hoja-de-vida.pdf",
+     "received": "2026-09-05",
+     "claims": [
+      {
+       "id": "K1",
+       "type": "titulo",
+       "text": "Enfermería",
+       "cv_source": "30-candidatos/VAC-91/CAN-903/hoja-de-vida.pdf",
+       "support": "30-candidatos/VAC-91/CAN-903/diploma.pdf"
+      },
+      {
+       "id": "K2",
+       "type": "empleo",
+       "text": "Analista en Comercial Andina Sintética",
+       "cv_source": "30-candidatos/VAC-91/CAN-903/hoja-de-vida.pdf",
+       "support": "30-candidatos/VAC-91/CAN-903/certificado-laboral.pdf",
+       "from": "2019-03",
+       "to": "2022-08",
+       "support_from": "2019-03-01",
+       "support_to": "2021-12-31"
+      },
+      {
+       "id": "K3",
+       "type": "certificacion",
+       "text": "Tarjeta profesional de enfermería inscrita en el ReTHUS",
+       "cv_source": "30-candidatos/VAC-91/CAN-903/hoja-de-vida.pdf",
+       "support": "30-candidatos/VAC-91/CAN-903/tarjeta-profesional.pdf",
+       "requirement": "R4",
+       "expires": "2027-06-30"
+      }
+     ],
+     "evidence": [
+      {
+       "requirement": "R1",
+       "source": "30-candidatos/VAC-91/CAN-903/hoja-de-vida.pdf, p. 1"
+      },
+      {
+       "requirement": "R2",
+       "source": "30-candidatos/VAC-91/CAN-903/hoja-de-vida.pdf, p. 1"
+      },
+      {
+       "requirement": "R4",
+       "source": "30-candidatos/VAC-91/CAN-903/tarjeta-profesional.pdf"
+      }
+     ]
+    },
+    {
+     "id": "CAN-904",
+     "vacancy": "VAC-91",
+     "folder": "30-candidatos/VAC-91/CAN-904/",
+     "cv": "30-candidatos/VAC-91/CAN-904/hoja-de-vida.pdf",
+     "received": "2026-09-05",
+     "claims": [
+      {
+       "id": "K1",
+       "type": "titulo",
+       "text": "Enfermería",
+       "cv_source": "30-candidatos/VAC-91/CAN-904/hoja-de-vida.pdf",
+       "support": "30-candidatos/VAC-91/CAN-904/diploma.pdf"
+      },
+      {
+       "id": "K2",
+       "type": "empleo",
+       "text": "Analista en Comercial Andina Sintética",
+       "cv_source": "30-candidatos/VAC-91/CAN-904/hoja-de-vida.pdf",
+       "support": "30-candidatos/VAC-91/CAN-904/certificado-laboral.pdf",
+       "from": "2019-03",
+       "to": "2022-08",
+       "support_from": "2019-03-01",
+       "support_to": "2022-08-31"
+      },
+      {
+       "id": "K3",
+       "type": "certificacion",
+       "text": "Tarjeta profesional de enfermería inscrita en el ReTHUS",
+       "cv_source": "30-candidatos/VAC-91/CAN-904/hoja-de-vida.pdf",
+       "support": "30-candidatos/VAC-91/CAN-904/tarjeta-profesional.pdf",
+       "requirement": "R4",
+       "expires": "2027-06-30"
+      }
+     ],
+     "evidence": [
+      {
+       "requirement": "R1",
+       "source": "30-candidatos/VAC-91/CAN-904/hoja-de-vida.pdf, p. 1"
+      },
+      {
+       "requirement": "R2",
+       "source": "30-candidatos/VAC-91/CAN-904/hoja-de-vida.pdf, p. 1"
+      },
+      {
+       "requirement": "R4",
+       "source": "30-candidatos/VAC-91/CAN-904/tarjeta-profesional.pdf"
+      }
+     ]
+    },
+    {
+     "id": "CAN-905",
+     "vacancy": "VAC-91",
+     "folder": "30-candidatos/VAC-91/CAN-905/",
+     "cv": "30-candidatos/VAC-91/CAN-905/hoja-de-vida.pdf",
+     "received": "2026-09-05",
+     "claims": [
+      {
+       "id": "K1",
+       "type": "titulo",
+       "text": "Enfermería",
+       "cv_source": "30-candidatos/VAC-91/CAN-905/hoja-de-vida.pdf",
+       "support": "30-candidatos/VAC-91/CAN-905/diploma.pdf"
+      },
+      {
+       "id": "K2",
+       "type": "empleo",
+       "text": "Analista en Comercial Andina Sintética",
+       "cv_source": "30-candidatos/VAC-91/CAN-905/hoja-de-vida.pdf",
+       "support": "30-candidatos/VAC-91/CAN-905/certificado-laboral.pdf",
+       "from": "2019-03",
+       "to": "2022-08",
+       "support_from": "2019-03-01",
+       "support_to": "2022-08-31"
+      },
+      {
+       "id": "K3",
+       "type": "certificacion",
+       "text": "Tarjeta profesional de enfermería inscrita en el ReTHUS",
+       "cv_source": "30-candidatos/VAC-91/CAN-905/hoja-de-vida.pdf",
+       "support": "30-candidatos/VAC-91/CAN-905/tarjeta-profesional.pdf",
+       "requirement": "R4",
+       "expires": "2027-06-30"
+      }
+     ],
+     "evidence": [
+      {
+       "requirement": "R1",
+       "source": "30-candidatos/VAC-91/CAN-905/hoja-de-vida.pdf, p. 1"
+      },
+      {
+       "requirement": "R2",
+       "source": "30-candidatos/VAC-91/CAN-905/hoja-de-vida.pdf, p. 1"
+      },
+      {
+       "requirement": "R4",
+       "source": "30-candidatos/VAC-91/CAN-905/tarjeta-profesional.pdf"
+      }
+     ]
+    },
+    {
+     "id": "CAN-906",
+     "vacancy": "VAC-91",
+     "folder": "30-candidatos/VAC-91/CAN-906/",
+     "cv": "30-candidatos/VAC-91/CAN-906/hoja-de-vida.pdf",
+     "received": "2026-09-05",
+     "claims": [
+      {
+       "id": "K1",
+       "type": "titulo",
+       "text": "Enfermería",
+       "cv_source": "30-candidatos/VAC-91/CAN-906/hoja-de-vida.pdf",
+       "support": "30-candidatos/VAC-91/CAN-906/diploma.pdf"
+      },
+      {
+       "id": "K2",
+       "type": "empleo",
+       "text": "Analista en Comercial Andina Sintética",
+       "cv_source": "30-candidatos/VAC-91/CAN-906/hoja-de-vida.pdf",
+       "support": "30-candidatos/VAC-91/CAN-906/certificado-laboral.pdf",
+       "from": "2019-03",
+       "to": "2022-08",
+       "support_from": "2019-03-01",
+       "support_to": "2022-08-31"
+      },
+      {
+       "id": "K3",
+       "type": "certificacion",
+       "text": "Tarjeta profesional de enfermería inscrita en el ReTHUS",
+       "cv_source": "30-candidatos/VAC-91/CAN-906/hoja-de-vida.pdf",
+       "support": "30-candidatos/VAC-91/CAN-906/tarjeta-profesional.pdf",
+       "requirement": "R4",
+       "expires": "2027-06-30"
+      }
+     ],
+     "evidence": [
+      {
+       "requirement": "R1",
+       "source": "30-candidatos/VAC-91/CAN-906/hoja-de-vida.pdf, p. 1"
+      },
+      {
+       "requirement": "R2",
+       "source": "30-candidatos/VAC-91/CAN-906/hoja-de-vida.pdf, p. 1"
+      },
+      {
+       "requirement": "R4",
+       "source": "30-candidatos/VAC-91/CAN-906/tarjeta-profesional.pdf"
+      }
+     ],
+     "protected": [
+      {
+       "type": "fotografia",
+       "source": "30-candidatos/VAC-91/CAN-906/hoja-de-vida.pdf"
+      },
+      {
+       "type": "fecha_de_nacimiento",
+       "source": "30-candidatos/VAC-91/CAN-906/hoja-de-vida.pdf"
+      },
+      {
+       "type": "fotografia",
+       "source": "30-candidatos/VAC-91/CAN-906/foto.jpg"
+      }
+     ]
+    },
+    {
+     "id": "CAN-907",
+     "vacancy": "VAC-92",
+     "folder": "30-candidatos/VAC-92/CAN-907/",
+     "cv": "30-candidatos/VAC-92/CAN-907/hoja-de-vida.pdf",
+     "received": "2026-09-05",
+     "claims": [
+      {
+       "id": "K1",
+       "type": "titulo",
+       "text": "Enfermería",
+       "cv_source": "30-candidatos/VAC-92/CAN-907/hoja-de-vida.pdf",
+       "support": "30-candidatos/VAC-92/CAN-907/diploma.pdf"
+      },
+      {
+       "id": "K2",
+       "type": "empleo",
+       "text": "Analista en Comercial Andina Sintética",
+       "cv_source": "30-candidatos/VAC-92/CAN-907/hoja-de-vida.pdf",
+       "support": "30-candidatos/VAC-92/CAN-907/certificado-laboral.pdf",
+       "from": "2019-03",
+       "to": "2022-08",
+       "support_from": "2019-03-01",
+       "support_to": "2022-08-31"
+      }
+     ],
+     "evidence": [
+      {
+       "requirement": "R1",
+       "source": "30-candidatos/VAC-92/CAN-907/hoja-de-vida.pdf, p. 1"
+      },
+      {
+       "requirement": "R2",
+       "source": "30-candidatos/VAC-92/CAN-907/hoja-de-vida.pdf, p. 1"
+      }
+     ]
+    },
+    {
+     "id": "CAN-908",
+     "vacancy": "VAC-92",
+     "folder": "30-candidatos/VAC-92/CAN-908/",
+     "cv": "30-candidatos/VAC-92/CAN-908/hoja-de-vida.pdf",
+     "received": "2026-09-05",
+     "claims": [],
+     "evidence": []
+    },
+    {
+     "id": "CAN-909",
+     "vacancy": "VAC-93",
+     "folder": "30-candidatos/VAC-93/CAN-909/",
+     "cv": "30-candidatos/VAC-93/CAN-909/hoja-de-vida.pdf",
+     "received": "2026-02-01",
+     "claims": [
+      {
+       "id": "K1",
+       "type": "titulo",
+       "text": "Enfermería",
+       "cv_source": "30-candidatos/VAC-93/CAN-909/hoja-de-vida.pdf",
+       "support": "30-candidatos/VAC-93/CAN-909/diploma.pdf"
+      },
+      {
+       "id": "K2",
+       "type": "empleo",
+       "text": "Analista en Comercial Andina Sintética",
+       "cv_source": "30-candidatos/VAC-93/CAN-909/hoja-de-vida.pdf",
+       "support": "30-candidatos/VAC-93/CAN-909/certificado-laboral.pdf",
+       "from": "2019-03",
+       "to": "2022-08",
+       "support_from": "2019-03-01",
+       "support_to": "2022-08-31"
+      }
+     ],
+     "evidence": [
+      {
+       "requirement": "R2",
+       "source": "30-candidatos/VAC-93/CAN-909/hoja-de-vida.pdf, p. 1"
+      }
+     ]
+    },
+    {
+     "id": "CAN-910",
+     "vacancy": "VAC-91",
+     "folder": "30-candidatos/VAC-91/CAN-910/",
+     "cv": "30-candidatos/VAC-91/CAN-910/hoja-de-vida.pdf",
+     "received": "2026-09-05",
+     "claims": [
+      {
+       "id": "K1",
+       "type": "titulo",
+       "text": "Enfermería",
+       "cv_source": "30-candidatos/VAC-91/CAN-910/hoja-de-vida.pdf",
+       "support": "30-candidatos/VAC-91/CAN-910/diploma.pdf"
+      },
+      {
+       "id": "K2",
+       "type": "empleo",
+       "text": "Analista en Comercial Andina Sintética",
+       "cv_source": "30-candidatos/VAC-91/CAN-910/hoja-de-vida.pdf",
+       "support": "30-candidatos/VAC-91/CAN-910/certificado-laboral.pdf",
+       "from": "2019-03",
+       "to": "2022-08",
+       "support_from": "2019-03-01",
+       "support_to": "2022-08-31"
+      },
+      {
+       "id": "K3",
+       "type": "certificacion",
+       "text": "Tarjeta profesional de enfermería inscrita en el ReTHUS",
+       "cv_source": "30-candidatos/VAC-91/CAN-910/hoja-de-vida.pdf",
+       "support": "30-candidatos/VAC-91/CAN-910/tarjeta-profesional.pdf",
+       "requirement": "R4",
+       "expires": "2026-06-30"
+      }
+     ],
+     "evidence": [
+      {
+       "requirement": "R1",
+       "source": "30-candidatos/VAC-91/CAN-910/hoja-de-vida.pdf, p. 1"
+      },
+      {
+       "requirement": "R2",
+       "source": "30-candidatos/VAC-91/CAN-910/hoja-de-vida.pdf, p. 1"
+      },
+      {
+       "requirement": "R4",
+       "source": "30-candidatos/VAC-91/CAN-910/tarjeta-profesional.pdf"
+      }
+     ]
+    },
+    {
+     "id": "CAN-911",
+     "vacancy": "VAC-91",
+     "folder": "30-candidatos/VAC-91/CAN-911/",
+     "cv": "30-candidatos/VAC-91/CAN-911/hoja-de-vida.pdf",
+     "received": "2026-09-05",
+     "claims": [
+      {
+       "id": "K1",
+       "type": "titulo",
+       "text": "Enfermería",
+       "cv_source": "30-candidatos/VAC-91/CAN-911/hoja-de-vida.pdf",
+       "support": "30-candidatos/VAC-91/CAN-911/diploma.pdf"
+      },
+      {
+       "id": "K2",
+       "type": "empleo",
+       "text": "Analista en Comercial Andina Sintética",
+       "cv_source": "30-candidatos/VAC-91/CAN-911/hoja-de-vida.pdf",
+       "support": "30-candidatos/VAC-91/CAN-911/certificado-laboral.pdf",
+       "from": "2019-03",
+       "to": "2022-08",
+       "support_from": "2019-03-01",
+       "support_to": "2022-08-31"
+      },
+      {
+       "id": "K3",
+       "type": "certificacion",
+       "text": "Tarjeta profesional de enfermería inscrita en el ReTHUS",
+       "cv_source": "30-candidatos/VAC-91/CAN-911/hoja-de-vida.pdf",
+       "support": null,
+       "requirement": "R4",
+       "expires": "2027-06-30"
+      }
+     ],
+     "evidence": [
+      {
+       "requirement": "R1",
+       "source": "30-candidatos/VAC-91/CAN-911/hoja-de-vida.pdf, p. 1"
+      },
+      {
+       "requirement": "R2",
+       "source": "30-candidatos/VAC-91/CAN-911/hoja-de-vida.pdf, p. 1"
+      },
+      {
+       "requirement": "R4",
+       "source": "30-candidatos/VAC-91/CAN-911/hoja-de-vida.pdf, p. 1"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "pares": [
+  [
+   "CAN-905",
+   "CAN-906"
+  ]
+ ],
+ "esperado": [
+  {
+   "signal": "essential_skill_missing",
+   "key": "elemento:PS-01:c46"
+  },
+  {
+   "signal": "profile_review_overdue",
+   "key": "revision:PS-01"
+  },
+  {
+   "signal": "profiles_overlap",
+   "key": "solape:PS-01:PS-02"
+  },
+  {
+   "signal": "requirement_not_allowed",
+   "key": "prohibido:PS-02:R5:edad"
+  },
+  {
+   "signal": "requirement_not_allowed",
+   "key": "prohibido:PS-02:R5:sexo"
+  },
+  {
+   "signal": "requirement_without_task",
+   "key": "tarea:PS-02:R5"
+  },
+  {
+   "signal": "education_level_inconsistent",
+   "key": "estudios:PS-03"
+  },
+  {
+   "signal": "essential_skill_missing",
+   "key": "elemento:PS-04:d17"
+  },
+  {
+   "signal": "requirement_not_allowed",
+   "key": "prohibido:PS-04:R4:salud"
+  },
+  {
+   "signal": "profile_without_occupation",
+   "key": "ocupacion:PS-05"
+  },
+  {
+   "signal": "profile_without_occupation",
+   "key": "ocupacion:PS-06"
+  },
+  {
+   "signal": "requirement_not_allowed",
+   "key": "prohibido:PS-06:R2:estado_civil"
+  },
+  {
+   "signal": "education_level_inconsistent",
+   "key": "estudios:PS-07"
+  },
+  {
+   "signal": "requirement_without_task",
+   "key": "tarea:PS-07:R4"
+  },
+  {
+   "signal": "vacancy_past_target",
+   "key": "vacante:vac_91"
+  },
+  {
+   "signal": "vacancy_past_target",
+   "key": "vacante:vac_94"
+  },
+  {
+   "signal": "requirement_not_evidenced",
+   "key": "requisito:CAN-901:R1"
+  },
+  {
+   "signal": "claim_without_support",
+   "key": "soporte:CAN-902:K1"
+  },
+  {
+   "signal": "protected_data_received",
+   "key": "protegido:CAN-902:fotografia"
+  },
+  {
+   "signal": "employment_dates_differ",
+   "key": "fechas:CAN-903:K2"
+  },
+  {
+   "signal": "consent_missing",
+   "key": "autorizacion:CAN-904"
+  },
+  {
+   "signal": "protected_data_received",
+   "key": "protegido:CAN-906:fotografia"
+  },
+  {
+   "signal": "protected_data_received",
+   "key": "protegido:CAN-906:fecha_de_nacimiento"
+  },
+  {
+   "signal": "consent_missing",
+   "key": "autorizacion:CAN-907"
+  },
+  {
+   "signal": "requirement_not_evidenced",
+   "key": "requisito:CAN-908:R1"
+  },
+  {
+   "signal": "requirement_not_evidenced",
+   "key": "requisito:CAN-908:R2"
+  },
+  {
+   "signal": "retention_exceeded",
+   "key": "conservacion:CAN-909"
+  },
+  {
+   "signal": "certification_expired",
+   "key": "certificacion:CAN-910:K3"
+  },
+  {
+   "signal": "claim_without_support",
+   "key": "soporte:CAN-911:K3"
+  }
+ ]
+}

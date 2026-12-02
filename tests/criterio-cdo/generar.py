@@ -68,7 +68,42 @@ ENTIDADES = [
     # Grupo E: los países núcleo. Ecuador con las cooperativas.
     {"carpeta": "cooperativa-ec", "industria": "cooperativas", "pais": "EC", "id": "1790765432001", "nombre": "Cooperativa de Ahorro Tungurahua Sintética", "moneda": "USD",
      "siembra": set(TODAS), "veces": 2},
+    # Grupo F: industrias nuevas. Panamá con la salud: un hospital, con sus pacientes, sus atenciones, su
+    # facturación a las aseguradoras y sus glosas —el vocabulario de la salud (VOCABULARIO)—, con lo mismo sembrado.
+    {"carpeta": "salud-pa", "industria": "salud", "pais": "PA", "id": "155712345-2-2020", "nombre": "Hospital del Istmo Sintético", "moneda": "USD",
+     "siembra": set(TODAS), "veces": 2, "vocabulario": "salud"},
 ]
+
+# El vocabulario de una industria: lo que en la banca es un cliente, un movimiento o una cartera vencida, en la
+# salud es un paciente, una atención o una glosa. Se aplica a todo lo que se escribe —tablas, documentos y la
+# clave—, también a las claves de las señales, así que lo sembrado es lo mismo con otras palabras.
+VOCABULARIO = {
+    "salud": [
+        ("Saldo de los créditos con más de 30 días de mora", "Valor facturado a las aseguradoras objetado y sin resolver"),
+        ("Clientes con al menos una transacción en los últimos 90 días", "Pacientes con al menos una atención en los últimos 90 días"),
+        ("Ventas menos devoluciones y descuentos", "Facturación a aseguradoras y particulares menos notas crédito"),
+        ("Cartera vencida", "Glosas pendientes"), ("Clientes activos", "Pacientes atendidos"), ("Ventas netas", "Facturación neta"),
+        ("Costo de adquisición", "Costo por paciente"), ("Tasa de retención", "Tasa de reingreso"), ("Depósitos", "Recaudo"),
+        ("Colocaciones", "Cuentas por cobrar a aseguradoras"), ("Índice de rotación", "Índice de rotación de camas"),
+        ("Campañas de mercadeo", "Campañas de vacunación"), ("Beneficiarios", "Acompañantes"), ("Movimientos", "Atenciones"),
+        ("Cliente.documento", "Paciente.documento"), ("Movimiento.valor", "Atención.valor"), ("Crédito.fecha_desembolso", "Atención.fecha_egreso"),
+        ("Cliente.correo", "Paciente.correo"), ("Movimiento.fecha", "Atención.fecha"), ("Cuenta.saldo", "Factura.saldo"),
+        ("Crédito.tasa", "Factura.valor_glosado"), ("Cliente.ingresos", "Paciente.diagnóstico"), ("Garantía.valor", "Autorización.número"),
+        ("Crédito.calificación", "Paciente.alergias"),
+        ("Gerencia comercial", "Gerencia de atención al usuario"), ("Gerencia de operaciones", "Gerencia de servicios clínicos"),
+        ("Clientes", "Pacientes"), ("Comercial", "Atención al usuario"), ("Operaciones", "Facturación"), ("Crédito", "Servicios clínicos"),
+        ("Riesgo", "Calidad"), ("CRM", "Agenda"), ("Core", "Historia clínica"),
+    ],
+}
+SUST: list[tuple[str, str]] = []
+
+
+def _t(x):
+    if not isinstance(x, str):
+        return x
+    for a, b in SUST:
+        x = x.replace(a, b)
+    return x
 
 # Las repeticiones de cada defecto: la segunda vez (2) y la tercera (3), cada una en su propia fila.
 REP = {
@@ -90,12 +125,12 @@ REP = {
 
 def _pdf(md: str, ruta: Path) -> None:
     ruta.parent.mkdir(parents=True, exist_ok=True)
-    FMT.a_pdf(md, ruta)
+    FMT.a_pdf(_t(md), ruta)
 
 
 def _xlsx(filas: list[list], ruta: Path) -> None:
     ruta.parent.mkdir(parents=True, exist_ok=True)
-    FMT.a_xlsx_tipado(filas, ruta)
+    FMT.a_xlsx_tipado([[_t(c) for c in f] for f in filas], ruta)
 
 
 def _norm(s: str) -> str:
@@ -111,6 +146,7 @@ def _pesos(x: float) -> str:
 def construir(e: dict) -> dict:
     """La carpeta de una entidad y su clave."""
     s = e["siembra"]
+    SUST[:] = sorted(VOCABULARIO.get(e.get("vocabulario"), []), key=lambda p: -len(p[0]))
 
     def veces(tipo: str) -> list[int]:
         """Las repeticiones de un defecto sembrado, cada una en su propia fila."""
@@ -303,7 +339,14 @@ def construir(e: dict) -> dict:
              "extraccion": {"gobierno": {"policies": politicas, "retention": plazos, "report_terms": terminos, "reviewed": [], "questions": []},
                             "calidad": {"figures": figures, "reviewed": [], "questions": []}},
              "esperado": sorted(esperado, key=lambda x: (x["signal"], x["key"]))}
-    (raiz / "clave.json").write_text(json.dumps(clave, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    texto = json.dumps(clave, ensure_ascii=False, indent=2)
+    # Las claves de las señales van normalizadas: se cambian con su forma normalizada, de la más larga a la más corta.
+    import re
+    for a, b in sorted(((_norm(a), _norm(b)) for a, b in SUST), key=lambda p: -len(p[0])):
+        texto = re.sub(rf":{re.escape(a)}(?=[\":])", f":{b}", texto)
+    texto = _t(texto)
+    (raiz / "clave.json").write_text(texto + "\n", encoding="utf-8")
+    clave = json.loads(texto)
     return clave
 
 

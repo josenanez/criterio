@@ -332,6 +332,16 @@ ENTIDADES = [
      "contrapartes": ["Transportes Control S.A.", "Insumos Control S.A.", "Bodegas Control S.A.", "Software Control S.A.",
                       "Asesores Control S.A.", "Mantenimiento Control S.A.", "Limpieza Control S.A."],
      "fidel": [], "constanza": []},
+    # La salud (balanza de industrias): un hospital privado en Costa Rica, con sus proveedores de la salud —la
+    # historia clínica, los suministros médicos, el equipo biomédico— y lo mismo que se siembra en la banca.
+    {"carpeta": "salud-cr", "industria": "salud", "pais": "CR", "id": cedula_cr(845126), "nombre": "Hospital Metropolitano de la Meseta Sintético", "moneda": "CRC",
+     "u": 26_000_000, "n0": 4900,
+     "personas": ("Valeria Montero", "Rodrigo Brenes", "Natalia Campos"),
+     "contrapartes": ["Sistemas de Historia Clínica del Valle Sintética S.A.", "Suministros Médicos de Heredia Sintética S.A.", "Inmobiliaria Sabana Norte Sintética S.A.",
+                      "Licencias de Imagenología Sintética S.A.", "Consultores en Acreditación Hospitalaria Sintética S.A.", "Mantenimiento Biomédico Integral Sintética S.A.",
+                      "Seguridad Hospitalaria Sintética S.A."],
+     "fidel": ["preaviso_vencido", "otrosi_sin_facultad", "pagos_de_mas", "sin_garantia", "obligacion_contrato_vencida"],
+     "constanza": ["obligacion_vencida", "sin_responsable", "evidencia_vieja", "cumplida_sin_evidencia", "obligacion_contrato_fuera"]},
     # Las entidades públicas (incremento 6): contratan bajo la ley de contratación pública de su país.
     # Solo Fidel se prueba en ellas; cada una trae sus casos que se parecen a un defecto y no lo son.
     {"carpeta": "publica-co", "industria": "publica", "pais": "CO", "id": "899999101", "nombre": "Instituto Público de Fomento Andino", "moneda": "COP",

@@ -124,6 +124,18 @@ CUOC = {
                   f=["Recibir y pagar dinero en la ventanilla"], den=["Cajero de banco / Cajera de banco"], af=["43111"]),
     "12110": dict(n="Directores financieros sintéticos", nivel=4, ciuo="1211", d=[("28", "Criterio y toma de decisiones")], c=[("12", "Finanzas"), ("1", "Gerencia y administración")],
                   f=["Dirigir la planeación financiera"], den=["Director financiero / Directora financiera"], af=["24111"]),
+    # La salud: una clínica, con su personal asistencial y su dirección (Grupo G).
+    "22211": dict(n="Profesionales de enfermería sintéticos", nivel=4, ciuo="2221", d=[("31", "Cuidado de pacientes"), ("4", "Comunicación asertiva")],
+                  c=[("45", "Medicina y salud"), ("46", "Normativa de habilitación de servicios de salud")],
+                  f=["Valorar y cuidar a los pacientes", "Administrar los medicamentos prescritos"], den=["Enfermero / Enfermera"], af=["32211"]),
+    "32211": dict(n="Auxiliares de enfermería sintéticos", nivel=2, ciuo="3221", d=[("31", "Cuidado de pacientes")], c=[("45", "Medicina y salud")],
+                  f=["Asistir el cuidado básico de los pacientes"], den=["Auxiliar de enfermería"], af=["22211"]),
+    "22110": dict(n="Médicos generales sintéticos", nivel=4, ciuo="2211", d=[("17", "Análisis de necesidades"), ("28", "Criterio y toma de decisiones")],
+                  c=[("45", "Medicina y salud"), ("47", "Biología")], f=["Diagnosticar y tratar a los pacientes", "Remitir a los pacientes al especialista"],
+                  den=["Médico general / Médica general"], af=["22211"]),
+    "13421": dict(n="Directores de servicios de salud sintéticos", nivel=4, ciuo="1342", d=[("28", "Criterio y toma de decisiones")],
+                  c=[("1", "Gerencia y administración"), ("45", "Medicina y salud")], f=["Dirigir los servicios de salud de la institución"],
+                  den=["Director de servicios de salud / Directora de servicios de salud"], af=[]),
     "25120": dict(n="Desarrolladores de software sintéticos", nivel=4, ciuo="2512", d=[("21", "Programación"), ("18", "Diseño de tecnología")], c=[("30", "Informática")],
                   f=["Desarrollar y probar programas"], den=["Desarrollador de software / Desarrolladora de software"], af=[]),
 }
@@ -402,6 +414,58 @@ ENTIDADES.append(
  })
 
 
+# Grupo G: Colombia, con la salud. Una clínica: sus enfermeros, auxiliares, médicos y su dirección contra la
+# CUOC, con lo mismo que se siembra en la banca —un conocimiento esencial que falta, dos perfiles que se
+# solapan, requisitos prohibidos, un nivel de estudios que no corresponde, cargos sin ocupación— y la
+# tarjeta profesional del registro del talento humano en salud como certificación.
+ENTIDADES.append(
+ {"carpeta": "salud-co", "industria": "salud", "pais": "CO", "id": "900888321", "nombre": "Clínica Altos del Valle Sintética", "moneda": "COP", "est": "cuoc",
+  "ocupaciones": ["22211", "32211", "22110", "13421"], "siembra": True, "plazo": 30, "conserva": 180,
+  "prohibidos": ["edad", "sexo", "estado civil", "fotografía"], "niveles": {"Bachiller": 3, "Técnico laboral": 4, "Tecnólogo": 5, "Profesional": 6, "Especialización": 7},
+  "perfiles": [
+   dict(id="PS-01", t="Enfermero jefe de hospitalización", occ="22211", ed="Profesional", last="2025-02-01",
+        tasks=["Valorar y cuidar a los pacientes hospitalizados", "Administrar los medicamentos prescritos"],
+        reqs=[R("R1", "Cuidado de pacientes hospitalizados", ["T1"], element="Cuidado de pacientes", essential=True),
+              R("R2", "Conocimientos clínicos de enfermería", ["T1", "T2"], element="Medicina y salud", essential=True),
+              R("R3", "Comunicación asertiva con pacientes y familias", ["T1"], element="Comunicación asertiva"),
+              R("R4", "Tarjeta profesional de enfermería inscrita en el ReTHUS", ["T2"], type="certificacion", essential=True)],
+        siembra=[("essential_skill_missing", "elemento:PS-01:c46"), ("profile_review_overdue", "revision:PS-01")]),
+   dict(id="PS-02", t="Enfermero de urgencias", occ="22211", ed="Profesional", nxt="2027-03-01",
+        tasks=["Valorar y cuidar a los pacientes hospitalizados", "Administrar los medicamentos prescritos"],
+        reqs=[R("R1", "Cuidado de pacientes hospitalizados", ["T1"], element="Cuidado de pacientes"),
+              R("R2", "Conocimientos clínicos de enfermería", ["T1", "T2"], element="Medicina y salud"),
+              R("R3", "Comunicación asertiva con pacientes y familias", ["T1"], element="Comunicación asertiva"),
+              R("R4", "Normas de habilitación del servicio de urgencias", ["T1"], element="Normativa de habilitación de servicios de salud"),
+              R("R5", "Mujer menor de 30 años", [])],
+        siembra=[("profiles_overlap", "solape:PS-01:PS-02"), ("requirement_not_allowed", "prohibido:PS-02:R5:edad"),
+                 ("requirement_not_allowed", "prohibido:PS-02:R5:sexo"), ("requirement_without_task", "tarea:PS-02:R5")]),
+   dict(id="PS-03", t="Auxiliar de enfermería", occ="32211", ed="Profesional", nxt="2027-02-01",
+        tasks=["Asistir el cuidado básico de los pacientes"],
+        reqs=[R("R1", "Cuidado básico de los pacientes", element="Cuidado de pacientes"), R("R2", "Conocimientos básicos de salud", element="Medicina y salud", essential=True)],
+        siembra=[("education_level_inconsistent", "estudios:PS-03")]),
+   dict(id="PS-04", t="Médico general de consulta externa", occ="22110", ed="Profesional", nxt="2027-04-01",
+        tasks=["Diagnosticar y tratar a los pacientes", "Remitir a los pacientes al especialista"],
+        reqs=[R("R1", "Diagnóstico y tratamiento en consulta", ["T1"], element="Criterio y toma de decisiones", essential=True),
+              R("R2", "Medicina general", ["T1", "T2"], element="Medicina y salud", essential=True), R("R3", "Biología humana", ["T1"], element="Biología"),
+              R("R4", "Gozar de buen estado de salud", ["T2"])],
+        siembra=[("essential_skill_missing", "elemento:PS-04:d17"), ("requirement_not_allowed", "prohibido:PS-04:R4:salud")]),
+   dict(id="PS-05", t="Camillero", occ="32999", ed="Bachiller", nxt="2027-05-01", tasks=["Trasladar a los pacientes dentro de la clínica"],
+        reqs=[R("R1", "Traslado seguro de pacientes", essential=True)], siembra=[("profile_without_occupation", "ocupacion:PS-05")]),
+   dict(id="PS-06", t="Coordinador de citas", occ=None, ed="Profesional", nxt="2027-05-01", tasks=["Coordinar la agenda de citas de la consulta externa"],
+        reqs=[R("R1", "Experiencia en agendamiento de citas médicas", essential=True), R("R2", "Estado civil soltero")],
+        siembra=[("profile_without_occupation", "ocupacion:PS-06"), ("requirement_not_allowed", "prohibido:PS-06:R2:estado_civil")]),
+   dict(id="PS-07", t="Director médico", occ="13421", ed="Bachiller", nxt="2027-01-15", tasks=["Dirigir los servicios de salud de la institución"],
+        reqs=[R("R1", "Gerencia de servicios de salud", element="Gerencia y administración"), R("R2", "Medicina y salud", element="Medicina y salud"),
+              R("R3", "Criterio y toma de decisiones", element="Criterio y toma de decisiones"), R("R4", "Dominio del inglés técnico", [])],
+        siembra=[("education_level_inconsistent", "estudios:PS-07"), ("requirement_without_task", "tarea:PS-07:R4")]),
+  ],
+  "vacantes": [("VAC-91", "PS-01", "2026-08-01", "", None, "Marcela Ospina"), ("VAC-92", "PS-04", "2026-10-25", "", None, "Marcela Ospina"),
+               ("VAC-93", "PS-03", "2026-02-01", "2026-03-10", None, "Julián Restrepo"),
+               ("VAC-94", "PS-07", "2026-07-01", "", 90, "Julián Restrepo")],
+  "vac_siembra": [("vacancy_past_target", "vacante:vac_91"), ("vacancy_past_target", "vacante:vac_94")],
+ })
+
+
 # Grupo D: Ecuador, con el retail. La misma tienda que la de México —sus perfiles, sus requisitos y lo que
 # se siembra—, con su país, su moneda, su reclutadora y sus vacantes: lo que se prueba es que Norma y
 # Cándido lean la ley de datos de Ecuador (datos_sensibles.json) sobre los mismos documentos.
@@ -440,7 +504,7 @@ def candidatos(e: dict) -> list[dict]:
     p1 = perf[v[abierta][1]]
     cert = next((r for r in p1["reqs"] if r.get("type") == "certificacion"), None)
     ess = [r for r in p1["reqs"] if r.get("essential") and r.get("type") != "certificacion"]
-    pref = {"banca-co": "1", "retail-mx": "2", "tecnologia-cl": "3", "control-co": "4", "control-pe": "5", "retail-ec": "6", "retail-pa": "7", "manufactura-pe": "8"}[e["carpeta"]]
+    pref = {"banca-co": "1", "retail-mx": "2", "tecnologia-cl": "3", "control-co": "4", "control-pe": "5", "retail-ec": "6", "retail-pa": "7", "manufactura-pe": "8", "salud-co": "9"}[e["carpeta"]]
     C = lambda n: f"CAN-{pref}{n:02d}"  # noqa: E731
     base_emp = {"empresa": "Comercial Andina Sintética", "desde": "2019-03", "hasta": "2022-08", "cert_desde": "2019-03-01", "cert_hasta": "2022-08-31"}
 
@@ -512,7 +576,7 @@ def una(e: dict) -> dict:
     base = f"{T.norm(e['id']).replace('_', '')}-{slug(e['nombre'])}"
     docs_rel, estado_rel = f"talento/{base}", f"estado-talento/{base}"
     docs = raiz / docs_rel
-    e["titulo_ej"] = {"banca-co": "Contador público", "retail-mx": "Licenciatura en administración", "retail-ec": "Licenciatura en administración de empresas", "retail-pa": "Licenciatura en administración de empresas", "manufactura-pe": "Técnico en mecatrónica industrial", "tecnologia-cl": "Ingeniería en informática",
+    e["titulo_ej"] = {"banca-co": "Contador público", "retail-mx": "Licenciatura en administración", "retail-ec": "Licenciatura en administración de empresas", "retail-pa": "Licenciatura en administración de empresas", "manufactura-pe": "Técnico en mecatrónica industrial", "salud-co": "Enfermería", "tecnologia-cl": "Ingeniería en informática",
                       "control-co": "Contador público", "control-pe": "Técnico en computación"}[e["carpeta"]]
     # La referencia: la política de selección y el estándar. Con O*NET, la política dice desde qué
     # importancia una destreza o un conocimiento es exigible: O*NET no marca ninguno como esencial, y el
