@@ -74,7 +74,7 @@ ENTIDADES = [
      "lengua": "es", "siembra": set(TODAS), "veces": 2},
     # Grupo F: industrias nuevas. Chile con la energía: una generadora y distribuidora, con su propio marco de apetito.
     {"carpeta": "energia-cl", "industria": "energia", "pais": "CL", "id": "96512378-4", "nombre": "Energía del Maule Sintética", "moneda": "CLP",
-     "lengua": "es", "textos": "es-energia", "siembra": set(TODAS), "veces": 2},
+     "lengua": "es", "textos": "es-energia", "siembra": set(TODAS) | {"plan_vencido"}, "veces": 2},
 ]
 
 # Lo que cambia entre el español y el portugués: los nombres de los archivos, las columnas y los valores.
@@ -322,6 +322,10 @@ def construir(e: dict) -> dict:
     for i in veces("exceso"):
         extra.append((f"L-1{i}", "R-01", R["exceso"][i], {2: 4, 3: 5}[i], {2: 4.6, 3: 5.9}[i], "2026-11-06", "2027-03-31", rs["R-01"][2]))
         esp("limit_breached_without_plan", f"limite:L-1{i}")
+    # Un exceso con su plan abierto y vencido (solo donde se siembra: la tabla de planes trae entonces su estado).
+    if "plan_vencido" in s:
+        extra.append(("L-51", "R-01", "Cartera vencida de grandes clientes", 8, 9.4, "2026-11-06", "2027-03-31", rs["R-01"][2]))
+        esp("breach_plan_overdue", "plan_vencido:L-51")
     for i in veces("dueno"):
         extra.append((f"L-2{i}", {2: "R-01", 3: "R-02"}[i], R["dueno"][i], {2: 25, 3: 10}[i], {2: 21, 3: 7}[i], "2026-11-05", "2027-03-31", ""))
         esp("limit_without_owner", f"dueno:L-2{i}")
@@ -370,7 +374,11 @@ def construir(e: dict) -> dict:
            ["L-07", 23, PERIODO, "2026-11-09", a["L-05"]]]
           + [[lid, expo, PERIODO, fecha_rep, rs[rie][2] if rie in rs else a["L-01"]] for lid, rie, _, _, expo, fecha_rep, _, _ in extra],
           docs / "10-exposicion" / t["exposicion"][0])
-    _xlsx([t["planes"][1], ["L-03", t["planes_txt"][0], t["planes_txt"][1], "2027-01-31"]], docs / "10-exposicion" / t["planes"][0])
+    planes = [t["planes"][1], ["L-03", t["planes_txt"][0], t["planes_txt"][1], "2027-01-31"]]
+    if "plan_vencido" in s:
+        planes = [planes[0] + ["Estado"], planes[1] + ["Abierto"],
+                  ["L-51", "Cobranza prejudicial de los diez mayores clientes", t["planes_txt"][1], "2026-10-20", "Abierto"]]
+    _xlsx(planes, docs / "10-exposicion" / t["planes"][0])
 
     # ------------------------------------------------------------ 20-indicadores
     # KRI-01 da 52, en su zona de alerta (40): la acción está en el acta, salvo donde se siembra la falta.

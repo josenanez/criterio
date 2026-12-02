@@ -34,6 +34,7 @@ here: they come from [`familia.json`](familia.json), [`carpetas.json`](carpetas.
 | Signal | Raised when |
 |---|---|
 | `limit_breached_without_plan` | An exposure exceeds its limit and has no action plan or approval of the breach |
+| `breach_plan_overdue` | An exposure is still in breach and the breach's action plan is past its date without closing |
 | `limit_without_owner` | A limit in the framework has no owner |
 | `limit_review_overdue` | A limit is past its review date |
 | `exposure_report_late` | An area reported its exposure after the deadline the framework sets |

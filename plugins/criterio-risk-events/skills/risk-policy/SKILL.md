@@ -14,6 +14,10 @@ description: "Los plazos del marco de apetito de la organización en la configur
 | Cada cuántos meses revisa la junta la declaración de apetito | `methodology.statement_review_months`, por ejemplo `12` | Severo |
 | Los días para registrar un evento de pérdida desde que se descubre | `methodology.registration_days`, por ejemplo `30` | Casandra |
 | La ventana, en meses, en que dos eventos del mismo tipo en el mismo proceso cuentan como repetidos | `methodology.repeat_window_months`, por ejemplo `12` | Casandra |
+| Cada cuántos meses se revisa un límite, cuando la tabla de límites trae la fecha de la última revisión y no la próxima | `methodology.limit_review_months`; si falta, `statement_review_months` | Severo |
+| Si el plazo de registro se cuenta en días hábiles | `methodology.registration_business_days: true`, con los feriados del país en `holidays` (`AAAA-MM-DD`) | Casandra |
+| La ventana en días entre un evento y el anterior, cuando la política la fija en días y no en meses | `methodology.repeat_window_days`, por ejemplo `30`; reemplaza a `repeat_window_months` | Casandra |
+| Si un evento repetido debe tener además la misma causa | `methodology.repeat_same_cause: true` | Casandra |
 | Cada límite, su sentido, su dueño y su fecha de revisión | la tabla de límites de `00-marco/` | Severo |
 | Los umbrales de alerta y de límite de cada indicador clave | la tabla de indicadores de `00-marco/` | Casandra |
 

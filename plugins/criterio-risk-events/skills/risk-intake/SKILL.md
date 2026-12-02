@@ -22,16 +22,18 @@ El motor reconoce las columnas por su nombre y por sus variantes más comunes, e
 
 | Tabla | Archivo, por lo que lleva su nombre | Columnas que necesita | Opcionales | En `columns` |
 |---|---|---|---|---|
-| La matriz de riesgos | `00-marco/matriz` | `riesgo` | `nombre`, `calificacion`, `proceso`, `dueno` | `matriz` |
-| Los límites del marco | `00-marco/limites` | `limite`, `valor_del_limite` | `riesgo`, `metrica`, `sentido`, `dueno`, `proxima_revision`, `unidad` | `limites` |
+| La matriz de riesgos | `00-marco/matriz` | `riesgo` | `nombre`, `calificacion` (la residual, si trae las dos), `proceso`, `dueno`, `limite_asociado`, `kri_asociado` | `matriz` |
+| Los límites del marco | `00-marco/limites` | `limite`, `valor_del_limite` | `riesgo`, `metrica`, `sentido` (o el operador `<=`, `>=`), `dueno`, `proxima_revision` o `fecha_ultima_revision`, `unidad` | `limites` |
 | Los indicadores clave | `00-marco/indicadores` | `indicador` | `nombre`, `riesgo`, `umbral_de_alerta`, `umbral_de_limite`, `sentido`, `dueno` | `indicadores` |
 | La exposición del periodo | `10-exposicion/exposicion` | `limite`, `exposicion` | `periodo`, `fecha_de_reporte`, `area` | `exposicion` |
-| Los planes de acción | `10-exposicion/planes` | `limite` | `plan`, `responsable`, `fecha_compromiso` | `planes` |
+| Los planes de acción | `10-exposicion/planes` | `limite` | `plan`, `responsable`, `fecha_compromiso`, `fecha_del_exceso`, `estado`, `aprobado_por` | `planes` |
 | Los valores de los indicadores | `20-indicadores/valores` | `indicador`, `valor` | `periodo` | `valores` |
 | Las acciones sobre los indicadores | `20-indicadores/acciones` | `indicador` | `accion`, `periodo`, `responsable` | `acciones` |
 | La base de eventos de pérdida | `30-eventos/eventos` | `evento` | `fecha_de_ocurrencia`, `fecha_de_descubrimiento`, `fecha_de_registro`, `proceso`, `tipo`, `causa`, `monto`, `riesgo` | `eventos` |
 
 El **sentido** de un límite es `máximo` —por omisión— o `mínimo`: un indicador de liquidez o de solvencia se excede por debajo. El de un indicador clave es `mayor` —por omisión, más es peor— o `menor`. Si hay varias exposiciones o varios archivos de valores, el motor toma el del periodo por su nombre (`exposicion_2026-10.xlsx`) o por su columna `periodo`.
+
+Si la herramienta exporta **un solo tablero de indicadores** —el umbral, el valor de cada periodo y la acción en el mismo archivo— y va en `20-indicadores/`, el motor lo usa para las tres tablas; un indicador repetido por periodo vale una vez, y una acción que dice «sin acción requerida» o vacía no cuenta como acción. Un plan de acción **cerrado** no cubre un exceso de un periodo posterior; uno **abierto** con su fecha vencida y el exceso todavía ahí es la señal `breach_plan_overdue`. Los títulos que la herramienta pone antes de la cabecera no estorban.
 
 Cuando una tabla llama una columna de otra forma, el motor dice cuál falta. **No adivines**: pregúntale a la persona cómo se llama y regístralo en `columns` de la configuración, por tabla.
 

@@ -265,6 +265,41 @@
   },
   {
    "incremento": 8,
+   "version": "1.5.0",
+   "estado": "liberada",
+   "industrias": [],
+   "paises": [
+    {
+     "codigo": "CO",
+     "nombre": {
+      "es": "Colombia",
+      "en": "Colombia"
+     }
+    }
+   ],
+   "es": {
+    "titulo": "La exportación de una herramienta GRC",
+    "entra": [
+     "La matriz de riesgos, los límites del marco, la exposición de dos cortes, los planes de acción, el tablero de indicadores clave y la base de eventos de una herramienta GRC, leídos sin preguntar desde los encabezados de una exportación real, con sus filas de título",
+     "Severo levanta el exceso cuyo plan de acción venció sin cerrarse (breach_plan_overdue), vence la revisión de un límite desde la fecha de la última y cuenta la cobertura que la matriz nombra",
+     "Casandra cuenta el plazo de registro en días hábiles con los feriados del país, y la repetición en días, en el mismo proceso, por la misma causa y la misma categoría de Basilea, como lo pide la política",
+     "Un solo tablero de indicadores sirve de umbrales, valores y acciones; «sin acción requerida» no cuenta como acción, y un umbral de alerta igual al límite no es una franja de alerta"
+    ],
+    "prueba": "Severo y Casandra sobre la exportación de una entidad financiera en Colombia: la posición en divisas excedida sin plan, el plan de las vulnerabilidades vencido, el límite sin revisar, el riesgo de los modelos de IA sin límite ni indicador, el indicador sin acción, los dos eventos registrados tarde y el fraude repetido por la misma causa; lo mismo que el analista escribió antes de correr; la prueba de José con exportaciones reales sintetizadas (2026-12-03)"
+   },
+   "en": {
+    "titulo": "A GRC tool's export",
+    "entra": [
+     "The risk register, the framework's limits, the exposure at two cut-offs, the action plans, the key risk indicator dashboard and the loss event base of a GRC tool, read without asking from the headers of a real export, with its title rows",
+     "Severo raises the breach whose action plan is past its date without closing (breach_plan_overdue), dates a limit's review from its last one and counts the coverage the register names",
+     "Casandra counts the registration deadline in business days with the country's holidays, and repetition in days, in the same process, for the same cause and the same Basel category, as the policy requires",
+     "A single indicator dashboard serves as thresholds, values and actions; «no action required» is not an action, and an alert threshold equal to the limit is not an alert band"
+    ],
+    "prueba": "Severo and Casandra on a financial entity's export in Colombia: the foreign currency position breached with no plan, the vulnerabilities plan overdue, the limit not reviewed, the AI models risk with no limit or indicator, the indicator with no action, the two events registered late and the fraud repeated for the same cause; the same the analyst wrote before running; José's test with synthesised real exports (2026-12-03)"
+   }
+  },
+  {
+   "incremento": 9,
    "version": null,
    "estado": "siguiente",
    "industrias": [],
@@ -295,7 +330,7 @@
     "titulo": "COSO y las exportaciones de los sistemas de riesgo",
     "entra": [
      "COSO ERM 2017 y el Capítulo XXXI de la Superintendencia Financiera, verificados en su texto",
-     "Las exportaciones de las herramientas de gestión de riesgos, cada una con su fuente verificada o con los encabezados de una exportación real"
+     "Las exportaciones de otras herramientas de gestión de riesgos, como Archer o SAP GRC, con los encabezados de una exportación real"
     ],
     "prueba": "Cada exportación procesada contra su clave"
    },
@@ -303,7 +338,7 @@
     "titulo": "COSO and the risk systems' exports",
     "entra": [
      "COSO ERM 2017 and the Financial Superintendency's Chapter XXXI, verified in their text",
-     "The exports of the risk management tools, each with its verified source or the headers of a real export"
+     "The exports of other risk management tools, such as Archer or SAP GRC, with the headers of a real export"
     ],
     "prueba": "Each export processed against its key"
    }

@@ -112,6 +112,10 @@
       "key": "declaracion:"
     },
     {
+      "signal": "breach_plan_overdue",
+      "key": "plan_vencido:L-51"
+    },
+    {
       "signal": "exposure_report_late",
       "key": "reporte:L-02"
     },

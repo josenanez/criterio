@@ -57,6 +57,12 @@ SUB = {"severo": "apetito", "casandra": "eventos"}
 NOMBRE = {"severo": "Severo", "casandra": "Casandra"}
 ALTOS = {"alto", "alta", "critico", "critica", "extremo", "extrema", "muy_alto", "muy_alta", "high", "critical", "very_high", "extreme"}
 MINIMO = {"minimo", "min", "minimum", "piso", "floor", "menor"}
+# El sentido escrito con un operador («>=»: la exposición no puede bajar de ahí) se pierde al normalizar.
+OPERADOR_MINIMO = (">=", "≥", ">", "=>")
+
+
+def _es_minimo(sentido) -> bool:
+    return norm(sentido) in MINIMO or str(sentido or "").strip() in OPERADOR_MINIMO
 # La norma de cada país sobre el apetito y la gestión integral de riesgos, en las entidades vigiladas
 # (fuentes.json de la familia): solo se cita la del país de la entidad.
 REGULADOR = {"CO": "F-10", "PE": "F-11", "BR": "F-12"}
@@ -113,39 +119,50 @@ def hallar(carpeta: Path, *patrones: str) -> list[Path]:
 
 ALIAS = {
     "matriz": {"riesgo": ["riesgo", "id_riesgo", "codigo", "id", "risk_id", "risk", "risco"],
-               "nombre": ["nombre", "descripcion", "nombre_del_riesgo", "name", "description", "nome"],
-               "calificacion": ["calificacion", "nivel", "riesgo_residual", "nivel_residual", "severidad", "rating", "residual_rating", "level", "classificacao", "nivel_de_risco"],
-               "proceso": ["proceso", "area", "process", "processo"],
-               "dueno": ["dueno", "responsable", "propietario", "owner", "responsavel"]},
+               "nombre": ["nombre", "descripcion", "nombre_del_riesgo", "descripcion_del_riesgo", "name", "description", "nome"],
+               "calificacion": ["calificacion_residual", "calificacion", "nivel", "riesgo_residual", "nivel_residual", "severidad", "rating", "residual_rating", "level", "classificacao", "nivel_de_risco"],
+               "proceso": ["proceso", "area", "proceso_unidad", "process", "processo"],
+               "dueno": ["dueno", "dueno_del_riesgo", "responsable", "propietario", "owner", "risk_owner", "responsavel"],
+               # La matriz que trae el límite y el indicador de cada riesgo (cuentan si existen en el marco).
+               "limite_asociado": ["limite_asociado", "limite_relacionado", "associated_limit", "linked_limit", "limite_associado"],
+               "kri_asociado": ["kri_asociado", "indicador_asociado", "associated_kri", "linked_kri", "kri_associado"]},
     "limites": {"limite": ["limite", "id_limite", "codigo", "id", "limit_id", "limit"],
                 "valor": ["valor_del_limite", "valor_limite", "nivel_del_limite", "maximo", "limit_value", "valor_do_limite", "valor", "value"],
-                "riesgo": ["riesgo", "id_riesgo", "risk_id", "risk", "risco"],
-                "metrica": ["metrica", "indicador", "medida", "metric"],
-                "sentido": ["sentido", "tipo", "tipo_de_limite", "direction", "type"],
+                "riesgo": ["riesgo", "id_riesgo", "riesgo_asociado", "riesgo_indicador_asociado", "risk_id", "risk", "risco"],
+                "metrica": ["metrica", "indicador", "medida", "nombre_del_limite", "nombre", "metric", "limit_name"],
+                "sentido": ["sentido", "tipo", "tipo_de_limite", "direccion", "direccion_limite", "operador", "direction", "operator", "type"],
                 "dueno": ["dueno", "responsable", "propietario", "owner", "responsavel"],
                 "revision": ["proxima_revision", "fecha_de_revision", "revision", "next_review", "review_date", "proxima_revisao", "data_de_revisao"],
-                "unidad": ["unidad", "unit", "unidade"]},
+                # La fecha de la última revisión, cuando el marco no trae la próxima: vence a los meses del marco.
+                "ultima_revision": ["fecha_ultima_revision", "fecha_de_ultima_revision", "ultima_revision", "last_review", "last_review_date",
+                                    "data_da_ultima_revisao", "ultima_revisao"],
+                "unidad": ["unidad", "unidad_de_medida", "unit", "unit_of_measure", "unidade"]},
     "indicadores": {"indicador": ["indicador", "id_indicador", "kri", "codigo", "id", "indicator"],
-                    "nombre": ["nombre", "descripcion", "name", "description", "nome"],
-                    "riesgo": ["riesgo", "id_riesgo", "risk_id", "risk", "risco"],
+                    "nombre": ["nombre", "descripcion", "nombre_kri", "nombre_del_indicador", "name", "description", "nome"],
+                    "riesgo": ["riesgo", "id_riesgo", "riesgo_asociado", "risk_id", "risk", "risco"],
                     "alerta": ["umbral_de_alerta", "umbral_alerta", "alerta", "amber", "warning_threshold", "limiar_de_alerta"],
                     "limite": ["umbral_de_limite", "umbral_limite", "limite", "red", "limit_threshold", "limiar_de_limite"],
                     "sentido": ["sentido", "direccion", "direction"],
                     "dueno": ["dueno", "responsable", "owner", "responsavel"]},
     "exposicion": {"limite": ["limite", "id_limite", "codigo", "limit_id", "limit"],
-                   "valor": ["exposicion", "valor", "valor_reportado", "exposure", "value", "exposicao"],
-                   "periodo": ["periodo", "corte", "mes", "period", "as_of"],
+                   "valor": ["exposicion", "valor", "valor_reportado", "valor_medido", "exposure", "value", "measured_value", "exposicao"],
+                   "periodo": ["periodo", "corte", "fecha_de_corte", "fecha_corte", "mes", "period", "as_of", "data_de_corte"],
                    "reporte": ["fecha_de_reporte", "fecha_reporte", "reportado_el", "reported_on", "report_date", "data_do_reporte", "data_de_reporte"],
-                   "area": ["area", "reporta", "unidad", "business_unit"]},
+                   "area": ["area", "reporta", "area_que_reporta", "unidad", "business_unit"]},
     "planes": {"limite": ["limite", "id_limite", "limit_id", "limit"],
-               "plan": ["plan", "plan_de_accion", "accion", "action_plan", "action", "plano_de_acao", "plano", "acao"],
+               "id": ["id_plan", "plan_id", "codigo_plan", "id_do_plano"],
+               "plan": ["plan", "plan_de_accion", "descripcion_del_plan_de_accion", "accion", "action_plan", "action", "plano_de_acao", "plano", "acao"],
                "responsable": ["responsable", "dueno", "owner", "responsavel"],
-               "fecha": ["fecha_compromiso", "fecha", "vence", "due_date", "data_compromisso", "prazo"]},
+               "fecha": ["fecha_compromiso", "fecha_comprometida", "fecha", "vence", "due_date", "data_compromisso", "prazo"],
+               # El exceso al que responde el plan, su estado y quién lo aprobó, si la tabla los trae.
+               "exceso": ["fecha_del_exceso", "fecha_exceso", "breach_date", "data_do_excesso"],
+               "estado": ["estado", "status", "situacion", "situacao"],
+               "aprobacion": ["aprobado_por", "aprobador", "aprobador_del_exceso_dispensa", "aprobacion", "approved_by", "aprovado_por"]},
     "valores": {"indicador": ["indicador", "id_indicador", "kri", "indicator"],
-                "valor": ["valor", "resultado", "value"],
+                "valor": ["valor", "valor_medido", "resultado", "value", "measured_value"],
                 "periodo": ["periodo", "mes", "corte", "period"]},
     "acciones": {"indicador": ["indicador", "id_indicador", "kri", "indicator"],
-                 "accion": ["accion", "plan", "action", "acao"],
+                 "accion": ["accion", "accion_registrada", "plan", "action", "acao", "acao_registrada"],
                  "periodo": ["periodo", "mes", "period"],
                  "responsable": ["responsable", "dueno", "owner", "responsavel"]},
     "eventos": {"evento": ["evento", "id_evento", "codigo", "id", "event_id", "event"],
@@ -153,10 +170,11 @@ ALIAS = {
                 "descubrimiento": ["fecha_de_descubrimiento", "fecha_descubrimiento", "descubrimiento", "discovery_date", "data_de_descoberta"],
                 "registro": ["fecha_de_registro", "fecha_registro", "registro", "registered_on", "registration_date", "data_de_registro"],
                 "proceso": ["proceso", "area", "process", "processo"],
-                "tipo": ["tipo", "tipo_de_evento", "clase", "categoria", "event_type", "type"],
-                "causa": ["causa", "causa_raiz", "cause", "root_cause"],
+                "tipo": ["tipo", "tipo_de_evento", "tipo_de_evento_basilea", "tipo_evento_basilea", "categoria_basilea", "clase", "categoria",
+                         "event_type", "basel_event_type", "type"],
+                "causa": ["causa", "causa_raiz", "categoria_causa", "cause", "root_cause"],
                 "monto": ["monto", "perdida", "monto_de_perdida", "perdida_bruta", "gross_loss", "amount", "loss", "valor_da_perda", "perda"],
-                "riesgo": ["riesgo", "id_riesgo", "riesgo_asociado", "risk_id", "risk", "risco"]},
+                "riesgo": ["riesgo", "id_riesgo", "riesgo_asociado", "id_riesgo_asociado", "risk_id", "risk", "risco"]},
 }
 REQ = {"matriz": ["riesgo"], "limites": ["limite", "valor"], "indicadores": ["indicador"], "exposicion": ["limite", "valor"],
        "planes": ["limite"], "valores": ["indicador", "valor"], "acciones": ["indicador"], "eventos": ["evento"]}
@@ -164,6 +182,9 @@ PATRONES = {"matriz": ("matriz", "risk_register", "mapa_de_riesgos"), "limites":
             "indicadores": ("indicadores", "kri", "key_risk_indicators"), "exposicion": ("exposicion", "exposure", "exposicao"),
             "planes": ("planes", "action_plans", "planos"), "valores": ("valores", "kri_values"), "acciones": ("acciones", "kri_actions", "acoes"),
             "eventos": ("eventos", "loss_events", "perdidas")}
+# El tablero de indicadores que trae en un solo archivo los umbrales, el valor de cada periodo y la acción:
+# si la carpeta no tiene la tabla propia, sirve el tablero.
+TABLERO = ("indicadores", "kri", "tablero", "key_risk_indicators")
 CARPETA = {"matriz": "00-marco", "limites": "00-marco", "indicadores": "00-marco", "exposicion": "10-exposicion", "planes": "10-exposicion",
            "valores": "20-indicadores", "acciones": "20-indicadores", "eventos": "30-eventos"}
 # Los documentos escritos que van a la ficha: la declaración y las políticas del marco, y las actas.
@@ -174,6 +195,8 @@ def tabla(cfg: dict, que: str, no_proc: list, periodo: str | None = None) -> Hoj
     """La tabla de `que`. Si hay varias, la del periodo —por su nombre— o la más reciente."""
     docs = cfg["_docs"]
     rutas = hallar(docs / CARPETA[que], *PATRONES[que])
+    if not rutas and que in ("valores", "acciones", "indicadores"):
+        rutas = hallar(docs / "20-indicadores", *TABLERO)
     if not rutas:
         return None
     if periodo:
@@ -200,8 +223,14 @@ def _del_periodo(x: dict, periodo: str) -> bool:
 
 DEFECTOS = {"report": {"language": "es"}, "methodology": {"report_days": 10, "statement_review_months": 12,
                                                            "registration_days": 30, "repeat_window_months": 12}}
+# Opcionales: limit_review_months (cada cuántos meses se revisa un límite, cuando la tabla trae la última
+# revisión; si falta, statement_review_months); registration_business_days (el plazo de registro en días
+# hábiles, con los feriados de `holidays`); repeat_window_days y repeat_same_cause (la ventana en días entre
+# un evento y el anterior, y si cuenta también la misma causa).
+SIN_ACCION = ("sin_accion", "ninguna", "ninguno", "no_aplica", "n_a", "na", "none", "no_action", "sem_acao", "nenhuma")
+CERRADO = ("cerrado", "cerrada", "closed", "completado", "completada", "cumplido", "cumplida", "finalizado", "finalizada", "concluido", "fechado")
 SEVERIDAD = {
-    "limit_breached_without_plan": 1, "kri_alert_without_action": 1, "risk_without_limit": 1,
+    "limit_breached_without_plan": 1, "breach_plan_overdue": 1, "kri_alert_without_action": 1, "risk_without_limit": 1,
     "appetite_statement_outdated": 2, "exposure_report_late": 2, "limit_without_owner": 2, "loss_event_repeated": 2,
     "loss_event_registered_late": 2, "loss_event_risk_unmapped": 2, "kri_not_reported": 2,
     "limit_review_overdue": 3, "loss_event_incomplete": 3,
@@ -213,6 +242,8 @@ PARAMETROS = {
     "casandra": (("registration_days", "los días que la política da para registrar un evento desde que se descubre"),
                  ("repeat_window_months", "la ventana, en meses, en que dos eventos del mismo tipo en el mismo proceso cuentan como repetidos")),
 }
+# Un parámetro que se cumple con otro: la ventana de repetición en días en lugar de meses.
+EQUIVALE = {"repeat_window_months": "repeat_window_days"}
 
 
 def metodologia(cfg: dict) -> dict:
@@ -241,6 +272,8 @@ def revisar_config(cfg: dict, rol: str) -> list[str]:
         p.append("period vacío: el periodo que se evalúa, AAAA-MM, el último cerrado")
     for k, que in PARAMETROS.get(rol, ()):
         v = numero(metodologia(cfg).get(k))
+        if (v is None or v < 0) and k in EQUIVALE:
+            v = numero(metodologia(cfg).get(EQUIVALE[k]))
         if v is None or v < 0:
             p.append(f"methodology.{k} vacío: {que}")
     return p
@@ -323,16 +356,24 @@ def severo(cfg: dict, periodo: str, hoy: dt.date) -> dict:
     problemas = _sin_ficha(docs, ESCRITOS, citadas, "es parte del marco o un acta del comité o de la junta; corre appetite-scan")
     if not decl.get("source"):
         problemas.append("la ficha no trae la declaración de apetito con la fecha de su última revisión por la junta y su cita")
+    fin = _fin(periodo)
     for x in aprob:
         if not (x.get("limit") and x.get("source")):
             problemas.append(f"una aprobación de la ficha no trae el límite o la cita: {json.dumps(x, ensure_ascii=False)[:160]}")
-    fin = _fin(periodo)
     plazo = fin + dt.timedelta(days=dias_reporte)
     exposiciones = {}
     for x in exp.filas if exp else []:
         if _del_periodo(x, periodo):
             exposiciones[norm(x["limite"])] = x
-    planes = {norm(x["limite"]): x for x in (pla.filas if pla else [])}
+    planes: dict[str, list] = {}
+    for x in pla.filas if pla else []:
+        exc = fecha(x.get("exceso"))
+        if exc and exc > fin:                     # un plan de un exceso posterior al periodo no lo cubre
+            continue
+        planes.setdefault(norm(x["limite"]), []).append(x)
+    meses_lim = numero(met.get("limit_review_months"))
+    if meses_lim is None:
+        meses_lim = meses_decl if meses_decl is not None else 12
     aprobados = {}
     for x in aprob:
         hasta = fecha(x.get("until"))
@@ -345,21 +386,39 @@ def severo(cfg: dict, periodo: str, hoy: dt.date) -> dict:
     for x in filas:
         lid, cita = x["limite"], lim.cita(x, docs)
         nom = f"{lid} · {x.get('metrica') or ''}".strip(" ·")
-        valor, minimo = numero(x.get("valor")), norm(x.get("sentido")) in MINIMO
+        valor, minimo = numero(x.get("valor")), _es_minimo(x.get("sentido"))
         e = exposiciones.get(norm(lid))
         v = numero(e.get("valor")) if e else None
         rep = fecha(e.get("reporte")) if e else None
         excedido = v is not None and valor is not None and (v < valor if minimo else v > valor)
-        cubierto = "plan" if norm(lid) in planes else ("aprobado" if norm(lid) in aprobados else None)
+        # El plan que cubre el exceso: uno abierto, o uno cerrado de un exceso de este mismo periodo. Un plan
+        # cerrado de un exceso anterior no cubre el de ahora.
+        ps = planes.get(norm(lid), [])
+        abiertos = [y for y in ps if not norm(y.get("estado")).startswith(CERRADO)]
+        cerrados = [y for y in ps if y not in abiertos and (not fecha(y.get("exceso")) or iso(fecha(y.get("exceso")))[:7] == periodo)]
+        plan = (abiertos or cerrados or [None])[-1]
+        cubierto = "plan" if plan else ("aprobado" if norm(lid) in aprobados else None)
+        vence_plan = fecha(plan.get("fecha")) if plan and plan in abiertos else None
         rev = fecha(x.get("revision"))
+        ultima = fecha(x.get("ultima_revision"))
+        if not rev and ultima:
+            rev = _meses_atras(ultima, -meses_lim)
         limites.append({"limite": lid, "metrica": x.get("metrica"), "riesgo": x.get("riesgo"), "valor": valor, "sentido": "mínimo" if minimo else "máximo",
                         "unidad": x.get("unidad"), "dueno": x.get("dueno"), "revision": iso(rev), "exposicion": v, "reporte": iso(rep),
-                        "area": e.get("area") if e else None, "excedido": excedido, "cubierto": cubierto})
+                        "area": e.get("area") if e else None, "excedido": excedido, "cubierto": cubierto, "ultima_revision": iso(ultima),
+                        "plan": ({"id": plan.get("id") or None, "vence": iso(fecha(plan.get("fecha"))), "estado": plan.get("estado") or None,
+                                  "aprobacion": plan.get("aprobacion") or None} if plan else None)})
         # 1 · La exposición contra su límite, y el exceso con su plan o su aprobación.
         if excedido and not cubierto:
             al.append(alerta("limit_breached_without_plan", f"{nom}: la exposición de {periodo} es {_num(v)} {x.get('unidad') or ''} y el límite "
                              f"{'mínimo' if minimo else 'máximo'} es {_num(valor)}; no hay plan de acción ni aprobación del exceso",
                              [cita, exp.cita(e, docs)], monto=abs(v - valor), responsable=x.get("dueno") or None, clave=f"limite:{lid}"))
+        if excedido and vence_plan and vence_plan < hoy:
+            pid = plan.get("id") or "el plan"
+            al.append(alerta("breach_plan_overdue", f"{nom}: la exposición de {periodo} sigue excedida ({_num(v)} frente a un límite {'mínimo' if minimo else 'máximo'} "
+                             f"de {_num(valor)}) y {pid} venció el {iso(vence_plan)} sin cerrarse", [cita, exp.cita(e, docs), pla.cita(plan, docs)],
+                             monto=abs(v - valor), responsable=plan.get("responsable") or x.get("dueno") or None, dias=(hoy - vence_plan).days,
+                             clave=f"plan_vencido:{lid}"))
         if e is None and exp is not None:
             no_proc.append({"archivo": rel(exp.ruta, docs), "motivo": f"{nom}: ningún área reportó su exposición de {periodo}"})
         # 2 · El reporte de la exposición contra el plazo del marco.
@@ -371,11 +430,21 @@ def severo(cfg: dict, periodo: str, hoy: dt.date) -> dict:
         if not x.get("dueno"):
             al.append(alerta("limit_without_owner", f"{nom}: el límite no tiene un dueño que responda por él", cita, clave=f"dueno:{lid}"))
         if rev and rev < hoy:
-            al.append(alerta("limit_review_overdue", f"{nom}: su revisión tocaba el {iso(rev)}", cita, responsable=x.get("dueno") or None,
+            al.append(alerta("limit_review_overdue", f"{nom}: su revisión tocaba el {iso(rev)}"
+                             + (f" (la última fue el {iso(ultima)}, y el marco la pide cada {int(meses_lim)} meses)" if ultima and not x.get("revision") else ""),
+                             cita, responsable=x.get("dueno") or None,
                              dias=(hoy - rev).days, clave=f"revision:{lid}"))
     # 4 · Cada riesgo alto o crítico de la matriz con su límite o su indicador.
     con_limite = {norm(x.get("riesgo")) for x in filas if x.get("riesgo")}
     con_indicador = {norm(x.get("riesgo")) for x in (kri.filas if kri else []) if x.get("riesgo")}
+    # La matriz que nombra el límite o el indicador de un riesgo: cuenta si ese límite o ese indicador existe.
+    ids_lim = {norm(x["limite"]) for x in filas}
+    ids_kri = {norm(x["indicador"]) for x in (kri.filas if kri else [])}
+    for x in mat.filas if mat else []:
+        if x.get("limite_asociado") and norm(x["limite_asociado"]) in ids_lim:
+            con_limite.add(norm(x["riesgo"]))
+        if x.get("kri_asociado") and norm(x["kri_asociado"]) in ids_kri:
+            con_indicador.add(norm(x["riesgo"]))
     cobertura = []
     if mat is None:
         no_proc.append({"archivo": "00-marco", "motivo": "no está la matriz de riesgos: sin ella no se sabe qué riesgo alto no tiene límite ni indicador"})
@@ -422,12 +491,36 @@ def _en_alerta(v: float, umbral: float | None, menor: bool) -> bool:
     return umbral is not None and (v <= umbral if menor else v >= umbral)
 
 
+def _zona(v: float, alerta_u: float | None, limite_u: float | None, menor: bool) -> str:
+    """Pasado el límite es la zona de límite; en la alerta o más allá, la de alerta. Con la alerta igual al
+    límite (un límite de cero, por ejemplo) no hay franja de alerta: el valor en el límite está dentro."""
+    if limite_u is not None and (v < limite_u if menor else v > limite_u):
+        return "límite"
+    if alerta_u is not None and alerta_u != limite_u and _en_alerta(v, alerta_u, menor):
+        return "alerta"
+    return "normal"
+
+
+def _habiles(desde: dt.date, hasta: dt.date, feriados: set) -> int:
+    """Los días hábiles después de `desde` hasta `hasta`, incluido."""
+    n, d = 0, desde
+    while d < hasta:
+        d += dt.timedelta(days=1)
+        if d.weekday() < 5 and d.isoformat() not in feriados:
+            n += 1
+    return n
+
+
 def casandra(cfg: dict, periodo: str, hoy: dt.date) -> dict:
     N._PAIS[0] = N.pais_de(cfg)
     docs = cfg["_docs"]
     met = metodologia(cfg)
     dias_registro = int(numero(met.get("registration_days")) or 0)
+    habiles = bool(met.get("registration_business_days"))
+    feriados = {str(f)[:10] for f in cfg.get("holidays") or []}
     ventana = numero(met.get("repeat_window_months")) or 0
+    ventana_dias = int(numero(met.get("repeat_window_days")) or 0)
+    misma_causa = bool(met.get("repeat_same_cause"))
     ficha = _ficha(cfg, "casandra", periodo)
     al: list[dict] = []
     no_proc: list[dict] = []
@@ -447,18 +540,25 @@ def casandra(cfg: dict, periodo: str, hoy: dt.date) -> dict:
     for x in val.filas if val else []:
         if _del_periodo(x, periodo) and numero(x.get("valor")) is not None:
             valores[norm(x["indicador"])] = x
-    con_accion = {norm(x["indicador"]) for x in (acc.filas if acc else []) if _del_periodo(x, periodo)}
+    # Una fila de acciones cuenta si dice una acción: «Sin acción requerida» o la celda vacía no lo es.
+    con_accion = {norm(x["indicador"]) for x in (acc.filas if acc else []) if _del_periodo(x, periodo)
+                  and ("accion" not in acc.mapa or (norm(x.get("accion")) and not norm(x.get("accion")).startswith(SIN_ACCION)))}
     con_accion |= {norm(x.get("indicator")) for x in acciones_ficha if x.get("indicator")}
     indicadores = []
+    # Un tablero repite cada indicador una vez por periodo: vale una vez, con los umbrales de su última fila.
+    unicos = {}
     for x in kri.filas if kri else []:
+        unicos[norm(x["indicador"])] = x
+    for x in unicos.values():
         k, nom = norm(x["indicador"]), f"{x['indicador']} · {x.get('nombre') or ''}".strip(" ·")
-        menor = norm(x.get("sentido")) in MINIMO
         alerta_u, limite_u = numero(x.get("alerta")), numero(x.get("limite"))
+        # Sin columna de sentido, lo dicen los umbrales: con la alerta por encima del límite, menor es peor.
+        menor = _es_minimo(x.get("sentido")) or (not x.get("sentido") and alerta_u is not None and limite_u is not None and alerta_u > limite_u)
         r = valores.get(k)
         v = numero(r.get("valor")) if r else None
         zona = None
         if v is not None:
-            zona = "límite" if _en_alerta(v, limite_u, menor) else ("alerta" if _en_alerta(v, alerta_u, menor) else "normal")
+            zona = _zona(v, alerta_u, limite_u, menor)
         indicadores.append({"indicador": x["indicador"], "nombre": x.get("nombre"), "riesgo": x.get("riesgo"), "alerta": alerta_u, "limite": limite_u,
                             "sentido": "menor es peor" if menor else "mayor es peor", "valor": v, "zona": zona, "accion": k in con_accion})
         if r is None:
@@ -478,13 +578,18 @@ def casandra(cfg: dict, periodo: str, hoy: dt.date) -> dict:
     if eve is not None and mat is None:
         no_proc.append({"archivo": "00-marco", "motivo": "no está la matriz de riesgos: sin ella no se sabe qué evento no corresponde a ningún riesgo"})
     eventos, grupos = [], {}
-    desde = _meses_atras(hoy, ventana)
+    desde = _meses_atras(hoy, ventana or 12)
     for x in eve.filas if eve else []:
         eid, cita = x["evento"], eve.cita(x, docs)
         ocu, des, reg = fecha(x.get("ocurrencia")), fecha(x.get("descubrimiento")), fecha(x.get("registro"))
         monto = numero(x.get("monto"))
         faltan = [n for n, v in (("causa", x.get("causa")), ("monto", monto), ("proceso", x.get("proceso"))) if v in (None, "")]
-        tarde = (reg - (des or ocu)).days - dias_registro if reg and (des or ocu) else None
+        base = des or ocu
+        if habiles and reg and base:
+            vence_reg = N.dia_habil(base, dias_registro, feriados)
+            tarde = _habiles(vence_reg, reg, feriados) if reg > vence_reg else 0
+        else:
+            tarde = (reg - base).days - dias_registro if reg and base else None
         eventos.append({"evento": eid, "tipo": x.get("tipo"), "proceso": x.get("proceso"), "ocurrencia": iso(ocu), "registro": iso(reg),
                         "monto": monto, "riesgo": x.get("riesgo"), "faltan": faltan, "dias_tarde": tarde if tarde and tarde > 0 else 0})
         if faltan:
@@ -492,30 +597,50 @@ def casandra(cfg: dict, periodo: str, hoy: dt.date) -> dict:
                              monto=monto, clave=f"incompleto:{eid}"))
         if tarde is not None and tarde > 0:
             al.append(alerta("loss_event_registered_late", f"{eid} · {x.get('tipo') or 'sin tipo'}: se descubrió el {iso(des or ocu)} y se registró el {iso(reg)}; "
-                             f"la política da {dias_registro} días", cita, monto=monto, dias=tarde, clave=f"tarde:{eid}"))
+                             f"la política da {dias_registro} días{' hábiles' if habiles else ''}"
+                             + (f", y vencía el {iso(N.dia_habil(base, dias_registro, feriados))}: {tarde} días hábiles tarde" if habiles else ""),
+                             cita, monto=monto, dias=tarde, clave=f"tarde:{eid}"))
         if mat is not None and (not x.get("riesgo") or norm(x.get("riesgo")) not in riesgos):
             al.append(alerta("loss_event_risk_unmapped", f"{eid} · {x.get('tipo') or 'sin tipo'}: "
                              + (f"el riesgo {x.get('riesgo')} no está en la matriz" if x.get("riesgo") else "no está asociado a ningún riesgo de la matriz"),
                              [cita, {"archivo": rel(mat.ruta, docs)}], monto=monto, clave=f"sin_riesgo:{eid}"))
-        if x.get("proceso") and x.get("tipo") and ocu and desde <= ocu <= hoy:
-            grupos.setdefault((norm(x["proceso"]), norm(x["tipo"])), []).append((ocu, x))
+        if x.get("proceso") and x.get("tipo") and ocu and desde <= ocu <= hoy and (x.get("causa") or not misma_causa):
+            g = (norm(x["proceso"]), norm(x["tipo"])) + ((norm(x["causa"]),) if misma_causa else ())
+            grupos.setdefault(g, []).append((ocu, x))
     repetidos = []
-    for (proc, tipo), xs in sorted(grupos.items()):
+    for g, xs in sorted(grupos.items()):
         if len(xs) < 2:
             continue
         xs.sort(key=lambda t: t[0])
-        ids = [x["evento"] for _, x in xs]
-        total = sum(numero(x.get("monto")) or 0 for _, x in xs)
-        repetidos.append({"proceso": xs[0][1]["proceso"], "tipo": xs[0][1]["tipo"], "eventos": ids, "monto": total})
-        al.append(alerta("loss_event_repeated", f"«{xs[0][1]['tipo']}» en {xs[0][1]['proceso']}: {len(xs)} eventos en los últimos {int(ventana)} meses "
-                         f"({', '.join(ids)}), del {iso(xs[0][0])} al {iso(xs[-1][0])}", [eve.cita(x, docs) for _, x in xs],
-                         monto=total, clave=f"repetido:{proc}:{tipo}"))
+        # Con la ventana en días, se repite el que ocurre a esos días o menos del anterior; las rachas se separan.
+        rachas = [xs]
+        if ventana_dias:
+            rachas, cur = [], [xs[0]]
+            for a, b in zip(xs, xs[1:]):
+                if (b[0] - a[0]).days <= ventana_dias:
+                    cur.append(b)
+                else:
+                    rachas.append(cur)
+                    cur = [b]
+            rachas.append(cur)
+        for ys in (r for r in rachas if len(r) >= 2):
+            ids = [x["evento"] for _, x in ys]
+            total = sum(numero(x.get("monto")) or 0 for _, x in ys)
+            primero = ys[0][1]
+            repetidos.append({"proceso": primero["proceso"], "tipo": primero["tipo"], "causa": primero.get("causa") if misma_causa else None,
+                              "eventos": ids, "monto": total})
+            cuando = (f"a {ventana_dias} días o menos uno del otro" if ventana_dias else f"en los últimos {int(ventana)} meses")
+            clave = f"repetido:{':'.join(g)}" + (f":{norm(ids[0])}" if len(rachas) > 1 else "")
+            al.append(alerta("loss_event_repeated", f"«{primero['tipo']}» en {primero['proceso']}"
+                             + (f", por la misma causa ({primero.get('causa')})" if misma_causa else "")
+                             + f": {len(ys)} eventos {cuando} ({', '.join(ids)}), del {iso(ys[0][0])} al {iso(ys[-1][0])}",
+                             [eve.cita(x, docs) for _, x in ys], monto=total, clave=clave))
     partes = {
         "events-scan": {"indicadores": len(indicadores), "en_alerta": sum(1 for x in indicadores if x["zona"] in ("alerta", "límite")),
                         "eventos": len(eventos), "acciones_ficha": len(acciones_ficha), "fuentes": ["F-01"]},
         "kri-check": {"indicadores": indicadores, "fuentes": ["F-01"]},
-        "event-check": {"eventos": eventos, "dias": dias_registro, "fuentes": ["F-01"]},
-        "pattern-check": {"repetidos": repetidos, "ventana": ventana,
+        "event-check": {"eventos": eventos, "dias": dias_registro, "habiles": habiles, "fuentes": ["F-01"]},
+        "pattern-check": {"repetidos": repetidos, "ventana": ventana, "ventana_dias": ventana_dias,
                           "sin_riesgo": [x["evento"] for x in eventos if mat is not None and (not x["riesgo"] or norm(x["riesgo"]) not in riesgos)],
                           "fuentes": ["F-01"]},
     }
@@ -526,7 +651,7 @@ def casandra(cfg: dict, periodo: str, hoy: dt.date) -> dict:
 # ================================================================ el reporte
 
 SENALES_DE = {
-    "limit-check": {"limit_breached_without_plan", "exposure_report_late"},
+    "limit-check": {"limit_breached_without_plan", "breach_plan_overdue", "exposure_report_late"},
     "framework-check": {"limit_without_owner", "limit_review_overdue", "appetite_statement_outdated"},
     "coverage-check": {"risk_without_limit"},
     "kri-check": {"kri_alert_without_action", "kri_not_reported"},
@@ -538,6 +663,15 @@ SENALES_DE = {
 def reporte(r: dict, comando: str, version: str) -> str:
     return marco_reporte(r, comando, version, agente=NOMBRE.get(r.get("agente"), r.get("agente")), senales=SENALES_DE.get(comando),
                          alcance=f"periodo {r['periodo']}", cuerpo=_cuerpo, familia="criterio-cro")
+
+
+def _cubre(x: dict) -> str:
+    """El plan o la aprobación de un límite, con lo que diga la tabla de planes: su vencimiento, su estado y quién lo aprobó."""
+    pl = x.get("plan")
+    if not pl:
+        return x.get("cubierto") or "—"
+    partes = [pl.get("id") or "plan"] + [f"vence {pl['vence']}" if pl.get("vence") else ""] + [pl.get("estado") or "", pl.get("aprobacion") or ""]
+    return " · ".join(p for p in partes if p)
 
 
 def _sn(b) -> str:
@@ -555,7 +689,7 @@ def _cuerpo(r: dict, comando: str, p: dict | None) -> list[str]:
         l += [f"**Plazo del marco para reportar:** {p['dias']} días después del cierre, hasta el {p['plazo']}.", "",
               "| Límite | Métrica | Límite | Exposición | Excedido | Plan o aprobación | Área | Reportó |", "|---|---|---|---|---|---|---|---|"]
         l += [f"| {x['limite']} | {x['metrica'] or '—'} | {x['sentido']} {_num(x['valor'])} {x['unidad'] or ''} | {_num(x['exposicion'])} | {_sn(x['excedido'])} | "
-              f"{x['cubierto'] or '—'} | {x['area'] or '—'} | {x['reporte'] or '—'} |" for x in p["limites"]]
+              f"{_cubre(x)} | {x['area'] or '—'} | {x['reporte'] or '—'} |" for x in p["limites"]]
         l += ["", "Qué se hace con un exceso lo deciden el comité y la junta: aquí se dice cuál no tiene plan ni aprobación.", ""]
     elif comando == "framework-check":
         d = p["declaracion"]
@@ -577,14 +711,15 @@ def _cuerpo(r: dict, comando: str, p: dict | None) -> list[str]:
               f"{_sn(x['accion'])} |" for x in p["indicadores"]]
         l += ["", "Los umbrales los fija el marco de apetito de la organización.", ""]
     elif comando == "event-check":
-        l += [f"**Plazo de la política para registrar un evento:** {p['dias']} días desde que se descubre.", "",
+        l += [f"**Plazo de la política para registrar un evento:** {p['dias']} días{' hábiles' if p.get('habiles') else ''} desde que se descubre.", "",
               "| Evento | Tipo | Proceso | Ocurrió | Se registró | Monto | Le falta | Días tarde |", "|---|---|---|---|---|---|---|---|"]
         l += [f"| {x['evento']} | {x['tipo'] or '—'} | {x['proceso'] or '—'} | {x['ocurrencia'] or '—'} | {x['registro'] or '—'} | {_num(x['monto'])} | "
               f"{', '.join(x['faltan']) or '—'} | {x['dias_tarde'] or '—'} |" for x in p["eventos"]]
         l.append("")
     elif comando == "pattern-check":
         if p["repetidos"]:
-            l += [f"| Proceso | Tipo de evento | Eventos en {int(p['ventana'])} meses | Monto |", "|---|---|---|---|"]
+            l += [f"| Proceso | Tipo de evento | Eventos {'a ' + str(p['ventana_dias']) + ' días o menos' if p.get('ventana_dias') else 'en ' + str(int(p['ventana'])) + ' meses'} | Monto |",
+                  "|---|---|---|---|"]
             l += [f"| {x['proceso']} | {x['tipo']} | {', '.join(x['eventos'])} | {_num(x['monto'])} |" for x in p["repetidos"]]
             l.append("")
         if p["sin_riesgo"]:
@@ -737,6 +872,71 @@ def selftest() -> int:
            ["## Lo que hay que atender", "## El resultado", "## Lo que no se pudo procesar", "## Las preguntas que hizo", "## Fuentes"])
         sin = dict(cfg, methodology={})
         ok("la configuración pide los plazos del marco", [sum("methodology." in x for x in revisar_config(sin, r)) for r in ("severo", "casandra")], [2, 2])
+
+    # Una exportación de herramienta GRC: títulos antes de la cabecera, la última revisión del límite en lugar
+    # de la próxima, planes con estado, un solo tablero de indicadores y el registro en días hábiles.
+    with tempfile.TemporaryDirectory() as tmp:
+        t = Path(tmp)
+        docs, est = t / "riesgos" / "e2", t / "estado" / "e2"
+        tit = [["ENTIDAD DE PRUEBA S.A."], ["Sistema de administración de riesgos"], []]
+        _x(docs / "00-marco" / "matriz_de_riesgos.xlsx", tit + [
+            ["ID Riesgo", "Descripción del Riesgo", "Proceso / Unidad", "Calificación Inherente", "Calificación Residual", "Dueño del Riesgo", "Límite Asociado", "KRI Asociado"],
+            ["RSK-01", "Cartera", "Crédito", "Crítico", "Alto", "OWN-01", "LIM-01", "KRI-01"],
+            ["RSK-02", "Modelos de IA", "Analítica", "Alto", "Alto", "OWN-02", "", ""],
+            ["RSK-03", "Reportes", "Cumplimiento", "Alto", "Bajo", "OWN-03", "", ""],
+            ["RSK-04", "Fraude", "Canales", "Crítico", "Alto", "OWN-04", "LIM-04", ""]])
+        _x(docs / "00-marco" / "limites_apetito.xlsx", tit + [
+            ["ID Límite", "Riesgo / Indicador Asociado", "Nombre del Límite", "Valor Límite", "Umbral de Alerta", "Unidad de Medida", "Dirección Límite", "Dueño",
+             "Fecha Última Revisión", "Estado"],
+            ["LIM-01", "RSK-01", "Cartera vencida", "4.5", "3.8", "%", "<=", "OWN-01", "2026-09-15", "Vigente"],
+            ["LIM-02", "RSK-01", "Liquidez", "1.25", "1.35", "x", ">=", "OWN-01", "2025-11-10", "Vigente"],
+            ["LIM-03", "RSK-01", "Posición en divisas", "4500", "3800", "COP", "<=", "OWN-01", "2026-10-10", "Vigente"]])
+        _x(docs / "10-exposicion" / "exposicion_contra_limites.xlsx", tit + [
+            ["ID Límite", "Valor Medido", "Fecha de Corte", "Área que Reporta", "Fecha de Reporte"],
+            ["LIM-01", "3.6", "2026-10-31", "Crédito", "2026-11-04"], ["LIM-02", "1.42", "2026-10-31", "Tesorería", "2026-11-03"],
+            ["LIM-03", "3950", "2026-10-31", "Tesorería", "2026-11-03"],
+            ["LIM-01", "4.72", "2026-11-30", "Crédito", "2026-12-01"], ["LIM-02", "1.20", "2026-11-30", "Tesorería", "2026-12-01"],
+            ["LIM-03", "4680", "2026-11-30", "Tesorería", "2026-12-01"]])
+        _x(docs / "10-exposicion" / "planes_accion_excesos.xlsx", tit + [
+            ["ID Plan", "ID Límite", "Fecha del Exceso", "Plan de Acción", "Responsable", "Fecha Comprometida", "Estado", "Aprobado Por"],
+            ["PA-01", "LIM-03", "2026-04-30", "Coberturas", "OWN-01", "2026-06-30", "Cerrado", "Comité"],
+            ["PA-02", "LIM-02", "2026-11-30", "Captaciones a plazo", "OWN-01", "2026-11-20", "Vencido / Abierto", "Comité"],
+            ["PA-03", "LIM-01", "2026-11-30", "Originación", "OWN-01", "2027-01-31", "Abierto", "CRO (pendiente ratificación)"]])
+        _x(docs / "20-indicadores" / "indicadores_clave_riesgo.xlsx", tit + [
+            ["ID Indicador", "Riesgo Asociado", "Periodo", "Valor Medido", "Umbral de Alerta", "Límite", "Estado Semáforo", "Acción Registrada"],
+            ["KRI-01", "RSK-01", "2026-11", "4.72", "3.8", "4.5", "Crítico", "Escalamiento al comité"],
+            ["KRI-02", "RSK-04", "2026-11", "4680", "3800", "4500", "Crítico", ""],
+            ["KRI-03", "RSK-01", "2026-11", "1.31", "1.35", "1.25", "Alerta", "Captaciones a plazo"],
+            ["KRI-04", "RSK-04", "2026-11", "0", "0", "0", "Normal", "Sin acción requerida"],
+            ["KRI-05", "RSK-04", "2026-11", "1", "1", "2", "Alerta", "Sin acción requerida"]])
+        _x(docs / "30-eventos" / "base_eventos_perdida.xlsx", tit + [
+            ["ID Evento", "Fecha Ocurrencia", "Fecha Descubrimiento", "Fecha Registro", "Proceso", "Causa", "Tipo de Evento (Basilea)", "Pérdida Bruta",
+             "ID Riesgo Asociado"],
+            ["EV-1", "2026-04-20", "2026-04-22", "2026-05-08", "Canales", "Clonación", "Fraude Externo", "112", "RSK-04"],
+            ["EV-2", "2026-10-04", "2026-10-05", "2026-10-08", "Canales", "Relleno de credenciales", "Fraude Externo", "135", "RSK-04"],
+            ["EV-3", "2026-10-20", "2026-10-21", "2026-10-23", "Canales", "Relleno de credenciales", "Fraude Externo", "118", "RSK-04"],
+            ["EV-4", "2026-11-17", "2026-11-18", "2026-11-20", "Canales", "Suplantación", "Fraude Externo", "92", "RSK-04"],
+            ["EV-5", "2026-04-23", "2026-04-23", "2026-04-30", "Sucursales", "Clonación", "Fraude Externo", "10", "RSK-04"]])
+        (docs / "00-marco" / "declaracion.pdf").write_text("doc", encoding="utf-8")
+        escribir_json(est / "apetito" / "2026-11" / "ficha.json", {
+            "statement": {"name": "Declaración", "board_review": "2026-03-26", "source": "00-marco/declaracion.pdf, p. 1"}})
+        escribir_json(est / "eventos" / "2026-11" / "ficha.json", {"reviewed": []})
+        cfg = {"entity": {"id": "900000001", "name": "Prueba", "country": "CO"}, "period": "2026-11", "_docs": docs, "_estado": est,
+               "holidays": ["2026-05-01"],
+               "methodology": {"report_days": 10, "statement_review_months": 12, "registration_days": 5, "registration_business_days": True,
+                               "repeat_window_days": 30, "repeat_same_cause": True}}
+        ok("exportación GRC: la configuración pasa con la ventana en días", revisar_config(cfg, "casandra"), [])
+        r = severo(cfg, "2026-11", dt.date(2026, 12, 3))
+        ok("exportación GRC: Severo con planes, revisión por la última fecha y la matriz que nombra su límite",
+           sorted((a["signal"], a["key"]) for a in r["alertas"]),
+           [("breach_plan_overdue", "plan_vencido:LIM-02"), ("limit_breached_without_plan", "limite:LIM-03"),
+            ("limit_review_overdue", "revision:LIM-02"), ("risk_without_limit", "riesgo:RSK-02")])
+        r = casandra(cfg, "2026-11", dt.date(2026, 12, 3))
+        ok("exportación GRC: Casandra con el tablero, los días hábiles y la repetición por causa en 30 días",
+           sorted((a["signal"], a["key"]) for a in r["alertas"]),
+           [("kri_alert_without_action", "alerta:KRI-02"), ("kri_alert_without_action", "alerta:KRI-05"),
+            ("loss_event_registered_late", "tarde:EV-1"), ("loss_event_repeated", "repetido:canales:fraude_externo:relleno_de_credenciales")])
+        ok("exportación GRC: los días hábiles tarde, sin el feriado", [a["age_days"] for a in r["alertas"] if a["signal"] == "loss_event_registered_late"], [6])
     print(f"\n{'Todo bien' if not fallas else str(len(fallas)) + ' fallas'}.")
     return 1 if fallas else 0
 

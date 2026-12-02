@@ -34,6 +34,7 @@ salen de [`familia.json`](familia.json), [`carpetas.json`](carpetas.json) y [`fu
 | Señal | Se levanta cuando |
 |---|---|
 | `limit_breached_without_plan` | Una exposición supera su límite y no tiene plan de acción ni aprobación del exceso |
+| `breach_plan_overdue` | Una exposición sigue excedida y el plan de acción del exceso venció sin cerrarse |
 | `limit_without_owner` | Un límite del marco no tiene dueño |
 | `limit_review_overdue` | Un límite pasó su fecha de revisión |
 | `exposure_report_late` | Un área reportó su exposición después del plazo que fija el marco |
