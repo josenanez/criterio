@@ -1,0 +1,15 @@
+{
+  "nota": "El guion de la versión narrada del video de la CTO en español: lo que dice la voz en cada escena, en orden. Las cifras son las de la transcripción del video grabado con los datos de la versión 5.1.0. Lo procesa narrar.py.",
+  "escenas": [
+    "Datos de prueba. La migración del servidor de archivos se implementó sin aprobación. Fausto lo detectó antes de la decisión.",
+    "Criterio CTO, para el Chief Technology Officer, trabaja en cuatro áreas. Los cambios: cada cambio en producción con su aprobación y su revisión, desde ServiceNow o Jira, exportados en Excel o CSV. El servicio: cada incidente mayor con su causa, y cada servicio contra su nivel, con la norma ISO 20000. Los activos: cada activo con su dueño, su soporte y su licencia, con la norma ISO 19770. Los proveedores y la nube: cada proveedor contra su nivel, y la nube contra su presupuesto, desde los contratos en PDF y las facturas en Excel o CSV.",
+    "Dónde se probó: en 7 países, Colombia, Ecuador, Perú, Chile, México, Brasil y Panamá, con 10 entidades de prueba de la banca, el retail, la tecnología y las telecomunicaciones, y 2 entidades de control.",
+    "Dos agentes y un portal. Fausto procesa los cambios y el servicio. Domingo, los activos y los proveedores. Y Rostrum es el portal.",
+    "Lo que hoy hace tu equipo, a mano: cruzar cada cambio y cada despliegue con su aprobación en las actas; seguir la causa de cada incidente mayor; revisar el dueño y el soporte de cada activo; y cuadrar las licencias compradas con las que están en uso. ¿Cuánto le cuesta? Calcúlalo con tus números en la página de la familia.",
+    "La evidencia. 98,2 por ciento detectado como mínimo, con 95 por ciento de confianza, en 216 casos probados: 72 de los cambios, 18 de los incidentes, 18 del servicio, 36 de los activos, 36 de las licencias, y 36 de los proveedores y la nube. 2 de 2 entidades de control, sin una sola alarma falsa. Y 1 defecto encontrado en 5 rondas, corregido y verificado.",
+    "Lo que encontró Fausto, en el banco de Colombia, en octubre, con 18 señales abiertas: la migración del servidor de archivos implementada sin aprobación; un reinicio de emergencia sin revisión; la actualización de nómina revertida sin revisión; un despliegue sin cambio; un incidente mayor sin su problema; y los pagos en línea por debajo de su nivel.",
+    "Lo que encontró Domingo, en el mismo banco: el servidor de integración sin dueño; el de la base de datos de clientes, sin soporte ni excepción; 46 licencias de diseño gráfico en uso, con 40 compradas; 190 de videoconferencia sin uso; un proveedor de nube por debajo de su nivel, sin el crédito; y la cuenta de analítica por encima de su presupuesto.",
+    "Rostrum publica el estado de los cambios, del servicio y de los activos para la dirección. No recalcula nada.",
+    "Código abierto, con licencia Apache 2.0. Se instala en Claude Code en tres pasos: agregar el marketplace, instalar la familia, y configurarla aceptando los términos. Los tres comandos están escritos en la descripción del video. La familia y su evidencia, en josenanez punto com, barra agents."
+  ]
+}

@@ -30,6 +30,10 @@ const FUNDIDO = 0.35;
 // Monta el video: las escenas en orden, cada una con su duración, fundidas, con la marca del pie y la
 // barra de avance.
 export function montar(escenas, marca) {
+  // La versión narrada (narrar.py): cada escena dura al menos lo que dice su voz (?duras=6.2,11,…).
+  // Lo que se anima en la escena no cambia; la escena se queda quieta hasta que la voz termina.
+  const duras = (new URLSearchParams(location.search).get('duras') || '').split(',').map(Number);
+  escenas = escenas.map((e, i) => (duras[i] > e.dura ? { ...e, dura: duras[i] } : e));
   const inicios = escenas.reduce((a, e) => [...a, a[a.length - 1] + e.dura], [0]);
   const total = inicios[inicios.length - 1];
   function Video() {

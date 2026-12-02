@@ -217,6 +217,13 @@ function gif(toma, { carpeta, tiempos }) {
   return salida;
 }
 
+// La versión narrada de un video (narrar.py): narracion/audio/<video>/duras.json dice cuánto dura, como
+// mínimo, cada escena para que su voz quepa. Sin ese archivo, el video sale como siempre.
+function narrada(nombre, idioma) {
+  const f = path.join(AQUI, 'narracion', 'audio', `${nombre}-${idioma}`, 'duras.json');
+  return fs.existsSync(f) ? { dir: path.dirname(f), query: `&duras=${JSON.parse(fs.readFileSync(f, 'utf8')).duras.join(',')}` } : null;
+}
+
 // El video de YouTube, y la hoja animada, se dibujan cuadro por cuadro: la página pone cada animación en el segundo exacto
 // (window.__ir) y se toma la foto. Sale parejo aunque la máquina sea lenta.
 async function youtube(navegador, url, toma) {
@@ -225,9 +232,12 @@ async function youtube(navegador, url, toma) {
   fs.rmSync(carpeta, { recursive: true, force: true });
   fs.mkdirSync(carpeta, { recursive: true });
   const pagina = await navegador.newPage({ viewport: { width: toma.ancho, height: toma.alto } });
-  await pagina.goto(`${url}${toma.pagina}?l=${toma.idioma}&f=${toma.familia}${toma.equipos ? `&e=${toma.equipos}` : ''}${toma.query ?? ''}`, { waitUntil: 'networkidle' });
+  const narr = narrada(nombre, toma.idioma);
+  await pagina.goto(`${url}${toma.pagina}?l=${toma.idioma}&f=${toma.familia}${toma.equipos ? `&e=${toma.equipos}` : ''}${toma.query ?? ''}${narr?.query ?? ''}`, { waitUntil: 'networkidle' });
   await pagina.evaluate(() => document.fonts.ready);
   const total = await pagina.evaluate(() => window.__duracion);
+  // Dónde empieza cada escena: narrar.py pone ahí la voz de cada una.
+  if (narr) fs.writeFileSync(path.join(narr.dir, 'inicios.json'), JSON.stringify({ inicios: await pagina.evaluate(() => window.__inicios) }));
   const n = Math.round(total * CUADROS);
   for (let i = 0; i < n; i++) {
     await pagina.evaluate((s) => window.__ir(s), i / CUADROS);
@@ -249,7 +259,8 @@ async function youtube(navegador, url, toma) {
 async function transcribir(navegador, url, toma) {
   const nombre = toma.nombre ?? (toma.familia === 'criterio' ? 'criterio-youtube' : `criterio-${toma.familia}-youtube`);
   const pagina = await navegador.newPage({ viewport: { width: toma.ancho, height: toma.alto } });
-  await pagina.goto(`${url}${toma.pagina}?l=${toma.idioma}&f=${toma.familia}${toma.equipos ? `&e=${toma.equipos}` : ''}${toma.query ?? ''}`, { waitUntil: 'networkidle' });
+  // La transcripción de la versión narrada lleva los tiempos de esa versión.
+  await pagina.goto(`${url}${toma.pagina}?l=${toma.idioma}&f=${toma.familia}${toma.equipos ? `&e=${toma.equipos}` : ''}${toma.query ?? ''}${narrada(nombre, toma.idioma)?.query ?? ''}`, { waitUntil: 'networkidle' });
   await pagina.evaluate(() => document.fonts.ready);
   const total = await pagina.evaluate(() => window.__duracion);
   const bloques = [];          // { s, texto }, en orden de aparición
