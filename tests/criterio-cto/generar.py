@@ -76,6 +76,13 @@ ENTIDADES = [
     # Grupo F: industrias nuevas. México con las telecomunicaciones.
     {"carpeta": "telecomunicaciones-mx", "industria": "telecomunicaciones", "pais": "MX", "id": "TPS150310AB7", "nombre": "Telecomunicaciones del Pacífico Sintéticas",
      "moneda": "MXN", "siembra": set(TODAS), "veces": 2, "escala": 5_000},
+    # Balanza de industrias: el sector público y la logística en Colombia, los servicios en Panamá.
+    {"carpeta": "publica-co", "industria": "publica", "pais": "CO", "id": "899999561", "nombre": "Agencia Distrital de Trámites Sintética",
+     "moneda": "COP", "siembra": set(TODAS), "veces": 2, "escala": 1_000_000},
+    {"carpeta": "servicios-pa", "industria": "servicios", "pais": "PA", "id": "155734567-2-2021", "nombre": "Servicios Profesionales del Canal Sintéticos",
+     "moneda": "USD", "siembra": set(TODAS), "veces": 2, "escala": 500},
+    {"carpeta": "logistica-co", "industria": "logistica", "pais": "CO", "id": "901444777", "nombre": "Transportes y Bodegas del Magdalena Sintéticos",
+     "moneda": "COP", "siembra": set(TODAS), "veces": 2, "escala": 1_000_000},
 ]
 
 # Las repeticiones de cada defecto: la primera vez (1), la segunda (2) y la tercera (3), cada una en su fila.
@@ -214,7 +221,8 @@ def construir(e: dict) -> dict:
          f"El gasto de cada cuenta de la nube no supera su presupuesto en más del {METODO['cloud_tolerance_pct']} %.\n",
          docs / "00-politica" / "politica_de_cambios_y_niveles_de_servicio.pdf")
     cat = [["Servicio", "Nombre", "Disponibilidad acordada", "Dueño"],
-           ["S-01", {"banca": "Banca en línea", "telecomunicaciones": "Portal de autogestión"}.get(e["industria"], "Tienda en línea"), 99.9,
+           ["S-01", {"banca": "Banca en línea", "telecomunicaciones": "Portal de autogestión", "publica": "Trámites en línea",
+                     "servicios": "Portal de clientes", "logistica": "Rastreo de envíos"}.get(e["industria"], "Tienda en línea"), 99.9,
             "Canales digitales"],
            ["S-02", "Pagos", 99.5, "Operaciones"], ["S-03", "Correo", 99.0, "Infraestructura"]]
     cat += [[SERVICIOS[i][0], SERVICIOS[i][1], SERVICIOS[i][2], "Canales digitales"] for i in veces("nivel")]

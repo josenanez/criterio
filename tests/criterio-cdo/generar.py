@@ -72,6 +72,9 @@ ENTIDADES = [
     # facturación a las aseguradoras y sus glosas —el vocabulario de la salud (VOCABULARIO)—, con lo mismo sembrado.
     {"carpeta": "salud-pa", "industria": "salud", "pais": "PA", "id": "155712345-2-2020", "nombre": "Hospital del Istmo Sintético", "moneda": "USD",
      "siembra": set(TODAS), "veces": 2, "vocabulario": "salud"},
+    # Panamá con el sector público: una autoridad de trámites, con sus ciudadanos, sus trámites y sus tasas.
+    {"carpeta": "publica-pa", "industria": "publica", "pais": "PA", "id": "155799876-2-2022", "nombre": "Autoridad de Trámites del Istmo Sintética", "moneda": "USD",
+     "siembra": set(TODAS), "veces": 2, "vocabulario": "publica"},
 ]
 
 # El vocabulario de una industria: lo que en la banca es un cliente, un movimiento o una cartera vencida, en la
@@ -95,6 +98,25 @@ VOCABULARIO = {
         ("Riesgo", "Calidad"), ("CRM", "Agenda"), ("Core", "Historia clínica"),
     ],
 }
+VOCABULARIO["publica"] = [
+    ("Saldo de los créditos con más de 30 días de mora", "Tasas liquidadas y no pagadas con más de 30 días"),
+    ("Clientes con al menos una transacción en los últimos 90 días", "Ciudadanos con al menos un trámite en los últimos 90 días"),
+    ("Ventas menos devoluciones y descuentos", "Tasas y derechos recaudados menos devoluciones"),
+    ("Utilidad operacional sobre ingresos", "Ingresos menos gastos de funcionamiento"),
+    ("Cartera vencida", "Tasas por cobrar vencidas"), ("Clientes activos", "Ciudadanos atendidos"), ("Ventas netas", "Ingresos por tasas y derechos"),
+    ("Margen operacional", "Superávit operacional"), ("Gastos operacionales", "Gastos de funcionamiento"),
+    ("Costo de adquisición", "Costo por trámite"), ("Tasa de retención", "Tasa de trámites en línea"), ("Depósitos", "Recaudo"),
+    ("Colocaciones", "Transferencias recibidas"), ("Índice de rotación", "Índice de rotación de personal"),
+    ("Participación de mercado", "Cobertura de servicios"),
+    ("Campañas de mercadeo", "Campañas de información ciudadana"), ("Movimientos", "Trámites"),
+    ("Cliente.documento", "Ciudadano.cédula"), ("Movimiento.valor", "Trámite.valor_tasa"), ("Crédito.fecha_desembolso", "Trámite.fecha_resolución"),
+    ("Cliente.correo", "Ciudadano.correo"), ("Movimiento.fecha", "Trámite.fecha"), ("Cuenta.saldo", "Recaudo.saldo"),
+    ("Crédito.tasa", "Tasa.tarifa"), ("Cliente.ingresos", "Ciudadano.dirección"), ("Garantía.valor", "Expediente.folios"),
+    ("Crédito.calificación", "Trámite.estado"),
+    ("Gerencia comercial", "Dirección de atención ciudadana"), ("Gerencia de operaciones", "Dirección de trámites"),
+    ("Clientes", "Ciudadanos"), ("Comercial", "Atención ciudadana"), ("Operaciones", "Trámites"), ("Crédito", "Recaudo"),
+    ("Riesgo", "Control interno"), ("CRM", "Ventanilla única"), ("Core", "Sistema de trámites"),
+]
 SUST: list[tuple[str, str]] = []
 
 

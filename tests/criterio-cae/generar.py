@@ -85,6 +85,13 @@ ENTIDADES = [
      "siembra": {"riesgo", "unidad", "evaluacion", "area:fraude", "area:cumplimiento", "cambio", "atraso", "horas", "tematico", "externa",
                  "programa", "elementos", "papel", "paso", "revision", "informe", "prioridad", "objetividad",
                  "sin_plan", "vencido", "reprogramado", "cierre", "repetido", "aceptado", "externo"}},
+    # Balanza de industrias: Colombia con el sector público. Un instituto que gira subsidios, con su control interno
+    # y la Contraloría en lugar del revisor fiscal.
+    {"carpeta": "publica-co", "industria": "publica", "pais": "CO", "id": "899999432", "nombre": "Instituto Departamental de Fomento Sintético", "moneda": "COP",
+     "textos": "publica",
+     "siembra": {"riesgo", "unidad", "evaluacion", "area:fraude", "area:cumplimiento", "cambio", "atraso", "horas", "tematico", "externa",
+                 "programa", "elementos", "papel", "paso", "revision", "informe", "prioridad", "objetividad",
+                 "sin_plan", "vencido", "reprogramado", "cierre", "repetido", "aceptado", "externo"}},
 ]
 
 METODOLOGIA = """# Metodología de auditoría interna · {nombre}
@@ -155,6 +162,46 @@ INDUSTRIA = {
         ("Crédito", "Inventarios"),
     ],
 }
+# El sector público: un instituto que gira subsidios. Lo que en el banco es un crédito y su garantía, aquí es un
+# subsidio y la verificación de los requisitos del beneficiario; el revisor fiscal es la Contraloría.
+INDUSTRIA["publica"] = [
+    ("12 de 60 créditos desembolsados sin garantía constituida", "12 de 60 subsidios girados sin la verificación de requisitos del beneficiario"),
+    ("Créditos desembolsados sin garantía constituida", "Subsidios girados sin la verificación de requisitos"),
+    ("Procedimiento de desembolso con la constancia de la garantía como requisito.", "Procedimiento de giro con la verificación de requisitos como condición."),
+    ("Procedimiento de desembolso actualizado", "Procedimiento de giro de subsidios actualizado"),
+    ("El desembolso no espera la constancia de la garantía", "El giro no espera la verificación de requisitos"),
+    ("Bloquear el desembolso sin constancia", "Bloquear el giro sin verificación"),
+    ("La gerencia no entregó el registro de avalúos a tiempo", "La dirección no entregó el registro de bienes a tiempo"),
+    ("El sistema no avisa el vencimiento del avalúo", "El sistema no avisa los bienes sin inventario físico"),
+    ("Avalúos con más de tres años sin actualizar", "Bienes con más de tres años sin inventario físico"),
+    ("Garantías con valor desactualizado", "Bienes con valor desactualizado"),
+    ("Pérdida esperada sin cobertura", "Pérdida de bienes sin registrar"),
+    ("Actualizar los avalúos", "Hacer el inventario físico de los bienes"),
+    ("Política de crédito, numeral 4.2", "Reglamento de subsidios, numeral 4.2"),
+    ("Manual de garantías, numeral 2", "Manual de bienes, numeral 2"),
+    ("Gerencia de garantías", "Dirección de bienes y servicios"),
+    ("Gerencia de crédito", "Dirección de subsidios"),
+    ("Pérdida por riesgo de crédito", "Giro de subsidios a beneficiarios que no cumplen"),
+    ("Ataque a los canales digitales", "Ataque a los trámites en línea"),
+    ("Ciberseguridad de canales", "Ciberseguridad de los trámites en línea"),
+    ("Pérdida de información de clientes", "Pérdida de información de los ciudadanos"),
+    ("Cumplimiento; SARLAFT", "Cumplimiento; transparencia"),
+    ("Prevención de lavado", "Transparencia y acceso a la información"),
+    ("Lavado de activos", "Incumplimiento de la ley de transparencia"),
+    ("Revisar las provisiones", "Revisar las reservas presupuestales"),
+    ("Revisar los castigos", "Revisar las bajas de bienes"),
+    ("No hubo castigos en el periodo", "No hubo bajas de bienes en el periodo"),
+    ("Crédito comercial", "Subsidios"),
+    ("credito-comercial", "subsidios"),
+    ("Canales físicos", "Puntos de atención al ciudadano"),
+    ("informe_revisor_fiscal", "informe_contraloria"),
+    ("Informe del revisor fiscal", "Informe de la Contraloría"),
+    ("Revisor fiscal", "Contraloría"),
+    ("Garantías", "Bienes"),
+    ("Crédito", "Subsidios"),
+    ("comité de auditoría", "comité institucional de coordinación de control interno"),
+    ("Comité de auditoría", "Comité institucional de coordinación de control interno"),
+]
 SUST: list[tuple[str, str]] = []
 
 

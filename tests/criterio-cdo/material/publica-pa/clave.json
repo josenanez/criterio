@@ -1,0 +1,312 @@
+{
+  "entidad": "Autoridad de Trámites del Istmo Sintética",
+  "industria": "publica",
+  "pais": "PA",
+  "hoy": "2026-11-25",
+  "periodo": "2026-11",
+  "siembra": true,
+  "config": {
+    "custodia": {
+      "version": "0.1",
+      "role": "gobierno",
+      "entity": {
+        "id": "155799876-2-2022",
+        "name": "Autoridad de Trámites del Istmo Sintética",
+        "country": "PA",
+        "currency": "USD"
+      },
+      "paths": {
+        "documents": "datos/155799876-2-2022-autoridad-de-tramites-del-istmo-sintetica",
+        "state": "estado-datos/155799876-2-2022-autoridad-de-tramites-del-istmo-sintetica"
+      },
+      "period": "2026-11",
+      "publish_rostrum": true,
+      "methodology": {
+        "tolerance_pct": 0.5
+      },
+      "columns": {},
+      "report": {
+        "language": "es"
+      },
+      "execution": {
+        "workers": 1
+      }
+    },
+    "ariadna": {
+      "version": "0.1",
+      "role": "calidad",
+      "entity": {
+        "id": "155799876-2-2022",
+        "name": "Autoridad de Trámites del Istmo Sintética",
+        "country": "PA",
+        "currency": "USD"
+      },
+      "paths": {
+        "documents": "datos/155799876-2-2022-autoridad-de-tramites-del-istmo-sintetica",
+        "state": "estado-datos/155799876-2-2022-autoridad-de-tramites-del-istmo-sintetica"
+      },
+      "period": "2026-11",
+      "publish_rostrum": true,
+      "methodology": {
+        "tolerance_pct": 0.5
+      },
+      "columns": {},
+      "report": {
+        "language": "es"
+      },
+      "execution": {
+        "workers": 1
+      }
+    }
+  },
+  "extraccion": {
+    "gobierno": {
+      "policies": [
+        {
+          "name": "Política de datos",
+          "approved": "2024-06-30",
+          "next_review": "2025-06-30",
+          "source": "00-referencia/politica_de_datos.pdf"
+        },
+        {
+          "name": "Política de conservación",
+          "approved": "2025-09-01",
+          "next_review": "2026-03-01",
+          "source": "00-referencia/politica_de_conservacion.pdf"
+        }
+      ],
+      "retention": [
+        {
+          "type": "Ciudadanos",
+          "months": 120,
+          "source": "00-referencia/politica_de_conservacion.pdf"
+        },
+        {
+          "type": "Transaccional",
+          "months": 120,
+          "source": "00-referencia/politica_de_conservacion.pdf"
+        },
+        {
+          "type": "Candidatos",
+          "months": 24,
+          "source": "00-referencia/politica_de_conservacion.pdf"
+        },
+        {
+          "type": "Proveedores",
+          "months": 60,
+          "source": "00-referencia/politica_de_conservacion.pdf"
+        }
+      ],
+      "report_terms": [
+        {
+          "term": "Tasas por cobrar vencidas",
+          "source": "20-informes/informe_junta_2026-10.pdf"
+        },
+        {
+          "term": "Ciudadanos atendidos",
+          "source": "20-informes/informe_junta_2026-10.pdf"
+        },
+        {
+          "term": "Ingresos por tasas y derechos",
+          "source": "20-informes/informe_junta_2026-10.pdf"
+        },
+        {
+          "term": "Superávit operacional",
+          "source": "20-informes/informe_junta_2026-10.pdf"
+        },
+        {
+          "term": "Recaudo",
+          "source": "20-informes/informe_junta_2026-10.pdf"
+        },
+        {
+          "term": "Transferencias recibidas",
+          "source": "20-informes/informe_junta_2026-10.pdf"
+        },
+        {
+          "term": "Costo por trámite",
+          "source": "20-informes/informe_junta_2026-10.pdf"
+        },
+        {
+          "term": "Índice de satisfacción",
+          "source": "20-informes/informe_junta_2026-10.pdf"
+        },
+        {
+          "term": "Índice de rotación de personal",
+          "source": "20-informes/informe_junta_2026-10.pdf"
+        }
+      ],
+      "reviewed": [],
+      "questions": []
+    },
+    "calidad": {
+      "figures": [
+        {
+          "indicator": "Tasas por cobrar vencidas",
+          "value": 1180000000,
+          "cutoff": "2026-10-31",
+          "source": "20-informes/informe_junta_2026-10.pdf"
+        },
+        {
+          "indicator": "Ciudadanos atendidos",
+          "value": 84200,
+          "cutoff": "2026-10-31",
+          "source": "20-informes/informe_junta_2026-10.pdf"
+        },
+        {
+          "indicator": "Ingresos por tasas y derechos",
+          "value": 9520000000,
+          "cutoff": "2026-10-31",
+          "source": "20-informes/informe_junta_2026-10.pdf"
+        },
+        {
+          "indicator": "Superávit operacional",
+          "value": 3400000000,
+          "cutoff": "2026-10-31",
+          "source": "20-informes/informe_junta_2026-10.pdf"
+        },
+        {
+          "indicator": "Recaudo",
+          "value": 5100000000,
+          "cutoff": "2026-10-31",
+          "source": "20-informes/informe_junta_2026-10.pdf"
+        },
+        {
+          "indicator": "Transferencias recibidas",
+          "value": 7600000000,
+          "cutoff": "2026-10-31",
+          "source": "20-informes/informe_junta_2026-10.pdf"
+        },
+        {
+          "indicator": "Costo por trámite",
+          "value": 185000,
+          "cutoff": "2026-10-31",
+          "source": "20-informes/informe_junta_2026-10.pdf"
+        },
+        {
+          "indicator": "Índice de satisfacción",
+          "value": 8.1,
+          "cutoff": "2026-10-31",
+          "source": "20-informes/informe_junta_2026-10.pdf"
+        },
+        {
+          "indicator": "Índice de rotación de personal",
+          "value": 4.2,
+          "cutoff": "2026-10-31",
+          "source": "20-informes/informe_junta_2026-10.pdf"
+        }
+      ],
+      "reviewed": [],
+      "questions": []
+    }
+  },
+  "esperado": [
+    {
+      "signal": "critical_data_without_rule",
+      "key": "critico:ciudadano_direccion"
+    },
+    {
+      "signal": "critical_data_without_rule",
+      "key": "critico:tramite_estado"
+    },
+    {
+      "signal": "cutoff_mismatch",
+      "key": "corte:informe_junta_2026_10:tasas_por_cobrar_vencidas"
+    },
+    {
+      "signal": "cutoff_mismatch",
+      "key": "corte:informe_junta_2026_10:transferencias_recibidas"
+    },
+    {
+      "signal": "dataset_without_classification",
+      "key": "clasificacion:DS-03"
+    },
+    {
+      "signal": "dataset_without_classification",
+      "key": "clasificacion:DS-22"
+    },
+    {
+      "signal": "dataset_without_owner",
+      "key": "dueno:DS-02"
+    },
+    {
+      "signal": "dataset_without_owner",
+      "key": "dueno:DS-12"
+    },
+    {
+      "signal": "figure_differs_from_source",
+      "key": "cifra:informe_junta_2026_10:recaudo"
+    },
+    {
+      "signal": "figure_differs_from_source",
+      "key": "cifra:informe_junta_2026_10:ingresos_por_tasas_y_derechos"
+    },
+    {
+      "signal": "figure_without_source",
+      "key": "fuente:informe_junta_2026_10:indice_de_rotacion_de_personal"
+    },
+    {
+      "signal": "figure_without_source",
+      "key": "fuente:informe_junta_2026_10:indice_de_satisfaccion"
+    },
+    {
+      "signal": "lineage_broken",
+      "key": "linaje:ciudadanos_atendidos:2"
+    },
+    {
+      "signal": "lineage_broken",
+      "key": "linaje:ingresos_por_tasas_y_derechos:2"
+    },
+    {
+      "signal": "personal_data_unregistered",
+      "key": "personales:DS-03"
+    },
+    {
+      "signal": "personal_data_unregistered",
+      "key": "personales:DS-32"
+    },
+    {
+      "signal": "policy_review_overdue",
+      "key": "politica:politica_de_conservacion"
+    },
+    {
+      "signal": "policy_review_overdue",
+      "key": "politica:politica_de_datos"
+    },
+    {
+      "signal": "quality_rule_below_threshold",
+      "key": "umbral:RQ-02"
+    },
+    {
+      "signal": "quality_rule_below_threshold",
+      "key": "umbral:RQ-12"
+    },
+    {
+      "signal": "quality_rule_not_run",
+      "key": "corrida:RQ-03"
+    },
+    {
+      "signal": "quality_rule_not_run",
+      "key": "corrida:RQ-22"
+    },
+    {
+      "signal": "retention_exceeded",
+      "key": "conservacion:DS-04"
+    },
+    {
+      "signal": "retention_exceeded",
+      "key": "conservacion:DS-42"
+    },
+    {
+      "signal": "term_not_in_glossary",
+      "key": "termino:costo_por_tramite"
+    },
+    {
+      "signal": "term_not_in_glossary",
+      "key": "termino:indice_de_rotacion_de_personal"
+    },
+    {
+      "signal": "term_not_in_glossary",
+      "key": "termino:superavit_operacional"
+    }
+  ]
+}
