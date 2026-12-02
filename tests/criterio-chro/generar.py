@@ -674,7 +674,7 @@ def una(e: dict) -> dict:
     base = f"{T.norm(e['id']).replace('_', '')}-{slug(e['nombre'])}"
     docs_rel, estado_rel = f"talento/{base}", f"estado-talento/{base}"
     docs = raiz / docs_rel
-    e["titulo_ej"] = {"banca-co": "Contador público", "retail-mx": "Licenciatura en administración", "retail-ec": "Licenciatura en administración de empresas", "retail-pa": "Licenciatura en administración de empresas", "manufactura-pe": "Técnico en mecatrónica industrial", "salud-co": "Enfermería", "servicios-co": "Administración de empresas", "oil-gas-ec": "Tecnología en petróleos", "tecnologia-cl": "Ingeniería en informática",
+    e["titulo_ej"] = {"banca-co": "Contador público", "retail-mx": "Licenciatura en administración", "retail-ec": "Licenciatura en administración de empresas", "retail-pa": "Licenciatura en administración de empresas", "manufactura-pe": "Técnico en mecatrónica industrial", "salud-co": "Enfermería", "servicios-co": "Ingeniería industrial", "oil-gas-ec": "Tecnología en petróleos", "tecnologia-cl": "Ingeniería en informática",
                       "control-co": "Contador público", "control-pe": "Técnico en computación"}[e["carpeta"]]
     # La referencia: la política de selección y el estándar. Con O*NET, la política dice desde qué
     # importancia una destreza o un conocimiento es exigible: O*NET no marca ninguno como esencial, y el
