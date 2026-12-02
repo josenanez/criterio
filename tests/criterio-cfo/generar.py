@@ -168,6 +168,11 @@ ENTIDADES = [
      "escala": 12_000_000, "semilla": 163,
      "siembra": ["factura_sin_registro", "consignacion_en_transito", "comision_sin_registrar", "cierre_declarado", "requerimiento_en_carta",
                  "gasto_sin_linea", "proyeccion_sobre_lo_aprobado", "timbrado_no_vigente"]},
+    # Fase 2: Costa Rica con la energía.
+    {"carpeta": "energia-cr", "industria": "energia", "pais": "CR", "id": F.cedula_cr(778341), "nombre": "Generadora Eólica de Guanacaste Sintética", "moneda": "CRC",
+     "escala": 900_000, "semilla": 167,
+     "siembra": ["balance_descuadrado", "cheque_viejo", "factura_sin_registro", "iva_distinto", "tarea_sin_soporte",
+                 "desviacion", "traslado_sin_acta", "proyeccion_vieja"]},
 ]
 
 # Las líneas del presupuesto: área, línea, cuenta, centro de costo y el aprobado mensual en
@@ -484,6 +489,7 @@ TESORERIA = {
     "servicios-gt": ["caja_bajo_minimo", "firmante_sin_facultad", "vencimiento_cercano"],
     "construccion-ar": ["covenant_riesgo", "caja_desviada", "pago_sin_aprobacion"],
     "logistica-py": ["exposicion", "caja_bajo_minimo", "firmante_sin_facultad"],
+    "energia-cr": ["covenant_riesgo", "vencimiento_cercano", "pago_sin_aprobacion"],
     "mineria-gt": ["covenant_riesgo", "caja_bajo_minimo", "firmante_sin_facultad"],
     "banca-cr": ["exposicion", "firmante_sin_facultad", "covenant_riesgo"],
     "retail-cr": ["caja_bajo_minimo", "pago_sin_aprobacion", "vencimiento_cercano"],

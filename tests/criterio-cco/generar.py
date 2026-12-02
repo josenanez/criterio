@@ -267,6 +267,14 @@ ENTIDADES = [
                   "Agroexportadora de Azuero Sintética S.A."],
      "siembra": ["etapa_sin_evidencia", "detenida", "pronostico_sin_respaldo", "descuento_sin_aprobacion", "ganado_sin_contrato", "firmado_sin_factura"],
      "lote": {"etapa_sin_evidencia": 3, "detenida": 3, "descuento_sin_aprobacion": 2, "ganado_sin_contrato": 2, "firmado_sin_factura": 2}},
+    # Fase 2: Ecuador con las telecomunicaciones. Un operador que vende enlaces, nube y telefonía a empresas.
+    {"carpeta": "telecomunicaciones-ec", "industria": "telecomunicaciones", "pais": "EC", "id": ruc_ec(17, 34567), "nombre": "Telecomunicaciones Empresariales del Pichincha Sintéticas", "moneda": "USD",
+     "u": 16_000, "n0": 2900, "crm": "dynamics-xlsx", "personas": ("María José Andrade", "Santiago Cevallos", "Paola Granda"),
+     "clientes": ["Banco del Austro Sintético S.A.", "Cadena de Farmacias de Quito Sintética S.A.", "Exportadora Bananera del Oro Sintética S.A.",
+                  "Hospital de los Valles Sintético S.A.", "Universidad del Pichincha Sintética", "Constructora de la Costa Sintética S.A.",
+                  "Aseguradora del Litoral Sintética S.A."],
+     "siembra": ["etapa_sin_evidencia", "detenida", "pronostico_sin_respaldo", "descuento_sin_aprobacion", "ganado_sin_contrato", "firmado_sin_factura"],
+     "lote": {"etapa_sin_evidencia": 3, "detenida": 3, "descuento_sin_aprobacion": 2, "ganado_sin_contrato": 2, "firmado_sin_factura": 2}},
 ]
 
 

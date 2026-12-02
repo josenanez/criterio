@@ -59,6 +59,10 @@
       }
     }
   },
+  "respuestas": {
+    "custodia": "el periodo que se evalúa es 2026-11",
+    "ariadna": "el periodo que se evalúa es 2026-11"
+  },
   "extraccion": {
     "gobierno": {
       "policies": [

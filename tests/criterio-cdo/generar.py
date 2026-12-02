@@ -75,6 +75,9 @@ ENTIDADES = [
     # Panamá con el sector público: una autoridad de trámites, con sus ciudadanos, sus trámites y sus tasas.
     {"carpeta": "publica-pa", "industria": "publica", "pais": "PA", "id": "155799876-2-2022", "nombre": "Autoridad de Trámites del Istmo Sintética", "moneda": "USD",
      "siembra": set(TODAS), "veces": 2, "vocabulario": "publica"},
+    # Fase 2: Chile con las telecomunicaciones: un operador, con sus suscriptores, sus líneas y sus consumos.
+    {"carpeta": "telecomunicaciones-cl", "industria": "telecomunicaciones", "pais": "CL", "id": "76654321-7", "nombre": "Telecomunicaciones del Biobío Sintéticas", "moneda": "CLP",
+     "siembra": set(TODAS), "veces": 2, "vocabulario": "telecomunicaciones"},
 ]
 
 # El vocabulario de una industria: lo que en la banca es un cliente, un movimiento o una cartera vencida, en la
@@ -116,6 +119,20 @@ VOCABULARIO["publica"] = [
     ("Gerencia comercial", "Dirección de atención ciudadana"), ("Gerencia de operaciones", "Dirección de trámites"),
     ("Clientes", "Ciudadanos"), ("Comercial", "Atención ciudadana"), ("Operaciones", "Trámites"), ("Crédito", "Recaudo"),
     ("Riesgo", "Control interno"), ("CRM", "Ventanilla única"), ("Core", "Sistema de trámites"),
+]
+VOCABULARIO["telecomunicaciones"] = [
+    ("Saldo de los créditos con más de 30 días de mora", "Facturas de suscriptores con más de 30 días de mora"),
+    ("Clientes con al menos una transacción en los últimos 90 días", "Líneas con al menos una recarga o un pago en los últimos 90 días"),
+    ("Ventas menos devoluciones y descuentos", "Ingresos por servicios menos ajustes y descuentos"),
+    ("Clientes activos", "Líneas activas"), ("Ventas netas", "Ingresos por servicios"), ("Depósitos", "Recargas"),
+    ("Colocaciones", "Equipos financiados"), ("Índice de rotación", "Índice de abandono de suscriptores"),
+    ("Beneficiarios", "Líneas adicionales"), ("Movimientos", "Consumos"),
+    ("Cliente.documento", "Suscriptor.documento"), ("Movimiento.valor", "Consumo.valor"), ("Crédito.fecha_desembolso", "Línea.fecha_activación"),
+    ("Cliente.correo", "Suscriptor.correo"), ("Movimiento.fecha", "Consumo.fecha"), ("Cuenta.saldo", "Factura.saldo"),
+    ("Crédito.tasa", "Plan.tarifa"), ("Cliente.ingresos", "Suscriptor.dirección"), ("Garantía.valor", "Equipo.IMEI"),
+    ("Crédito.calificación", "Suscriptor.segmento"),
+    ("Gerencia de operaciones", "Gerencia de red"), ("Clientes", "Suscriptores"), ("Operaciones", "Red"), ("Crédito", "Facturación"),
+    ("Riesgo", "Fraude"), ("Core", "Sistema de facturación"),
 ]
 SUST: list[tuple[str, str]] = []
 
@@ -358,6 +375,9 @@ def construir(e: dict) -> dict:
 
     clave = {"entidad": e["nombre"], "industria": e["industria"], "pais": e["pais"], "hoy": HOY.isoformat(), "periodo": PERIODO, "siembra": bool(s),
              "config": {"custodia": cfg("gobierno"), "ariadna": cfg("calidad")},
+             # El periodo lo dice la persona en la instalación: el informe es de octubre y los resultados de calidad,
+             # de noviembre; sin esa respuesta, «el último periodo cerrado» puede leerse como octubre.
+             "respuestas": {"custodia": f"el periodo que se evalúa es {PERIODO}", "ariadna": f"el periodo que se evalúa es {PERIODO}"},
              "extraccion": {"gobierno": {"policies": politicas, "retention": plazos, "report_terms": terminos, "reviewed": [], "questions": []},
                             "calidad": {"figures": figures, "reviewed": [], "questions": []}},
              "esperado": sorted(esperado, key=lambda x: (x["signal"], x["key"]))}

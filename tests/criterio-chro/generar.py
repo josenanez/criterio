@@ -454,7 +454,7 @@ ENTIDADES.append(
         siembra=[("education_level_inconsistent", "estudios:PS-03")]),
    dict(id="PS-04", t="Médico general de consulta externa", occ="22110", ed="Profesional", nxt="2027-04-01",
         tasks=["Diagnosticar y tratar a los pacientes", "Remitir a los pacientes al especialista"],
-        reqs=[R("R1", "Diagnóstico y tratamiento en consulta", ["T1"], element="Criterio y toma de decisiones", essential=True),
+        reqs=[R("R1", "Criterio y toma de decisiones clínicas en la consulta", ["T1"], element="Criterio y toma de decisiones", essential=True),
               R("R2", "Medicina general", ["T1", "T2"], element="Medicina y salud", essential=True), R("R3", "Biología humana", ["T1"], element="Biología"),
               R("R4", "Gozar de buen estado de salud", ["T2"])],
         siembra=[("essential_skill_missing", "elemento:PS-04:d17"), ("requirement_not_allowed", "prohibido:PS-04:R4:salud")]),

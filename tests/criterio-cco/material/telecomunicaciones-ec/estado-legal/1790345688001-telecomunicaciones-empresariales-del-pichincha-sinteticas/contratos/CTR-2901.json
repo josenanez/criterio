@@ -1,0 +1,13 @@
+{
+  "code": "CTR-2901",
+  "counterparty": {
+    "name": "Banco del Austro Sintético S.A.",
+    "id": "1792900018001"
+  },
+  "value": 192000,
+  "start": "2026-10-13",
+  "end": "2027-12-31",
+  "signed_on": "2026-10-13",
+  "signed_by_both": true,
+  "source": "contratos/CTR-2901/10-contrato/contrato.pdf"
+}

@@ -75,6 +75,9 @@ ENTIDADES = [
     # Grupo E: los países núcleo. Ecuador con la banca, la pauta en dólares (los montos, entre 4.000).
     {"carpeta": "banca-ec", "industria": "banca", "pais": "EC", "id": "1790246813001", "nombre": "Banco de la Sierra Sintético", "moneda": "USD",
      "siembra": set(TODAS), "veces": 2, "escala": 4_000},
+    # Fase 2: Colombia con las telecomunicaciones.
+    {"carpeta": "telecomunicaciones-co", "industria": "telecomunicaciones", "pais": "CO", "id": "901555218", "nombre": "Operador Móvil Andino Sintético", "moneda": "COP",
+     "siembra": set(TODAS), "veces": 2, "vocabulario": "telecomunicaciones"},
 ]
 
 # Las repeticiones de cada defecto: la segunda vez (2) y la tercera (3), cada una en su propia pieza,
@@ -202,14 +205,67 @@ def T(es: str, pt: str) -> str:
     return pt if PT[0] else es
 
 
+# El vocabulario de una industria (balanza de industrias): lo que en una tienda es una venta, un envío o un café,
+# en un operador de telecomunicaciones es una línea activada, la velocidad de internet o un teléfono. Se aplica a
+# todo lo que se escribe —tablas, documentos, nombres de archivo y la clave, también a las claves de las
+# señales—, así que lo sembrado es lo mismo con otras palabras.
+VOCABULARIO = {
+    "telecomunicaciones": [
+        ("precios de la canasta básica", "tarifas de los planes pospago"),
+        ("Medición de un tercero independiente sobre 40 productos en 5 cadenas.", "Medición de un tercero independiente sobre 40 planes de 5 operadores."),
+        ("El precio más bajo del mercado en la canasta básica.", "La tarifa más baja del mercado en planes pospago."),
+        ("precios de útiles escolares", "tarifas de los planes prepago"),
+        ("Medición propia sobre 25 productos en 4 cadenas.", "Medición propia sobre 25 planes de 4 operadores."),
+        ("Más barato que cualquier otra cadena en útiles escolares.", "Más barato que cualquier otro operador en planes prepago."),
+        ("Útiles escolares", "Planes prepago"),
+        ("tiempos de envío", "velocidad de internet"),
+        ("Medición propia sobre 300 pedidos a 3 competidores.", "Medición propia sobre 300 pruebas de velocidad a 3 competidores."),
+        ("El envío más rápido del mercado.", "El internet más rápido del mercado."), ("Envíos", "Velocidad"),
+        ("# Catálogo de cafés\n\n214 referencias de café en el surtido de octubre.", "# Catálogo de equipos\n\n214 modelos de teléfonos en el catálogo de octubre."),
+        ("Tienen más de 200 referencias de café.", "Tienen más de 200 modelos de teléfonos."), ("Reseña de cafés", "Reseña de un teléfono"),
+        ("catalogo_de_cafes", "catalogo_de_equipos"),
+        ("Garantía de dos años en electrodomésticos.", "Garantía de dos años en los equipos."),
+        ("Los electrodomésticos tienen una garantía de 24 meses.", "Los equipos tienen una garantía de 24 meses."),
+        ("Toda compra se puede devolver dentro de los 30 días siguientes.", "Todo plan se puede cancelar sin penalidad dentro de los 30 días siguientes."),
+        ("Devoluciones en 30 días.", "Cancelación sin penalidad en 30 días."), ("Política de devoluciones", "Política de cancelación"),
+        ("politica_de_devoluciones", "politica_de_cancelacion"), ("Devoluciones", "Cancelación"),
+        ("Atención en menos de 5 minutos en todas las sucursales.", "Atención en menos de 5 minutos en todos los centros de servicio."),
+        ("Más de 500 puntos de atención en el país.", "Cobertura 4G en más de 500 municipios."),
+        ("Visitas a la tienda", "Portabilidades recibidas"), ("visitas a la tienda", "portabilidades recibidas"),
+        ("Ventas atribuidas", "Líneas activadas"), (" ventas", " líneas activadas"),
+        ("Gran venta de noviembre", "Gran oferta de noviembre"), ("Día de la familia", "Plan familiar"), ("Hogar", "Internet hogar"),
+        ("Modo: puntos dobles en cada compra con la tarjeta de la marca. Lugar: todas las tiendas.",
+         "Modo: puntos dobles en cada recarga con la aplicación de la marca. Lugar: todas las tiendas y la aplicación."),
+        ("Modo: un cupón por cada compra superior al monto mínimo.", "Modo: un cupón por cada recarga superior al monto mínimo."),
+        ("La colección llega en tres colores.", "El nuevo teléfono llega en tres colores."), ("La nueva colección", "El nuevo teléfono"),
+        ("Catálogo de la colección", "Catálogo del nuevo teléfono"), ("catalogo_de_la_coleccion", "catalogo_del_nuevo_telefono"),
+        ("Entrega en 24 horas en las ciudades principales.", "Instalación de internet en 24 horas en las ciudades principales."),
+        ("Entrega en un día", "Instalación en un día"), ("Mi pedido llegó al día siguiente.", "Me instalaron el internet al día siguiente."),
+        ("La línea de productos se fabrica en el país.", "La red de fibra es propia en todo el país."),
+        ("Fabricado en el país.", "Red propia en todo el país."), ("Hecho en casa", "Red propia"),
+        ("comparativo_de_utiles", "comparativo_de_planes_prepago"),
+    ],
+}
+SUST: list[tuple[str, str]] = []
+
+
+def _t(x):
+    if not isinstance(x, str):
+        return x
+    for a, b in SUST:
+        x = x.replace(a, b)
+    return x
+
+
 def _pdf(md: str, ruta: Path) -> None:
+    ruta = ruta.with_name(_t(ruta.name))
     ruta.parent.mkdir(parents=True, exist_ok=True)
-    FMT.a_pdf(md, ruta)
+    FMT.a_pdf(_t(md), ruta)
 
 
 def _xlsx(filas: list[list], ruta: Path) -> None:
     ruta.parent.mkdir(parents=True, exist_ok=True)
-    FMT.a_xlsx_tipado([[L(c) for c in f] for f in filas], ruta)
+    FMT.a_xlsx_tipado([[_t(L(c)) for c in f] for f in filas], ruta)
 
 
 def _norm(s: str) -> str:
@@ -227,6 +283,7 @@ def construir(e: dict) -> dict:
     """La carpeta de una entidad y su clave."""
     s = e["siembra"]
     PT[0] = e.get("lengua") == "pt"
+    SUST[:] = sorted(VOCABULARIO.get(e.get("vocabulario"), []), key=lambda p: -len(p[0]))
     esc = e.get("escala", 1)
 
     def M(x: float) -> int:
@@ -458,7 +515,14 @@ def construir(e: dict) -> dict:
                             "campanas": {"reported": [{"campaign": c, "indicator": i, "cutoff": corte, "value": v, "source": inf} for c, i, v in reportados],
                                          "reviewed": [], "questions": []}},
              "esperado": sorted(esperado, key=lambda x: (x["signal"], x["key"]))}
-    (raiz / "clave.json").write_text(json.dumps(clave, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    texto = json.dumps(clave, ensure_ascii=False, indent=2)
+    import re
+    for a, b in sorted(((_norm(a), _norm(b)) for a, b in SUST if len(a) < 40), key=lambda p: -len(p[0])):
+        if a:
+            texto = re.sub(rf"(?<=[:/]){re.escape(a)}(?=[\":/.])", b, texto)
+    texto = _t(texto)
+    (raiz / "clave.json").write_text(texto + "\n", encoding="utf-8")
+    clave = json.loads(texto)
     return clave
 
 

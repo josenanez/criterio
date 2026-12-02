@@ -1,0 +1,13 @@
+{
+  "code": "CTR-2903",
+  "counterparty": {
+    "name": "Universidad del Pichincha Sintética",
+    "id": "1792900050001"
+  },
+  "value": 80000,
+  "start": "2026-10-20",
+  "end": "2027-12-31",
+  "signed_on": "2026-10-20",
+  "signed_by_both": true,
+  "source": "contratos/CTR-2903/10-contrato/contrato.pdf"
+}

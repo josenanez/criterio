@@ -85,6 +85,17 @@ ENTIDADES = [
      "siembra": {"riesgo", "unidad", "evaluacion", "area:fraude", "area:cumplimiento", "cambio", "atraso", "horas", "tematico", "externa",
                  "programa", "elementos", "papel", "paso", "revision", "informe", "prioridad", "objetividad",
                  "sin_plan", "vencido", "reprogramado", "cierre", "repetido", "aceptado", "externo"}},
+    # Fase 2: el Perú con la minería y Panamá con la energía.
+    {"carpeta": "mineria-pe", "industria": "mineria", "pais": "PE", "id": "20608812345", "nombre": "Minera de los Andes Centrales Sintética", "moneda": "PEN",
+     "textos": "mineria",
+     "siembra": {"riesgo", "unidad", "evaluacion", "area:fraude", "area:cumplimiento", "cambio", "atraso", "horas", "tematico", "externa",
+                 "programa", "elementos", "papel", "paso", "revision", "informe", "prioridad", "objetividad",
+                 "sin_plan", "vencido", "reprogramado", "cierre", "repetido", "aceptado", "externo"}},
+    {"carpeta": "energia-pa", "industria": "energia", "pais": "PA", "id": "155756789-2-2016", "nombre": "Generadora Hidroeléctrica de Chiriquí Sintética", "moneda": "USD",
+     "textos": "energia",
+     "siembra": {"riesgo", "unidad", "evaluacion", "area:fraude", "area:cumplimiento", "cambio", "atraso", "horas", "tematico", "externa",
+                 "programa", "elementos", "papel", "paso", "revision", "informe", "prioridad", "objetividad",
+                 "sin_plan", "vencido", "reprogramado", "cierre", "repetido", "aceptado", "externo"}},
     # Balanza de industrias: Colombia con el sector público. Un instituto que gira subsidios, con su control interno
     # y la Contraloría en lugar del revisor fiscal.
     {"carpeta": "publica-co", "industria": "publica", "pais": "CO", "id": "899999432", "nombre": "Instituto Departamental de Fomento Sintético", "moneda": "COP",
@@ -202,6 +213,22 @@ INDUSTRIA["publica"] = [
     ("comité de auditoría", "comité institucional de coordinación de control interno"),
     ("Comité de auditoría", "Comité institucional de coordinación de control interno"),
 ]
+# La minería y la energía (fase 2): el mismo almacén y la misma gestión ambiental que la manufactura, en una
+# mina y en una central de generación.
+def _derivar(cambios: list[tuple[str, str]]) -> list[tuple[str, str]]:
+    out = []
+    for a, b in INDUSTRIA["manufactura"]:
+        for x, y in cambios:
+            b = b.replace(x, y)
+        out.append((a, b))
+    return out
+
+
+INDUSTRIA["mineria"] = _derivar([("Inventarios de planta", "Inventarios de la mina"), ("inventarios-de-planta", "inventarios-de-la-mina"),
+                                 ("Gerencia de planta", "Gerencia de la mina"), ("la planta", "la mina"), ("Centros de distribución", "Campamentos mineros")])
+INDUSTRIA["energia"] = _derivar([("Inventarios de planta", "Inventarios de la central"), ("inventarios-de-planta", "inventarios-de-la-central"),
+                                 ("Gerencia de planta", "Gerencia de la central"), ("la planta", "la central de generación"),
+                                 ("Centros de distribución", "Subestaciones")])
 SUST: list[tuple[str, str]] = []
 
 

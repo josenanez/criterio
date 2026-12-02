@@ -1,0 +1,13 @@
+{
+  "code": "CTR-2930",
+  "counterparty": {
+    "name": "Cliente Comercial 2952 S.A.",
+    "id": "1792900107001"
+  },
+  "value": 48000,
+  "start": "2026-09-08",
+  "end": "2027-12-31",
+  "signed_on": "2026-09-08",
+  "signed_by_both": true,
+  "source": "contratos/CTR-2930/10-contrato/contrato.pdf"
+}

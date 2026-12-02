@@ -1,0 +1,316 @@
+{
+  "entidad": "Telecomunicaciones del Biobío Sintéticas",
+  "industria": "telecomunicaciones",
+  "pais": "CL",
+  "hoy": "2026-11-25",
+  "periodo": "2026-11",
+  "siembra": true,
+  "config": {
+    "custodia": {
+      "version": "0.1",
+      "role": "gobierno",
+      "entity": {
+        "id": "76654321-7",
+        "name": "Telecomunicaciones del Biobío Sintéticas",
+        "country": "CL",
+        "currency": "CLP"
+      },
+      "paths": {
+        "documents": "datos/76654321-7-telecomunicaciones-del-biobio-sinteticas",
+        "state": "estado-datos/76654321-7-telecomunicaciones-del-biobio-sinteticas"
+      },
+      "period": "2026-11",
+      "publish_rostrum": true,
+      "methodology": {
+        "tolerance_pct": 0.5
+      },
+      "columns": {},
+      "report": {
+        "language": "es"
+      },
+      "execution": {
+        "workers": 1
+      }
+    },
+    "ariadna": {
+      "version": "0.1",
+      "role": "calidad",
+      "entity": {
+        "id": "76654321-7",
+        "name": "Telecomunicaciones del Biobío Sintéticas",
+        "country": "CL",
+        "currency": "CLP"
+      },
+      "paths": {
+        "documents": "datos/76654321-7-telecomunicaciones-del-biobio-sinteticas",
+        "state": "estado-datos/76654321-7-telecomunicaciones-del-biobio-sinteticas"
+      },
+      "period": "2026-11",
+      "publish_rostrum": true,
+      "methodology": {
+        "tolerance_pct": 0.5
+      },
+      "columns": {},
+      "report": {
+        "language": "es"
+      },
+      "execution": {
+        "workers": 1
+      }
+    }
+  },
+  "respuestas": {
+    "custodia": "el periodo que se evalúa es 2026-11",
+    "ariadna": "el periodo que se evalúa es 2026-11"
+  },
+  "extraccion": {
+    "gobierno": {
+      "policies": [
+        {
+          "name": "Política de datos",
+          "approved": "2024-06-30",
+          "next_review": "2025-06-30",
+          "source": "00-referencia/politica_de_datos.pdf"
+        },
+        {
+          "name": "Política de conservación",
+          "approved": "2025-09-01",
+          "next_review": "2026-03-01",
+          "source": "00-referencia/politica_de_conservacion.pdf"
+        }
+      ],
+      "retention": [
+        {
+          "type": "Suscriptores",
+          "months": 120,
+          "source": "00-referencia/politica_de_conservacion.pdf"
+        },
+        {
+          "type": "Transaccional",
+          "months": 120,
+          "source": "00-referencia/politica_de_conservacion.pdf"
+        },
+        {
+          "type": "Candidatos",
+          "months": 24,
+          "source": "00-referencia/politica_de_conservacion.pdf"
+        },
+        {
+          "type": "Proveedores",
+          "months": 60,
+          "source": "00-referencia/politica_de_conservacion.pdf"
+        }
+      ],
+      "report_terms": [
+        {
+          "term": "Cartera vencida",
+          "source": "20-informes/informe_junta_2026-10.pdf"
+        },
+        {
+          "term": "Líneas activas",
+          "source": "20-informes/informe_junta_2026-10.pdf"
+        },
+        {
+          "term": "Ingresos por servicios",
+          "source": "20-informes/informe_junta_2026-10.pdf"
+        },
+        {
+          "term": "Margen operacional",
+          "source": "20-informes/informe_junta_2026-10.pdf"
+        },
+        {
+          "term": "Recargas",
+          "source": "20-informes/informe_junta_2026-10.pdf"
+        },
+        {
+          "term": "Equipos financiados",
+          "source": "20-informes/informe_junta_2026-10.pdf"
+        },
+        {
+          "term": "Costo de adquisición",
+          "source": "20-informes/informe_junta_2026-10.pdf"
+        },
+        {
+          "term": "Índice de satisfacción",
+          "source": "20-informes/informe_junta_2026-10.pdf"
+        },
+        {
+          "term": "Índice de abandono de suscriptores",
+          "source": "20-informes/informe_junta_2026-10.pdf"
+        }
+      ],
+      "reviewed": [],
+      "questions": []
+    },
+    "calidad": {
+      "figures": [
+        {
+          "indicator": "Cartera vencida",
+          "value": 1180000000,
+          "cutoff": "2026-10-31",
+          "source": "20-informes/informe_junta_2026-10.pdf"
+        },
+        {
+          "indicator": "Líneas activas",
+          "value": 84200,
+          "cutoff": "2026-10-31",
+          "source": "20-informes/informe_junta_2026-10.pdf"
+        },
+        {
+          "indicator": "Ingresos por servicios",
+          "value": 9520000000,
+          "cutoff": "2026-10-31",
+          "source": "20-informes/informe_junta_2026-10.pdf"
+        },
+        {
+          "indicator": "Margen operacional",
+          "value": 3400000000,
+          "cutoff": "2026-10-31",
+          "source": "20-informes/informe_junta_2026-10.pdf"
+        },
+        {
+          "indicator": "Recargas",
+          "value": 5100000000,
+          "cutoff": "2026-10-31",
+          "source": "20-informes/informe_junta_2026-10.pdf"
+        },
+        {
+          "indicator": "Equipos financiados",
+          "value": 7600000000,
+          "cutoff": "2026-10-31",
+          "source": "20-informes/informe_junta_2026-10.pdf"
+        },
+        {
+          "indicator": "Costo de adquisición",
+          "value": 185000,
+          "cutoff": "2026-10-31",
+          "source": "20-informes/informe_junta_2026-10.pdf"
+        },
+        {
+          "indicator": "Índice de satisfacción",
+          "value": 8.1,
+          "cutoff": "2026-10-31",
+          "source": "20-informes/informe_junta_2026-10.pdf"
+        },
+        {
+          "indicator": "Índice de abandono de suscriptores",
+          "value": 4.2,
+          "cutoff": "2026-10-31",
+          "source": "20-informes/informe_junta_2026-10.pdf"
+        }
+      ],
+      "reviewed": [],
+      "questions": []
+    }
+  },
+  "esperado": [
+    {
+      "signal": "critical_data_without_rule",
+      "key": "critico:suscriptor_direccion"
+    },
+    {
+      "signal": "critical_data_without_rule",
+      "key": "critico:suscriptor_segmento"
+    },
+    {
+      "signal": "cutoff_mismatch",
+      "key": "corte:informe_junta_2026_10:cartera_vencida"
+    },
+    {
+      "signal": "cutoff_mismatch",
+      "key": "corte:informe_junta_2026_10:equipos_financiados"
+    },
+    {
+      "signal": "dataset_without_classification",
+      "key": "clasificacion:DS-03"
+    },
+    {
+      "signal": "dataset_without_classification",
+      "key": "clasificacion:DS-22"
+    },
+    {
+      "signal": "dataset_without_owner",
+      "key": "dueno:DS-02"
+    },
+    {
+      "signal": "dataset_without_owner",
+      "key": "dueno:DS-12"
+    },
+    {
+      "signal": "figure_differs_from_source",
+      "key": "cifra:informe_junta_2026_10:recargas"
+    },
+    {
+      "signal": "figure_differs_from_source",
+      "key": "cifra:informe_junta_2026_10:ingresos_por_servicios"
+    },
+    {
+      "signal": "figure_without_source",
+      "key": "fuente:informe_junta_2026_10:indice_de_abandono_de_suscriptores"
+    },
+    {
+      "signal": "figure_without_source",
+      "key": "fuente:informe_junta_2026_10:indice_de_satisfaccion"
+    },
+    {
+      "signal": "lineage_broken",
+      "key": "linaje:lineas_activas:2"
+    },
+    {
+      "signal": "lineage_broken",
+      "key": "linaje:ingresos_por_servicios:2"
+    },
+    {
+      "signal": "personal_data_unregistered",
+      "key": "personales:DS-03"
+    },
+    {
+      "signal": "personal_data_unregistered",
+      "key": "personales:DS-32"
+    },
+    {
+      "signal": "policy_review_overdue",
+      "key": "politica:politica_de_conservacion"
+    },
+    {
+      "signal": "policy_review_overdue",
+      "key": "politica:politica_de_datos"
+    },
+    {
+      "signal": "quality_rule_below_threshold",
+      "key": "umbral:RQ-02"
+    },
+    {
+      "signal": "quality_rule_below_threshold",
+      "key": "umbral:RQ-12"
+    },
+    {
+      "signal": "quality_rule_not_run",
+      "key": "corrida:RQ-03"
+    },
+    {
+      "signal": "quality_rule_not_run",
+      "key": "corrida:RQ-22"
+    },
+    {
+      "signal": "retention_exceeded",
+      "key": "conservacion:DS-04"
+    },
+    {
+      "signal": "retention_exceeded",
+      "key": "conservacion:DS-42"
+    },
+    {
+      "signal": "term_not_in_glossary",
+      "key": "termino:costo_de_adquisicion"
+    },
+    {
+      "signal": "term_not_in_glossary",
+      "key": "termino:indice_de_abandono_de_suscriptores"
+    },
+    {
+      "signal": "term_not_in_glossary",
+      "key": "termino:margen_operacional"
+    }
+  ]
+}
