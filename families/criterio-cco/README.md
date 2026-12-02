@@ -276,6 +276,7 @@ The family grows in increments. Each one is a version with its full test and its
 | 1.3.0 | Released | **Faster and lighter**<br>· The clock by the short path: if nothing is due, the engine records the run in a single call (decision 0032)<br>· The reports that present what the engine already calculated run on a smaller model<br>· Rostrum says how many tokens each agent uses, command by command: this organisation's, only with a yes, and the tests' | Round 3 with Augusto and Valeria and all their commands on Mexican manufacturing: 20 of 20 signals and 5 of 5 data points, none extra |
 | 1.5.0 | Released | **Panama**<br>· An entity in retail in Panama, with every signal seeded, run by Augusto and Valeria | Round 4 in Panama: 18 of 18 signals and 5 of 5 data items |
 | 1.6.0 | Released | **Brazil, in Portuguese**<br>· A technology entity in Brazil, in Portuguese —reference tables, CRM stages, proposals, purchase orders and quotes—, with every signal seeded, run by Augusto and Valeria | Round 5 in Brazil, in Portuguese: 23 of 23 signals and 5 of 5 data items |
+| 1.7.0 | Released | **More industries: logistics and telecommunications**<br>· Test material for logistics in Panama and telecommunications in Ecuador, with their documents, figures and situations | Augusto and Valeria on the 2 entities: 18 of 18 signals in each, none extra |
 
 <!-- /hoja de ruta -->
 
@@ -306,8 +307,8 @@ the material, and the two rounds with the agents on the same material, with a ke
 <!-- cco:estado · generado por scripts/familias.py; no se edita a mano -->
 | Agent | Installs as | Its test |
 |---|---|---|
-| **Augusto** · The forecast | `criterio-sales` · 8 commands, 4 skills | The engine, tested; with the agent, every entitie in the material, up to round 5 · [results](../../tests/criterio-sales/RESULTADOS.md) |
-| **Valeria** · From sale to invoice | `criterio-revenue` · 8 commands, 6 skills | The engine, tested; with the agent, every entitie in the material, up to round 5 · [results](../../tests/criterio-revenue/RESULTADOS.md) |
+| **Augusto** · The forecast | `criterio-sales` · 8 commands, 4 skills | The engine, tested; with the agent, every entitie in the material, up to round 7 · [results](../../tests/criterio-sales/RESULTADOS.md) |
+| **Valeria** · From sale to invoice | `criterio-revenue` · 8 commands, 6 skills | The engine, tested; with the agent, every entitie in the material, up to round 7 · [results](../../tests/criterio-revenue/RESULTADOS.md) |
 | **Rostrum** · the portal | `criterio-server` · 3 commands, for every family | — |
 
 Tests use synthetic material built on real company information, anonymised before processing: no name, identifier, figure or personal data that could identify a company or a person is kept or published. What is published from each test is its results, without data.

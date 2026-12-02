@@ -288,6 +288,7 @@ La familia crece por incrementos. Cada uno es una versión con su prueba complet
 | 1.6.0 | Liberada | **Ecuador**<br>· Una entidad de la banca en Ecuador, con todas las señales sembradas, corrida por Alexis, Guillermo y Amparo | La ronda 5 en Ecuador: 25 de 25 señales y 8 de 8 datos |
 | 1.7.0 | Liberada | **Panamá**<br>· Una entidad de la banca en Panamá, con todas las señales sembradas, corrida por Alexis, Guillermo y Amparo | La ronda 6 en Panamá: 25 de 25 señales y 8 de 8 datos |
 | 1.8.0 | Liberada | **Qualys VMDR y Rapid7 InsightVM**<br>· Las detecciones de Qualys VMDR y de Rapid7 InsightVM con su estado, su severidad y su CVSS, el inventario de activos de Qualys y el registro de excepciones, desde exportaciones reales<br>· El inventario se cruza con los escaneos también por la IP; un registro de excepciones con columnas que no se reconocen se dice, no se descarta<br>· El catálogo KEV oficial de CISA | Guillermo sobre dos escaneos de cada escáner: 29 vulnerabilidades fuera de plazo, 26 del catálogo KEV vencidas y 2 activos sin escaneo, con la excepción vigente respetada; exacto contra la clave del analista; la prueba de José con exportaciones reales sintetizadas (2026-12-01) |
+| 1.9.0 | Liberada | **Más industrias: petróleo y gas, y minería**<br>· Material de prueba de petróleo y gas en Colombia, petróleo y gas en Brasil y minería en Chile, con sus documentos, sus cifras y sus situaciones<br>· En Brasil, la ANP y la ANPD como destinatarios distintos de las notificaciones (CISO-16) | Alexis, Amparo y Guillermo en las 3 entidades: todas las señales esperadas en cada una (25, 26, 25), ninguna de más |
 
 <!-- /hoja de ruta -->
 
@@ -317,9 +318,9 @@ material, con una clave que no ven: 148 señales y 80 datos, con un piso del 97,
 <!-- ciso:estado · generado por scripts/familias.py; no se edita a mano -->
 | Agente | Se instala | Su prueba |
 |---|---|---|
-| **Alexis** · El gobierno y los controles | `criterio-security` · 10 comandos, 3 skills | El motor, probado; con el agente, todas las entidades del material, hasta la ronda 6 · [resultados](../../tests/criterio-security/RESULTADOS.md) |
-| **Guillermo** · Las vulnerabilidades | `criterio-vulnerability` · 8 comandos, 3 skills | El motor, probado; con el agente, todas las entidades del material, hasta la ronda 6 · [resultados](../../tests/criterio-vulnerability/RESULTADOS.md) |
-| **Amparo** · La respuesta y la recuperación | `criterio-resilience` · 8 comandos, 3 skills | El motor, probado; con la agente, todas las entidades del material, hasta la ronda 6 · [resultados](../../tests/criterio-resilience/RESULTADOS.md) |
+| **Alexis** · El gobierno y los controles | `criterio-security` · 10 comandos, 3 skills | El motor, probado; con el agente, todas las entidades del material, hasta la ronda 8 · [resultados](../../tests/criterio-security/RESULTADOS.md) |
+| **Guillermo** · Las vulnerabilidades | `criterio-vulnerability` · 8 comandos, 3 skills | El motor, probado; con el agente, todas las entidades del material, hasta la ronda 8 · [resultados](../../tests/criterio-vulnerability/RESULTADOS.md) |
+| **Amparo** · La respuesta y la recuperación | `criterio-resilience` · 8 comandos, 3 skills | El motor, probado; con la agente, todas las entidades del material, hasta la ronda 8 · [resultados](../../tests/criterio-resilience/RESULTADOS.md) |
 | **Rostrum** · el portal | `criterio-server` · 3 comandos, para todas las familias | — |
 
 Las pruebas usan material sintético construido sobre información real de empresas, anonimizada antes de procesarse: ningún nombre, identificación, cifra ni dato personal que permita reconocer a una empresa o a una persona se conserva ni se publica. Lo que se publica de cada prueba son sus resultados, sin datos.

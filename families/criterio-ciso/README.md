@@ -284,6 +284,7 @@ The family grows in increments. Each one is a version with its full test and its
 | 1.6.0 | Released | **Ecuador**<br>· An entity in banking in Ecuador, with every signal seeded, run by Alexis, Guillermo and Amparo | Round 5 in Ecuador: 25 of 25 signals and 8 of 8 data items |
 | 1.7.0 | Released | **Panama**<br>· A banking entity in Panama, with every signal seeded, run by Alexis, Guillermo and Amparo | Round 6 in Panama: 25 of 25 signals and 8 of 8 data items |
 | 1.8.0 | Released | **Qualys VMDR and Rapid7 InsightVM**<br>· Qualys VMDR and Rapid7 InsightVM detections with their status, severity and CVSS, the Qualys asset inventory and the exceptions register, from real exports<br>· The inventory is matched to the scans by IP as well; an exceptions register with unrecognised columns is reported, not dropped<br>· CISA's official KEV catalog | Guillermo on two scans from each scanner: 29 vulnerabilities past SLA, 26 overdue KEV entries and 2 unscanned assets, honouring the live exception; exactly the analyst's key; José's test with synthesised real exports (2026-12-01) |
+| 1.9.0 | Released | **More industries: oil and gas and mining**<br>· Test material for oil and gas in Colombia, oil and gas in Brazil and mining in Chile, with their documents, figures and situations<br>· In Brazil, the ANP and the ANPD as different recipients of notifications (CISO-16) | Alexis, Amparo and Guillermo on the 3 entities: every expected signal in each (25, 26, 25), none extra |
 
 <!-- /hoja de ruta -->
 
@@ -313,9 +314,9 @@ signals and 95.4 % in the data. Laboratory or stable is said by the evidence (de
 <!-- ciso:estado · generado por scripts/familias.py; no se edita a mano -->
 | Agent | Installs as | Its test |
 |---|---|---|
-| **Alexis** · Governance and controls | `criterio-security` · 10 commands, 3 skills | The engine, tested; with the agent, every entitie in the material, up to round 6 · [results](../../tests/criterio-security/RESULTADOS.md) |
-| **Guillermo** · Vulnerabilities | `criterio-vulnerability` · 8 commands, 3 skills | The engine, tested; with the agent, every entitie in the material, up to round 6 · [results](../../tests/criterio-vulnerability/RESULTADOS.md) |
-| **Amparo** · Response and recovery | `criterio-resilience` · 8 commands, 3 skills | The engine, tested; with the agent, every entitie in the material, up to round 6 · [results](../../tests/criterio-resilience/RESULTADOS.md) |
+| **Alexis** · Governance and controls | `criterio-security` · 10 commands, 3 skills | The engine, tested; with the agent, every entitie in the material, up to round 8 · [results](../../tests/criterio-security/RESULTADOS.md) |
+| **Guillermo** · Vulnerabilities | `criterio-vulnerability` · 8 commands, 3 skills | The engine, tested; with the agent, every entitie in the material, up to round 8 · [results](../../tests/criterio-vulnerability/RESULTADOS.md) |
+| **Amparo** · Response and recovery | `criterio-resilience` · 8 commands, 3 skills | The engine, tested; with the agent, every entitie in the material, up to round 8 · [results](../../tests/criterio-resilience/RESULTADOS.md) |
 | **Rostrum** · the portal | `criterio-server` · 3 commands, for every family | — |
 
 Tests use synthetic material built on real company information, anonymised before processing: no name, identifier, figure or personal data that could identify a company or a person is kept or published. What is published from each test is its results, without data.
