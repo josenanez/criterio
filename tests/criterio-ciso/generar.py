@@ -163,6 +163,12 @@ ENTIDADES = [
      "sla": {"critica": 15, "alta": 30, "media": 60, "baja": 120}, "contencion": {"critica": 4, "alta": 24, "media": 72, "baja": 168}, "revision": 15,
      "escaner": "tenable-csv", "excel": False, "pref": "bcn", "sistema": "Core bancario",
      "supervisor": "Superintendencia de Bancos de Panamá", "datos": "Autoridad de protección de datos", "siembra": True},
+    # Balanza de industrias: Colombia con el petróleo y el gas. Una operadora de campos, con su SCADA de producción,
+    # escaneada con Tenable: los mismos plazos, las mismas excepciones y lo mismo sembrado que en la energía.
+    {"carpeta": "oil-gas-co", "industria": "oil-gas", "pais": "CO", "id": "900555812", "nombre": "Operadora de Campos del Llano Sintética", "moneda": "COP",
+     "sla": {"critica": 15, "alta": 30, "media": 90, "baja": 180}, "contencion": {"critica": 4, "alta": 24, "media": 72, "baja": 168}, "revision": 15,
+     "escaner": "tenable-csv", "excel": True, "pref": "ogl", "sistema": "SCADA de producción",
+     "supervisor": "Agencia Nacional de Hidrocarburos", "datos": "Autoridad de protección de datos", "siembra": True},
 ]
 
 # ================================================================ Alexis

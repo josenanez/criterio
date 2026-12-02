@@ -75,6 +75,9 @@ ENTIDADES = [
     # Grupo F: industrias nuevas. Chile con la energía: una generadora y distribuidora, con su propio marco de apetito.
     {"carpeta": "energia-cl", "industria": "energia", "pais": "CL", "id": "96512378-4", "nombre": "Energía del Maule Sintética", "moneda": "CLP",
      "lengua": "es", "textos": "es-energia", "siembra": set(TODAS) | {"plan_vencido"}, "veces": 2},
+    # Balanza de industrias: Colombia con el petróleo y el gas, con su propio marco de apetito.
+    {"carpeta": "oil-gas-co", "industria": "oil-gas", "pais": "CO", "id": "900555934", "nombre": "Petrolera de los Llanos Orientales Sintética", "moneda": "COP",
+     "lengua": "es", "textos": "es-oil-gas", "siembra": set(TODAS) | {"plan_vencido"}, "veces": 2},
 ]
 
 # Lo que cambia entre el español y el portugués: los nombres de los archivos, las columnas y los valores.
@@ -228,6 +231,52 @@ T["es-energia"].update({
     "sust": [("mientras se refuerza el monitoreo transaccional", "mientras se refuerzan las inspecciones de los medidores"),
              ("mientras se abre la cuenta en el segundo corresponsal", "mientras se contrata un segundo proveedor de combustible"),
              ("el bloqueo preventivo de los BIN comprometidos", "el corte preventivo de las conexiones ilegales detectadas")],
+})
+
+# El petróleo y el gas (balanza de industrias): una operadora de campos, con el precio del crudo, la producción
+# diferida, el hurto de crudo en los oleoductos, los derrames y el SCADA de producción.
+T["es-oil-gas"] = copy.deepcopy(T["es"])
+T["es-oil-gas"].update({
+    "riesgos": {"R-01": ("Riesgo de precio del crudo", "Comercialización", "Gerencia comercial"), "R-02": ("Riesgo de liquidez", "Tesorería", "Tesorería"),
+                "R-03": ("Hurto de crudo y válvulas ilícitas en los oleoductos", "Transporte", "Operaciones"),
+                "R-04": ("Continuidad de la operación de los campos", "Tecnología", "Tecnología"),
+                "R-05": ("Riesgo reputacional y social", "Relaciones con las comunidades", "Asuntos corporativos"), "R-06": ("Riesgo de contraparte", "Tesorería", "Tesorería")},
+    "metricas": {"L-01": "Cuentas por cobrar vencidas de compradores de crudo", "L-02": "Cobertura de caja a 90 días", "L-03": "Concentración en el mayor comprador de crudo",
+                 "L-04": "Pérdidas por hurto de crudo sobre ingresos", "L-05": "Exposición a contrapartes sin garantía"},
+    "kri": {"KRI-01": "Válvulas ilícitas detectadas por cada 100 km de oleoducto", "KRI-02": "Disponibilidad del SCADA de producción",
+            "KRI-03": "Rotación del personal de operación de campo", "KRI-04": "Días sin una prueba del plan de contingencia de derrames",
+            "KRI-05": "Concentración de las ventas en los 5 mayores compradores"},
+    "procesos": {"canales": "Transporte por oleoducto", "sucursales": "Estaciones de bombeo", "tesoreria": "Tesorería", "mercadeo": "Relaciones con las comunidades",
+                 "tecnologia": "Tecnología", "credito": "Facturación"},
+    "tipos": {"fraude": "Hurto de crudo", "liquidacion": "Error de facturación de regalías", "multa": "Multa ambiental", "caida": "Caída del SCADA de producción",
+              "desembolso": "Pago a proveedor errado"},
+    "causas": {"fraude": "Válvula ilícita en el oleoducto", "liquidacion": "Volumen mal digitado", "multa": "Derrame sin plan de contingencia",
+               "caida": "Falla del proveedor de nube", "desembolso": "Cuenta de destino errada"},
+    "areas": {"L-01": "Facturación", "L-02": "Tesorería", "L-03": "Comercialización", "L-04": "Operaciones", "L-05": "Tesorería"},
+    "planes_txt": ("Contrato de venta con un segundo comprador y cupo congelado", "Gerencia comercial"),
+    "accion_tabla": "Diversificación de los compradores de crudo",
+    "l07": "Exposición al mayor contratista de perforación",
+    "rep": {
+        "exceso": {2: "Cuentas por cobrar vencidas de gas natural", 3: "Cuentas por cobrar vencidas de socios"},
+        "dueno": {2: "Concentración de la producción en un campo", 3: "Descalce de caja a 30 días"},
+        "revision": {2: "Exposición en moneda extranjera", 3: "Inversiones de baja liquidez"},
+        "tarde_reporte": {2: "Cupos de contraparte utilizados", 3: "Pérdidas por errores operativos sobre ingresos"},
+        "sin_limite": {2: ("Riesgo geológico de las reservas", "Exploración", "Gerencia de exploración"),
+                       3: ("Riesgo regulatorio de las regalías", "Regulación", "Gerencia de regulación")},
+        "alerta": {2: "Bloqueos de las comunidades por mes", 3: "Incidentes de seguridad por mes"},
+        "sin_reporte": {2: "Producción diferida por pozo", 3: "Mediciones con errores de digitación"},
+        "incompleto": {2: ("Estaciones de bombeo", "Bomba averiada sin reporte", "Mantenimiento omitido"),
+                       3: ("", "Reverso de pago tardío", "Proceso manual de reversos")},
+        "tarde_evento": {2: ("Transporte por oleoducto", "Atentado contra el oleoducto", "Vigilancia insuficiente"),
+                         3: ("Tecnología", "Falla del sistema de medición fiscal", "Mantenimiento vencido")},
+        "repetido": {2: ("Estaciones de bombeo", "Faltante de repuestos en el almacén", "Conteo sin doble firma"),
+                     3: ("Tesorería", "Error de conciliación", "Cuenta puente sin revisión")},
+        "sin_riesgo": {2: ("Relaciones con las comunidades", "Sanción por tratamiento de datos", "Base usada sin autorización", "R-08"),
+                       3: ("Gestión humana", "Pérdida de un litigio laboral", "Horas extra sin pagar", "R-07")},
+    },
+    "sust": [("mientras se refuerza el monitoreo transaccional", "mientras se refuerza la vigilancia de los oleoductos"),
+             ("mientras se abre la cuenta en el segundo corresponsal", "mientras se contrata un segundo contratista de perforación"),
+             ("el bloqueo preventivo de los BIN comprometidos", "el cierre preventivo de las válvulas ilícitas detectadas")],
 })
 
 

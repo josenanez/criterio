@@ -1,0 +1,13 @@
+{
+  "code": "CTR-2809",
+  "counterparty": {
+    "name": "Proveedor 2800 S.A.",
+    "id": "155702800-2-2021"
+  },
+  "value": 72000,
+  "start": "2026-09-05",
+  "end": "2027-12-31",
+  "signed_on": "2026-09-05",
+  "signed_by_both": true,
+  "source": "contratos/CTR-2809/10-contrato/contrato.pdf"
+}

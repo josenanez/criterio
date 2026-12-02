@@ -1,0 +1,13 @@
+{
+  "code": "CTR-2803",
+  "counterparty": {
+    "name": "Electrodomésticos de Colón Sintética S.A.",
+    "id": "830028004"
+  },
+  "value": 90000,
+  "start": "2026-10-20",
+  "end": "2027-12-31",
+  "signed_on": "2026-10-20",
+  "signed_by_both": true,
+  "source": "contratos/CTR-2803/10-contrato/contrato.pdf"
+}

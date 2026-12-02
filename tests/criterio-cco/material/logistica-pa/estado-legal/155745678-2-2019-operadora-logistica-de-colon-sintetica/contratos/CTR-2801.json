@@ -1,0 +1,13 @@
+{
+  "code": "CTR-2801",
+  "counterparty": {
+    "name": "Importadora Zona Libre Sintética S.A.",
+    "id": "830028000"
+  },
+  "value": 216000,
+  "start": "2026-10-13",
+  "end": "2027-12-31",
+  "signed_on": "2026-10-13",
+  "signed_by_both": true,
+  "source": "contratos/CTR-2801/10-contrato/contrato.pdf"
+}

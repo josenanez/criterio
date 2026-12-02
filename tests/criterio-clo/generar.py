@@ -342,6 +342,26 @@ ENTIDADES = [
                       "Seguridad Hospitalaria Sintética S.A."],
      "fidel": ["preaviso_vencido", "otrosi_sin_facultad", "pagos_de_mas", "sin_garantia", "obligacion_contrato_vencida"],
      "constanza": ["obligacion_vencida", "sin_responsable", "evidencia_vieja", "cumplida_sin_evidencia", "obligacion_contrato_fuera"]},
+    # La construcción en Honduras: una constructora, con su software de obra, sus materiales, la maquinaria
+    # alquilada, el diseño, la interventoría y la vigilancia de obra.
+    {"carpeta": "construccion-hn", "industria": "construccion", "pais": "HN", "id": rtn_hn(5824631), "nombre": "Constructora del Valle de Sula Sintética", "moneda": "HNL",
+     "u": 1_300_000, "n0": 5000,
+     "personas": ("Karla Zelaya", "Mario Bográn", "Ingrid Paz"),
+     "contrapartes": ["Software de Obras de Sula Sintética, S. de R.L.", "Cementos y Aceros del Norte Sintética, S. A.", "Alquiler de Maquinaria Pesada Sintética, S. de R.L.",
+                      "Licencias de Diseño Estructural Sintética, S. A.", "Interventoría y Diseño de Occidente Sintética, S. de R.L.",
+                      "Mantenimiento de Equipos de Obra Sintética, S. A.", "Vigilancia de Obras Sintética, S. A."],
+     "fidel": ["preaviso_vencido", "firma_sin_facultad", "pagos_de_mas", "garantia_corta", "obligacion_contrato_vencida"],
+     "constanza": ["obligacion_vencida", "sin_responsable", "norma_sin_evaluar", "informe_declara_cumplido", "obligacion_contrato_fuera"]},
+    # El petróleo y el gas en Argentina: una operadora de la cuenca neuquina, con su SCADA, los insumos de
+    # perforación, los equipos alquilados, la sísmica, los estudios ambientales y el mantenimiento de ductos.
+    {"carpeta": "oil-gas-ar", "industria": "oil-gas", "pais": "AR", "id": cuit(30, 71688204), "nombre": "Petrolera de la Cuenca Neuquina Sintética", "moneda": "ARS",
+     "u": 12_000_000, "n0": 5100,
+     "personas": ("Florencia Acosta", "Martín Sosa", "Lucía Ferreyra"),
+     "contrapartes": ["Sistemas SCADA del Neuquén Sintética S.A.", "Insumos de Perforación Patagónicos Sintética S.A.", "Equipos de Perforación del Sur Sintética S.A.",
+                      "Licencias de Interpretación Sísmica Sintética S.A.", "Estudios Ambientales de la Cuenca Sintética S.R.L.",
+                      "Mantenimiento de Ductos Patagónicos Sintética S.A.", "Seguridad Patrimonial del Comahue Sintética S.A."],
+     "fidel": ["preaviso_cerca", "firma_sin_facultad", "registro_distinto", "sin_garantia", "obligacion_contrato_vencida"],
+     "constanza": ["obligacion_vencida", "sin_responsable", "norma_sin_evaluar", "informe_declara_cumplido", "obligacion_contrato_fuera"]},
     # Las entidades públicas (incremento 6): contratan bajo la ley de contratación pública de su país.
     # Solo Fidel se prueba en ellas; cada una trae sus casos que se parecen a un defecto y no lo son.
     {"carpeta": "publica-co", "industria": "publica", "pais": "CO", "id": "899999101", "nombre": "Instituto Público de Fomento Andino", "moneda": "COP",

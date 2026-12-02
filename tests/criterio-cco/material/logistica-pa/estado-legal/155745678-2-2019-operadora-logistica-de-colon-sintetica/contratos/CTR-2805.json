@@ -1,0 +1,13 @@
+{
+  "code": "CTR-2805",
+  "counterparty": {
+    "name": "Textiles del Atlántico Sintética S.A.",
+    "id": "830028005"
+  },
+  "value": 144000,
+  "start": "2026-09-10",
+  "end": "2027-12-31",
+  "signed_on": "2026-09-10",
+  "signed_by_both": true,
+  "source": "contratos/CTR-2805/10-contrato/contrato.pdf"
+}

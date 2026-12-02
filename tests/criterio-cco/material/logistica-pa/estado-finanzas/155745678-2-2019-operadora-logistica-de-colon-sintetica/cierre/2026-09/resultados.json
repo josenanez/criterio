@@ -1,0 +1,21 @@
+{
+  "agente": "clara",
+  "periodo": "2026-09",
+  "partes": {
+    "einvoice-check": {
+      "periodo": "2026-09",
+      "emitidas": [
+        {
+          "numero": "FE-2803",
+          "id": "cufe-2800-3",
+          "fecha": "2026-09-12",
+          "receptor": "830028003",
+          "base": 36000,
+          "total": 38520,
+          "tipo": "factura",
+          "archivo": "2026-09/30-facturacion/emitidas/fe-2803.xml"
+        }
+      ]
+    }
+  }
+}

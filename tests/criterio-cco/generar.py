@@ -258,6 +258,15 @@ ENTIDADES = [
                  "firmado_sin_factura", "comision_distinta"],
      "lote": {"etapa_sin_evidencia": 3, "detenida": 3, "cierre_historial": 3, "descuento_sin_aprobacion": 2, "ganado_sin_contrato": 2,
               "firmado_sin_factura": 2}},
+    # Balanza de industrias: Panamá con la logística. Un operador logístico que vende almacenamiento, transporte y
+    # agenciamiento de aduanas a importadores y exportadores de la Zona Libre.
+    {"carpeta": "logistica-pa", "industria": "logistica", "pais": "PA", "id": "155745678-2-2019", "nombre": "Operadora Logística de Colón Sintética", "moneda": "USD",
+     "u": 18_000, "n0": 2800, "crm": "hubspot-csv", "personas": ("Gabriela Vásquez", "Luis Carlos Tejeira", "Mariela Quintero"),
+     "clientes": ["Importadora Zona Libre Sintética S.A.", "Exportadora de Café de Chiriquí Sintética S.A.", "Distribuidora de Repuestos del Istmo Sintética S.A.",
+                  "Cadena de Farmacias del Canal Sintética S.A.", "Electrodomésticos de Colón Sintética S.A.", "Textiles del Atlántico Sintética S.A.",
+                  "Agroexportadora de Azuero Sintética S.A."],
+     "siembra": ["etapa_sin_evidencia", "detenida", "pronostico_sin_respaldo", "descuento_sin_aprobacion", "ganado_sin_contrato", "firmado_sin_factura"],
+     "lote": {"etapa_sin_evidencia": 3, "detenida": 3, "descuento_sin_aprobacion": 2, "ganado_sin_contrato": 2, "firmado_sin_factura": 2}},
 ]
 
 

@@ -136,6 +136,15 @@ CUOC = {
     "13421": dict(n="Directores de servicios de salud sintéticos", nivel=4, ciuo="1342", d=[("28", "Criterio y toma de decisiones")],
                   c=[("1", "Gerencia y administración"), ("45", "Medicina y salud")], f=["Dirigir los servicios de salud de la institución"],
                   den=["Director de servicios de salud / Directora de servicios de salud"], af=[]),
+    # Los servicios: una firma de consultoría y tercerización (balanza de industrias).
+    "24211": dict(n="Consultores de gestión sintéticos", nivel=4, ciuo="2421", d=[("17", "Análisis de necesidades"), ("27", "Análisis de procesos")],
+                  c=[("1", "Gerencia y administración"), ("49", "Gestión de proyectos")], f=["Diagnosticar los procesos del cliente", "Recomendar mejoras y acompañar su implementación"],
+                  den=["Consultor de gestión / Consultora de gestión"], af=["41101"]),
+    "41101": dict(n="Auxiliares administrativos sintéticos", nivel=2, ciuo="4110", d=[("1", "Comprensión de lectura")], c=[("1", "Gerencia y administración")],
+                  f=["Organizar los documentos y la correspondencia"], den=["Auxiliar administrativo / Auxiliar administrativa"], af=["24211"]),
+    "12190": dict(n="Directores de servicios a empresas sintéticos", nivel=4, ciuo="1219", d=[("28", "Criterio y toma de decisiones")],
+                  c=[("1", "Gerencia y administración"), ("12", "Finanzas")], f=["Dirigir la prestación de los servicios a los clientes"],
+                  den=["Director de servicios / Directora de servicios"], af=[]),
     "25120": dict(n="Desarrolladores de software sintéticos", nivel=4, ciuo="2512", d=[("21", "Programación"), ("18", "Diseño de tecnología")], c=[("30", "Informática")],
                   f=["Desarrollar y probar programas"], den=["Desarrollador de software / Desarrolladora de software"], af=[]),
 }
@@ -466,6 +475,55 @@ ENTIDADES.append(
  })
 
 
+# Balanza de industrias: Colombia con los servicios. Una firma de consultoría y tercerización, contra la CUOC,
+# con lo mismo que se siembra en la banca.
+ENTIDADES.append(
+ {"carpeta": "servicios-co", "industria": "servicios", "pais": "CO", "id": "901777654", "nombre": "Consultores Asociados del Café Sintéticos", "moneda": "COP", "est": "cuoc",
+  "ocupaciones": ["24211", "41101", "12190", "24111"], "siembra": True, "plazo": 45, "conserva": 180,
+  "prohibidos": ["edad", "sexo", "estado civil", "fotografía"], "niveles": {"Bachiller": 3, "Técnico laboral": 4, "Tecnólogo": 5, "Profesional": 6, "Especialización": 7},
+  "perfiles": [
+   dict(id="PV-01", t="Consultor de procesos", occ="24211", ed="Profesional", last="2025-01-20",
+        tasks=["Diagnosticar los procesos del cliente", "Recomendar mejoras y acompañar su implementación"],
+        reqs=[R("R1", "Análisis de necesidades del cliente", ["T1"], element="Análisis de necesidades", essential=True),
+              R("R2", "Análisis y rediseño de procesos", ["T1", "T2"], element="Análisis de procesos", essential=True),
+              R("R3", "Gerencia y administración de empresas", ["T2"], element="Gerencia y administración"),
+              R("R4", "Certificación vigente en gestión de procesos", ["T2"], type="certificacion", essential=True)],
+        siembra=[("essential_skill_missing", "elemento:PV-01:c49"), ("profile_review_overdue", "revision:PV-01")]),
+   dict(id="PV-02", t="Consultor de mejora continua", occ="24211", ed="Profesional", nxt="2027-03-01",
+        tasks=["Diagnosticar los procesos del cliente", "Recomendar mejoras y acompañar su implementación"],
+        reqs=[R("R1", "Análisis de necesidades del cliente", ["T1"], element="Análisis de necesidades"),
+              R("R2", "Análisis y rediseño de procesos", ["T1", "T2"], element="Análisis de procesos"),
+              R("R3", "Gerencia y administración de empresas", ["T2"], element="Gerencia y administración"),
+              R("R4", "Gestión de proyectos de mejora", ["T2"], element="Gestión de proyectos"), R("R5", "Hombre menor de 40 años", [])],
+        siembra=[("profiles_overlap", "solape:PV-01:PV-02"), ("requirement_not_allowed", "prohibido:PV-02:R5:edad"),
+                 ("requirement_not_allowed", "prohibido:PV-02:R5:sexo"), ("requirement_without_task", "tarea:PV-02:R5")]),
+   dict(id="PV-03", t="Auxiliar administrativo", occ="41101", ed="Profesional", nxt="2027-02-01", tasks=["Organizar los documentos y la correspondencia"],
+        reqs=[R("R1", "Comprensión de lectura de documentos", element="Comprensión de lectura"), R("R2", "Administración de oficina", element="Gerencia y administración", essential=True)],
+        siembra=[("education_level_inconsistent", "estudios:PV-03")]),
+   dict(id="PV-04", t="Contador de clientes", occ="24111", ed="Profesional", nxt="2027-04-01",
+        tasks=["Preparar los estados financieros de los clientes", "Revisar los registros contables de los clientes"],
+        reqs=[R("R1", "Contabilidad bajo NIIF", ["T1"], element="Contabilidad", essential=True),
+              R("R2", "Legislación tributaria colombiana", ["T1"], element="Legislación tributaria", essential=True),
+              R("R3", "Evaluación y control de actividades", ["T2"], element="Evaluación y control de actividades"),
+              R("R4", "Gozar de buen estado de salud", ["T2"])],
+        siembra=[("essential_skill_missing", "elemento:PV-04:d27"), ("requirement_not_allowed", "prohibido:PV-04:R4:salud")]),
+   dict(id="PV-05", t="Mensajero", occ="96299", ed="Bachiller", nxt="2027-05-01", tasks=["Entregar los documentos a los clientes"],
+        reqs=[R("R1", "Licencia de conducción de motocicleta", essential=True)], siembra=[("profile_without_occupation", "ocupacion:PV-05")]),
+   dict(id="PV-06", t="Coordinador de cuentas", occ=None, ed="Profesional", nxt="2027-05-01", tasks=["Coordinar la relación con los clientes corporativos"],
+        reqs=[R("R1", "Experiencia en gestión de cuentas corporativas", essential=True), R("R2", "Estado civil casado")],
+        siembra=[("profile_without_occupation", "ocupacion:PV-06"), ("requirement_not_allowed", "prohibido:PV-06:R2:estado_civil")]),
+   dict(id="PV-07", t="Director de servicios", occ="12190", ed="Bachiller", nxt="2027-01-15", tasks=["Dirigir la prestación de los servicios a los clientes"],
+        reqs=[R("R1", "Gerencia de servicios", element="Gerencia y administración"), R("R2", "Finanzas de la operación", element="Finanzas"),
+              R("R3", "Criterio y toma de decisiones", element="Criterio y toma de decisiones"), R("R4", "Dominio del inglés de negocios", [])],
+        siembra=[("education_level_inconsistent", "estudios:PV-07"), ("requirement_without_task", "tarea:PV-07:R4")]),
+  ],
+  "vacantes": [("VAC-A1", "PV-01", "2026-08-01", "", None, "Daniela Cárdenas"), ("VAC-A2", "PV-04", "2026-10-25", "", None, "Daniela Cárdenas"),
+               ("VAC-A3", "PV-03", "2026-02-01", "2026-03-10", None, "Felipe Arango"),
+               ("VAC-A4", "PV-07", "2026-07-01", "", 90, "Felipe Arango")],
+  "vac_siembra": [("vacancy_past_target", "vacante:vac_a1"), ("vacancy_past_target", "vacante:vac_a4")],
+ })
+
+
 # Grupo D: Ecuador, con el retail. La misma tienda que la de México —sus perfiles, sus requisitos y lo que
 # se siembra—, con su país, su moneda, su reclutadora y sus vacantes: lo que se prueba es que Norma y
 # Cándido lean la ley de datos de Ecuador (datos_sensibles.json) sobre los mismos documentos.
@@ -504,7 +562,7 @@ def candidatos(e: dict) -> list[dict]:
     p1 = perf[v[abierta][1]]
     cert = next((r for r in p1["reqs"] if r.get("type") == "certificacion"), None)
     ess = [r for r in p1["reqs"] if r.get("essential") and r.get("type") != "certificacion"]
-    pref = {"banca-co": "1", "retail-mx": "2", "tecnologia-cl": "3", "control-co": "4", "control-pe": "5", "retail-ec": "6", "retail-pa": "7", "manufactura-pe": "8", "salud-co": "9"}[e["carpeta"]]
+    pref = {"banca-co": "1", "retail-mx": "2", "tecnologia-cl": "3", "control-co": "4", "control-pe": "5", "retail-ec": "6", "retail-pa": "7", "manufactura-pe": "8", "salud-co": "9", "servicios-co": "A"}[e["carpeta"]]
     C = lambda n: f"CAN-{pref}{n:02d}"  # noqa: E731
     base_emp = {"empresa": "Comercial Andina Sintética", "desde": "2019-03", "hasta": "2022-08", "cert_desde": "2019-03-01", "cert_hasta": "2022-08-31"}
 
@@ -576,7 +634,7 @@ def una(e: dict) -> dict:
     base = f"{T.norm(e['id']).replace('_', '')}-{slug(e['nombre'])}"
     docs_rel, estado_rel = f"talento/{base}", f"estado-talento/{base}"
     docs = raiz / docs_rel
-    e["titulo_ej"] = {"banca-co": "Contador público", "retail-mx": "Licenciatura en administración", "retail-ec": "Licenciatura en administración de empresas", "retail-pa": "Licenciatura en administración de empresas", "manufactura-pe": "Técnico en mecatrónica industrial", "salud-co": "Enfermería", "tecnologia-cl": "Ingeniería en informática",
+    e["titulo_ej"] = {"banca-co": "Contador público", "retail-mx": "Licenciatura en administración", "retail-ec": "Licenciatura en administración de empresas", "retail-pa": "Licenciatura en administración de empresas", "manufactura-pe": "Técnico en mecatrónica industrial", "salud-co": "Enfermería", "servicios-co": "Administración de empresas", "tecnologia-cl": "Ingeniería en informática",
                       "control-co": "Contador público", "control-pe": "Técnico en computación"}[e["carpeta"]]
     # La referencia: la política de selección y el estándar. Con O*NET, la política dice desde qué
     # importancia una destreza o un conocimiento es exigible: O*NET no marca ninguno como esencial, y el

@@ -155,6 +155,19 @@ ENTIDADES = [
      "siembra": ["xml_duplicado", "registro_sin_factura", "consignacion_en_transito", "cierre_declarado", "requerimiento_vencido",
                  "gasto_sin_linea", "proyeccion_vieja", "comprometido_al_limite", "timbrado_no_vigente"]},
     {"carpeta": "control-py", "industria": "retail", "pais": "PY", "id": F.ruc_py(733015), "nombre": "Comercial Control del Paraguay Sintética", "moneda": "PYG", "escala": 8_000_000, "semilla": 139, "siembra": []},
+    # Balanza de industrias: los servicios en Guatemala, la construcción en Argentina y la logística en Paraguay.
+    {"carpeta": "servicios-gt", "industria": "servicios", "pais": "GT", "id": F.nit_gt(7145236), "nombre": "Consultores del Pacífico Guatemalteco Sintéticos", "moneda": "GTQ",
+     "escala": 9_000, "semilla": 151,
+     "siembra": ["iva_distinto", "factura_sin_registro", "comision_sin_registrar", "cierre_declarado", "tarea_sin_soporte",
+                 "desviacion", "area_declara_dentro", "proyeccion_vieja"]},
+    {"carpeta": "construccion-ar", "industria": "construccion", "pais": "AR", "id": F.cuit(30, 71566042), "nombre": "Constructora del Paraná Sintética", "moneda": "ARS",
+     "escala": 2_500_000, "semilla": 157,
+     "siembra": ["registro_sin_factura", "xml_duplicado", "cheque_viejo", "requerimiento_vencido", "tarea_vencida",
+                 "traslado_sin_acta", "comprometido_al_limite", "version_distinta"]},
+    {"carpeta": "logistica-py", "industria": "logistica", "pais": "PY", "id": F.ruc_py(845273), "nombre": "Transportes del Chaco Sintéticos", "moneda": "PYG",
+     "escala": 12_000_000, "semilla": 163,
+     "siembra": ["factura_sin_registro", "consignacion_en_transito", "comision_sin_registrar", "cierre_declarado", "requerimiento_en_carta",
+                 "gasto_sin_linea", "proyeccion_sobre_lo_aprobado", "timbrado_no_vigente"]},
 ]
 
 # Las líneas del presupuesto: área, línea, cuenta, centro de costo y el aprobado mensual en
@@ -468,6 +481,9 @@ TESORERIA = {
     "banca-pa": ["caja_bajo_minimo", "firmante_sin_facultad", "covenant_riesgo"],
     "retail-pa": ["pago_sin_aprobacion", "caja_desviada", "vencimiento_cercano"],  # en dólares: sin exposición cambiaria al dólar
     "retail-gt": ["exposicion", "pago_sin_aprobacion", "vencimiento_cercano"],
+    "servicios-gt": ["caja_bajo_minimo", "firmante_sin_facultad", "vencimiento_cercano"],
+    "construccion-ar": ["covenant_riesgo", "caja_desviada", "pago_sin_aprobacion"],
+    "logistica-py": ["exposicion", "caja_bajo_minimo", "firmante_sin_facultad"],
     "mineria-gt": ["covenant_riesgo", "caja_bajo_minimo", "firmante_sin_facultad"],
     "banca-cr": ["exposicion", "firmante_sin_facultad", "covenant_riesgo"],
     "retail-cr": ["caja_bajo_minimo", "pago_sin_aprobacion", "vencimiento_cercano"],
