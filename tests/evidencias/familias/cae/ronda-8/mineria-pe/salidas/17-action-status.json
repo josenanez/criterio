@@ -1,0 +1,22 @@
+{
+  "n": 17,
+  "agente": "remedios",
+  "comando": "action-status",
+  "argumento": "",
+  "inicio": "2026-12-02T15:35:27",
+  "estado": "success",
+  "error": true,
+  "segundos": 1,
+  "turnos": 1,
+  "tokens": 0,
+  "tokens_salida": 0,
+  "costo_usd": 0,
+  "modelo": null,
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json"
+    ],
+    "modificados": [],
+    "borrados": []
+  }
+}

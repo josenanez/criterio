@@ -1,0 +1,27 @@
+{
+  "n": 8,
+  "agente": "ariadna",
+  "comando": "lineage-scan",
+  "argumento": "",
+  "inicio": "2026-12-02T12:09:38",
+  "estado": "success",
+  "error": false,
+  "segundos": 65,
+  "turnos": 14,
+  "tokens": 695031,
+  "tokens_salida": 8115,
+  "costo_usd": 0.506318,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-datos/155799876-2-2022-autoridad-de-tramites-del-istmo-sintetica/calidad/2026-11/reporte-lineage-scan.md",
+      "estado-datos/155799876-2-2022-autoridad-de-tramites-del-istmo-sintetica/corridas/2026-11-25-lineage-scan-1.md",
+      "estado-datos/155799876-2-2022-autoridad-de-tramites-del-istmo-sintetica/corridas/salida-lineage-scan.md"
+    ],
+    "modificados": [
+      "estado-datos/155799876-2-2022-autoridad-de-tramites-del-istmo-sintetica/corridas.json"
+    ],
+    "borrados": []
+  }
+}

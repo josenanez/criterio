@@ -1,0 +1,28 @@
+{
+  "n": 4,
+  "agente": "custodia",
+  "comando": "retention-check",
+  "argumento": "",
+  "inicio": "2026-12-02T19:32:14",
+  "estado": "success",
+  "error": false,
+  "segundos": 24,
+  "turnos": 8,
+  "tokens": 404925,
+  "tokens_salida": 2256,
+  "costo_usd": 0.1331821,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-datos/900555377-petrolera-del-magdalena-medio-sintetica/corridas/2026-11-25-retention-check-1.md",
+      "estado-datos/900555377-petrolera-del-magdalena-medio-sintetica/corridas/salida-retention-check.md",
+      "estado-datos/900555377-petrolera-del-magdalena-medio-sintetica/gobierno/2026-11/reporte-retention-check.md"
+    ],
+    "modificados": [
+      ".criterio/rastro-errores.log",
+      "estado-datos/900555377-petrolera-del-magdalena-medio-sintetica/corridas.json"
+    ],
+    "borrados": []
+  }
+}

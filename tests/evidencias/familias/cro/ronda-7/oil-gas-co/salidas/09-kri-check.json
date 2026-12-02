@@ -1,0 +1,27 @@
+{
+  "n": 9,
+  "agente": "casandra",
+  "comando": "kri-check",
+  "argumento": "",
+  "inicio": "2026-12-02T14:36:06",
+  "estado": "success",
+  "error": false,
+  "segundos": 24,
+  "turnos": 9,
+  "tokens": 406964,
+  "tokens_salida": 2640,
+  "costo_usd": 0.15188279999999998,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-riesgos/900555934-petrolera-de-los-llanos-orientales-sintetica/corridas/2026-11-25-kri-check-1.md",
+      "estado-riesgos/900555934-petrolera-de-los-llanos-orientales-sintetica/corridas/salida-kri-check.md"
+    ],
+    "modificados": [
+      ".criterio/rastro-errores.log",
+      "estado-riesgos/900555934-petrolera-de-los-llanos-orientales-sintetica/corridas.json"
+    ],
+    "borrados": []
+  }
+}

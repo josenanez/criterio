@@ -1,0 +1,27 @@
+{
+  "n": 15,
+  "agente": "tomas",
+  "comando": "budget-committee-pack",
+  "argumento": "",
+  "inicio": "2026-12-02T13:52:44",
+  "estado": "success",
+  "error": false,
+  "segundos": 30,
+  "turnos": 9,
+  "tokens": 491568,
+  "tokens_salida": 3481,
+  "costo_usd": 0.18526349999999997,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-finanzas/88845274-8-transportes-del-chaco-sinteticos/corridas/2026-10-06-budget-committee-pack-1.md",
+      "estado-finanzas/88845274-8-transportes-del-chaco-sinteticos/corridas/salida-budget-committee-pack.md",
+      "estado-finanzas/88845274-8-transportes-del-chaco-sinteticos/presupuesto/2026/reporte-budget-committee-pack.md"
+    ],
+    "modificados": [
+      "estado-finanzas/88845274-8-transportes-del-chaco-sinteticos/corridas.json"
+    ],
+    "borrados": []
+  }
+}

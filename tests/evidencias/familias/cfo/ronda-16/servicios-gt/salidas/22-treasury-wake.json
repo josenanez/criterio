@@ -1,0 +1,29 @@
+{
+  "n": 22,
+  "agente": "aurea",
+  "comando": "treasury-wake",
+  "argumento": "",
+  "inicio": "2026-12-02T12:35:12",
+  "estado": "success",
+  "error": false,
+  "segundos": 8,
+  "turnos": 2,
+  "tokens": 99931,
+  "tokens_salida": 251,
+  "costo_usd": 0.17541759999999998,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/corridas/tesoreria/2026-12-02-treasury-wake-1.html",
+      ".criterio/corridas/tesoreria/2026-12-02-treasury-wake-1.md",
+      ".criterio/en-curso/<sesion>.json",
+      "estado-finanzas/71452362-consultores-del-pacifico-guatemalteco-sinteticos/corridas/2026-10-06-treasury-wake-1.md",
+      "estado-finanzas/71452362-consultores-del-pacifico-guatemalteco-sinteticos/corridas/salida-treasury-wake.md"
+    ],
+    "modificados": [
+      ".criterio/corridas/tesoreria/corridas.json",
+      "estado-finanzas/71452362-consultores-del-pacifico-guatemalteco-sinteticos/corridas.json"
+    ],
+    "borrados": []
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "n": 12,
+  "agente": "constanza",
+  "comando": "regulatory-watch",
+  "argumento": "",
+  "inicio": "2026-12-02T11:47:51",
+  "estado": "success",
+  "error": false,
+  "segundos": 40,
+  "turnos": 10,
+  "tokens": 496795,
+  "tokens_salida": 4147,
+  "costo_usd": 0.4188842,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/corridas/cumplimiento/2026-12-02-regulatory-watch-1.html",
+      ".criterio/corridas/cumplimiento/2026-12-02-regulatory-watch-1.md",
+      ".criterio/en-curso/<sesion>.json",
+      "estado-legal/3101845126-hospital-metropolitano-de-la-meseta-sint/cache/30-normativa/registro-normativo.csv.md",
+      "estado-legal/3101845126-hospital-metropolitano-de-la-meseta-sint/corridas/2026-10-06-regulatory-watch-1.md",
+      "estado-legal/3101845126-hospital-metropolitano-de-la-meseta-sint/corridas/salida-regulatory-watch.md",
+      "estado-legal/3101845126-hospital-metropolitano-de-la-meseta-sint/cumplimiento/2026-09/reporte-regulatory-watch.md"
+    ],
+    "modificados": [
+      ".criterio/corridas/cumplimiento/corridas.json",
+      "estado-legal/3101845126-hospital-metropolitano-de-la-meseta-sint/cache/manifest.json",
+      "estado-legal/3101845126-hospital-metropolitano-de-la-meseta-sint/corridas.json"
+    ],
+    "borrados": []
+  }
+}

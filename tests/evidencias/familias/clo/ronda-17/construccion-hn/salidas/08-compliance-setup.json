@@ -1,0 +1,39 @@
+{
+  "n": 8,
+  "agente": "constanza",
+  "comando": "compliance-setup",
+  "argumento": "legal/08010005824631-constructora-del-valle-de-sula-sintetica",
+  "inicio": "2026-12-02T13:39:58",
+  "estado": "success",
+  "error": false,
+  "segundos": 102,
+  "turnos": 17,
+  "tokens": 802757,
+  "tokens_salida": 13188,
+  "costo_usd": 0.7891603999999999,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/corridas/cumplimiento/2026-12-02-compliance-setup-1.html",
+      ".criterio/corridas/cumplimiento/2026-12-02-compliance-setup-1.md",
+      ".criterio/corridas/cumplimiento/corridas.json",
+      ".criterio/cumplimiento/08010005824631/config.json",
+      ".criterio/en-curso/<sesion>.json",
+      ".criterio/terminos/aceptacion-criterio-compliance-1.9.1-2026-10-06.md",
+      ".criterio/terminos/aceptacion-criterio-compliance-1.9.1-2026-10-06.pdf",
+      ".criterio/terminos/aceptacion-criterio-compliance-1.9.1-2026-10-06.sha256",
+      "estado-legal/08010005824631-constructora-del-valle-de-sula-sintetica/cache/cumplimiento-2026-09/20-reportes/informe-cumplimiento-2026-09.md.md",
+      "estado-legal/08010005824631-constructora-del-valle-de-sula-sintetica/corridas/2026-10-06-compliance-setup-1.md",
+      "estado-legal/08010005824631-constructora-del-valle-de-sula-sintetica/corridas/salida-compliance-setup.md",
+      "estado-legal/08010005824631-constructora-del-valle-de-sula-sintetica/cumplimiento/2026-09/ficha.json",
+      "estado-legal/08010005824631-constructora-del-valle-de-sula-sintetica/cumplimiento/2026-09/reporte-compliance-status.md",
+      "estado-legal/08010005824631-constructora-del-valle-de-sula-sintetica/cumplimiento/2026-09/resultados.json"
+    ],
+    "modificados": [
+      ".criterio/terminos/aceptaciones.json",
+      "estado-legal/08010005824631-constructora-del-valle-de-sula-sintetica/cache/manifest.json",
+      "estado-legal/08010005824631-constructora-del-valle-de-sula-sintetica/corridas.json"
+    ],
+    "borrados": []
+  }
+}

@@ -272,6 +272,51 @@
   },
   {
    "incremento": 8,
+   "version": "1.5.0",
+   "estado": "liberada",
+   "industrias": [],
+   "paises": [
+    {
+     "codigo": "CO",
+     "nombre": {
+      "es": "Colombia",
+      "en": "Colombia"
+     }
+    },
+    {
+     "codigo": "PA",
+     "nombre": {
+      "es": "Panamá",
+      "en": "Panama"
+     }
+    },
+    {
+     "codigo": "CL",
+     "nombre": {
+      "es": "Chile",
+      "en": "Chile"
+     }
+    }
+   ],
+   "es": {
+    "titulo": "Más industrias: petróleo y gas, salud, sector público y telecomunicaciones",
+    "entra": [
+     "Material de prueba de petróleo y gas en Colombia, salud en Panamá, sector público en Panamá y telecomunicaciones en Chile, con sus documentos, sus cifras y sus situaciones",
+     "Cada industria con su propio vocabulario en las tablas, los documentos, los nombres de archivo y las claves; el periodo que la persona da al configurar"
+    ],
+    "prueba": "Ariadna y Custodia en las 4 entidades: 27 de 27 señales en cada una, ninguna de más; el periodo de la clínica, corregido y verificado (CDO-1)"
+   },
+   "en": {
+    "titulo": "More industries: oil and gas, healthcare, the public sector and telecommunications",
+    "entra": [
+     "Test material for oil and gas in Colombia, healthcare in Panama, the public sector in Panama and telecommunications in Chile, with their documents, figures and situations",
+     "Each industry with its own vocabulary in tables, documents, file names and keys; the period the person gives at setup"
+    ],
+    "prueba": "Ariadna and Custodia on the 4 entities: 27 of 27 signals in each, none extra; the clinic's period, corrected and verified (CDO-1)"
+   }
+  },
+  {
+   "incremento": 9,
    "version": null,
    "estado": "siguiente",
    "industrias": [],

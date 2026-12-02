@@ -1,0 +1,20 @@
+{
+  "entidad": "Constructora del Paraná Sintética",
+  "agentes": [
+    "aurea",
+    "clara",
+    "tomas"
+  ],
+  "tokens": 11033506,
+  "senales": {
+    "esperadas": 14,
+    "acertadas": 14,
+    "de_mas": [],
+    "faltantes": []
+  },
+  "extraccion": {
+    "campos": 8,
+    "bien": 8,
+    "mal": []
+  }
+}

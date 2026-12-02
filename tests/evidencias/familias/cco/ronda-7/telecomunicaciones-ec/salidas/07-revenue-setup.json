@@ -1,0 +1,41 @@
+{
+  "n": 7,
+  "agente": "valeria",
+  "comando": "revenue-setup",
+  "argumento": "comercial/1790345688001-telecomunicaciones-empresariales-del-pichincha-sinteticas",
+  "inicio": "2026-12-02T18:51:28",
+  "estado": "success",
+  "error": false,
+  "segundos": 71,
+  "turnos": 19,
+  "tokens": 904128,
+  "tokens_salida": 8262,
+  "costo_usd": 0.6759881999999999,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      ".criterio/ingresos/1790345688001/config.json",
+      ".criterio/terminos/aceptacion-criterio-revenue-1.6.0-2026-11-05.md",
+      ".criterio/terminos/aceptacion-criterio-revenue-1.6.0-2026-11-05.pdf",
+      ".criterio/terminos/aceptacion-criterio-revenue-1.6.0-2026-11-05.sha256",
+      "comercial/1790345688001-telecomunicaciones-empresariales-del-pichincha-sinteticas/_CRITERIO_COMERCIAL.txt",
+      "estado-comercial/1790345688001-telecomunicaciones-empresariales-del-pichincha-sinteticas/cache/40-cotizaciones/COT-2901_cotizacion.pdf.md",
+      "estado-comercial/1790345688001-telecomunicaciones-empresariales-del-pichincha-sinteticas/cache/40-cotizaciones/COT-2902_cotizacion.pdf.md",
+      "estado-comercial/1790345688001-telecomunicaciones-empresariales-del-pichincha-sinteticas/cache/40-cotizaciones/COT-2903_cotizacion.pdf.md",
+      "estado-comercial/1790345688001-telecomunicaciones-empresariales-del-pichincha-sinteticas/cache/40-cotizaciones/COT-2904_cotizacion.pdf.md",
+      "estado-comercial/1790345688001-telecomunicaciones-empresariales-del-pichincha-sinteticas/cache/40-cotizaciones/COT-2905_cotizacion.pdf.md",
+      "estado-comercial/1790345688001-telecomunicaciones-empresariales-del-pichincha-sinteticas/corridas/2026-11-05-revenue-setup-1.md",
+      "estado-comercial/1790345688001-telecomunicaciones-empresariales-del-pichincha-sinteticas/corridas/salida-revenue-setup.md",
+      "estado-comercial/1790345688001-telecomunicaciones-empresariales-del-pichincha-sinteticas/ingresos/2026-10/ficha.json",
+      "estado-comercial/1790345688001-telecomunicaciones-empresariales-del-pichincha-sinteticas/ingresos/2026-10/reporte-won-to-invoice.md",
+      "estado-comercial/1790345688001-telecomunicaciones-empresariales-del-pichincha-sinteticas/ingresos/2026-10/resultados.json"
+    ],
+    "modificados": [
+      ".criterio/terminos/aceptaciones.json",
+      "estado-comercial/1790345688001-telecomunicaciones-empresariales-del-pichincha-sinteticas/cache/manifest.json",
+      "estado-comercial/1790345688001-telecomunicaciones-empresariales-del-pichincha-sinteticas/corridas.json"
+    ],
+    "borrados": []
+  }
+}

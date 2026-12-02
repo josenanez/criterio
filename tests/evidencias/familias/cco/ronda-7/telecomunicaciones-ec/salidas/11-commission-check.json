@@ -1,0 +1,30 @@
+{
+  "n": 11,
+  "agente": "valeria",
+  "comando": "commission-check",
+  "argumento": "",
+  "inicio": "2026-12-02T18:54:19",
+  "estado": "success",
+  "error": false,
+  "segundos": 22,
+  "turnos": 7,
+  "tokens": 352519,
+  "tokens_salida": 2261,
+  "costo_usd": 0.13960920000000002,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/corridas/ingresos/2026-12-02-commission-check-1.html",
+      ".criterio/corridas/ingresos/2026-12-02-commission-check-1.md",
+      ".criterio/en-curso/<sesion>.json",
+      "estado-comercial/1790345688001-telecomunicaciones-empresariales-del-pichincha-sinteticas/corridas/2026-11-05-commission-check-1.md",
+      "estado-comercial/1790345688001-telecomunicaciones-empresariales-del-pichincha-sinteticas/corridas/salida-commission-check.md",
+      "estado-comercial/1790345688001-telecomunicaciones-empresariales-del-pichincha-sinteticas/ingresos/2026-11/reporte-commission-check.md"
+    ],
+    "modificados": [
+      ".criterio/corridas/ingresos/corridas.json",
+      "estado-comercial/1790345688001-telecomunicaciones-empresariales-del-pichincha-sinteticas/corridas.json"
+    ],
+    "borrados": []
+  }
+}

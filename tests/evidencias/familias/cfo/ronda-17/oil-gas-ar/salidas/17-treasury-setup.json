@@ -1,0 +1,36 @@
+{
+  "n": 17,
+  "agente": "aurea",
+  "comando": "treasury-setup",
+  "argumento": "finanzas/30717331598-operadora-de-vaca-muerta-sintetica",
+  "inicio": "2026-12-02T19:05:49",
+  "estado": "success",
+  "error": false,
+  "segundos": 53,
+  "turnos": 9,
+  "tokens": 500074,
+  "tokens_salida": 5511,
+  "costo_usd": 0.5015218,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/corridas/tesoreria/2026-12-02-treasury-setup-1.html",
+      ".criterio/corridas/tesoreria/2026-12-02-treasury-setup-1.md",
+      ".criterio/corridas/tesoreria/corridas.json",
+      ".criterio/en-curso/<sesion>.json",
+      ".criterio/terminos/aceptacion-criterio-treasury-1.8.0-2026-10-06.md",
+      ".criterio/terminos/aceptacion-criterio-treasury-1.8.0-2026-10-06.pdf",
+      ".criterio/terminos/aceptacion-criterio-treasury-1.8.0-2026-10-06.sha256",
+      ".criterio/tesoreria/30717331598/config.json",
+      "estado-finanzas/30717331598-operadora-de-vaca-muerta-sintetica/corridas/2026-10-06-treasury-setup-1.md",
+      "estado-finanzas/30717331598-operadora-de-vaca-muerta-sintetica/corridas/salida-treasury-setup.md",
+      "estado-finanzas/30717331598-operadora-de-vaca-muerta-sintetica/tesoreria/2026-09/reporte-cash-position.md",
+      "estado-finanzas/30717331598-operadora-de-vaca-muerta-sintetica/tesoreria/2026-09/resultados.json"
+    ],
+    "modificados": [
+      ".criterio/terminos/aceptaciones.json",
+      "estado-finanzas/30717331598-operadora-de-vaca-muerta-sintetica/corridas.json"
+    ],
+    "borrados": []
+  }
+}

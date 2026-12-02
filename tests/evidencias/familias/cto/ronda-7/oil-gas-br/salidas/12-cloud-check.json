@@ -1,0 +1,28 @@
+{
+  "n": 12,
+  "agente": "domingo",
+  "comando": "cloud-check",
+  "argumento": "",
+  "inicio": "2026-12-02T20:02:13",
+  "estado": "success",
+  "error": false,
+  "segundos": 19,
+  "turnos": 7,
+  "tokens": 348875,
+  "tokens_salida": 1867,
+  "costo_usd": 0.11841430000000001,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-tecnologia/61234567000188-petroleira-do-espirito-santo-sintetica/activos/2026-11/reporte-cloud-check.md",
+      "estado-tecnologia/61234567000188-petroleira-do-espirito-santo-sintetica/corridas/2026-11-25-cloud-check-1.md",
+      "estado-tecnologia/61234567000188-petroleira-do-espirito-santo-sintetica/corridas/salida-cloud-check.md"
+    ],
+    "modificados": [
+      ".criterio/rastro-errores.log",
+      "estado-tecnologia/61234567000188-petroleira-do-espirito-santo-sintetica/corridas.json"
+    ],
+    "borrados": []
+  }
+}

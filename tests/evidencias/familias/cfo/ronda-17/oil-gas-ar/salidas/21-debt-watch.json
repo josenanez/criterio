@@ -1,0 +1,30 @@
+{
+  "n": 21,
+  "agente": "aurea",
+  "comando": "debt-watch",
+  "argumento": "",
+  "inicio": "2026-12-02T19:08:17",
+  "estado": "success",
+  "error": false,
+  "segundos": 24,
+  "turnos": 8,
+  "tokens": 409327,
+  "tokens_salida": 2717,
+  "costo_usd": 0.1580255,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/corridas/tesoreria/2026-12-02-debt-watch-1.html",
+      ".criterio/corridas/tesoreria/2026-12-02-debt-watch-1.md",
+      ".criterio/en-curso/<sesion>.json",
+      "estado-finanzas/30717331598-operadora-de-vaca-muerta-sintetica/corridas/2026-10-06-debt-watch-1.md",
+      "estado-finanzas/30717331598-operadora-de-vaca-muerta-sintetica/corridas/salida-debt-watch.md",
+      "estado-finanzas/30717331598-operadora-de-vaca-muerta-sintetica/tesoreria/2026-09/reporte-debt-watch.md"
+    ],
+    "modificados": [
+      ".criterio/corridas/tesoreria/corridas.json",
+      "estado-finanzas/30717331598-operadora-de-vaca-muerta-sintetica/corridas.json"
+    ],
+    "borrados": []
+  }
+}

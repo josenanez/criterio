@@ -1,0 +1,28 @@
+{
+  "n": 5,
+  "agente": "custodia",
+  "comando": "glossary-check",
+  "argumento": "",
+  "inicio": "2026-12-02T12:06:51",
+  "estado": "success",
+  "error": false,
+  "segundos": 22,
+  "turnos": 8,
+  "tokens": 405749,
+  "tokens_salida": 2367,
+  "costo_usd": 0.1355451,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-datos/155799876-2-2022-autoridad-de-tramites-del-istmo-sintetica/corridas/2026-11-25-glossary-check-1.md",
+      "estado-datos/155799876-2-2022-autoridad-de-tramites-del-istmo-sintetica/corridas/salida-glossary-check.md",
+      "estado-datos/155799876-2-2022-autoridad-de-tramites-del-istmo-sintetica/gobierno/2026-11/reporte-glossary-check.md"
+    ],
+    "modificados": [
+      ".criterio/rastro-errores.log",
+      "estado-datos/155799876-2-2022-autoridad-de-tramites-del-istmo-sintetica/corridas.json"
+    ],
+    "borrados": []
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "entidad": "Petroleira do Espírito Santo Sintética",
+  "agentes": [
+    "domingo",
+    "fausto"
+  ],
+  "tokens": 7164177,
+  "senales": {
+    "esperadas": 24,
+    "acertadas": 24,
+    "de_mas": [],
+    "faltantes": []
+  },
+  "extraccion": {
+    "campos": 61,
+    "bien": 61,
+    "mal": []
+  }
+}

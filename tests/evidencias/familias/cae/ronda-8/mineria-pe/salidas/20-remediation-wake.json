@@ -1,0 +1,22 @@
+{
+  "n": 20,
+  "agente": "remedios",
+  "comando": "remediation-wake",
+  "argumento": "",
+  "inicio": "2026-12-02T15:35:32",
+  "estado": "success",
+  "error": true,
+  "segundos": 2,
+  "turnos": 1,
+  "tokens": 0,
+  "tokens_salida": 0,
+  "costo_usd": 0,
+  "modelo": null,
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json"
+    ],
+    "modificados": [],
+    "borrados": []
+  }
+}

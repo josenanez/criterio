@@ -1,0 +1,29 @@
+{
+  "n": 12,
+  "agente": "ariadna",
+  "comando": "lineage-wake",
+  "argumento": "",
+  "inicio": "2026-12-02T18:46:11",
+  "estado": "success",
+  "error": false,
+  "segundos": 56,
+  "turnos": 17,
+  "tokens": 668509,
+  "tokens_salida": 6579,
+  "costo_usd": 0.5053734000000001,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-datos/76654321-7-telecomunicaciones-del-biobio-sinteticas/corridas/2026-11-25-lineage-scan-2.md",
+      "estado-datos/76654321-7-telecomunicaciones-del-biobio-sinteticas/corridas/2026-11-25-lineage-wake-1.md",
+      "estado-datos/76654321-7-telecomunicaciones-del-biobio-sinteticas/corridas/salida-lineage-wake.md"
+    ],
+    "modificados": [
+      ".criterio/rastro-errores.log",
+      "estado-datos/76654321-7-telecomunicaciones-del-biobio-sinteticas/corridas.json",
+      "estado-datos/76654321-7-telecomunicaciones-del-biobio-sinteticas/corridas/salida-lineage-scan.md"
+    ],
+    "borrados": []
+  }
+}

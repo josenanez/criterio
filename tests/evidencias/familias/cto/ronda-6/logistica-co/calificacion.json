@@ -1,0 +1,19 @@
+{
+  "entidad": "Transportes y Bodegas del Magdalena Sintéticos",
+  "agentes": [
+    "domingo",
+    "fausto"
+  ],
+  "tokens": 7206108,
+  "senales": {
+    "esperadas": 24,
+    "acertadas": 24,
+    "de_mas": [],
+    "faltantes": []
+  },
+  "extraccion": {
+    "campos": 61,
+    "bien": 61,
+    "mal": []
+  }
+}

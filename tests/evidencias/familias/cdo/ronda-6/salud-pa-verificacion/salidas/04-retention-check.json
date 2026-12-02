@@ -1,0 +1,27 @@
+{
+  "n": 4,
+  "agente": "custodia",
+  "comando": "retention-check",
+  "argumento": "",
+  "inicio": "2026-12-02T15:00:26",
+  "estado": "success",
+  "error": false,
+  "segundos": 29,
+  "turnos": 8,
+  "tokens": 407404,
+  "tokens_salida": 2985,
+  "costo_usd": 0.157967,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-datos/155712345-2-2020-hospital-del-istmo-sintetico/corridas/2026-11-25-retention-check-1.md",
+      "estado-datos/155712345-2-2020-hospital-del-istmo-sintetico/corridas/salida-retention-check.md",
+      "estado-datos/155712345-2-2020-hospital-del-istmo-sintetico/gobierno/2026-11/reporte-retention-check.md"
+    ],
+    "modificados": [
+      "estado-datos/155712345-2-2020-hospital-del-istmo-sintetico/corridas.json"
+    ],
+    "borrados": []
+  }
+}

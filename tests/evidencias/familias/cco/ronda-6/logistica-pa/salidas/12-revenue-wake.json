@@ -1,0 +1,32 @@
+{
+  "n": 12,
+  "agente": "valeria",
+  "comando": "revenue-wake",
+  "argumento": "",
+  "inicio": "2026-12-02T14:13:35",
+  "estado": "success",
+  "error": false,
+  "segundos": 54,
+  "turnos": 14,
+  "tokens": 616220,
+  "tokens_salida": 6239,
+  "costo_usd": 0.48353500000000005,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/corridas/ingresos/2026-12-02-revenue-wake-1.html",
+      ".criterio/corridas/ingresos/2026-12-02-revenue-wake-1.md",
+      ".criterio/en-curso/<sesion>.json",
+      "estado-comercial/155745678-2-2019-operadora-logistica-de-colon-sintetica/corridas/2026-11-05-commission-check-2.md",
+      "estado-comercial/155745678-2-2019-operadora-logistica-de-colon-sintetica/corridas/2026-11-05-deal-scan-2.md",
+      "estado-comercial/155745678-2-2019-operadora-logistica-de-colon-sintetica/corridas/2026-11-05-revenue-wake-1.md",
+      "estado-comercial/155745678-2-2019-operadora-logistica-de-colon-sintetica/corridas/salida-revenue-wake.md",
+      "estado-comercial/155745678-2-2019-operadora-logistica-de-colon-sintetica/ingresos/2026-10/reporte-commission-check.md"
+    ],
+    "modificados": [
+      ".criterio/corridas/ingresos/corridas.json",
+      "estado-comercial/155745678-2-2019-operadora-logistica-de-colon-sintetica/corridas.json"
+    ],
+    "borrados": []
+  }
+}

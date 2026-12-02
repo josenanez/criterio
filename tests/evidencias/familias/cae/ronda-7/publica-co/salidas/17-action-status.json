@@ -1,0 +1,27 @@
+{
+  "n": 17,
+  "agente": "remedios",
+  "comando": "action-status",
+  "argumento": "",
+  "inicio": "2026-12-02T12:01:50",
+  "estado": "success",
+  "error": false,
+  "segundos": 22,
+  "turnos": 7,
+  "tokens": 352748,
+  "tokens_salida": 2228,
+  "costo_usd": 0.1384435,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-auditoria/899999432-instituto-departamental-de-fomento-sintetico/corridas/2026-11-24-action-status-1.md",
+      "estado-auditoria/899999432-instituto-departamental-de-fomento-sintetico/corridas/salida-action-status.md"
+    ],
+    "modificados": [
+      ".criterio/rastro-errores.log",
+      "estado-auditoria/899999432-instituto-departamental-de-fomento-sintetico/corridas.json"
+    ],
+    "borrados": []
+  }
+}

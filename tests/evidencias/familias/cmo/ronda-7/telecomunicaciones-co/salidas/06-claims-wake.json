@@ -1,0 +1,29 @@
+{
+  "n": 6,
+  "agente": "lucia",
+  "comando": "claims-wake",
+  "argumento": "",
+  "inicio": "2026-12-02T18:33:14",
+  "estado": "success",
+  "error": false,
+  "segundos": 45,
+  "turnos": 15,
+  "tokens": 668883,
+  "tokens_salida": 4998,
+  "costo_usd": 0.47495560000000003,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-mercadeo/901555218-operador-movil-andino-sintetico/corridas/2026-11-25-claims-scan-2.md",
+      "estado-mercadeo/901555218-operador-movil-andino-sintetico/corridas/2026-11-25-claims-wake-1.md",
+      "estado-mercadeo/901555218-operador-movil-andino-sintetico/corridas/salida-claims-wake.md"
+    ],
+    "modificados": [
+      ".criterio/rastro-errores.log",
+      "estado-mercadeo/901555218-operador-movil-andino-sintetico/corridas.json",
+      "estado-mercadeo/901555218-operador-movil-andino-sintetico/corridas/salida-claims-scan.md"
+    ],
+    "borrados": []
+  }
+}

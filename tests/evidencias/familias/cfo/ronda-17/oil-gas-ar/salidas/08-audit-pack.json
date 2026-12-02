@@ -1,0 +1,27 @@
+{
+  "n": 8,
+  "agente": "clara",
+  "comando": "audit-pack",
+  "argumento": "",
+  "inicio": "2026-12-02T18:59:55",
+  "estado": "success",
+  "error": false,
+  "segundos": 25,
+  "turnos": 9,
+  "tokens": 461267,
+  "tokens_salida": 2544,
+  "costo_usd": 0.1613273,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-finanzas/30717331598-operadora-de-vaca-muerta-sintetica/cierre/2026-09/reporte-audit-pack.md",
+      "estado-finanzas/30717331598-operadora-de-vaca-muerta-sintetica/corridas/2026-10-06-audit-pack-1.md",
+      "estado-finanzas/30717331598-operadora-de-vaca-muerta-sintetica/corridas/salida-audit-pack.md"
+    ],
+    "modificados": [
+      "estado-finanzas/30717331598-operadora-de-vaca-muerta-sintetica/corridas.json"
+    ],
+    "borrados": []
+  }
+}

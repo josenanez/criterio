@@ -1,0 +1,33 @@
+{
+  "n": 2,
+  "agente": "augusto",
+  "comando": "pipeline-scan",
+  "argumento": "",
+  "inicio": "2026-12-02T14:06:56",
+  "estado": "success",
+  "error": false,
+  "segundos": 53,
+  "turnos": 13,
+  "tokens": 704503,
+  "tokens_salida": 6105,
+  "costo_usd": 0.5358301999999999,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/corridas/comercial/2026-12-02-pipeline-scan-1.html",
+      ".criterio/corridas/comercial/2026-12-02-pipeline-scan-1.md",
+      ".criterio/en-curso/<sesion>.json",
+      "estado-comercial/155745678-2-2019-operadora-logistica-de-colon-sintetica/cache/20-comite/acta-comite-2026-10-02.docx.md",
+      "estado-comercial/155745678-2-2019-operadora-logistica-de-colon-sintetica/comercial/2026-10/reporte-pipeline-scan.md",
+      "estado-comercial/155745678-2-2019-operadora-logistica-de-colon-sintetica/corridas/2026-11-05-pipeline-scan-1.md",
+      "estado-comercial/155745678-2-2019-operadora-logistica-de-colon-sintetica/corridas/salida-pipeline-scan.md",
+      "estado-comercial/155745678-2-2019-operadora-logistica-de-colon-sintetica/indice.json"
+    ],
+    "modificados": [
+      ".criterio/corridas/comercial/corridas.json",
+      "estado-comercial/155745678-2-2019-operadora-logistica-de-colon-sintetica/cache/manifest.json",
+      "estado-comercial/155745678-2-2019-operadora-logistica-de-colon-sintetica/corridas.json"
+    ],
+    "borrados": []
+  }
+}

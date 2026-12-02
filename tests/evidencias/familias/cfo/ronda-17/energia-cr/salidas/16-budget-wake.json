@@ -1,0 +1,30 @@
+{
+  "n": 16,
+  "agente": "tomas",
+  "comando": "budget-wake",
+  "argumento": "",
+  "inicio": "2026-12-02T18:03:39",
+  "estado": "success",
+  "error": false,
+  "segundos": 59,
+  "turnos": 14,
+  "tokens": 521769,
+  "tokens_salida": 6997,
+  "costo_usd": 0.5215162,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-finanzas/3101778341-generadora-eolica-de-guanacaste-sintetica/corridas/2026-10-06-budget-scan-2.md",
+      "estado-finanzas/3101778341-generadora-eolica-de-guanacaste-sintetica/corridas/2026-10-06-budget-wake-1.md",
+      "estado-finanzas/3101778341-generadora-eolica-de-guanacaste-sintetica/corridas/2026-10-06-forecast-2.md",
+      "estado-finanzas/3101778341-generadora-eolica-de-guanacaste-sintetica/corridas/2026-10-06-variance-report-2.md",
+      "estado-finanzas/3101778341-generadora-eolica-de-guanacaste-sintetica/corridas/salida-budget-wake.md"
+    ],
+    "modificados": [
+      "estado-finanzas/3101778341-generadora-eolica-de-guanacaste-sintetica/corridas.json",
+      "estado-finanzas/3101778341-generadora-eolica-de-guanacaste-sintetica/corridas/salida-budget-scan.md"
+    ],
+    "borrados": []
+  }
+}

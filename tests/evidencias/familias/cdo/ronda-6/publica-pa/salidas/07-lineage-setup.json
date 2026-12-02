@@ -1,0 +1,36 @@
+{
+  "n": 7,
+  "agente": "ariadna",
+  "comando": "lineage-setup",
+  "argumento": "datos/155799876-2-2022-autoridad-de-tramites-del-istmo-sintetica",
+  "inicio": "2026-12-02T12:07:57",
+  "estado": "success",
+  "error": false,
+  "segundos": 101,
+  "turnos": 19,
+  "tokens": 1032221,
+  "tokens_salida": 12486,
+  "costo_usd": 0.7998118000000001,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/calidad/155799876-2-2022/config.json",
+      ".criterio/en-curso/<sesion>.json",
+      ".criterio/terminos/aceptacion-criterio-data-quality-1.4.0-2026-11-25.md",
+      ".criterio/terminos/aceptacion-criterio-data-quality-1.4.0-2026-11-25.pdf",
+      ".criterio/terminos/aceptacion-criterio-data-quality-1.4.0-2026-11-25.sha256",
+      "datos/155799876-2-2022-autoridad-de-tramites-del-istmo-sintetica/_CRITERIO_DATOS.txt",
+      "estado-datos/155799876-2-2022-autoridad-de-tramites-del-istmo-sintetica/calidad/2026-11/ficha.json",
+      "estado-datos/155799876-2-2022-autoridad-de-tramites-del-istmo-sintetica/calidad/2026-11/reporte-figure-check.md",
+      "estado-datos/155799876-2-2022-autoridad-de-tramites-del-istmo-sintetica/calidad/2026-11/resultados.json",
+      "estado-datos/155799876-2-2022-autoridad-de-tramites-del-istmo-sintetica/corridas/2026-11-25-lineage-setup-1.md",
+      "estado-datos/155799876-2-2022-autoridad-de-tramites-del-istmo-sintetica/corridas/salida-lineage-setup.md"
+    ],
+    "modificados": [
+      ".criterio/rastro-errores.log",
+      ".criterio/terminos/aceptaciones.json",
+      "estado-datos/155799876-2-2022-autoridad-de-tramites-del-istmo-sintetica/corridas.json"
+    ],
+    "borrados": []
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "n": 11,
+  "agente": "domingo",
+  "comando": "vendor-check",
+  "argumento": "",
+  "inicio": "2026-12-02T20:01:50",
+  "estado": "success",
+  "error": false,
+  "segundos": 23,
+  "turnos": 8,
+  "tokens": 400596,
+  "tokens_salida": 1873,
+  "costo_usd": 0.1251433,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-tecnologia/61234567000188-petroleira-do-espirito-santo-sintetica/activos/2026-11/reporte-vendor-check.md",
+      "estado-tecnologia/61234567000188-petroleira-do-espirito-santo-sintetica/corridas/2026-11-25-vendor-check-1.md",
+      "estado-tecnologia/61234567000188-petroleira-do-espirito-santo-sintetica/corridas/salida-vendor-check.md"
+    ],
+    "modificados": [
+      ".criterio/rastro-errores.log",
+      "estado-tecnologia/61234567000188-petroleira-do-espirito-santo-sintetica/corridas.json"
+    ],
+    "borrados": []
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "n": 9,
+  "agente": "domingo",
+  "comando": "asset-check",
+  "argumento": "",
+  "inicio": "2026-12-02T18:13:31",
+  "estado": "success",
+  "error": false,
+  "segundos": 22,
+  "turnos": 8,
+  "tokens": 357544,
+  "tokens_salida": 2531,
+  "costo_usd": 0.14758559999999998,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-tecnologia/900555698-comercializadora-de-energia-del-caribe-sintetica/corridas/2026-11-25-asset-check-1.md",
+      "estado-tecnologia/900555698-comercializadora-de-energia-del-caribe-sintetica/corridas/salida-asset-check.md"
+    ],
+    "modificados": [
+      ".criterio/rastro-errores.log",
+      "estado-tecnologia/900555698-comercializadora-de-energia-del-caribe-sintetica/corridas.json"
+    ],
+    "borrados": []
+  }
+}

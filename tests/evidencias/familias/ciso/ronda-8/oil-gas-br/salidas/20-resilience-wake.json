@@ -1,0 +1,31 @@
+{
+  "n": 20,
+  "agente": "amparo",
+  "comando": "resilience-wake",
+  "argumento": "",
+  "inicio": "2026-12-02T19:53:24",
+  "estado": "success",
+  "error": false,
+  "segundos": 62,
+  "turnos": 19,
+  "tokens": 780805,
+  "tokens_salida": 7072,
+  "costo_usd": 0.5822878,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/corridas/resiliencia/2026-12-02-resilience-wake-1.html",
+      ".criterio/corridas/resiliencia/2026-12-02-resilience-wake-1.md",
+      ".criterio/en-curso/<sesion>.json",
+      "estado-seguridad/45678912000155-petroleira-da-bacia-de-santos-sintetica/corridas/2026-10-15-resilience-scan-2.md",
+      "estado-seguridad/45678912000155-petroleira-da-bacia-de-santos-sintetica/corridas/2026-10-15-resilience-wake-1.md",
+      "estado-seguridad/45678912000155-petroleira-da-bacia-de-santos-sintetica/corridas/salida-resilience-wake.md"
+    ],
+    "modificados": [
+      ".criterio/corridas/resiliencia/corridas.json",
+      "estado-seguridad/45678912000155-petroleira-da-bacia-de-santos-sintetica/corridas.json",
+      "estado-seguridad/45678912000155-petroleira-da-bacia-de-santos-sintetica/corridas/salida-resilience-scan.md"
+    ],
+    "borrados": []
+  }
+}

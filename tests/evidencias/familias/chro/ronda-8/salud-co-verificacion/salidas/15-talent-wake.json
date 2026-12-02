@@ -1,0 +1,29 @@
+{
+  "n": 15,
+  "agente": "candido",
+  "comando": "talent-wake",
+  "argumento": "",
+  "inicio": "2026-12-02T14:57:14",
+  "estado": "success",
+  "error": false,
+  "segundos": 48,
+  "turnos": 11,
+  "tokens": 442590,
+  "tokens_salida": 5999,
+  "costo_usd": 0.44307480000000005,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-talento/900888321-clinica-altos-del-valle-sintetica/corridas/2026-11-16-talent-scan-2.md",
+      "estado-talento/900888321-clinica-altos-del-valle-sintetica/corridas/2026-11-16-talent-wake-1.md",
+      "estado-talento/900888321-clinica-altos-del-valle-sintetica/corridas/salida-talent-wake.md"
+    ],
+    "modificados": [
+      ".criterio/rastro-errores.log",
+      "estado-talento/900888321-clinica-altos-del-valle-sintetica/corridas.json",
+      "estado-talento/900888321-clinica-altos-del-valle-sintetica/corridas/salida-talent-scan.md"
+    ],
+    "borrados": []
+  }
+}

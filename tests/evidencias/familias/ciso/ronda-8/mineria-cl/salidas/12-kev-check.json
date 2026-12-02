@@ -1,0 +1,30 @@
+{
+  "n": 12,
+  "agente": "guillermo",
+  "comando": "kev-check",
+  "argumento": "",
+  "inicio": "2026-12-02T17:47:04",
+  "estado": "success",
+  "error": false,
+  "segundos": 27,
+  "turnos": 11,
+  "tokens": 478052,
+  "tokens_salida": 3435,
+  "costo_usd": 0.17619859999999998,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/corridas/vulnerabilidades/2026-12-02-kev-check-1.html",
+      ".criterio/corridas/vulnerabilidades/2026-12-02-kev-check-1.md",
+      ".criterio/en-curso/<sesion>.json",
+      "estado-seguridad/766123458-minera-del-desierto-de-atacama-sintetica/corridas/2026-10-15-kev-check-1.md",
+      "estado-seguridad/766123458-minera-del-desierto-de-atacama-sintetica/corridas/salida-kev-check.md",
+      "estado-seguridad/766123458-minera-del-desierto-de-atacama-sintetica/vulnerabilidades/2026-10/reporte-kev-check.md"
+    ],
+    "modificados": [
+      ".criterio/corridas/vulnerabilidades/corridas.json",
+      "estado-seguridad/766123458-minera-del-desierto-de-atacama-sintetica/corridas.json"
+    ],
+    "borrados": []
+  }
+}

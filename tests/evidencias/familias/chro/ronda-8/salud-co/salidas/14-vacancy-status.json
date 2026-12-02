@@ -1,0 +1,27 @@
+{
+  "n": 14,
+  "agente": "candido",
+  "comando": "vacancy-status",
+  "argumento": "",
+  "inicio": "2026-12-02T11:30:26",
+  "estado": "success",
+  "error": false,
+  "segundos": 20,
+  "turnos": 8,
+  "tokens": 401028,
+  "tokens_salida": 1917,
+  "costo_usd": 0.1392448,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-talento/900888321-clinica-altos-del-valle-sintetica/corridas/2026-11-16-vacancy-status-1.md",
+      "estado-talento/900888321-clinica-altos-del-valle-sintetica/corridas/salida-vacancy-status.md"
+    ],
+    "modificados": [
+      ".criterio/rastro-errores.log",
+      "estado-talento/900888321-clinica-altos-del-valle-sintetica/corridas.json"
+    ],
+    "borrados": []
+  }
+}

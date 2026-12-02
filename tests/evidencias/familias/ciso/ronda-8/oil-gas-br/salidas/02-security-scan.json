@@ -1,0 +1,28 @@
+{
+  "n": 2,
+  "agente": "alexis",
+  "comando": "security-scan",
+  "argumento": "",
+  "inicio": "2026-12-02T19:40:05",
+  "estado": "success",
+  "error": false,
+  "segundos": 53,
+  "turnos": 17,
+  "tokens": 690020,
+  "tokens_salida": 5904,
+  "costo_usd": 0.5848018,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-seguridad/45678912000155-petroleira-da-bacia-de-santos-sintetica/corridas/2026-10-15-security-scan-1.md",
+      "estado-seguridad/45678912000155-petroleira-da-bacia-de-santos-sintetica/corridas/salida-security-scan.md",
+      "estado-seguridad/45678912000155-petroleira-da-bacia-de-santos-sintetica/indice.json",
+      "estado-seguridad/45678912000155-petroleira-da-bacia-de-santos-sintetica/seguridad/2026-10/reporte-security-scan.md"
+    ],
+    "modificados": [
+      "estado-seguridad/45678912000155-petroleira-da-bacia-de-santos-sintetica/corridas.json"
+    ],
+    "borrados": []
+  }
+}

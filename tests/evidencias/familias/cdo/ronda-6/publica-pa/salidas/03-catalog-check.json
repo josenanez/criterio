@@ -1,0 +1,26 @@
+{
+  "n": 3,
+  "agente": "custodia",
+  "comando": "catalog-check",
+  "argumento": "",
+  "inicio": "2026-12-02T12:06:00",
+  "estado": "success",
+  "error": false,
+  "segundos": 26,
+  "turnos": 8,
+  "tokens": 405884,
+  "tokens_salida": 2577,
+  "costo_usd": 0.1386399,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-datos/155799876-2-2022-autoridad-de-tramites-del-istmo-sintetica/corridas/2026-11-25-catalog-check-1.md",
+      "estado-datos/155799876-2-2022-autoridad-de-tramites-del-istmo-sintetica/corridas/salida-catalog-check.md"
+    ],
+    "modificados": [
+      "estado-datos/155799876-2-2022-autoridad-de-tramites-del-istmo-sintetica/corridas.json"
+    ],
+    "borrados": []
+  }
+}

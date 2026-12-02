@@ -1,0 +1,27 @@
+{
+  "n": 19,
+  "agente": "amparo",
+  "comando": "continuity-tests",
+  "argumento": "",
+  "inicio": "2026-12-02T14:28:48",
+  "estado": "success",
+  "error": false,
+  "segundos": 25,
+  "turnos": 8,
+  "tokens": 409262,
+  "tokens_salida": 2989,
+  "costo_usd": 0.1588866,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-seguridad/900555812-operadora-de-campos-del-llano-sintetica/corridas/2026-10-15-continuity-tests-1.md",
+      "estado-seguridad/900555812-operadora-de-campos-del-llano-sintetica/corridas/salida-continuity-tests.md",
+      "estado-seguridad/900555812-operadora-de-campos-del-llano-sintetica/resiliencia/2026-10/reporte-continuity-tests.md"
+    ],
+    "modificados": [
+      "estado-seguridad/900555812-operadora-de-campos-del-llano-sintetica/corridas.json"
+    ],
+    "borrados": []
+  }
+}

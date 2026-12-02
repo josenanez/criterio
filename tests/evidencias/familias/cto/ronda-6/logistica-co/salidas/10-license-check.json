@@ -1,0 +1,27 @@
+{
+  "n": 10,
+  "agente": "domingo",
+  "comando": "license-check",
+  "argumento": "",
+  "inicio": "2026-12-02T14:03:25",
+  "estado": "success",
+  "error": false,
+  "segundos": 23,
+  "turnos": 8,
+  "tokens": 402251,
+  "tokens_salida": 2189,
+  "costo_usd": 0.1299777,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-tecnologia/901444777-transportes-y-bodegas-del-magdalena-sinteticos/activos/2026-11/reporte-license-check.md",
+      "estado-tecnologia/901444777-transportes-y-bodegas-del-magdalena-sinteticos/corridas/2026-11-25-license-check-1.md",
+      "estado-tecnologia/901444777-transportes-y-bodegas-del-magdalena-sinteticos/corridas/salida-license-check.md"
+    ],
+    "modificados": [
+      "estado-tecnologia/901444777-transportes-y-bodegas-del-magdalena-sinteticos/corridas.json"
+    ],
+    "borrados": []
+  }
+}

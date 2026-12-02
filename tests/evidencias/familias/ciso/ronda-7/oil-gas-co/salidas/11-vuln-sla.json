@@ -1,0 +1,26 @@
+{
+  "n": 11,
+  "agente": "guillermo",
+  "comando": "vuln-sla",
+  "argumento": "",
+  "inicio": "2026-12-02T14:22:48",
+  "estado": "success",
+  "error": false,
+  "segundos": 34,
+  "turnos": 9,
+  "tokens": 414294,
+  "tokens_salida": 5054,
+  "costo_usd": 0.18716920000000004,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-seguridad/900555812-operadora-de-campos-del-llano-sintetica/corridas/2026-10-15-vuln-sla-1.md",
+      "estado-seguridad/900555812-operadora-de-campos-del-llano-sintetica/corridas/salida-vuln-sla.md"
+    ],
+    "modificados": [
+      "estado-seguridad/900555812-operadora-de-campos-del-llano-sintetica/corridas.json"
+    ],
+    "borrados": []
+  }
+}

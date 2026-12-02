@@ -1,0 +1,28 @@
+{
+  "n": 5,
+  "agente": "custodia",
+  "comando": "glossary-check",
+  "argumento": "",
+  "inicio": "2026-12-02T19:32:39",
+  "estado": "success",
+  "error": false,
+  "segundos": 27,
+  "turnos": 7,
+  "tokens": 355986,
+  "tokens_salida": 3782,
+  "costo_usd": 0.1479509,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-datos/900555377-petrolera-del-magdalena-medio-sintetica/corridas/2026-11-25-glossary-check-1.md",
+      "estado-datos/900555377-petrolera-del-magdalena-medio-sintetica/corridas/salida-glossary-check.md",
+      "estado-datos/900555377-petrolera-del-magdalena-medio-sintetica/gobierno/2026-11/reporte-glossary-check.md"
+    ],
+    "modificados": [
+      ".criterio/rastro-errores.log",
+      "estado-datos/900555377-petrolera-del-magdalena-medio-sintetica/corridas.json"
+    ],
+    "borrados": []
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "n": 12,
+  "agente": "candido",
+  "comando": "candidate-fit",
+  "argumento": "",
+  "inicio": "2026-12-02T19:18:57",
+  "estado": "success",
+  "error": false,
+  "segundos": 31,
+  "turnos": 8,
+  "tokens": 414342,
+  "tokens_salida": 4532,
+  "costo_usd": 0.177763,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-talento/1792876543001-operadora-petrolera-del-oriente-sintetica/corridas/2026-11-16-candidate-fit-1.md",
+      "estado-talento/1792876543001-operadora-petrolera-del-oriente-sintetica/corridas/salida-candidate-fit.md",
+      "estado-talento/1792876543001-operadora-petrolera-del-oriente-sintetica/seleccion/2026-11/reporte-candidate-fit.md"
+    ],
+    "modificados": [
+      "estado-talento/1792876543001-operadora-petrolera-del-oriente-sintetica/corridas.json"
+    ],
+    "borrados": []
+  }
+}

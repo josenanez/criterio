@@ -1,0 +1,27 @@
+{
+  "n": 12,
+  "agente": "guillermo",
+  "comando": "kev-check",
+  "argumento": "",
+  "inicio": "2026-12-02T19:46:44",
+  "estado": "success",
+  "error": false,
+  "segundos": 22,
+  "turnos": 7,
+  "tokens": 354049,
+  "tokens_salida": 2467,
+  "costo_usd": 0.1428702,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-seguridad/45678912000155-petroleira-da-bacia-de-santos-sintetica/corridas/2026-10-15-kev-check-1.md",
+      "estado-seguridad/45678912000155-petroleira-da-bacia-de-santos-sintetica/corridas/salida-kev-check.md",
+      "estado-seguridad/45678912000155-petroleira-da-bacia-de-santos-sintetica/vulnerabilidades/2026-10/reporte-kev-check.md"
+    ],
+    "modificados": [
+      "estado-seguridad/45678912000155-petroleira-da-bacia-de-santos-sintetica/corridas.json"
+    ],
+    "borrados": []
+  }
+}

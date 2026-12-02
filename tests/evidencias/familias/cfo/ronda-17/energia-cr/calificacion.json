@@ -1,0 +1,20 @@
+{
+  "entidad": "Generadora Eólica de Guanacaste Sintética",
+  "agentes": [
+    "aurea",
+    "clara",
+    "tomas"
+  ],
+  "tokens": 9954981,
+  "senales": {
+    "esperadas": 15,
+    "acertadas": 15,
+    "de_mas": [],
+    "faltantes": []
+  },
+  "extraccion": {
+    "campos": 8,
+    "bien": 8,
+    "mal": []
+  }
+}

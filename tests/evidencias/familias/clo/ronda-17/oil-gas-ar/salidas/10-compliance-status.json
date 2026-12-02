@@ -1,0 +1,31 @@
+{
+  "n": 10,
+  "agente": "constanza",
+  "comando": "compliance-status",
+  "argumento": "",
+  "inicio": "2026-12-02T14:44:21",
+  "estado": "success",
+  "error": false,
+  "segundos": 29,
+  "turnos": 9,
+  "tokens": 414040,
+  "tokens_salida": 3858,
+  "costo_usd": 0.1745117,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/corridas/cumplimiento/2026-12-02-compliance-status-1.html",
+      ".criterio/corridas/cumplimiento/2026-12-02-compliance-status-1.md",
+      ".criterio/en-curso/<sesion>.json",
+      "estado-legal/30716882043-petrolera-de-la-cuenca-neuquina-sintetic/corridas/2026-10-06-compliance-status-1.md",
+      "estado-legal/30716882043-petrolera-de-la-cuenca-neuquina-sintetic/corridas/salida-compliance-status.md",
+      "estado-legal/30716882043-petrolera-de-la-cuenca-neuquina-sintetic/cumplimiento/2026-10/reporte-compliance-status.md",
+      "estado-legal/30716882043-petrolera-de-la-cuenca-neuquina-sintetic/cumplimiento/2026-10/resultados.json"
+    ],
+    "modificados": [
+      ".criterio/corridas/cumplimiento/corridas.json",
+      "estado-legal/30716882043-petrolera-de-la-cuenca-neuquina-sintetic/corridas.json"
+    ],
+    "borrados": []
+  }
+}

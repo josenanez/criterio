@@ -1,0 +1,27 @@
+{
+  "n": 14,
+  "agente": "tomas",
+  "comando": "transfer-log",
+  "argumento": "",
+  "inicio": "2026-12-02T19:03:37",
+  "estado": "success",
+  "error": false,
+  "segundos": 36,
+  "turnos": 12,
+  "tokens": 630753,
+  "tokens_salida": 3764,
+  "costo_usd": 0.23388550000000002,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-finanzas/30717331598-operadora-de-vaca-muerta-sintetica/corridas/2026-10-06-transfer-log-1.md",
+      "estado-finanzas/30717331598-operadora-de-vaca-muerta-sintetica/corridas/salida-transfer-log.md",
+      "estado-finanzas/30717331598-operadora-de-vaca-muerta-sintetica/presupuesto/2026/reporte-transfer-log.md"
+    ],
+    "modificados": [
+      "estado-finanzas/30717331598-operadora-de-vaca-muerta-sintetica/corridas.json"
+    ],
+    "borrados": []
+  }
+}

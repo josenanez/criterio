@@ -1,0 +1,27 @@
+{
+  "n": 8,
+  "agente": "ariadna",
+  "comando": "lineage-scan",
+  "argumento": "",
+  "inicio": "2026-12-02T15:03:34",
+  "estado": "success",
+  "error": false,
+  "segundos": 47,
+  "turnos": 15,
+  "tokens": 704587,
+  "tokens_salida": 5584,
+  "costo_usd": 0.4797292,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-datos/155712345-2-2020-hospital-del-istmo-sintetico/calidad/2026-11/reporte-lineage-scan.md",
+      "estado-datos/155712345-2-2020-hospital-del-istmo-sintetico/corridas/2026-11-25-lineage-scan-1.md",
+      "estado-datos/155712345-2-2020-hospital-del-istmo-sintetico/corridas/salida-lineage-scan.md"
+    ],
+    "modificados": [
+      "estado-datos/155712345-2-2020-hospital-del-istmo-sintetico/corridas.json"
+    ],
+    "borrados": []
+  }
+}

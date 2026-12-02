@@ -1,0 +1,27 @@
+{
+  "n": 4,
+  "agente": "custodia",
+  "comando": "retention-check",
+  "argumento": "",
+  "inicio": "2026-12-02T12:06:26",
+  "estado": "success",
+  "error": false,
+  "segundos": 25,
+  "turnos": 7,
+  "tokens": 353366,
+  "tokens_salida": 2678,
+  "costo_usd": 0.13163860000000002,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-datos/155799876-2-2022-autoridad-de-tramites-del-istmo-sintetica/corridas/2026-11-25-retention-check-1.md",
+      "estado-datos/155799876-2-2022-autoridad-de-tramites-del-istmo-sintetica/corridas/salida-retention-check.md",
+      "estado-datos/155799876-2-2022-autoridad-de-tramites-del-istmo-sintetica/gobierno/2026-11/reporte-retention-check.md"
+    ],
+    "modificados": [
+      "estado-datos/155799876-2-2022-autoridad-de-tramites-del-istmo-sintetica/corridas.json"
+    ],
+    "borrados": []
+  }
+}

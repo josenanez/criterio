@@ -20,6 +20,9 @@ Cada fila es una entidad del material corrida por los agentes con `tests/ronda_f
 | ronda-4 | [banca-br](ronda-4/banca-br/) | banca · BR | alexis, amparo, guillermo | 26 de 26 · 0 de más | 8 de 8 | 11.19 M |
 | ronda-5 | [banca-ec](ronda-5/banca-ec/) | banca · EC | alexis, amparo, guillermo | 25 de 25 · 0 de más | 141 de 141 | 11.26 M |
 | ronda-6 | [banca-pa](ronda-6/banca-pa/) | banca · PA | alexis, amparo, guillermo | 25 de 25 · 0 de más | 141 de 141 | 11.59 M |
+| ronda-7 | [oil-gas-co](ronda-7/oil-gas-co/) | oil-gas · CO | alexis, amparo, guillermo | 25 de 25 · 0 de más | 141 de 141 | 11.92 M |
+| ronda-8 | [mineria-cl](ronda-8/mineria-cl/) | mineria · CL | alexis, amparo, guillermo | 25 de 25 · 0 de más | 141 de 141 | 10.98 M |
+| ronda-8 | [oil-gas-br](ronda-8/oil-gas-br/) | oil-gas · BR | alexis, amparo, guillermo | 26 de 26 · 0 de más | 141 de 141 | 11.37 M |
 
 ## Los defectos que encontraron
 

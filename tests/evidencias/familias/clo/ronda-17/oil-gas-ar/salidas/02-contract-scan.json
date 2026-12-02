@@ -1,0 +1,28 @@
+{
+  "n": 2,
+  "agente": "fidel",
+  "comando": "contract-scan",
+  "argumento": "",
+  "inicio": "2026-12-02T14:39:41",
+  "estado": "success",
+  "error": false,
+  "segundos": 44,
+  "turnos": 18,
+  "tokens": 895499,
+  "tokens_salida": 4450,
+  "costo_usd": 0.6914643999999999,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-legal/30716882043-petrolera-de-la-cuenca-neuquina-sintetic/contratos/reporte-contract-scan.md",
+      "estado-legal/30716882043-petrolera-de-la-cuenca-neuquina-sintetic/corridas/2026-10-06-contract-scan-1.md",
+      "estado-legal/30716882043-petrolera-de-la-cuenca-neuquina-sintetic/corridas/salida-contract-scan.md",
+      "estado-legal/30716882043-petrolera-de-la-cuenca-neuquina-sintetic/indice.json"
+    ],
+    "modificados": [
+      "estado-legal/30716882043-petrolera-de-la-cuenca-neuquina-sintetic/corridas.json"
+    ],
+    "borrados": []
+  }
+}

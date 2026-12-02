@@ -1,0 +1,29 @@
+{
+  "n": 7,
+  "agente": "norma",
+  "comando": "roles-wake",
+  "argumento": "",
+  "inicio": "2026-12-02T19:14:20",
+  "estado": "success",
+  "error": false,
+  "segundos": 52,
+  "turnos": 13,
+  "tokens": 499554,
+  "tokens_salida": 6300,
+  "costo_usd": 0.45052899999999996,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-talento/1792876543001-operadora-petrolera-del-oriente-sintetica/corridas/2026-11-16-roles-scan-2.md",
+      "estado-talento/1792876543001-operadora-petrolera-del-oriente-sintetica/corridas/2026-11-16-roles-wake-1.md",
+      "estado-talento/1792876543001-operadora-petrolera-del-oriente-sintetica/corridas/salida-roles-wake.md"
+    ],
+    "modificados": [
+      ".criterio/rastro-errores.log",
+      "estado-talento/1792876543001-operadora-petrolera-del-oriente-sintetica/corridas.json",
+      "estado-talento/1792876543001-operadora-petrolera-del-oriente-sintetica/corridas/salida-roles-scan.md"
+    ],
+    "borrados": []
+  }
+}

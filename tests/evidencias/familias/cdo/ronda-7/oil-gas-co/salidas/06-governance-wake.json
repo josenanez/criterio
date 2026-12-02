@@ -1,0 +1,29 @@
+{
+  "n": 6,
+  "agente": "custodia",
+  "comando": "governance-wake",
+  "argumento": "",
+  "inicio": "2026-12-02T19:33:06",
+  "estado": "success",
+  "error": false,
+  "segundos": 43,
+  "turnos": 13,
+  "tokens": 485914,
+  "tokens_salida": 4869,
+  "costo_usd": 0.3710136,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-datos/900555377-petrolera-del-magdalena-medio-sintetica/corridas/2026-11-25-governance-scan-2.md",
+      "estado-datos/900555377-petrolera-del-magdalena-medio-sintetica/corridas/2026-11-25-governance-wake-1.md",
+      "estado-datos/900555377-petrolera-del-magdalena-medio-sintetica/corridas/salida-governance-wake.md"
+    ],
+    "modificados": [
+      ".criterio/rastro-errores.log",
+      "estado-datos/900555377-petrolera-del-magdalena-medio-sintetica/corridas.json",
+      "estado-datos/900555377-petrolera-del-magdalena-medio-sintetica/corridas/salida-governance-scan.md"
+    ],
+    "borrados": []
+  }
+}

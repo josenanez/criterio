@@ -1,0 +1,26 @@
+{
+  "n": 4,
+  "agente": "norma",
+  "comando": "profile-check",
+  "argumento": "",
+  "inicio": "2026-12-02T11:22:57",
+  "estado": "success",
+  "error": false,
+  "segundos": 34,
+  "turnos": 10,
+  "tokens": 423073,
+  "tokens_salida": 4178,
+  "costo_usd": 0.30343760000000003,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-talento/900888321-clinica-altos-del-valle-sintetica/corridas/2026-11-16-profile-check-1.md",
+      "estado-talento/900888321-clinica-altos-del-valle-sintetica/corridas/salida-profile-check.md"
+    ],
+    "modificados": [
+      "estado-talento/900888321-clinica-altos-del-valle-sintetica/corridas.json"
+    ],
+    "borrados": []
+  }
+}

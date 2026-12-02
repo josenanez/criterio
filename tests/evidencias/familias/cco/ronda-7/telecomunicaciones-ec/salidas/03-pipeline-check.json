@@ -1,0 +1,31 @@
+{
+  "n": 3,
+  "agente": "augusto",
+  "comando": "pipeline-check",
+  "argumento": "",
+  "inicio": "2026-12-02T18:49:20",
+  "estado": "success",
+  "error": false,
+  "segundos": 26,
+  "turnos": 7,
+  "tokens": 361118,
+  "tokens_salida": 3662,
+  "costo_usd": 0.16293459999999998,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/corridas/comercial/2026-12-02-pipeline-check-1.html",
+      ".criterio/corridas/comercial/2026-12-02-pipeline-check-1.md",
+      ".criterio/corridas/comercial/corridas.json",
+      ".criterio/en-curso/<sesion>.json",
+      "estado-comercial/1790345688001-telecomunicaciones-empresariales-del-pichincha-sinteticas/comercial/2026-11/reporte-pipeline-check.md",
+      "estado-comercial/1790345688001-telecomunicaciones-empresariales-del-pichincha-sinteticas/comercial/2026-11/resultados.json",
+      "estado-comercial/1790345688001-telecomunicaciones-empresariales-del-pichincha-sinteticas/corridas/2026-11-05-pipeline-check-1.md",
+      "estado-comercial/1790345688001-telecomunicaciones-empresariales-del-pichincha-sinteticas/corridas/salida-pipeline-check.md"
+    ],
+    "modificados": [
+      "estado-comercial/1790345688001-telecomunicaciones-empresariales-del-pichincha-sinteticas/corridas.json"
+    ],
+    "borrados": []
+  }
+}

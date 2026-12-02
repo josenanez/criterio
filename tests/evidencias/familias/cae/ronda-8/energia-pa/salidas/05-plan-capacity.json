@@ -1,0 +1,28 @@
+{
+  "n": 5,
+  "agente": "prudencia",
+  "comando": "plan-capacity",
+  "argumento": "",
+  "inicio": "2026-12-02T18:18:43",
+  "estado": "success",
+  "error": false,
+  "segundos": 23,
+  "turnos": 8,
+  "tokens": 405624,
+  "tokens_salida": 2546,
+  "costo_usd": 0.15237820000000002,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-auditoria/155756789-2-2016-generadora-hidroelectrica-de-chiriqui-sintetica/corridas/2026-11-24-plan-capacity-1.md",
+      "estado-auditoria/155756789-2-2016-generadora-hidroelectrica-de-chiriqui-sintetica/corridas/salida-plan-capacity.md",
+      "estado-auditoria/155756789-2-2016-generadora-hidroelectrica-de-chiriqui-sintetica/plan/2026-11/reporte-plan-capacity.md"
+    ],
+    "modificados": [
+      ".criterio/rastro-errores.log",
+      "estado-auditoria/155756789-2-2016-generadora-hidroelectrica-de-chiriqui-sintetica/corridas.json"
+    ],
+    "borrados": []
+  }
+}

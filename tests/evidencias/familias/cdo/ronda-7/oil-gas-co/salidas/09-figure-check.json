@@ -1,0 +1,26 @@
+{
+  "n": 9,
+  "agente": "ariadna",
+  "comando": "figure-check",
+  "argumento": "",
+  "inicio": "2026-12-02T19:35:59",
+  "estado": "success",
+  "error": false,
+  "segundos": 28,
+  "turnos": 8,
+  "tokens": 362076,
+  "tokens_salida": 3269,
+  "costo_usd": 0.14753329999999998,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-datos/900555377-petrolera-del-magdalena-medio-sintetica/corridas/2026-11-25-figure-check-1.md",
+      "estado-datos/900555377-petrolera-del-magdalena-medio-sintetica/corridas/salida-figure-check.md"
+    ],
+    "modificados": [
+      "estado-datos/900555377-petrolera-del-magdalena-medio-sintetica/corridas.json"
+    ],
+    "borrados": []
+  }
+}

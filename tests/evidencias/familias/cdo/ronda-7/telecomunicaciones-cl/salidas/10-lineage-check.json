@@ -1,0 +1,28 @@
+{
+  "n": 10,
+  "agente": "ariadna",
+  "comando": "lineage-check",
+  "argumento": "",
+  "inicio": "2026-12-02T18:45:22",
+  "estado": "success",
+  "error": false,
+  "segundos": 22,
+  "turnos": 7,
+  "tokens": 348939,
+  "tokens_salida": 1970,
+  "costo_usd": 0.1326731,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-datos/76654321-7-telecomunicaciones-del-biobio-sinteticas/calidad/2026-11/reporte-lineage-check.md",
+      "estado-datos/76654321-7-telecomunicaciones-del-biobio-sinteticas/corridas/2026-11-25-lineage-check-1.md",
+      "estado-datos/76654321-7-telecomunicaciones-del-biobio-sinteticas/corridas/salida-lineage-check.md"
+    ],
+    "modificados": [
+      ".criterio/rastro-errores.log",
+      "estado-datos/76654321-7-telecomunicaciones-del-biobio-sinteticas/corridas.json"
+    ],
+    "borrados": []
+  }
+}

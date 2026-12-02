@@ -1,0 +1,29 @@
+{
+  "n": 9,
+  "agente": "domingo",
+  "comando": "asset-check",
+  "argumento": "",
+  "inicio": "2026-12-02T12:19:00",
+  "estado": "success",
+  "error": false,
+  "segundos": 22,
+  "turnos": 8,
+  "tokens": 404456,
+  "tokens_salida": 2333,
+  "costo_usd": 0.1471536,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-tecnologia/899999561-agencia-distrital-de-tramites-sintetica/activos/2026-11/reporte-asset-check.md",
+      "estado-tecnologia/899999561-agencia-distrital-de-tramites-sintetica/activos/2026-11/resultados.json",
+      "estado-tecnologia/899999561-agencia-distrital-de-tramites-sintetica/corridas/2026-11-25-asset-check-1.md",
+      "estado-tecnologia/899999561-agencia-distrital-de-tramites-sintetica/corridas/salida-asset-check.md"
+    ],
+    "modificados": [
+      ".criterio/rastro-errores.log",
+      "estado-tecnologia/899999561-agencia-distrital-de-tramites-sintetica/corridas.json"
+    ],
+    "borrados": []
+  }
+}

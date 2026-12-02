@@ -1,0 +1,27 @@
+{
+  "n": 15,
+  "agente": "tomas",
+  "comando": "budget-committee-pack",
+  "argumento": "",
+  "inicio": "2026-12-02T20:12:14",
+  "estado": "success",
+  "error": false,
+  "segundos": 35,
+  "turnos": 12,
+  "tokens": 564250,
+  "tokens_salida": 4211,
+  "costo_usd": 0.229847,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-finanzas/20770000018/corridas/2026-10-06-budget-committee-pack-1.md",
+      "estado-finanzas/20770000018/corridas/salida-budget-committee-pack.md",
+      "estado-finanzas/20770000018/presupuesto/2026/reporte-budget-committee-pack.md"
+    ],
+    "modificados": [
+      "estado-finanzas/20770000018/corridas.json"
+    ],
+    "borrados": []
+  }
+}

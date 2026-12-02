@@ -1,0 +1,28 @@
+{
+  "n": 12,
+  "agente": "candido",
+  "comando": "candidate-fit",
+  "argumento": "",
+  "inicio": "2026-12-02T14:55:58",
+  "estado": "success",
+  "error": false,
+  "segundos": 18,
+  "turnos": 6,
+  "tokens": 307189,
+  "tokens_salida": 1614,
+  "costo_usd": 0.14150980000000002,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-talento/900888321-clinica-altos-del-valle-sintetica/corridas/2026-11-16-candidate-fit-1.md",
+      "estado-talento/900888321-clinica-altos-del-valle-sintetica/corridas/salida-candidate-fit.md",
+      "estado-talento/900888321-clinica-altos-del-valle-sintetica/seleccion/2026-11/reporte-candidate-fit.md"
+    ],
+    "modificados": [
+      ".criterio/rastro-errores.log",
+      "estado-talento/900888321-clinica-altos-del-valle-sintetica/corridas.json"
+    ],
+    "borrados": []
+  }
+}

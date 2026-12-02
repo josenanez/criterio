@@ -1,0 +1,30 @@
+{
+  "n": 20,
+  "agente": "aurea",
+  "comando": "payment-check",
+  "argumento": "",
+  "inicio": "2026-12-02T12:34:30",
+  "estado": "success",
+  "error": false,
+  "segundos": 20,
+  "turnos": 7,
+  "tokens": 352311,
+  "tokens_salida": 1727,
+  "costo_usd": 0.1328042,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/corridas/tesoreria/2026-12-02-payment-check-1.html",
+      ".criterio/corridas/tesoreria/2026-12-02-payment-check-1.md",
+      ".criterio/en-curso/<sesion>.json",
+      "estado-finanzas/71452362-consultores-del-pacifico-guatemalteco-sinteticos/corridas/2026-10-06-payment-check-1.md",
+      "estado-finanzas/71452362-consultores-del-pacifico-guatemalteco-sinteticos/corridas/salida-payment-check.md",
+      "estado-finanzas/71452362-consultores-del-pacifico-guatemalteco-sinteticos/tesoreria/2026-09/reporte-payment-check.md"
+    ],
+    "modificados": [
+      ".criterio/corridas/tesoreria/corridas.json",
+      "estado-finanzas/71452362-consultores-del-pacifico-guatemalteco-sinteticos/corridas.json"
+    ],
+    "borrados": []
+  }
+}

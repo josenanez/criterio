@@ -1,0 +1,28 @@
+{
+  "n": 2,
+  "agente": "fausto",
+  "comando": "changes-scan",
+  "argumento": "",
+  "inicio": "2026-12-02T12:14:03",
+  "estado": "success",
+  "error": false,
+  "segundos": 45,
+  "turnos": 12,
+  "tokens": 612799,
+  "tokens_salida": 4686,
+  "costo_usd": 0.472631,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-tecnologia/899999561-agencia-distrital-de-tramites-sintetica/cambios/2026-10/reporte-changes-scan.md",
+      "estado-tecnologia/899999561-agencia-distrital-de-tramites-sintetica/corridas/2026-11-25-changes-scan-1.md",
+      "estado-tecnologia/899999561-agencia-distrital-de-tramites-sintetica/corridas/salida-changes-scan.md",
+      "estado-tecnologia/899999561-agencia-distrital-de-tramites-sintetica/indice.json"
+    ],
+    "modificados": [
+      "estado-tecnologia/899999561-agencia-distrital-de-tramites-sintetica/corridas.json"
+    ],
+    "borrados": []
+  }
+}

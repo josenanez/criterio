@@ -1,0 +1,30 @@
+{
+  "n": 8,
+  "agente": "clara",
+  "comando": "audit-pack",
+  "argumento": "",
+  "inicio": "2026-12-02T13:26:38",
+  "estado": "success",
+  "error": false,
+  "segundos": 23,
+  "turnos": 9,
+  "tokens": 410545,
+  "tokens_salida": 2019,
+  "costo_usd": 0.1523486,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/corridas/finanzas/2026-12-02-audit-pack-1.html",
+      ".criterio/corridas/finanzas/2026-12-02-audit-pack-1.md",
+      ".criterio/en-curso/<sesion>.json",
+      "estado-finanzas/30715660438-constructora-del-parana-sintetica/cierre/2026-09/reporte-audit-pack.md",
+      "estado-finanzas/30715660438-constructora-del-parana-sintetica/corridas/2026-10-06-audit-pack-1.md",
+      "estado-finanzas/30715660438-constructora-del-parana-sintetica/corridas/salida-audit-pack.md"
+    ],
+    "modificados": [
+      ".criterio/corridas/finanzas/corridas.json",
+      "estado-finanzas/30715660438-constructora-del-parana-sintetica/corridas.json"
+    ],
+    "borrados": []
+  }
+}

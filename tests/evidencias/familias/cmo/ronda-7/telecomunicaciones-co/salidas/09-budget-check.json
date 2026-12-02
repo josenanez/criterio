@@ -1,0 +1,29 @@
+{
+  "n": 9,
+  "agente": "prospero",
+  "comando": "budget-check",
+  "argumento": "",
+  "inicio": "2026-12-02T18:36:01",
+  "estado": "success",
+  "error": false,
+  "segundos": 27,
+  "turnos": 8,
+  "tokens": 409299,
+  "tokens_salida": 3432,
+  "costo_usd": 0.1668406,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-mercadeo/901555218-operador-movil-andino-sintetico/campanas/2026-11/reporte-budget-check.md",
+      "estado-mercadeo/901555218-operador-movil-andino-sintetico/campanas/2026-11/resultados.json",
+      "estado-mercadeo/901555218-operador-movil-andino-sintetico/corridas/2026-11-25-budget-check-1.md",
+      "estado-mercadeo/901555218-operador-movil-andino-sintetico/corridas/salida-budget-check.md"
+    ],
+    "modificados": [
+      ".criterio/rastro-errores.log",
+      "estado-mercadeo/901555218-operador-movil-andino-sintetico/corridas.json"
+    ],
+    "borrados": []
+  }
+}

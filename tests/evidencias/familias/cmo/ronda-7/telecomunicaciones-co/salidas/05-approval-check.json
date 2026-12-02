@@ -1,0 +1,27 @@
+{
+  "n": 5,
+  "agente": "lucia",
+  "comando": "approval-check",
+  "argumento": "",
+  "inicio": "2026-12-02T18:32:46",
+  "estado": "success",
+  "error": false,
+  "segundos": 27,
+  "turnos": 7,
+  "tokens": 355918,
+  "tokens_salida": 3312,
+  "costo_usd": 0.15386399999999997,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-mercadeo/901555218-operador-movil-andino-sintetico/corridas/2026-11-25-approval-check-1.md",
+      "estado-mercadeo/901555218-operador-movil-andino-sintetico/corridas/salida-approval-check.md",
+      "estado-mercadeo/901555218-operador-movil-andino-sintetico/piezas/2026-11/reporte-approval-check.md"
+    ],
+    "modificados": [
+      "estado-mercadeo/901555218-operador-movil-andino-sintetico/corridas.json"
+    ],
+    "borrados": []
+  }
+}

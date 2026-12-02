@@ -1,0 +1,31 @@
+{
+  "n": 10,
+  "agente": "constanza",
+  "comando": "compliance-status",
+  "argumento": "",
+  "inicio": "2026-12-02T13:42:13",
+  "estado": "success",
+  "error": false,
+  "segundos": 21,
+  "turnos": 7,
+  "tokens": 353964,
+  "tokens_salida": 1835,
+  "costo_usd": 0.13789970000000001,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/corridas/cumplimiento/2026-12-02-compliance-status-1.html",
+      ".criterio/corridas/cumplimiento/2026-12-02-compliance-status-1.md",
+      ".criterio/en-curso/<sesion>.json",
+      "estado-legal/08010005824631-constructora-del-valle-de-sula-sintetica/corridas/2026-10-06-compliance-status-1.md",
+      "estado-legal/08010005824631-constructora-del-valle-de-sula-sintetica/corridas/salida-compliance-status.md",
+      "estado-legal/08010005824631-constructora-del-valle-de-sula-sintetica/cumplimiento/2026-10/reporte-compliance-status.md",
+      "estado-legal/08010005824631-constructora-del-valle-de-sula-sintetica/cumplimiento/2026-10/resultados.json"
+    ],
+    "modificados": [
+      ".criterio/corridas/cumplimiento/corridas.json",
+      "estado-legal/08010005824631-constructora-del-valle-de-sula-sintetica/corridas.json"
+    ],
+    "borrados": []
+  }
+}

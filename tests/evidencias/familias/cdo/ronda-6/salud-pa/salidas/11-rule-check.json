@@ -1,0 +1,27 @@
+{
+  "n": 11,
+  "agente": "ariadna",
+  "comando": "rule-check",
+  "argumento": "",
+  "inicio": "2026-12-02T11:38:57",
+  "estado": "success",
+  "error": false,
+  "segundos": 25,
+  "turnos": 11,
+  "tokens": 463540,
+  "tokens_salida": 2615,
+  "costo_usd": 0.15951579999999999,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-datos/155712345-2-2020-hospital-del-istmo-sintetico/calidad/2026-11/reporte-rule-check.md",
+      "estado-datos/155712345-2-2020-hospital-del-istmo-sintetico/corridas/2026-11-25-rule-check-1.md",
+      "estado-datos/155712345-2-2020-hospital-del-istmo-sintetico/corridas/salida-rule-check.md"
+    ],
+    "modificados": [
+      "estado-datos/155712345-2-2020-hospital-del-istmo-sintetico/corridas.json"
+    ],
+    "borrados": []
+  }
+}

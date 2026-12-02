@@ -1,0 +1,28 @@
+{
+  "n": 12,
+  "agente": "domingo",
+  "comando": "cloud-check",
+  "argumento": "",
+  "inicio": "2026-12-02T12:20:07",
+  "estado": "success",
+  "error": false,
+  "segundos": 20,
+  "turnos": 7,
+  "tokens": 347897,
+  "tokens_salida": 1542,
+  "costo_usd": 0.12774280000000002,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-tecnologia/899999561-agencia-distrital-de-tramites-sintetica/activos/2026-11/reporte-cloud-check.md",
+      "estado-tecnologia/899999561-agencia-distrital-de-tramites-sintetica/corridas/2026-11-25-cloud-check-1.md",
+      "estado-tecnologia/899999561-agencia-distrital-de-tramites-sintetica/corridas/salida-cloud-check.md"
+    ],
+    "modificados": [
+      ".criterio/rastro-errores.log",
+      "estado-tecnologia/899999561-agencia-distrital-de-tramites-sintetica/corridas.json"
+    ],
+    "borrados": []
+  }
+}

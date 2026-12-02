@@ -1,0 +1,30 @@
+{
+  "n": 18,
+  "agente": "aurea",
+  "comando": "treasury-scan",
+  "argumento": "",
+  "inicio": "2026-12-02T18:05:32",
+  "estado": "success",
+  "error": false,
+  "segundos": 34,
+  "turnos": 9,
+  "tokens": 470335,
+  "tokens_salida": 3451,
+  "costo_usd": 0.3496574,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/corridas/tesoreria/2026-12-02-treasury-scan-1.html",
+      ".criterio/corridas/tesoreria/2026-12-02-treasury-scan-1.md",
+      ".criterio/en-curso/<sesion>.json",
+      "estado-finanzas/3101778341-generadora-eolica-de-guanacaste-sintetica/corridas/2026-10-06-treasury-scan-1.md",
+      "estado-finanzas/3101778341-generadora-eolica-de-guanacaste-sintetica/corridas/salida-treasury-scan.md",
+      "estado-finanzas/3101778341-generadora-eolica-de-guanacaste-sintetica/tesoreria/2026-09/reporte-treasury-scan.md"
+    ],
+    "modificados": [
+      ".criterio/corridas/tesoreria/corridas.json",
+      "estado-finanzas/3101778341-generadora-eolica-de-guanacaste-sintetica/corridas.json"
+    ],
+    "borrados": []
+  }
+}

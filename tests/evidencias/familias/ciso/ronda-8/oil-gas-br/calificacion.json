@@ -1,0 +1,20 @@
+{
+  "entidad": "Petroleira da Bacia de Santos Sintética",
+  "agentes": [
+    "alexis",
+    "amparo",
+    "guillermo"
+  ],
+  "tokens": 11371034,
+  "senales": {
+    "esperadas": 26,
+    "acertadas": 26,
+    "de_mas": [],
+    "faltantes": []
+  },
+  "extraccion": {
+    "campos": 141,
+    "bien": 141,
+    "mal": []
+  }
+}

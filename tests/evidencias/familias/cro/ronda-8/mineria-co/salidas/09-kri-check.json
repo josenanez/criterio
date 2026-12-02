@@ -1,0 +1,29 @@
+{
+  "n": 9,
+  "agente": "casandra",
+  "comando": "kri-check",
+  "argumento": "",
+  "inicio": "2026-12-02T15:23:43",
+  "estado": "success",
+  "error": false,
+  "segundos": 19,
+  "turnos": 8,
+  "tokens": 403361,
+  "tokens_salida": 1506,
+  "costo_usd": 0.12381840000000001,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-riesgos/900555476-minera-del-nordeste-antioqueno-sintetica/corridas/2026-11-25-kri-check-1.md",
+      "estado-riesgos/900555476-minera-del-nordeste-antioqueno-sintetica/corridas/salida-kri-check.md",
+      "estado-riesgos/900555476-minera-del-nordeste-antioqueno-sintetica/eventos/2026-11/reporte-kri-check.md",
+      "estado-riesgos/900555476-minera-del-nordeste-antioqueno-sintetica/eventos/2026-11/resultados.json"
+    ],
+    "modificados": [
+      ".criterio/rastro-errores.log",
+      "estado-riesgos/900555476-minera-del-nordeste-antioqueno-sintetica/corridas.json"
+    ],
+    "borrados": []
+  }
+}

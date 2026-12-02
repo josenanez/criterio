@@ -1,0 +1,37 @@
+{
+  "n": 10,
+  "agente": "tomas",
+  "comando": "budget-setup",
+  "argumento": "finanzas/30715660438-constructora-del-parana-sintetica",
+  "inicio": "2026-12-02T13:27:07",
+  "estado": "success",
+  "error": false,
+  "segundos": 111,
+  "turnos": 19,
+  "tokens": 947970,
+  "tokens_salida": 11837,
+  "costo_usd": 0.7924200000000001,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/corridas/presupuesto/2026-12-02-budget-setup-1.html",
+      ".criterio/corridas/presupuesto/2026-12-02-budget-setup-1.md",
+      ".criterio/corridas/presupuesto/corridas.json",
+      ".criterio/en-curso/<sesion>.json",
+      ".criterio/presupuesto/30715660438/config.json",
+      ".criterio/terminos/aceptacion-criterio-budget-1.8.0-2026-10-06.md",
+      ".criterio/terminos/aceptacion-criterio-budget-1.8.0-2026-10-06.pdf",
+      ".criterio/terminos/aceptacion-criterio-budget-1.8.0-2026-10-06.sha256",
+      "estado-finanzas/30715660438-constructora-del-parana-sintetica/corridas/2026-10-06-budget-setup-1.md",
+      "estado-finanzas/30715660438-constructora-del-parana-sintetica/corridas/salida-budget-setup.md",
+      "estado-finanzas/30715660438-constructora-del-parana-sintetica/presupuesto/2026/ficha.json",
+      "estado-finanzas/30715660438-constructora-del-parana-sintetica/presupuesto/2026/reporte-variance-report.md",
+      "estado-finanzas/30715660438-constructora-del-parana-sintetica/presupuesto/2026/resultados.json"
+    ],
+    "modificados": [
+      ".criterio/terminos/aceptaciones.json",
+      "estado-finanzas/30715660438-constructora-del-parana-sintetica/corridas.json"
+    ],
+    "borrados": []
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "n": 13,
+  "agente": "tomas",
+  "comando": "forecast",
+  "argumento": "",
+  "inicio": "2026-12-02T19:03:07",
+  "estado": "success",
+  "error": false,
+  "segundos": 30,
+  "turnos": 7,
+  "tokens": 360306,
+  "tokens_salida": 4166,
+  "costo_usd": 0.1712165,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-finanzas/30717331598-operadora-de-vaca-muerta-sintetica/corridas/2026-10-06-forecast-1.md",
+      "estado-finanzas/30717331598-operadora-de-vaca-muerta-sintetica/corridas/salida-forecast.md",
+      "estado-finanzas/30717331598-operadora-de-vaca-muerta-sintetica/presupuesto/2026/reporte-forecast.md"
+    ],
+    "modificados": [
+      "estado-finanzas/30717331598-operadora-de-vaca-muerta-sintetica/corridas.json"
+    ],
+    "borrados": []
+  }
+}

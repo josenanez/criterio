@@ -1,0 +1,29 @@
+{
+  "n": 4,
+  "agente": "alexis",
+  "comando": "control-evidence",
+  "argumento": "",
+  "inicio": "2026-12-02T14:17:40",
+  "estado": "success",
+  "error": false,
+  "segundos": 21,
+  "turnos": 9,
+  "tokens": 362856,
+  "tokens_salida": 1794,
+  "costo_usd": 0.14412770000000003,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/corridas/seguridad/2026-12-02-control-evidence-1.html",
+      ".criterio/corridas/seguridad/2026-12-02-control-evidence-1.md",
+      ".criterio/corridas/seguridad/corridas.json",
+      ".criterio/en-curso/<sesion>.json",
+      "estado-seguridad/900555812-operadora-de-campos-del-llano-sintetica/corridas/2026-10-15-control-evidence-1.md",
+      "estado-seguridad/900555812-operadora-de-campos-del-llano-sintetica/corridas/salida-control-evidence.md"
+    ],
+    "modificados": [
+      "estado-seguridad/900555812-operadora-de-campos-del-llano-sintetica/corridas.json"
+    ],
+    "borrados": []
+  }
+}

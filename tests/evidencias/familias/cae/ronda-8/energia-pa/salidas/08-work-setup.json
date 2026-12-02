@@ -1,0 +1,51 @@
+{
+  "n": 8,
+  "agente": "justo",
+  "comando": "work-setup",
+  "argumento": "auditoria/155756789-2-2016-generadora-hidroelectrica-de-chiriqui-sintetica",
+  "inicio": "2026-12-02T18:20:13",
+  "estado": "success",
+  "error": false,
+  "segundos": 89,
+  "turnos": 19,
+  "tokens": 913349,
+  "tokens_salida": 10916,
+  "costo_usd": 0.8249336,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      ".criterio/terminos/aceptacion-criterio-audit-work-1.5.0-2026-11-24.md",
+      ".criterio/terminos/aceptacion-criterio-audit-work-1.5.0-2026-11-24.pdf",
+      ".criterio/terminos/aceptacion-criterio-audit-work-1.5.0-2026-11-24.sha256",
+      ".criterio/trabajos/155756789-2-2016/config.json",
+      "estado-auditoria/155756789-2-2016-generadora-hidroelectrica-de-chiriqui-sintetica/cache/20-trabajos/TR-01_inventarios-de-la-central/PT-01.pdf.md",
+      "estado-auditoria/155756789-2-2016-generadora-hidroelectrica-de-chiriqui-sintetica/cache/20-trabajos/TR-01_inventarios-de-la-central/PT-02.pdf.md",
+      "estado-auditoria/155756789-2-2016-generadora-hidroelectrica-de-chiriqui-sintetica/cache/20-trabajos/TR-01_inventarios-de-la-central/PT-03.pdf.md",
+      "estado-auditoria/155756789-2-2016-generadora-hidroelectrica-de-chiriqui-sintetica/cache/20-trabajos/TR-01_inventarios-de-la-central/aprobacion-del-programa.pdf.md",
+      "estado-auditoria/155756789-2-2016-generadora-hidroelectrica-de-chiriqui-sintetica/cache/20-trabajos/TR-01_inventarios-de-la-central/indice_de_papeles.xlsx.md",
+      "estado-auditoria/155756789-2-2016-generadora-hidroelectrica-de-chiriqui-sintetica/cache/20-trabajos/TR-01_inventarios-de-la-central/informe.pdf.md",
+      "estado-auditoria/155756789-2-2016-generadora-hidroelectrica-de-chiriqui-sintetica/cache/20-trabajos/TR-01_inventarios-de-la-central/programa_de_trabajo.xlsx.md",
+      "estado-auditoria/155756789-2-2016-generadora-hidroelectrica-de-chiriqui-sintetica/cache/20-trabajos/TR-02_ciberseguridad/PT-01.pdf.md",
+      "estado-auditoria/155756789-2-2016-generadora-hidroelectrica-de-chiriqui-sintetica/cache/20-trabajos/TR-02_ciberseguridad/PT-02.pdf.md",
+      "estado-auditoria/155756789-2-2016-generadora-hidroelectrica-de-chiriqui-sintetica/cache/20-trabajos/TR-02_ciberseguridad/PT-03.pdf.md",
+      "estado-auditoria/155756789-2-2016-generadora-hidroelectrica-de-chiriqui-sintetica/cache/20-trabajos/TR-02_ciberseguridad/aprobacion-del-programa.pdf.md",
+      "estado-auditoria/155756789-2-2016-generadora-hidroelectrica-de-chiriqui-sintetica/cache/20-trabajos/TR-02_ciberseguridad/indice_de_papeles.xlsx.md",
+      "estado-auditoria/155756789-2-2016-generadora-hidroelectrica-de-chiriqui-sintetica/cache/20-trabajos/TR-02_ciberseguridad/informe.pdf.md",
+      "estado-auditoria/155756789-2-2016-generadora-hidroelectrica-de-chiriqui-sintetica/cache/20-trabajos/TR-02_ciberseguridad/programa_de_trabajo.xlsx.md",
+      "estado-auditoria/155756789-2-2016-generadora-hidroelectrica-de-chiriqui-sintetica/cache/20-trabajos/asignaciones.xlsx.md",
+      "estado-auditoria/155756789-2-2016-generadora-hidroelectrica-de-chiriqui-sintetica/corridas/2026-11-24-work-setup-1.md",
+      "estado-auditoria/155756789-2-2016-generadora-hidroelectrica-de-chiriqui-sintetica/corridas/salida-work-setup.md",
+      "estado-auditoria/155756789-2-2016-generadora-hidroelectrica-de-chiriqui-sintetica/trabajos/2026-11/ficha.json",
+      "estado-auditoria/155756789-2-2016-generadora-hidroelectrica-de-chiriqui-sintetica/trabajos/2026-11/reporte-finding-check.md",
+      "estado-auditoria/155756789-2-2016-generadora-hidroelectrica-de-chiriqui-sintetica/trabajos/2026-11/resultados.json"
+    ],
+    "modificados": [
+      ".criterio/rastro-errores.log",
+      ".criterio/terminos/aceptaciones.json",
+      "estado-auditoria/155756789-2-2016-generadora-hidroelectrica-de-chiriqui-sintetica/cache/manifest.json",
+      "estado-auditoria/155756789-2-2016-generadora-hidroelectrica-de-chiriqui-sintetica/corridas.json"
+    ],
+    "borrados": []
+  }
+}

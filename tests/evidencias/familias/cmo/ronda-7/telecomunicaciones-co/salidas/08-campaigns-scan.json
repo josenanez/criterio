@@ -1,0 +1,28 @@
+{
+  "n": 8,
+  "agente": "prospero",
+  "comando": "campaigns-scan",
+  "argumento": "",
+  "inicio": "2026-12-02T18:35:21",
+  "estado": "success",
+  "error": false,
+  "segundos": 40,
+  "turnos": 13,
+  "tokens": 649536,
+  "tokens_salida": 4065,
+  "costo_usd": 0.43482099999999996,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-mercadeo/901555218-operador-movil-andino-sintetico/campanas/2026-10/reporte-campaigns-scan.md",
+      "estado-mercadeo/901555218-operador-movil-andino-sintetico/corridas/2026-11-25-campaigns-scan-1.md",
+      "estado-mercadeo/901555218-operador-movil-andino-sintetico/corridas/salida-campaigns-scan.md"
+    ],
+    "modificados": [
+      ".criterio/rastro-errores.log",
+      "estado-mercadeo/901555218-operador-movil-andino-sintetico/corridas.json"
+    ],
+    "borrados": []
+  }
+}

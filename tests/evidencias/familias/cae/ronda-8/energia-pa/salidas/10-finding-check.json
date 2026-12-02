@@ -1,0 +1,27 @@
+{
+  "n": 10,
+  "agente": "justo",
+  "comando": "finding-check",
+  "argumento": "",
+  "inicio": "2026-12-02T18:22:23",
+  "estado": "success",
+  "error": false,
+  "segundos": 22,
+  "turnos": 7,
+  "tokens": 353610,
+  "tokens_salida": 2603,
+  "costo_usd": 0.1452608,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-auditoria/155756789-2-2016-generadora-hidroelectrica-de-chiriqui-sintetica/corridas/2026-11-24-finding-check-1.md",
+      "estado-auditoria/155756789-2-2016-generadora-hidroelectrica-de-chiriqui-sintetica/corridas/salida-finding-check.md"
+    ],
+    "modificados": [
+      ".criterio/rastro-errores.log",
+      "estado-auditoria/155756789-2-2016-generadora-hidroelectrica-de-chiriqui-sintetica/corridas.json"
+    ],
+    "borrados": []
+  }
+}

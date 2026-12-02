@@ -1,0 +1,29 @@
+{
+  "n": 9,
+  "agente": "clara",
+  "comando": "finance-wake",
+  "argumento": "",
+  "inicio": "2026-12-02T13:49:09",
+  "estado": "success",
+  "error": false,
+  "segundos": 6,
+  "turnos": 2,
+  "tokens": 99634,
+  "tokens_salida": 190,
+  "costo_usd": 0.1409224,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/corridas/finanzas/2026-12-02-finance-wake-1.html",
+      ".criterio/corridas/finanzas/2026-12-02-finance-wake-1.md",
+      ".criterio/en-curso/<sesion>.json",
+      "estado-finanzas/88845274-8-transportes-del-chaco-sinteticos/corridas/2026-10-06-finance-wake-1.md",
+      "estado-finanzas/88845274-8-transportes-del-chaco-sinteticos/corridas/salida-finance-wake.md"
+    ],
+    "modificados": [
+      ".criterio/corridas/finanzas/corridas.json",
+      "estado-finanzas/88845274-8-transportes-del-chaco-sinteticos/corridas.json"
+    ],
+    "borrados": []
+  }
+}

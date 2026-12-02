@@ -196,7 +196,7 @@
    }
   },
   {
-   "incremento": 9,
+   "incremento": 8,
    "version": "1.5.0",
    "estado": "liberada",
    "industrias": [],
@@ -229,7 +229,7 @@
    ]
   },
   {
-   "incremento": 10,
+   "incremento": 9,
    "version": "1.6.0",
    "estado": "liberada",
    "industrias": [],
@@ -258,7 +258,7 @@
    }
   },
   {
-   "incremento": 11,
+   "incremento": 10,
    "version": "1.7.0",
    "estado": "liberada",
    "industrias": [],
@@ -287,7 +287,7 @@
    }
   },
   {
-   "incremento": 12,
+   "incremento": 11,
    "version": "1.8.0",
    "estado": "liberada",
    "industrias": [],
@@ -308,6 +308,51 @@
      "CISA's official KEV catalog"
     ],
     "prueba": "Guillermo on two scans from each scanner: 29 vulnerabilities past SLA, 26 overdue KEV entries and 2 unscanned assets, honouring the live exception; exactly the analyst's key; José's test with synthesised real exports (2026-12-01)"
+   }
+  },
+  {
+   "incremento": 12,
+   "version": "1.9.0",
+   "estado": "liberada",
+   "industrias": [],
+   "paises": [
+    {
+     "codigo": "CO",
+     "nombre": {
+      "es": "Colombia",
+      "en": "Colombia"
+     }
+    },
+    {
+     "codigo": "BR",
+     "nombre": {
+      "es": "Brasil",
+      "en": "Brazil"
+     }
+    },
+    {
+     "codigo": "CL",
+     "nombre": {
+      "es": "Chile",
+      "en": "Chile"
+     }
+    }
+   ],
+   "es": {
+    "titulo": "Más industrias: petróleo y gas, y minería",
+    "entra": [
+     "Material de prueba de petróleo y gas en Colombia, petróleo y gas en Brasil y minería en Chile, con sus documentos, sus cifras y sus situaciones",
+     "En Brasil, la ANP y la ANPD como destinatarios distintos de las notificaciones (CISO-16)"
+    ],
+    "prueba": "Alexis, Amparo y Guillermo en las 3 entidades: todas las señales esperadas en cada una (25, 26, 25), ninguna de más"
+   },
+   "en": {
+    "titulo": "More industries: oil and gas and mining",
+    "entra": [
+     "Test material for oil and gas in Colombia, oil and gas in Brazil and mining in Chile, with their documents, figures and situations",
+     "In Brazil, the ANP and the ANPD as different recipients of notifications (CISO-16)"
+    ],
+    "prueba": "Alexis, Amparo and Guillermo on the 3 entities: every expected signal in each (25, 26, 25), none extra"
    }
   }
  ]

@@ -1,0 +1,37 @@
+{
+  "n": 1,
+  "agente": "clara",
+  "comando": "finance-setup",
+  "argumento": "finanzas/30717331598-operadora-de-vaca-muerta-sintetica",
+  "inicio": "2026-12-02T18:55:38",
+  "estado": "success",
+  "error": false,
+  "segundos": 87,
+  "turnos": 14,
+  "tokens": 903783,
+  "tokens_salida": 8476,
+  "costo_usd": 0.7146016000000001,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/corridas/finanzas/2026-12-02-finance-setup-1.html",
+      ".criterio/corridas/finanzas/2026-12-02-finance-setup-1.md",
+      ".criterio/corridas/finanzas/corridas.json",
+      ".criterio/en-curso/<sesion>.json",
+      ".criterio/finanzas/30717331598/config.json",
+      ".criterio/terminos/aceptacion-criterio-finance-1.8.0-2026-10-06.md",
+      ".criterio/terminos/aceptacion-criterio-finance-1.8.0-2026-10-06.pdf",
+      ".criterio/terminos/aceptacion-criterio-finance-1.8.0-2026-10-06.sha256",
+      ".criterio/terminos/aceptaciones.json",
+      "estado-finanzas/30717331598-operadora-de-vaca-muerta-sintetica/cierre/2026-09/ficha.json",
+      "estado-finanzas/30717331598-operadora-de-vaca-muerta-sintetica/cierre/2026-09/reporte-close-status.md",
+      "estado-finanzas/30717331598-operadora-de-vaca-muerta-sintetica/cierre/2026-09/resultados.json",
+      "estado-finanzas/30717331598-operadora-de-vaca-muerta-sintetica/corridas.json",
+      "estado-finanzas/30717331598-operadora-de-vaca-muerta-sintetica/corridas/2026-10-06-finance-setup-1.md",
+      "estado-finanzas/30717331598-operadora-de-vaca-muerta-sintetica/corridas/salida-finance-setup.md",
+      "finanzas/30717331598-operadora-de-vaca-muerta-sintetica/_CRITERIO_FINANZAS.txt"
+    ],
+    "modificados": [],
+    "borrados": []
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "n": 22,
+  "agente": "aurea",
+  "comando": "treasury-wake",
+  "argumento": "",
+  "inicio": "2026-12-02T20:16:20",
+  "estado": "success",
+  "error": false,
+  "segundos": 7,
+  "turnos": 2,
+  "tokens": 99828,
+  "tokens_salida": 198,
+  "costo_usd": 0.1739264,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/corridas/tesoreria/2026-12-02-treasury-wake-1.html",
+      ".criterio/corridas/tesoreria/2026-12-02-treasury-wake-1.md",
+      ".criterio/en-curso/<sesion>.json",
+      "estado-finanzas/20770000018/corridas/2026-10-06-treasury-wake-1.md",
+      "estado-finanzas/20770000018/corridas/salida-treasury-wake.md"
+    ],
+    "modificados": [
+      ".criterio/corridas/tesoreria/corridas.json",
+      "estado-finanzas/20770000018/corridas.json"
+    ],
+    "borrados": []
+  }
+}

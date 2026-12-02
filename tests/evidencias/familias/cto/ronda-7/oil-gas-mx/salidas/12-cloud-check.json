@@ -1,0 +1,28 @@
+{
+  "n": 12,
+  "agente": "domingo",
+  "comando": "cloud-check",
+  "argumento": "",
+  "inicio": "2026-12-02T19:28:34",
+  "estado": "success",
+  "error": false,
+  "segundos": 20,
+  "turnos": 7,
+  "tokens": 349533,
+  "tokens_salida": 1932,
+  "costo_usd": 0.1332806,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-tecnologia/oct160421ab5-operadora-de-campos-del-tabasco-sintetica/activos/2026-11/reporte-cloud-check.md",
+      "estado-tecnologia/oct160421ab5-operadora-de-campos-del-tabasco-sintetica/corridas/2026-11-25-cloud-check-1.md",
+      "estado-tecnologia/oct160421ab5-operadora-de-campos-del-tabasco-sintetica/corridas/salida-cloud-check.md"
+    ],
+    "modificados": [
+      ".criterio/rastro-errores.log",
+      "estado-tecnologia/oct160421ab5-operadora-de-campos-del-tabasco-sintetica/corridas.json"
+    ],
+    "borrados": []
+  }
+}

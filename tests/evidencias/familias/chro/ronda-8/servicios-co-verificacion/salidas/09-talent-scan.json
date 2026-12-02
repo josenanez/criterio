@@ -1,0 +1,27 @@
+{
+  "n": 9,
+  "agente": "candido",
+  "comando": "talent-scan",
+  "argumento": "",
+  "inicio": "2026-12-02T15:13:53",
+  "estado": "success",
+  "error": false,
+  "segundos": 47,
+  "turnos": 9,
+  "tokens": 507820,
+  "tokens_salida": 5503,
+  "costo_usd": 0.43079359999999994,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-talento/901777654-consultores-asociados-del-cafe-sinteticos/corridas/2026-11-16-talent-scan-1.md",
+      "estado-talento/901777654-consultores-asociados-del-cafe-sinteticos/corridas/salida-talent-scan.md",
+      "estado-talento/901777654-consultores-asociados-del-cafe-sinteticos/seleccion/2026-11/reporte-talent-scan.md"
+    ],
+    "modificados": [
+      "estado-talento/901777654-consultores-asociados-del-cafe-sinteticos/corridas.json"
+    ],
+    "borrados": []
+  }
+}

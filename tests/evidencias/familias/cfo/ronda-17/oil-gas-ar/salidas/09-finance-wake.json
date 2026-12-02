@@ -1,0 +1,29 @@
+{
+  "n": 9,
+  "agente": "clara",
+  "comando": "finance-wake",
+  "argumento": "",
+  "inicio": "2026-12-02T19:00:20",
+  "estado": "success",
+  "error": false,
+  "segundos": 7,
+  "turnos": 2,
+  "tokens": 99677,
+  "tokens_salida": 205,
+  "costo_usd": 0.17339520000000003,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/corridas/finanzas/2026-12-02-finance-wake-1.html",
+      ".criterio/corridas/finanzas/2026-12-02-finance-wake-1.md",
+      ".criterio/en-curso/<sesion>.json",
+      "estado-finanzas/30717331598-operadora-de-vaca-muerta-sintetica/corridas/2026-10-06-finance-wake-1.md",
+      "estado-finanzas/30717331598-operadora-de-vaca-muerta-sintetica/corridas/salida-finance-wake.md"
+    ],
+    "modificados": [
+      ".criterio/corridas/finanzas/corridas.json",
+      "estado-finanzas/30717331598-operadora-de-vaca-muerta-sintetica/corridas.json"
+    ],
+    "borrados": []
+  }
+}

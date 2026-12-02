@@ -1,0 +1,42 @@
+{
+  "n": 1,
+  "agente": "fausto",
+  "comando": "changes-setup",
+  "argumento": "tecnologia/155734567-2-2021-servicios-profesionales-del-canal-sinteticos",
+  "inicio": "2026-12-02T12:47:53",
+  "estado": "success",
+  "error": false,
+  "segundos": 93,
+  "turnos": 21,
+  "tokens": 778592,
+  "tokens_salida": 11167,
+  "costo_usd": 0.740661,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/cambios/155734567-2-2021/config.json",
+      ".criterio/en-curso/<sesion>.json",
+      ".criterio/rastro-errores.log",
+      ".criterio/terminos/aceptacion-criterio-changes-0.7.0-2026-11-25.md",
+      ".criterio/terminos/aceptacion-criterio-changes-0.7.0-2026-11-25.pdf",
+      ".criterio/terminos/aceptacion-criterio-changes-0.7.0-2026-11-25.sha256",
+      ".criterio/terminos/aceptaciones.json",
+      "estado-tecnologia/155734567-2-2021-servicios-profesionales-del-canal-sinteticos/cache/10-cambios/acta_comite_de_cambios_2026-10-01.pdf.md",
+      "estado-tecnologia/155734567-2-2021-servicios-profesionales-del-canal-sinteticos/cache/10-cambios/acta_comite_de_cambios_2026-10-08.pdf.md",
+      "estado-tecnologia/155734567-2-2021-servicios-profesionales-del-canal-sinteticos/cache/10-cambios/acta_comite_de_cambios_2026-10-15.pdf.md",
+      "estado-tecnologia/155734567-2-2021-servicios-profesionales-del-canal-sinteticos/cache/10-cambios/acta_comite_de_cambios_2026-10-22.pdf.md",
+      "estado-tecnologia/155734567-2-2021-servicios-profesionales-del-canal-sinteticos/cache/10-cambios/cambios_2026-10.xlsx.md",
+      "estado-tecnologia/155734567-2-2021-servicios-profesionales-del-canal-sinteticos/cache/10-cambios/despliegues_2026-10.xlsx.md",
+      "estado-tecnologia/155734567-2-2021-servicios-profesionales-del-canal-sinteticos/cache/manifest.json",
+      "estado-tecnologia/155734567-2-2021-servicios-profesionales-del-canal-sinteticos/cambios/2026-10/ficha.json",
+      "estado-tecnologia/155734567-2-2021-servicios-profesionales-del-canal-sinteticos/cambios/2026-10/reporte-change-check.md",
+      "estado-tecnologia/155734567-2-2021-servicios-profesionales-del-canal-sinteticos/cambios/2026-10/resultados.json",
+      "estado-tecnologia/155734567-2-2021-servicios-profesionales-del-canal-sinteticos/corridas.json",
+      "estado-tecnologia/155734567-2-2021-servicios-profesionales-del-canal-sinteticos/corridas/2026-11-25-changes-setup-1.md",
+      "estado-tecnologia/155734567-2-2021-servicios-profesionales-del-canal-sinteticos/corridas/salida-changes-setup.md",
+      "tecnologia/155734567-2-2021-servicios-profesionales-del-canal-sinteticos/_CRITERIO_TECNOLOGIA.txt"
+    ],
+    "modificados": [],
+    "borrados": []
+  }
+}

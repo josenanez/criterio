@@ -1,0 +1,28 @@
+{
+  "n": 6,
+  "agente": "fausto",
+  "comando": "changes-wake",
+  "argumento": "",
+  "inicio": "2026-12-02T14:00:14",
+  "estado": "success",
+  "error": false,
+  "segundos": 46,
+  "turnos": 14,
+  "tokens": 605652,
+  "tokens_salida": 5141,
+  "costo_usd": 0.4491588000000001,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-tecnologia/901444777-transportes-y-bodegas-del-magdalena-sinteticos/corridas/2026-11-25-changes-scan-2.md",
+      "estado-tecnologia/901444777-transportes-y-bodegas-del-magdalena-sinteticos/corridas/2026-11-25-changes-wake-1.md",
+      "estado-tecnologia/901444777-transportes-y-bodegas-del-magdalena-sinteticos/corridas/salida-changes-wake.md"
+    ],
+    "modificados": [
+      "estado-tecnologia/901444777-transportes-y-bodegas-del-magdalena-sinteticos/corridas.json",
+      "estado-tecnologia/901444777-transportes-y-bodegas-del-magdalena-sinteticos/corridas/salida-changes-scan.md"
+    ],
+    "borrados": []
+  }
+}

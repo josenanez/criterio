@@ -1,0 +1,31 @@
+{
+  "n": 3,
+  "agente": "augusto",
+  "comando": "pipeline-check",
+  "argumento": "",
+  "inicio": "2026-12-02T14:07:49",
+  "estado": "success",
+  "error": false,
+  "segundos": 31,
+  "turnos": 8,
+  "tokens": 414830,
+  "tokens_salida": 3783,
+  "costo_usd": 0.1702953,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/corridas/comercial/2026-12-02-pipeline-check-1.html",
+      ".criterio/corridas/comercial/2026-12-02-pipeline-check-1.md",
+      ".criterio/en-curso/<sesion>.json",
+      "estado-comercial/155745678-2-2019-operadora-logistica-de-colon-sintetica/comercial/2026-11/reporte-pipeline-check.md",
+      "estado-comercial/155745678-2-2019-operadora-logistica-de-colon-sintetica/comercial/2026-11/resultados.json",
+      "estado-comercial/155745678-2-2019-operadora-logistica-de-colon-sintetica/corridas/2026-11-05-pipeline-check-1.md",
+      "estado-comercial/155745678-2-2019-operadora-logistica-de-colon-sintetica/corridas/salida-pipeline-check.md"
+    ],
+    "modificados": [
+      ".criterio/corridas/comercial/corridas.json",
+      "estado-comercial/155745678-2-2019-operadora-logistica-de-colon-sintetica/corridas.json"
+    ],
+    "borrados": []
+  }
+}

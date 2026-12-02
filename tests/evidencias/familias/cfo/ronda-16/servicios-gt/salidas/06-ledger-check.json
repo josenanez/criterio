@@ -1,0 +1,27 @@
+{
+  "n": 6,
+  "agente": "clara",
+  "comando": "ledger-check",
+  "argumento": "",
+  "inicio": "2026-12-02T12:25:10",
+  "estado": "success",
+  "error": false,
+  "segundos": 25,
+  "turnos": 7,
+  "tokens": 354211,
+  "tokens_salida": 2562,
+  "costo_usd": 0.1437645,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-finanzas/71452362-consultores-del-pacifico-guatemalteco-sinteticos/cierre/2026-09/reporte-ledger-check.md",
+      "estado-finanzas/71452362-consultores-del-pacifico-guatemalteco-sinteticos/corridas/2026-10-06-ledger-check-1.md",
+      "estado-finanzas/71452362-consultores-del-pacifico-guatemalteco-sinteticos/corridas/salida-ledger-check.md"
+    ],
+    "modificados": [
+      "estado-finanzas/71452362-consultores-del-pacifico-guatemalteco-sinteticos/corridas.json"
+    ],
+    "borrados": []
+  }
+}

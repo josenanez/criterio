@@ -1,0 +1,28 @@
+{
+  "n": 2,
+  "agente": "fausto",
+  "comando": "changes-scan",
+  "argumento": "",
+  "inicio": "2026-12-02T19:22:37",
+  "estado": "success",
+  "error": false,
+  "segundos": 43,
+  "turnos": 13,
+  "tokens": 599134,
+  "tokens_salida": 4700,
+  "costo_usd": 0.44383459999999997,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-tecnologia/oct160421ab5-operadora-de-campos-del-tabasco-sintetica/cambios/2026-10/reporte-changes-scan.md",
+      "estado-tecnologia/oct160421ab5-operadora-de-campos-del-tabasco-sintetica/corridas/2026-11-25-changes-scan-1.md",
+      "estado-tecnologia/oct160421ab5-operadora-de-campos-del-tabasco-sintetica/corridas/salida-changes-scan.md",
+      "estado-tecnologia/oct160421ab5-operadora-de-campos-del-tabasco-sintetica/indice.json"
+    ],
+    "modificados": [
+      "estado-tecnologia/oct160421ab5-operadora-de-campos-del-tabasco-sintetica/corridas.json"
+    ],
+    "borrados": []
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "n": 3,
+  "agente": "custodia",
+  "comando": "catalog-check",
+  "argumento": "",
+  "inicio": "2026-12-02T19:31:45",
+  "estado": "success",
+  "error": false,
+  "segundos": 29,
+  "turnos": 8,
+  "tokens": 405303,
+  "tokens_salida": 3730,
+  "costo_usd": 0.15127960000000001,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-datos/900555377-petrolera-del-magdalena-medio-sintetica/corridas/2026-11-25-catalog-check-1.md",
+      "estado-datos/900555377-petrolera-del-magdalena-medio-sintetica/corridas/salida-catalog-check.md"
+    ],
+    "modificados": [
+      ".criterio/rastro-errores.log",
+      "estado-datos/900555377-petrolera-del-magdalena-medio-sintetica/corridas.json"
+    ],
+    "borrados": []
+  }
+}

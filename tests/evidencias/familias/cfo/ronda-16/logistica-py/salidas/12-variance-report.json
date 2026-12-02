@@ -1,0 +1,29 @@
+{
+  "n": 12,
+  "agente": "tomas",
+  "comando": "variance-report",
+  "argumento": "",
+  "inicio": "2026-12-02T13:51:11",
+  "estado": "success",
+  "error": false,
+  "segundos": 30,
+  "turnos": 9,
+  "tokens": 416332,
+  "tokens_salida": 3649,
+  "costo_usd": 0.15889309999999998,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/corridas/presupuesto/2026-12-02-variance-report-1.html",
+      ".criterio/corridas/presupuesto/2026-12-02-variance-report-1.md",
+      ".criterio/en-curso/<sesion>.json",
+      "estado-finanzas/88845274-8-transportes-del-chaco-sinteticos/corridas/2026-10-06-variance-report-1.md",
+      "estado-finanzas/88845274-8-transportes-del-chaco-sinteticos/corridas/salida-variance-report.md"
+    ],
+    "modificados": [
+      ".criterio/corridas/presupuesto/corridas.json",
+      "estado-finanzas/88845274-8-transportes-del-chaco-sinteticos/corridas.json"
+    ],
+    "borrados": []
+  }
+}

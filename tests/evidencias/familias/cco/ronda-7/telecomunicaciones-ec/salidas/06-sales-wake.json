@@ -1,0 +1,28 @@
+{
+  "n": 6,
+  "agente": "augusto",
+  "comando": "sales-wake",
+  "argumento": "",
+  "inicio": "2026-12-02T18:50:35",
+  "estado": "success",
+  "error": false,
+  "segundos": 54,
+  "turnos": 14,
+  "tokens": 683166,
+  "tokens_salida": 6130,
+  "costo_usd": 0.576471,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-comercial/1790345688001-telecomunicaciones-empresariales-del-pichincha-sinteticas/corridas/2026-11-05-pipeline-check-2.md",
+      "estado-comercial/1790345688001-telecomunicaciones-empresariales-del-pichincha-sinteticas/corridas/2026-11-05-pipeline-scan-2.md",
+      "estado-comercial/1790345688001-telecomunicaciones-empresariales-del-pichincha-sinteticas/corridas/2026-11-05-sales-wake-1.md",
+      "estado-comercial/1790345688001-telecomunicaciones-empresariales-del-pichincha-sinteticas/corridas/salida-sales-wake.md"
+    ],
+    "modificados": [
+      "estado-comercial/1790345688001-telecomunicaciones-empresariales-del-pichincha-sinteticas/corridas.json"
+    ],
+    "borrados": []
+  }
+}

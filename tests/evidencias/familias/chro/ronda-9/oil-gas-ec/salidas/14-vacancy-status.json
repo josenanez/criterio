@@ -1,0 +1,26 @@
+{
+  "n": 14,
+  "agente": "candido",
+  "comando": "vacancy-status",
+  "argumento": "",
+  "inicio": "2026-12-02T19:19:55",
+  "estado": "success",
+  "error": false,
+  "segundos": 22,
+  "turnos": 7,
+  "tokens": 351830,
+  "tokens_salida": 2230,
+  "costo_usd": 0.1392256,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-talento/1792876543001-operadora-petrolera-del-oriente-sintetica/corridas/2026-11-16-vacancy-status-1.md",
+      "estado-talento/1792876543001-operadora-petrolera-del-oriente-sintetica/corridas/salida-vacancy-status.md"
+    ],
+    "modificados": [
+      "estado-talento/1792876543001-operadora-petrolera-del-oriente-sintetica/corridas.json"
+    ],
+    "borrados": []
+  }
+}

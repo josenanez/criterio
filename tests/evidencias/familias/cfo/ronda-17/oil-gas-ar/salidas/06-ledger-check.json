@@ -1,0 +1,30 @@
+{
+  "n": 6,
+  "agente": "clara",
+  "comando": "ledger-check",
+  "argumento": "",
+  "inicio": "2026-12-02T18:59:06",
+  "estado": "success",
+  "error": false,
+  "segundos": 23,
+  "turnos": 8,
+  "tokens": 406249,
+  "tokens_salida": 2326,
+  "costo_usd": 0.14945929999999996,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/corridas/finanzas/2026-12-02-ledger-check-1.html",
+      ".criterio/corridas/finanzas/2026-12-02-ledger-check-1.md",
+      ".criterio/en-curso/<sesion>.json",
+      "estado-finanzas/30717331598-operadora-de-vaca-muerta-sintetica/cierre/2026-09/reporte-ledger-check.md",
+      "estado-finanzas/30717331598-operadora-de-vaca-muerta-sintetica/corridas/2026-10-06-ledger-check-1.md",
+      "estado-finanzas/30717331598-operadora-de-vaca-muerta-sintetica/corridas/salida-ledger-check.md"
+    ],
+    "modificados": [
+      ".criterio/corridas/finanzas/corridas.json",
+      "estado-finanzas/30717331598-operadora-de-vaca-muerta-sintetica/corridas.json"
+    ],
+    "borrados": []
+  }
+}

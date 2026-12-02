@@ -1,0 +1,29 @@
+{
+  "n": 2,
+  "agente": "prudencia",
+  "comando": "plan-scan",
+  "argumento": "",
+  "inicio": "2026-12-02T18:17:09",
+  "estado": "success",
+  "error": false,
+  "segundos": 44,
+  "turnos": 14,
+  "tokens": 667748,
+  "tokens_salida": 4832,
+  "costo_usd": 0.468548,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-auditoria/155756789-2-2016-generadora-hidroelectrica-de-chiriqui-sintetica/corridas/2026-11-24-plan-scan-1.md",
+      "estado-auditoria/155756789-2-2016-generadora-hidroelectrica-de-chiriqui-sintetica/corridas/salida-plan-scan.md",
+      "estado-auditoria/155756789-2-2016-generadora-hidroelectrica-de-chiriqui-sintetica/indice.json",
+      "estado-auditoria/155756789-2-2016-generadora-hidroelectrica-de-chiriqui-sintetica/plan/2026-11/reporte-plan-scan.md"
+    ],
+    "modificados": [
+      ".criterio/rastro-errores.log",
+      "estado-auditoria/155756789-2-2016-generadora-hidroelectrica-de-chiriqui-sintetica/corridas.json"
+    ],
+    "borrados": []
+  }
+}

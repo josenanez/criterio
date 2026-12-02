@@ -401,6 +401,63 @@
     ],
     "prueba": "Clara, Tomás and Áurea on the four ERPs: receivables and payables that do not tie to their subledger, the missing statement, the bank and inventory with credit balances in Siigo and Alegra, the ERP budget execution read line by line; what the analyst wrote before running; José's test with synthesised real exports (2026-12-01)"
    }
+  },
+  {
+   "incremento": 14,
+   "version": "1.9.0",
+   "estado": "liberada",
+   "industrias": [],
+   "paises": [
+    {
+     "codigo": "AR",
+     "nombre": {
+      "es": "Argentina",
+      "en": "Argentina"
+     }
+    },
+    {
+     "codigo": "PE",
+     "nombre": {
+      "es": "Perú",
+      "en": "Peru"
+     }
+    },
+    {
+     "codigo": "GT",
+     "nombre": {
+      "es": "Guatemala",
+      "en": "Guatemala"
+     }
+    },
+    {
+     "codigo": "PY",
+     "nombre": {
+      "es": "Paraguay",
+      "en": "Paraguay"
+     }
+    },
+    {
+     "codigo": "CR",
+     "nombre": {
+      "es": "Costa Rica",
+      "en": "Costa Rica"
+     }
+    }
+   ],
+   "es": {
+    "titulo": "Más industrias: petróleo y gas, servicios profesionales, construcción, logística y energía",
+    "entra": [
+     "Material de prueba de petróleo y gas en Argentina, petróleo y gas en el Perú, servicios profesionales en Guatemala, construcción en Argentina, logística en Paraguay y energía en Costa Rica, con sus documentos, sus cifras y sus situaciones"
+    ],
+    "prueba": "Áurea, Clara y Tomás en las 6 entidades: todas las señales esperadas en cada una (14, 12, 11, 14, 10, 15), ninguna de más"
+   },
+   "en": {
+    "titulo": "More industries: oil and gas, professional services, construction, logistics and energy",
+    "entra": [
+     "Test material for oil and gas in Argentina, oil and gas in Peru, professional services in Guatemala, construction in Argentina, logistics in Paraguay and energy in Costa Rica, with their documents, figures and situations"
+    ],
+    "prueba": "Áurea, Clara and Tomás on the 6 entities: every expected signal in each (14, 12, 11, 14, 10, 15), none extra"
+   }
   }
  ]
 }

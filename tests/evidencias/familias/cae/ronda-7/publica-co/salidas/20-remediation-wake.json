@@ -1,0 +1,28 @@
+{
+  "n": 20,
+  "agente": "remedios",
+  "comando": "remediation-wake",
+  "argumento": "",
+  "inicio": "2026-12-02T12:03:01",
+  "estado": "success",
+  "error": false,
+  "segundos": 47,
+  "turnos": 14,
+  "tokens": 630549,
+  "tokens_salida": 5012,
+  "costo_usd": 0.49109879999999995,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-auditoria/899999432-instituto-departamental-de-fomento-sintetico/corridas/2026-11-24-remediation-scan-2.md",
+      "estado-auditoria/899999432-instituto-departamental-de-fomento-sintetico/corridas/2026-11-24-remediation-wake-1.md",
+      "estado-auditoria/899999432-instituto-departamental-de-fomento-sintetico/corridas/salida-remediation-wake.md"
+    ],
+    "modificados": [
+      "estado-auditoria/899999432-instituto-departamental-de-fomento-sintetico/corridas.json",
+      "estado-auditoria/899999432-instituto-departamental-de-fomento-sintetico/corridas/salida-remediation-scan.md"
+    ],
+    "borrados": []
+  }
+}

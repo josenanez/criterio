@@ -1,0 +1,29 @@
+{
+  "n": 3,
+  "agente": "fausto",
+  "comando": "change-check",
+  "argumento": "",
+  "inicio": "2026-12-02T12:14:48",
+  "estado": "success",
+  "error": false,
+  "segundos": 21,
+  "turnos": 7,
+  "tokens": 351954,
+  "tokens_salida": 2435,
+  "costo_usd": 0.1426598,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      ".criterio/rastro-errores.log",
+      "estado-tecnologia/899999561-agencia-distrital-de-tramites-sintetica/cambios/2026-11/reporte-change-check.md",
+      "estado-tecnologia/899999561-agencia-distrital-de-tramites-sintetica/cambios/2026-11/resultados.json",
+      "estado-tecnologia/899999561-agencia-distrital-de-tramites-sintetica/corridas/2026-11-25-change-check-1.md",
+      "estado-tecnologia/899999561-agencia-distrital-de-tramites-sintetica/corridas/salida-change-check.md"
+    ],
+    "modificados": [
+      "estado-tecnologia/899999561-agencia-distrital-de-tramites-sintetica/corridas.json"
+    ],
+    "borrados": []
+  }
+}

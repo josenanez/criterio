@@ -1,0 +1,28 @@
+{
+  "n": 2,
+  "agente": "norma",
+  "comando": "roles-scan",
+  "argumento": "",
+  "inicio": "2026-12-02T11:20:48",
+  "estado": "success",
+  "error": false,
+  "segundos": 60,
+  "turnos": 14,
+  "tokens": 659676,
+  "tokens_salida": 6621,
+  "costo_usd": 0.6118134,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-talento/900888321-clinica-altos-del-valle-sintetica/corridas/2026-11-16-roles-scan-1.md",
+      "estado-talento/900888321-clinica-altos-del-valle-sintetica/corridas/salida-roles-scan.md",
+      "estado-talento/900888321-clinica-altos-del-valle-sintetica/indice.json",
+      "estado-talento/900888321-clinica-altos-del-valle-sintetica/perfiles/2026-11/reporte-roles-scan.md"
+    ],
+    "modificados": [
+      "estado-talento/900888321-clinica-altos-del-valle-sintetica/corridas.json"
+    ],
+    "borrados": []
+  }
+}

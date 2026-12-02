@@ -1,0 +1,40 @@
+{
+  "n": 15,
+  "agente": "remedios",
+  "comando": "remediation-setup",
+  "argumento": "auditoria/20608812345-minera-de-los-andes-centrales-sintetica",
+  "inicio": "2026-12-02T15:34:21",
+  "estado": "success",
+  "error": false,
+  "segundos": 64,
+  "turnos": 14,
+  "tokens": 645497,
+  "tokens_salida": 8390,
+  "costo_usd": 0.6225696,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      ".criterio/seguimiento/20608812345/config.json",
+      ".criterio/terminos/aceptacion-criterio-remediation-1.5.0-2026-11-24.md",
+      ".criterio/terminos/aceptacion-criterio-remediation-1.5.0-2026-11-24.pdf",
+      ".criterio/terminos/aceptacion-criterio-remediation-1.5.0-2026-11-24.sha256",
+      "estado-auditoria/20608812345-minera-de-los-andes-centrales-sintetica/cache/30-seguimiento/H-20/evidencia.pdf.md",
+      "estado-auditoria/20608812345-minera-de-los-andes-centrales-sintetica/cache/30-seguimiento/informe_auditor_externo_2026.pdf.md",
+      "estado-auditoria/20608812345-minera-de-los-andes-centrales-sintetica/cache/30-seguimiento/registro_hallazgos.xlsx.md",
+      "estado-auditoria/20608812345-minera-de-los-andes-centrales-sintetica/cache/30-seguimiento/riesgos_aceptados.xlsx.md",
+      "estado-auditoria/20608812345-minera-de-los-andes-centrales-sintetica/corridas/2026-11-24-remediation-setup-1.md",
+      "estado-auditoria/20608812345-minera-de-los-andes-centrales-sintetica/corridas/salida-remediation-setup.md",
+      "estado-auditoria/20608812345-minera-de-los-andes-centrales-sintetica/seguimiento/2026-11/ficha.json",
+      "estado-auditoria/20608812345-minera-de-los-andes-centrales-sintetica/seguimiento/2026-11/reporte-action-status.md",
+      "estado-auditoria/20608812345-minera-de-los-andes-centrales-sintetica/seguimiento/2026-11/resultados.json"
+    ],
+    "modificados": [
+      ".criterio/rastro-errores.log",
+      ".criterio/terminos/aceptaciones.json",
+      "estado-auditoria/20608812345-minera-de-los-andes-centrales-sintetica/cache/manifest.json",
+      "estado-auditoria/20608812345-minera-de-los-andes-centrales-sintetica/corridas.json"
+    ],
+    "borrados": []
+  }
+}

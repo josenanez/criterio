@@ -265,6 +265,58 @@
   },
   {
    "incremento": 8,
+   "version": "0.8.0",
+   "estado": "liberada",
+   "industrias": [],
+   "paises": [
+    {
+     "codigo": "MX",
+     "nombre": {
+      "es": "México",
+      "en": "Mexico"
+     }
+    },
+    {
+     "codigo": "BR",
+     "nombre": {
+      "es": "Brasil",
+      "en": "Brazil"
+     }
+    },
+    {
+     "codigo": "CO",
+     "nombre": {
+      "es": "Colombia",
+      "en": "Colombia"
+     }
+    },
+    {
+     "codigo": "PA",
+     "nombre": {
+      "es": "Panamá",
+      "en": "Panama"
+     }
+    }
+   ],
+   "es": {
+    "titulo": "Más industrias: petróleo y gas, sector público, servicios profesionales, logística y energía",
+    "entra": [
+     "Material de prueba de petróleo y gas en México, petróleo y gas en Brasil, sector público en Colombia, servicios profesionales en Panamá, logística en Colombia y energía en Colombia, con sus documentos, sus cifras y sus situaciones",
+     "El material de Brasil, en portugués"
+    ],
+    "prueba": "Fausto y Domingo en las 6 entidades: 24 de 24 señales en cada una, ninguna de más"
+   },
+   "en": {
+    "titulo": "More industries: oil and gas, the public sector, professional services, logistics and energy",
+    "entra": [
+     "Test material for oil and gas in Mexico, oil and gas in Brazil, the public sector in Colombia, professional services in Panama, logistics in Colombia and energy in Colombia, with their documents, figures and situations",
+     "The Brazil material, in Portuguese"
+    ],
+    "prueba": "Fausto and Domingo on the 6 entities: 24 of 24 signals in each, none extra"
+   }
+  },
+  {
+   "incremento": 9,
    "version": null,
    "estado": "siguiente",
    "industrias": [],

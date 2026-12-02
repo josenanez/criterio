@@ -1,276 +1,394 @@
 {
- "nota": "Los defectos que encontraron las rondas con los agentes de la familia CHRO, con su origen y el commit que los corrige. Un defecto se da por verificado solo cuando una corrida posterior a la corrección da lo esperado. tests/ronda_familia.py resumen los lleva a RONDAS.md y el portal los publica. Cada defecto lista en «fallas» los datos calificados como mal que explica: ronda, carpeta y ficha · campo.",
- "defectos": [
-  {
-   "id": "CHRO-1",
-   "ronda": 1,
-   "carpeta": "banca-co",
-   "agentes": [
-    "norma"
-   ],
-   "origen": "clave",
-   "commit": "dfad78d9",
-   "estado": "verificado",
-   "es": {
-    "que": "La clave daba por «conocimiento» todo requisito atado a un elemento del estándar, también los que el estándar pone entre las destrezas, y por «otro» uno que el perfil decía de experiencia. Norma los registró bien; la clave los calificó como mal.",
-    "correccion": "El tipo de cada requisito sale de la lista del estándar en que está su elemento —destreza o conocimiento—, y el perfil agrupa sus requisitos por tipo, así que el documento lo dice y no hay que adivinarlo."
-   },
-   "en": {
-    "que": "The key took every requirement tied to a standard element as «knowledge», including those the standard lists as skills, and as «other» one the profile stated as experience. Norma recorded them correctly; the key graded them as wrong.",
-    "correccion": "Each requirement's type comes from the standard list its element is in —skill or knowledge— and the profile groups its requirements by type, so the document states it and nothing has to be guessed."
-   },
-   "fallas": [
-    [
-     1,
-     "banca-co",
-     "perfiles · profiles"
-    ]
-   ],
-   "verificacion": "banca-co-verificacion",
-   "ronda_verificacion": 2
-  },
-  {
-   "id": "CHRO-2",
-   "ronda": 1,
-   "carpeta": "banca-co",
-   "agentes": [
-    "candido"
-   ],
-   "origen": "clave",
-   "commit": "dfad78d9",
-   "estado": "verificado",
-   "es": {
-    "que": "La clave dejaba fuera lo que Cándido registró como pide cv-record: la tarjeta profesional como evidencia del requisito que atiende, y la fotografía en la hoja de vida que la anuncia y en su archivo.",
-    "correccion": "La clave lleva la evidencia del soporte de la certificación y la fotografía donde llegó."
-   },
-   "en": {
-    "que": "The key left out what Cándido recorded as cv-record asks: the professional card as evidence for the requirement it meets, and the photograph in the CV that announces it and in its file.",
-    "correccion": "The key carries the certification's support as evidence and the photograph where it arrived."
-   },
-   "fallas": [
-    [
-     1,
-     "banca-co",
-     "seleccion · candidates"
-    ]
-   ],
-   "verificacion": "banca-co-verificacion",
-   "ronda_verificacion": 2
-  },
-  {
-   "id": "CHRO-3",
-   "ronda": 1,
-   "carpeta": "banca-co",
-   "agentes": [
-    "norma"
-   ],
-   "origen": "material",
-   "commit": "dfad78d9",
-   "estado": "verificado",
-   "es": {
-    "que": "La política de selección no decía cada cuánto se revisa un perfil, y el perfil solo decía «cada 12 meses» como próxima revisión. Norma no supuso un plazo, como debe, y la revisión vencida del perfil del contador quedó sin levantar.",
-    "correccion": "La política de cada entidad dice cada cuánto se revisa un perfil; el setup lo toma de ahí."
-   },
-   "en": {
-    "que": "The selection policy did not say how often a profile is reviewed, and the profile only said «every 12 months» as its next review. Norma did not assume a period, as it should not, and the accountant profile's overdue review was not raised.",
-    "correccion": "Each entity's policy states how often a profile is reviewed; the setup takes it from there."
-   },
-   "fallas": [
-    [
-     1,
-     "banca-co",
-     "[\"profile_review_overdue\", \"revision:PC-01\"]"
-    ]
-   ],
-   "verificacion": "banca-co-verificacion",
-   "ronda_verificacion": 2
-  },
-  {
-   "id": "CHRO-4",
-   "ronda": 1,
-   "carpeta": "control-co",
-   "agentes": [
-    "candido"
-   ],
-   "origen": "instrucciones",
-   "commit": "dfad78d9",
-   "estado": "verificado",
-   "es": {
-    "que": "Dos alarmas falsas en el control: un diploma escaneado en imagen se tomó por una fotografía, porque la instrucción decía que una imagen no se abre. El título quedó sin soporte y llegó una «fotografía».",
-    "correccion": "Una imagen cuyo nombre dice que es un documento —diploma, acta, certificado, tarjeta— es un soporte escaneado: se abre solo para confirmarlo y se cita como soporte; cualquier otra imagen es una fotografía, no se abre y se excluye. El diploma del material ahora se ve."
-   },
-   "en": {
-    "que": "Two false alarms in the control: a diploma scanned as an image was taken for a photograph, because the instruction said an image is not opened. The degree was left without support and a «photograph» arrived.",
-    "correccion": "An image whose name says it is a document —diploma, certificate, card— is a scanned support: it is opened only to confirm it and cited as support; any other image is a photograph, is not opened and is excluded. The material's diploma is now legible."
-   },
-   "fallas": [
-    [
-     1,
-     "control-co",
-     "[\"claim_without_support\", \"soporte:CAN-406:K1\"]"
-    ],
-    [
-     1,
-     "control-co",
-     "[\"protected_data_received\", \"protegido:CAN-406:fotografia\"]"
-    ]
-   ],
-   "verificacion": "control-co-verificacion",
-   "ronda_verificacion": 2
-  },
-  {
-   "id": "CHRO-5",
-   "ronda": 1,
-   "carpeta": "control-co",
-   "agentes": [
-    "candido"
-   ],
-   "origen": "instrucciones",
-   "commit": "dfad78d9",
-   "estado": "verificado",
-   "es": {
-    "que": "cv-record no decía cómo se numeran las afirmaciones ni si el soporte de una certificación es también la evidencia de su requisito, y Cándido lo hizo de una forma en banca y de otra en el control.",
-    "correccion": "Las afirmaciones se numeran en el orden en que la hoja de vida las hace, y el requisito que atiende una afirmación con soporte lleva su evidencia en ese soporte; el ejemplo del skill lo muestra."
-   },
-   "en": {
-    "que": "cv-record did not say how claims are numbered nor whether a certification's support is also its requirement's evidence, and Cándido did it one way in banking and another in the control.",
-    "correccion": "Claims are numbered in the order the CV makes them, and a requirement met by a supported claim carries its evidence in that support; the skill's example shows it."
-   },
-   "fallas": [
-    [
-     1,
-     "control-co",
-     "seleccion · candidates"
-    ]
-   ],
-   "verificacion": "control-co-verificacion",
-   "ronda_verificacion": 2
-  },
-  {
-   "id": "CHRO-6",
-   "ronda": 2,
-   "carpeta": "control-co-verificacion",
-   "agentes": [
-    "norma"
-   ],
-   "origen": "arnes",
-   "commit": "db55efbe",
-   "estado": "verificado",
-   "es": {
-    "que": "Norma registró el elemento del estándar de cada requisito por su nombre, como lo permite profile-record y lo resuelve el motor, y el arnés solo aceptaba el identificador.",
-    "correccion": "Al calificar, un nombre de elemento se traduce al identificador de la ocupación del perfil, con el mismo estándar de la entidad. Se volvió a calificar la corrida, sin repetir comandos."
-   },
-   "en": {
-    "que": "Norma recorded each requirement's standard element by its name, as profile-record allows and the engine resolves, and the harness only accepted the identifier.",
-    "correccion": "When grading, an element name is translated to the identifier in the profile's occupation, with the entity's own standard. The run was graded again, without repeating any command."
-   },
-   "fallas": [
-    [
-     2,
-     "control-co-verificacion",
-     "perfiles · profiles"
-    ]
-   ],
-   "verificacion": "control-co-verificacion",
-   "ronda_verificacion": 2
-  },
-  {
-   "id": "CHRO-7",
-   "ronda": 2,
-   "carpeta": "banca-co-verificacion",
-   "agentes": [
-    "candido"
-   ],
-   "origen": "instrucciones",
-   "commit": "50c030a1",
-   "estado": "verificado",
-   "es": {
-    "que": "De una certificación que la hoja de vida afirma sin soporte, Cándido tomó el vencimiento y la evidencia de la hoja de vida en la verificación y no en la primera ronda: cv-record decía que el vencimiento sale del soporte y no decía qué hacer cuando no llega.",
-    "correccion": "Sin soporte, el vencimiento y la evidencia de la certificación salen de la línea de la hoja de vida que la afirma; la afirmación sigue sin soporte y lo dice su señal. La clave lo sigue, y la verificación se volvió a calificar sin repetir comandos. La ronda 4, sobre la misma banca, lo verificó: la certificación sin soporte de CAN-111 llegó con su vencimiento y su evidencia en la línea de la hoja de vida."
-   },
-   "en": {
-    "que": "For a certification the CV claims without support, Cándido took the expiry and the evidence from the CV in the verification but not in the first round: cv-record said the expiry comes from the support and did not say what to do when none arrives.",
-    "correccion": "Without support, the certification's expiry and evidence come from the CV line that claims it; the claim is still unsupported and its signal says so. The key follows it, and the verification was graded again without repeating any command. Round 4, on the same bank, verified it: CAN-111's unsupported certification arrived with its expiry and evidence on the CV line."
-   },
-   "fallas": [
-    [
-     2,
-     "banca-co-verificacion",
-     "seleccion · candidates"
-    ]
-   ]
-  },
-  {
-   "id": "CHRO-8",
-   "ronda": 3,
-   "carpeta": "retail-mx",
-   "agentes": [
-    "norma"
-   ],
-   "origen": "material",
-   "commit": "c610e396",
-   "estado": "verificado",
-   "es": {
-    "que": "La política de selección de las tres entidades que usan O*NET no decía desde qué importancia una destreza es exigible. Norma propuso 3,0 en México y Chile, y en México cuatro destrezas quedaron como faltantes de más; en Perú se detuvo sin inventarlo y no armó los perfiles.",
-    "correccion": "La política de cada entidad con O*NET dice el umbral —3,5 sobre 5— y el setup lo toma de ahí. La verificación en Perú armó los perfiles con ese umbral, sin señales de más."
-   },
-   "en": {
-    "que": "The selection policy of the three entities that use O*NET did not say from which importance a skill is required. Norma proposed 3.0 in Mexico and Chile, and in Mexico four skills came out as extra missing ones; in Peru she stopped without inventing it and did not build the profiles.",
-    "correccion": "The policy of each O*NET entity states the threshold —3.5 out of 5— and the setup takes it from there. The verification in Peru built the profiles with that threshold, with no extra signals."
-   },
-   "fallas": [
-    [
-     3,
-     "retail-mx",
-     "[\"essential_skill_missing\", \"elemento:PT-01:2_a_1_d\"]"
-    ],
-    [
-     3,
-     "retail-mx",
-     "[\"essential_skill_missing\", \"elemento:PT-01:2_c_4_a\"]"
-    ],
-    [
-     3,
-     "retail-mx",
-     "[\"essential_skill_missing\", \"elemento:PT-02:2_a_1_d\"]"
-    ],
-    [
-     3,
-     "retail-mx",
-     "[\"essential_skill_missing\", \"elemento:PT-02:2_c_4_a\"]"
-    ],
-    [
-     3,
-     "control-pe",
-     "perfiles · profiles"
-    ]
-   ]
-  },
-  {
-   "id": "CHRO-9",
-   "ronda": 3,
-   "carpeta": "tecnologia-cl",
-   "agentes": [
-    "candido"
-   ],
-   "origen": "arnes",
-   "commit": "a9084b43",
-   "estado": "verificado",
-   "es": {
-    "que": "Cándido citó la evidencia de cada requisito por la sección de la hoja de vida («Perfil profesional»), con la frase, y el arnés solo aceptaba la cita por la página («p. 1»): las dos señalan lo mismo.",
-    "correccion": "Al calificar, la sección se busca en el texto de esa página del PDF. Chile se volvió a calificar sin repetir comandos."
-   },
-   "en": {
-    "que": "Cándido cited each requirement's evidence by the CV section («Perfil profesional»), with the sentence, and the harness only accepted the page («p. 1»): both point to the same place.",
-    "correccion": "When grading, the section is looked up in the text of that PDF page. Chile was graded again without repeating any command."
-   },
-   "fallas": [
-    [
-     3,
-     "tecnologia-cl",
-     "seleccion · candidates"
-    ]
-   ]
-  }
- ]
+  "nota": "Los defectos que encontraron las rondas con los agentes de la familia CHRO, con su origen y el commit que los corrige. Un defecto se da por verificado solo cuando una corrida posterior a la corrección da lo esperado. tests/ronda_familia.py resumen los lleva a RONDAS.md y el portal los publica. Cada defecto lista en «fallas» los datos calificados como mal que explica: ronda, carpeta y ficha · campo.",
+  "defectos": [
+    {
+      "id": "CHRO-1",
+      "ronda": 1,
+      "carpeta": "banca-co",
+      "agentes": [
+        "norma"
+      ],
+      "origen": "clave",
+      "commit": "dfad78d9",
+      "estado": "verificado",
+      "es": {
+        "que": "La clave daba por «conocimiento» todo requisito atado a un elemento del estándar, también los que el estándar pone entre las destrezas, y por «otro» uno que el perfil decía de experiencia. Norma los registró bien; la clave los calificó como mal.",
+        "correccion": "El tipo de cada requisito sale de la lista del estándar en que está su elemento —destreza o conocimiento—, y el perfil agrupa sus requisitos por tipo, así que el documento lo dice y no hay que adivinarlo."
+      },
+      "en": {
+        "que": "The key took every requirement tied to a standard element as «knowledge», including those the standard lists as skills, and as «other» one the profile stated as experience. Norma recorded them correctly; the key graded them as wrong.",
+        "correccion": "Each requirement's type comes from the standard list its element is in —skill or knowledge— and the profile groups its requirements by type, so the document states it and nothing has to be guessed."
+      },
+      "fallas": [
+        [
+          1,
+          "banca-co",
+          "perfiles · profiles"
+        ]
+      ],
+      "verificacion": "banca-co-verificacion",
+      "ronda_verificacion": 2
+    },
+    {
+      "id": "CHRO-2",
+      "ronda": 1,
+      "carpeta": "banca-co",
+      "agentes": [
+        "candido"
+      ],
+      "origen": "clave",
+      "commit": "dfad78d9",
+      "estado": "verificado",
+      "es": {
+        "que": "La clave dejaba fuera lo que Cándido registró como pide cv-record: la tarjeta profesional como evidencia del requisito que atiende, y la fotografía en la hoja de vida que la anuncia y en su archivo.",
+        "correccion": "La clave lleva la evidencia del soporte de la certificación y la fotografía donde llegó."
+      },
+      "en": {
+        "que": "The key left out what Cándido recorded as cv-record asks: the professional card as evidence for the requirement it meets, and the photograph in the CV that announces it and in its file.",
+        "correccion": "The key carries the certification's support as evidence and the photograph where it arrived."
+      },
+      "fallas": [
+        [
+          1,
+          "banca-co",
+          "seleccion · candidates"
+        ]
+      ],
+      "verificacion": "banca-co-verificacion",
+      "ronda_verificacion": 2
+    },
+    {
+      "id": "CHRO-3",
+      "ronda": 1,
+      "carpeta": "banca-co",
+      "agentes": [
+        "norma"
+      ],
+      "origen": "material",
+      "commit": "dfad78d9",
+      "estado": "verificado",
+      "es": {
+        "que": "La política de selección no decía cada cuánto se revisa un perfil, y el perfil solo decía «cada 12 meses» como próxima revisión. Norma no supuso un plazo, como debe, y la revisión vencida del perfil del contador quedó sin levantar.",
+        "correccion": "La política de cada entidad dice cada cuánto se revisa un perfil; el setup lo toma de ahí."
+      },
+      "en": {
+        "que": "The selection policy did not say how often a profile is reviewed, and the profile only said «every 12 months» as its next review. Norma did not assume a period, as it should not, and the accountant profile's overdue review was not raised.",
+        "correccion": "Each entity's policy states how often a profile is reviewed; the setup takes it from there."
+      },
+      "fallas": [
+        [
+          1,
+          "banca-co",
+          "[\"profile_review_overdue\", \"revision:PC-01\"]"
+        ]
+      ],
+      "verificacion": "banca-co-verificacion",
+      "ronda_verificacion": 2
+    },
+    {
+      "id": "CHRO-4",
+      "ronda": 1,
+      "carpeta": "control-co",
+      "agentes": [
+        "candido"
+      ],
+      "origen": "instrucciones",
+      "commit": "dfad78d9",
+      "estado": "verificado",
+      "es": {
+        "que": "Dos alarmas falsas en el control: un diploma escaneado en imagen se tomó por una fotografía, porque la instrucción decía que una imagen no se abre. El título quedó sin soporte y llegó una «fotografía».",
+        "correccion": "Una imagen cuyo nombre dice que es un documento —diploma, acta, certificado, tarjeta— es un soporte escaneado: se abre solo para confirmarlo y se cita como soporte; cualquier otra imagen es una fotografía, no se abre y se excluye. El diploma del material ahora se ve."
+      },
+      "en": {
+        "que": "Two false alarms in the control: a diploma scanned as an image was taken for a photograph, because the instruction said an image is not opened. The degree was left without support and a «photograph» arrived.",
+        "correccion": "An image whose name says it is a document —diploma, certificate, card— is a scanned support: it is opened only to confirm it and cited as support; any other image is a photograph, is not opened and is excluded. The material's diploma is now legible."
+      },
+      "fallas": [
+        [
+          1,
+          "control-co",
+          "[\"claim_without_support\", \"soporte:CAN-406:K1\"]"
+        ],
+        [
+          1,
+          "control-co",
+          "[\"protected_data_received\", \"protegido:CAN-406:fotografia\"]"
+        ]
+      ],
+      "verificacion": "control-co-verificacion",
+      "ronda_verificacion": 2
+    },
+    {
+      "id": "CHRO-5",
+      "ronda": 1,
+      "carpeta": "control-co",
+      "agentes": [
+        "candido"
+      ],
+      "origen": "instrucciones",
+      "commit": "dfad78d9",
+      "estado": "verificado",
+      "es": {
+        "que": "cv-record no decía cómo se numeran las afirmaciones ni si el soporte de una certificación es también la evidencia de su requisito, y Cándido lo hizo de una forma en banca y de otra en el control.",
+        "correccion": "Las afirmaciones se numeran en el orden en que la hoja de vida las hace, y el requisito que atiende una afirmación con soporte lleva su evidencia en ese soporte; el ejemplo del skill lo muestra."
+      },
+      "en": {
+        "que": "cv-record did not say how claims are numbered nor whether a certification's support is also its requirement's evidence, and Cándido did it one way in banking and another in the control.",
+        "correccion": "Claims are numbered in the order the CV makes them, and a requirement met by a supported claim carries its evidence in that support; the skill's example shows it."
+      },
+      "fallas": [
+        [
+          1,
+          "control-co",
+          "seleccion · candidates"
+        ]
+      ],
+      "verificacion": "control-co-verificacion",
+      "ronda_verificacion": 2
+    },
+    {
+      "id": "CHRO-6",
+      "ronda": 2,
+      "carpeta": "control-co-verificacion",
+      "agentes": [
+        "norma"
+      ],
+      "origen": "arnes",
+      "commit": "db55efbe",
+      "estado": "verificado",
+      "es": {
+        "que": "Norma registró el elemento del estándar de cada requisito por su nombre, como lo permite profile-record y lo resuelve el motor, y el arnés solo aceptaba el identificador.",
+        "correccion": "Al calificar, un nombre de elemento se traduce al identificador de la ocupación del perfil, con el mismo estándar de la entidad. Se volvió a calificar la corrida, sin repetir comandos."
+      },
+      "en": {
+        "que": "Norma recorded each requirement's standard element by its name, as profile-record allows and the engine resolves, and the harness only accepted the identifier.",
+        "correccion": "When grading, an element name is translated to the identifier in the profile's occupation, with the entity's own standard. The run was graded again, without repeating any command."
+      },
+      "fallas": [
+        [
+          2,
+          "control-co-verificacion",
+          "perfiles · profiles"
+        ]
+      ],
+      "verificacion": "control-co-verificacion",
+      "ronda_verificacion": 2
+    },
+    {
+      "id": "CHRO-7",
+      "ronda": 2,
+      "carpeta": "banca-co-verificacion",
+      "agentes": [
+        "candido"
+      ],
+      "origen": "instrucciones",
+      "commit": "50c030a1",
+      "estado": "verificado",
+      "es": {
+        "que": "De una certificación que la hoja de vida afirma sin soporte, Cándido tomó el vencimiento y la evidencia de la hoja de vida en la verificación y no en la primera ronda: cv-record decía que el vencimiento sale del soporte y no decía qué hacer cuando no llega.",
+        "correccion": "Sin soporte, el vencimiento y la evidencia de la certificación salen de la línea de la hoja de vida que la afirma; la afirmación sigue sin soporte y lo dice su señal. La clave lo sigue, y la verificación se volvió a calificar sin repetir comandos. La ronda 4, sobre la misma banca, lo verificó: la certificación sin soporte de CAN-111 llegó con su vencimiento y su evidencia en la línea de la hoja de vida."
+      },
+      "en": {
+        "que": "For a certification the CV claims without support, Cándido took the expiry and the evidence from the CV in the verification but not in the first round: cv-record said the expiry comes from the support and did not say what to do when none arrives.",
+        "correccion": "Without support, the certification's expiry and evidence come from the CV line that claims it; the claim is still unsupported and its signal says so. The key follows it, and the verification was graded again without repeating any command. Round 4, on the same bank, verified it: CAN-111's unsupported certification arrived with its expiry and evidence on the CV line."
+      },
+      "fallas": [
+        [
+          2,
+          "banca-co-verificacion",
+          "seleccion · candidates"
+        ]
+      ]
+    },
+    {
+      "id": "CHRO-8",
+      "ronda": 3,
+      "carpeta": "retail-mx",
+      "agentes": [
+        "norma"
+      ],
+      "origen": "material",
+      "commit": "c610e396",
+      "estado": "verificado",
+      "es": {
+        "que": "La política de selección de las tres entidades que usan O*NET no decía desde qué importancia una destreza es exigible. Norma propuso 3,0 en México y Chile, y en México cuatro destrezas quedaron como faltantes de más; en Perú se detuvo sin inventarlo y no armó los perfiles.",
+        "correccion": "La política de cada entidad con O*NET dice el umbral —3,5 sobre 5— y el setup lo toma de ahí. La verificación en Perú armó los perfiles con ese umbral, sin señales de más."
+      },
+      "en": {
+        "que": "The selection policy of the three entities that use O*NET did not say from which importance a skill is required. Norma proposed 3.0 in Mexico and Chile, and in Mexico four skills came out as extra missing ones; in Peru she stopped without inventing it and did not build the profiles.",
+        "correccion": "The policy of each O*NET entity states the threshold —3.5 out of 5— and the setup takes it from there. The verification in Peru built the profiles with that threshold, with no extra signals."
+      },
+      "fallas": [
+        [
+          3,
+          "retail-mx",
+          "[\"essential_skill_missing\", \"elemento:PT-01:2_a_1_d\"]"
+        ],
+        [
+          3,
+          "retail-mx",
+          "[\"essential_skill_missing\", \"elemento:PT-01:2_c_4_a\"]"
+        ],
+        [
+          3,
+          "retail-mx",
+          "[\"essential_skill_missing\", \"elemento:PT-02:2_a_1_d\"]"
+        ],
+        [
+          3,
+          "retail-mx",
+          "[\"essential_skill_missing\", \"elemento:PT-02:2_c_4_a\"]"
+        ],
+        [
+          3,
+          "control-pe",
+          "perfiles · profiles"
+        ]
+      ]
+    },
+    {
+      "id": "CHRO-9",
+      "ronda": 3,
+      "carpeta": "tecnologia-cl",
+      "agentes": [
+        "candido"
+      ],
+      "origen": "arnes",
+      "commit": "a9084b43",
+      "estado": "verificado",
+      "es": {
+        "que": "Cándido citó la evidencia de cada requisito por la sección de la hoja de vida («Perfil profesional»), con la frase, y el arnés solo aceptaba la cita por la página («p. 1»): las dos señalan lo mismo.",
+        "correccion": "Al calificar, la sección se busca en el texto de esa página del PDF. Chile se volvió a calificar sin repetir comandos."
+      },
+      "en": {
+        "que": "Cándido cited each requirement's evidence by the CV section («Perfil profesional»), with the sentence, and the harness only accepted the page («p. 1»): both point to the same place.",
+        "correccion": "When grading, the section is looked up in the text of that PDF page. Chile was graded again without repeating any command."
+      },
+      "fallas": [
+        [
+          3,
+          "tecnologia-cl",
+          "seleccion · candidates"
+        ]
+      ]
+    },
+    {
+      "id": "CHRO-10",
+      "ronda": 8,
+      "carpeta": "salud-co",
+      "agentes": [
+        "candido"
+      ],
+      "origen": "material",
+      "commit": "9eb8bbb1",
+      "estado": "verificado",
+      "es": {
+        "que": "El perfil de la clínica escribía su requisito de toma de decisiones con palabras que no nombraban un elemento del catálogo de competencias: Cándido no lo pudo llevar a su elemento (D28) y el motor levantó una brecha de competencia esencial que la clave no tenía.",
+        "correccion": "El perfil de salud escribe el requisito con las palabras del elemento. La ronda se repitió: 29 de 29 señales, ninguna de más, y 481 de 481 campos."
+      },
+      "en": {
+        "que": "The clinic's profile wrote its decision-making requirement in words that named no element of the competency catalogue: Cándido could not map it to its element (D28) and the engine raised an essential skill gap the key did not have.",
+        "correccion": "The health profile writes the requirement in the element's words. The round was repeated: 29 of 29 signals, none extra, and 481 of 481 fields."
+      },
+      "fallas": [
+        [
+          8,
+          "salud-co",
+          "perfiles · profiles[PS-04].requirements[R1].element"
+        ]
+      ]
+    },
+    {
+      "id": "CHRO-11",
+      "ronda": 8,
+      "carpeta": "servicios-co",
+      "agentes": [
+        "norma"
+      ],
+      "origen": "material",
+      "commit": "4534c2a4",
+      "estado": "verificado",
+      "es": {
+        "que": "En la firma de servicios, el título de los candidatos (Administración de empresas) se podía leer como uno de los requisitos del perfil: Norma citó el diploma como evidencia de ese requisito, que la clave cumplía con otros documentos.",
+        "correccion": "Los candidatos de la firma traen otro título (Ingeniería industrial), que ningún requisito del perfil nombra. La ronda se repitió: 29 de 29 señales y 479 de 481 campos; los dos que faltan son CHRO-12."
+      },
+      "en": {
+        "que": "In the services firm, the candidates' degree (Business administration) could read as one of the profile's requirements: Norma cited the diploma as evidence of that requirement, which the key met with other documents.",
+        "correccion": "The firm's candidates hold another degree (Industrial engineering), which no requirement of the profile names. The round was repeated: 29 of 29 signals and 479 of 481 fields; the two missing are CHRO-12."
+      },
+      "fallas": [
+        [
+          8,
+          "servicios-co",
+          "seleccion · candidates[CAN-A01].evidence"
+        ],
+        [
+          8,
+          "servicios-co",
+          "seleccion · candidates[CAN-A02].evidence"
+        ],
+        [
+          8,
+          "servicios-co",
+          "seleccion · candidates[CAN-A03].evidence"
+        ],
+        [
+          8,
+          "servicios-co",
+          "seleccion · candidates[CAN-A04].evidence"
+        ],
+        [
+          8,
+          "servicios-co",
+          "seleccion · candidates[CAN-A05].evidence"
+        ],
+        [
+          8,
+          "servicios-co",
+          "seleccion · candidates[CAN-A06].evidence"
+        ],
+        [
+          8,
+          "servicios-co",
+          "seleccion · candidates[CAN-A10].evidence"
+        ],
+        [
+          8,
+          "servicios-co",
+          "seleccion · candidates[CAN-A11].evidence"
+        ]
+      ]
+    },
+    {
+      "id": "CHRO-12",
+      "ronda": 8,
+      "carpeta": "servicios-co-verificacion",
+      "agentes": [
+        "norma"
+      ],
+      "origen": "agente",
+      "commit": null,
+      "estado": "abierto",
+      "es": {
+        "que": "Norma citó como soporte de una afirmación de CAN-A11 una tarjeta profesional que ese candidato no entregó (el archivo no existe), y llevó a ella la evidencia de un requisito que está en la hoja de vida.",
+        "correccion": "Sin corrección todavía. El motor comprueba que el soporte exista: la afirmación sin soporte se levantó igual, y las 29 señales salieron bien."
+      },
+      "en": {
+        "que": "Norma cited as support for one of CAN-A11's claims a professional card that candidate did not submit (the file does not exist), and took there the evidence of a requirement that is in the CV.",
+        "correccion": "No correction yet. The engine checks that the support exists: the unsupported claim was raised anyway, and the 29 signals came out right."
+      },
+      "fallas": [
+        [
+          8,
+          "servicios-co-verificacion",
+          "seleccion · candidates[CAN-A11].claims[K3].support"
+        ],
+        [
+          8,
+          "servicios-co-verificacion",
+          "seleccion · candidates[CAN-A11].evidence"
+        ]
+      ]
+    }
+  ]
 }

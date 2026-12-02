@@ -1,0 +1,19 @@
+{
+  "entidad": "Telecomunicaciones Empresariales del Pichincha Sintéticas",
+  "agentes": [
+    "augusto",
+    "valeria"
+  ],
+  "tokens": 7011738,
+  "senales": {
+    "esperadas": 18,
+    "acertadas": 18,
+    "de_mas": [],
+    "faltantes": []
+  },
+  "extraccion": {
+    "campos": 133,
+    "bien": 133,
+    "mal": []
+  }
+}

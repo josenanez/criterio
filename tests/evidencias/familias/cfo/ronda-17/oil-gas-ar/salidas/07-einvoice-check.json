@@ -1,0 +1,30 @@
+{
+  "n": 7,
+  "agente": "clara",
+  "comando": "einvoice-check",
+  "argumento": "",
+  "inicio": "2026-12-02T18:59:30",
+  "estado": "success",
+  "error": false,
+  "segundos": 25,
+  "turnos": 9,
+  "tokens": 417451,
+  "tokens_salida": 3017,
+  "costo_usd": 0.1683443,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/corridas/finanzas/2026-12-02-einvoice-check-1.html",
+      ".criterio/corridas/finanzas/2026-12-02-einvoice-check-1.md",
+      ".criterio/en-curso/<sesion>.json",
+      "estado-finanzas/30717331598-operadora-de-vaca-muerta-sintetica/cierre/2026-09/reporte-einvoice-check.md",
+      "estado-finanzas/30717331598-operadora-de-vaca-muerta-sintetica/corridas/2026-10-06-einvoice-check-1.md",
+      "estado-finanzas/30717331598-operadora-de-vaca-muerta-sintetica/corridas/salida-einvoice-check.md"
+    ],
+    "modificados": [
+      ".criterio/corridas/finanzas/corridas.json",
+      "estado-finanzas/30717331598-operadora-de-vaca-muerta-sintetica/corridas.json"
+    ],
+    "borrados": []
+  }
+}

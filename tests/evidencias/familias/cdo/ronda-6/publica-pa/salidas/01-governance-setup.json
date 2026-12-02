@@ -1,0 +1,39 @@
+{
+  "n": 1,
+  "agente": "custodia",
+  "comando": "governance-setup",
+  "argumento": "datos/155799876-2-2022-autoridad-de-tramites-del-istmo-sintetica",
+  "inicio": "2026-12-02T12:03:49",
+  "estado": "success",
+  "error": false,
+  "segundos": 72,
+  "turnos": 19,
+  "tokens": 726355,
+  "tokens_salida": 8045,
+  "costo_usd": 0.5968408000000001,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      ".criterio/gobierno/155799876-2-2022/config.json",
+      ".criterio/rastro-errores.log",
+      ".criterio/terminos/aceptacion-criterio-data-governance-1.4.0-2026-11-25.md",
+      ".criterio/terminos/aceptacion-criterio-data-governance-1.4.0-2026-11-25.pdf",
+      ".criterio/terminos/aceptacion-criterio-data-governance-1.4.0-2026-11-25.sha256",
+      ".criterio/terminos/aceptaciones.json",
+      "estado-datos/155799876-2-2022-autoridad-de-tramites-del-istmo-sintetica/cache/00-referencia/glosario.xlsx.md",
+      "estado-datos/155799876-2-2022-autoridad-de-tramites-del-istmo-sintetica/cache/00-referencia/politica_de_conservacion.pdf.md",
+      "estado-datos/155799876-2-2022-autoridad-de-tramites-del-istmo-sintetica/cache/00-referencia/politica_de_datos.pdf.md",
+      "estado-datos/155799876-2-2022-autoridad-de-tramites-del-istmo-sintetica/cache/20-informes/informe_junta_2026-10.pdf.md",
+      "estado-datos/155799876-2-2022-autoridad-de-tramites-del-istmo-sintetica/cache/manifest.json",
+      "estado-datos/155799876-2-2022-autoridad-de-tramites-del-istmo-sintetica/corridas.json",
+      "estado-datos/155799876-2-2022-autoridad-de-tramites-del-istmo-sintetica/corridas/2026-11-25-governance-setup-1.md",
+      "estado-datos/155799876-2-2022-autoridad-de-tramites-del-istmo-sintetica/corridas/salida-governance-setup.md",
+      "estado-datos/155799876-2-2022-autoridad-de-tramites-del-istmo-sintetica/gobierno/2026-11/ficha.json",
+      "estado-datos/155799876-2-2022-autoridad-de-tramites-del-istmo-sintetica/gobierno/2026-11/reporte-catalog-check.md",
+      "estado-datos/155799876-2-2022-autoridad-de-tramites-del-istmo-sintetica/gobierno/2026-11/resultados.json"
+    ],
+    "modificados": [],
+    "borrados": []
+  }
+}

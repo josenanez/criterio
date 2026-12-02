@@ -1,0 +1,19 @@
+{
+  "entidad": "Hospital Metropolitano de la Meseta Sintético",
+  "agentes": [
+    "constanza",
+    "fidel"
+  ],
+  "tokens": 6777181,
+  "senales": {
+    "esperadas": 10,
+    "acertadas": 10,
+    "de_mas": [],
+    "faltantes": []
+  },
+  "extraccion": {
+    "campos": 132,
+    "bien": 132,
+    "mal": []
+  }
+}

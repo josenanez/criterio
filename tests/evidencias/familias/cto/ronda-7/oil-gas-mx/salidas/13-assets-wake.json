@@ -1,0 +1,29 @@
+{
+  "n": 13,
+  "agente": "domingo",
+  "comando": "assets-wake",
+  "argumento": "",
+  "inicio": "2026-12-02T19:28:54",
+  "estado": "success",
+  "error": false,
+  "segundos": 49,
+  "turnos": 15,
+  "tokens": 563140,
+  "tokens_salida": 5717,
+  "costo_usd": 0.46396419999999994,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-tecnologia/oct160421ab5-operadora-de-campos-del-tabasco-sintetica/corridas/2026-11-25-assets-scan-2.md",
+      "estado-tecnologia/oct160421ab5-operadora-de-campos-del-tabasco-sintetica/corridas/2026-11-25-assets-wake-1.md",
+      "estado-tecnologia/oct160421ab5-operadora-de-campos-del-tabasco-sintetica/corridas/salida-assets-wake.md"
+    ],
+    "modificados": [
+      ".criterio/rastro-errores.log",
+      "estado-tecnologia/oct160421ab5-operadora-de-campos-del-tabasco-sintetica/corridas.json",
+      "estado-tecnologia/oct160421ab5-operadora-de-campos-del-tabasco-sintetica/corridas/salida-assets-scan.md"
+    ],
+    "borrados": []
+  }
+}

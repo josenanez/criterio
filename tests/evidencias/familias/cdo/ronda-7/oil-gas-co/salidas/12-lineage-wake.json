@@ -1,0 +1,29 @@
+{
+  "n": 12,
+  "agente": "ariadna",
+  "comando": "lineage-wake",
+  "argumento": "",
+  "inicio": "2026-12-02T19:37:15",
+  "estado": "success",
+  "error": false,
+  "segundos": 58,
+  "turnos": 16,
+  "tokens": 725914,
+  "tokens_salida": 6545,
+  "costo_usd": 0.48360820000000004,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-datos/900555377-petrolera-del-magdalena-medio-sintetica/corridas/2026-11-25-lineage-scan-2.md",
+      "estado-datos/900555377-petrolera-del-magdalena-medio-sintetica/corridas/2026-11-25-lineage-wake-1.md",
+      "estado-datos/900555377-petrolera-del-magdalena-medio-sintetica/corridas/salida-lineage-wake.md"
+    ],
+    "modificados": [
+      ".criterio/rastro-errores.log",
+      "estado-datos/900555377-petrolera-del-magdalena-medio-sintetica/corridas.json",
+      "estado-datos/900555377-petrolera-del-magdalena-medio-sintetica/corridas/salida-lineage-scan.md"
+    ],
+    "borrados": []
+  }
+}

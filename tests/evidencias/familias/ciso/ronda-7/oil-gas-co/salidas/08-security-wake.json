@@ -1,0 +1,28 @@
+{
+  "n": 8,
+  "agente": "alexis",
+  "comando": "security-wake",
+  "argumento": "",
+  "inicio": "2026-12-02T14:19:25",
+  "estado": "success",
+  "error": false,
+  "segundos": 53,
+  "turnos": 17,
+  "tokens": 692675,
+  "tokens_salida": 6097,
+  "costo_usd": 0.5180725999999999,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-seguridad/900555812-operadora-de-campos-del-llano-sintetica/corridas/2026-10-15-security-scan-2.md",
+      "estado-seguridad/900555812-operadora-de-campos-del-llano-sintetica/corridas/2026-10-15-security-wake-1.md",
+      "estado-seguridad/900555812-operadora-de-campos-del-llano-sintetica/corridas/salida-security-wake.md"
+    ],
+    "modificados": [
+      "estado-seguridad/900555812-operadora-de-campos-del-llano-sintetica/corridas.json",
+      "estado-seguridad/900555812-operadora-de-campos-del-llano-sintetica/corridas/salida-security-scan.md"
+    ],
+    "borrados": []
+  }
+}

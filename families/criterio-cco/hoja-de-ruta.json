@@ -264,6 +264,42 @@
     ],
     "prueba": "Round 5 in Brazil, in Portuguese: 23 of 23 signals and 5 of 5 data items"
    }
+  },
+  {
+   "incremento": 10,
+   "version": "1.7.0",
+   "estado": "liberada",
+   "industrias": [],
+   "paises": [
+    {
+     "codigo": "PA",
+     "nombre": {
+      "es": "Panamá",
+      "en": "Panama"
+     }
+    },
+    {
+     "codigo": "EC",
+     "nombre": {
+      "es": "Ecuador",
+      "en": "Ecuador"
+     }
+    }
+   ],
+   "es": {
+    "titulo": "Más industrias: logística y telecomunicaciones",
+    "entra": [
+     "Material de prueba de logística en Panamá y telecomunicaciones en Ecuador, con sus documentos, sus cifras y sus situaciones"
+    ],
+    "prueba": "Augusto y Valeria en las 2 entidades: 18 de 18 señales en cada una, ninguna de más"
+   },
+   "en": {
+    "titulo": "More industries: logistics and telecommunications",
+    "entra": [
+     "Test material for logistics in Panama and telecommunications in Ecuador, with their documents, figures and situations"
+    ],
+    "prueba": "Augusto and Valeria on the 2 entities: 18 of 18 signals in each, none extra"
+   }
   }
  ]
 }

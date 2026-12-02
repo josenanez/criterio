@@ -300,6 +300,37 @@
   },
   {
    "incremento": 9,
+   "version": "1.6.0",
+   "estado": "liberada",
+   "industrias": [],
+   "paises": [
+    {
+     "codigo": "CO",
+     "nombre": {
+      "es": "Colombia",
+      "en": "Colombia"
+     }
+    }
+   ],
+   "es": {
+    "titulo": "Más industrias: petróleo y gas, y minería",
+    "entra": [
+     "Material de prueba de petróleo y gas en Colombia y minería en Colombia, con sus documentos, sus cifras y sus situaciones",
+     "La política de riesgos con el vocabulario de una petrolera y de una minera"
+    ],
+    "prueba": "Severo y Casandra en las 2 entidades: 24 de 24 señales en cada una, ninguna de más"
+   },
+   "en": {
+    "titulo": "More industries: oil and gas and mining",
+    "entra": [
+     "Test material for oil and gas in Colombia and mining in Colombia, with their documents, figures and situations",
+     "The risk policy in an oil company's and a mining company's vocabulary"
+    ],
+    "prueba": "Severo and Casandra on the 2 entities: 24 of 24 signals in each, none extra"
+   }
+  },
+  {
+   "incremento": 10,
    "version": null,
    "estado": "siguiente",
    "industrias": [],

@@ -1,0 +1,27 @@
+{
+  "n": 9,
+  "agente": "ariadna",
+  "comando": "figure-check",
+  "argumento": "",
+  "inicio": "2026-12-02T18:44:43",
+  "estado": "success",
+  "error": false,
+  "segundos": 39,
+  "turnos": 9,
+  "tokens": 416437,
+  "tokens_salida": 6172,
+  "costo_usd": 0.2043017,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-datos/76654321-7-telecomunicaciones-del-biobio-sinteticas/corridas/2026-11-25-figure-check-1.md",
+      "estado-datos/76654321-7-telecomunicaciones-del-biobio-sinteticas/corridas/salida-figure-check.md"
+    ],
+    "modificados": [
+      ".criterio/rastro-errores.log",
+      "estado-datos/76654321-7-telecomunicaciones-del-biobio-sinteticas/corridas.json"
+    ],
+    "borrados": []
+  }
+}

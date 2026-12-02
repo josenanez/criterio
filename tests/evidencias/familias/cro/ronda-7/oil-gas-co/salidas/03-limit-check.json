@@ -1,0 +1,29 @@
+{
+  "n": 3,
+  "agente": "severo",
+  "comando": "limit-check",
+  "argumento": "",
+  "inicio": "2026-12-02T14:32:04",
+  "estado": "success",
+  "error": false,
+  "segundos": 24,
+  "turnos": 8,
+  "tokens": 407387,
+  "tokens_salida": 2129,
+  "costo_usd": 0.14814149999999998,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-riesgos/900555934-petrolera-de-los-llanos-orientales-sintetica/apetito/2026-11/reporte-limit-check.md",
+      "estado-riesgos/900555934-petrolera-de-los-llanos-orientales-sintetica/apetito/2026-11/resultados.json",
+      "estado-riesgos/900555934-petrolera-de-los-llanos-orientales-sintetica/corridas/2026-11-25-limit-check-1.md",
+      "estado-riesgos/900555934-petrolera-de-los-llanos-orientales-sintetica/corridas/salida-limit-check.md"
+    ],
+    "modificados": [
+      ".criterio/rastro-errores.log",
+      "estado-riesgos/900555934-petrolera-de-los-llanos-orientales-sintetica/corridas.json"
+    ],
+    "borrados": []
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "n": 8,
+  "agente": "domingo",
+  "comando": "assets-scan",
+  "argumento": "",
+  "inicio": "2026-12-02T14:02:15",
+  "estado": "success",
+  "error": false,
+  "segundos": 45,
+  "turnos": 15,
+  "tokens": 776592,
+  "tokens_salida": 4966,
+  "costo_usd": 0.4703496,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-tecnologia/901444777-transportes-y-bodegas-del-magdalena-sinteticos/activos/2026-10/reporte-assets-scan.md",
+      "estado-tecnologia/901444777-transportes-y-bodegas-del-magdalena-sinteticos/corridas/2026-11-25-assets-scan-1.md",
+      "estado-tecnologia/901444777-transportes-y-bodegas-del-magdalena-sinteticos/corridas/salida-assets-scan.md"
+    ],
+    "modificados": [
+      ".criterio/rastro-errores.log",
+      "estado-tecnologia/901444777-transportes-y-bodegas-del-magdalena-sinteticos/corridas.json"
+    ],
+    "borrados": []
+  }
+}

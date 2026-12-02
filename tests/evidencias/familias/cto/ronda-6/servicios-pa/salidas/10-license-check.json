@@ -1,0 +1,27 @@
+{
+  "n": 10,
+  "agente": "domingo",
+  "comando": "license-check",
+  "argumento": "",
+  "inicio": "2026-12-02T13:20:05",
+  "estado": "success",
+  "error": false,
+  "segundos": 21,
+  "turnos": 7,
+  "tokens": 350979,
+  "tokens_salida": 2144,
+  "costo_usd": 0.13741550000000002,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-tecnologia/155734567-2-2021-servicios-profesionales-del-canal-sinteticos/activos/2026-11/reporte-license-check.md",
+      "estado-tecnologia/155734567-2-2021-servicios-profesionales-del-canal-sinteticos/corridas/2026-11-25-license-check-1.md",
+      "estado-tecnologia/155734567-2-2021-servicios-profesionales-del-canal-sinteticos/corridas/salida-license-check.md"
+    ],
+    "modificados": [
+      "estado-tecnologia/155734567-2-2021-servicios-profesionales-del-canal-sinteticos/corridas.json"
+    ],
+    "borrados": []
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "n": 9,
+  "agente": "guillermo",
+  "comando": "vuln-setup",
+  "argumento": "seguridad/900555812-operadora-de-campos-del-llano-sintetica",
+  "inicio": "2026-12-02T14:20:18",
+  "estado": "success",
+  "error": false,
+  "segundos": 103,
+  "turnos": 23,
+  "tokens": 910095,
+  "tokens_salida": 12751,
+  "costo_usd": 0.846443,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/corridas/vulnerabilidades/2026-12-02-vuln-setup-1.html",
+      ".criterio/corridas/vulnerabilidades/2026-12-02-vuln-setup-1.md",
+      ".criterio/corridas/vulnerabilidades/corridas.json",
+      ".criterio/en-curso/<sesion>.json",
+      ".criterio/terminos/aceptacion-criterio-vulnerability-1.8.0-2026-10-15.md",
+      ".criterio/terminos/aceptacion-criterio-vulnerability-1.8.0-2026-10-15.pdf",
+      ".criterio/terminos/aceptacion-criterio-vulnerability-1.8.0-2026-10-15.sha256",
+      ".criterio/vulnerabilidades/900555812/config.json",
+      "estado-seguridad/900555812-operadora-de-campos-del-llano-sintetica/cache/00-referencia/calendario-continuidad.xlsx.md",
+      "estado-seguridad/900555812-operadora-de-campos-del-llano-sintetica/cache/00-referencia/declaracion-aplicabilidad.xlsx.md",
+      "estado-seguridad/900555812-operadora-de-campos-del-llano-sintetica/cache/00-referencia/inventario-activos.xlsx.md",
+      "estado-seguridad/900555812-operadora-de-campos-del-llano-sintetica/cache/00-referencia/matriz-notificaciones.csv.md",
+      "estado-seguridad/900555812-operadora-de-campos-del-llano-sintetica/cache/00-referencia/politica-gestion-vulnerabilidades.pdf.md",
+      "estado-seguridad/900555812-operadora-de-campos-del-llano-sintetica/cache/00-referencia/politica-respuesta-incidentes.docx.md",
+      "estado-seguridad/900555812-operadora-de-campos-del-llano-sintetica/cache/00-referencia/sistemas.csv.md",
+      "estado-seguridad/900555812-operadora-de-campos-del-llano-sintetica/cache/00-referencia/terceros.csv.md",
+      "estado-seguridad/900555812-operadora-de-campos-del-llano-sintetica/corridas/2026-10-15-vuln-setup-1.md",
+      "estado-seguridad/900555812-operadora-de-campos-del-llano-sintetica/corridas/salida-vuln-setup.md",
+      "estado-seguridad/900555812-operadora-de-campos-del-llano-sintetica/vulnerabilidades/2026-10/reporte-vuln-sla.md",
+      "estado-seguridad/900555812-operadora-de-campos-del-llano-sintetica/vulnerabilidades/2026-10/resultados.json"
+    ],
+    "modificados": [
+      ".criterio/terminos/aceptaciones.json",
+      "estado-seguridad/900555812-operadora-de-campos-del-llano-sintetica/cache/manifest.json",
+      "estado-seguridad/900555812-operadora-de-campos-del-llano-sintetica/corridas.json"
+    ],
+    "borrados": []
+  }
+}

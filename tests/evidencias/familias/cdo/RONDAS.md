@@ -19,3 +19,16 @@ Cada fila es una entidad del material corrida por los agentes con `tests/ronda_f
 | ronda-3 | [banca-cl](ronda-3/banca-cl/) | banca · CL | ariadna, custodia | 27 de 27 · 0 de más | 76 de 76 | 6.53 M |
 | ronda-4 | [banca-pa](ronda-4/banca-pa/) | banca · PA | ariadna, custodia | 27 de 27 · 0 de más | 76 de 76 | 6.89 M |
 | ronda-5 | [cooperativa-ec](ronda-5/cooperativa-ec/) | cooperativas · EC | ariadna, custodia | 27 de 27 · 0 de más | 76 de 76 | 6.52 M |
+| ronda-6 | [publica-pa](ronda-6/publica-pa/) | publica · PA | ariadna, custodia | 27 de 27 · 0 de más | 76 de 76 | 6.51 M |
+| ronda-6 | [salud-pa](ronda-6/salud-pa/) | salud · PA | ariadna, custodia | 14 de 27 · 0 de más | 2 de 76 | 6.72 M |
+| ronda-6 | [salud-pa-verificacion](ronda-6/salud-pa-verificacion/) | salud · PA | ariadna, custodia | 27 de 27 · 0 de más | 76 de 76 | 6.53 M |
+| ronda-7 | [oil-gas-co](ronda-7/oil-gas-co/) | oil-gas · CO | ariadna, custodia | 27 de 27 · 0 de más | 76 de 76 | 6.27 M |
+| ronda-7 | [telecomunicaciones-cl](ronda-7/telecomunicaciones-cl/) | telecomunicaciones · CL | ariadna, custodia | 27 de 27 · 0 de más | 76 de 76 | 6.77 M |
+
+## Los defectos que encontraron
+
+Cada uno con su origen y el commit que lo corrige, desde `defectos.json`. Se da por verificado solo cuando una corrida posterior a la corrección da lo esperado.
+
+| Id | Ronda | Carpeta | Origen | Qué pasó | Corrección | Commit | Estado |
+|---|---|---|---|---|---|---|---|
+| CDO-1 | 6 | salud-pa | la clave de respuestas | El material de la clínica trae el informe de junta de octubre y los resultados de calidad de noviembre. Al configurar, Custodia pregunta el periodo; la clave no traía la respuesta, y Custodia tomó octubre: procesó otro corte y dejó vacías las políticas, la conservación, los términos y las cifras del informe. | La clave lleva el periodo que la persona da al configurar (2026-11), igual para todas las entidades de la CDO. La ronda se repitió: 27 de 27 señales y 76 de 76 campos. | 9eb8bbb1 | corregido y verificado |

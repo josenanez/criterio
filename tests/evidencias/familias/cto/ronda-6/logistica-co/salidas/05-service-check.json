@@ -1,0 +1,28 @@
+{
+  "n": 5,
+  "agente": "fausto",
+  "comando": "service-check",
+  "argumento": "",
+  "inicio": "2026-12-02T13:59:54",
+  "estado": "success",
+  "error": false,
+  "segundos": 20,
+  "turnos": 7,
+  "tokens": 348726,
+  "tokens_salida": 1952,
+  "costo_usd": 0.1331444,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-tecnologia/901444777-transportes-y-bodegas-del-magdalena-sinteticos/cambios/2026-11/reporte-service-check.md",
+      "estado-tecnologia/901444777-transportes-y-bodegas-del-magdalena-sinteticos/corridas/2026-11-25-service-check-1.md",
+      "estado-tecnologia/901444777-transportes-y-bodegas-del-magdalena-sinteticos/corridas/salida-service-check.md"
+    ],
+    "modificados": [
+      ".criterio/rastro-errores.log",
+      "estado-tecnologia/901444777-transportes-y-bodegas-del-magdalena-sinteticos/corridas.json"
+    ],
+    "borrados": []
+  }
+}

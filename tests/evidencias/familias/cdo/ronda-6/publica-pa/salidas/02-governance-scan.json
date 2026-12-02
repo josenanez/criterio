@@ -1,0 +1,28 @@
+{
+  "n": 2,
+  "agente": "custodia",
+  "comando": "governance-scan",
+  "argumento": "",
+  "inicio": "2026-12-02T12:05:01",
+  "estado": "success",
+  "error": false,
+  "segundos": 59,
+  "turnos": 17,
+  "tokens": 625108,
+  "tokens_salida": 7126,
+  "costo_usd": 0.5021184000000001,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-datos/155799876-2-2022-autoridad-de-tramites-del-istmo-sintetica/corridas/2026-11-25-governance-scan-1.md",
+      "estado-datos/155799876-2-2022-autoridad-de-tramites-del-istmo-sintetica/corridas/salida-governance-scan.md",
+      "estado-datos/155799876-2-2022-autoridad-de-tramites-del-istmo-sintetica/gobierno/2026-11/reporte-governance-scan.md",
+      "estado-datos/155799876-2-2022-autoridad-de-tramites-del-istmo-sintetica/indice.json"
+    ],
+    "modificados": [
+      "estado-datos/155799876-2-2022-autoridad-de-tramites-del-istmo-sintetica/corridas.json"
+    ],
+    "borrados": []
+  }
+}

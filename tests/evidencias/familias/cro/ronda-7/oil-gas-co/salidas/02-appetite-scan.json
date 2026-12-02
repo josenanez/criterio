@@ -1,0 +1,28 @@
+{
+  "n": 2,
+  "agente": "severo",
+  "comando": "appetite-scan",
+  "argumento": "",
+  "inicio": "2026-12-02T14:31:21",
+  "estado": "success",
+  "error": false,
+  "segundos": 42,
+  "turnos": 14,
+  "tokens": 600675,
+  "tokens_salida": 4768,
+  "costo_usd": 0.4478526,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-riesgos/900555934-petrolera-de-los-llanos-orientales-sintetica/apetito/2026-10/reporte-appetite-scan.md",
+      "estado-riesgos/900555934-petrolera-de-los-llanos-orientales-sintetica/corridas/2026-11-25-appetite-scan-1.md",
+      "estado-riesgos/900555934-petrolera-de-los-llanos-orientales-sintetica/corridas/salida-appetite-scan.md",
+      "estado-riesgos/900555934-petrolera-de-los-llanos-orientales-sintetica/indice.json"
+    ],
+    "modificados": [
+      "estado-riesgos/900555934-petrolera-de-los-llanos-orientales-sintetica/corridas.json"
+    ],
+    "borrados": []
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "n": 15,
+  "agente": "tomas",
+  "comando": "budget-committee-pack",
+  "argumento": "",
+  "inicio": "2026-12-02T19:04:12",
+  "estado": "success",
+  "error": false,
+  "segundos": 35,
+  "turnos": 10,
+  "tokens": 557807,
+  "tokens_salida": 3961,
+  "costo_usd": 0.22102989999999997,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/corridas/presupuesto/2026-12-02-budget-committee-pack-1.html",
+      ".criterio/corridas/presupuesto/2026-12-02-budget-committee-pack-1.md",
+      ".criterio/corridas/presupuesto/corridas.json",
+      ".criterio/en-curso/<sesion>.json",
+      "estado-finanzas/30717331598-operadora-de-vaca-muerta-sintetica/corridas/2026-10-06-budget-committee-pack-1.md",
+      "estado-finanzas/30717331598-operadora-de-vaca-muerta-sintetica/corridas/salida-budget-committee-pack.md",
+      "estado-finanzas/30717331598-operadora-de-vaca-muerta-sintetica/presupuesto/2026/reporte-budget-committee-pack.md"
+    ],
+    "modificados": [
+      "estado-finanzas/30717331598-operadora-de-vaca-muerta-sintetica/corridas.json"
+    ],
+    "borrados": []
+  }
+}

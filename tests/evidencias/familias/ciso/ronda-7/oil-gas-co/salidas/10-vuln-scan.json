@@ -1,0 +1,30 @@
+{
+  "n": 10,
+  "agente": "guillermo",
+  "comando": "vuln-scan",
+  "argumento": "",
+  "inicio": "2026-12-02T14:22:00",
+  "estado": "success",
+  "error": false,
+  "segundos": 48,
+  "turnos": 10,
+  "tokens": 479316,
+  "tokens_salida": 5407,
+  "costo_usd": 0.40278719999999996,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/corridas/vulnerabilidades/2026-12-02-vuln-scan-1.html",
+      ".criterio/corridas/vulnerabilidades/2026-12-02-vuln-scan-1.md",
+      ".criterio/en-curso/<sesion>.json",
+      "estado-seguridad/900555812-operadora-de-campos-del-llano-sintetica/corridas/2026-10-15-vuln-scan-1.md",
+      "estado-seguridad/900555812-operadora-de-campos-del-llano-sintetica/corridas/salida-vuln-scan.md",
+      "estado-seguridad/900555812-operadora-de-campos-del-llano-sintetica/vulnerabilidades/2026-10/reporte-vuln-scan.md"
+    ],
+    "modificados": [
+      ".criterio/corridas/vulnerabilidades/corridas.json",
+      "estado-seguridad/900555812-operadora-de-campos-del-llano-sintetica/corridas.json"
+    ],
+    "borrados": []
+  }
+}

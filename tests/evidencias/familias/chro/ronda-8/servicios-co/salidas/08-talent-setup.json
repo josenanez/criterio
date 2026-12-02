@@ -1,0 +1,36 @@
+{
+  "n": 8,
+  "agente": "candido",
+  "comando": "talent-setup",
+  "argumento": "talento/901777654-consultores-asociados-del-cafe-sinteticos",
+  "inicio": "2026-12-02T12:41:50",
+  "estado": "success",
+  "error": false,
+  "segundos": 114,
+  "turnos": 25,
+  "tokens": 1321187,
+  "tokens_salida": 13101,
+  "costo_usd": 1.0015158000000002,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      ".criterio/seleccion/901777654/config.json",
+      ".criterio/terminos/aceptacion-criterio-talent-1.4.0-2026-11-16.md",
+      ".criterio/terminos/aceptacion-criterio-talent-1.4.0-2026-11-16.pdf",
+      ".criterio/terminos/aceptacion-criterio-talent-1.4.0-2026-11-16.sha256",
+      "estado-talento/901777654-consultores-asociados-del-cafe-sinteticos/corridas/2026-11-16-talent-setup-1.md",
+      "estado-talento/901777654-consultores-asociados-del-cafe-sinteticos/corridas/salida-talent-setup.md",
+      "estado-talento/901777654-consultores-asociados-del-cafe-sinteticos/seleccion/2026-11/ficha.json",
+      "estado-talento/901777654-consultores-asociados-del-cafe-sinteticos/seleccion/2026-11/reporte-vacancy-status.md",
+      "estado-talento/901777654-consultores-asociados-del-cafe-sinteticos/seleccion/2026-11/resultados.json",
+      "talento/901777654-consultores-asociados-del-cafe-sinteticos/_CRITERIO_TALENTO.txt"
+    ],
+    "modificados": [
+      ".criterio/terminos/aceptaciones.json",
+      "estado-talento/901777654-consultores-asociados-del-cafe-sinteticos/cache/manifest.json",
+      "estado-talento/901777654-consultores-asociados-del-cafe-sinteticos/corridas.json"
+    ],
+    "borrados": []
+  }
+}

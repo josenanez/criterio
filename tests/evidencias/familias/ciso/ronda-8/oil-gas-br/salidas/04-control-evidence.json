@@ -1,0 +1,26 @@
+{
+  "n": 4,
+  "agente": "alexis",
+  "comando": "control-evidence",
+  "argumento": "",
+  "inicio": "2026-12-02T19:41:22",
+  "estado": "success",
+  "error": false,
+  "segundos": 27,
+  "turnos": 7,
+  "tokens": 357618,
+  "tokens_salida": 3466,
+  "costo_usd": 0.15755150000000004,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-seguridad/45678912000155-petroleira-da-bacia-de-santos-sintetica/corridas/2026-10-15-control-evidence-1.md",
+      "estado-seguridad/45678912000155-petroleira-da-bacia-de-santos-sintetica/corridas/salida-control-evidence.md"
+    ],
+    "modificados": [
+      "estado-seguridad/45678912000155-petroleira-da-bacia-de-santos-sintetica/corridas.json"
+    ],
+    "borrados": []
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "n": 18,
+  "agente": "aurea",
+  "comando": "treasury-scan",
+  "argumento": "",
+  "inicio": "2026-12-02T12:33:30",
+  "estado": "success",
+  "error": false,
+  "segundos": 36,
+  "turnos": 10,
+  "tokens": 472901,
+  "tokens_salida": 3811,
+  "costo_usd": 0.36576159999999996,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/corridas/tesoreria/2026-12-02-treasury-scan-1.html",
+      ".criterio/corridas/tesoreria/2026-12-02-treasury-scan-1.md",
+      ".criterio/en-curso/<sesion>.json",
+      "estado-finanzas/71452362-consultores-del-pacifico-guatemalteco-sinteticos/corridas/2026-10-06-treasury-scan-1.md",
+      "estado-finanzas/71452362-consultores-del-pacifico-guatemalteco-sinteticos/corridas/salida-treasury-scan.md",
+      "estado-finanzas/71452362-consultores-del-pacifico-guatemalteco-sinteticos/tesoreria/2026-09/reporte-treasury-scan.md"
+    ],
+    "modificados": [
+      ".criterio/corridas/tesoreria/corridas.json",
+      "estado-finanzas/71452362-consultores-del-pacifico-guatemalteco-sinteticos/corridas.json"
+    ],
+    "borrados": []
+  }
+}

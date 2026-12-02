@@ -1,0 +1,28 @@
+{
+  "n": 2,
+  "agente": "custodia",
+  "comando": "governance-scan",
+  "argumento": "",
+  "inicio": "2026-12-02T18:39:25",
+  "estado": "success",
+  "error": false,
+  "segundos": 53,
+  "turnos": 19,
+  "tokens": 908662,
+  "tokens_salida": 5939,
+  "costo_usd": 0.5581954,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-datos/76654321-7-telecomunicaciones-del-biobio-sinteticas/corridas/2026-11-25-governance-scan-1.md",
+      "estado-datos/76654321-7-telecomunicaciones-del-biobio-sinteticas/corridas/salida-governance-scan.md",
+      "estado-datos/76654321-7-telecomunicaciones-del-biobio-sinteticas/gobierno/2026-11/reporte-governance-scan.md",
+      "estado-datos/76654321-7-telecomunicaciones-del-biobio-sinteticas/indice.json"
+    ],
+    "modificados": [
+      "estado-datos/76654321-7-telecomunicaciones-del-biobio-sinteticas/corridas.json"
+    ],
+    "borrados": []
+  }
+}

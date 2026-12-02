@@ -1,0 +1,51 @@
+{
+  "n": 8,
+  "agente": "justo",
+  "comando": "work-setup",
+  "argumento": "auditoria/20608812345-minera-de-los-andes-centrales-sintetica",
+  "inicio": "2026-12-02T15:30:17",
+  "estado": "success",
+  "error": false,
+  "segundos": 74,
+  "turnos": 17,
+  "tokens": 865356,
+  "tokens_salida": 8873,
+  "costo_usd": 0.7203926,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      ".criterio/terminos/aceptacion-criterio-audit-work-1.5.0-2026-11-24.md",
+      ".criterio/terminos/aceptacion-criterio-audit-work-1.5.0-2026-11-24.pdf",
+      ".criterio/terminos/aceptacion-criterio-audit-work-1.5.0-2026-11-24.sha256",
+      ".criterio/trabajos/20608812345/config.json",
+      "estado-auditoria/20608812345-minera-de-los-andes-centrales-sintetica/cache/20-trabajos/TR-01_inventarios-de-la-mina/PT-01.pdf.md",
+      "estado-auditoria/20608812345-minera-de-los-andes-centrales-sintetica/cache/20-trabajos/TR-01_inventarios-de-la-mina/PT-02.pdf.md",
+      "estado-auditoria/20608812345-minera-de-los-andes-centrales-sintetica/cache/20-trabajos/TR-01_inventarios-de-la-mina/PT-03.pdf.md",
+      "estado-auditoria/20608812345-minera-de-los-andes-centrales-sintetica/cache/20-trabajos/TR-01_inventarios-de-la-mina/aprobacion-del-programa.pdf.md",
+      "estado-auditoria/20608812345-minera-de-los-andes-centrales-sintetica/cache/20-trabajos/TR-01_inventarios-de-la-mina/indice_de_papeles.xlsx.md",
+      "estado-auditoria/20608812345-minera-de-los-andes-centrales-sintetica/cache/20-trabajos/TR-01_inventarios-de-la-mina/informe.pdf.md",
+      "estado-auditoria/20608812345-minera-de-los-andes-centrales-sintetica/cache/20-trabajos/TR-01_inventarios-de-la-mina/programa_de_trabajo.xlsx.md",
+      "estado-auditoria/20608812345-minera-de-los-andes-centrales-sintetica/cache/20-trabajos/TR-02_ciberseguridad/PT-01.pdf.md",
+      "estado-auditoria/20608812345-minera-de-los-andes-centrales-sintetica/cache/20-trabajos/TR-02_ciberseguridad/PT-02.pdf.md",
+      "estado-auditoria/20608812345-minera-de-los-andes-centrales-sintetica/cache/20-trabajos/TR-02_ciberseguridad/PT-03.pdf.md",
+      "estado-auditoria/20608812345-minera-de-los-andes-centrales-sintetica/cache/20-trabajos/TR-02_ciberseguridad/aprobacion-del-programa.pdf.md",
+      "estado-auditoria/20608812345-minera-de-los-andes-centrales-sintetica/cache/20-trabajos/TR-02_ciberseguridad/indice_de_papeles.xlsx.md",
+      "estado-auditoria/20608812345-minera-de-los-andes-centrales-sintetica/cache/20-trabajos/TR-02_ciberseguridad/informe.pdf.md",
+      "estado-auditoria/20608812345-minera-de-los-andes-centrales-sintetica/cache/20-trabajos/TR-02_ciberseguridad/programa_de_trabajo.xlsx.md",
+      "estado-auditoria/20608812345-minera-de-los-andes-centrales-sintetica/cache/20-trabajos/asignaciones.xlsx.md",
+      "estado-auditoria/20608812345-minera-de-los-andes-centrales-sintetica/corridas/2026-11-24-work-setup-1.md",
+      "estado-auditoria/20608812345-minera-de-los-andes-centrales-sintetica/corridas/salida-work-setup.md",
+      "estado-auditoria/20608812345-minera-de-los-andes-centrales-sintetica/trabajos/2026-11/ficha.json",
+      "estado-auditoria/20608812345-minera-de-los-andes-centrales-sintetica/trabajos/2026-11/reporte-finding-check.md",
+      "estado-auditoria/20608812345-minera-de-los-andes-centrales-sintetica/trabajos/2026-11/resultados.json"
+    ],
+    "modificados": [
+      ".criterio/rastro-errores.log",
+      ".criterio/terminos/aceptaciones.json",
+      "estado-auditoria/20608812345-minera-de-los-andes-centrales-sintetica/cache/manifest.json",
+      "estado-auditoria/20608812345-minera-de-los-andes-centrales-sintetica/corridas.json"
+    ],
+    "borrados": []
+  }
+}

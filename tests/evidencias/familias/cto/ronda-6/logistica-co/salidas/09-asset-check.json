@@ -1,0 +1,28 @@
+{
+  "n": 9,
+  "agente": "domingo",
+  "comando": "asset-check",
+  "argumento": "",
+  "inicio": "2026-12-02T14:03:00",
+  "estado": "success",
+  "error": false,
+  "segundos": 25,
+  "turnos": 8,
+  "tokens": 405802,
+  "tokens_salida": 2911,
+  "costo_usd": 0.1399766,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-tecnologia/901444777-transportes-y-bodegas-del-magdalena-sinteticos/activos/2026-11/reporte-asset-check.md",
+      "estado-tecnologia/901444777-transportes-y-bodegas-del-magdalena-sinteticos/activos/2026-11/resultados.json",
+      "estado-tecnologia/901444777-transportes-y-bodegas-del-magdalena-sinteticos/corridas/2026-11-25-asset-check-1.md",
+      "estado-tecnologia/901444777-transportes-y-bodegas-del-magdalena-sinteticos/corridas/salida-asset-check.md"
+    ],
+    "modificados": [
+      "estado-tecnologia/901444777-transportes-y-bodegas-del-magdalena-sinteticos/corridas.json"
+    ],
+    "borrados": []
+  }
+}

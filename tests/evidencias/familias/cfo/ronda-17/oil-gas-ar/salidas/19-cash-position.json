@@ -1,0 +1,29 @@
+{
+  "n": 19,
+  "agente": "aurea",
+  "comando": "cash-position",
+  "argumento": "",
+  "inicio": "2026-12-02T19:07:22",
+  "estado": "success",
+  "error": false,
+  "segundos": 33,
+  "turnos": 10,
+  "tokens": 467362,
+  "tokens_salida": 4030,
+  "costo_usd": 0.1820068,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/corridas/tesoreria/2026-12-02-cash-position-1.html",
+      ".criterio/corridas/tesoreria/2026-12-02-cash-position-1.md",
+      ".criterio/en-curso/<sesion>.json",
+      "estado-finanzas/30717331598-operadora-de-vaca-muerta-sintetica/corridas/2026-10-06-cash-position-1.md",
+      "estado-finanzas/30717331598-operadora-de-vaca-muerta-sintetica/corridas/salida-cash-position.md"
+    ],
+    "modificados": [
+      ".criterio/corridas/tesoreria/corridas.json",
+      "estado-finanzas/30717331598-operadora-de-vaca-muerta-sintetica/corridas.json"
+    ],
+    "borrados": []
+  }
+}

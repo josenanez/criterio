@@ -1,0 +1,31 @@
+{
+  "n": 8,
+  "agente": "alexis",
+  "comando": "security-wake",
+  "argumento": "",
+  "inicio": "2026-12-02T16:55:48",
+  "estado": "success",
+  "error": false,
+  "segundos": 53,
+  "turnos": 16,
+  "tokens": 639692,
+  "tokens_salida": 6122,
+  "costo_usd": 0.5053270000000001,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/corridas/seguridad/2026-12-02-security-wake-1.html",
+      ".criterio/corridas/seguridad/2026-12-02-security-wake-1.md",
+      ".criterio/en-curso/<sesion>.json",
+      "estado-seguridad/766123458-minera-del-desierto-de-atacama-sintetica/corridas/2026-10-15-security-scan-2.md",
+      "estado-seguridad/766123458-minera-del-desierto-de-atacama-sintetica/corridas/2026-10-15-security-wake-1.md",
+      "estado-seguridad/766123458-minera-del-desierto-de-atacama-sintetica/corridas/salida-security-wake.md"
+    ],
+    "modificados": [
+      ".criterio/corridas/seguridad/corridas.json",
+      "estado-seguridad/766123458-minera-del-desierto-de-atacama-sintetica/corridas.json",
+      "estado-seguridad/766123458-minera-del-desierto-de-atacama-sintetica/corridas/salida-security-scan.md"
+    ],
+    "borrados": []
+  }
+}

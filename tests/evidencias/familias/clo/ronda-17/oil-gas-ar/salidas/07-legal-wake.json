@@ -1,0 +1,29 @@
+{
+  "n": 7,
+  "agente": "fidel",
+  "comando": "legal-wake",
+  "argumento": "",
+  "inicio": "2026-12-02T14:41:46",
+  "estado": "success",
+  "error": false,
+  "segundos": 6,
+  "turnos": 2,
+  "tokens": 99103,
+  "tokens_salida": 227,
+  "costo_usd": 0.17140719999999998,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/corridas/legal/2026-12-02-legal-wake-1.html",
+      ".criterio/corridas/legal/2026-12-02-legal-wake-1.md",
+      ".criterio/en-curso/<sesion>.json",
+      "estado-legal/30716882043-petrolera-de-la-cuenca-neuquina-sintetic/corridas/2026-10-06-legal-wake-1.md",
+      "estado-legal/30716882043-petrolera-de-la-cuenca-neuquina-sintetic/corridas/salida-legal-wake.md"
+    ],
+    "modificados": [
+      ".criterio/corridas/legal/corridas.json",
+      "estado-legal/30716882043-petrolera-de-la-cuenca-neuquina-sintetic/corridas.json"
+    ],
+    "borrados": []
+  }
+}

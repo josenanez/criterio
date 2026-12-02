@@ -1,0 +1,40 @@
+{
+  "n": 15,
+  "agente": "remedios",
+  "comando": "remediation-setup",
+  "argumento": "auditoria/155756789-2-2016-generadora-hidroelectrica-de-chiriqui-sintetica",
+  "inicio": "2026-12-02T18:25:02",
+  "estado": "success",
+  "error": false,
+  "segundos": 78,
+  "turnos": 17,
+  "tokens": 941611,
+  "tokens_salida": 8669,
+  "costo_usd": 0.7272360000000001,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      ".criterio/seguimiento/155756789-2-2016/config.json",
+      ".criterio/terminos/aceptacion-criterio-remediation-1.5.0-2026-11-24.md",
+      ".criterio/terminos/aceptacion-criterio-remediation-1.5.0-2026-11-24.pdf",
+      ".criterio/terminos/aceptacion-criterio-remediation-1.5.0-2026-11-24.sha256",
+      "estado-auditoria/155756789-2-2016-generadora-hidroelectrica-de-chiriqui-sintetica/cache/30-seguimiento/H-20/evidencia.pdf.md",
+      "estado-auditoria/155756789-2-2016-generadora-hidroelectrica-de-chiriqui-sintetica/cache/30-seguimiento/informe_auditor_externo_2026.pdf.md",
+      "estado-auditoria/155756789-2-2016-generadora-hidroelectrica-de-chiriqui-sintetica/cache/30-seguimiento/registro_hallazgos.xlsx.md",
+      "estado-auditoria/155756789-2-2016-generadora-hidroelectrica-de-chiriqui-sintetica/cache/30-seguimiento/riesgos_aceptados.xlsx.md",
+      "estado-auditoria/155756789-2-2016-generadora-hidroelectrica-de-chiriqui-sintetica/corridas/2026-11-24-remediation-setup-1.md",
+      "estado-auditoria/155756789-2-2016-generadora-hidroelectrica-de-chiriqui-sintetica/corridas/salida-remediation-setup.md",
+      "estado-auditoria/155756789-2-2016-generadora-hidroelectrica-de-chiriqui-sintetica/seguimiento/2026-11/ficha.json",
+      "estado-auditoria/155756789-2-2016-generadora-hidroelectrica-de-chiriqui-sintetica/seguimiento/2026-11/reporte-action-status.md",
+      "estado-auditoria/155756789-2-2016-generadora-hidroelectrica-de-chiriqui-sintetica/seguimiento/2026-11/resultados.json"
+    ],
+    "modificados": [
+      ".criterio/rastro-errores.log",
+      ".criterio/terminos/aceptaciones.json",
+      "estado-auditoria/155756789-2-2016-generadora-hidroelectrica-de-chiriqui-sintetica/cache/manifest.json",
+      "estado-auditoria/155756789-2-2016-generadora-hidroelectrica-de-chiriqui-sintetica/corridas.json"
+    ],
+    "borrados": []
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "n": 11,
+  "agente": "justo",
+  "comando": "workpaper-check",
+  "argumento": "",
+  "inicio": "2026-12-02T11:57:54",
+  "estado": "success",
+  "error": false,
+  "segundos": 25,
+  "turnos": 8,
+  "tokens": 407820,
+  "tokens_salida": 2611,
+  "costo_usd": 0.15241059999999998,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-auditoria/899999432-instituto-departamental-de-fomento-sintetico/corridas/2026-11-24-workpaper-check-1.md",
+      "estado-auditoria/899999432-instituto-departamental-de-fomento-sintetico/corridas/salida-workpaper-check.md",
+      "estado-auditoria/899999432-instituto-departamental-de-fomento-sintetico/trabajos/2026-11/reporte-workpaper-check.md"
+    ],
+    "modificados": [
+      "estado-auditoria/899999432-instituto-departamental-de-fomento-sintetico/corridas.json"
+    ],
+    "borrados": []
+  }
+}

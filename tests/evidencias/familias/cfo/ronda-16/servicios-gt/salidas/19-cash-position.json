@@ -1,0 +1,29 @@
+{
+  "n": 19,
+  "agente": "aurea",
+  "comando": "cash-position",
+  "argumento": "",
+  "inicio": "2026-12-02T12:34:07",
+  "estado": "success",
+  "error": false,
+  "segundos": 23,
+  "turnos": 8,
+  "tokens": 407539,
+  "tokens_salida": 2243,
+  "costo_usd": 0.14775650000000004,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/corridas/tesoreria/2026-12-02-cash-position-1.html",
+      ".criterio/corridas/tesoreria/2026-12-02-cash-position-1.md",
+      ".criterio/en-curso/<sesion>.json",
+      "estado-finanzas/71452362-consultores-del-pacifico-guatemalteco-sinteticos/corridas/2026-10-06-cash-position-1.md",
+      "estado-finanzas/71452362-consultores-del-pacifico-guatemalteco-sinteticos/corridas/salida-cash-position.md"
+    ],
+    "modificados": [
+      ".criterio/corridas/tesoreria/corridas.json",
+      "estado-finanzas/71452362-consultores-del-pacifico-guatemalteco-sinteticos/corridas.json"
+    ],
+    "borrados": []
+  }
+}

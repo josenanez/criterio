@@ -1,0 +1,30 @@
+{
+  "n": 7,
+  "agente": "alexis",
+  "comando": "risk-register",
+  "argumento": "",
+  "inicio": "2026-12-02T16:55:20",
+  "estado": "success",
+  "error": false,
+  "segundos": 29,
+  "turnos": 9,
+  "tokens": 360467,
+  "tokens_salida": 3714,
+  "costo_usd": 0.1630411,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/corridas/seguridad/2026-12-02-risk-register-1.html",
+      ".criterio/corridas/seguridad/2026-12-02-risk-register-1.md",
+      ".criterio/en-curso/<sesion>.json",
+      "estado-seguridad/766123458-minera-del-desierto-de-atacama-sintetica/corridas/2026-10-15-risk-register-1.md",
+      "estado-seguridad/766123458-minera-del-desierto-de-atacama-sintetica/corridas/salida-risk-register.md",
+      "estado-seguridad/766123458-minera-del-desierto-de-atacama-sintetica/seguridad/2026-10/reporte-risk-register.md"
+    ],
+    "modificados": [
+      ".criterio/corridas/seguridad/corridas.json",
+      "estado-seguridad/766123458-minera-del-desierto-de-atacama-sintetica/corridas.json"
+    ],
+    "borrados": []
+  }
+}

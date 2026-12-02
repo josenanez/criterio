@@ -1,0 +1,30 @@
+{
+  "n": 11,
+  "agente": "valeria",
+  "comando": "commission-check",
+  "argumento": "",
+  "inicio": "2026-12-02T14:13:12",
+  "estado": "success",
+  "error": false,
+  "segundos": 23,
+  "turnos": 9,
+  "tokens": 455460,
+  "tokens_salida": 1749,
+  "costo_usd": 0.1467921,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/corridas/ingresos/2026-12-02-commission-check-1.html",
+      ".criterio/corridas/ingresos/2026-12-02-commission-check-1.md",
+      ".criterio/en-curso/<sesion>.json",
+      "estado-comercial/155745678-2-2019-operadora-logistica-de-colon-sintetica/corridas/2026-11-05-commission-check-1.md",
+      "estado-comercial/155745678-2-2019-operadora-logistica-de-colon-sintetica/corridas/salida-commission-check.md",
+      "estado-comercial/155745678-2-2019-operadora-logistica-de-colon-sintetica/ingresos/2026-11/reporte-commission-check.md"
+    ],
+    "modificados": [
+      ".criterio/corridas/ingresos/corridas.json",
+      "estado-comercial/155745678-2-2019-operadora-logistica-de-colon-sintetica/corridas.json"
+    ],
+    "borrados": []
+  }
+}

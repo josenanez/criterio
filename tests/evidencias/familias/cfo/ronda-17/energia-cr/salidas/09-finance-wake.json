@@ -1,0 +1,29 @@
+{
+  "n": 9,
+  "agente": "clara",
+  "comando": "finance-wake",
+  "argumento": "",
+  "inicio": "2026-12-02T17:59:11",
+  "estado": "success",
+  "error": false,
+  "segundos": 7,
+  "turnos": 2,
+  "tokens": 99699,
+  "tokens_salida": 214,
+  "costo_usd": 0.1737104,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/corridas/finanzas/2026-12-02-finance-wake-1.html",
+      ".criterio/corridas/finanzas/2026-12-02-finance-wake-1.md",
+      ".criterio/en-curso/<sesion>.json",
+      "estado-finanzas/3101778341-generadora-eolica-de-guanacaste-sintetica/corridas/2026-10-06-finance-wake-1.md",
+      "estado-finanzas/3101778341-generadora-eolica-de-guanacaste-sintetica/corridas/salida-finance-wake.md"
+    ],
+    "modificados": [
+      ".criterio/corridas/finanzas/corridas.json",
+      "estado-finanzas/3101778341-generadora-eolica-de-guanacaste-sintetica/corridas.json"
+    ],
+    "borrados": []
+  }
+}

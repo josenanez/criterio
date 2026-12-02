@@ -1,0 +1,30 @@
+{
+  "n": 19,
+  "agente": "amparo",
+  "comando": "continuity-tests",
+  "argumento": "",
+  "inicio": "2026-12-02T17:52:49",
+  "estado": "success",
+  "error": false,
+  "segundos": 22,
+  "turnos": 8,
+  "tokens": 353717,
+  "tokens_salida": 2627,
+  "costo_usd": 0.1443469,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/corridas/resiliencia/2026-12-02-continuity-tests-1.html",
+      ".criterio/corridas/resiliencia/2026-12-02-continuity-tests-1.md",
+      ".criterio/en-curso/<sesion>.json",
+      "estado-seguridad/766123458-minera-del-desierto-de-atacama-sintetica/corridas/2026-10-15-continuity-tests-1.md",
+      "estado-seguridad/766123458-minera-del-desierto-de-atacama-sintetica/corridas/salida-continuity-tests.md",
+      "estado-seguridad/766123458-minera-del-desierto-de-atacama-sintetica/resiliencia/2026-10/reporte-continuity-tests.md"
+    ],
+    "modificados": [
+      ".criterio/corridas/resiliencia/corridas.json",
+      "estado-seguridad/766123458-minera-del-desierto-de-atacama-sintetica/corridas.json"
+    ],
+    "borrados": []
+  }
+}

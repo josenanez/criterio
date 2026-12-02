@@ -1,0 +1,27 @@
+{
+  "n": 8,
+  "agente": "valeria",
+  "comando": "deal-scan",
+  "argumento": "",
+  "inicio": "2026-12-02T14:11:46",
+  "estado": "success",
+  "error": false,
+  "segundos": 43,
+  "turnos": 13,
+  "tokens": 695078,
+  "tokens_salida": 4720,
+  "costo_usd": 0.4459004000000001,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-comercial/155745678-2-2019-operadora-logistica-de-colon-sintetica/corridas/2026-11-05-deal-scan-1.md",
+      "estado-comercial/155745678-2-2019-operadora-logistica-de-colon-sintetica/corridas/salida-deal-scan.md",
+      "estado-comercial/155745678-2-2019-operadora-logistica-de-colon-sintetica/ingresos/2026-10/reporte-deal-scan.md"
+    ],
+    "modificados": [
+      "estado-comercial/155745678-2-2019-operadora-logistica-de-colon-sintetica/corridas.json"
+    ],
+    "borrados": []
+  }
+}

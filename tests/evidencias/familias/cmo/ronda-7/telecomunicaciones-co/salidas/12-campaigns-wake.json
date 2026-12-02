@@ -1,0 +1,28 @@
+{
+  "n": 12,
+  "agente": "prospero",
+  "comando": "campaigns-wake",
+  "argumento": "",
+  "inicio": "2026-12-02T18:37:15",
+  "estado": "success",
+  "error": false,
+  "segundos": 46,
+  "turnos": 16,
+  "tokens": 733398,
+  "tokens_salida": 5018,
+  "costo_usd": 0.48723260000000007,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-mercadeo/901555218-operador-movil-andino-sintetico/corridas/2026-11-25-campaigns-scan-2.md",
+      "estado-mercadeo/901555218-operador-movil-andino-sintetico/corridas/2026-11-25-campaigns-wake-1.md",
+      "estado-mercadeo/901555218-operador-movil-andino-sintetico/corridas/salida-campaigns-wake.md"
+    ],
+    "modificados": [
+      "estado-mercadeo/901555218-operador-movil-andino-sintetico/corridas.json",
+      "estado-mercadeo/901555218-operador-movil-andino-sintetico/corridas/salida-campaigns-scan.md"
+    ],
+    "borrados": []
+  }
+}

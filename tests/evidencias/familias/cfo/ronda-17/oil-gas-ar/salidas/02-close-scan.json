@@ -1,0 +1,28 @@
+{
+  "n": 2,
+  "agente": "clara",
+  "comando": "close-scan",
+  "argumento": "",
+  "inicio": "2026-12-02T18:57:05",
+  "estado": "success",
+  "error": false,
+  "segundos": 46,
+  "turnos": 11,
+  "tokens": 551399,
+  "tokens_salida": 4934,
+  "costo_usd": 0.4410272,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-finanzas/30717331598-operadora-de-vaca-muerta-sintetica/cierre/2026-09/reporte-close-scan.md",
+      "estado-finanzas/30717331598-operadora-de-vaca-muerta-sintetica/corridas/2026-10-06-close-scan-1.md",
+      "estado-finanzas/30717331598-operadora-de-vaca-muerta-sintetica/corridas/salida-close-scan.md",
+      "estado-finanzas/30717331598-operadora-de-vaca-muerta-sintetica/indice.json"
+    ],
+    "modificados": [
+      "estado-finanzas/30717331598-operadora-de-vaca-muerta-sintetica/corridas.json"
+    ],
+    "borrados": []
+  }
+}

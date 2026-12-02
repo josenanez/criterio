@@ -1,0 +1,29 @@
+{
+  "n": 7,
+  "agente": "norma",
+  "comando": "roles-wake",
+  "argumento": "",
+  "inicio": "2026-12-02T11:24:30",
+  "estado": "success",
+  "error": false,
+  "segundos": 52,
+  "turnos": 12,
+  "tokens": 501240,
+  "tokens_salida": 6125,
+  "costo_usd": 0.45367260000000004,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-talento/900888321-clinica-altos-del-valle-sintetica/corridas/2026-11-16-roles-scan-2.md",
+      "estado-talento/900888321-clinica-altos-del-valle-sintetica/corridas/2026-11-16-roles-wake-1.md",
+      "estado-talento/900888321-clinica-altos-del-valle-sintetica/corridas/salida-roles-wake.md"
+    ],
+    "modificados": [
+      ".criterio/rastro-errores.log",
+      "estado-talento/900888321-clinica-altos-del-valle-sintetica/corridas.json",
+      "estado-talento/900888321-clinica-altos-del-valle-sintetica/corridas/salida-roles-scan.md"
+    ],
+    "borrados": []
+  }
+}

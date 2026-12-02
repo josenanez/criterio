@@ -1,0 +1,30 @@
+{
+  "n": 13,
+  "agente": "tomas",
+  "comando": "forecast",
+  "argumento": "",
+  "inicio": "2026-12-02T13:30:15",
+  "estado": "success",
+  "error": false,
+  "segundos": 29,
+  "turnos": 9,
+  "tokens": 361204,
+  "tokens_salida": 3889,
+  "costo_usd": 0.17262389999999997,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/corridas/presupuesto/2026-12-02-forecast-1.html",
+      ".criterio/corridas/presupuesto/2026-12-02-forecast-1.md",
+      ".criterio/en-curso/<sesion>.json",
+      "estado-finanzas/30715660438-constructora-del-parana-sintetica/corridas/2026-10-06-forecast-1.md",
+      "estado-finanzas/30715660438-constructora-del-parana-sintetica/corridas/salida-forecast.md",
+      "estado-finanzas/30715660438-constructora-del-parana-sintetica/presupuesto/2026/reporte-forecast.md"
+    ],
+    "modificados": [
+      ".criterio/corridas/presupuesto/corridas.json",
+      "estado-finanzas/30715660438-constructora-del-parana-sintetica/corridas.json"
+    ],
+    "borrados": []
+  }
+}

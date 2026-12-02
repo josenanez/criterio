@@ -1,0 +1,28 @@
+{
+  "n": 2,
+  "agente": "fausto",
+  "comando": "changes-scan",
+  "argumento": "",
+  "inicio": "2026-12-02T19:55:53",
+  "estado": "success",
+  "error": false,
+  "segundos": 48,
+  "turnos": 13,
+  "tokens": 677443,
+  "tokens_salida": 5157,
+  "costo_usd": 0.45801480000000006,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-tecnologia/61234567000188-petroleira-do-espirito-santo-sintetica/cambios/2026-10/reporte-changes-scan.md",
+      "estado-tecnologia/61234567000188-petroleira-do-espirito-santo-sintetica/corridas/2026-11-25-changes-scan-1.md",
+      "estado-tecnologia/61234567000188-petroleira-do-espirito-santo-sintetica/corridas/salida-changes-scan.md",
+      "estado-tecnologia/61234567000188-petroleira-do-espirito-santo-sintetica/indice.json"
+    ],
+    "modificados": [
+      "estado-tecnologia/61234567000188-petroleira-do-espirito-santo-sintetica/corridas.json"
+    ],
+    "borrados": []
+  }
+}

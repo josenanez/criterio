@@ -1,0 +1,28 @@
+{
+  "n": 5,
+  "agente": "norma",
+  "comando": "profile-language",
+  "argumento": "",
+  "inicio": "2026-12-02T12:39:56",
+  "estado": "success",
+  "error": false,
+  "segundos": 20,
+  "turnos": 10,
+  "tokens": 414090,
+  "tokens_salida": 1744,
+  "costo_usd": 0.1477771,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-talento/901777654-consultores-asociados-del-cafe-sinteticos/corridas/2026-11-16-profile-language-1.md",
+      "estado-talento/901777654-consultores-asociados-del-cafe-sinteticos/corridas/salida-profile-language.md",
+      "estado-talento/901777654-consultores-asociados-del-cafe-sinteticos/perfiles/2026-11/reporte-profile-language.md"
+    ],
+    "modificados": [
+      ".criterio/rastro-errores.log",
+      "estado-talento/901777654-consultores-asociados-del-cafe-sinteticos/corridas.json"
+    ],
+    "borrados": []
+  }
+}

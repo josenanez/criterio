@@ -1,0 +1,28 @@
+{
+  "n": 12,
+  "agente": "justo",
+  "comando": "report-check",
+  "argumento": "",
+  "inicio": "2026-12-02T15:32:53",
+  "estado": "success",
+  "error": false,
+  "segundos": 21,
+  "turnos": 7,
+  "tokens": 350806,
+  "tokens_salida": 1725,
+  "costo_usd": 0.1317525,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-auditoria/20608812345-minera-de-los-andes-centrales-sintetica/corridas/2026-11-24-report-check-1.md",
+      "estado-auditoria/20608812345-minera-de-los-andes-centrales-sintetica/corridas/salida-report-check.md",
+      "estado-auditoria/20608812345-minera-de-los-andes-centrales-sintetica/trabajos/2026-11/reporte-report-check.md"
+    ],
+    "modificados": [
+      ".criterio/rastro-errores.log",
+      "estado-auditoria/20608812345-minera-de-los-andes-centrales-sintetica/corridas.json"
+    ],
+    "borrados": []
+  }
+}

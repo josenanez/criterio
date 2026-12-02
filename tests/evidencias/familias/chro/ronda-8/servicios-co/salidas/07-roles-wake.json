@@ -1,0 +1,29 @@
+{
+  "n": 7,
+  "agente": "norma",
+  "comando": "roles-wake",
+  "argumento": "",
+  "inicio": "2026-12-02T12:40:43",
+  "estado": "success",
+  "error": false,
+  "segundos": 67,
+  "turnos": 13,
+  "tokens": 555941,
+  "tokens_salida": 8104,
+  "costo_usd": 0.5030946,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-talento/901777654-consultores-asociados-del-cafe-sinteticos/corridas/2026-11-16-roles-scan-2.md",
+      "estado-talento/901777654-consultores-asociados-del-cafe-sinteticos/corridas/2026-11-16-roles-wake-1.md",
+      "estado-talento/901777654-consultores-asociados-del-cafe-sinteticos/corridas/salida-roles-wake.md"
+    ],
+    "modificados": [
+      ".criterio/rastro-errores.log",
+      "estado-talento/901777654-consultores-asociados-del-cafe-sinteticos/corridas.json",
+      "estado-talento/901777654-consultores-asociados-del-cafe-sinteticos/corridas/salida-roles-scan.md"
+    ],
+    "borrados": []
+  }
+}

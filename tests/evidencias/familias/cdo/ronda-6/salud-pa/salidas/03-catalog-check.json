@@ -1,0 +1,29 @@
+{
+  "n": 3,
+  "agente": "custodia",
+  "comando": "catalog-check",
+  "argumento": "",
+  "inicio": "2026-12-02T11:33:49",
+  "estado": "success",
+  "error": false,
+  "segundos": 21,
+  "turnos": 7,
+  "tokens": 351798,
+  "tokens_salida": 2322,
+  "costo_usd": 0.13961839999999998,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      ".criterio/rastro-errores.log",
+      "estado-datos/155712345-2-2020-hospital-del-istmo-sintetico/corridas/2026-11-25-catalog-check-1.md",
+      "estado-datos/155712345-2-2020-hospital-del-istmo-sintetico/corridas/salida-catalog-check.md",
+      "estado-datos/155712345-2-2020-hospital-del-istmo-sintetico/gobierno/2026-11/reporte-catalog-check.md",
+      "estado-datos/155712345-2-2020-hospital-del-istmo-sintetico/gobierno/2026-11/resultados.json"
+    ],
+    "modificados": [
+      "estado-datos/155712345-2-2020-hospital-del-istmo-sintetico/corridas.json"
+    ],
+    "borrados": []
+  }
+}

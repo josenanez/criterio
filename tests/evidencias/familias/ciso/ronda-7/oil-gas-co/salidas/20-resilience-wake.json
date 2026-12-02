@@ -1,0 +1,28 @@
+{
+  "n": 20,
+  "agente": "amparo",
+  "comando": "resilience-wake",
+  "argumento": "",
+  "inicio": "2026-12-02T14:29:13",
+  "estado": "success",
+  "error": false,
+  "segundos": 51,
+  "turnos": 17,
+  "tokens": 637277,
+  "tokens_salida": 6119,
+  "costo_usd": 0.5122804,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-seguridad/900555812-operadora-de-campos-del-llano-sintetica/corridas/2026-10-15-resilience-scan-2.md",
+      "estado-seguridad/900555812-operadora-de-campos-del-llano-sintetica/corridas/2026-10-15-resilience-wake-1.md",
+      "estado-seguridad/900555812-operadora-de-campos-del-llano-sintetica/corridas/salida-resilience-wake.md"
+    ],
+    "modificados": [
+      "estado-seguridad/900555812-operadora-de-campos-del-llano-sintetica/corridas.json",
+      "estado-seguridad/900555812-operadora-de-campos-del-llano-sintetica/corridas/salida-resilience-scan.md"
+    ],
+    "borrados": []
+  }
+}

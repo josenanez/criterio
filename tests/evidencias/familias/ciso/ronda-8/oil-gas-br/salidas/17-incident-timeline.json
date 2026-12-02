@@ -1,0 +1,26 @@
+{
+  "n": 17,
+  "agente": "amparo",
+  "comando": "incident-timeline",
+  "argumento": "",
+  "inicio": "2026-12-02T19:51:52",
+  "estado": "success",
+  "error": false,
+  "segundos": 42,
+  "turnos": 9,
+  "tokens": 466254,
+  "tokens_salida": 4083,
+  "costo_usd": 0.17784210000000003,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-seguridad/45678912000155-petroleira-da-bacia-de-santos-sintetica/corridas/2026-10-15-incident-timeline-1.md",
+      "estado-seguridad/45678912000155-petroleira-da-bacia-de-santos-sintetica/corridas/salida-incident-timeline.md"
+    ],
+    "modificados": [
+      "estado-seguridad/45678912000155-petroleira-da-bacia-de-santos-sintetica/corridas.json"
+    ],
+    "borrados": []
+  }
+}

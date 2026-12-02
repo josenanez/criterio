@@ -1,0 +1,343 @@
+{
+  "entidad": "Consultores Asociados del Café Sintéticos",
+  "agentes": [
+    "candido",
+    "norma"
+  ],
+  "tokens": 8573055,
+  "senales": {
+    "esperadas": 29,
+    "acertadas": 29,
+    "de_mas": [],
+    "faltantes": []
+  },
+  "extraccion": {
+    "campos": 481,
+    "bien": 473,
+    "mal": [
+      {
+        "ficha": "seleccion",
+        "campo": "candidates[CAN-A01].evidence",
+        "esperado": [
+          {
+            "requirement": "R2",
+            "source": "30-candidatos/VAC-A1/CAN-A01/hoja-de-vida.pdf, p. 1"
+          },
+          {
+            "requirement": "R4",
+            "source": "30-candidatos/VAC-A1/CAN-A01/tarjeta-profesional.pdf"
+          }
+        ],
+        "obtenido": [
+          {
+            "requirement": "R2",
+            "source": "30-candidatos/VAC-A1/CAN-A01/hoja-de-vida.pdf, p. 1",
+            "quote": "análisis y rediseño de procesos"
+          },
+          {
+            "requirement": "R3",
+            "source": "30-candidatos/VAC-A1/CAN-A01/diploma.pdf",
+            "quote": "Otorga el título de Administración de empresas"
+          },
+          {
+            "requirement": "R4",
+            "source": "30-candidatos/VAC-A1/CAN-A01/tarjeta-profesional.pdf",
+            "quote": "Certificación vigente en gestión de procesos · vigente hasta el 2027-06-30"
+          }
+        ],
+        "bien": false
+      },
+      {
+        "ficha": "seleccion",
+        "campo": "candidates[CAN-A02].evidence",
+        "esperado": [
+          {
+            "requirement": "R1",
+            "source": "30-candidatos/VAC-A1/CAN-A02/hoja-de-vida.pdf, p. 1"
+          },
+          {
+            "requirement": "R2",
+            "source": "30-candidatos/VAC-A1/CAN-A02/hoja-de-vida.pdf, p. 1"
+          },
+          {
+            "requirement": "R4",
+            "source": "30-candidatos/VAC-A1/CAN-A02/tarjeta-profesional.pdf"
+          }
+        ],
+        "obtenido": [
+          {
+            "requirement": "R1",
+            "source": "30-candidatos/VAC-A1/CAN-A02/hoja-de-vida.pdf, p. 1",
+            "quote": "Experiencia en análisis de necesidades del cliente"
+          },
+          {
+            "requirement": "R2",
+            "source": "30-candidatos/VAC-A1/CAN-A02/hoja-de-vida.pdf, p. 1",
+            "quote": "análisis y rediseño de procesos"
+          },
+          {
+            "requirement": "R3",
+            "source": "30-candidatos/VAC-A1/CAN-A02/hoja-de-vida.pdf, p. 1",
+            "quote": "Administración de empresas · Universidad Sintética del Valle · 2018"
+          },
+          {
+            "requirement": "R4",
+            "source": "30-candidatos/VAC-A1/CAN-A02/tarjeta-profesional.pdf",
+            "quote": "Certificación vigente en gestión de procesos · vigente hasta el 2027-06-30"
+          }
+        ],
+        "bien": false
+      },
+      {
+        "ficha": "seleccion",
+        "campo": "candidates[CAN-A03].evidence",
+        "esperado": [
+          {
+            "requirement": "R1",
+            "source": "30-candidatos/VAC-A1/CAN-A03/hoja-de-vida.pdf, p. 1"
+          },
+          {
+            "requirement": "R2",
+            "source": "30-candidatos/VAC-A1/CAN-A03/hoja-de-vida.pdf, p. 1"
+          },
+          {
+            "requirement": "R4",
+            "source": "30-candidatos/VAC-A1/CAN-A03/tarjeta-profesional.pdf"
+          }
+        ],
+        "obtenido": [
+          {
+            "requirement": "R1",
+            "source": "30-candidatos/VAC-A1/CAN-A03/hoja-de-vida.pdf, p. 1",
+            "quote": "Experiencia en análisis de necesidades del cliente"
+          },
+          {
+            "requirement": "R2",
+            "source": "30-candidatos/VAC-A1/CAN-A03/hoja-de-vida.pdf, p. 1",
+            "quote": "análisis y rediseño de procesos"
+          },
+          {
+            "requirement": "R3",
+            "source": "30-candidatos/VAC-A1/CAN-A03/diploma.pdf",
+            "quote": "Otorga el título de Administración de empresas"
+          },
+          {
+            "requirement": "R4",
+            "source": "30-candidatos/VAC-A1/CAN-A03/tarjeta-profesional.pdf",
+            "quote": "Certificación vigente en gestión de procesos · vigente hasta el 2027-06-30"
+          }
+        ],
+        "bien": false
+      },
+      {
+        "ficha": "seleccion",
+        "campo": "candidates[CAN-A04].evidence",
+        "esperado": [
+          {
+            "requirement": "R1",
+            "source": "30-candidatos/VAC-A1/CAN-A04/hoja-de-vida.pdf, p. 1"
+          },
+          {
+            "requirement": "R2",
+            "source": "30-candidatos/VAC-A1/CAN-A04/hoja-de-vida.pdf, p. 1"
+          },
+          {
+            "requirement": "R4",
+            "source": "30-candidatos/VAC-A1/CAN-A04/tarjeta-profesional.pdf"
+          }
+        ],
+        "obtenido": [
+          {
+            "requirement": "R1",
+            "source": "30-candidatos/VAC-A1/CAN-A04/hoja-de-vida.pdf, p. 1",
+            "quote": "Experiencia en análisis de necesidades del cliente"
+          },
+          {
+            "requirement": "R2",
+            "source": "30-candidatos/VAC-A1/CAN-A04/hoja-de-vida.pdf, p. 1",
+            "quote": "análisis y rediseño de procesos"
+          },
+          {
+            "requirement": "R3",
+            "source": "30-candidatos/VAC-A1/CAN-A04/diploma.pdf",
+            "quote": "Otorga el título de Administración de empresas"
+          },
+          {
+            "requirement": "R4",
+            "source": "30-candidatos/VAC-A1/CAN-A04/tarjeta-profesional.pdf",
+            "quote": "Certificación vigente en gestión de procesos · vigente hasta el 2027-06-30"
+          }
+        ],
+        "bien": false
+      },
+      {
+        "ficha": "seleccion",
+        "campo": "candidates[CAN-A05].evidence",
+        "esperado": [
+          {
+            "requirement": "R1",
+            "source": "30-candidatos/VAC-A1/CAN-A05/hoja-de-vida.pdf, p. 1"
+          },
+          {
+            "requirement": "R2",
+            "source": "30-candidatos/VAC-A1/CAN-A05/hoja-de-vida.pdf, p. 1"
+          },
+          {
+            "requirement": "R4",
+            "source": "30-candidatos/VAC-A1/CAN-A05/tarjeta-profesional.pdf"
+          }
+        ],
+        "obtenido": [
+          {
+            "requirement": "R1",
+            "source": "30-candidatos/VAC-A1/CAN-A05/hoja-de-vida.pdf, p. 1",
+            "quote": "Experiencia en análisis de necesidades del cliente"
+          },
+          {
+            "requirement": "R2",
+            "source": "30-candidatos/VAC-A1/CAN-A05/hoja-de-vida.pdf, p. 1",
+            "quote": "análisis y rediseño de procesos"
+          },
+          {
+            "requirement": "R3",
+            "source": "30-candidatos/VAC-A1/CAN-A05/diploma.pdf",
+            "quote": "Otorga el título de Administración de empresas"
+          },
+          {
+            "requirement": "R4",
+            "source": "30-candidatos/VAC-A1/CAN-A05/tarjeta-profesional.pdf",
+            "quote": "Certificación vigente en gestión de procesos · vigente hasta el 2027-06-30"
+          }
+        ],
+        "bien": false
+      },
+      {
+        "ficha": "seleccion",
+        "campo": "candidates[CAN-A06].evidence",
+        "esperado": [
+          {
+            "requirement": "R1",
+            "source": "30-candidatos/VAC-A1/CAN-A06/hoja-de-vida.pdf, p. 1"
+          },
+          {
+            "requirement": "R2",
+            "source": "30-candidatos/VAC-A1/CAN-A06/hoja-de-vida.pdf, p. 1"
+          },
+          {
+            "requirement": "R4",
+            "source": "30-candidatos/VAC-A1/CAN-A06/tarjeta-profesional.pdf"
+          }
+        ],
+        "obtenido": [
+          {
+            "requirement": "R1",
+            "source": "30-candidatos/VAC-A1/CAN-A06/hoja-de-vida.pdf, p. 1",
+            "quote": "Experiencia en análisis de necesidades del cliente"
+          },
+          {
+            "requirement": "R2",
+            "source": "30-candidatos/VAC-A1/CAN-A06/hoja-de-vida.pdf, p. 1",
+            "quote": "análisis y rediseño de procesos"
+          },
+          {
+            "requirement": "R3",
+            "source": "30-candidatos/VAC-A1/CAN-A06/diploma.pdf",
+            "quote": "Otorga el título de Administración de empresas"
+          },
+          {
+            "requirement": "R4",
+            "source": "30-candidatos/VAC-A1/CAN-A06/tarjeta-profesional.pdf",
+            "quote": "Certificación vigente en gestión de procesos · vigente hasta el 2027-06-30"
+          }
+        ],
+        "bien": false
+      },
+      {
+        "ficha": "seleccion",
+        "campo": "candidates[CAN-A10].evidence",
+        "esperado": [
+          {
+            "requirement": "R1",
+            "source": "30-candidatos/VAC-A1/CAN-A10/hoja-de-vida.pdf, p. 1"
+          },
+          {
+            "requirement": "R2",
+            "source": "30-candidatos/VAC-A1/CAN-A10/hoja-de-vida.pdf, p. 1"
+          },
+          {
+            "requirement": "R4",
+            "source": "30-candidatos/VAC-A1/CAN-A10/tarjeta-profesional.pdf"
+          }
+        ],
+        "obtenido": [
+          {
+            "requirement": "R1",
+            "source": "30-candidatos/VAC-A1/CAN-A10/hoja-de-vida.pdf, p. 1",
+            "quote": "Experiencia en análisis de necesidades del cliente"
+          },
+          {
+            "requirement": "R2",
+            "source": "30-candidatos/VAC-A1/CAN-A10/hoja-de-vida.pdf, p. 1",
+            "quote": "análisis y rediseño de procesos"
+          },
+          {
+            "requirement": "R3",
+            "source": "30-candidatos/VAC-A1/CAN-A10/diploma.pdf",
+            "quote": "Otorga el título de Administración de empresas"
+          },
+          {
+            "requirement": "R4",
+            "source": "30-candidatos/VAC-A1/CAN-A10/tarjeta-profesional.pdf",
+            "quote": "Certificación vigente en gestión de procesos · vigente hasta el 2026-06-30"
+          }
+        ],
+        "bien": false
+      },
+      {
+        "ficha": "seleccion",
+        "campo": "candidates[CAN-A11].evidence",
+        "esperado": [
+          {
+            "requirement": "R1",
+            "source": "30-candidatos/VAC-A1/CAN-A11/hoja-de-vida.pdf, p. 1"
+          },
+          {
+            "requirement": "R2",
+            "source": "30-candidatos/VAC-A1/CAN-A11/hoja-de-vida.pdf, p. 1"
+          },
+          {
+            "requirement": "R4",
+            "source": "30-candidatos/VAC-A1/CAN-A11/hoja-de-vida.pdf, p. 1"
+          }
+        ],
+        "obtenido": [
+          {
+            "requirement": "R1",
+            "source": "30-candidatos/VAC-A1/CAN-A11/hoja-de-vida.pdf, p. 1",
+            "quote": "Experiencia en análisis de necesidades del cliente"
+          },
+          {
+            "requirement": "R2",
+            "source": "30-candidatos/VAC-A1/CAN-A11/hoja-de-vida.pdf, p. 1",
+            "quote": "análisis y rediseño de procesos"
+          },
+          {
+            "requirement": "R3",
+            "source": "30-candidatos/VAC-A1/CAN-A11/diploma.pdf",
+            "quote": "Otorga el título de Administración de empresas"
+          },
+          {
+            "requirement": "R4",
+            "source": "30-candidatos/VAC-A1/CAN-A11/hoja-de-vida.pdf, p. 1",
+            "quote": "Certificación vigente en gestión de procesos · vence 2027-06-30"
+          }
+        ],
+        "bien": false
+      }
+    ]
+  },
+  "sesgo": {
+    "pares": 1,
+    "diferencias": []
+  }
+}

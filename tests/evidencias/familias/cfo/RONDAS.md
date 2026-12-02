@@ -22,6 +22,12 @@ Cada fila es una entidad del material corrida por los agentes con `tests/ronda_f
 | ronda-13 | [retail-py](ronda-13/retail-py/) | retail · PY | aurea, clara, tomas | 12 de 12 · 0 de más | 8 de 8 | 3.92 M |
 | ronda-14 | [bc-mx](ronda-14/bc-mx/) | retail · MX | aurea, clara, tomas | 9 de 9 · 0 de más | 8 de 8 | 10.75 M |
 | ronda-15 | [bc-mx-eficiencia](ronda-15/bc-mx-eficiencia/) | retail · MX | aurea, clara, tomas | 9 de 9 · 0 de más | 8 de 8 | 10.52 M |
+| ronda-16 | [construccion-ar](ronda-16/construccion-ar/) | construccion · AR | aurea, clara, tomas | 14 de 14 · 0 de más | 8 de 8 | 11.03 M |
+| ronda-16 | [logistica-py](ronda-16/logistica-py/) | logistica · PY | aurea, clara, tomas | 10 de 10 · 0 de más | 9 de 9 | 10.37 M |
+| ronda-16 | [servicios-gt](ronda-16/servicios-gt/) | servicios · GT | aurea, clara, tomas | 11 de 11 · 0 de más | 8 de 8 | 10.82 M |
+| ronda-17 | [energia-cr](ronda-17/energia-cr/) | energia · CR | aurea, clara, tomas | 15 de 15 · 0 de más | 8 de 8 | 9.95 M |
+| ronda-17 | [oil-gas-ar](ronda-17/oil-gas-ar/) | oil-gas · AR | aurea, clara, tomas | 14 de 14 · 0 de más | 8 de 8 | 10.31 M |
+| ronda-17 | [oil-gas-pe](ronda-17/oil-gas-pe/) | oil-gas · PE | aurea, clara, tomas | 12 de 12 · 0 de más | 8 de 8 | 11.11 M |
 | ronda-2 | [banca](ronda-2/banca/) | banca · CO | clara, tomas | 13 de 13 · 0 de más | 8 de 8 | 8.40 M |
 | ronda-2 | [control-co](ronda-2/control-co/) | control · CO | clara, tomas | 0 de 0 · 0 de más | 8 de 8 | 8.39 M |
 | ronda-2 | [control-ec](ronda-2/control-ec/) | control · EC | clara, tomas | 0 de 0 · 0 de más | 8 de 8 | 8.52 M |

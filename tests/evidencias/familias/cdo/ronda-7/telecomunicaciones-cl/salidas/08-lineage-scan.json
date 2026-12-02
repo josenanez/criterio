@@ -1,0 +1,28 @@
+{
+  "n": 8,
+  "agente": "ariadna",
+  "comando": "lineage-scan",
+  "argumento": "",
+  "inicio": "2026-12-02T18:43:48",
+  "estado": "success",
+  "error": false,
+  "segundos": 55,
+  "turnos": 15,
+  "tokens": 756890,
+  "tokens_salida": 5828,
+  "costo_usd": 0.48671380000000003,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-datos/76654321-7-telecomunicaciones-del-biobio-sinteticas/calidad/2026-11/reporte-lineage-scan.md",
+      "estado-datos/76654321-7-telecomunicaciones-del-biobio-sinteticas/corridas/2026-11-25-lineage-scan-1.md",
+      "estado-datos/76654321-7-telecomunicaciones-del-biobio-sinteticas/corridas/salida-lineage-scan.md"
+    ],
+    "modificados": [
+      ".criterio/rastro-errores.log",
+      "estado-datos/76654321-7-telecomunicaciones-del-biobio-sinteticas/corridas.json"
+    ],
+    "borrados": []
+  }
+}

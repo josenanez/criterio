@@ -1,0 +1,26 @@
+{
+  "n": 3,
+  "agente": "clara",
+  "comando": "close-status",
+  "argumento": "",
+  "inicio": "2026-12-02T18:57:51",
+  "estado": "success",
+  "error": false,
+  "segundos": 26,
+  "turnos": 7,
+  "tokens": 358579,
+  "tokens_salida": 3340,
+  "costo_usd": 0.1579875,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-finanzas/30717331598-operadora-de-vaca-muerta-sintetica/corridas/2026-10-06-close-status-1.md",
+      "estado-finanzas/30717331598-operadora-de-vaca-muerta-sintetica/corridas/salida-close-status.md"
+    ],
+    "modificados": [
+      "estado-finanzas/30717331598-operadora-de-vaca-muerta-sintetica/corridas.json"
+    ],
+    "borrados": []
+  }
+}

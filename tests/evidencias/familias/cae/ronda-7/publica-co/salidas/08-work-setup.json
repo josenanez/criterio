@@ -1,0 +1,50 @@
+{
+  "n": 8,
+  "agente": "justo",
+  "comando": "work-setup",
+  "argumento": "auditoria/899999432-instituto-departamental-de-fomento-sintetico",
+  "inicio": "2026-12-02T11:55:23",
+  "estado": "success",
+  "error": false,
+  "segundos": 78,
+  "turnos": 19,
+  "tokens": 739432,
+  "tokens_salida": 9169,
+  "costo_usd": 0.7073088000000001,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      ".criterio/terminos/aceptacion-criterio-audit-work-1.5.0-2026-11-24.md",
+      ".criterio/terminos/aceptacion-criterio-audit-work-1.5.0-2026-11-24.pdf",
+      ".criterio/terminos/aceptacion-criterio-audit-work-1.5.0-2026-11-24.sha256",
+      ".criterio/trabajos/899999432/config.json",
+      "estado-auditoria/899999432-instituto-departamental-de-fomento-sintetico/cache/20-trabajos/TR-01_subsidios/PT-01.pdf.md",
+      "estado-auditoria/899999432-instituto-departamental-de-fomento-sintetico/cache/20-trabajos/TR-01_subsidios/PT-02.pdf.md",
+      "estado-auditoria/899999432-instituto-departamental-de-fomento-sintetico/cache/20-trabajos/TR-01_subsidios/PT-03.pdf.md",
+      "estado-auditoria/899999432-instituto-departamental-de-fomento-sintetico/cache/20-trabajos/TR-01_subsidios/aprobacion-del-programa.pdf.md",
+      "estado-auditoria/899999432-instituto-departamental-de-fomento-sintetico/cache/20-trabajos/TR-01_subsidios/indice_de_papeles.xlsx.md",
+      "estado-auditoria/899999432-instituto-departamental-de-fomento-sintetico/cache/20-trabajos/TR-01_subsidios/informe.pdf.md",
+      "estado-auditoria/899999432-instituto-departamental-de-fomento-sintetico/cache/20-trabajos/TR-01_subsidios/programa_de_trabajo.xlsx.md",
+      "estado-auditoria/899999432-instituto-departamental-de-fomento-sintetico/cache/20-trabajos/TR-02_ciberseguridad/PT-01.pdf.md",
+      "estado-auditoria/899999432-instituto-departamental-de-fomento-sintetico/cache/20-trabajos/TR-02_ciberseguridad/PT-02.pdf.md",
+      "estado-auditoria/899999432-instituto-departamental-de-fomento-sintetico/cache/20-trabajos/TR-02_ciberseguridad/PT-03.pdf.md",
+      "estado-auditoria/899999432-instituto-departamental-de-fomento-sintetico/cache/20-trabajos/TR-02_ciberseguridad/aprobacion-del-programa.pdf.md",
+      "estado-auditoria/899999432-instituto-departamental-de-fomento-sintetico/cache/20-trabajos/TR-02_ciberseguridad/indice_de_papeles.xlsx.md",
+      "estado-auditoria/899999432-instituto-departamental-de-fomento-sintetico/cache/20-trabajos/TR-02_ciberseguridad/informe.pdf.md",
+      "estado-auditoria/899999432-instituto-departamental-de-fomento-sintetico/cache/20-trabajos/TR-02_ciberseguridad/programa_de_trabajo.xlsx.md",
+      "estado-auditoria/899999432-instituto-departamental-de-fomento-sintetico/cache/20-trabajos/asignaciones.xlsx.md",
+      "estado-auditoria/899999432-instituto-departamental-de-fomento-sintetico/corridas/2026-11-24-work-setup-1.md",
+      "estado-auditoria/899999432-instituto-departamental-de-fomento-sintetico/corridas/salida-work-setup.md",
+      "estado-auditoria/899999432-instituto-departamental-de-fomento-sintetico/trabajos/2026-11/ficha.json",
+      "estado-auditoria/899999432-instituto-departamental-de-fomento-sintetico/trabajos/2026-11/reporte-finding-check.md",
+      "estado-auditoria/899999432-instituto-departamental-de-fomento-sintetico/trabajos/2026-11/resultados.json"
+    ],
+    "modificados": [
+      ".criterio/terminos/aceptaciones.json",
+      "estado-auditoria/899999432-instituto-departamental-de-fomento-sintetico/cache/manifest.json",
+      "estado-auditoria/899999432-instituto-departamental-de-fomento-sintetico/corridas.json"
+    ],
+    "borrados": []
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "n": 19,
+  "agente": "aurea",
+  "comando": "cash-position",
+  "argumento": "",
+  "inicio": "2026-12-02T20:15:06",
+  "estado": "success",
+  "error": false,
+  "segundos": 26,
+  "turnos": 9,
+  "tokens": 458757,
+  "tokens_salida": 2530,
+  "costo_usd": 0.1561368,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-finanzas/20770000018/corridas/2026-10-06-cash-position-1.md",
+      "estado-finanzas/20770000018/corridas/salida-cash-position.md"
+    ],
+    "modificados": [
+      "estado-finanzas/20770000018/corridas.json"
+    ],
+    "borrados": []
+  }
+}

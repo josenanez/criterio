@@ -1,0 +1,26 @@
+{
+  "n": 3,
+  "agente": "clara",
+  "comando": "close-status",
+  "argumento": "",
+  "inicio": "2026-12-02T12:23:50",
+  "estado": "success",
+  "error": false,
+  "segundos": 30,
+  "turnos": 10,
+  "tokens": 523333,
+  "tokens_salida": 3972,
+  "costo_usd": 0.18940859999999998,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-finanzas/71452362-consultores-del-pacifico-guatemalteco-sinteticos/corridas/2026-10-06-close-status-1.md",
+      "estado-finanzas/71452362-consultores-del-pacifico-guatemalteco-sinteticos/corridas/salida-close-status.md"
+    ],
+    "modificados": [
+      "estado-finanzas/71452362-consultores-del-pacifico-guatemalteco-sinteticos/corridas.json"
+    ],
+    "borrados": []
+  }
+}

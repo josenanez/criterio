@@ -1,0 +1,32 @@
+{
+  "n": 16,
+  "agente": "tomas",
+  "comando": "budget-wake",
+  "argumento": "",
+  "inicio": "2026-12-02T13:53:14",
+  "estado": "success",
+  "error": false,
+  "segundos": 53,
+  "turnos": 13,
+  "tokens": 502774,
+  "tokens_salida": 6487,
+  "costo_usd": 0.4320138,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/corridas/presupuesto/2026-12-02-budget-wake-1.html",
+      ".criterio/corridas/presupuesto/2026-12-02-budget-wake-1.md",
+      ".criterio/en-curso/<sesion>.json",
+      "estado-finanzas/88845274-8-transportes-del-chaco-sinteticos/corridas/2026-10-06-budget-scan-2.md",
+      "estado-finanzas/88845274-8-transportes-del-chaco-sinteticos/corridas/2026-10-06-budget-wake-1.md",
+      "estado-finanzas/88845274-8-transportes-del-chaco-sinteticos/corridas/2026-10-06-forecast-2.md",
+      "estado-finanzas/88845274-8-transportes-del-chaco-sinteticos/corridas/2026-10-06-variance-report-2.md",
+      "estado-finanzas/88845274-8-transportes-del-chaco-sinteticos/corridas/salida-budget-wake.md"
+    ],
+    "modificados": [
+      ".criterio/corridas/presupuesto/corridas.json",
+      "estado-finanzas/88845274-8-transportes-del-chaco-sinteticos/corridas.json"
+    ],
+    "borrados": []
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "n": 20,
+  "agente": "aurea",
+  "comando": "payment-check",
+  "argumento": "",
+  "inicio": "2026-12-02T20:15:32",
+  "estado": "success",
+  "error": false,
+  "segundos": 25,
+  "turnos": 10,
+  "tokens": 515930,
+  "tokens_salida": 2463,
+  "costo_usd": 0.16644789999999998,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-finanzas/20770000018/corridas/2026-10-06-payment-check-1.md",
+      "estado-finanzas/20770000018/corridas/salida-payment-check.md",
+      "estado-finanzas/20770000018/tesoreria/2026-09/reporte-payment-check.md"
+    ],
+    "modificados": [
+      "estado-finanzas/20770000018/corridas.json"
+    ],
+    "borrados": []
+  }
+}

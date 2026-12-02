@@ -26,6 +26,9 @@ Cada fila es una entidad del material corrida por los agentes con `tests/ronda_f
 | ronda-14 | [publica-py](ronda-14/publica-py/) | publica · PY | constanza, fidel | 3 de 3 · 0 de más | 156 de 156 | 7.19 M + 0.59 M repetidos |
 | ronda-15 | [retail-py-eficiencia](ronda-15/retail-py-eficiencia/) | retail · PY | constanza, fidel | 10 de 10 · 0 de más | 132 de 132 | 6.74 M |
 | ronda-16 | [publica-gt](ronda-16/publica-gt/) | publica · GT | constanza, fidel | 2 de 2 · 0 de más | 156 de 156 | 6.79 M |
+| ronda-17 | [construccion-hn](ronda-17/construccion-hn/) | construccion · HN | constanza, fidel | 10 de 10 · 0 de más | 132 de 132 | 6.62 M |
+| ronda-17 | [oil-gas-ar](ronda-17/oil-gas-ar/) | oil-gas · AR | constanza, fidel | 10 de 10 · 0 de más | 132 de 132 | 6.71 M |
+| ronda-17 | [salud-cr](ronda-17/salud-cr/) | salud · CR | constanza, fidel | 10 de 10 · 0 de más | 132 de 132 | 6.78 M |
 | ronda-2 | [banca](ronda-2/banca/) | banca · CO | constanza, fidel | 10 de 10 · 0 de más | 131 de 132 | 7.93 M |
 | ronda-2 | [control-co](ronda-2/control-co/) | control · CO | constanza, fidel | 0 de 0 · 0 de más | 128 de 132 | 5.30 M |
 | ronda-2 | [control-ec](ronda-2/control-ec/) | control · EC | constanza, fidel | 0 de 0 · 0 de más | 134 de 134 | 7.72 M |

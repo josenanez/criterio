@@ -1,0 +1,29 @@
+{
+  "n": 13,
+  "agente": "domingo",
+  "comando": "assets-wake",
+  "argumento": "",
+  "inicio": "2026-12-02T12:20:27",
+  "estado": "success",
+  "error": false,
+  "segundos": 50,
+  "turnos": 14,
+  "tokens": 500286,
+  "tokens_salida": 5220,
+  "costo_usd": 0.4326142,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-tecnologia/899999561-agencia-distrital-de-tramites-sintetica/corridas/2026-11-25-assets-scan-2.md",
+      "estado-tecnologia/899999561-agencia-distrital-de-tramites-sintetica/corridas/2026-11-25-assets-wake-1.md",
+      "estado-tecnologia/899999561-agencia-distrital-de-tramites-sintetica/corridas/salida-assets-wake.md"
+    ],
+    "modificados": [
+      ".criterio/rastro-errores.log",
+      "estado-tecnologia/899999561-agencia-distrital-de-tramites-sintetica/corridas.json",
+      "estado-tecnologia/899999561-agencia-distrital-de-tramites-sintetica/corridas/salida-assets-scan.md"
+    ],
+    "borrados": []
+  }
+}

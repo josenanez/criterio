@@ -1,0 +1,26 @@
+{
+  "n": 12,
+  "agente": "tomas",
+  "comando": "variance-report",
+  "argumento": "",
+  "inicio": "2026-12-02T18:01:21",
+  "estado": "success",
+  "error": false,
+  "segundos": 33,
+  "turnos": 7,
+  "tokens": 365225,
+  "tokens_salida": 4928,
+  "costo_usd": 0.1876099,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-finanzas/3101778341-generadora-eolica-de-guanacaste-sintetica/corridas/2026-10-06-variance-report-1.md",
+      "estado-finanzas/3101778341-generadora-eolica-de-guanacaste-sintetica/corridas/salida-variance-report.md"
+    ],
+    "modificados": [
+      "estado-finanzas/3101778341-generadora-eolica-de-guanacaste-sintetica/corridas.json"
+    ],
+    "borrados": []
+  }
+}

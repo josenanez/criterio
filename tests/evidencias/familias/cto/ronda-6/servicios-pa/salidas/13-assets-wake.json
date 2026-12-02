@@ -1,0 +1,28 @@
+{
+  "n": 13,
+  "agente": "domingo",
+  "comando": "assets-wake",
+  "argumento": "",
+  "inicio": "2026-12-02T13:21:12",
+  "estado": "success",
+  "error": false,
+  "segundos": 51,
+  "turnos": 17,
+  "tokens": 709897,
+  "tokens_salida": 5893,
+  "costo_usd": 0.5407996,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-tecnologia/155734567-2-2021-servicios-profesionales-del-canal-sinteticos/corridas/2026-11-25-assets-scan-2.md",
+      "estado-tecnologia/155734567-2-2021-servicios-profesionales-del-canal-sinteticos/corridas/2026-11-25-assets-wake-1.md",
+      "estado-tecnologia/155734567-2-2021-servicios-profesionales-del-canal-sinteticos/corridas/salida-assets-wake.md"
+    ],
+    "modificados": [
+      "estado-tecnologia/155734567-2-2021-servicios-profesionales-del-canal-sinteticos/corridas.json",
+      "estado-tecnologia/155734567-2-2021-servicios-profesionales-del-canal-sinteticos/corridas/salida-assets-scan.md"
+    ],
+    "borrados": []
+  }
+}

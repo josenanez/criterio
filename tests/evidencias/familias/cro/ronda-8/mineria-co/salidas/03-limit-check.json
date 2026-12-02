@@ -1,0 +1,29 @@
+{
+  "n": 3,
+  "agente": "severo",
+  "comando": "limit-check",
+  "argumento": "",
+  "inicio": "2026-12-02T15:19:57",
+  "estado": "success",
+  "error": false,
+  "segundos": 28,
+  "turnos": 7,
+  "tokens": 357301,
+  "tokens_salida": 3784,
+  "costo_usd": 0.1487379,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-riesgos/900555476-minera-del-nordeste-antioqueno-sintetica/apetito/2026-11/reporte-limit-check.md",
+      "estado-riesgos/900555476-minera-del-nordeste-antioqueno-sintetica/apetito/2026-11/resultados.json",
+      "estado-riesgos/900555476-minera-del-nordeste-antioqueno-sintetica/corridas/2026-11-25-limit-check-1.md",
+      "estado-riesgos/900555476-minera-del-nordeste-antioqueno-sintetica/corridas/salida-limit-check.md"
+    ],
+    "modificados": [
+      ".criterio/rastro-errores.log",
+      "estado-riesgos/900555476-minera-del-nordeste-antioqueno-sintetica/corridas.json"
+    ],
+    "borrados": []
+  }
+}

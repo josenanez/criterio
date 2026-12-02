@@ -1,0 +1,30 @@
+{
+  "n": 3,
+  "agente": "alexis",
+  "comando": "soa-status",
+  "argumento": "",
+  "inicio": "2026-12-02T19:40:58",
+  "estado": "success",
+  "error": false,
+  "segundos": 23,
+  "turnos": 9,
+  "tokens": 359329,
+  "tokens_salida": 2743,
+  "costo_usd": 0.14966010000000002,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/corridas/seguridad/2026-12-02-soa-status-1.html",
+      ".criterio/corridas/seguridad/2026-12-02-soa-status-1.md",
+      ".criterio/corridas/seguridad/corridas.json",
+      ".criterio/en-curso/<sesion>.json",
+      "estado-seguridad/45678912000155-petroleira-da-bacia-de-santos-sintetica/corridas/2026-10-15-soa-status-1.md",
+      "estado-seguridad/45678912000155-petroleira-da-bacia-de-santos-sintetica/corridas/salida-soa-status.md",
+      "estado-seguridad/45678912000155-petroleira-da-bacia-de-santos-sintetica/seguridad/2026-10/reporte-soa-status.md"
+    ],
+    "modificados": [
+      "estado-seguridad/45678912000155-petroleira-da-bacia-de-santos-sintetica/corridas.json"
+    ],
+    "borrados": []
+  }
+}

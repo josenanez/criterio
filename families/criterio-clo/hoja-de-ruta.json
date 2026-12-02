@@ -398,6 +398,49 @@
     ],
     "prueba": "Round 16 with Fidel and Constanza on Guatemala's public entity: 2 of 2 signals, none extra, and 156 of 156 data points"
    }
+  },
+  {
+   "incremento": 14,
+   "version": "2.0.0",
+   "estado": "liberada",
+   "industrias": [],
+   "paises": [
+    {
+     "codigo": "AR",
+     "nombre": {
+      "es": "Argentina",
+      "en": "Argentina"
+     }
+    },
+    {
+     "codigo": "CR",
+     "nombre": {
+      "es": "Costa Rica",
+      "en": "Costa Rica"
+     }
+    },
+    {
+     "codigo": "HN",
+     "nombre": {
+      "es": "Honduras",
+      "en": "Honduras"
+     }
+    }
+   ],
+   "es": {
+    "titulo": "Más industrias: petróleo y gas, salud y construcción",
+    "entra": [
+     "Material de prueba de petróleo y gas en Argentina, salud en Costa Rica y construcción en Honduras, con sus documentos, sus cifras y sus situaciones"
+    ],
+    "prueba": "Constanza y Fidel en las 3 entidades: 10 de 10 señales en cada una, ninguna de más"
+   },
+   "en": {
+    "titulo": "More industries: oil and gas, healthcare and construction",
+    "entra": [
+     "Test material for oil and gas in Argentina, healthcare in Costa Rica and construction in Honduras, with their documents, figures and situations"
+    ],
+    "prueba": "Constanza and Fidel on the 3 entities: 10 of 10 signals in each, none extra"
+   }
   }
  ]
 }

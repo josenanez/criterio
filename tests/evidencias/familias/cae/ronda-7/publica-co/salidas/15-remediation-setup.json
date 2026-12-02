@@ -1,0 +1,39 @@
+{
+  "n": 15,
+  "agente": "remedios",
+  "comando": "remediation-setup",
+  "argumento": "auditoria/899999432-instituto-departamental-de-fomento-sintetico",
+  "inicio": "2026-12-02T11:59:51",
+  "estado": "success",
+  "error": false,
+  "segundos": 77,
+  "turnos": 20,
+  "tokens": 783302,
+  "tokens_salida": 9005,
+  "costo_usd": 0.6881952,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      ".criterio/seguimiento/899999432/config.json",
+      ".criterio/terminos/aceptacion-criterio-remediation-1.5.0-2026-11-24.md",
+      ".criterio/terminos/aceptacion-criterio-remediation-1.5.0-2026-11-24.pdf",
+      ".criterio/terminos/aceptacion-criterio-remediation-1.5.0-2026-11-24.sha256",
+      "estado-auditoria/899999432-instituto-departamental-de-fomento-sintetico/cache/30-seguimiento/H-20/evidencia.pdf.md",
+      "estado-auditoria/899999432-instituto-departamental-de-fomento-sintetico/cache/30-seguimiento/informe_contraloria_2026.pdf.md",
+      "estado-auditoria/899999432-instituto-departamental-de-fomento-sintetico/cache/30-seguimiento/registro_hallazgos.xlsx.md",
+      "estado-auditoria/899999432-instituto-departamental-de-fomento-sintetico/cache/30-seguimiento/riesgos_aceptados.xlsx.md",
+      "estado-auditoria/899999432-instituto-departamental-de-fomento-sintetico/corridas/2026-11-24-remediation-setup-1.md",
+      "estado-auditoria/899999432-instituto-departamental-de-fomento-sintetico/corridas/salida-remediation-setup.md",
+      "estado-auditoria/899999432-instituto-departamental-de-fomento-sintetico/seguimiento/2026-11/ficha.json",
+      "estado-auditoria/899999432-instituto-departamental-de-fomento-sintetico/seguimiento/2026-11/reporte-action-status.md",
+      "estado-auditoria/899999432-instituto-departamental-de-fomento-sintetico/seguimiento/2026-11/resultados.json"
+    ],
+    "modificados": [
+      ".criterio/terminos/aceptaciones.json",
+      "estado-auditoria/899999432-instituto-departamental-de-fomento-sintetico/cache/manifest.json",
+      "estado-auditoria/899999432-instituto-departamental-de-fomento-sintetico/corridas.json"
+    ],
+    "borrados": []
+  }
+}

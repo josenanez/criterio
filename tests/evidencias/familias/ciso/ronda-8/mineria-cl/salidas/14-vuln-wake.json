@@ -1,0 +1,31 @@
+{
+  "n": 14,
+  "agente": "guillermo",
+  "comando": "vuln-wake",
+  "argumento": "",
+  "inicio": "2026-12-02T17:48:10",
+  "estado": "success",
+  "error": false,
+  "segundos": 54,
+  "turnos": 12,
+  "tokens": 501010,
+  "tokens_salida": 6525,
+  "costo_usd": 0.4524360000000001,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/corridas/vulnerabilidades/2026-12-02-vuln-wake-1.html",
+      ".criterio/corridas/vulnerabilidades/2026-12-02-vuln-wake-1.md",
+      ".criterio/en-curso/<sesion>.json",
+      "estado-seguridad/766123458-minera-del-desierto-de-atacama-sintetica/corridas/2026-10-15-vuln-scan-2.md",
+      "estado-seguridad/766123458-minera-del-desierto-de-atacama-sintetica/corridas/2026-10-15-vuln-wake-1.md",
+      "estado-seguridad/766123458-minera-del-desierto-de-atacama-sintetica/corridas/salida-vuln-wake.md"
+    ],
+    "modificados": [
+      ".criterio/corridas/vulnerabilidades/corridas.json",
+      "estado-seguridad/766123458-minera-del-desierto-de-atacama-sintetica/corridas.json",
+      "estado-seguridad/766123458-minera-del-desierto-de-atacama-sintetica/corridas/salida-vuln-scan.md"
+    ],
+    "borrados": []
+  }
+}

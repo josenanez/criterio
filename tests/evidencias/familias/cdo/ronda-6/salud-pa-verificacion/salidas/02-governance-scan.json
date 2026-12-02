@@ -1,0 +1,29 @@
+{
+  "n": 2,
+  "agente": "custodia",
+  "comando": "governance-scan",
+  "argumento": "",
+  "inicio": "2026-12-02T14:59:23",
+  "estado": "success",
+  "error": false,
+  "segundos": 39,
+  "turnos": 12,
+  "tokens": 492379,
+  "tokens_salida": 4533,
+  "costo_usd": 0.4119624,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-datos/155712345-2-2020-hospital-del-istmo-sintetico/corridas/2026-11-25-governance-scan-1.md",
+      "estado-datos/155712345-2-2020-hospital-del-istmo-sintetico/corridas/salida-governance-scan.md",
+      "estado-datos/155712345-2-2020-hospital-del-istmo-sintetico/gobierno/2026-11/reporte-governance-scan.md",
+      "estado-datos/155712345-2-2020-hospital-del-istmo-sintetico/indice.json"
+    ],
+    "modificados": [
+      ".criterio/rastro-errores.log",
+      "estado-datos/155712345-2-2020-hospital-del-istmo-sintetico/corridas.json"
+    ],
+    "borrados": []
+  }
+}

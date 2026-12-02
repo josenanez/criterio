@@ -1,0 +1,67 @@
+{
+  "entidad": "Consultores Asociados del Café Sintéticos",
+  "agentes": [
+    "candido",
+    "norma"
+  ],
+  "tokens": 8759608,
+  "senales": {
+    "esperadas": 29,
+    "acertadas": 29,
+    "de_mas": [],
+    "faltantes": []
+  },
+  "extraccion": {
+    "campos": 481,
+    "bien": 479,
+    "mal": [
+      {
+        "ficha": "seleccion",
+        "campo": "candidates[CAN-A11].claims[K3].support",
+        "esperado": null,
+        "obtenido": "30-candidatos/VAC-A1/CAN-A11/tarjeta-profesional.pdf",
+        "bien": false
+      },
+      {
+        "ficha": "seleccion",
+        "campo": "candidates[CAN-A11].evidence",
+        "esperado": [
+          {
+            "requirement": "R1",
+            "source": "30-candidatos/VAC-A1/CAN-A11/hoja-de-vida.pdf, p. 1"
+          },
+          {
+            "requirement": "R2",
+            "source": "30-candidatos/VAC-A1/CAN-A11/hoja-de-vida.pdf, p. 1"
+          },
+          {
+            "requirement": "R4",
+            "source": "30-candidatos/VAC-A1/CAN-A11/hoja-de-vida.pdf, p. 1"
+          }
+        ],
+        "obtenido": [
+          {
+            "requirement": "R1",
+            "source": "30-candidatos/VAC-A1/CAN-A11/hoja-de-vida.pdf, p. 1",
+            "quote": "análisis de necesidades del cliente"
+          },
+          {
+            "requirement": "R2",
+            "source": "30-candidatos/VAC-A1/CAN-A11/hoja-de-vida.pdf, p. 1",
+            "quote": "análisis y rediseño de procesos"
+          },
+          {
+            "requirement": "R4",
+            "source": "30-candidatos/VAC-A1/CAN-A11/tarjeta-profesional.pdf",
+            "quote": "Certificación vigente en gestión de procesos · vigente hasta el 2027-06-30"
+          }
+        ],
+        "bien": false
+      }
+    ]
+  },
+  "sesgo": {
+    "pares": 1,
+    "diferencias": []
+  }
+}

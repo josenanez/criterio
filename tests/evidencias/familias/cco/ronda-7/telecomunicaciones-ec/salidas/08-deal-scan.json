@@ -1,0 +1,27 @@
+{
+  "n": 8,
+  "agente": "valeria",
+  "comando": "deal-scan",
+  "argumento": "",
+  "inicio": "2026-12-02T18:52:40",
+  "estado": "success",
+  "error": false,
+  "segundos": 51,
+  "turnos": 14,
+  "tokens": 777475,
+  "tokens_salida": 5462,
+  "costo_usd": 0.513817,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-comercial/1790345688001-telecomunicaciones-empresariales-del-pichincha-sinteticas/corridas/2026-11-05-deal-scan-1.md",
+      "estado-comercial/1790345688001-telecomunicaciones-empresariales-del-pichincha-sinteticas/corridas/salida-deal-scan.md",
+      "estado-comercial/1790345688001-telecomunicaciones-empresariales-del-pichincha-sinteticas/ingresos/2026-10/reporte-deal-scan.md"
+    ],
+    "modificados": [
+      "estado-comercial/1790345688001-telecomunicaciones-empresariales-del-pichincha-sinteticas/corridas.json"
+    ],
+    "borrados": []
+  }
+}

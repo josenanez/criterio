@@ -1,0 +1,29 @@
+{
+  "n": 12,
+  "agente": "domingo",
+  "comando": "cloud-check",
+  "argumento": "",
+  "inicio": "2026-12-02T13:20:45",
+  "estado": "success",
+  "error": false,
+  "segundos": 26,
+  "turnos": 8,
+  "tokens": 409451,
+  "tokens_salida": 2937,
+  "costo_usd": 0.1640067,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-tecnologia/155734567-2-2021-servicios-profesionales-del-canal-sinteticos/activos/2026-10/reporte-cloud-check.md",
+      "estado-tecnologia/155734567-2-2021-servicios-profesionales-del-canal-sinteticos/activos/2026-11/reporte-cloud-check.md",
+      "estado-tecnologia/155734567-2-2021-servicios-profesionales-del-canal-sinteticos/corridas/2026-11-25-cloud-check-1.md",
+      "estado-tecnologia/155734567-2-2021-servicios-profesionales-del-canal-sinteticos/corridas/salida-cloud-check.md"
+    ],
+    "modificados": [
+      ".criterio/rastro-errores.log",
+      "estado-tecnologia/155734567-2-2021-servicios-profesionales-del-canal-sinteticos/corridas.json"
+    ],
+    "borrados": []
+  }
+}

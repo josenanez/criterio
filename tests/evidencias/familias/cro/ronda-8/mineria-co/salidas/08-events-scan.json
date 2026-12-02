@@ -1,0 +1,28 @@
+{
+  "n": 8,
+  "agente": "casandra",
+  "comando": "events-scan",
+  "argumento": "",
+  "inicio": "2026-12-02T15:23:03",
+  "estado": "success",
+  "error": false,
+  "segundos": 40,
+  "turnos": 11,
+  "tokens": 530849,
+  "tokens_salida": 4549,
+  "costo_usd": 0.38766540000000005,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-riesgos/900555476-minera-del-nordeste-antioqueno-sintetica/corridas/2026-11-25-events-scan-1.md",
+      "estado-riesgos/900555476-minera-del-nordeste-antioqueno-sintetica/corridas/salida-events-scan.md",
+      "estado-riesgos/900555476-minera-del-nordeste-antioqueno-sintetica/eventos/2026-10/reporte-events-scan.md"
+    ],
+    "modificados": [
+      ".criterio/rastro-errores.log",
+      "estado-riesgos/900555476-minera-del-nordeste-antioqueno-sintetica/corridas.json"
+    ],
+    "borrados": []
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "n": 5,
+  "agente": "fausto",
+  "comando": "service-check",
+  "argumento": "",
+  "inicio": "2026-12-02T19:24:03",
+  "estado": "success",
+  "error": false,
+  "segundos": 22,
+  "turnos": 8,
+  "tokens": 401224,
+  "tokens_salida": 2110,
+  "costo_usd": 0.1429457,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-tecnologia/oct160421ab5-operadora-de-campos-del-tabasco-sintetica/cambios/2026-11/reporte-service-check.md",
+      "estado-tecnologia/oct160421ab5-operadora-de-campos-del-tabasco-sintetica/corridas/2026-11-25-service-check-1.md",
+      "estado-tecnologia/oct160421ab5-operadora-de-campos-del-tabasco-sintetica/corridas/salida-service-check.md"
+    ],
+    "modificados": [
+      ".criterio/rastro-errores.log",
+      "estado-tecnologia/oct160421ab5-operadora-de-campos-del-tabasco-sintetica/corridas.json"
+    ],
+    "borrados": []
+  }
+}

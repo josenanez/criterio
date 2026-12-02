@@ -1,0 +1,28 @@
+{
+  "n": 4,
+  "agente": "prudencia",
+  "comando": "plan-status",
+  "argumento": "",
+  "inicio": "2026-12-02T15:28:15",
+  "estado": "success",
+  "error": false,
+  "segundos": 24,
+  "turnos": 9,
+  "tokens": 459296,
+  "tokens_salida": 2639,
+  "costo_usd": 0.158393,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-auditoria/20608812345-minera-de-los-andes-centrales-sintetica/corridas/2026-11-24-plan-status-1.md",
+      "estado-auditoria/20608812345-minera-de-los-andes-centrales-sintetica/corridas/salida-plan-status.md",
+      "estado-auditoria/20608812345-minera-de-los-andes-centrales-sintetica/plan/2026-11/reporte-plan-status.md"
+    ],
+    "modificados": [
+      ".criterio/rastro-errores.log",
+      "estado-auditoria/20608812345-minera-de-los-andes-centrales-sintetica/corridas.json"
+    ],
+    "borrados": []
+  }
+}

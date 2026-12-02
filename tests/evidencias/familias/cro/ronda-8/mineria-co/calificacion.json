@@ -1,0 +1,19 @@
+{
+  "entidad": "Minera del Nordeste Antioqueño Sintética",
+  "agentes": [
+    "casandra",
+    "severo"
+  ],
+  "tokens": 6354604,
+  "senales": {
+    "esperadas": 24,
+    "acertadas": 24,
+    "de_mas": [],
+    "faltantes": []
+  },
+  "extraccion": {
+    "campos": 17,
+    "bien": 17,
+    "mal": []
+  }
+}

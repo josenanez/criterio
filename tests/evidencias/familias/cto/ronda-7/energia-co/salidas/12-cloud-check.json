@@ -1,0 +1,28 @@
+{
+  "n": 12,
+  "agente": "domingo",
+  "comando": "cloud-check",
+  "argumento": "",
+  "inicio": "2026-12-02T18:14:41",
+  "estado": "success",
+  "error": false,
+  "segundos": 23,
+  "turnos": 8,
+  "tokens": 400768,
+  "tokens_salida": 2138,
+  "costo_usd": 0.142682,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-tecnologia/900555698-comercializadora-de-energia-del-caribe-sintetica/activos/2026-11/reporte-cloud-check.md",
+      "estado-tecnologia/900555698-comercializadora-de-energia-del-caribe-sintetica/corridas/2026-11-25-cloud-check-1.md",
+      "estado-tecnologia/900555698-comercializadora-de-energia-del-caribe-sintetica/corridas/salida-cloud-check.md"
+    ],
+    "modificados": [
+      ".criterio/rastro-errores.log",
+      "estado-tecnologia/900555698-comercializadora-de-energia-del-caribe-sintetica/corridas.json"
+    ],
+    "borrados": []
+  }
+}

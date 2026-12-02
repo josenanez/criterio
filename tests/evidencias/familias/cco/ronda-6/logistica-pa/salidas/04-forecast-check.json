@@ -1,0 +1,30 @@
+{
+  "n": 4,
+  "agente": "augusto",
+  "comando": "forecast-check",
+  "argumento": "",
+  "inicio": "2026-12-02T14:08:20",
+  "estado": "success",
+  "error": false,
+  "segundos": 24,
+  "turnos": 8,
+  "tokens": 403883,
+  "tokens_salida": 2121,
+  "costo_usd": 0.14531339999999998,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/corridas/comercial/2026-12-02-forecast-check-1.html",
+      ".criterio/corridas/comercial/2026-12-02-forecast-check-1.md",
+      ".criterio/en-curso/<sesion>.json",
+      "estado-comercial/155745678-2-2019-operadora-logistica-de-colon-sintetica/comercial/2026-11/reporte-forecast-check.md",
+      "estado-comercial/155745678-2-2019-operadora-logistica-de-colon-sintetica/corridas/2026-11-05-forecast-check-1.md",
+      "estado-comercial/155745678-2-2019-operadora-logistica-de-colon-sintetica/corridas/salida-forecast-check.md"
+    ],
+    "modificados": [
+      ".criterio/corridas/comercial/corridas.json",
+      "estado-comercial/155745678-2-2019-operadora-logistica-de-colon-sintetica/corridas.json"
+    ],
+    "borrados": []
+  }
+}

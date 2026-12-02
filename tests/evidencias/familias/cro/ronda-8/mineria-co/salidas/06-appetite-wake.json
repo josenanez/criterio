@@ -1,0 +1,29 @@
+{
+  "n": 6,
+  "agente": "severo",
+  "comando": "appetite-wake",
+  "argumento": "",
+  "inicio": "2026-12-02T15:21:20",
+  "estado": "success",
+  "error": false,
+  "segundos": 50,
+  "turnos": 23,
+  "tokens": 696061,
+  "tokens_salida": 5893,
+  "costo_usd": 0.47958700000000004,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-riesgos/900555476-minera-del-nordeste-antioqueno-sintetica/corridas/2026-11-25-appetite-scan-2.md",
+      "estado-riesgos/900555476-minera-del-nordeste-antioqueno-sintetica/corridas/2026-11-25-appetite-wake-1.md",
+      "estado-riesgos/900555476-minera-del-nordeste-antioqueno-sintetica/corridas/salida-appetite-wake.md"
+    ],
+    "modificados": [
+      ".criterio/rastro-errores.log",
+      "estado-riesgos/900555476-minera-del-nordeste-antioqueno-sintetica/corridas.json",
+      "estado-riesgos/900555476-minera-del-nordeste-antioqueno-sintetica/corridas/salida-appetite-scan.md"
+    ],
+    "borrados": []
+  }
+}

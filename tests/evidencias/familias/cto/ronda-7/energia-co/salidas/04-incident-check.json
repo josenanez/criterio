@@ -1,0 +1,27 @@
+{
+  "n": 4,
+  "agente": "fausto",
+  "comando": "incident-check",
+  "argumento": "",
+  "inicio": "2026-12-02T18:09:51",
+  "estado": "success",
+  "error": false,
+  "segundos": 21,
+  "turnos": 8,
+  "tokens": 351890,
+  "tokens_salida": 2493,
+  "costo_usd": 0.14270109999999997,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-tecnologia/900555698-comercializadora-de-energia-del-caribe-sintetica/cambios/2026-11/reporte-incident-check.md",
+      "estado-tecnologia/900555698-comercializadora-de-energia-del-caribe-sintetica/corridas/2026-11-25-incident-check-1.md",
+      "estado-tecnologia/900555698-comercializadora-de-energia-del-caribe-sintetica/corridas/salida-incident-check.md"
+    ],
+    "modificados": [
+      "estado-tecnologia/900555698-comercializadora-de-energia-del-caribe-sintetica/corridas.json"
+    ],
+    "borrados": []
+  }
+}

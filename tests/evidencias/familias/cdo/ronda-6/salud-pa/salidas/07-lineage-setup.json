@@ -1,0 +1,35 @@
+{
+  "n": 7,
+  "agente": "ariadna",
+  "comando": "lineage-setup",
+  "argumento": "datos/155712345-2-2020-hospital-del-istmo-sintetico",
+  "inicio": "2026-12-02T11:35:45",
+  "estado": "success",
+  "error": false,
+  "segundos": 93,
+  "turnos": 19,
+  "tokens": 685327,
+  "tokens_salida": 11565,
+  "costo_usd": 0.6898592000000001,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/calidad/155712345-2-2020/config.json",
+      ".criterio/en-curso/<sesion>.json",
+      ".criterio/terminos/aceptacion-criterio-data-quality-1.4.0-2026-11-25.md",
+      ".criterio/terminos/aceptacion-criterio-data-quality-1.4.0-2026-11-25.pdf",
+      ".criterio/terminos/aceptacion-criterio-data-quality-1.4.0-2026-11-25.sha256",
+      "estado-datos/155712345-2-2020-hospital-del-istmo-sintetico/calidad/2026-10/ficha.json",
+      "estado-datos/155712345-2-2020-hospital-del-istmo-sintetico/calidad/2026-10/reporte-figure-check.md",
+      "estado-datos/155712345-2-2020-hospital-del-istmo-sintetico/calidad/2026-10/resultados.json",
+      "estado-datos/155712345-2-2020-hospital-del-istmo-sintetico/corridas/2026-11-25-lineage-setup-1.md",
+      "estado-datos/155712345-2-2020-hospital-del-istmo-sintetico/corridas/salida-lineage-setup.md"
+    ],
+    "modificados": [
+      ".criterio/rastro-errores.log",
+      ".criterio/terminos/aceptaciones.json",
+      "estado-datos/155712345-2-2020-hospital-del-istmo-sintetico/corridas.json"
+    ],
+    "borrados": []
+  }
+}

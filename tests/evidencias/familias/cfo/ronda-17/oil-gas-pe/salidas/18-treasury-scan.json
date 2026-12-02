@@ -1,0 +1,30 @@
+{
+  "n": 18,
+  "agente": "aurea",
+  "comando": "treasury-scan",
+  "argumento": "",
+  "inicio": "2026-12-02T20:14:34",
+  "estado": "success",
+  "error": false,
+  "segundos": 32,
+  "turnos": 10,
+  "tokens": 467813,
+  "tokens_salida": 3379,
+  "costo_usd": 0.3461206,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/corridas/tesoreria/2026-12-02-treasury-scan-1.html",
+      ".criterio/corridas/tesoreria/2026-12-02-treasury-scan-1.md",
+      ".criterio/en-curso/<sesion>.json",
+      "estado-finanzas/20770000018/corridas/2026-10-06-treasury-scan-1.md",
+      "estado-finanzas/20770000018/corridas/salida-treasury-scan.md",
+      "estado-finanzas/20770000018/tesoreria/2026-09/reporte-treasury-scan.md"
+    ],
+    "modificados": [
+      ".criterio/corridas/tesoreria/corridas.json",
+      "estado-finanzas/20770000018/corridas.json"
+    ],
+    "borrados": []
+  }
+}

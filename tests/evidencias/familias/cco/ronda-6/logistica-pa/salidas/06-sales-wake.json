@@ -1,0 +1,30 @@
+{
+  "n": 6,
+  "agente": "augusto",
+  "comando": "sales-wake",
+  "argumento": "",
+  "inicio": "2026-12-02T14:09:08",
+  "estado": "success",
+  "error": false,
+  "segundos": 70,
+  "turnos": 17,
+  "tokens": 945247,
+  "tokens_salida": 7855,
+  "costo_usd": 0.6950992,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-comercial/155745678-2-2019-operadora-logistica-de-colon-sintetica/corridas/2026-11-05-pipeline-check-2.md",
+      "estado-comercial/155745678-2-2019-operadora-logistica-de-colon-sintetica/corridas/2026-11-05-pipeline-scan-2.md",
+      "estado-comercial/155745678-2-2019-operadora-logistica-de-colon-sintetica/corridas/2026-11-05-sales-wake-1.md",
+      "estado-comercial/155745678-2-2019-operadora-logistica-de-colon-sintetica/corridas/salida-sales-wake.md"
+    ],
+    "modificados": [
+      "estado-comercial/155745678-2-2019-operadora-logistica-de-colon-sintetica/corridas.json",
+      "estado-comercial/155745678-2-2019-operadora-logistica-de-colon-sintetica/corridas/salida-pipeline-check.md",
+      "estado-comercial/155745678-2-2019-operadora-logistica-de-colon-sintetica/corridas/salida-pipeline-scan.md"
+    ],
+    "borrados": []
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "n": 17,
+  "agente": "aurea",
+  "comando": "treasury-setup",
+  "argumento": "finanzas/71452362-consultores-del-pacifico-guatemalteco-sinteticos",
+  "inicio": "2026-12-02T12:32:30",
+  "estado": "success",
+  "error": false,
+  "segundos": 60,
+  "turnos": 12,
+  "tokens": 643593,
+  "tokens_salida": 6244,
+  "costo_usd": 0.5644258,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/corridas/tesoreria/2026-12-02-treasury-setup-1.html",
+      ".criterio/corridas/tesoreria/2026-12-02-treasury-setup-1.md",
+      ".criterio/corridas/tesoreria/corridas.json",
+      ".criterio/en-curso/<sesion>.json",
+      ".criterio/terminos/aceptacion-criterio-treasury-1.8.0-2026-10-06.md",
+      ".criterio/terminos/aceptacion-criterio-treasury-1.8.0-2026-10-06.pdf",
+      ".criterio/terminos/aceptacion-criterio-treasury-1.8.0-2026-10-06.sha256",
+      ".criterio/tesoreria/71452362/config.json",
+      "estado-finanzas/71452362-consultores-del-pacifico-guatemalteco-sinteticos/corridas/2026-10-06-treasury-setup-1.md",
+      "estado-finanzas/71452362-consultores-del-pacifico-guatemalteco-sinteticos/corridas/salida-treasury-setup.md",
+      "estado-finanzas/71452362-consultores-del-pacifico-guatemalteco-sinteticos/tesoreria/2026-09/reporte-cash-position.md",
+      "estado-finanzas/71452362-consultores-del-pacifico-guatemalteco-sinteticos/tesoreria/2026-09/resultados.json"
+    ],
+    "modificados": [
+      ".criterio/terminos/aceptaciones.json",
+      "estado-finanzas/71452362-consultores-del-pacifico-guatemalteco-sinteticos/corridas.json"
+    ],
+    "borrados": []
+  }
+}

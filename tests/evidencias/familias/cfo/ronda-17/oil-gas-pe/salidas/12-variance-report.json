@@ -1,0 +1,26 @@
+{
+  "n": 12,
+  "agente": "tomas",
+  "comando": "variance-report",
+  "argumento": "",
+  "inicio": "2026-12-02T20:10:52",
+  "estado": "success",
+  "error": false,
+  "segundos": 26,
+  "turnos": 9,
+  "tokens": 415585,
+  "tokens_salida": 2970,
+  "costo_usd": 0.1671191,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-finanzas/20770000018/corridas/2026-10-06-variance-report-1.md",
+      "estado-finanzas/20770000018/corridas/salida-variance-report.md"
+    ],
+    "modificados": [
+      "estado-finanzas/20770000018/corridas.json"
+    ],
+    "borrados": []
+  }
+}

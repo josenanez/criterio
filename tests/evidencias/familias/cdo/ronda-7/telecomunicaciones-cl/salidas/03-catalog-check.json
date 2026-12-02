@@ -1,0 +1,26 @@
+{
+  "n": 3,
+  "agente": "custodia",
+  "comando": "catalog-check",
+  "argumento": "",
+  "inicio": "2026-12-02T18:40:18",
+  "estado": "success",
+  "error": false,
+  "segundos": 25,
+  "turnos": 8,
+  "tokens": 405408,
+  "tokens_salida": 2931,
+  "costo_usd": 0.15404260000000003,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-datos/76654321-7-telecomunicaciones-del-biobio-sinteticas/corridas/2026-11-25-catalog-check-1.md",
+      "estado-datos/76654321-7-telecomunicaciones-del-biobio-sinteticas/corridas/salida-catalog-check.md"
+    ],
+    "modificados": [
+      "estado-datos/76654321-7-telecomunicaciones-del-biobio-sinteticas/corridas.json"
+    ],
+    "borrados": []
+  }
+}

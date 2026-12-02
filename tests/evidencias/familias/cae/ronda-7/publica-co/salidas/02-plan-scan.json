@@ -1,0 +1,28 @@
+{
+  "n": 2,
+  "agente": "prudencia",
+  "comando": "plan-scan",
+  "argumento": "",
+  "inicio": "2026-12-02T11:52:00",
+  "estado": "success",
+  "error": false,
+  "segundos": 49,
+  "turnos": 14,
+  "tokens": 662470,
+  "tokens_salida": 5176,
+  "costo_usd": 0.4667064000000001,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-auditoria/899999432-instituto-departamental-de-fomento-sintetico/corridas/2026-11-24-plan-scan-1.md",
+      "estado-auditoria/899999432-instituto-departamental-de-fomento-sintetico/corridas/salida-plan-scan.md",
+      "estado-auditoria/899999432-instituto-departamental-de-fomento-sintetico/indice.json",
+      "estado-auditoria/899999432-instituto-departamental-de-fomento-sintetico/plan/2026-11/reporte-plan-scan.md"
+    ],
+    "modificados": [
+      "estado-auditoria/899999432-instituto-departamental-de-fomento-sintetico/corridas.json"
+    ],
+    "borrados": []
+  }
+}

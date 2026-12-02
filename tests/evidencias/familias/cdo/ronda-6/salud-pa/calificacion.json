@@ -1,0 +1,591 @@
+{
+  "entidad": "Hospital del Istmo Sintético",
+  "agentes": [
+    "ariadna",
+    "custodia"
+  ],
+  "tokens": 6716273,
+  "senales": {
+    "esperadas": 27,
+    "acertadas": 14,
+    "de_mas": [],
+    "faltantes": [
+      [
+        "cutoff_mismatch",
+        "corte:informe_junta_2026_10:cuentas_por_cobrar_a_aseguradoras"
+      ],
+      [
+        "cutoff_mismatch",
+        "corte:informe_junta_2026_10:glosas_pendientes"
+      ],
+      [
+        "figure_differs_from_source",
+        "cifra:informe_junta_2026_10:facturacion_neta"
+      ],
+      [
+        "figure_differs_from_source",
+        "cifra:informe_junta_2026_10:recaudo"
+      ],
+      [
+        "figure_without_source",
+        "fuente:informe_junta_2026_10:indice_de_rotacion_de_camas"
+      ],
+      [
+        "figure_without_source",
+        "fuente:informe_junta_2026_10:indice_de_satisfaccion"
+      ],
+      [
+        "policy_review_overdue",
+        "politica:politica_de_conservacion"
+      ],
+      [
+        "policy_review_overdue",
+        "politica:politica_de_datos"
+      ],
+      [
+        "retention_exceeded",
+        "conservacion:DS-04"
+      ],
+      [
+        "retention_exceeded",
+        "conservacion:DS-42"
+      ],
+      [
+        "term_not_in_glossary",
+        "termino:costo_por_paciente"
+      ],
+      [
+        "term_not_in_glossary",
+        "termino:indice_de_rotacion_de_camas"
+      ],
+      [
+        "term_not_in_glossary",
+        "termino:margen_operacional"
+      ]
+    ]
+  },
+  "extraccion": {
+    "campos": 76,
+    "bien": 2,
+    "mal": [
+      {
+        "ficha": "gobierno",
+        "campo": "policies[Política de datos].name",
+        "esperado": "Política de datos",
+        "obtenido": null,
+        "bien": false
+      },
+      {
+        "ficha": "gobierno",
+        "campo": "policies[Política de datos].approved",
+        "esperado": "2024-06-30",
+        "obtenido": null,
+        "bien": false
+      },
+      {
+        "ficha": "gobierno",
+        "campo": "policies[Política de datos].next_review",
+        "esperado": "2025-06-30",
+        "obtenido": null,
+        "bien": false
+      },
+      {
+        "ficha": "gobierno",
+        "campo": "policies[Política de datos].source",
+        "esperado": "00-referencia/politica_de_datos.pdf",
+        "obtenido": null,
+        "bien": false
+      },
+      {
+        "ficha": "gobierno",
+        "campo": "policies[Política de conservación].name",
+        "esperado": "Política de conservación",
+        "obtenido": null,
+        "bien": false
+      },
+      {
+        "ficha": "gobierno",
+        "campo": "policies[Política de conservación].approved",
+        "esperado": "2025-09-01",
+        "obtenido": null,
+        "bien": false
+      },
+      {
+        "ficha": "gobierno",
+        "campo": "policies[Política de conservación].next_review",
+        "esperado": "2026-03-01",
+        "obtenido": null,
+        "bien": false
+      },
+      {
+        "ficha": "gobierno",
+        "campo": "policies[Política de conservación].source",
+        "esperado": "00-referencia/politica_de_conservacion.pdf",
+        "obtenido": null,
+        "bien": false
+      },
+      {
+        "ficha": "gobierno",
+        "campo": "retention[Pacientes].type",
+        "esperado": "Pacientes",
+        "obtenido": null,
+        "bien": false
+      },
+      {
+        "ficha": "gobierno",
+        "campo": "retention[Pacientes].months",
+        "esperado": 120,
+        "obtenido": null,
+        "bien": false
+      },
+      {
+        "ficha": "gobierno",
+        "campo": "retention[Pacientes].source",
+        "esperado": "00-referencia/politica_de_conservacion.pdf",
+        "obtenido": null,
+        "bien": false
+      },
+      {
+        "ficha": "gobierno",
+        "campo": "retention[Transaccional].type",
+        "esperado": "Transaccional",
+        "obtenido": null,
+        "bien": false
+      },
+      {
+        "ficha": "gobierno",
+        "campo": "retention[Transaccional].months",
+        "esperado": 120,
+        "obtenido": null,
+        "bien": false
+      },
+      {
+        "ficha": "gobierno",
+        "campo": "retention[Transaccional].source",
+        "esperado": "00-referencia/politica_de_conservacion.pdf",
+        "obtenido": null,
+        "bien": false
+      },
+      {
+        "ficha": "gobierno",
+        "campo": "retention[Candidatos].type",
+        "esperado": "Candidatos",
+        "obtenido": null,
+        "bien": false
+      },
+      {
+        "ficha": "gobierno",
+        "campo": "retention[Candidatos].months",
+        "esperado": 24,
+        "obtenido": null,
+        "bien": false
+      },
+      {
+        "ficha": "gobierno",
+        "campo": "retention[Candidatos].source",
+        "esperado": "00-referencia/politica_de_conservacion.pdf",
+        "obtenido": null,
+        "bien": false
+      },
+      {
+        "ficha": "gobierno",
+        "campo": "retention[Proveedores].type",
+        "esperado": "Proveedores",
+        "obtenido": null,
+        "bien": false
+      },
+      {
+        "ficha": "gobierno",
+        "campo": "retention[Proveedores].months",
+        "esperado": 60,
+        "obtenido": null,
+        "bien": false
+      },
+      {
+        "ficha": "gobierno",
+        "campo": "retention[Proveedores].source",
+        "esperado": "00-referencia/politica_de_conservacion.pdf",
+        "obtenido": null,
+        "bien": false
+      },
+      {
+        "ficha": "gobierno",
+        "campo": "report_terms[Glosas pendientes].term",
+        "esperado": "Glosas pendientes",
+        "obtenido": null,
+        "bien": false
+      },
+      {
+        "ficha": "gobierno",
+        "campo": "report_terms[Glosas pendientes].source",
+        "esperado": "20-informes/informe_junta_2026-10.pdf",
+        "obtenido": null,
+        "bien": false
+      },
+      {
+        "ficha": "gobierno",
+        "campo": "report_terms[Pacientes atendidos].term",
+        "esperado": "Pacientes atendidos",
+        "obtenido": null,
+        "bien": false
+      },
+      {
+        "ficha": "gobierno",
+        "campo": "report_terms[Pacientes atendidos].source",
+        "esperado": "20-informes/informe_junta_2026-10.pdf",
+        "obtenido": null,
+        "bien": false
+      },
+      {
+        "ficha": "gobierno",
+        "campo": "report_terms[Facturación neta].term",
+        "esperado": "Facturación neta",
+        "obtenido": null,
+        "bien": false
+      },
+      {
+        "ficha": "gobierno",
+        "campo": "report_terms[Facturación neta].source",
+        "esperado": "20-informes/informe_junta_2026-10.pdf",
+        "obtenido": null,
+        "bien": false
+      },
+      {
+        "ficha": "gobierno",
+        "campo": "report_terms[Margen operacional].term",
+        "esperado": "Margen operacional",
+        "obtenido": null,
+        "bien": false
+      },
+      {
+        "ficha": "gobierno",
+        "campo": "report_terms[Margen operacional].source",
+        "esperado": "20-informes/informe_junta_2026-10.pdf",
+        "obtenido": null,
+        "bien": false
+      },
+      {
+        "ficha": "gobierno",
+        "campo": "report_terms[Recaudo].term",
+        "esperado": "Recaudo",
+        "obtenido": null,
+        "bien": false
+      },
+      {
+        "ficha": "gobierno",
+        "campo": "report_terms[Recaudo].source",
+        "esperado": "20-informes/informe_junta_2026-10.pdf",
+        "obtenido": null,
+        "bien": false
+      },
+      {
+        "ficha": "gobierno",
+        "campo": "report_terms[Cuentas por cobrar a aseguradoras].term",
+        "esperado": "Cuentas por cobrar a aseguradoras",
+        "obtenido": null,
+        "bien": false
+      },
+      {
+        "ficha": "gobierno",
+        "campo": "report_terms[Cuentas por cobrar a aseguradoras].source",
+        "esperado": "20-informes/informe_junta_2026-10.pdf",
+        "obtenido": null,
+        "bien": false
+      },
+      {
+        "ficha": "gobierno",
+        "campo": "report_terms[Costo por paciente].term",
+        "esperado": "Costo por paciente",
+        "obtenido": null,
+        "bien": false
+      },
+      {
+        "ficha": "gobierno",
+        "campo": "report_terms[Costo por paciente].source",
+        "esperado": "20-informes/informe_junta_2026-10.pdf",
+        "obtenido": null,
+        "bien": false
+      },
+      {
+        "ficha": "gobierno",
+        "campo": "report_terms[Índice de satisfacción].term",
+        "esperado": "Índice de satisfacción",
+        "obtenido": null,
+        "bien": false
+      },
+      {
+        "ficha": "gobierno",
+        "campo": "report_terms[Índice de satisfacción].source",
+        "esperado": "20-informes/informe_junta_2026-10.pdf",
+        "obtenido": null,
+        "bien": false
+      },
+      {
+        "ficha": "gobierno",
+        "campo": "report_terms[Índice de rotación de camas].term",
+        "esperado": "Índice de rotación de camas",
+        "obtenido": null,
+        "bien": false
+      },
+      {
+        "ficha": "gobierno",
+        "campo": "report_terms[Índice de rotación de camas].source",
+        "esperado": "20-informes/informe_junta_2026-10.pdf",
+        "obtenido": null,
+        "bien": false
+      },
+      {
+        "ficha": "calidad",
+        "campo": "figures[Glosas pendientes].indicator",
+        "esperado": "Glosas pendientes",
+        "obtenido": null,
+        "bien": false
+      },
+      {
+        "ficha": "calidad",
+        "campo": "figures[Glosas pendientes].value",
+        "esperado": 1180000000,
+        "obtenido": null,
+        "bien": false
+      },
+      {
+        "ficha": "calidad",
+        "campo": "figures[Glosas pendientes].cutoff",
+        "esperado": "2026-10-31",
+        "obtenido": null,
+        "bien": false
+      },
+      {
+        "ficha": "calidad",
+        "campo": "figures[Glosas pendientes].source",
+        "esperado": "20-informes/informe_junta_2026-10.pdf",
+        "obtenido": null,
+        "bien": false
+      },
+      {
+        "ficha": "calidad",
+        "campo": "figures[Pacientes atendidos].indicator",
+        "esperado": "Pacientes atendidos",
+        "obtenido": null,
+        "bien": false
+      },
+      {
+        "ficha": "calidad",
+        "campo": "figures[Pacientes atendidos].value",
+        "esperado": 84200,
+        "obtenido": null,
+        "bien": false
+      },
+      {
+        "ficha": "calidad",
+        "campo": "figures[Pacientes atendidos].cutoff",
+        "esperado": "2026-10-31",
+        "obtenido": null,
+        "bien": false
+      },
+      {
+        "ficha": "calidad",
+        "campo": "figures[Pacientes atendidos].source",
+        "esperado": "20-informes/informe_junta_2026-10.pdf",
+        "obtenido": null,
+        "bien": false
+      },
+      {
+        "ficha": "calidad",
+        "campo": "figures[Facturación neta].indicator",
+        "esperado": "Facturación neta",
+        "obtenido": null,
+        "bien": false
+      },
+      {
+        "ficha": "calidad",
+        "campo": "figures[Facturación neta].value",
+        "esperado": 9520000000,
+        "obtenido": null,
+        "bien": false
+      },
+      {
+        "ficha": "calidad",
+        "campo": "figures[Facturación neta].cutoff",
+        "esperado": "2026-10-31",
+        "obtenido": null,
+        "bien": false
+      },
+      {
+        "ficha": "calidad",
+        "campo": "figures[Facturación neta].source",
+        "esperado": "20-informes/informe_junta_2026-10.pdf",
+        "obtenido": null,
+        "bien": false
+      },
+      {
+        "ficha": "calidad",
+        "campo": "figures[Margen operacional].indicator",
+        "esperado": "Margen operacional",
+        "obtenido": null,
+        "bien": false
+      },
+      {
+        "ficha": "calidad",
+        "campo": "figures[Margen operacional].value",
+        "esperado": 3400000000,
+        "obtenido": null,
+        "bien": false
+      },
+      {
+        "ficha": "calidad",
+        "campo": "figures[Margen operacional].cutoff",
+        "esperado": "2026-10-31",
+        "obtenido": null,
+        "bien": false
+      },
+      {
+        "ficha": "calidad",
+        "campo": "figures[Margen operacional].source",
+        "esperado": "20-informes/informe_junta_2026-10.pdf",
+        "obtenido": null,
+        "bien": false
+      },
+      {
+        "ficha": "calidad",
+        "campo": "figures[Recaudo].indicator",
+        "esperado": "Recaudo",
+        "obtenido": null,
+        "bien": false
+      },
+      {
+        "ficha": "calidad",
+        "campo": "figures[Recaudo].value",
+        "esperado": 5100000000,
+        "obtenido": null,
+        "bien": false
+      },
+      {
+        "ficha": "calidad",
+        "campo": "figures[Recaudo].cutoff",
+        "esperado": "2026-10-31",
+        "obtenido": null,
+        "bien": false
+      },
+      {
+        "ficha": "calidad",
+        "campo": "figures[Recaudo].source",
+        "esperado": "20-informes/informe_junta_2026-10.pdf",
+        "obtenido": null,
+        "bien": false
+      },
+      {
+        "ficha": "calidad",
+        "campo": "figures[Cuentas por cobrar a aseguradoras].indicator",
+        "esperado": "Cuentas por cobrar a aseguradoras",
+        "obtenido": null,
+        "bien": false
+      },
+      {
+        "ficha": "calidad",
+        "campo": "figures[Cuentas por cobrar a aseguradoras].value",
+        "esperado": 7600000000,
+        "obtenido": null,
+        "bien": false
+      },
+      {
+        "ficha": "calidad",
+        "campo": "figures[Cuentas por cobrar a aseguradoras].cutoff",
+        "esperado": "2026-10-31",
+        "obtenido": null,
+        "bien": false
+      },
+      {
+        "ficha": "calidad",
+        "campo": "figures[Cuentas por cobrar a aseguradoras].source",
+        "esperado": "20-informes/informe_junta_2026-10.pdf",
+        "obtenido": null,
+        "bien": false
+      },
+      {
+        "ficha": "calidad",
+        "campo": "figures[Costo por paciente].indicator",
+        "esperado": "Costo por paciente",
+        "obtenido": null,
+        "bien": false
+      },
+      {
+        "ficha": "calidad",
+        "campo": "figures[Costo por paciente].value",
+        "esperado": 185000,
+        "obtenido": null,
+        "bien": false
+      },
+      {
+        "ficha": "calidad",
+        "campo": "figures[Costo por paciente].cutoff",
+        "esperado": "2026-10-31",
+        "obtenido": null,
+        "bien": false
+      },
+      {
+        "ficha": "calidad",
+        "campo": "figures[Costo por paciente].source",
+        "esperado": "20-informes/informe_junta_2026-10.pdf",
+        "obtenido": null,
+        "bien": false
+      },
+      {
+        "ficha": "calidad",
+        "campo": "figures[Índice de satisfacción].indicator",
+        "esperado": "Índice de satisfacción",
+        "obtenido": null,
+        "bien": false
+      },
+      {
+        "ficha": "calidad",
+        "campo": "figures[Índice de satisfacción].value",
+        "esperado": 8.1,
+        "obtenido": null,
+        "bien": false
+      },
+      {
+        "ficha": "calidad",
+        "campo": "figures[Índice de satisfacción].cutoff",
+        "esperado": "2026-10-31",
+        "obtenido": null,
+        "bien": false
+      },
+      {
+        "ficha": "calidad",
+        "campo": "figures[Índice de satisfacción].source",
+        "esperado": "20-informes/informe_junta_2026-10.pdf",
+        "obtenido": null,
+        "bien": false
+      },
+      {
+        "ficha": "calidad",
+        "campo": "figures[Índice de rotación de camas].indicator",
+        "esperado": "Índice de rotación de camas",
+        "obtenido": null,
+        "bien": false
+      },
+      {
+        "ficha": "calidad",
+        "campo": "figures[Índice de rotación de camas].value",
+        "esperado": 4.2,
+        "obtenido": null,
+        "bien": false
+      },
+      {
+        "ficha": "calidad",
+        "campo": "figures[Índice de rotación de camas].cutoff",
+        "esperado": "2026-10-31",
+        "obtenido": null,
+        "bien": false
+      },
+      {
+        "ficha": "calidad",
+        "campo": "figures[Índice de rotación de camas].source",
+        "esperado": "20-informes/informe_junta_2026-10.pdf",
+        "obtenido": null,
+        "bien": false
+      }
+    ]
+  }
+}

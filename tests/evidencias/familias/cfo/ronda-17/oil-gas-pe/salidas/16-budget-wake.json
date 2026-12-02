@@ -1,0 +1,37 @@
+{
+  "n": 16,
+  "agente": "tomas",
+  "comando": "budget-wake",
+  "argumento": "",
+  "inicio": "2026-12-02T20:12:49",
+  "estado": "success",
+  "error": false,
+  "segundos": 55,
+  "turnos": 15,
+  "tokens": 702887,
+  "tokens_salida": 5867,
+  "costo_usd": 0.5470886,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-finanzas/20770000018/corridas/2026-10-06-budget-scan-10.md",
+      "estado-finanzas/20770000018/corridas/2026-10-06-budget-scan-2.md",
+      "estado-finanzas/20770000018/corridas/2026-10-06-budget-scan-3.md",
+      "estado-finanzas/20770000018/corridas/2026-10-06-budget-scan-4.md",
+      "estado-finanzas/20770000018/corridas/2026-10-06-budget-scan-5.md",
+      "estado-finanzas/20770000018/corridas/2026-10-06-budget-scan-6.md",
+      "estado-finanzas/20770000018/corridas/2026-10-06-budget-scan-7.md",
+      "estado-finanzas/20770000018/corridas/2026-10-06-budget-scan-8.md",
+      "estado-finanzas/20770000018/corridas/2026-10-06-budget-scan-9.md",
+      "estado-finanzas/20770000018/corridas/2026-10-06-budget-wake-1.md",
+      "estado-finanzas/20770000018/corridas/2026-10-06-forecast-2.md",
+      "estado-finanzas/20770000018/corridas/2026-10-06-variance-report-2.md",
+      "estado-finanzas/20770000018/corridas/salida-budget-wake.md"
+    ],
+    "modificados": [
+      "estado-finanzas/20770000018/corridas.json"
+    ],
+    "borrados": []
+  }
+}

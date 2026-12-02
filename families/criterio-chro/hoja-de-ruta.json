@@ -243,6 +243,44 @@
   },
   {
    "incremento": 8,
+   "version": "1.5.0",
+   "estado": "liberada",
+   "industrias": [],
+   "paises": [
+    {
+     "codigo": "EC",
+     "nombre": {
+      "es": "Ecuador",
+      "en": "Ecuador"
+     }
+    },
+    {
+     "codigo": "CO",
+     "nombre": {
+      "es": "Colombia",
+      "en": "Colombia"
+     }
+    }
+   ],
+   "es": {
+    "titulo": "Más industrias: petróleo y gas, salud y servicios profesionales",
+    "entra": [
+     "Material de prueba de petróleo y gas en Ecuador, salud en Colombia y servicios profesionales en Colombia, con sus documentos, sus cifras y sus situaciones",
+     "Los perfiles de salud y de servicios contra CUOC, y el de petróleo y gas contra O*NET"
+    ],
+    "prueba": "Cándido y Norma en las 3 entidades: todas las señales esperadas en cada una (22, 29, 29), ninguna de más; los dos defectos del material, corregidos y verificados (CHRO-10 y CHRO-11)"
+   },
+   "en": {
+    "titulo": "More industries: oil and gas, healthcare and professional services",
+    "entra": [
+     "Test material for oil and gas in Ecuador, healthcare in Colombia and professional services in Colombia, with their documents, figures and situations",
+     "The health and services profiles against CUOC, and the oil and gas one against O*NET"
+    ],
+    "prueba": "Cándido and Norma on the 3 entities: every expected signal in each (22, 29, 29), none extra; the material's two defects, corrected and verified (CHRO-10 and CHRO-11)"
+   }
+  },
+  {
+   "incremento": 9,
    "version": null,
    "estado": "siguiente",
    "industrias": [],

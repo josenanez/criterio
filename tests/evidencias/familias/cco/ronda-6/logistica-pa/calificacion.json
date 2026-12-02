@@ -1,0 +1,19 @@
+{
+  "entidad": "Operadora Logística de Colón Sintética",
+  "agentes": [
+    "augusto",
+    "valeria"
+  ],
+  "tokens": 7326668,
+  "senales": {
+    "esperadas": 18,
+    "acertadas": 18,
+    "de_mas": [],
+    "faltantes": []
+  },
+  "extraccion": {
+    "campos": 133,
+    "bien": 133,
+    "mal": []
+  }
+}

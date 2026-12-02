@@ -1,0 +1,27 @@
+{
+  "n": 7,
+  "agente": "clara",
+  "comando": "einvoice-check",
+  "argumento": "",
+  "inicio": "2026-12-02T12:25:35",
+  "estado": "success",
+  "error": false,
+  "segundos": 28,
+  "turnos": 11,
+  "tokens": 462417,
+  "tokens_salida": 3544,
+  "costo_usd": 0.2149678,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-finanzas/71452362-consultores-del-pacifico-guatemalteco-sinteticos/cierre/2026-09/reporte-einvoice-check.md",
+      "estado-finanzas/71452362-consultores-del-pacifico-guatemalteco-sinteticos/corridas/2026-10-06-einvoice-check-1.md",
+      "estado-finanzas/71452362-consultores-del-pacifico-guatemalteco-sinteticos/corridas/salida-einvoice-check.md"
+    ],
+    "modificados": [
+      "estado-finanzas/71452362-consultores-del-pacifico-guatemalteco-sinteticos/corridas.json"
+    ],
+    "borrados": []
+  }
+}

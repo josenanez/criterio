@@ -1,0 +1,29 @@
+{
+  "n": 7,
+  "agente": "prudencia",
+  "comando": "plan-wake",
+  "argumento": "",
+  "inicio": "2026-12-02T11:54:26",
+  "estado": "success",
+  "error": false,
+  "segundos": 57,
+  "turnos": 13,
+  "tokens": 553747,
+  "tokens_salida": 6623,
+  "costo_usd": 0.4711714,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-auditoria/899999432-instituto-departamental-de-fomento-sintetico/corridas/2026-11-24-plan-scan-2.md",
+      "estado-auditoria/899999432-instituto-departamental-de-fomento-sintetico/corridas/2026-11-24-plan-wake-1.md",
+      "estado-auditoria/899999432-instituto-departamental-de-fomento-sintetico/corridas/salida-plan-wake.md"
+    ],
+    "modificados": [
+      ".criterio/rastro-errores.log",
+      "estado-auditoria/899999432-instituto-departamental-de-fomento-sintetico/corridas.json",
+      "estado-auditoria/899999432-instituto-departamental-de-fomento-sintetico/corridas/salida-plan-scan.md"
+    ],
+    "borrados": []
+  }
+}

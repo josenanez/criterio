@@ -1,0 +1,27 @@
+{
+  "n": 10,
+  "agente": "valeria",
+  "comando": "won-to-invoice",
+  "argumento": "",
+  "inicio": "2026-12-02T14:12:48",
+  "estado": "success",
+  "error": false,
+  "segundos": 24,
+  "turnos": 10,
+  "tokens": 416290,
+  "tokens_salida": 2155,
+  "costo_usd": 0.15637940000000003,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-comercial/155745678-2-2019-operadora-logistica-de-colon-sintetica/corridas/2026-11-05-won-to-invoice-1.md",
+      "estado-comercial/155745678-2-2019-operadora-logistica-de-colon-sintetica/corridas/salida-won-to-invoice.md",
+      "estado-comercial/155745678-2-2019-operadora-logistica-de-colon-sintetica/ingresos/2026-11/reporte-won-to-invoice.md"
+    ],
+    "modificados": [
+      "estado-comercial/155745678-2-2019-operadora-logistica-de-colon-sintetica/corridas.json"
+    ],
+    "borrados": []
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "n": 5,
+  "agente": "clara",
+  "comando": "account-reconcile",
+  "argumento": "",
+  "inicio": "2026-12-02T12:24:50",
+  "estado": "success",
+  "error": false,
+  "segundos": 21,
+  "turnos": 6,
+  "tokens": 301742,
+  "tokens_salida": 1763,
+  "costo_usd": 0.1294649,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/corridas/finanzas/2026-12-02-account-reconcile-1.html",
+      ".criterio/corridas/finanzas/2026-12-02-account-reconcile-1.md",
+      ".criterio/en-curso/<sesion>.json",
+      "estado-finanzas/71452362-consultores-del-pacifico-guatemalteco-sinteticos/cierre/2026-09/reporte-account-reconcile.md",
+      "estado-finanzas/71452362-consultores-del-pacifico-guatemalteco-sinteticos/corridas/2026-10-06-account-reconcile-1.md",
+      "estado-finanzas/71452362-consultores-del-pacifico-guatemalteco-sinteticos/corridas/salida-account-reconcile.md"
+    ],
+    "modificados": [
+      ".criterio/corridas/finanzas/corridas.json",
+      "estado-finanzas/71452362-consultores-del-pacifico-guatemalteco-sinteticos/corridas.json"
+    ],
+    "borrados": []
+  }
+}

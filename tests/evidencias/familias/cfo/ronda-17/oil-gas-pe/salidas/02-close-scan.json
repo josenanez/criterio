@@ -1,0 +1,30 @@
+{
+  "n": 2,
+  "agente": "clara",
+  "comando": "close-scan",
+  "argumento": "",
+  "inicio": "2026-12-02T20:04:49",
+  "estado": "success",
+  "error": false,
+  "segundos": 52,
+  "turnos": 16,
+  "tokens": 845757,
+  "tokens_salida": 5449,
+  "costo_usd": 0.5438997999999999,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-finanzas/20770000018/cache/2026-09/40-soportes/correo-estado-del-cierre.md.md",
+      "estado-finanzas/20770000018/cache/manifest.json",
+      "estado-finanzas/20770000018/cierre/2026-09/reporte-close-scan.md",
+      "estado-finanzas/20770000018/corridas/2026-10-06-close-scan-1.md",
+      "estado-finanzas/20770000018/corridas/salida-close-scan.md",
+      "estado-finanzas/20770000018/indice.json"
+    ],
+    "modificados": [
+      "estado-finanzas/20770000018/corridas.json"
+    ],
+    "borrados": []
+  }
+}

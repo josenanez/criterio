@@ -1,0 +1,35 @@
+{
+  "n": 7,
+  "agente": "ariadna",
+  "comando": "lineage-setup",
+  "argumento": "datos/900555377-petrolera-del-magdalena-medio-sintetica",
+  "inicio": "2026-12-02T19:33:49",
+  "estado": "success",
+  "error": false,
+  "segundos": 84,
+  "turnos": 17,
+  "tokens": 678774,
+  "tokens_salida": 10657,
+  "costo_usd": 0.6609996,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/calidad/900555377/config.json",
+      ".criterio/en-curso/<sesion>.json",
+      ".criterio/terminos/aceptacion-criterio-data-quality-1.4.0-2026-11-25.md",
+      ".criterio/terminos/aceptacion-criterio-data-quality-1.4.0-2026-11-25.pdf",
+      ".criterio/terminos/aceptacion-criterio-data-quality-1.4.0-2026-11-25.sha256",
+      "estado-datos/900555377-petrolera-del-magdalena-medio-sintetica/calidad/2026-11/ficha.json",
+      "estado-datos/900555377-petrolera-del-magdalena-medio-sintetica/calidad/2026-11/reporte-figure-check.md",
+      "estado-datos/900555377-petrolera-del-magdalena-medio-sintetica/calidad/2026-11/resultados.json",
+      "estado-datos/900555377-petrolera-del-magdalena-medio-sintetica/corridas/2026-11-25-lineage-setup-1.md",
+      "estado-datos/900555377-petrolera-del-magdalena-medio-sintetica/corridas/salida-lineage-setup.md"
+    ],
+    "modificados": [
+      ".criterio/rastro-errores.log",
+      ".criterio/terminos/aceptaciones.json",
+      "estado-datos/900555377-petrolera-del-magdalena-medio-sintetica/corridas.json"
+    ],
+    "borrados": []
+  }
+}

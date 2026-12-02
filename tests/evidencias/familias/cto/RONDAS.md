@@ -16,6 +16,12 @@ Cada fila es una entidad del material corrida por los agentes con `tests/ronda_f
 | ronda-4 | [retail-pe](ronda-4/retail-pe/) | retail · PE | domingo, fausto | 24 de 24 · 0 de más | 61 de 61 | 7.40 M |
 | ronda-4 | [tecnologia-ec](ronda-4/tecnologia-ec/) | tecnologia · EC | domingo, fausto | 24 de 24 · 0 de más | 61 de 61 | 6.70 M |
 | ronda-5 | [telecomunicaciones-mx](ronda-5/telecomunicaciones-mx/) | telecomunicaciones · MX | domingo, fausto | 24 de 24 · 0 de más | 61 de 61 | 7.00 M |
+| ronda-6 | [logistica-co](ronda-6/logistica-co/) | logistica · CO | domingo, fausto | 24 de 24 · 0 de más | 61 de 61 | 7.21 M |
+| ronda-6 | [publica-co](ronda-6/publica-co/) | publica · CO | domingo, fausto | 24 de 24 · 0 de más | 61 de 61 | 6.63 M |
+| ronda-6 | [servicios-pa](ronda-6/servicios-pa/) | servicios · PA | domingo, fausto | 24 de 24 · 0 de más | 61 de 61 | 6.84 M |
+| ronda-7 | [energia-co](ronda-7/energia-co/) | energia · CO | domingo, fausto | 24 de 24 · 0 de más | 61 de 61 | 6.40 M |
+| ronda-7 | [oil-gas-br](ronda-7/oil-gas-br/) | oil-gas · BR | domingo, fausto | 24 de 24 · 0 de más | 61 de 61 | 7.16 M |
+| ronda-7 | [oil-gas-mx](ronda-7/oil-gas-mx/) | oil-gas · MX | domingo, fausto | 24 de 24 · 0 de más | 61 de 61 | 7.14 M |
 
 ## Los defectos que encontraron
 

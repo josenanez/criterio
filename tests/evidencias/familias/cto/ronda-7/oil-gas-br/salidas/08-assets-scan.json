@@ -1,0 +1,28 @@
+{
+  "n": 8,
+  "agente": "domingo",
+  "comando": "assets-scan",
+  "argumento": "",
+  "inicio": "2026-12-02T20:00:13",
+  "estado": "success",
+  "error": false,
+  "segundos": 44,
+  "turnos": 15,
+  "tokens": 737368,
+  "tokens_salida": 5146,
+  "costo_usd": 0.47868159999999993,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-tecnologia/61234567000188-petroleira-do-espirito-santo-sintetica/activos/2026-10/reporte-assets-scan.md",
+      "estado-tecnologia/61234567000188-petroleira-do-espirito-santo-sintetica/corridas/2026-11-25-assets-scan-1.md",
+      "estado-tecnologia/61234567000188-petroleira-do-espirito-santo-sintetica/corridas/salida-assets-scan.md"
+    ],
+    "modificados": [
+      ".criterio/rastro-errores.log",
+      "estado-tecnologia/61234567000188-petroleira-do-espirito-santo-sintetica/corridas.json"
+    ],
+    "borrados": []
+  }
+}

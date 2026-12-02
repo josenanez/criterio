@@ -1,0 +1,26 @@
+{
+  "n": 10,
+  "agente": "justo",
+  "comando": "finding-check",
+  "argumento": "",
+  "inicio": "2026-12-02T11:57:27",
+  "estado": "success",
+  "error": false,
+  "segundos": 27,
+  "turnos": 9,
+  "tokens": 464006,
+  "tokens_salida": 3061,
+  "costo_usd": 0.1682327,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-auditoria/899999432-instituto-departamental-de-fomento-sintetico/corridas/2026-11-24-finding-check-1.md",
+      "estado-auditoria/899999432-instituto-departamental-de-fomento-sintetico/corridas/salida-finding-check.md"
+    ],
+    "modificados": [
+      "estado-auditoria/899999432-instituto-departamental-de-fomento-sintetico/corridas.json"
+    ],
+    "borrados": []
+  }
+}

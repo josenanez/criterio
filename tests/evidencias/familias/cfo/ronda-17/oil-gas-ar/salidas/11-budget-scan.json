@@ -1,0 +1,27 @@
+{
+  "n": 11,
+  "agente": "tomas",
+  "comando": "budget-scan",
+  "argumento": "",
+  "inicio": "2026-12-02T19:01:55",
+  "estado": "success",
+  "error": false,
+  "segundos": 43,
+  "turnos": 13,
+  "tokens": 661833,
+  "tokens_salida": 4324,
+  "costo_usd": 0.447229,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-finanzas/30717331598-operadora-de-vaca-muerta-sintetica/corridas/2026-10-06-budget-scan-1.md",
+      "estado-finanzas/30717331598-operadora-de-vaca-muerta-sintetica/corridas/salida-budget-scan.md",
+      "estado-finanzas/30717331598-operadora-de-vaca-muerta-sintetica/presupuesto/2026/reporte-budget-scan.md"
+    ],
+    "modificados": [
+      "estado-finanzas/30717331598-operadora-de-vaca-muerta-sintetica/corridas.json"
+    ],
+    "borrados": []
+  }
+}

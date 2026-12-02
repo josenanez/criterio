@@ -301,6 +301,37 @@
   },
   {
    "incremento": 9,
+   "version": "1.6.0",
+   "estado": "liberada",
+   "industrias": [],
+   "paises": [
+    {
+     "codigo": "CO",
+     "nombre": {
+      "es": "Colombia",
+      "en": "Colombia"
+     }
+    }
+   ],
+   "es": {
+    "titulo": "Más industrias: telecomunicaciones",
+    "entra": [
+     "Material de prueba de telecomunicaciones en Colombia, con sus documentos, sus cifras y sus situaciones",
+     "El vocabulario de un operador en las tablas, los documentos y los nombres de archivo"
+    ],
+    "prueba": "Lucía y Próspero: 22 de 22 señales, ninguna de más"
+   },
+   "en": {
+    "titulo": "More industries: telecommunications",
+    "entra": [
+     "Test material for telecommunications in Colombia, with their documents, figures and situations",
+     "An operator's vocabulary in tables, documents and file names"
+    ],
+    "prueba": "Lucía and Próspero: 22 of 22 signals, none extra"
+   }
+  },
+  {
+   "incremento": 10,
    "version": null,
    "estado": "siguiente",
    "industrias": [],

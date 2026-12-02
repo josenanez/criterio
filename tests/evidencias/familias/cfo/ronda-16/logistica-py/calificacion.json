@@ -1,0 +1,20 @@
+{
+  "entidad": "Transportes del Chaco Sintéticos",
+  "agentes": [
+    "aurea",
+    "clara",
+    "tomas"
+  ],
+  "tokens": 10372654,
+  "senales": {
+    "esperadas": 10,
+    "acertadas": 10,
+    "de_mas": [],
+    "faltantes": []
+  },
+  "extraccion": {
+    "campos": 9,
+    "bien": 9,
+    "mal": []
+  }
+}

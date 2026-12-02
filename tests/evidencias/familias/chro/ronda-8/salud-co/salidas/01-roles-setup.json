@@ -1,0 +1,42 @@
+{
+  "n": 1,
+  "agente": "norma",
+  "comando": "roles-setup",
+  "argumento": "talento/900888321-clinica-altos-del-valle-sintetica",
+  "inicio": "2026-12-02T11:18:15",
+  "estado": "success",
+  "error": false,
+  "segundos": 153,
+  "turnos": 28,
+  "tokens": 918460,
+  "tokens_salida": 20323,
+  "costo_usd": 1.2913371999999999,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      ".criterio/perfiles/900888321/config.json",
+      ".criterio/rastro-errores.log",
+      ".criterio/terminos/aceptacion-criterio-roles-1.4.0-2026-11-16.md",
+      ".criterio/terminos/aceptacion-criterio-roles-1.4.0-2026-11-16.pdf",
+      ".criterio/terminos/aceptacion-criterio-roles-1.4.0-2026-11-16.sha256",
+      ".criterio/terminos/aceptaciones.json",
+      "estado-talento/900888321-clinica-altos-del-valle-sintetica/cache/10-perfiles/PS-01_enfermero-jefe-de-hospitalizacion.docx.md",
+      "estado-talento/900888321-clinica-altos-del-valle-sintetica/cache/10-perfiles/PS-02_enfermero-de-urgencias.docx.md",
+      "estado-talento/900888321-clinica-altos-del-valle-sintetica/cache/10-perfiles/PS-03_auxiliar-de-enfermeria.docx.md",
+      "estado-talento/900888321-clinica-altos-del-valle-sintetica/cache/10-perfiles/PS-04_medico-general-de-consulta-externa.docx.md",
+      "estado-talento/900888321-clinica-altos-del-valle-sintetica/cache/10-perfiles/PS-05_camillero.docx.md",
+      "estado-talento/900888321-clinica-altos-del-valle-sintetica/cache/10-perfiles/PS-06_coordinador-de-citas.docx.md",
+      "estado-talento/900888321-clinica-altos-del-valle-sintetica/cache/10-perfiles/PS-07_director-medico.docx.md",
+      "estado-talento/900888321-clinica-altos-del-valle-sintetica/cache/manifest.json",
+      "estado-talento/900888321-clinica-altos-del-valle-sintetica/corridas.json",
+      "estado-talento/900888321-clinica-altos-del-valle-sintetica/corridas/2026-11-16-roles-setup-1.md",
+      "estado-talento/900888321-clinica-altos-del-valle-sintetica/corridas/salida-roles-setup.md",
+      "estado-talento/900888321-clinica-altos-del-valle-sintetica/perfiles/2026-11/ficha.json",
+      "estado-talento/900888321-clinica-altos-del-valle-sintetica/perfiles/2026-11/reporte-profile-check.md",
+      "estado-talento/900888321-clinica-altos-del-valle-sintetica/perfiles/2026-11/resultados.json"
+    ],
+    "modificados": [],
+    "borrados": []
+  }
+}

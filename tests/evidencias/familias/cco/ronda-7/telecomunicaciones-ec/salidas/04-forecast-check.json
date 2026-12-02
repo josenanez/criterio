@@ -1,0 +1,30 @@
+{
+  "n": 4,
+  "agente": "augusto",
+  "comando": "forecast-check",
+  "argumento": "",
+  "inicio": "2026-12-02T18:49:46",
+  "estado": "success",
+  "error": false,
+  "segundos": 23,
+  "turnos": 10,
+  "tokens": 412850,
+  "tokens_salida": 2458,
+  "costo_usd": 0.1564221,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/corridas/comercial/2026-12-02-forecast-check-1.html",
+      ".criterio/corridas/comercial/2026-12-02-forecast-check-1.md",
+      ".criterio/en-curso/<sesion>.json",
+      "estado-comercial/1790345688001-telecomunicaciones-empresariales-del-pichincha-sinteticas/comercial/2026-10/reporte-forecast-check.md",
+      "estado-comercial/1790345688001-telecomunicaciones-empresariales-del-pichincha-sinteticas/corridas/2026-11-05-forecast-check-1.md",
+      "estado-comercial/1790345688001-telecomunicaciones-empresariales-del-pichincha-sinteticas/corridas/salida-forecast-check.md"
+    ],
+    "modificados": [
+      ".criterio/corridas/comercial/corridas.json",
+      "estado-comercial/1790345688001-telecomunicaciones-empresariales-del-pichincha-sinteticas/corridas.json"
+    ],
+    "borrados": []
+  }
+}

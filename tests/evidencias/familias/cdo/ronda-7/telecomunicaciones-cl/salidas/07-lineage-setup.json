@@ -1,0 +1,35 @@
+{
+  "n": 7,
+  "agente": "ariadna",
+  "comando": "lineage-setup",
+  "argumento": "datos/76654321-7-telecomunicaciones-del-biobio-sinteticas",
+  "inicio": "2026-12-02T18:42:21",
+  "estado": "success",
+  "error": false,
+  "segundos": 88,
+  "turnos": 17,
+  "tokens": 719360,
+  "tokens_salida": 10643,
+  "costo_usd": 0.6551116,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/calidad/76654321-7/config.json",
+      ".criterio/en-curso/<sesion>.json",
+      ".criterio/terminos/aceptacion-criterio-data-quality-1.4.0-2026-11-25.md",
+      ".criterio/terminos/aceptacion-criterio-data-quality-1.4.0-2026-11-25.pdf",
+      ".criterio/terminos/aceptacion-criterio-data-quality-1.4.0-2026-11-25.sha256",
+      "estado-datos/76654321-7-telecomunicaciones-del-biobio-sinteticas/calidad/2026-11/ficha.json",
+      "estado-datos/76654321-7-telecomunicaciones-del-biobio-sinteticas/calidad/2026-11/reporte-figure-check.md",
+      "estado-datos/76654321-7-telecomunicaciones-del-biobio-sinteticas/calidad/2026-11/resultados.json",
+      "estado-datos/76654321-7-telecomunicaciones-del-biobio-sinteticas/corridas/2026-11-25-lineage-setup-1.md",
+      "estado-datos/76654321-7-telecomunicaciones-del-biobio-sinteticas/corridas/salida-lineage-setup.md"
+    ],
+    "modificados": [
+      ".criterio/rastro-errores.log",
+      ".criterio/terminos/aceptaciones.json",
+      "estado-datos/76654321-7-telecomunicaciones-del-biobio-sinteticas/corridas.json"
+    ],
+    "borrados": []
+  }
+}

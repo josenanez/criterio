@@ -29,6 +29,8 @@ Cada fila es una entidad del material corrida por los agentes con `tests/ronda_f
 | ronda-3 | [manufactura-mx-eficiencia](ronda-3/manufactura-mx-eficiencia/) | manufactura · MX | augusto, valeria | 20 de 20 · 0 de más | 5 de 5 | 6.97 M |
 | ronda-4 | [retail-pa](ronda-4/retail-pa/) | retail · PA | augusto, valeria | 18 de 18 · 0 de más | 138 de 138 | 6.42 M |
 | ronda-5 | [tecnologia-br](ronda-5/tecnologia-br/) | tecnologia · BR | augusto, valeria | 23 de 23 · 0 de más | 123 de 123 | 6.25 M |
+| ronda-6 | [logistica-pa](ronda-6/logistica-pa/) | logistica · PA | augusto, valeria | 18 de 18 · 0 de más | 133 de 133 | 7.33 M |
+| ronda-7 | [telecomunicaciones-ec](ronda-7/telecomunicaciones-ec/) | telecomunicaciones · EC | augusto, valeria | 18 de 18 · 0 de más | 133 de 133 | 7.01 M |
 
 ## Los defectos que encontraron
 

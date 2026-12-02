@@ -1,0 +1,42 @@
+{
+  "n": 1,
+  "agente": "fausto",
+  "comando": "changes-setup",
+  "argumento": "tecnologia/901444777-transportes-y-bodegas-del-magdalena-sinteticos",
+  "inicio": "2026-12-02T13:56:59",
+  "estado": "success",
+  "error": false,
+  "segundos": 91,
+  "turnos": 21,
+  "tokens": 864351,
+  "tokens_salida": 11785,
+  "costo_usd": 0.7791671999999998,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/cambios/901444777/config.json",
+      ".criterio/en-curso/<sesion>.json",
+      ".criterio/rastro-errores.log",
+      ".criterio/terminos/aceptacion-criterio-changes-0.7.0-2026-11-25.md",
+      ".criterio/terminos/aceptacion-criterio-changes-0.7.0-2026-11-25.pdf",
+      ".criterio/terminos/aceptacion-criterio-changes-0.7.0-2026-11-25.sha256",
+      ".criterio/terminos/aceptaciones.json",
+      "estado-tecnologia/901444777-transportes-y-bodegas-del-magdalena-sinteticos/cache/10-cambios/acta_comite_de_cambios_2026-10-01.pdf.md",
+      "estado-tecnologia/901444777-transportes-y-bodegas-del-magdalena-sinteticos/cache/10-cambios/acta_comite_de_cambios_2026-10-08.pdf.md",
+      "estado-tecnologia/901444777-transportes-y-bodegas-del-magdalena-sinteticos/cache/10-cambios/acta_comite_de_cambios_2026-10-15.pdf.md",
+      "estado-tecnologia/901444777-transportes-y-bodegas-del-magdalena-sinteticos/cache/10-cambios/acta_comite_de_cambios_2026-10-22.pdf.md",
+      "estado-tecnologia/901444777-transportes-y-bodegas-del-magdalena-sinteticos/cache/10-cambios/cambios_2026-10.xlsx.md",
+      "estado-tecnologia/901444777-transportes-y-bodegas-del-magdalena-sinteticos/cache/10-cambios/despliegues_2026-10.xlsx.md",
+      "estado-tecnologia/901444777-transportes-y-bodegas-del-magdalena-sinteticos/cache/manifest.json",
+      "estado-tecnologia/901444777-transportes-y-bodegas-del-magdalena-sinteticos/cambios/2026-10/ficha.json",
+      "estado-tecnologia/901444777-transportes-y-bodegas-del-magdalena-sinteticos/cambios/2026-10/reporte-change-check.md",
+      "estado-tecnologia/901444777-transportes-y-bodegas-del-magdalena-sinteticos/cambios/2026-10/resultados.json",
+      "estado-tecnologia/901444777-transportes-y-bodegas-del-magdalena-sinteticos/corridas.json",
+      "estado-tecnologia/901444777-transportes-y-bodegas-del-magdalena-sinteticos/corridas/2026-11-25-changes-setup-1.md",
+      "estado-tecnologia/901444777-transportes-y-bodegas-del-magdalena-sinteticos/corridas/salida-changes-setup.md",
+      "tecnologia/901444777-transportes-y-bodegas-del-magdalena-sinteticos/_CRITERIO_TECNOLOGIA.txt"
+    ],
+    "modificados": [],
+    "borrados": []
+  }
+}

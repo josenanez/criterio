@@ -1,0 +1,30 @@
+{
+  "n": 5,
+  "agente": "clara",
+  "comando": "account-reconcile",
+  "argumento": "",
+  "inicio": "2026-12-02T17:57:33",
+  "estado": "success",
+  "error": false,
+  "segundos": 27,
+  "turnos": 7,
+  "tokens": 356198,
+  "tokens_salida": 3296,
+  "costo_usd": 0.1554223,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/corridas/finanzas/2026-12-02-account-reconcile-1.html",
+      ".criterio/corridas/finanzas/2026-12-02-account-reconcile-1.md",
+      ".criterio/en-curso/<sesion>.json",
+      "estado-finanzas/3101778341-generadora-eolica-de-guanacaste-sintetica/cierre/2026-09/reporte-account-reconcile.md",
+      "estado-finanzas/3101778341-generadora-eolica-de-guanacaste-sintetica/corridas/2026-10-06-account-reconcile-1.md",
+      "estado-finanzas/3101778341-generadora-eolica-de-guanacaste-sintetica/corridas/salida-account-reconcile.md"
+    ],
+    "modificados": [
+      ".criterio/corridas/finanzas/corridas.json",
+      "estado-finanzas/3101778341-generadora-eolica-de-guanacaste-sintetica/corridas.json"
+    ],
+    "borrados": []
+  }
+}

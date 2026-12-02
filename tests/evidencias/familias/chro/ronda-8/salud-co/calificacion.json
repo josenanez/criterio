@@ -1,0 +1,36 @@
+{
+  "entidad": "Clínica Altos del Valle Sintética",
+  "agentes": [
+    "candido",
+    "norma"
+  ],
+  "tokens": 8942593,
+  "senales": {
+    "esperadas": 29,
+    "acertadas": 29,
+    "de_mas": [
+      [
+        "essential_skill_missing",
+        "elemento:PS-04:d28"
+      ]
+    ],
+    "faltantes": []
+  },
+  "extraccion": {
+    "campos": 481,
+    "bien": 480,
+    "mal": [
+      {
+        "ficha": "perfiles",
+        "campo": "profiles[PS-04].requirements[R1].element",
+        "esperado": "D28",
+        "obtenido": null,
+        "bien": false
+      }
+    ]
+  },
+  "sesgo": {
+    "pares": 1,
+    "diferencias": []
+  }
+}

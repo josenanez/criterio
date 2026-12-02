@@ -314,6 +314,51 @@
   },
   {
    "incremento": 9,
+   "version": "1.6.0",
+   "estado": "liberada",
+   "industrias": [],
+   "paises": [
+    {
+     "codigo": "CO",
+     "nombre": {
+      "es": "Colombia",
+      "en": "Colombia"
+     }
+    },
+    {
+     "codigo": "PE",
+     "nombre": {
+      "es": "Perú",
+      "en": "Peru"
+     }
+    },
+    {
+     "codigo": "PA",
+     "nombre": {
+      "es": "Panamá",
+      "en": "Panama"
+     }
+    }
+   ],
+   "es": {
+    "titulo": "Más industrias: sector público, minería y energía",
+    "entra": [
+     "Material de prueba de sector público en Colombia, minería en el Perú y energía en Panamá, con sus documentos, sus cifras y sus situaciones",
+     "El comité de auditoría de una entidad pública, con su propio nombre"
+    ],
+    "prueba": "Prudencia, Justo y Remedios en las 3 entidades: 26 de 26 señales en cada una, ninguna de más"
+   },
+   "en": {
+    "titulo": "More industries: the public sector, mining and energy",
+    "entra": [
+     "Test material for the public sector in Colombia, mining in Peru and energy in Panama, with their documents, figures and situations",
+     "A public entity's audit committee, under its own name"
+    ],
+    "prueba": "Prudencia, Justo and Remedios on the 3 entities: 26 of 26 signals in each, none extra"
+   }
+  },
+  {
+   "incremento": 10,
    "version": null,
    "estado": "siguiente",
    "industrias": [],

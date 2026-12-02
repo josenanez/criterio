@@ -1,4 +1,396 @@
 {
   "nota": "Los defectos que encontraron las rondas con los agentes de la familia CDO, con su origen y el commit que los corrige. Un defecto se da por verificado solo cuando una corrida posterior a la corrección da lo esperado. tests/ronda_familia.py resumen los lleva a RONDAS.md y el portal los publica. Cada defecto lista en «fallas» los datos calificados como mal que explica: ronda, carpeta y ficha · campo.",
-  "defectos": []
+  "defectos": [
+    {
+      "id": "CDO-1",
+      "ronda": 6,
+      "carpeta": "salud-pa",
+      "agentes": [
+        "custodia"
+      ],
+      "origen": "clave",
+      "commit": "9eb8bbb1",
+      "estado": "verificado",
+      "es": {
+        "que": "El material de la clínica trae el informe de junta de octubre y los resultados de calidad de noviembre. Al configurar, Custodia pregunta el periodo; la clave no traía la respuesta, y Custodia tomó octubre: procesó otro corte y dejó vacías las políticas, la conservación, los términos y las cifras del informe.",
+        "correccion": "La clave lleva el periodo que la persona da al configurar (2026-11), igual para todas las entidades de la CDO. La ronda se repitió: 27 de 27 señales y 76 de 76 campos."
+      },
+      "en": {
+        "que": "The clinic's material carries the October board report and the November quality results. At setup Custodia asks for the period; the key carried no answer, and Custodia took October: it processed another cut-off and left the policies, retention, terms and the report's figures empty.",
+        "correccion": "The key carries the period the person gives at setup (2026-11), the same for every CDO entity. The round was repeated: 27 of 27 signals and 76 of 76 fields."
+      },
+      "fallas": [
+        [
+          6,
+          "salud-pa",
+          "gobierno · policies[Política de datos].name"
+        ],
+        [
+          6,
+          "salud-pa",
+          "gobierno · policies[Política de datos].approved"
+        ],
+        [
+          6,
+          "salud-pa",
+          "gobierno · policies[Política de datos].next_review"
+        ],
+        [
+          6,
+          "salud-pa",
+          "gobierno · policies[Política de datos].source"
+        ],
+        [
+          6,
+          "salud-pa",
+          "gobierno · policies[Política de conservación].name"
+        ],
+        [
+          6,
+          "salud-pa",
+          "gobierno · policies[Política de conservación].approved"
+        ],
+        [
+          6,
+          "salud-pa",
+          "gobierno · policies[Política de conservación].next_review"
+        ],
+        [
+          6,
+          "salud-pa",
+          "gobierno · policies[Política de conservación].source"
+        ],
+        [
+          6,
+          "salud-pa",
+          "gobierno · retention[Pacientes].type"
+        ],
+        [
+          6,
+          "salud-pa",
+          "gobierno · retention[Pacientes].months"
+        ],
+        [
+          6,
+          "salud-pa",
+          "gobierno · retention[Pacientes].source"
+        ],
+        [
+          6,
+          "salud-pa",
+          "gobierno · retention[Transaccional].type"
+        ],
+        [
+          6,
+          "salud-pa",
+          "gobierno · retention[Transaccional].months"
+        ],
+        [
+          6,
+          "salud-pa",
+          "gobierno · retention[Transaccional].source"
+        ],
+        [
+          6,
+          "salud-pa",
+          "gobierno · retention[Candidatos].type"
+        ],
+        [
+          6,
+          "salud-pa",
+          "gobierno · retention[Candidatos].months"
+        ],
+        [
+          6,
+          "salud-pa",
+          "gobierno · retention[Candidatos].source"
+        ],
+        [
+          6,
+          "salud-pa",
+          "gobierno · retention[Proveedores].type"
+        ],
+        [
+          6,
+          "salud-pa",
+          "gobierno · retention[Proveedores].months"
+        ],
+        [
+          6,
+          "salud-pa",
+          "gobierno · retention[Proveedores].source"
+        ],
+        [
+          6,
+          "salud-pa",
+          "gobierno · report_terms[Glosas pendientes].term"
+        ],
+        [
+          6,
+          "salud-pa",
+          "gobierno · report_terms[Glosas pendientes].source"
+        ],
+        [
+          6,
+          "salud-pa",
+          "gobierno · report_terms[Pacientes atendidos].term"
+        ],
+        [
+          6,
+          "salud-pa",
+          "gobierno · report_terms[Pacientes atendidos].source"
+        ],
+        [
+          6,
+          "salud-pa",
+          "gobierno · report_terms[Facturación neta].term"
+        ],
+        [
+          6,
+          "salud-pa",
+          "gobierno · report_terms[Facturación neta].source"
+        ],
+        [
+          6,
+          "salud-pa",
+          "gobierno · report_terms[Margen operacional].term"
+        ],
+        [
+          6,
+          "salud-pa",
+          "gobierno · report_terms[Margen operacional].source"
+        ],
+        [
+          6,
+          "salud-pa",
+          "gobierno · report_terms[Recaudo].term"
+        ],
+        [
+          6,
+          "salud-pa",
+          "gobierno · report_terms[Recaudo].source"
+        ],
+        [
+          6,
+          "salud-pa",
+          "gobierno · report_terms[Cuentas por cobrar a aseguradoras].term"
+        ],
+        [
+          6,
+          "salud-pa",
+          "gobierno · report_terms[Cuentas por cobrar a aseguradoras].source"
+        ],
+        [
+          6,
+          "salud-pa",
+          "gobierno · report_terms[Costo por paciente].term"
+        ],
+        [
+          6,
+          "salud-pa",
+          "gobierno · report_terms[Costo por paciente].source"
+        ],
+        [
+          6,
+          "salud-pa",
+          "gobierno · report_terms[Índice de satisfacción].term"
+        ],
+        [
+          6,
+          "salud-pa",
+          "gobierno · report_terms[Índice de satisfacción].source"
+        ],
+        [
+          6,
+          "salud-pa",
+          "gobierno · report_terms[Índice de rotación de camas].term"
+        ],
+        [
+          6,
+          "salud-pa",
+          "gobierno · report_terms[Índice de rotación de camas].source"
+        ],
+        [
+          6,
+          "salud-pa",
+          "calidad · figures[Glosas pendientes].indicator"
+        ],
+        [
+          6,
+          "salud-pa",
+          "calidad · figures[Glosas pendientes].value"
+        ],
+        [
+          6,
+          "salud-pa",
+          "calidad · figures[Glosas pendientes].cutoff"
+        ],
+        [
+          6,
+          "salud-pa",
+          "calidad · figures[Glosas pendientes].source"
+        ],
+        [
+          6,
+          "salud-pa",
+          "calidad · figures[Pacientes atendidos].indicator"
+        ],
+        [
+          6,
+          "salud-pa",
+          "calidad · figures[Pacientes atendidos].value"
+        ],
+        [
+          6,
+          "salud-pa",
+          "calidad · figures[Pacientes atendidos].cutoff"
+        ],
+        [
+          6,
+          "salud-pa",
+          "calidad · figures[Pacientes atendidos].source"
+        ],
+        [
+          6,
+          "salud-pa",
+          "calidad · figures[Facturación neta].indicator"
+        ],
+        [
+          6,
+          "salud-pa",
+          "calidad · figures[Facturación neta].value"
+        ],
+        [
+          6,
+          "salud-pa",
+          "calidad · figures[Facturación neta].cutoff"
+        ],
+        [
+          6,
+          "salud-pa",
+          "calidad · figures[Facturación neta].source"
+        ],
+        [
+          6,
+          "salud-pa",
+          "calidad · figures[Margen operacional].indicator"
+        ],
+        [
+          6,
+          "salud-pa",
+          "calidad · figures[Margen operacional].value"
+        ],
+        [
+          6,
+          "salud-pa",
+          "calidad · figures[Margen operacional].cutoff"
+        ],
+        [
+          6,
+          "salud-pa",
+          "calidad · figures[Margen operacional].source"
+        ],
+        [
+          6,
+          "salud-pa",
+          "calidad · figures[Recaudo].indicator"
+        ],
+        [
+          6,
+          "salud-pa",
+          "calidad · figures[Recaudo].value"
+        ],
+        [
+          6,
+          "salud-pa",
+          "calidad · figures[Recaudo].cutoff"
+        ],
+        [
+          6,
+          "salud-pa",
+          "calidad · figures[Recaudo].source"
+        ],
+        [
+          6,
+          "salud-pa",
+          "calidad · figures[Cuentas por cobrar a aseguradoras].indicator"
+        ],
+        [
+          6,
+          "salud-pa",
+          "calidad · figures[Cuentas por cobrar a aseguradoras].value"
+        ],
+        [
+          6,
+          "salud-pa",
+          "calidad · figures[Cuentas por cobrar a aseguradoras].cutoff"
+        ],
+        [
+          6,
+          "salud-pa",
+          "calidad · figures[Cuentas por cobrar a aseguradoras].source"
+        ],
+        [
+          6,
+          "salud-pa",
+          "calidad · figures[Costo por paciente].indicator"
+        ],
+        [
+          6,
+          "salud-pa",
+          "calidad · figures[Costo por paciente].value"
+        ],
+        [
+          6,
+          "salud-pa",
+          "calidad · figures[Costo por paciente].cutoff"
+        ],
+        [
+          6,
+          "salud-pa",
+          "calidad · figures[Costo por paciente].source"
+        ],
+        [
+          6,
+          "salud-pa",
+          "calidad · figures[Índice de satisfacción].indicator"
+        ],
+        [
+          6,
+          "salud-pa",
+          "calidad · figures[Índice de satisfacción].value"
+        ],
+        [
+          6,
+          "salud-pa",
+          "calidad · figures[Índice de satisfacción].cutoff"
+        ],
+        [
+          6,
+          "salud-pa",
+          "calidad · figures[Índice de satisfacción].source"
+        ],
+        [
+          6,
+          "salud-pa",
+          "calidad · figures[Índice de rotación de camas].indicator"
+        ],
+        [
+          6,
+          "salud-pa",
+          "calidad · figures[Índice de rotación de camas].value"
+        ],
+        [
+          6,
+          "salud-pa",
+          "calidad · figures[Índice de rotación de camas].cutoff"
+        ],
+        [
+          6,
+          "salud-pa",
+          "calidad · figures[Índice de rotación de camas].source"
+        ]
+      ]
+    }
+  ]
 }

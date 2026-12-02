@@ -1,0 +1,29 @@
+{
+  "n": 15,
+  "agente": "candido",
+  "comando": "talent-wake",
+  "argumento": "",
+  "inicio": "2026-12-02T19:20:16",
+  "estado": "success",
+  "error": false,
+  "segundos": 48,
+  "turnos": 15,
+  "tokens": 575365,
+  "tokens_salida": 5669,
+  "costo_usd": 0.48119120000000004,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-talento/1792876543001-operadora-petrolera-del-oriente-sintetica/corridas/2026-11-16-talent-scan-2.md",
+      "estado-talento/1792876543001-operadora-petrolera-del-oriente-sintetica/corridas/2026-11-16-talent-wake-1.md",
+      "estado-talento/1792876543001-operadora-petrolera-del-oriente-sintetica/corridas/salida-talent-wake.md"
+    ],
+    "modificados": [
+      ".criterio/rastro-errores.log",
+      "estado-talento/1792876543001-operadora-petrolera-del-oriente-sintetica/corridas.json",
+      "estado-talento/1792876543001-operadora-petrolera-del-oriente-sintetica/corridas/salida-talent-scan.md"
+    ],
+    "borrados": []
+  }
+}
