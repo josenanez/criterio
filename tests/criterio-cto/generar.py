@@ -83,6 +83,9 @@ ENTIDADES = [
      "moneda": "USD", "siembra": set(TODAS), "veces": 2, "escala": 500},
     {"carpeta": "logistica-co", "industria": "logistica", "pais": "CO", "id": "901444777", "nombre": "Transportes y Bodegas del Magdalena Sintéticos",
      "moneda": "COP", "siembra": set(TODAS), "veces": 2, "escala": 1_000_000},
+    # El petróleo y el gas: México, una operadora de campos en tierra.
+    {"carpeta": "oil-gas-mx", "industria": "oil-gas", "pais": "MX", "id": "OCT160421AB5", "nombre": "Operadora de Campos del Tabasco Sintética",
+     "moneda": "MXN", "siembra": set(TODAS), "veces": 2, "escala": 5_000},
     # Fase 2: Colombia con la energía.
     {"carpeta": "energia-co", "industria": "energia", "pais": "CO", "id": "900555698", "nombre": "Comercializadora de Energía del Caribe Sintética",
      "moneda": "COP", "siembra": set(TODAS), "veces": 2, "escala": 1_000_000},
@@ -225,7 +228,8 @@ def construir(e: dict) -> dict:
          docs / "00-politica" / "politica_de_cambios_y_niveles_de_servicio.pdf")
     cat = [["Servicio", "Nombre", "Disponibilidad acordada", "Dueño"],
            ["S-01", {"banca": "Banca en línea", "telecomunicaciones": "Portal de autogestión", "publica": "Trámites en línea",
-                     "servicios": "Portal de clientes", "logistica": "Rastreo de envíos", "energia": "Oficina virtual de usuarios"}.get(e["industria"], "Tienda en línea"), 99.9,
+                     "servicios": "Portal de clientes", "logistica": "Rastreo de envíos", "energia": "Oficina virtual de usuarios",
+                     "oil-gas": "Monitoreo de la producción"}.get(e["industria"], "Tienda en línea"), 99.9,
             "Canales digitales"],
            ["S-02", "Pagos", 99.5, "Operaciones"], ["S-03", "Correo", 99.0, "Infraestructura"]]
     cat += [[SERVICIOS[i][0], SERVICIOS[i][1], SERVICIOS[i][2], "Canales digitales"] for i in veces("nivel")]

@@ -168,6 +168,11 @@ ENTIDADES = [
      "escala": 12_000_000, "semilla": 163,
      "siembra": ["factura_sin_registro", "consignacion_en_transito", "comision_sin_registrar", "cierre_declarado", "requerimiento_en_carta",
                  "gasto_sin_linea", "proyeccion_sobre_lo_aprobado", "timbrado_no_vigente"]},
+    # El petróleo y el gas: Argentina, una operadora de la cuenca neuquina.
+    {"carpeta": "oil-gas-ar", "industria": "oil-gas", "pais": "AR", "id": F.cuit(30, 71733158), "nombre": "Operadora de Vaca Muerta Sintética", "moneda": "ARS",
+     "escala": 3_500_000, "semilla": 173,
+     "siembra": ["balance_descuadrado", "comision_sin_registrar", "registro_sin_factura", "requerimiento_vencido", "tarea_sin_soporte",
+                 "desviacion", "comprometido_al_limite", "version_distinta"]},
     # Fase 2: Costa Rica con la energía.
     {"carpeta": "energia-cr", "industria": "energia", "pais": "CR", "id": F.cedula_cr(778341), "nombre": "Generadora Eólica de Guanacaste Sintética", "moneda": "CRC",
      "escala": 900_000, "semilla": 167,
@@ -490,6 +495,7 @@ TESORERIA = {
     "construccion-ar": ["covenant_riesgo", "caja_desviada", "pago_sin_aprobacion"],
     "logistica-py": ["exposicion", "caja_bajo_minimo", "firmante_sin_facultad"],
     "energia-cr": ["covenant_riesgo", "vencimiento_cercano", "pago_sin_aprobacion"],
+    "oil-gas-ar": ["exposicion", "covenant_riesgo", "caja_desviada"],
     "mineria-gt": ["covenant_riesgo", "caja_bajo_minimo", "firmante_sin_facultad"],
     "banca-cr": ["exposicion", "firmante_sin_facultad", "covenant_riesgo"],
     "retail-cr": ["caja_bajo_minimo", "pago_sin_aprobacion", "vencimiento_cercano"],

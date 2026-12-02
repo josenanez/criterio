@@ -161,6 +161,14 @@ ONET = {
     "15-1212.00": dict(n="Information Security Analysts (synthetic)", zona=4, d=[("2.A.2.a", "Critical Thinking", 4.0)], c=[("2.C.3.a", "Computers and Electronics", 4.3)],
                        f=["Monitor networks for security breaches"], af=["15-1252.00"]),
     # La manufactura (grupo F): los operarios de ensamble, su supervisor y el movimiento de materiales en la planta.
+    # El petróleo y el gas: los operadores de pozo y su supervisor de campo (balanza de industrias).
+    "47-5071.00": dict(n="Roustabouts, Oil and Gas (synthetic)", zona=2, d=[("2.B.3.g", "Operations Monitoring", 3.7), ("2.B.3.j", "Equipment Maintenance", 3.6),
+                                                                            ("2.A.1.d", "Speaking", 3.0)],
+                       c=[("2.C.3.d", "Mechanical", 3.9), ("2.C.8.a", "Public Safety and Security", 3.2)], f=["Assemble and repair oil field equipment"],
+                       af=["47-1011.00"]),
+    "47-1011.00": dict(n="First-Line Supervisors of Construction and Extraction Workers (synthetic)", zona=3,
+                       d=[("2.B.1.a", "Social Perceptiveness", 3.8), ("2.B.1.b", "Coordination", 3.9)], c=[("2.C.8.a", "Public Safety and Security", 3.7)],
+                       f=["Direct and coordinate the activities of extraction workers"], af=["47-5071.00"]),
     "51-2092.00": dict(n="Team Assemblers (synthetic)", zona=2, d=[("2.B.3.g", "Operations Monitoring", 3.8), ("2.B.3.m", "Quality Control Analysis", 3.6),
                                                                    ("2.A.1.d", "Speaking", 3.0)],
                        c=[("2.C.2.a", "Production and Processing", 4.0), ("2.C.3.d", "Mechanical", 3.1)], f=["Assemble products following work orders"],
@@ -524,6 +532,38 @@ ENTIDADES.append(
  })
 
 
+# Balanza de industrias: Ecuador con el petróleo y el gas. Los operadores de pozo, su supervisor de campo y la
+# bodega, contra O*NET, con lo mismo que se siembra en la manufactura del Perú.
+ENTIDADES.append(
+ {"carpeta": "oil-gas-ec", "industria": "oil-gas", "pais": "EC", "id": "1792876543001", "nombre": "Operadora Petrolera del Oriente Sintética", "moneda": "USD", "est": "onet",
+  "ocupaciones": ["47-5071.00", "47-1011.00"], "siembra": True, "plazo": 30, "conserva": 120, "umbral": 3.5,
+  "prohibidos": ["edad", "sexo", "estado civil", "fotografía", "apariencia"], "niveles": {},
+  "perfiles": [
+   dict(id="PO-01", t="Operador de patio de pozos", occ="47-5071.00", ed="Secundaria", last="2025-01-10", tasks=["Armar y reparar los equipos del campo"],
+        reqs=[R("R1", "Monitoreo de la operación del pozo", element="Operations Monitoring", essential=True),
+              R("R2", "Mantenimiento de los equipos de perforación", element="Equipment Maintenance", essential=True), R("R3", "Buena presencia", [])],
+        siembra=[("essential_skill_missing", "elemento:PO-01:2_c_3_d"), ("profile_review_overdue", "revision:PO-01"),
+                 ("requirement_not_allowed", "prohibido:PO-01:R3:apariencia"), ("requirement_without_task", "tarea:PO-01:R3")]),
+   dict(id="PO-02", t="Ayudante de pozo", occ="47-5071.00", ed="Secundaria", nxt="2027-02-01", tasks=["Armar y reparar los equipos del campo"],
+        reqs=[R("R1", "Monitoreo de la operación del pozo", element="Operations Monitoring"),
+              R("R2", "Mantenimiento de los equipos de perforación", element="Equipment Maintenance"), R("R3", "Mecánica de los equipos de campo", element="Mechanical")],
+        siembra=[("profiles_overlap", "solape:PO-01:PO-02")]),
+   dict(id="PO-03", t="Supervisor de campo", occ="47-1011.00", ed="Licenciatura", nxt="2027-02-01", tasks=["Dirigir y coordinar a las cuadrillas del campo"],
+        reqs=[R("R1", "Coordinación de las cuadrillas", element="Coordination", essential=True), R("R2", "Percepción social", element="Social Perceptiveness"),
+              R("R3", "Seguridad industrial en el campo", element="Public Safety and Security"), R("R4", "Profesar la religión católica")],
+        siembra=[("requirement_not_allowed", "prohibido:PO-03:R4:religion")]),
+   dict(id="PO-04", t="Auxiliar de bodega de campo", occ="", ed="Secundaria", nxt="2027-02-01", tasks=["Recibir y despachar los materiales del campo"],
+        reqs=[R("R1", "Manejo de montacargas", essential=True), R("R2", "Hombre entre 25 y 35 años")],
+        siembra=[("profile_without_occupation", "ocupacion:PO-04"), ("requirement_not_allowed", "prohibido:PO-04:R2:edad"),
+                 ("requirement_not_allowed", "prohibido:PO-04:R2:sexo")]),
+  ],
+  "vacantes": [("VAC-B1", "PO-01", "2026-09-15", "", None, "Verónica Salazar"), ("VAC-B2", "PO-03", "2026-10-25", "", None, "Verónica Salazar"),
+               ("VAC-B3", "PO-02", "2026-03-01", "2026-04-10", None, "Verónica Salazar"),
+               ("VAC-B4", "PO-04", "2026-10-01", "", None, "Verónica Salazar")],
+  "vac_siembra": [("vacancy_past_target", "vacante:vac_b1"), ("vacancy_past_target", "vacante:vac_b4")],
+ })
+
+
 # Grupo D: Ecuador, con el retail. La misma tienda que la de México —sus perfiles, sus requisitos y lo que
 # se siembra—, con su país, su moneda, su reclutadora y sus vacantes: lo que se prueba es que Norma y
 # Cándido lean la ley de datos de Ecuador (datos_sensibles.json) sobre los mismos documentos.
@@ -562,7 +602,7 @@ def candidatos(e: dict) -> list[dict]:
     p1 = perf[v[abierta][1]]
     cert = next((r for r in p1["reqs"] if r.get("type") == "certificacion"), None)
     ess = [r for r in p1["reqs"] if r.get("essential") and r.get("type") != "certificacion"]
-    pref = {"banca-co": "1", "retail-mx": "2", "tecnologia-cl": "3", "control-co": "4", "control-pe": "5", "retail-ec": "6", "retail-pa": "7", "manufactura-pe": "8", "salud-co": "9", "servicios-co": "A"}[e["carpeta"]]
+    pref = {"banca-co": "1", "retail-mx": "2", "tecnologia-cl": "3", "control-co": "4", "control-pe": "5", "retail-ec": "6", "retail-pa": "7", "manufactura-pe": "8", "salud-co": "9", "servicios-co": "A", "oil-gas-ec": "B"}[e["carpeta"]]
     C = lambda n: f"CAN-{pref}{n:02d}"  # noqa: E731
     base_emp = {"empresa": "Comercial Andina Sintética", "desde": "2019-03", "hasta": "2022-08", "cert_desde": "2019-03-01", "cert_hasta": "2022-08-31"}
 
@@ -634,7 +674,7 @@ def una(e: dict) -> dict:
     base = f"{T.norm(e['id']).replace('_', '')}-{slug(e['nombre'])}"
     docs_rel, estado_rel = f"talento/{base}", f"estado-talento/{base}"
     docs = raiz / docs_rel
-    e["titulo_ej"] = {"banca-co": "Contador público", "retail-mx": "Licenciatura en administración", "retail-ec": "Licenciatura en administración de empresas", "retail-pa": "Licenciatura en administración de empresas", "manufactura-pe": "Técnico en mecatrónica industrial", "salud-co": "Enfermería", "servicios-co": "Administración de empresas", "tecnologia-cl": "Ingeniería en informática",
+    e["titulo_ej"] = {"banca-co": "Contador público", "retail-mx": "Licenciatura en administración", "retail-ec": "Licenciatura en administración de empresas", "retail-pa": "Licenciatura en administración de empresas", "manufactura-pe": "Técnico en mecatrónica industrial", "salud-co": "Enfermería", "servicios-co": "Administración de empresas", "oil-gas-ec": "Tecnología en petróleos", "tecnologia-cl": "Ingeniería en informática",
                       "control-co": "Contador público", "control-pe": "Técnico en computación"}[e["carpeta"]]
     # La referencia: la política de selección y el estándar. Con O*NET, la política dice desde qué
     # importancia una destreza o un conocimiento es exigible: O*NET no marca ninguno como esencial, y el

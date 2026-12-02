@@ -75,6 +75,9 @@ ENTIDADES = [
     # Panamá con el sector público: una autoridad de trámites, con sus ciudadanos, sus trámites y sus tasas.
     {"carpeta": "publica-pa", "industria": "publica", "pais": "PA", "id": "155799876-2-2022", "nombre": "Autoridad de Trámites del Istmo Sintética", "moneda": "USD",
      "siembra": set(TODAS), "veces": 2, "vocabulario": "publica"},
+    # El petróleo y el gas: Colombia, una operadora con sus compradores de crudo, su producción y sus pozos.
+    {"carpeta": "oil-gas-co", "industria": "oil-gas", "pais": "CO", "id": "900555377", "nombre": "Petrolera del Magdalena Medio Sintética", "moneda": "COP",
+     "siembra": set(TODAS), "veces": 2, "vocabulario": "oil-gas"},
     # Fase 2: Chile con las telecomunicaciones: un operador, con sus suscriptores, sus líneas y sus consumos.
     {"carpeta": "telecomunicaciones-cl", "industria": "telecomunicaciones", "pais": "CL", "id": "76654321-7", "nombre": "Telecomunicaciones del Biobío Sintéticas", "moneda": "CLP",
      "siembra": set(TODAS), "veces": 2, "vocabulario": "telecomunicaciones"},
@@ -133,6 +136,22 @@ VOCABULARIO["telecomunicaciones"] = [
     ("Crédito.calificación", "Suscriptor.segmento"),
     ("Gerencia de operaciones", "Gerencia de red"), ("Clientes", "Suscriptores"), ("Operaciones", "Red"), ("Crédito", "Facturación"),
     ("Riesgo", "Fraude"), ("Core", "Sistema de facturación"),
+]
+VOCABULARIO["oil-gas"] = [
+    ("Saldo de los créditos con más de 30 días de mora", "Facturas de venta de crudo con más de 30 días de mora"),
+    ("Clientes con al menos una transacción en los últimos 90 días", "Compradores con al menos un despacho en los últimos 90 días"),
+    ("Ventas menos devoluciones y descuentos", "Ventas de crudo y gas menos ajustes de calidad"),
+    ("Cartera vencida", "Cartera vencida de compradores"), ("Clientes activos", "Compradores activos"), ("Ventas netas", "Ventas de crudo y gas"),
+    ("Costo de adquisición", "Costo de levantamiento por barril"), ("Tasa de retención", "Tasa de declinación de los pozos"), ("Depósitos", "Regalías pagadas"),
+    ("Colocaciones", "Inversión en perforación"), ("Índice de rotación", "Índice de producción diferida"),
+    ("Campañas de mercadeo", "Campañas de perforación"), ("Beneficiarios", "Comunidades del área de influencia"), ("Movimientos", "Despachos"),
+    ("Cliente.documento", "Comprador.documento"), ("Movimiento.valor", "Despacho.valor"), ("Crédito.fecha_desembolso", "Pozo.fecha_inicio_producción"),
+    ("Cliente.correo", "Comprador.correo"), ("Movimiento.fecha", "Despacho.fecha"), ("Cuenta.saldo", "Factura.saldo"),
+    ("Crédito.tasa", "Crudo.grado_API"), ("Cliente.ingresos", "Comprador.cupo"), ("Garantía.valor", "Pozo.producción_diaria"),
+    ("Crédito.calificación", "Pozo.estado"),
+    ("Gerencia comercial", "Gerencia de comercialización de crudo"), ("Gerencia de operaciones", "Gerencia de producción"),
+    ("Clientes", "Compradores"), ("Comercial", "Comercialización"), ("Operaciones", "Producción"), ("Crédito", "Yacimientos"),
+    ("Riesgo", "HSE"), ("Core", "Sistema de producción"),
 ]
 SUST: list[tuple[str, str]] = []
 

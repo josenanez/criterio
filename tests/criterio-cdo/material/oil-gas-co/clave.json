@@ -1,0 +1,316 @@
+{
+  "entidad": "Petrolera del Magdalena Medio Sintética",
+  "industria": "oil-gas",
+  "pais": "CO",
+  "hoy": "2026-11-25",
+  "periodo": "2026-11",
+  "siembra": true,
+  "config": {
+    "custodia": {
+      "version": "0.1",
+      "role": "gobierno",
+      "entity": {
+        "id": "900555377",
+        "name": "Petrolera del Magdalena Medio Sintética",
+        "country": "CO",
+        "currency": "COP"
+      },
+      "paths": {
+        "documents": "datos/900555377-petrolera-del-magdalena-medio-sintetica",
+        "state": "estado-datos/900555377-petrolera-del-magdalena-medio-sintetica"
+      },
+      "period": "2026-11",
+      "publish_rostrum": true,
+      "methodology": {
+        "tolerance_pct": 0.5
+      },
+      "columns": {},
+      "report": {
+        "language": "es"
+      },
+      "execution": {
+        "workers": 1
+      }
+    },
+    "ariadna": {
+      "version": "0.1",
+      "role": "calidad",
+      "entity": {
+        "id": "900555377",
+        "name": "Petrolera del Magdalena Medio Sintética",
+        "country": "CO",
+        "currency": "COP"
+      },
+      "paths": {
+        "documents": "datos/900555377-petrolera-del-magdalena-medio-sintetica",
+        "state": "estado-datos/900555377-petrolera-del-magdalena-medio-sintetica"
+      },
+      "period": "2026-11",
+      "publish_rostrum": true,
+      "methodology": {
+        "tolerance_pct": 0.5
+      },
+      "columns": {},
+      "report": {
+        "language": "es"
+      },
+      "execution": {
+        "workers": 1
+      }
+    }
+  },
+  "respuestas": {
+    "custodia": "el periodo que se evalúa es 2026-11",
+    "ariadna": "el periodo que se evalúa es 2026-11"
+  },
+  "extraccion": {
+    "gobierno": {
+      "policies": [
+        {
+          "name": "Política de datos",
+          "approved": "2024-06-30",
+          "next_review": "2025-06-30",
+          "source": "00-referencia/politica_de_datos.pdf"
+        },
+        {
+          "name": "Política de conservación",
+          "approved": "2025-09-01",
+          "next_review": "2026-03-01",
+          "source": "00-referencia/politica_de_conservacion.pdf"
+        }
+      ],
+      "retention": [
+        {
+          "type": "Compradores",
+          "months": 120,
+          "source": "00-referencia/politica_de_conservacion.pdf"
+        },
+        {
+          "type": "Transaccional",
+          "months": 120,
+          "source": "00-referencia/politica_de_conservacion.pdf"
+        },
+        {
+          "type": "Candidatos",
+          "months": 24,
+          "source": "00-referencia/politica_de_conservacion.pdf"
+        },
+        {
+          "type": "Proveedores",
+          "months": 60,
+          "source": "00-referencia/politica_de_conservacion.pdf"
+        }
+      ],
+      "report_terms": [
+        {
+          "term": "Cartera vencida de compradores",
+          "source": "20-informes/informe_junta_2026-10.pdf"
+        },
+        {
+          "term": "Compradores activos",
+          "source": "20-informes/informe_junta_2026-10.pdf"
+        },
+        {
+          "term": "Ventas de crudo y gas",
+          "source": "20-informes/informe_junta_2026-10.pdf"
+        },
+        {
+          "term": "Margen operacional",
+          "source": "20-informes/informe_junta_2026-10.pdf"
+        },
+        {
+          "term": "Regalías pagadas",
+          "source": "20-informes/informe_junta_2026-10.pdf"
+        },
+        {
+          "term": "Inversión en perforación",
+          "source": "20-informes/informe_junta_2026-10.pdf"
+        },
+        {
+          "term": "Costo de levantamiento por barril",
+          "source": "20-informes/informe_junta_2026-10.pdf"
+        },
+        {
+          "term": "Índice de satisfacción",
+          "source": "20-informes/informe_junta_2026-10.pdf"
+        },
+        {
+          "term": "Índice de producción diferida",
+          "source": "20-informes/informe_junta_2026-10.pdf"
+        }
+      ],
+      "reviewed": [],
+      "questions": []
+    },
+    "calidad": {
+      "figures": [
+        {
+          "indicator": "Cartera vencida de compradores",
+          "value": 1180000000,
+          "cutoff": "2026-10-31",
+          "source": "20-informes/informe_junta_2026-10.pdf"
+        },
+        {
+          "indicator": "Compradores activos",
+          "value": 84200,
+          "cutoff": "2026-10-31",
+          "source": "20-informes/informe_junta_2026-10.pdf"
+        },
+        {
+          "indicator": "Ventas de crudo y gas",
+          "value": 9520000000,
+          "cutoff": "2026-10-31",
+          "source": "20-informes/informe_junta_2026-10.pdf"
+        },
+        {
+          "indicator": "Margen operacional",
+          "value": 3400000000,
+          "cutoff": "2026-10-31",
+          "source": "20-informes/informe_junta_2026-10.pdf"
+        },
+        {
+          "indicator": "Regalías pagadas",
+          "value": 5100000000,
+          "cutoff": "2026-10-31",
+          "source": "20-informes/informe_junta_2026-10.pdf"
+        },
+        {
+          "indicator": "Inversión en perforación",
+          "value": 7600000000,
+          "cutoff": "2026-10-31",
+          "source": "20-informes/informe_junta_2026-10.pdf"
+        },
+        {
+          "indicator": "Costo de levantamiento por barril",
+          "value": 185000,
+          "cutoff": "2026-10-31",
+          "source": "20-informes/informe_junta_2026-10.pdf"
+        },
+        {
+          "indicator": "Índice de satisfacción",
+          "value": 8.1,
+          "cutoff": "2026-10-31",
+          "source": "20-informes/informe_junta_2026-10.pdf"
+        },
+        {
+          "indicator": "Índice de producción diferida",
+          "value": 4.2,
+          "cutoff": "2026-10-31",
+          "source": "20-informes/informe_junta_2026-10.pdf"
+        }
+      ],
+      "reviewed": [],
+      "questions": []
+    }
+  },
+  "esperado": [
+    {
+      "signal": "critical_data_without_rule",
+      "key": "critico:comprador_cupo"
+    },
+    {
+      "signal": "critical_data_without_rule",
+      "key": "critico:pozo_estado"
+    },
+    {
+      "signal": "cutoff_mismatch",
+      "key": "corte:informe_junta_2026_10:cartera_vencida_de_compradores"
+    },
+    {
+      "signal": "cutoff_mismatch",
+      "key": "corte:informe_junta_2026_10:inversion_en_perforacion"
+    },
+    {
+      "signal": "dataset_without_classification",
+      "key": "clasificacion:DS-03"
+    },
+    {
+      "signal": "dataset_without_classification",
+      "key": "clasificacion:DS-22"
+    },
+    {
+      "signal": "dataset_without_owner",
+      "key": "dueno:DS-02"
+    },
+    {
+      "signal": "dataset_without_owner",
+      "key": "dueno:DS-12"
+    },
+    {
+      "signal": "figure_differs_from_source",
+      "key": "cifra:informe_junta_2026_10:regalias_pagadas"
+    },
+    {
+      "signal": "figure_differs_from_source",
+      "key": "cifra:informe_junta_2026_10:ventas_de_crudo_y_gas"
+    },
+    {
+      "signal": "figure_without_source",
+      "key": "fuente:informe_junta_2026_10:indice_de_produccion_diferida"
+    },
+    {
+      "signal": "figure_without_source",
+      "key": "fuente:informe_junta_2026_10:indice_de_satisfaccion"
+    },
+    {
+      "signal": "lineage_broken",
+      "key": "linaje:compradores_activos:2"
+    },
+    {
+      "signal": "lineage_broken",
+      "key": "linaje:ventas_de_crudo_y_gas:2"
+    },
+    {
+      "signal": "personal_data_unregistered",
+      "key": "personales:DS-03"
+    },
+    {
+      "signal": "personal_data_unregistered",
+      "key": "personales:DS-32"
+    },
+    {
+      "signal": "policy_review_overdue",
+      "key": "politica:politica_de_conservacion"
+    },
+    {
+      "signal": "policy_review_overdue",
+      "key": "politica:politica_de_datos"
+    },
+    {
+      "signal": "quality_rule_below_threshold",
+      "key": "umbral:RQ-02"
+    },
+    {
+      "signal": "quality_rule_below_threshold",
+      "key": "umbral:RQ-12"
+    },
+    {
+      "signal": "quality_rule_not_run",
+      "key": "corrida:RQ-03"
+    },
+    {
+      "signal": "quality_rule_not_run",
+      "key": "corrida:RQ-22"
+    },
+    {
+      "signal": "retention_exceeded",
+      "key": "conservacion:DS-04"
+    },
+    {
+      "signal": "retention_exceeded",
+      "key": "conservacion:DS-42"
+    },
+    {
+      "signal": "term_not_in_glossary",
+      "key": "termino:costo_de_levantamiento_por_barril"
+    },
+    {
+      "signal": "term_not_in_glossary",
+      "key": "termino:indice_de_produccion_diferida"
+    },
+    {
+      "signal": "term_not_in_glossary",
+      "key": "termino:margen_operacional"
+    }
+  ]
+}
