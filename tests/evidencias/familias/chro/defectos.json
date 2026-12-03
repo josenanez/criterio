@@ -389,6 +389,38 @@
           "seleccion · candidates[CAN-A11].evidence"
         ]
       ]
+    },
+    {
+      "id": "CHRO-13",
+      "ronda": 10,
+      "carpeta": "banca-br",
+      "agentes": [
+        "norma",
+        "candido"
+      ],
+      "origen": "clave",
+      "commit": "8f4f4ae7",
+      "estado": "verificado",
+      "es": {
+        "que": "La clave del banco brasileño de prueba daba «otro» como tipo de cada requisito de los perfiles —sin un estándar que nombre destrezas y conocimientos, el generador no les asignaba uno— y escribía en español los empleos que las hojas de vida dicen en portugués. Norma y Cándido los procesaron bien; la clave no.",
+        "correccion": "Cada requisito de los perfiles de Brasil lleva su tipo, los perfiles los agrupan por él, y los empleos siguen la hoja de vida. La ronda se volvió a calificar sin repetir comandos: 26 de 26 señales y 435 de 435 campos."
+      },
+      "en": {
+        "que": "The Brazilian test bank's key gave «otro» as the type of every profile requirement —without a standard that names skills and knowledge, the generator assigned none— and wrote in Spanish the jobs the CVs state in Portuguese. Norma and Cándido processed them right; the key did not.",
+        "correccion": "Each Brazilian profile requirement carries its type, the profiles group them by it, and the jobs follow the CV. The round was graded again without repeating commands: 26 of 26 signals and 435 of 435 fields."
+      },
+      "fallas": [
+        [
+          10,
+          "banca-br",
+          "perfiles · profiles[*].requirements[*].type"
+        ],
+        [
+          10,
+          "banca-br",
+          "seleccion · candidates[*].claims[K2].text"
+        ]
+      ]
     }
   ]
 }

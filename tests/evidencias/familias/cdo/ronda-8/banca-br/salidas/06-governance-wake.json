@@ -1,0 +1,29 @@
+{
+  "n": 6,
+  "agente": "custodia",
+  "comando": "governance-wake",
+  "argumento": "",
+  "inicio": "2026-12-03T15:59:22",
+  "estado": "success",
+  "error": false,
+  "segundos": 58,
+  "turnos": 21,
+  "tokens": 748177,
+  "tokens_salida": 6696,
+  "costo_usd": 0.5411110000000001,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-datos/12345678000190-banco-paulista-sintetico/corridas/2026-11-25-governance-scan-2.md",
+      "estado-datos/12345678000190-banco-paulista-sintetico/corridas/2026-11-25-governance-wake-1.md",
+      "estado-datos/12345678000190-banco-paulista-sintetico/corridas/salida-governance-wake.md"
+    ],
+    "modificados": [
+      ".criterio/rastro-errores.log",
+      "estado-datos/12345678000190-banco-paulista-sintetico/corridas.json",
+      "estado-datos/12345678000190-banco-paulista-sintetico/corridas/salida-governance-scan.md"
+    ],
+    "borrados": []
+  }
+}

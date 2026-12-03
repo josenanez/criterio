@@ -1,0 +1,27 @@
+{
+  "n": 5,
+  "agente": "custodia",
+  "comando": "glossary-check",
+  "argumento": "",
+  "inicio": "2026-12-03T15:58:51",
+  "estado": "success",
+  "error": false,
+  "segundos": 31,
+  "turnos": 8,
+  "tokens": 416301,
+  "tokens_salida": 3758,
+  "costo_usd": 0.17397400000000002,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-datos/12345678000190-banco-paulista-sintetico/corridas/2026-11-25-glossary-check-1.md",
+      "estado-datos/12345678000190-banco-paulista-sintetico/corridas/salida-glossary-check.md",
+      "estado-datos/12345678000190-banco-paulista-sintetico/gobierno/2026-11/reporte-glossary-check.md"
+    ],
+    "modificados": [
+      "estado-datos/12345678000190-banco-paulista-sintetico/corridas.json"
+    ],
+    "borrados": []
+  }
+}

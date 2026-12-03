@@ -1,0 +1,27 @@
+{
+  "n": 5,
+  "agente": "norma",
+  "comando": "profile-language",
+  "argumento": "",
+  "inicio": "2026-12-03T16:08:01",
+  "estado": "success",
+  "error": false,
+  "segundos": 27,
+  "turnos": 9,
+  "tokens": 462426,
+  "tokens_salida": 2631,
+  "costo_usd": 0.1632834,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-talento/23456789000155-banco-bandeirante-sintetico/corridas/2026-11-16-profile-language-1.md",
+      "estado-talento/23456789000155-banco-bandeirante-sintetico/corridas/salida-profile-language.md",
+      "estado-talento/23456789000155-banco-bandeirante-sintetico/perfiles/2026-11/reporte-profile-language.md"
+    ],
+    "modificados": [
+      "estado-talento/23456789000155-banco-bandeirante-sintetico/corridas.json"
+    ],
+    "borrados": []
+  }
+}

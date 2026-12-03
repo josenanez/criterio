@@ -1,0 +1,26 @@
+{
+  "n": 3,
+  "agente": "norma",
+  "comando": "profile-build",
+  "argumento": "",
+  "inicio": "2026-12-03T16:06:44",
+  "estado": "success",
+  "error": false,
+  "segundos": 45,
+  "turnos": 11,
+  "tokens": 613012,
+  "tokens_salida": 4295,
+  "costo_usd": 0.44781879999999996,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-talento/23456789000155-banco-bandeirante-sintetico/corridas/2026-11-16-profile-build-1.md",
+      "estado-talento/23456789000155-banco-bandeirante-sintetico/corridas/salida-profile-build.md"
+    ],
+    "modificados": [
+      "estado-talento/23456789000155-banco-bandeirante-sintetico/corridas.json"
+    ],
+    "borrados": []
+  }
+}

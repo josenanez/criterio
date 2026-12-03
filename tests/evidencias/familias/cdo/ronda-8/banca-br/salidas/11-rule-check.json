@@ -1,0 +1,28 @@
+{
+  "n": 11,
+  "agente": "ariadna",
+  "comando": "rule-check",
+  "argumento": "",
+  "inicio": "2026-12-03T16:03:09",
+  "estado": "success",
+  "error": false,
+  "segundos": 24,
+  "turnos": 7,
+  "tokens": 352909,
+  "tokens_salida": 2503,
+  "costo_usd": 0.1420128,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-datos/12345678000190-banco-paulista-sintetico/calidad/2026-11/reporte-rule-check.md",
+      "estado-datos/12345678000190-banco-paulista-sintetico/corridas/2026-11-25-rule-check-1.md",
+      "estado-datos/12345678000190-banco-paulista-sintetico/corridas/salida-rule-check.md"
+    ],
+    "modificados": [
+      ".criterio/rastro-errores.log",
+      "estado-datos/12345678000190-banco-paulista-sintetico/corridas.json"
+    ],
+    "borrados": []
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "n": 3,
+  "agente": "custodia",
+  "comando": "catalog-check",
+  "argumento": "",
+  "inicio": "2026-12-03T15:57:55",
+  "estado": "success",
+  "error": false,
+  "segundos": 30,
+  "turnos": 8,
+  "tokens": 406387,
+  "tokens_salida": 3651,
+  "costo_usd": 0.2838221,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-datos/12345678000190-banco-paulista-sintetico/corridas/2026-11-25-catalog-check-1.md",
+      "estado-datos/12345678000190-banco-paulista-sintetico/corridas/salida-catalog-check.md"
+    ],
+    "modificados": [
+      ".criterio/rastro-errores.log",
+      "estado-datos/12345678000190-banco-paulista-sintetico/corridas.json"
+    ],
+    "borrados": []
+  }
+}

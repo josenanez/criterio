@@ -281,6 +281,41 @@
   },
   {
    "incremento": 9,
+   "version": "1.6.0",
+   "estado": "liberada",
+   "industrias": [],
+   "paises": [
+    {
+     "codigo": "BR",
+     "nombre": {
+      "es": "Brasil",
+      "en": "Brazil"
+     }
+    }
+   ],
+   "es": {
+    "titulo": "Brasil: la CBO, las aprobaciones de una vacante y la que se cubrió tarde",
+    "entra": [
+     "La CBO 2002 como estándar de ocupaciones, desde la exportación que trae la organización, con su código de seis dígitos (F-06)",
+     "La vacante cubierta en el periodo después de su plazo y la que se abrió sin las aprobaciones que pide la política",
+     "Las tablas de Gupy y los términos de la política en portugués; la lista de datos sensibles de la LGPD espera su texto verificado (F-18)",
+     "Material de prueba de un banco brasileño, en portugués"
+    ],
+    "prueba": "Norma y Cándido en el banco brasileño: 26 de 26 señales, ninguna de más, y 435 de 435 campos tras corregir la clave (CHRO-13); el paquete de Brasil de la fase 3, 4 de 4 contra la clave del analista"
+   },
+   "en": {
+    "titulo": "Brazil: the CBO, a vacancy's approvals and the one filled late",
+    "entra": [
+     "The CBO 2002 as occupational standard, from the export the organisation brings, with its six-digit code (F-06)",
+     "The vacancy filled in the period after its time to fill and the one opened without the approvals the policy requires",
+     "Gupy's tables and the policy's terms in Portuguese; the LGPD's list of sensitive data waits for its verified text (F-18)",
+     "Test material for a Brazilian bank, in Portuguese"
+    ],
+    "prueba": "Norma and Cándido on the Brazilian bank: 26 of 26 signals, none extra, and 435 of 435 fields after correcting the key (CHRO-13); Brazil's phase-3 package, 4 of 4 against the analyst's key"
+   }
+  },
+  {
+   "incremento": 10,
    "version": null,
    "estado": "siguiente",
    "industrias": [],

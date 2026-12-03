@@ -1,0 +1,30 @@
+{
+  "n": 11,
+  "agente": "candido",
+  "comando": "cv-check",
+  "argumento": "",
+  "inicio": "2026-12-03T16:12:47",
+  "estado": "success",
+  "error": false,
+  "segundos": 71,
+  "turnos": 17,
+  "tokens": 936658,
+  "tokens_salida": 9239,
+  "costo_usd": 0.37977560000000005,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-talento/23456789000155-banco-bandeirante-sintetico/corridas/2026-11-16-cv-check-1.md",
+      "estado-talento/23456789000155-banco-bandeirante-sintetico/corridas/salida-cv-check.md",
+      "estado-talento/23456789000155-banco-bandeirante-sintetico/seleccion/2026-11/reporte-cv-check.md"
+    ],
+    "modificados": [
+      ".criterio/rastro-errores.log",
+      "estado-talento/23456789000155-banco-bandeirante-sintetico/corridas.json",
+      "estado-talento/23456789000155-banco-bandeirante-sintetico/seleccion/2026-11/ficha.json",
+      "estado-talento/23456789000155-banco-bandeirante-sintetico/seleccion/2026-11/resultados.json"
+    ],
+    "borrados": []
+  }
+}

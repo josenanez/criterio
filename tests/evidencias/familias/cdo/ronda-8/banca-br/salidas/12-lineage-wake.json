@@ -1,0 +1,28 @@
+{
+  "n": 12,
+  "agente": "ariadna",
+  "comando": "lineage-wake",
+  "argumento": "",
+  "inicio": "2026-12-03T16:03:33",
+  "estado": "success",
+  "error": false,
+  "segundos": 48,
+  "turnos": 15,
+  "tokens": 679414,
+  "tokens_salida": 5533,
+  "costo_usd": 0.4954704,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-datos/12345678000190-banco-paulista-sintetico/corridas/2026-11-25-lineage-scan-2.md",
+      "estado-datos/12345678000190-banco-paulista-sintetico/corridas/2026-11-25-lineage-wake-1.md",
+      "estado-datos/12345678000190-banco-paulista-sintetico/corridas/salida-lineage-wake.md"
+    ],
+    "modificados": [
+      "estado-datos/12345678000190-banco-paulista-sintetico/corridas.json",
+      "estado-datos/12345678000190-banco-paulista-sintetico/corridas/salida-lineage-scan.md"
+    ],
+    "borrados": []
+  }
+}

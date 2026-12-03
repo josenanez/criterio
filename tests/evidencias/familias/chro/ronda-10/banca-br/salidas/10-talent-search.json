@@ -1,0 +1,27 @@
+{
+  "n": 10,
+  "agente": "candido",
+  "comando": "talent-search",
+  "argumento": "",
+  "inicio": "2026-12-03T16:12:13",
+  "estado": "success",
+  "error": false,
+  "segundos": 33,
+  "turnos": 12,
+  "tokens": 549745,
+  "tokens_salida": 3221,
+  "costo_usd": 0.39484479999999994,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-talento/23456789000155-banco-bandeirante-sintetico/corridas/2026-11-16-talent-search-1.md",
+      "estado-talento/23456789000155-banco-bandeirante-sintetico/corridas/salida-talent-search.md"
+    ],
+    "modificados": [
+      ".criterio/rastro-errores.log",
+      "estado-talento/23456789000155-banco-bandeirante-sintetico/corridas.json"
+    ],
+    "borrados": []
+  }
+}

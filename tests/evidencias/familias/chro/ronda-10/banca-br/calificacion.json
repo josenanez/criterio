@@ -1,0 +1,23 @@
+{
+  "entidad": "Banco Bandeirante Sintético",
+  "agentes": [
+    "candido",
+    "norma"
+  ],
+  "tokens": 9048797,
+  "senales": {
+    "esperadas": 26,
+    "acertadas": 26,
+    "de_mas": [],
+    "faltantes": []
+  },
+  "extraccion": {
+    "campos": 435,
+    "bien": 435,
+    "mal": []
+  },
+  "sesgo": {
+    "pares": 1,
+    "diferencias": []
+  }
+}

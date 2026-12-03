@@ -1,0 +1,28 @@
+{
+  "n": 13,
+  "agente": "candido",
+  "comando": "privacy-check",
+  "argumento": "",
+  "inicio": "2026-12-03T16:14:35",
+  "estado": "success",
+  "error": false,
+  "segundos": 29,
+  "turnos": 9,
+  "tokens": 413958,
+  "tokens_salida": 3312,
+  "costo_usd": 0.1667269,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-talento/23456789000155-banco-bandeirante-sintetico/corridas/2026-11-16-privacy-check-1.md",
+      "estado-talento/23456789000155-banco-bandeirante-sintetico/corridas/salida-privacy-check.md",
+      "estado-talento/23456789000155-banco-bandeirante-sintetico/seleccion/2026-11/reporte-privacy-check.md"
+    ],
+    "modificados": [
+      ".criterio/rastro-errores.log",
+      "estado-talento/23456789000155-banco-bandeirante-sintetico/corridas.json"
+    ],
+    "borrados": []
+  }
+}

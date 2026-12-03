@@ -1,0 +1,42 @@
+{
+  "n": 1,
+  "agente": "norma",
+  "comando": "roles-setup",
+  "argumento": "talento/23456789000155-banco-bandeirante-sintetico",
+  "inicio": "2026-12-03T16:04:23",
+  "estado": "success",
+  "error": false,
+  "segundos": 95,
+  "turnos": 21,
+  "tokens": 812914,
+  "tokens_salida": 12625,
+  "costo_usd": 0.8057608,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      ".criterio/perfiles/23456789000155/config.json",
+      ".criterio/rastro-errores.log",
+      ".criterio/terminos/aceptacion-criterio-roles-1.5.2-2026-11-16.md",
+      ".criterio/terminos/aceptacion-criterio-roles-1.5.2-2026-11-16.pdf",
+      ".criterio/terminos/aceptacion-criterio-roles-1.5.2-2026-11-16.sha256",
+      ".criterio/terminos/aceptaciones.json",
+      "estado-talento/23456789000155-banco-bandeirante-sintetico/cache/10-perfiles/PC-01_contador.docx.md",
+      "estado-talento/23456789000155-banco-bandeirante-sintetico/cache/10-perfiles/PC-02_contador-tributario.docx.md",
+      "estado-talento/23456789000155-banco-bandeirante-sintetico/cache/10-perfiles/PC-03_auxiliar-contabil.docx.md",
+      "estado-talento/23456789000155-banco-bandeirante-sintetico/cache/10-perfiles/PC-04_analista-de-credito.docx.md",
+      "estado-talento/23456789000155-banco-bandeirante-sintetico/cache/10-perfiles/PC-05_caixa.docx.md",
+      "estado-talento/23456789000155-banco-bandeirante-sintetico/cache/10-perfiles/PC-06_coordenador-de-cobranca.docx.md",
+      "estado-talento/23456789000155-banco-bandeirante-sintetico/cache/manifest.json",
+      "estado-talento/23456789000155-banco-bandeirante-sintetico/corridas.json",
+      "estado-talento/23456789000155-banco-bandeirante-sintetico/corridas/2026-11-16-roles-setup-1.md",
+      "estado-talento/23456789000155-banco-bandeirante-sintetico/corridas/salida-roles-setup.md",
+      "estado-talento/23456789000155-banco-bandeirante-sintetico/perfiles/2026-11/ficha.json",
+      "estado-talento/23456789000155-banco-bandeirante-sintetico/perfiles/2026-11/reporte-profile-check.md",
+      "estado-talento/23456789000155-banco-bandeirante-sintetico/perfiles/2026-11/resultados.json",
+      "talento/23456789000155-banco-bandeirante-sintetico/_CRITERIO_TALENTO.txt"
+    ],
+    "modificados": [],
+    "borrados": []
+  }
+}

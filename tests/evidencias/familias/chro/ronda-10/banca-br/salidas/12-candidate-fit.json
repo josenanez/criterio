@@ -1,0 +1,27 @@
+{
+  "n": 12,
+  "agente": "candido",
+  "comando": "candidate-fit",
+  "argumento": "",
+  "inicio": "2026-12-03T16:13:58",
+  "estado": "success",
+  "error": false,
+  "segundos": 37,
+  "turnos": 8,
+  "tokens": 365721,
+  "tokens_salida": 5365,
+  "costo_usd": 0.1839479,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-talento/23456789000155-banco-bandeirante-sintetico/corridas/2026-11-16-candidate-fit-1.md",
+      "estado-talento/23456789000155-banco-bandeirante-sintetico/corridas/salida-candidate-fit.md",
+      "estado-talento/23456789000155-banco-bandeirante-sintetico/seleccion/2026-11/reporte-candidate-fit.md"
+    ],
+    "modificados": [
+      "estado-talento/23456789000155-banco-bandeirante-sintetico/corridas.json"
+    ],
+    "borrados": []
+  }
+}

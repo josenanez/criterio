@@ -1,0 +1,27 @@
+{
+  "n": 8,
+  "agente": "ariadna",
+  "comando": "lineage-scan",
+  "argumento": "",
+  "inicio": "2026-12-03T16:01:36",
+  "estado": "success",
+  "error": false,
+  "segundos": 44,
+  "turnos": 10,
+  "tokens": 550893,
+  "tokens_salida": 5027,
+  "costo_usd": 0.44201080000000004,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-datos/12345678000190-banco-paulista-sintetico/calidad/2026-11/reporte-lineage-scan.md",
+      "estado-datos/12345678000190-banco-paulista-sintetico/corridas/2026-11-25-lineage-scan-1.md",
+      "estado-datos/12345678000190-banco-paulista-sintetico/corridas/salida-lineage-scan.md"
+    ],
+    "modificados": [
+      "estado-datos/12345678000190-banco-paulista-sintetico/corridas.json"
+    ],
+    "borrados": []
+  }
+}

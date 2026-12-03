@@ -317,6 +317,39 @@
   },
   {
    "incremento": 9,
+   "version": "1.6.0",
+   "estado": "liberada",
+   "industrias": [],
+   "paises": [
+    {
+     "codigo": "BR",
+     "nombre": {
+      "es": "Brasil",
+      "en": "Brazil"
+     }
+    }
+   ],
+   "es": {
+    "titulo": "Brasil: el registro de operaciones de tratamiento y la base legal de la LGPD",
+    "entra": [
+     "El registro de operaciones de tratamiento (ROPA, LGPD art. 37) como tabla propia: la operación sin base legal y la operación sin plazo de conservación",
+     "Sin registro de bases, el ROPA es el registro; las cabeceras en portugués de Collibra e Informatica, la fecha de corte en la cabecera y el linaje o las reglas que traen la cifra o el resultado en la misma tabla",
+     "Material de prueba de un banco brasileño, en portugués, y tres industrias más: construcción y servicios en Colombia, logística en Panamá"
+    ],
+    "prueba": "Custodia y Ariadna en el banco brasileño: 31 de 31 señales, ninguna de más, y 76 de 76 campos; el paquete de Brasil de la fase 3, 7 de 7 contra la clave del analista"
+   },
+   "en": {
+    "titulo": "Brazil: the record of processing activities and the LGPD legal basis",
+    "entra": [
+     "The record of processing activities (ROPA, LGPD art. 37) as its own table: the operation without a legal basis and the operation without a retention term",
+     "Without a register of personal databases, the ROPA is the register; Collibra's and Informatica's Portuguese headers, the cut-off date in the header and the lineage or rules that carry the figure or the result in the same table",
+     "Test material for a Brazilian bank, in Portuguese, and three more industries: construction and services in Colombia, logistics in Panama"
+    ],
+    "prueba": "Custodia and Ariadna on the Brazilian bank: 31 of 31 signals, none extra, and 76 of 76 fields; Brazil's phase-3 package, 7 of 7 against the analyst's key"
+   }
+  },
+  {
+   "incremento": 10,
    "version": null,
    "estado": "siguiente",
    "industrias": [],

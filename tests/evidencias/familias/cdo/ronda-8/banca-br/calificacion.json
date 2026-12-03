@@ -1,0 +1,19 @@
+{
+  "entidad": "Banco Paulista Sintético",
+  "agentes": [
+    "ariadna",
+    "custodia"
+  ],
+  "tokens": 6690183,
+  "senales": {
+    "esperadas": 31,
+    "acertadas": 31,
+    "de_mas": [],
+    "faltantes": []
+  },
+  "extraccion": {
+    "campos": 76,
+    "bien": 76,
+    "mal": []
+  }
+}

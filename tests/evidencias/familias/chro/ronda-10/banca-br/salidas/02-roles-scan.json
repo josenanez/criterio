@@ -1,0 +1,28 @@
+{
+  "n": 2,
+  "agente": "norma",
+  "comando": "roles-scan",
+  "argumento": "",
+  "inicio": "2026-12-03T16:05:58",
+  "estado": "success",
+  "error": false,
+  "segundos": 46,
+  "turnos": 17,
+  "tokens": 817506,
+  "tokens_salida": 5050,
+  "costo_usd": 0.5426346000000001,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-talento/23456789000155-banco-bandeirante-sintetico/corridas/2026-11-16-roles-scan-1.md",
+      "estado-talento/23456789000155-banco-bandeirante-sintetico/corridas/salida-roles-scan.md",
+      "estado-talento/23456789000155-banco-bandeirante-sintetico/indice.json",
+      "estado-talento/23456789000155-banco-bandeirante-sintetico/perfiles/2026-11/reporte-roles-scan.md"
+    ],
+    "modificados": [
+      "estado-talento/23456789000155-banco-bandeirante-sintetico/corridas.json"
+    ],
+    "borrados": []
+  }
+}
