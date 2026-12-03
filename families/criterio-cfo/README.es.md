@@ -374,16 +374,16 @@ tiene que levantar, con el mismo detalle, **y qué no prueba el material**, en
 |---|---|---|---|---:|---:|---|
 | **Colombia** | ronda 1 | banca, retail, control | 1–4 | 28 de 28 | 24 de 24 | DIAN · CUFE · IVA del 19 % (F-01) |
 | **Ecuador** | ronda 2 | cooperativas, minería, control | 2, 4 | 28 de 28 | 25 de 25 | SRI · número de clave de acceso · IVA del 15 % (F-04) |
-| **Perú** | ronda 3 | banca, minería, control | 3–4 | 24 de 24 | 25 de 25 | SUNAT · RUC, tipo, serie y número · IGV del 18 % (F-13) |
+| **Perú** | ronda 3 | banca, minería, oil-gas, control | 3–4, 17 | 36 de 36 | 33 de 33 | SUNAT · RUC, tipo, serie y número · IGV del 18 % (F-13) |
 | **Chile** | ronda 5 | retail, minería, control | 5 | 26 de 26 | 24 de 24 | SII · RUT del emisor, tipo y folio · IVA del 19 % (F-16) |
 | **México** | ronda 6 | banca, retail, control | 6, 14–15 | 36 de 36 | 32 de 32 | SAT · RFC del emisor, serie y folio · IVA del 16 % (F-19) |
 | **Brasil** | ronda 7 | retail, minería, control | 7 | 24 de 24 | 24 de 25 | SEFAZ · chave de acesso de 44 dígitos · ICMS del 18 % (F-21, F-22) |
-| **Argentina** | ronda 8 | retail, minería, control | 8 | 24 de 24 | 25 de 25 | ARCA · CAE · IVA del 21 % (F-24, F-25) |
+| **Argentina** | ronda 8 | retail, minería, oil-gas, construccion, control | 8, 16–17 | 52 de 52 | 41 de 41 | ARCA · CAE · IVA del 21 % (F-24, F-25) |
 | **Panamá** | ronda 9 | banca, retail, control | 9 | 27 de 27 | 24 de 24 | DGI · CUFE · ITBMS del 7 % (F-27, F-28) |
-| **Guatemala** | ronda 10 | retail, minería, control | 10 | 24 de 24 | 25 de 25 | SAT · número de autorización (UUID) · IVA del 12 % (F-30, F-31, F-32) |
-| **Costa Rica** | ronda 11 | banca, retail, control | 11 | 25 de 25 | 25 de 25 | Ministerio de Hacienda · clave numérica (cincuenta posiciones) · IVA del 13 % (F-34, F-35) |
+| **Guatemala** | ronda 10 | retail, minería, servicios, control | 10, 16 | 35 de 35 | 33 de 33 | SAT · número de autorización (UUID) · IVA del 12 % (F-30, F-31, F-32) |
+| **Costa Rica** | ronda 11 | banca, retail, energia, control | 11, 17 | 40 de 40 | 33 de 33 | Ministerio de Hacienda · clave numérica (cincuenta posiciones) · IVA del 13 % (F-34, F-35) |
 | **Honduras** | ronda 12 | banca, retail, control | 12 | 27 de 27 | 625 de 625 | SAR · CAI y número correlativo · ISV del 15 % (F-37, F-38) |
-| **Paraguay** | ronda 13 | banca, retail, control | 13 | 28 de 28 | 24 de 24 | DNIT · CDC (cuarenta y cuatro posiciones) · IVA del 10 % (F-40, F-41) |
+| **Paraguay** | ronda 13 | banca, retail, logistica, control | 13, 16 | 38 de 38 | 33 de 33 | DNIT · CDC (cuarenta y cuatro posiciones) · IVA del 10 % (F-40, F-41) |
 <!-- /países probados -->
 
 Cada entidad trae el cierre de un mes, el presupuesto del año y su tesorería.

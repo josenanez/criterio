@@ -1,7 +1,7 @@
 {
  "meta": {
   "generado_desde": "tests/evidencias/familias/clo",
-  "ultima_ronda": 16,
+  "ultima_ronda": 17,
   "completa": false,
   "rondas": [
    1,
@@ -19,7 +19,8 @@
    13,
    14,
    15,
-   16
+   16,
+   17
   ]
  },
  "secciones": [
@@ -31,12 +32,12 @@
    },
    "parrafos": {
     "es": [
-     "La ronda más reciente, la 16, parcial, sobre 1 de las 48 entidades del material: 2 de 2 señales sembradas encontradas (margen del 95 %: 34,2–100 %) y 0 de más; 156 de 156 datos extraídos bien (100 %, margen del 95 %: 97,5–100 %); y 0 de 0 entidades de control sin ninguna señal.",
-     "Sumando las rondas 1–16, 300 de 300 señales encontradas, 0 de más y 7864 de 7883 datos bien. Las rondas repiten el mismo material: no son muestras independientes, y el margen se calcula sobre los casos de cada una."
+     "La ronda más reciente, la 17, parcial, sobre 3 de las 51 entidades del material: 30 de 30 señales sembradas encontradas (margen del 95 %: 88,6–100 %) y 0 de más; 396 de 396 datos extraídos bien (100 %, margen del 95 %: 99–100 %); y 0 de 0 entidades de control sin ninguna señal.",
+     "Sumando las rondas 1–17, 330 de 330 señales encontradas, 0 de más y 8260 de 8279 datos bien. Las rondas repiten el mismo material: no son muestras independientes, y el margen se calcula sobre los casos de cada una."
     ],
     "en": [
-     "The most recent round, round 16, partial, on 1 of the material's 48 entities: 2 of 2 seeded signals found (95% margin: 34.2–100%) and 0 extra; 156 of 156 data items extracted right (100%, 95% margin: 97.5–100%); and 0 of 0 control entities with no signal at all.",
-     "Across rounds 1–16, 300 of 300 signals found, 0 extra and 7864 of 7883 data items right. The rounds repeat the same material: they are not independent samples, and the margin is computed over each round's cases."
+     "The most recent round, round 17, partial, on 3 of the material's 51 entities: 30 of 30 seeded signals found (95% margin: 88.6–100%) and 0 extra; 396 of 396 data items extracted right (100%, 95% margin: 99–100%); and 0 of 0 control entities with no signal at all.",
+     "Across rounds 1–17, 330 of 330 signals found, 0 extra and 8260 of 8279 data items right. The rounds repeat the same material: they are not independent samples, and the margin is computed over each round's cases."
     ]
    }
   },
@@ -61,11 +62,11 @@
      "es": [
       [
        "Rondas",
-       "16; la más reciente, la 16, es parcial"
+       "17; la más reciente, la 17, es parcial"
       ],
       [
        "Material",
-       "Entidad pública · Guatemala"
+       "construccion · Honduras, oil-gas · Argentina, salud · Costa Rica"
       ],
       [
        "Entidades de control",
@@ -73,25 +74,25 @@
       ],
       [
        "Corridas de una entidad",
-       "57"
+       "60"
       ],
       [
        "Señales sembradas",
-       "300"
+       "330"
       ],
       [
        "Datos calificados",
-       "7883"
+       "8279"
       ]
      ],
      "en": [
       [
        "Rounds",
-       "16; the most recent, round 16, is partial"
+       "17; the most recent, round 17, is partial"
       ],
       [
        "Material",
-       "Public entity · Guatemala"
+       "construccion · Honduras, oil-gas · Argentina, salud · Costa Rica"
       ],
       [
        "Control entities",
@@ -99,15 +100,15 @@
       ],
       [
        "Entity runs",
-       "57"
+       "60"
       ],
       [
        "Seeded signals",
-       "300"
+       "330"
       ],
       [
        "Data items graded",
-       "7883"
+       "8279"
       ]
      ]
     }
@@ -126,8 +127,8 @@
   {
    "id": "acumulado",
    "titulo": {
-    "es": "Resultados acumulados · rondas 1–16",
-    "en": "Cumulative results · rounds 1–16"
+    "es": "Resultados acumulados · rondas 1–17",
+    "en": "Cumulative results · rounds 1–17"
    },
    "tabla": {
     "cab": {
@@ -148,19 +149,19 @@
      "es": [
       [
        "Señales · cobertura",
-       "300 de 300",
+       "330 de 330",
        "100 %",
-       "98,7–100 %"
+       "98,8–100 %"
       ],
       [
        "Señales · precisión",
-       "300 de 300",
+       "330 de 330",
        "100 %",
-       "98,7–100 %"
+       "98,8–100 %"
       ],
       [
        "Extracción · datos correctos",
-       "7864 de 7883",
+       "8260 de 8279",
        "99,8 %",
        "99,6–99,9 %"
       ],
@@ -174,19 +175,19 @@
      "en": [
       [
        "Signals · coverage",
-       "300 of 300",
+       "330 of 330",
        "100%",
-       "98.7–100%"
+       "98.8–100%"
       ],
       [
        "Signals · precision",
-       "300 of 300",
+       "330 of 330",
        "100%",
-       "98.7–100%"
+       "98.8–100%"
       ],
       [
        "Extraction · data right",
-       "7864 of 7883",
+       "8260 of 8279",
        "99.8%",
        "99.6–99.9%"
       ],
@@ -394,6 +395,16 @@
        "0 de 0",
        "6,8 M",
        "0"
+      ],
+      [
+       "17",
+       "3",
+       "100 %",
+       "100 %",
+       "100 %",
+       "0 de 0",
+       "20,1 M",
+       "0"
       ]
      ],
      "en": [
@@ -556,6 +567,16 @@
        "0 of 0",
        "6.8 M",
        "0"
+      ],
+      [
+       "17",
+       "3",
+       "100%",
+       "100%",
+       "100%",
+       "0 of 0",
+       "20.1 M",
+       "0"
       ]
      ]
     }
@@ -572,8 +593,8 @@
   {
    "id": "ultima",
    "titulo": {
-    "es": "La ronda más reciente · ronda 16",
-    "en": "The most recent round · round 16"
+    "es": "La ronda más reciente · ronda 17",
+    "en": "The most recent round · round 17"
    },
    "tabla": {
     "cab": {
@@ -594,21 +615,21 @@
      "es": [
       [
        "Señales · cobertura",
-       "2 de 2",
+       "30 de 30",
        "100 %",
-       "34,2–100 %"
+       "88,6–100 %"
       ],
       [
        "Señales · precisión",
-       "2 de 2",
+       "30 de 30",
        "100 %",
-       "34,2–100 %"
+       "88,6–100 %"
       ],
       [
        "Extracción · datos correctos",
-       "156 de 156",
+       "396 de 396",
        "100 %",
-       "97,5–100 %"
+       "99–100 %"
       ],
       [
        "Control · sin ninguna señal",
@@ -620,21 +641,21 @@
      "en": [
       [
        "Signals · coverage",
-       "2 of 2",
+       "30 of 30",
        "100%",
-       "34.2–100%"
+       "88.6–100%"
       ],
       [
        "Signals · precision",
-       "2 of 2",
+       "30 of 30",
        "100%",
-       "34.2–100%"
+       "88.6–100%"
       ],
       [
        "Extraction · data right",
-       "156 of 156",
+       "396 of 396",
        "100%",
-       "97.5–100%"
+       "99–100%"
       ],
       [
        "Control · with no signal",
@@ -649,8 +670,8 @@
   {
    "id": "industrias",
    "titulo": {
-    "es": "Por industria y país · ronda 16",
-    "en": "By industry and country · round 16"
+    "es": "Por industria y país · ronda 17",
+    "en": "By industry and country · round 17"
    },
    "tabla": {
     "cab": {
@@ -674,21 +695,53 @@
     "filas": {
      "es": [
       [
-       "Entidad pública · Guatemala",
+       "construccion · Honduras",
        "Constanza, Fidel",
-       "2 de 2",
+       "10 de 10",
        "0",
-       "156 de 156",
+       "132 de 132",
+       "6,6 M"
+      ],
+      [
+       "oil-gas · Argentina",
+       "Constanza, Fidel",
+       "10 de 10",
+       "0",
+       "132 de 132",
+       "6,7 M"
+      ],
+      [
+       "salud · Costa Rica",
+       "Constanza, Fidel",
+       "10 de 10",
+       "0",
+       "132 de 132",
        "6,8 M"
       ]
      ],
      "en": [
       [
-       "Public entity · Guatemala",
+       "construccion · Honduras",
        "Constanza, Fidel",
-       "2 of 2",
+       "10 of 10",
        "0",
-       "156 of 156",
+       "132 of 132",
+       "6.6 M"
+      ],
+      [
+       "oil-gas · Argentina",
+       "Constanza, Fidel",
+       "10 of 10",
+       "0",
+       "132 of 132",
+       "6.7 M"
+      ],
+      [
+       "salud · Costa Rica",
+       "Constanza, Fidel",
+       "10 of 10",
+       "0",
+       "132 of 132",
        "6.8 M"
       ]
      ]
@@ -698,15 +751,15 @@
   {
    "id": "senales",
    "titulo": {
-    "es": "Lo que falló, uno por uno · rondas 1–16",
-    "en": "What failed, one by one · rounds 1–16"
+    "es": "Lo que falló, uno por uno · rondas 1–17",
+    "en": "What failed, one by one · rounds 1–17"
    },
    "parrafos": {
     "es": [
-     "19 fallas en 57 corridas, cada una con el defecto que la explica: su origen dice si falló el agente o la prueba. Las cifras son las de la calificación original: 4 de esas fallas vinieron de la prueba —el arnés o la clave—, no del agente, y con la prueba corregida se califican como correctas."
+     "19 fallas en 60 corridas, cada una con el defecto que la explica: su origen dice si falló el agente o la prueba. Las cifras son las de la calificación original: 4 de esas fallas vinieron de la prueba —el arnés o la clave—, no del agente, y con la prueba corregida se califican como correctas."
     ],
     "en": [
-     "19 failures in 57 runs, each with the defect that explains it: its origin says whether the agent or the test failed. The figures are those of the original grading: 4 of those failures came from the test —the harness or the key—, not from the agent, and with the test fixed they grade as right."
+     "19 failures in 60 runs, each with the defect that explains it: its origin says whether the agent or the test failed. The figures are those of the original grading: 4 of those failures came from the test —the harness or the key—, not from the agent, and with the test fixed they grade as right."
     ]
    },
    "tabla": {
@@ -1159,11 +1212,11 @@
    },
    "parrafos": {
     "es": [
-     "Las 16 rondas usaron 221,9 millones de tokens: 218,9 millones en las corridas calificadas y 3 en las que se repitieron después de corregir un defecto. En promedio, 3,8 millones por entidad.",
+     "Las 17 rondas usaron 242 millones de tokens: 239 millones en las corridas calificadas y 3 en las que se repitieron después de corregir un defecto. En promedio, 4 millones por entidad.",
      "El material es sintético. Si una versión es estable o de laboratorio lo dice esta evidencia, no su número: estable, con el piso del margen del 95 % en 95 % o más en señales y en datos sobre la corrida más reciente de cada entidad, y ninguna señal en los controles (decisión 0020)."
     ],
     "en": [
-     "The 16 rounds used 221.9 million tokens: 218.9 million in the graded runs and 3 in the ones repeated after fixing a defect. On average, 3.8 million per entity.",
+     "The 17 rounds used 242 million tokens: 239 million in the graded runs and 3 in the ones repeated after fixing a defect. On average, 4 million per entity.",
      "The material is synthetic. Whether a version is stable or laboratory is said by this evidence, not its number: stable, with the floor of the 95% margin at 95% or more for signals and data over each entity's most recent run, and no signal in the controls (decision 0020)."
     ]
    }

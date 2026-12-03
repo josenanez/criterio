@@ -1,14 +1,14 @@
 # Análisis estadístico de las pruebas · familia CTO
 
-Generado por `scripts/analisis_familias.py` desde `tests/evidencias/familias/cto/` · ronda más reciente: 5 · [English](ANALISIS.md)
+Generado por `scripts/analisis_familias.py` desde `tests/evidencias/familias/cto/` · ronda más reciente: 7 · [English](ANALISIS.md)
 
 No se edita a mano: cada cifra sale de la evidencia y el análisis se regenera con cada ronda.
 
 ## En una mirada
 
-La ronda más reciente, la 5, parcial, sobre 1 de las 10 entidades del material: 24 de 24 señales sembradas encontradas (margen del 95 %: 86,2–100 %) y 0 de más; 61 de 61 datos extraídos bien (100 %, margen del 95 %: 94–100 %); y 0 de 0 entidades de control sin ninguna señal.
+La ronda más reciente, la 7, parcial, sobre 3 de las 16 entidades del material: 72 de 72 señales sembradas encontradas (margen del 95 %: 94,9–100 %) y 0 de más; 183 de 183 datos extraídos bien (100 %, margen del 95 %: 97,9–100 %); y 0 de 0 entidades de control sin ninguna señal.
 
-Sumando las rondas 1–5, 216 de 216 señales encontradas, 0 de más y 572 de 572 datos bien. Las rondas repiten el mismo material: no son muestras independientes, y el margen se calcula sobre los casos de cada una.
+Sumando las rondas 1–7, 360 de 360 señales encontradas, 0 de más y 938 de 938 datos bien. Las rondas repiten el mismo material: no son muestras independientes, y el margen se calcula sobre los casos de cada una.
 
 ## Qué se probó y cómo
 
@@ -18,20 +18,20 @@ Cobertura: de las señales sembradas, cuántas encontró. Precisión: de las que
 
 |   |   |
 |---|---|
-| Rondas | 5; la más reciente, la 5, es parcial |
-| Material | telecomunicaciones · México |
+| Rondas | 7; la más reciente, la 7, es parcial |
+| Material | energia · Colombia, oil-gas · Brasil, oil-gas · México |
 | Entidades de control |  |
-| Corridas de una entidad | 10 |
-| Señales sembradas | 216 |
-| Datos calificados | 572 |
+| Corridas de una entidad | 16 |
+| Señales sembradas | 360 |
+| Datos calificados | 938 |
 
-## Resultados acumulados · rondas 1–5
+## Resultados acumulados · rondas 1–7
 
 | Métrica | Casos | Resultado | Margen del 95 % |
 |---|---|---|---|
-| Señales · cobertura | 216 de 216 | 100 % | 98,2–100 % |
-| Señales · precisión | 216 de 216 | 100 % | 98,2–100 % |
-| Extracción · datos correctos | 572 de 572 | 100 % | 99,3–100 % |
+| Señales · cobertura | 360 de 360 | 100 % | 98,9–100 % |
+| Señales · precisión | 360 de 360 | 100 % | 98,9–100 % |
+| Extracción · datos correctos | 938 de 938 | 100 % | 99,5–100 % |
 | Control · sin ninguna señal | 2 de 2 | 100 % | 34,2–100 % |
 
 ## Evolución por ronda
@@ -47,23 +47,27 @@ Una ronda que no corre todas las entidades es parcial: la primera, pequeña, ant
 | 3 | 1 | 100 % | 100 % | 100 % | 0 de 0 | 6,9 M | 0 |
 | 4 | 2 | 100 % | 100 % | 100 % | 0 de 0 | 14,1 M | 0 |
 | 5 | 1 | 100 % | 100 % | 100 % | 0 de 0 | 7 M | 0 |
+| 6 | 3 | 100 % | 100 % | 100 % | 0 de 0 | 20,7 M | 0 |
+| 7 | 3 | 100 % | 100 % | 100 % | 0 de 0 | 20,7 M | 0 |
 
-## La ronda más reciente · ronda 5
+## La ronda más reciente · ronda 7
 
 | Métrica | Casos | Resultado | Margen del 95 % |
 |---|---|---|---|
-| Señales · cobertura | 24 de 24 | 100 % | 86,2–100 % |
-| Señales · precisión | 24 de 24 | 100 % | 86,2–100 % |
-| Extracción · datos correctos | 61 de 61 | 100 % | 94–100 % |
+| Señales · cobertura | 72 de 72 | 100 % | 94,9–100 % |
+| Señales · precisión | 72 de 72 | 100 % | 94,9–100 % |
+| Extracción · datos correctos | 183 de 183 | 100 % | 97,9–100 % |
 | Control · sin ninguna señal | 0 de 0 | — | — |
 
-## Por industria y país · ronda 5
+## Por industria y país · ronda 7
 
 | Material | Agentes | Señales | De más | Extracción | Tokens |
 |---|---|---|---|---|---|
-| telecomunicaciones · México | Domingo, Fausto | 24 de 24 | 0 | 61 de 61 | 7 M |
+| energia · Colombia | Domingo, Fausto | 24 de 24 | 0 | 61 de 61 | 6,4 M |
+| oil-gas · Brasil | Domingo, Fausto | 24 de 24 | 0 | 61 de 61 | 7,2 M |
+| oil-gas · México | Domingo, Fausto | 24 de 24 | 0 | 61 de 61 | 7,1 M |
 
-## Lo que falló, uno por uno · rondas 1–5
+## Lo que falló, uno por uno · rondas 1–7
 
 Ninguna falla.
 
@@ -86,7 +90,7 @@ Ninguna falla.
 
 ## Consumo y próximo paso
 
-Las 5 rondas usaron 69,2 millones de tokens: 69,2 millones en las corridas calificadas y 0 en las que se repitieron después de corregir un defecto. En promedio, 6,9 millones por entidad.
+Las 7 rondas usaron 110,6 millones de tokens: 110,6 millones en las corridas calificadas y 0 en las que se repitieron después de corregir un defecto. En promedio, 6,9 millones por entidad.
 
 El material es sintético. Si una versión es estable o de laboratorio lo dice esta evidencia, no su número: estable, con el piso del margen del 95 % en 95 % o más en señales y en datos sobre la corrida más reciente de cada entidad, y ninguna señal en los controles (decisión 0020).
 

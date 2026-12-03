@@ -1192,13 +1192,16 @@ def peticiones_abiertas(state: Path) -> list:
     return salida
 
 
-def responder_peticion(state: Path, ident: str, today: dt.date) -> dict:
-    """Marca una petición como respondida. Lo único que el agente le escribe."""
+def responder_peticion(state: Path, ident: str, today: dt.date, respuesta: str | None = None) -> dict:
+    """Marca una petición como respondida, con lo que se respondió en dos o tres frases para que
+    quien preguntó lo lea en Rostrum. Lo único que el agente le escribe."""
     f = state / "peticiones" / f"{ident}.json"
     if not f.exists():
         raise SystemExit(f"no existe la petición {ident}")
     r = json.loads(f.read_text(encoding="utf-8"))
     r["respondida"] = today.isoformat()
+    if respuesta and respuesta.strip():
+        r["respuesta"] = respuesta.strip()[:2000]
     f.write_text(json.dumps(r, ensure_ascii=False, indent=2), encoding="utf-8")
     return r
 
@@ -2699,6 +2702,8 @@ def main() -> int:
                     help="qué se movió, qué se omitió, qué hay que mirar, para `corrida`")
     ap.add_argument("--id", default=None,
                     help="identificador de la petición, para `answered`")
+    ap.add_argument("--respuesta", default=None,
+                    help="lo que se respondió, en dos o tres frases, para `answered`: Rostrum lo muestra")
     ap.add_argument("--code", default=None,
                     help="código del proyecto que se mueve, para `impact`")
     ap.add_argument("--days", type=int, default=0,
@@ -2826,7 +2831,7 @@ def main() -> int:
     elif args.action == "answered":
         if not args.id:
             ap.error("--id es obligatorio para answered")
-        print(json.dumps(responder_peticion(args.state, args.id, today),
+        print(json.dumps(responder_peticion(args.state, args.id, today, args.respuesta),
                          ensure_ascii=False, indent=2))
     elif args.action == "index":
         if not args.docs:

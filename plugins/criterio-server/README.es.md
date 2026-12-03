@@ -273,6 +273,7 @@ despierte.
 | *Que revise un caso contra sus documentos* | Lo procesa desde cero, sin asumir nada de su último reporte |
 | *Que explique de dónde salió un dato* | Rastrea el dato hasta su documento y lo cita |
 | *Que algo no coincide con lo que sé* | **Alguien está diciendo qué documento falta.** Se registra con quién lo dijo y cuándo; no se escribe en la ficha |
+| *Que registre una decisión que tomé* | Acusa la decisión —quién, cuándo, hasta cuándo— y dice qué documento la formaliza. **No apaga ninguna señal**: la decisión queda junto a la señal en *Lo que se arrastra* y en el caso, y la señal se resuelve cuando el acta o la aprobación llega a su motor |
 
 Ese último es el que convierte el portal en algo más que una pantalla. La persona que sabe que
 el patrocinador cambió en el comité del 11, o que el otrosí ya se firmó, no va a ir a arreglar un
@@ -280,7 +281,9 @@ documento; va a decírselo a lo que tenga delante, si lo que tiene delante escuc
 
 **Una petición abierta rompe el silencio del agente** en su `*-wake`: es la única cosa que lo hace
 hablar sin ser aritmética de fechas, porque una persona preguntó y está esperando. Cuando la
-responde, la marca, y solo entonces deja de aparecer.
+responde, la marca con lo que respondió en dos o tres frases, y solo entonces deja de aparecer.
+**`/peticiones`** muestra todas, las abiertas y las respondidas, con esa respuesta: quien preguntó la
+lee en el portal, sin tener que estar en la conversación donde el agente la respondió.
 
 ## Publicarlo dentro de tu organización
 
@@ -368,6 +371,10 @@ De aquí para abajo es para quien lo va a publicar.
 | `/entidades` | Las entidades y los países del mapa, con las señales de cada área | La holding |
 | `/cruces` | Los casos que miran dos o más familias | El comité de dirección |
 | `/vence` | Lo pendiente con fecha, de todas las familias | La gerencia |
+| `/cambios` | Las señales nuevas y las resueltas entre dos fechas, en todas las familias; `?desde=&hasta=` | El comité de dirección |
+| `/insumos` | De cuándo son los documentos de cada agente, carpeta por carpeta, y cuántos llegaron después de su última corrida. Sin nombres de archivo | Quien responde por cada área |
+| `/buscar` | Buscar en todos los reportes y en el informe de la PMO; `?q=` | Todos |
+| `/peticiones` | Las peticiones de todos los agentes, abiertas y respondidas, con su respuesta | Quien preguntó |
 | `/consumo` | Los tokens de cada familia y de cada agente: los de esta organización, con un sí, y los de las pruebas | Quien paga el uso |
 | `/resumen/<familia>` | El resumen ejecutivo de una familia, en una página que se imprime | La presidencia y el comité |
 | `/corridas` | La historia de **todos los agentes**, y qué se arrastra | Todos |
@@ -389,6 +396,12 @@ desde el disco, comprimidas o impresas**. El servidor es una proyección, no el 
 `/estado.json` es el punto por el que un mecanismo de tu organización puede enterarse de que
 hay algo nuevo. **Mandar correos en nombre de alguien es una facultad que este plugin no va a
 tener**, así que ese paso lo da algo tuyo, no el plugin.
+
+**Lo que lee, lo recuerda veinte segundos.** Cada página recorre el estado de todos los agentes del
+mapa —la portada, el menú y lo que pide atención lo leen en cada visita—, y con doce familias son
+decenas de recorridos por página. Rostrum guarda lo leído unos segundos y una petición nueva lo
+borra; `ROSTRUM_CACHE_SEGUNDOS` cambia el plazo, y `0` lo apaga. No recuerda ningún cálculo: recuerda
+lo que ya estaba en disco.
 
 ## La historia, y por qué no se borra
 

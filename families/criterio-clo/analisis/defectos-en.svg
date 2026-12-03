@@ -2,20 +2,21 @@
 <rect width="760" height="340" fill="#050505"/>
 <text x="60" y="32" font-size="17" fill="#f5f4ef">Defects found per round</text>
 <text x="60" y="54" fill="#8a867e">15 in total, by the round they were found in</text>
-<rect x="68.2" y="80.0" width="24.8" height="210.0" fill="#4a4740"/><text x="80.6" y="74.0" text-anchor="middle" fill="#f5f4ef">5</text><text x="80.6" y="308" text-anchor="middle" fill="#8a867e">R1</text>
-<rect x="109.5" y="122.0" width="24.8" height="168.0" fill="#4a4740"/><text x="121.9" y="116.0" text-anchor="middle" fill="#f5f4ef">4</text><text x="121.9" y="308" text-anchor="middle" fill="#8a867e">R2</text>
-<rect x="150.8" y="290.0" width="24.8" height="0.0" fill="#4a4740"/><text x="163.1" y="284.0" text-anchor="middle" fill="#f5f4ef">0</text><text x="163.1" y="308" text-anchor="middle" fill="#8a867e">R3</text>
-<rect x="192.0" y="248.0" width="24.8" height="42.0" fill="#4a4740"/><text x="204.4" y="242.0" text-anchor="middle" fill="#f5f4ef">1</text><text x="204.4" y="308" text-anchor="middle" fill="#8a867e">R4</text>
-<rect x="233.2" y="248.0" width="24.8" height="42.0" fill="#4a4740"/><text x="245.6" y="242.0" text-anchor="middle" fill="#f5f4ef">1</text><text x="245.6" y="308" text-anchor="middle" fill="#8a867e">R5</text>
-<rect x="274.5" y="248.0" width="24.8" height="42.0" fill="#4a4740"/><text x="286.9" y="242.0" text-anchor="middle" fill="#f5f4ef">1</text><text x="286.9" y="308" text-anchor="middle" fill="#8a867e">R6</text>
-<rect x="315.8" y="206.0" width="24.8" height="84.0" fill="#4a4740"/><text x="328.1" y="200.0" text-anchor="middle" fill="#f5f4ef">2</text><text x="328.1" y="308" text-anchor="middle" fill="#8a867e">R7</text>
-<rect x="357.0" y="290.0" width="24.8" height="0.0" fill="#4a4740"/><text x="369.4" y="284.0" text-anchor="middle" fill="#f5f4ef">0</text><text x="369.4" y="308" text-anchor="middle" fill="#8a867e">R8</text>
-<rect x="398.2" y="290.0" width="24.8" height="0.0" fill="#4a4740"/><text x="410.6" y="284.0" text-anchor="middle" fill="#f5f4ef">0</text><text x="410.6" y="308" text-anchor="middle" fill="#8a867e">R9</text>
-<rect x="439.5" y="290.0" width="24.8" height="0.0" fill="#4a4740"/><text x="451.9" y="284.0" text-anchor="middle" fill="#f5f4ef">0</text><text x="451.9" y="308" text-anchor="middle" fill="#8a867e">R10</text>
-<rect x="480.8" y="290.0" width="24.8" height="0.0" fill="#4a4740"/><text x="493.1" y="284.0" text-anchor="middle" fill="#f5f4ef">0</text><text x="493.1" y="308" text-anchor="middle" fill="#8a867e">R11</text>
-<rect x="522.0" y="290.0" width="24.8" height="0.0" fill="#4a4740"/><text x="534.4" y="284.0" text-anchor="middle" fill="#f5f4ef">0</text><text x="534.4" y="308" text-anchor="middle" fill="#8a867e">R12</text>
-<rect x="563.2" y="290.0" width="24.8" height="0.0" fill="#4a4740"/><text x="575.6" y="284.0" text-anchor="middle" fill="#f5f4ef">0</text><text x="575.6" y="308" text-anchor="middle" fill="#8a867e">R13</text>
-<rect x="604.5" y="248.0" width="24.8" height="42.0" fill="#4a4740"/><text x="616.9" y="242.0" text-anchor="middle" fill="#f5f4ef">1</text><text x="616.9" y="308" text-anchor="middle" fill="#8a867e">R14</text>
-<rect x="645.8" y="290.0" width="24.8" height="0.0" fill="#4a4740"/><text x="658.1" y="284.0" text-anchor="middle" fill="#f5f4ef">0</text><text x="658.1" y="308" text-anchor="middle" fill="#8a867e">R15</text>
-<rect x="687.0" y="290.0" width="24.8" height="0.0" fill="#d5a84b"/><text x="699.4" y="284.0" text-anchor="middle" fill="#f5f4ef">0</text><text x="699.4" y="308" text-anchor="middle" fill="#8a867e">R16</text>
+<rect x="67.8" y="80.0" width="23.3" height="210.0" fill="#4a4740"/><text x="79.4" y="74.0" text-anchor="middle" fill="#f5f4ef">5</text><text x="79.4" y="308" text-anchor="middle" fill="#8a867e">R1</text>
+<rect x="106.6" y="122.0" width="23.3" height="168.0" fill="#4a4740"/><text x="118.2" y="116.0" text-anchor="middle" fill="#f5f4ef">4</text><text x="118.2" y="308" text-anchor="middle" fill="#8a867e">R2</text>
+<rect x="145.4" y="290.0" width="23.3" height="0.0" fill="#4a4740"/><text x="157.1" y="284.0" text-anchor="middle" fill="#f5f4ef">0</text><text x="157.1" y="308" text-anchor="middle" fill="#8a867e">R3</text>
+<rect x="184.2" y="248.0" width="23.3" height="42.0" fill="#4a4740"/><text x="195.9" y="242.0" text-anchor="middle" fill="#f5f4ef">1</text><text x="195.9" y="308" text-anchor="middle" fill="#8a867e">R4</text>
+<rect x="223.1" y="248.0" width="23.3" height="42.0" fill="#4a4740"/><text x="234.7" y="242.0" text-anchor="middle" fill="#f5f4ef">1</text><text x="234.7" y="308" text-anchor="middle" fill="#8a867e">R5</text>
+<rect x="261.9" y="248.0" width="23.3" height="42.0" fill="#4a4740"/><text x="273.5" y="242.0" text-anchor="middle" fill="#f5f4ef">1</text><text x="273.5" y="308" text-anchor="middle" fill="#8a867e">R6</text>
+<rect x="300.7" y="206.0" width="23.3" height="84.0" fill="#4a4740"/><text x="312.4" y="200.0" text-anchor="middle" fill="#f5f4ef">2</text><text x="312.4" y="308" text-anchor="middle" fill="#8a867e">R7</text>
+<rect x="339.5" y="290.0" width="23.3" height="0.0" fill="#4a4740"/><text x="351.2" y="284.0" text-anchor="middle" fill="#f5f4ef">0</text><text x="351.2" y="308" text-anchor="middle" fill="#8a867e">R8</text>
+<rect x="378.4" y="290.0" width="23.3" height="0.0" fill="#4a4740"/><text x="390.0" y="284.0" text-anchor="middle" fill="#f5f4ef">0</text><text x="390.0" y="308" text-anchor="middle" fill="#8a867e">R9</text>
+<rect x="417.2" y="290.0" width="23.3" height="0.0" fill="#4a4740"/><text x="428.8" y="284.0" text-anchor="middle" fill="#f5f4ef">0</text><text x="428.8" y="308" text-anchor="middle" fill="#8a867e">R10</text>
+<rect x="456.0" y="290.0" width="23.3" height="0.0" fill="#4a4740"/><text x="467.6" y="284.0" text-anchor="middle" fill="#f5f4ef">0</text><text x="467.6" y="308" text-anchor="middle" fill="#8a867e">R11</text>
+<rect x="494.8" y="290.0" width="23.3" height="0.0" fill="#4a4740"/><text x="506.5" y="284.0" text-anchor="middle" fill="#f5f4ef">0</text><text x="506.5" y="308" text-anchor="middle" fill="#8a867e">R12</text>
+<rect x="533.6" y="290.0" width="23.3" height="0.0" fill="#4a4740"/><text x="545.3" y="284.0" text-anchor="middle" fill="#f5f4ef">0</text><text x="545.3" y="308" text-anchor="middle" fill="#8a867e">R13</text>
+<rect x="572.5" y="248.0" width="23.3" height="42.0" fill="#4a4740"/><text x="584.1" y="242.0" text-anchor="middle" fill="#f5f4ef">1</text><text x="584.1" y="308" text-anchor="middle" fill="#8a867e">R14</text>
+<rect x="611.3" y="290.0" width="23.3" height="0.0" fill="#4a4740"/><text x="622.9" y="284.0" text-anchor="middle" fill="#f5f4ef">0</text><text x="622.9" y="308" text-anchor="middle" fill="#8a867e">R15</text>
+<rect x="650.1" y="290.0" width="23.3" height="0.0" fill="#4a4740"/><text x="661.8" y="284.0" text-anchor="middle" fill="#f5f4ef">0</text><text x="661.8" y="308" text-anchor="middle" fill="#8a867e">R16</text>
+<rect x="688.9" y="290.0" width="23.3" height="0.0" fill="#d5a84b"/><text x="700.6" y="284.0" text-anchor="middle" fill="#f5f4ef">0</text><text x="700.6" y="308" text-anchor="middle" fill="#8a867e">R17</text>
 <line x1="60" x2="720" y1="290" y2="290" stroke="#8a867e"/></svg>

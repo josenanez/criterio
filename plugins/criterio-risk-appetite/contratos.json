@@ -318,7 +318,8 @@
       ],
       "alimenta": [
         "appetite_statement_outdated",
-        "limit_breached_without_plan"
+        "limit_breached_without_plan",
+        "breach_plan_overdue"
       ]
     }
   }

@@ -85,12 +85,16 @@ el dato hasta su documento y citarlo; *corregir* es lo más valioso de todas —
 está diciendo que la evidencia no cuenta toda la historia. Eso **no se escribe en la
 ficha**: se registra como hallazgo, con quién lo dijo y cuándo, y el documento que
 falta es la pregunta que queda abierta. Ningún agente escribe la declaración.
+*decidir* es alguien que deja una decisión —acepta un riesgo, aprueba un cambio, asume un
+retraso, con su plazo—. Tampoco se escribe en la ficha ni apaga ninguna señal: se acusa con
+quién la tomó y cuándo, y se dice qué documento la formaliza —el acta del comité, la
+solicitud de cambio aprobada— para que el próximo barrido la procese.
 
 Solo después de responderla, márcala. Una petición sin marcar vuelve a aparecer mañana,
 y eso es correcto:
 
 ```
-python3 "${CLAUDE_PLUGIN_ROOT}/scripts/portafolio.py" answered --state <estado> --id <identificador>
+python3 "${CLAUDE_PLUGIN_ROOT}/scripts/portafolio.py" answered --state <estado> --id <identificador> --respuesta "<lo que respondiste, en dos o tres frases, con su cita>"
 ```
 
 Si no pudiste responder una, **déjala sin marcar y dilo**. Es mejor que vuelva a

@@ -275,6 +275,7 @@ when it wakes.
 | *Review a case against its documents* | It processes it from scratch, assuming nothing from its last report |
 | *Explain where a figure came from* | It traces the figure to its document and cites it |
 | *Something does not match what I know* | **Someone is saying which document is missing.** It is recorded with who said it and when; it is not written into the record |
+| *Record a decision I made* | Acknowledges the decision —who, when, until when— and says which document formalises it. **It does not close any signal**: the decision sits next to the signal in *What drags on* and on the case, and the signal is resolved when the minutes or the approval reach its engine |
 
 That last one is what turns the portal into more than a screen. The person who knows the sponsor
 changed at the committee on the 11th, or that the amendment has been signed, is not going to go
@@ -283,7 +284,9 @@ listens.
 
 **An open request breaks the agent's silence** in its `*-wake`: it is the only thing that makes it
 speak without being date arithmetic, because a person asked and is waiting. When it answers, it
-marks it, and only then does it stop appearing.
+marks it with what it answered in two or three sentences, and only then does it stop appearing.
+**`/peticiones`** shows them all, open and answered, with that answer: whoever asked reads it in
+the portal, without having been in the conversation where the agent answered it.
 
 ## Publishing it inside your organisation
 
@@ -371,6 +374,10 @@ From here down is for whoever is going to publish it.
 | `/entidades` | The entities and countries on the map, with each area's signals | The holding |
 | `/cruces` | The cases two or more families looked at | The executive committee |
 | `/vence` | Everything pending with a date, across every family | Management |
+| `/cambios` | The signals that appeared and those resolved between two dates, across every family; `?desde=&hasta=` | The executive committee |
+| `/insumos` | How old each agent's documents are, folder by folder, and how many arrived after its last run. No file names | Whoever answers for each area |
+| `/buscar` | Search every report and the PMO report; `?q=` | Everyone |
+| `/peticiones` | Every agent's requests, open and answered, with their answer | Whoever asked |
 | `/consumo` | The tokens of each family and each agent: this organisation's, with a yes, and the tests' | Whoever pays for the usage |
 | `/resumen/<familia>` | A family's executive summary, on one printable page | The president and the committee |
 | `/corridas` | The history of **every agent**, and what is being carried | Everyone |
@@ -392,6 +399,12 @@ printed**. The server is a projection, not the owner.
 `/estado.json` is the point through which a mechanism of your organisation can find out there is
 something new. **Sending email on someone's behalf is a power this plugin will not have**, so that
 step is taken by something of yours, not by the plugin.
+
+**What it reads, it remembers for twenty seconds.** Every page walks the state of every agent on
+the map —the home page, the menu and what needs attention read it on each visit—, and with twelve
+families that is dozens of walks per page. Rostrum keeps what it read for a few seconds and a new
+request clears it; `ROSTRUM_CACHE_SEGUNDOS` changes the window, and `0` turns it off. It remembers no
+calculation: it remembers what was already on disk.
 
 ## The history, and why it is not deleted
 

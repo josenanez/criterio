@@ -40,8 +40,11 @@ import argparse
 import datetime as dt
 import html
 import json
+import os
 import re
 import sys
+import threading
+import time
 import urllib.parse
 import uuid
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -85,6 +88,10 @@ RUTAS = {
     '/historia/<codigo>': 'la línea de tiempo de un caso: desde cuándo arrastra cada señal',
     '/corte': 'qué cambió campo por campo entre dos cortes · ?a=<fecha>&b=<fecha>',
     '/peticion': 'POST · deja una pregunta escrita para el agente',
+    '/peticiones': 'las peticiones de todos los agentes: las abiertas y las respondidas, con su respuesta',
+    '/insumos': 'de cuándo son los documentos de cada agente, por carpeta, y cuántos llegaron después de su última corrida',
+    '/cambios': 'las señales nuevas y las resueltas entre dos fechas, en todas las familias · ?desde=&hasta=',
+    '/buscar': 'buscar en todos los reportes y en el informe de la PMO · ?q=',
 }
 
 # Cada ruta amable apunta al archivo que `informe.py` escribió, y **redirige** en vez
@@ -106,8 +113,12 @@ ASUNTOS = {
     'revisar': 'Que revise un caso contra sus documentos (un proyecto, un contrato, un periodo)',
     'explicar': 'Que explique de dónde salió un dato',
     'corregir': 'Que algo de lo publicado no coincide con lo que sé',
+    'decidir': 'Que registre una decisión que tomé (acepto, apruebo o asumo algo, con su plazo)',
     'otra': 'Otra cosa',
 }
+# En una tabla, el asunto en dos palabras.
+ASUNTO_CORTO = {'revisar': 'Revisar un caso', 'explicar': 'Explicar un dato', 'corregir': 'No coincide',
+                'decidir': 'Una decisión', 'otra': 'Otra cosa'}
 
 EXTRA = f"""
 .num{{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}}
@@ -227,6 +238,15 @@ a.cifra:hover{{border-color:{informe.ORO}}}
   margin:.35em 0 .3em;line-height:1.25}}
 .puerta .d{{font-size:.93rem;color:{informe.APAGADO};margin:0}}
 form.pide{{margin:14px 0 0;max-width:720px}}
+form.busca,form.fechas{{display:flex;flex-wrap:wrap;align-items:flex-end;gap:0 12px;max-width:720px;margin:0 0 18px}}
+form.busca label,form.fechas label{{flex:1 1 100%}}
+form.busca input{{flex:1 1 300px;width:auto}}
+form.fechas input{{flex:0 1 190px;width:auto}}
+form.busca button,form.fechas button{{margin-top:8px}}
+ul.hallados{{list-style:none;padding:0;margin:0}}
+ul.hallados li{{padding:12px 0;border-bottom:1px solid {informe.FILETE_SUAVE};line-height:1.5}}
+mark{{background:{informe.FILETE_ORO};color:{informe.TINTA};padding:0 2px}}
+p.insumos{{margin:4px 0 14px;font-size:.95rem;color:{informe.TINTA}}}
 form.pide .par{{display:flex;flex-wrap:wrap;gap:0 18px}}
 form.pide .par > div{{flex:1 1 260px}}
 label{{display:block;font-size:.85rem;color:{informe.TINTA};font-weight:600;margin:18px 0 6px}}
@@ -743,6 +763,10 @@ def privados_de(entradas: list) -> dict:
 
 
 def historia(entradas: list) -> dict:
+    return recordar(('historia', tuple(_clave(x) for x in entradas)), lambda: _historia(entradas))
+
+
+def _historia(entradas: list) -> dict:
     """Las corridas de todos los agentes del mapa en una sola línea de tiempo, y de cada caso
     desde cuándo arrastra cada señal. Todos escriben su historia con el mismo esquema, así que se
     lee igual sin importar la familia (ADR 0010)."""
@@ -781,6 +805,10 @@ def historia(entradas: list) -> dict:
 
 
 def indice(evidencia: Path, entradas: list) -> list:
+    return recordar(('indice', str(evidencia), tuple(_clave(x) for x in entradas)), lambda: _indice(evidencia, entradas))
+
+
+def _indice(evidencia: Path, entradas: list) -> list:
     """Todas las corridas que hay en disco, de las dos fuentes, en una sola lista.
 
     Del arnés: `.criterio/corridas/<agente>/corridas.json`, una por invocación, con la
@@ -900,6 +928,9 @@ def arbol(corridas: list, activa: str = "", entradas: list | None = None, hoy: s
            li('/cruces', 'Lo que cruza', 'casos de dos o más familias'),
            li('/vence', 'Lo que vence', 'con fecha, de todas las familias',
               at['pasadas'], alerta=True),
+           li('/cambios', 'Qué cambió', 'señales nuevas y resueltas'),
+           li('/insumos', 'Los documentos', 'de cuándo es lo que procesa cada agente', at['sin_procesar']),
+           li('/buscar', 'Buscar', 'en todos los reportes'),
            '</ul><p class="g">Las familias</p>']
     for s_ in familias_de(entradas):
         f_ = FAMILIAS[s_]
@@ -917,6 +948,7 @@ def arbol(corridas: list, activa: str = "", entradas: list | None = None, hoy: s
     out += ['<p class="g">El rastro</p><ul>',
             li('/corridas', 'Todas las corridas', 'qué corrió, cuándo y qué encontró'),
             li('/arrastres', 'Lo que se arrastra', 'señales que siguen corte tras corte'),
+            li('/peticiones', 'Las peticiones', 'abiertas y respondidas', at['peticiones']),
             li('/consumo', 'El consumo', 'los tokens de cada familia y cada agente')]
     if "portafolio" in areas:
         out.append(li('/corte', 'Qué cambió entre dos cortes', 'campo por campo, en los proyectos'))
@@ -983,7 +1015,8 @@ def atencion(entradas: list, hoy: str) -> dict:
             'pronto': sum(1 for f_, *_ in filas if f_ and hoy <= f_ <= en30),
             'total': len(filas), 'senales': senales, 'privadas': privadas,
             'peticiones': sum(len(pendientes(x['_estado'], ROBOT_DE.get(x['area']))) for x in entradas
-                              if x.get('_estado') is not None and x['_estado'].is_dir())}
+                              if x.get('_estado') is not None and x['_estado'].is_dir()),
+            'sin_procesar': sum(1 for x in entradas if (insumos(x) or {}).get('nuevos'))}
 
 
 def con_arbol(pagina_html: str, activa: str = "") -> str:
@@ -1005,7 +1038,7 @@ def rellenar_arbol(pagina_html: str, corridas: list, entradas: list | None = Non
     return pagina_html.replace(m.group(0), arbol(corridas, m.group(1).strip(), entradas, hoy), 1)
 
 
-def arrastres(h: dict, hoy: str) -> str:
+def arrastres(h: dict, hoy: str, entradas: list | None = None) -> str:
     """Lo que lleva varios cortes sin resolverse: la lista con la que se arma un comité."""
     filas = []
     for codigo, senales in h["casos"].items():
@@ -1020,12 +1053,14 @@ def arrastres(h: dict, hoy: str) -> str:
         cuerpo.append('<div class="bloque"><p>Nada lleva dos cortes seguidos todavía: hace falta '
                       'más de una corrida para que algo se arrastre.</p></div>')
     else:
+        dec = decisiones_por_caso(entradas or [])
         cuerpo += ['<div class="bloque"><table><thead><tr><th>Caso</th><th>Señal</th>'
-                   '<th>Cortes seguidos</th><th>Desde</th></tr></thead><tbody>']
+                   '<th>Cortes seguidos</th><th>Desde</th><th>Decisión registrada</th></tr></thead><tbody>']
         for n_, codigo, sig, desde in filas[:200]:
+            d_ = dec.get(codigo) or []
             cuerpo.append(f'<tr><td><a href="/caso/{e(seg(codigo))}">{e(codigo)}</a></td>'
                           f'<td>{senal(sig)}</td><td class="n">{n_}</td>'
-                          f'<td class="nw">{e(desde)}</td></tr>')
+                          f'<td class="nw">{e(desde)}</td><td>{frase_decision(d_[-1]) if d_ else "—"}</td></tr>')
         cuerpo.append('</tbody></table></div>')
     cuerpo.append(AVISO_HISTORIA)
     return pagina('Lo que se arrastra', "".join(cuerpo), hoy, nav(('/corridas', 'Historia'), ('', 'Lo que se arrastra')), '/arrastres')
@@ -1089,7 +1124,8 @@ def vista_caso(todas: list, h: dict, informe_dir: Path, codigo: str, hoy: str, e
     suyas = [c for c in todas if c.get("caso") == codigo]
     senales = h["casos"].get(codigo) or {}
     vence = [f for f in pendientes_con_fecha(entradas or []) if f[2].get('caso') == codigo]
-    if not suyas and not senales and not vence and not (informe_dir / f'{codigo}.html').is_file():
+    if not suyas and not senales and not vence and not (informe_dir / f'{codigo}.html').is_file() \
+            and not decisiones_por_caso(entradas or []).get(codigo):
         return 404, error(404, f'No hay nada sobre {codigo}', hoy)
     que_es = caso_es(codigo)
     enlaces = []
@@ -1127,6 +1163,13 @@ def vista_caso(todas: list, h: dict, informe_dir: Path, codigo: str, hoy: str, e
                               f'<td>{"<a href=" + chr(34) + "/agente/" + e(quien_) + chr(34) + ">" + e(NOMBRE.get(quien_, quien_)) + "</a>" if quien_ else "—"}</td>'
                               f'<td class="nw">{e(desde)}</td><td class="n">{n_}</td></tr>')
             cuerpo.append('</tbody></table></div>')
+    decs = decisiones_por_caso(entradas or []).get(codigo) or []
+    if decs:
+        cuerpo += ['<h2>Las decisiones registradas en el portal</h2>',
+                   '<div class="bloque"><p>Las dejó una persona en Rostrum. No apagan ninguna señal: el agente las acusa y '
+                   'pide el documento que las formaliza, y la señal se resuelve cuando ese documento llega a su motor.</p><ul>']
+        cuerpo += [f'<li>{frase_decision(r)}</li>' for r in decs]
+        cuerpo.append('</ul></div>')
     if vence:
         cuerpo += ['<h2>Lo que vence</h2>', '<div class="bloque"><table><thead><tr><th>Fecha</th><th>Agente</th>'
                    '<th>Qué</th><th>Estado</th></tr></thead><tbody>']
@@ -1266,6 +1309,10 @@ def frescura(informe_dir: Path, estado: Path, entradas: list | None = None) -> d
 # entrada del mapa y los muestra tal cual. No los recalcula: la fecha de cada uno es la del motor.
 
 def resultados_de(x: dict) -> list:
+    return recordar(('resultados',) + _clave(x), lambda: _resultados_de(x))
+
+
+def _resultados_de(x: dict) -> list:
     """El `resultados.json` más reciente de cada ámbito del estado —el cierre, el presupuesto, los
     contratos, el cumplimiento—, con lo que el motor escribió y cuándo."""
     d = x.get('_estado')
@@ -1300,6 +1347,10 @@ def resultados_de(x: dict) -> list:
 
 
 def reportes_de(x: dict) -> list:
+    return recordar(('reportes',) + _clave(x), lambda: _reportes_de(x))
+
+
+def _reportes_de(x: dict) -> list:
     """Los reportes que el motor dejó en el estado, del más nuevo al más viejo."""
     d = x.get('_estado')
     if d is None or not d.is_dir():
@@ -1337,6 +1388,356 @@ def edad(iso, ahora=None):
         return (ahora - dt.datetime.fromisoformat(iso)).days
     except ValueError:
         return None
+
+
+# ---------------------------------------------------------------- la memoria corta
+#
+# Cada página recorre el estado de todos los agentes del mapa: la portada, el árbol y lo que pide
+# atención lo leen otra vez en cada visita. Con doce familias son decenas de recorridos por página.
+# Lo leído se guarda unos segundos (ROSTRUM_CACHE_SEGUNDOS, 20 por omisión; 0 la apaga) y una
+# petición nueva lo borra. Nada se calcula aquí: se recuerda lo que ya estaba en disco.
+
+CACHE_SEGUNDOS = float(os.environ.get('ROSTRUM_CACHE_SEGUNDOS', '20') or 0)
+_MEMORIA: dict = {}
+_CANDADO = threading.Lock()
+
+
+def recordar(clave, fn):
+    if CACHE_SEGUNDOS <= 0:
+        return fn()
+    ahora = time.monotonic()
+    with _CANDADO:
+        v = _MEMORIA.get(clave)
+    if v is not None and ahora - v[0] < CACHE_SEGUNDOS:
+        return v[1]
+    r = fn()
+    with _CANDADO:
+        _MEMORIA[clave] = (ahora, r)
+    return r
+
+
+def olvidar():
+    with _CANDADO:
+        _MEMORIA.clear()
+
+
+def _clave(x: dict) -> tuple:
+    return (x.get('id'), str(x.get('_estado')), str(x.get('_documentos')))
+
+
+# ---------------------------------------------------------------- los documentos de cada agente
+#
+# La portada dice de cuándo es lo que se ve; esto dice de cuándo es lo que el agente procesó. Una
+# señal calculada sobre una exportación de hace dos meses se ve igual que una de ayer, y no lo es.
+# Se cuentan los archivos de cada carpeta de primer nivel y la fecha del más reciente, sin nombres:
+# el nombre de un archivo puede decir más de lo que el portal debe publicar.
+
+OCULTOS = re.compile(r'^(\.|~\$|estado-)|\.(lock|tmp)$', re.I)
+TOPE_ARCHIVOS = 20000
+# La marca que deja el setup en la carpeta de documentos es del agente, no un documento.
+MARCAS = {d.get('marca') for d in mapa.raiz_mod.DESTINO.values() if d.get('marca')}
+
+
+def insumos(x: dict) -> dict | None:
+    """Las carpetas de documentos de una entrada del mapa: cuántos archivos, de cuándo es el más
+    reciente y cuántos llegaron después de la última corrida del agente."""
+    d = x.get('_documentos')
+    if d is None or not Path(d).is_dir():
+        return None
+
+    def leer():
+        ultima = max((r['escrito'] for r in resultados_de(x)), default=None)
+        if ultima is None:
+            h = (ultima_pmo(x) or {}) if x['area'] == 'portafolio' else {}
+            ultima = h.get('fecha')
+        corte = dt.datetime.fromisoformat(ultima).timestamp() if ultima and 'T' in ultima else (
+            dt.datetime.fromisoformat(ultima + 'T23:59:59+00:00').timestamp() if ultima else None)
+        carpetas, vistos, nuevos = {}, 0, 0
+        for raiz_, dirs, archivos in os.walk(d):
+            dirs[:] = sorted(z for z in dirs if not OCULTOS.search(z))
+            rel = Path(raiz_).relative_to(d).parts
+            nombre = rel[0] if rel else '(la carpeta misma)'
+            for a in archivos:
+                if OCULTOS.search(a) or a in MARCAS:
+                    continue
+                vistos += 1
+                if vistos > TOPE_ARCHIVOS:
+                    break
+                try:
+                    m = os.stat(os.path.join(raiz_, a)).st_mtime
+                except OSError:
+                    continue
+                c = carpetas.setdefault(nombre, {'carpeta': nombre, 'archivos': 0, 'reciente': 0.0, 'nuevos': 0})
+                c['archivos'] += 1
+                c['reciente'] = max(c['reciente'], m)
+                if corte is not None and m > corte:
+                    c['nuevos'] += 1
+                    nuevos += 1
+        filas = []
+        for c in sorted(carpetas.values(), key=lambda c: c['carpeta']):
+            filas.append(dict(c, reciente=dt.datetime.fromtimestamp(c['reciente'], dt.timezone.utc).isoformat(timespec='seconds')))
+        return {'carpetas': filas, 'archivos': sum(c['archivos'] for c in filas),
+                'reciente': max((c['reciente'] for c in filas), default=None),
+                'nuevos': nuevos if corte is not None else None, 'ultima_corrida': ultima,
+                'tope': vistos > TOPE_ARCHIVOS}
+    return recordar(('insumos',) + _clave(x), leer)
+
+
+def linea_insumos(x: dict, hoy: str) -> str:
+    """Una frase para la página de la familia: de cuándo es lo que procesó este agente."""
+    i = insumos(x)
+    if not i or not i['archivos']:
+        return ''
+    dias = edad(i['reciente'])
+    out = (f'<p class="insumos">Sus documentos: <b>{informe.plural(i["archivos"], "archivo", "archivos")}</b>, '
+           f'el más reciente del {e(i["reciente"][:10])}' + (f' (hace {informe.plural(dias, "día", "días")})' if dias and dias > 0 else '') + '. ')
+    if i['nuevos']:
+        out += (f'<b>{informe.plural(i["nuevos"], "archivo llegó", "archivos llegaron")} después de su última corrida</b>: '
+                'lo de arriba todavía no lo incluye. ')
+    return out + f'<a href="/insumos#{e(seg(x["id"]))}">Por carpeta</a>.</p>'
+
+
+def vista_insumos(entradas: list, hoy: str) -> tuple:
+    filas, sin = [], []
+    for x in sorted(entradas, key=lambda x: (list(AGENTES).index(x['area']) if x['area'] in AGENTES else 99, x['id'])):
+        i = insumos(x)
+        if i is None:
+            sin.append(x)
+            continue
+        filas.append((x, i))
+    pendientes_ = sum(1 for _, i in filas if i['nuevos'])
+    cuerpo = [f'<p class="entrada">De cuándo es lo que procesa cada agente: cuántos archivos hay en cada carpeta de sus '
+              'documentos, la fecha del más reciente y cuántos llegaron después de su última corrida. La fecha es la '
+              'de modificación del archivo en este equipo, no la que dice el documento. Los nombres de los archivos no '
+              'se publican.</p>']
+    if pendientes_:
+        cuerpo.append(f'<p class="aviso">{informe.plural(pendientes_, "agente tiene", "agentes tienen")} documentos que '
+                      'llegaron después de su última corrida: lo que muestran sus páginas todavía no los incluye.</p>')
+    for x, i in filas:
+        cab = (f'<h2 id="{e(seg(x["id"]))}" class="t"><a href="/agente/{e(x["area"])}">{e(quien(x))}</a> · '
+               f'{e(nombre_familia(FAMILIA_DE.get(x["area"], "")))}</h2>')
+        ult = (f'Su última corrida: <b>{e((i["ultima_corrida"] or "")[:16].replace("T", " "))}</b>.'
+               if i['ultima_corrida'] else 'Todavía no ha corrido.')
+        cuerpo.append(f'<div class="bloque">{cab}<p>{ult}'
+                      + (f' <b>{informe.plural(i["nuevos"], "archivo nuevo", "archivos nuevos")}</b> desde entonces.' if i['nuevos'] else '')
+                      + '</p>')
+        if not i['carpetas']:
+            cuerpo.append('<p>La carpeta de documentos está vacía.</p></div>')
+            continue
+        cuerpo.append('<table class="apila"><thead><tr><th>Carpeta</th><th class="num">Archivos</th><th>El más reciente</th>'
+                      '<th class="num">Después de la última corrida</th></tr></thead><tbody>')
+        for c in i['carpetas']:
+            dias = edad(c['reciente'])
+            cuerpo.append(f'<tr><td><code>{e(c["carpeta"])}</code></td><td class="num">{c["archivos"]}</td>'
+                          f'<td class="nw">{e(c["reciente"][:10])}' + (f' · hace {informe.plural(dias, "día", "días")}' if dias and dias > 0 else '') + '</td>'
+                          f'<td class="num">{c["nuevos"] if i["ultima_corrida"] else "—"}</td></tr>')
+        cuerpo.append('</tbody></table>' + ('<p class="entrada">Se contaron los primeros 20 000 archivos.</p>' if i['tope'] else '') + '</div>')
+    if sin:
+        cuerpo.append('<div class="bloque"><h2 class="t">Sin carpeta de documentos en el mapa</h2><p>'
+                      + ', '.join(e(quien(x)) for x in sin)
+                      + '. Su configuración no dice dónde están, o la carpeta no existe en este equipo.</p></div>')
+    return 200, pagina('De cuándo son los documentos', "".join(cuerpo), hoy, nav(('', 'Los documentos')), '/insumos')
+
+
+# ---------------------------------------------------------------- las peticiones, todas
+
+def peticiones_todas(entradas: list) -> list:
+    """Todas las peticiones del mapa, abiertas y respondidas. Dos agentes de una familia comparten
+    el estado: cada buzón se lee una vez."""
+    vistos, out = set(), []
+    for x in entradas:
+        d = x.get('_estado')
+        if d is None or not buzon(d).is_dir():
+            continue
+        b = buzon(d).resolve()
+        if b in vistos:
+            continue
+        vistos.add(b)
+        for f in sorted(b.glob('*.json')):
+            try:
+                r = json.loads(f.read_text(encoding='utf-8'))
+            except (OSError, json.JSONDecodeError):
+                continue
+            if isinstance(r, dict):
+                out.append(dict(r, _area=x['area']))
+    return out
+
+
+def vista_peticiones(entradas: list, hoy: str) -> tuple:
+    todas_ = peticiones_todas(entradas)
+    abiertas = sorted((r for r in todas_ if not r.get('respondida')), key=lambda r: r.get('recibida') or '')
+    hechas = sorted((r for r in todas_ if r.get('respondida')), key=lambda r: (r.get('respondida') or '', r.get('recibida') or ''), reverse=True)
+
+    def fila(r, con_respuesta):
+        texto = r.get('texto') or ''
+        corto = texto if len(texto) <= 280 else texto[:280].rsplit(' ', 1)[0] + '…'
+        out = (f'<tr><td class="nw">{e((r.get("recibida") or "")[:16].replace("T", " "))}</td>'
+               f'<td>{e(r.get("para") or NOMBRE.get(r.get("_area"), r.get("_area") or "—"))}</td>'
+               f'<td>{e(ASUNTO_CORTO.get(r.get("asunto"), r.get("asunto") or "—"))}</td>'
+               f'<td>{("<a href=" + chr(34) + "/caso/" + e(seg(r["proyecto"])) + chr(34) + ">" + e(r["proyecto"]) + "</a>") if r.get("proyecto") else "—"}</td>'
+               f'<td>{e(r.get("de") or "no lo dijo")}</td><td>{e(corto)}</td>')
+        if con_respuesta:
+            out += (f'<td class="nw">{e(r.get("respondida"))}</td>'
+                    f'<td>{e(r.get("respuesta")) if r.get("respuesta") else "<span class=" + chr(34) + "cita" + chr(34) + ">El agente la respondió en su corrida; no dejó el texto aquí.</span>"}</td>')
+        return out + '</tr>'
+
+    cab = '<th>Recibida</th><th>Para</th><th>Asunto</th><th>Caso</th><th>Quién</th><th>Lo que pidió</th>'
+    cuerpo = ['<p class="entrada">Lo que la gente le ha pedido a los agentes desde este portal. Una abierta la toma su agente '
+              'en la próxima corrida; una respondida dice cuándo y, si el agente la dejó, la respuesta. Nada de esto '
+              'cambia una ficha.</p>',
+              f'<h2>Abiertas · {len(abiertas)}</h2>']
+    if abiertas:
+        cuerpo += [f'<div class="bloque"><table class="apila"><thead><tr>{cab}</tr></thead><tbody>',
+                   ''.join(fila(r, False) for r in abiertas), '</tbody></table></div>']
+    else:
+        cuerpo.append('<div class="bloque"><p>Ninguna petición espera respuesta.</p></div>')
+    cuerpo.append(f'<h2>Respondidas · {len(hechas)}</h2>')
+    if hechas:
+        cuerpo += [f'<div class="bloque"><table class="apila"><thead><tr>{cab}<th>Respondida</th><th>Respuesta</th></tr></thead><tbody>',
+                   ''.join(fila(r, True) for r in hechas[:200]), '</tbody></table></div>']
+        if len(hechas) > 200:
+            cuerpo.append(f'<p class="entrada">Se muestran las 200 más recientes de {len(hechas)}.</p>')
+    else:
+        cuerpo.append('<div class="bloque"><p>Todavía no hay peticiones respondidas.</p></div>')
+    cuerpo.append('<p class="entrada"><a href="/#preguntar">Dejar una petición</a>.</p>')
+    return 200, pagina('Las peticiones', "".join(cuerpo), hoy, nav(('', 'Las peticiones')), '/peticiones')
+
+
+def decisiones_por_caso(entradas: list) -> dict:
+    """Las decisiones que alguien dejó en el portal, por caso. No apagan ninguna señal: se muestran
+    junto a ella, con quién y cuándo, hasta que el documento que la formaliza llegue al motor."""
+    out = {}
+    for r in peticiones_todas(entradas):
+        if r.get('asunto') == 'decidir' and r.get('proyecto'):
+            out.setdefault(r['proyecto'], []).append(r)
+    for v in out.values():
+        v.sort(key=lambda r: r.get('recibida') or '')
+    return out
+
+
+def frase_decision(r: dict) -> str:
+    texto = r.get('texto') or ''
+    corto = texto if len(texto) <= 160 else texto[:160].rsplit(' ', 1)[0] + '…'
+    return (f'{e(r.get("de") or "Alguien")} el {e((r.get("recibida") or "")[:10])}: «{e(corto)}»'
+            + (' · acusada por el agente' if r.get('respondida') else ' · el agente aún no la acusa'))
+
+
+# ---------------------------------------------------------------- qué cambió, en todas las familias
+
+def vista_cambios(entradas: list, hoy: str, desde: str = '', hasta: str = '') -> tuple:
+    """Las señales que aparecieron y las que se resolvieron entre dos fechas, en todas las familias,
+    desde la historia de corridas que cada agente deja con el mismo esquema (ADR 0010)."""
+    try:
+        hasta = dt.date.fromisoformat(hasta).isoformat() if hasta else hoy[:10]
+        desde = dt.date.fromisoformat(desde).isoformat() if desde else (dt.date.fromisoformat(hasta) - dt.timedelta(days=30)).isoformat()
+    except ValueError:
+        return 400, error(400, 'Las fechas van como AAAA-MM-DD', hoy)
+    h = historia(entradas)
+    nuevas, resueltas, siguen = [], [], 0
+    for codigo, senales in h['casos'].items():
+        for sig, x in senales.items():
+            if desde <= (x.get('primera') or '') <= hasta:
+                nuevas.append((x.get('primera'), codigo, sig, x))
+            if x.get('resuelta_en') and desde <= x['resuelta_en'] <= hasta:
+                resueltas.append((x['resuelta_en'], codigo, sig, x))
+            elif not x.get('resuelta_en') and (x.get('primera') or '') < desde:
+                siguen += 1
+
+    def tabla(filas, col):
+        out = [f'<div class="bloque"><table class="apila"><thead><tr><th>{col}</th><th>Familia</th><th>Agente</th>'
+               '<th>Caso</th><th>Señal</th></tr></thead><tbody>']
+        for fecha_, codigo, sig, x in sorted(filas, key=lambda z: (z[0] or '', z[1]), reverse=True)[:300]:
+            a = x.get('agente') or ''
+            out.append(f'<tr><td class="nw">{e(fecha_)}</td><td>{e(nombre_familia(FAMILIA_DE.get(a, "")) if a in FAMILIA_DE else "—")}</td>'
+                       f'<td>{("<a href=" + chr(34) + "/agente/" + e(a) + chr(34) + ">" + e(NOMBRE.get(a, a)) + "</a>") if a else "—"}</td>'
+                       f'<td><a href="/caso/{e(seg(codigo))}">{e(codigo)}</a></td><td>{senal(sig)}</td></tr>')
+        out.append('</tbody></table></div>')
+        return ''.join(out)
+
+    cuerpo = [f'<p class="entrada">Lo que cambió del <b>{e(desde)}</b> al <b>{e(hasta)}</b> en las señales de todas las '
+              'familias, desde las corridas que cada agente registró. Una señal es nueva el día de la primera corrida '
+              'que la encontró, y resuelta el de la primera que ya no la encontró.</p>',
+              f'<form class="fechas" method="get" action="/cambios"><label for="desde">Desde</label>'
+              f'<input id="desde" name="desde" type="date" value="{e(desde)}"><label for="hasta">Hasta</label>'
+              f'<input id="hasta" name="hasta" type="date" value="{e(hasta)}"><button type="submit">Ver</button></form>',
+              '<div class="resumen">'
+              f'<a class="cifra{" mala" if nuevas else ""}" href="#nuevas"><span class="n">{len(nuevas)}</span><span class="q">señales nuevas</span></a>'
+              f'<a class="cifra" href="#resueltas"><span class="n">{len(resueltas)}</span><span class="q">resueltas</span></a>'
+              f'<a class="cifra" href="/arrastres"><span class="n">{siguen}</span><span class="q">abiertas desde antes</span></a></div>',
+              '<h2 id="nuevas">Las nuevas</h2>',
+              tabla(nuevas, 'Apareció') if nuevas else '<div class="bloque"><p>Ninguna señal apareció en esas fechas.</p></div>',
+              '<h2 id="resueltas">Las resueltas</h2>',
+              tabla(resueltas, 'Se resolvió') if resueltas else '<div class="bloque"><p>Ninguna señal se resolvió en esas fechas.</p></div>']
+    if 'portafolio' in areas_de(entradas):
+        cuerpo.append('<p class="entrada">En los proyectos, el cambio campo por campo entre dos cortes está en '
+                      '<a href="/corte">Qué cambió entre dos cortes</a>.</p>')
+    cuerpo.append(AVISO_HISTORIA)
+    return 200, pagina('Qué cambió', "".join(cuerpo), hoy, nav(('/corridas', 'Historia'), ('', 'Qué cambió')), '/cambios')
+
+
+# ---------------------------------------------------------------- buscar
+
+ETIQUETAS_HTML = re.compile(r'<(script|style)\b.*?</\1>|<[^>]+>', re.S | re.I)
+
+
+def textos_buscables(entradas: list) -> list:
+    """Lo que el portal ya publica, como texto: cada reporte de cada agente y cada página del informe
+    de la PMO. Lo privado no entra, porque `reportes_de` ya lo deja fuera."""
+    def leer():
+        out = []
+        for x in entradas:
+            d = x.get('_estado')
+            for rp in reportes_de(x):
+                try:
+                    t = (d / rp['ruta']).read_text(encoding='utf-8')
+                except (OSError, UnicodeDecodeError):
+                    continue
+                out.append({'titulo': f'{ETIQUETA.get(rp["comando"], rp["comando"])} · {quien(x)}',
+                            'ruta': ruta_reporte(x, rp['ruta']), 'fecha': rp['escrito'], 'texto': t})
+            inf = x.get('_informe')
+            if x['area'] == 'portafolio' and inf is not None and Path(inf).is_dir():
+                for p in sorted(Path(inf).glob('*.html')):
+                    try:
+                        t = html.unescape(ETIQUETAS_HTML.sub(' ', p.read_text(encoding='utf-8')))
+                    except (OSError, UnicodeDecodeError):
+                        continue
+                    out.append({'titulo': f'Informe de la PMO · {p.stem}', 'ruta': '/' + p.name,
+                                'fecha': dt.datetime.fromtimestamp(p.stat().st_mtime, dt.timezone.utc).isoformat()[:16].replace('T', ' '),
+                                'texto': re.sub(r'\s+', ' ', t)})
+        return out
+    return recordar(('buscables', tuple(_clave(x) for x in entradas)), leer)
+
+
+def vista_buscar(entradas: list, hoy: str, q: str = '') -> tuple:
+    q = (q or '').strip()[:80]
+    cuerpo = [f'<form class="busca" method="get" action="/buscar" role="search"><label for="q">Buscar en los reportes</label>'
+              f'<input id="q" name="q" type="search" value="{e(q)}" minlength="3" maxlength="80" '
+              'placeholder="Un caso, un contrato, un proveedor, un activo"><button type="submit">Buscar</button></form>']
+    if len(q) < 3:
+        cuerpo.append('<p class="entrada">Busca en todo lo que el portal publica: los reportes de cada agente y el informe de '
+                      'la PMO. Escribe al menos tres letras; da igual si van con mayúscula.</p>')
+        return 200, pagina('Buscar', "".join(cuerpo), hoy, nav(('', 'Buscar')), '/buscar')
+    patron = re.compile(re.escape(q), re.I)
+    hallados = []
+    for t in textos_buscables(entradas):
+        ms = list(patron.finditer(t['texto']))
+        if not ms:
+            continue
+        m = ms[0]
+        a, b = max(0, m.start() - 90), min(len(t['texto']), m.end() + 90)
+        trozo = t['texto'][a:b].replace('\n', ' ')
+        frag = (('…' if a else '') + e(trozo[:m.start() - a]) + f'<mark>{e(trozo[m.start() - a:m.end() - a])}</mark>'
+                + e(trozo[m.end() - a:]) + ('…' if b < len(t['texto']) else ''))
+        hallados.append((len(ms), t, frag))
+    hallados.sort(key=lambda z: (-z[0], z[1]['titulo']))
+    cuerpo.append(f'<p class="entrada"><b>{informe.plural(len(hallados), "documento", "documentos")}</b> con «{e(q)}».</p>')
+    if hallados:
+        cuerpo.append('<div class="bloque"><ul class="hallados">')
+        for n_, t, frag in hallados[:100]:
+            cuerpo.append(f'<li><a href="{e(t["ruta"])}">{e(t["titulo"])}</a> <span class="cita">'
+                          f'{e(t["fecha"])} · {informe.plural(n_, "vez", "veces")}</span><br>{frag}</li>')
+        cuerpo.append('</ul></div>')
+    return 200, pagina(f'Buscar «{q}»', "".join(cuerpo), hoy, nav(('', 'Buscar')), '/buscar')
 
 
 # ---------------------------------------------------------------- las páginas
@@ -1398,7 +1799,7 @@ def portada(fr: dict, hoy: str, org: str = '', entradas: list | None = None) -> 
     cola = ''
     if abiertas:
         cola = (f'<p class="aviso">Hay {informe.plural(abiertas, "petición sin responder", "peticiones sin responder")}. '
-                f'Cada agente toma las suyas en su próxima corrida.</p>')
+                f'Cada agente toma las suyas en su próxima corrida. <a href="/peticiones">Verlas, con las respondidas</a>.</p>')
 
     opciones = ''.join(f'<option value="{k}">{e(v)}</option>' for k, v in ASUNTOS.items())
     destinos = ''.join(f'<option value="{e(x["id"])}">{e(quien(x))}</option>'
@@ -1412,7 +1813,9 @@ def portada(fr: dict, hoy: str, org: str = '', entradas: list | None = None) -> 
     ]
     if n_senales or otras:
         cifras.append((n_senales, 'señales abiertas en las familias', '#familias', False))
-    cifras.append((at['peticiones'], 'preguntas sin responder', '/#preguntar', False))
+    cifras.append((at['peticiones'], 'preguntas sin responder', '/peticiones', False))
+    if at['sin_procesar']:
+        cifras.append((at['sin_procesar'], 'agentes con documentos que llegaron después de su última corrida', '/insumos', False))
     resumen = ''.join(f'<a class="cifra{" mala" if mala else ""}" href="{r}"><span class="n">{n}</span>'
                       f'<span class="q">{e(q)}</span></a>' for n, q, r, mala in cifras)
     tarjetas = ''.join(tarjeta_familia(s_, entradas, at, fr) for s_ in familias_de(entradas))
@@ -1489,6 +1892,9 @@ def vista_familia(entradas: list, sigla: str, hoy: str) -> tuple:
                           f'{e(AGENTES[a]["titulo"])}' + (f' · {e(x["nombre"])}' if x.get('nombre') else '')
                           + (f' · {informe.plural(len(pendientes(x["_estado"], ROBOT_DE[a])), "petición abierta", "peticiones abiertas")}' if x.get('_estado') and pendientes(x['_estado'], ROBOT_DE[a]) else '')
                           + '</h2></div>')
+            li_ = linea_insumos(x, hoy)
+            if li_:
+                cuerpo.append(li_)
             if not res and not reps:
                 cuerpo.append('<div class="bloque"><p>El agente todavía no ha dejado nada en su estado: '
                               'su primer comando es el setup.</p></div>')
@@ -2050,6 +2456,8 @@ def recibida(registro: dict, hoy: str) -> str:
 respondiendo en este momento</strong>, y decirlo es más honesto que un «en breve
 te contactamos».</p>
 <p>Si es urgente, el camino sigue siendo el de siempre: la persona responsable.</p>
+{'<p><strong>Una decisión no apaga ninguna señal.</strong> Queda junto a ella en el portal, con tu nombre y la fecha; el agente la acusa y dice qué documento la formaliza —el acta o la aprobación—, y la señal se resuelve cuando ese documento llega a su motor.</p>' if registro.get('asunto') == 'decidir' else ''}
+<p><a href="/peticiones">Ver todas las peticiones</a>.</p>
 </div>
 <div class="decision"><p class="p">{e(ASUNTOS.get(registro['asunto'], registro['asunto']))}</p>
 <dl><dt>Para</dt><dd>{e(registro.get('para') or '—')}</dd><dt>Caso</dt><dd>{e(registro['proyecto'] or '—')}</dd>
@@ -2192,7 +2600,7 @@ class Manejador(BaseHTTPRequestHandler):
             self.html(200, corridas(self.todas(), h, self.hoy(),
                                     agente, que, caso))
         elif ruta == '/arrastres':
-            self.html(200, arrastres(historia(self.entradas), self.hoy()))
+            self.html(200, arrastres(historia(self.entradas), self.hoy(), self.entradas))
         elif ruta.startswith('/agente/'):
             self.html(*vista_agente(self.todas(), ruta[len('/agente/'):], self.hoy(), self.entradas))
         elif ruta.startswith('/familia/'):
@@ -2253,6 +2661,16 @@ class Manejador(BaseHTTPRequestHandler):
                     + AVISO_HISTORIA, self.hoy(), nav(), '/corte'))
             else:
                 self.html(*corte(self.estado, a, b, self.hoy()))
+        elif ruta == '/peticiones':
+            self.html(*vista_peticiones(self.entradas, self.hoy()))
+        elif ruta == '/insumos':
+            self.html(*vista_insumos(self.entradas, self.hoy()))
+        elif ruta == '/cambios':
+            q = urllib.parse.parse_qs(urllib.parse.urlparse(self.path).query)
+            self.html(*vista_cambios(self.entradas, self.hoy(), (q.get('desde') or [''])[0], (q.get('hasta') or [''])[0]))
+        elif ruta == '/buscar':
+            q = urllib.parse.parse_qs(urllib.parse.urlparse(self.path).query)
+            self.html(*vista_buscar(self.entradas, self.hoy(), (q.get('q') or [''])[0]))
         elif ruta == '/estado.json':
             cuerpo = json.dumps(frescura(self.informe_dir, self.estado, self.entradas),
                                 ensure_ascii=False, indent=2).encode('utf-8')
@@ -2289,6 +2707,7 @@ class Manejador(BaseHTTPRequestHandler):
             return
         registro = guardar_peticion(destino['_estado'], dict(campos, para=quien(destino),
                                                              agente=ROBOT_DE.get(destino['area'], '')))
+        olvidar()   # la petición se ve ya en la portada y en /peticiones, no en veinte segundos
         self.html(200, recibida(registro, self.hoy()))
 
 
@@ -2492,6 +2911,42 @@ def selftest() -> int:
         grande = urllib.parse.urlencode({'texto': 'x' * (TOPE_PETICION + 100)})
         ok('una petición enorme se rechaza', pedir('/peticion', 'POST', grande)[0], 413)
         ok('y no entró en la cola', len(pendientes(est)), 1)
+
+        # ── /peticiones: la abierta, y la respondida con lo que el agente dejó
+        ok('las peticiones se listan, con lo que se pidió',
+           '¿De dónde sale el verde?' in pedir('/peticiones')[1] and 'Abiertas · 1' in pedir('/peticiones')[1], True)
+        f_ = next(buzon(est).glob('*.json'))
+        r_ = json.loads(f_.read_text(encoding='utf-8'))
+        r_.update(respondida='2026-09-29', respuesta='Sale del acta del comité del 11, p. 2.')
+        f_.write_text(json.dumps(r_, ensure_ascii=False), encoding='utf-8'); olvidar()
+        ok('la respondida dice cuándo y qué se respondió',
+           all(x in pedir('/peticiones')[1] for x in ('Respondidas · 1', 'Sale del acta del comité del 11', '2026-09-29')), True)
+        # ── la decisión: queda junto a la señal que se arrastra, y no la apaga
+        cod, cuerpo = pedir('/peticion', 'POST', urllib.parse.urlencode(
+            {'asunto': 'decidir', 'proyecto': 'PRY-001', 'de': 'La patrocinadora',
+             'texto': 'Acepto el retraso hasta el 30 de octubre'}))
+        ok('la decisión se recibe y dice que no apaga la señal', (cod, 'no apaga ninguna señal' in cuerpo), (200, True))
+        arr = pedir('/arrastres')[1]
+        ok('lo que se arrastra muestra la decisión junto a la señal, con quién y cuándo',
+           'Acepto el retraso hasta el 30 de octubre' in arr and 'La patrocinadora' in arr and 'aún no la acusa' in arr, True)
+        ok('y el caso la lista', 'Las decisiones registradas en el portal' in pedir('/caso/PRY-001')[1], True)
+        ok('la ficha sigue sin cambiar', (est / 'records' / 'PRY-001.json').read_text(encoding='utf-8'), antes)
+        for f_ in buzon(est).glob('*.json'):
+            r_ = json.loads(f_.read_text(encoding='utf-8'))
+            if r_.get('asunto') == 'decidir':
+                f_.unlink()
+        olvidar()
+        # ── qué cambió en todas las familias, desde la historia de corridas
+        cam = pedir('/cambios?desde=2026-08-01&hasta=2026-09-30')[1]
+        ok('qué cambió cuenta las nuevas y las resueltas',
+           ('<span class="n">2</span><span class="q">señales nuevas</span>' in cam,
+            '<span class="n">1</span><span class="q">resueltas</span>' in cam), (True, True))
+        ok('una fecha mal escrita es 400', pedir('/cambios?desde=ayer')[0], 400)
+        # ── buscar: en lo que el portal ya publica
+        ok('buscar encuentra una página del informe', 'listado de proyectos' in pedir('/buscar?q=LISTADO')[1], True)
+        ok('con menos de tres letras no busca', '<mark>' in pedir('/buscar?q=pr')[1], False)
+        ok('lo buscado se escapa', 'value="&lt;script&gt;"' in pedir('/buscar?q=%3Cscript%3E')[1], True)
+
 
         # Que la tabla de rutas y el `if` digan lo mismo. Una ruta declarada y no
         # servida sale en el README como una promesa que devuelve 404.
@@ -2802,6 +3257,22 @@ def selftest() -> int:
         else:
             os.environ['CLAUDE_CONFIG_DIR'] = antes
         Manejador.raiz, Manejador.medir_consumo = None, False
+        # ── los documentos de cada agente: cuántos, de cuándo, y los que llegaron después de su corrida
+        docs_ = raiz / 'finanzas' / '900-banco'
+        (docs_ / '10-mayor').mkdir(parents=True, exist_ok=True)
+        (docs_ / '10-mayor' / 'mayor-2026-08.xlsx').write_bytes(b'x')
+        (docs_ / '10-mayor' / 'mayor-2026-10.xlsx').write_bytes(b'x')
+        (docs_ / '10-mayor' / '.~lock.mayor.xlsx#').write_bytes(b'x')
+        os.utime(docs_ / '10-mayor' / 'mayor-2026-08.xlsx', (1767225600, 1767225600))   # 2026-01-01
+        futuro = time.time() + 86400
+        os.utime(docs_ / '10-mayor' / 'mayor-2026-10.xlsx', (futuro, futuro))
+        olvidar()
+        cod, ins = pedir('/insumos')
+        ok('los documentos: la carpeta, cuántos archivos y cuántos llegaron después de la corrida, sin nombres',
+           (cod, '<code>10-mayor</code>' in ins, 'mayor-2026-10' in ins, '1 archivo nuevo' in ins), (200, True, False, True))
+        ok('la familia dice de cuándo son los documentos de su agente', 'después de su última corrida' in pedir('/familia/cfo')[1], True)
+        ok('y la portada cuenta al agente con documentos sin procesar', 'documentos que llegaron después' in pedir('/')[1], True)
+        ok('buscar encuentra el reporte de un agente', 'La tarea T-04 sin soporte' in pedir('/buscar?q=t-04')[1].replace('<mark>', '').replace('</mark>', ''), True)
         cod, hist = pedir('/corridas')
         ok('la historia trae las corridas de Clara con las de la PMO',
            cod == 200 and '<a href="/agente/finanzas">Clara</a>' in hist, True)

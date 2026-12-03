@@ -1,14 +1,14 @@
 # Análisis estadístico de las pruebas · familia CHRO
 
-Generado por `scripts/analisis_familias.py` desde `tests/evidencias/familias/chro/` · ronda más reciente: 7 · [English](ANALISIS.md)
+Generado por `scripts/analisis_familias.py` desde `tests/evidencias/familias/chro/` · ronda más reciente: 9 · [English](ANALISIS.md)
 
 No se edita a mano: cada cifra sale de la evidencia y el análisis se regenera con cada ronda.
 
 ## En una mirada
 
-La ronda más reciente, la 7, parcial, sobre 1 de las 8 entidades del material: 22 de 22 señales sembradas encontradas (margen del 95 %: 85,1–100 %) y 0 de más; 305 de 305 datos extraídos bien (100 %, margen del 95 %: 98,7–100 %); y 0 de 0 entidades de control sin ninguna señal.
+La ronda más reciente, la 9, parcial, sobre 1 de las 11 entidades del material: 22 de 22 señales sembradas encontradas (margen del 95 %: 85,1–100 %) y 0 de más; 305 de 305 datos extraídos bien (100 %, margen del 95 %: 98,7–100 %); y 0 de 0 entidades de control sin ninguna señal.
 
-Sumando las rondas 1–7, 199 de 200 señales encontradas, 6 de más y 2867 de 2926 datos bien. Las rondas repiten el mismo material: no son muestras independientes, y el margen se calcula sobre los casos de cada una.
+Sumando las rondas 1–9, 337 de 338 señales encontradas, 7 de más y 5085 de 5155 datos bien. Las rondas repiten el mismo material: no son muestras independientes, y el margen se calcula sobre los casos de cada una.
 
 ## Qué se probó y cómo
 
@@ -18,20 +18,20 @@ Cobertura: de las señales sembradas, cuántas encontró. Precisión: de las que
 
 |   |   |
 |---|---|
-| Rondas | 7; la más reciente, la 7, es parcial |
-| Material | Manufactura · Perú |
+| Rondas | 9; la más reciente, la 9, es parcial |
+| Material | oil-gas · Ecuador |
 | Entidades de control |  |
-| Corridas de una entidad | 13 |
-| Señales sembradas | 200 |
-| Datos calificados | 2926 |
+| Corridas de una entidad | 18 |
+| Señales sembradas | 338 |
+| Datos calificados | 5155 |
 
-## Resultados acumulados · rondas 1–7
+## Resultados acumulados · rondas 1–9
 
 | Métrica | Casos | Resultado | Margen del 95 % |
 |---|---|---|---|
-| Señales · cobertura | 199 de 200 | 99,5 % | 97,2–100 % |
-| Señales · precisión | 199 de 205 | 97,1 % | 93,7–98,7 % |
-| Extracción · datos correctos | 2867 de 2926 | 98 % | 97,4–98,5 % |
+| Señales · cobertura | 337 de 338 | 99,7 % | 98,3–100 % |
+| Señales · precisión | 337 de 344 | 98 % | 95,8–99,1 % |
+| Extracción · datos correctos | 5085 de 5155 | 98,6 % | 98,2–99 % |
 | Control · sin ninguna señal | 4 de 5 | 80 % | 37,5–96,4 % |
 
 ## Evolución por ronda
@@ -49,8 +49,10 @@ Una ronda que no corre todas las entidades es parcial: la primera, pequeña, ant
 | 5 | 1 | 100 % | 100 % | 100 % | 0 de 0 | 9 M | 0 |
 | 6 | 1 | 100 % | 100 % | 100 % | 0 de 0 | 8,2 M | 0 |
 | 7 | 1 | 100 % | 100 % | 100 % | 0 de 0 | 9,1 M | 0 |
+| 8 | 4 | 100 % | 99,1 % | 99,4 % | 0 de 0 | 35,1 M | 3 |
+| 9 | 1 | 100 % | 100 % | 100 % | 0 de 0 | 9 M | 0 |
 
-## La ronda más reciente · ronda 7
+## La ronda más reciente · ronda 9
 
 | Métrica | Casos | Resultado | Margen del 95 % |
 |---|---|---|---|
@@ -59,15 +61,15 @@ Una ronda que no corre todas las entidades es parcial: la primera, pequeña, ant
 | Extracción · datos correctos | 305 de 305 | 100 % | 98,7–100 % |
 | Control · sin ninguna señal | 0 de 0 | — | — |
 
-## Por industria y país · ronda 7
+## Por industria y país · ronda 9
 
 | Material | Agentes | Señales | De más | Extracción | Tokens |
 |---|---|---|---|---|---|
-| Manufactura · Perú | Cándido, Norma | 22 de 22 | 0 | 305 de 305 | 9,1 M |
+| oil-gas · Ecuador | Cándido, Norma | 22 de 22 | 0 | 305 de 305 | 9 M |
 
-## Lo que falló, uno por uno · rondas 1–7
+## Lo que falló, uno por uno · rondas 1–9
 
-66 fallas en 13 corridas, cada una con el defecto que la explica: su origen dice si falló el agente o la prueba. Las cifras son las de la calificación original: 7 de esas fallas vinieron de la prueba —el arnés o la clave—, no del agente, y con la prueba corregida se califican como correctas.
+78 fallas en 18 corridas, cada una con el defecto que la explica: su origen dice si falló el agente o la prueba. Las cifras son las de la calificación original: 16 de esas fallas vinieron de la prueba —el arnés o la clave—, no del agente, y con la prueba corregida se califican como correctas.
 
 | Ronda | Material | Qué | Dónde | Defecto | Origen |
 |---|---|---|---|---|---|
@@ -137,28 +139,41 @@ Una ronda que no corre todas las entidades es parcial: la primera, pequeña, ant
 | 3 | Retail · México | Señal de más | ["essential_skill_missing", "elemento:PT-01:2_c_4_a"] | CHRO-8 | Material de prueba |
 | 3 | Retail · México | Señal de más | ["essential_skill_missing", "elemento:PT-02:2_a_1_d"] | CHRO-8 | Material de prueba |
 | 3 | Retail · México | Señal de más | ["essential_skill_missing", "elemento:PT-02:2_c_4_a"] | CHRO-8 | Material de prueba |
+| 8 | salud · Colombia | Señal de más | ["essential_skill_missing", "elemento:PS-04:d28"] | — | — |
+| 8 | salud · Colombia | Dato calificado como mal | perfiles · profiles[PS-04].requirements[R1].element | CHRO-10 | Material de prueba |
+| 8 | Servicios · Colombia | Dato calificado como mal | seleccion · candidates[CAN-A01].evidence | CHRO-11 | Material de prueba |
+| 8 | Servicios · Colombia | Dato calificado como mal | seleccion · candidates[CAN-A02].evidence | CHRO-11 | Material de prueba |
+| 8 | Servicios · Colombia | Dato calificado como mal | seleccion · candidates[CAN-A03].evidence | CHRO-11 | Material de prueba |
+| 8 | Servicios · Colombia | Dato calificado como mal | seleccion · candidates[CAN-A04].evidence | CHRO-11 | Material de prueba |
+| 8 | Servicios · Colombia | Dato calificado como mal | seleccion · candidates[CAN-A05].evidence | CHRO-11 | Material de prueba |
+| 8 | Servicios · Colombia | Dato calificado como mal | seleccion · candidates[CAN-A06].evidence | CHRO-11 | Material de prueba |
+| 8 | Servicios · Colombia | Dato calificado como mal | seleccion · candidates[CAN-A10].evidence | CHRO-11 | Material de prueba |
+| 8 | Servicios · Colombia | Dato calificado como mal | seleccion · candidates[CAN-A11].evidence | CHRO-11 | Material de prueba |
+| 8 | Servicios · Colombia | Dato calificado como mal | seleccion · candidates[CAN-A11].claims[K3].support | CHRO-12 | Comportamiento del modelo |
+| 8 | Servicios · Colombia | Dato calificado como mal | seleccion · candidates[CAN-A11].evidence | CHRO-12 | Comportamiento del modelo |
 
 ## Defectos
 
 ![Defectos](defectos-es.svg)
 
-9 defectos registrados, cada uno con su origen, su corrección y la corrida que la verificó: 9 verificados y 0 por verificar. 6 vinieron del material, la clave o el arnés de pruebas, no de los agentes.
+12 defectos registrados, cada uno con su origen, su corrección y la corrida que la verificó: 11 verificados y 1 por verificar. 8 vinieron del material, la clave o el arnés de pruebas, no de los agentes.
 
 | Origen | Defectos |
 |---|---|
+| Material de prueba | 4 |
 | Instrucciones del agente | 3 |
 | Clave de calificación | 2 |
-| Material de prueba | 2 |
 | Arnés de pruebas | 2 |
+| Comportamiento del modelo | 1 |
 
 | Agente | Defectos |
 |---|---|
-| Cándido | 5 |
-| Norma | 4 |
+| Norma | 6 |
+| Cándido | 6 |
 
 ## Consumo y próximo paso
 
-Las 7 rondas usaron 91,3 millones de tokens: 91,3 millones en las corridas calificadas y 0 en las que se repitieron después de corregir un defecto. En promedio, 7 millones por entidad.
+Las 9 rondas usaron 135,4 millones de tokens: 135,4 millones en las corridas calificadas y 0 en las que se repitieron después de corregir un defecto. En promedio, 7,5 millones por entidad.
 
 El material es sintético. Si una versión es estable o de laboratorio lo dice esta evidencia, no su número: estable, con el piso del margen del 95 % en 95 % o más en señales y en datos sobre la corrida más reciente de cada entidad, y ninguna señal en los controles (decisión 0020).
 

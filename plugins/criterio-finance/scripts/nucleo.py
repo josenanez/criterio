@@ -825,15 +825,18 @@ def peticiones_abiertas(estado: Path, agente: str | None = None) -> list[dict]:
     return out
 
 
-def responder_peticion(estado: Path, ident: str, hoy: dt.date) -> dict:
-    """Marca una petición como respondida. Es lo único que el agente le escribe."""
+def responder_peticion(estado: Path, ident: str, hoy: dt.date, respuesta: str | None = None) -> dict:
+    """Marca una petición como respondida, con lo que se respondió en dos o tres frases para que
+    quien preguntó lo lea en Rostrum (/peticiones). Es lo único que el agente le escribe."""
     f = estado / "peticiones" / f"{ident}.json"
     p = leer_json(f, None)
     if not isinstance(p, dict) or not re.fullmatch(r"[A-Za-z0-9._-]+", ident):
         return {"ok": False, "motivo": f"no hay petición {ident}"}
     p["respondida"] = hoy.isoformat()
+    if respuesta and respuesta.strip():
+        p["respuesta"] = respuesta.strip()[:2000]
     escribir_json(f, p)
-    return {"ok": True, "id": ident, "respondida": p["respondida"]}
+    return {"ok": True, "id": ident, "respondida": p["respondida"], "respuesta": p.get("respuesta")}
 
 
 def _hoy(a) -> dt.date:
@@ -932,7 +935,7 @@ def argumentos(descripcion: str):
     ap = argparse.ArgumentParser(description=descripcion)
     for op, t in (("--config", Path), ("--state", Path), ("--docs", Path), ("--salida", Path), ("--file", Path)):
         ap.add_argument(op, type=t)
-    for op in ("--period", "--year", "--today", "--what", "--caso", "--nota", "--por", "--idioma", "--id", "--entidad"):
+    for op in ("--period", "--year", "--today", "--what", "--caso", "--nota", "--por", "--idioma", "--id", "--entidad", "--respuesta"):
         ap.add_argument(op)
     # El reloj: si no toca nada, el motor deja la corrida registrada él mismo y el agente termina en
     # una línea, sin gastar un paso más (el camino corto del despertar).
@@ -1154,7 +1157,7 @@ def despachar(a, ap, *, aqui: Path, rol: str, estructura_json: Path, subcarpetas
     if a.action == "responder":
         if not a.id:
             ap.error("--id es la petición que se respondió")
-        print(json.dumps(responder_peticion(cfg["_estado"], a.id, _hoy(a)), ensure_ascii=False))
+        print(json.dumps(responder_peticion(cfg["_estado"], a.id, _hoy(a), a.respuesta), ensure_ascii=False))
         return 0
     if a.action == "corrida":
         if not a.what:

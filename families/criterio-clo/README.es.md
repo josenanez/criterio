@@ -377,11 +377,11 @@ señal que tiene que levantar, con el mismo detalle, **y qué no prueba el mater
 | **Chile** | ronda 4 | retail, minería, entidad pública, control | 4, 7 | 21 de 21 | 548 de 548 | Mercado Público · publicación en 1 días naturales · garantía mínima del 5 %, sobre el umbral de la política (F-07, F-08) |
 | **México** | ronda 5 | banca, retail, entidad pública, control | 5, 7 | 23 de 23 | 547 de 548 | Compras MX · garantía entregada en 10 días naturales (F-09) |
 | **Brasil** | ronda 6 | banca, retail, entidad pública, control | 6–7 | 24 de 24 | 548 de 548 | PNCP · publicación en 20 días hábiles (10 en la directa) · garantía hasta el 5 %, hasta el 10 % justificada (F-10) |
-| **Argentina** | ronda 8 | banca, retail, entidad pública, control | 8 | 25 de 25 | 548 de 548 | COMPR.AR · garantía mínima del 10 % · garantía entregada en 5 días hábiles (F-11) |
+| **Argentina** | ronda 8 | banca, retail, entidad pública, oil-gas, control | 8, 17 | 35 de 35 | 680 de 680 | COMPR.AR · garantía mínima del 10 % · garantía entregada en 5 días hábiles (F-11) |
 | **Panamá** | ronda 9 | banca, retail, entidad pública, control | 9 | 24 de 24 | 569 de 569 | PanamaCompra · garantía exigida desde 50 000 (F-12) |
 | **Guatemala** | ronda 10 | banca, retail, entidad pública, control | 10, 16 | 22 de 22 | 552 de 552 | GUATECOMPRAS · garantía mínima del 10 % (F-16) |
-| **Costa Rica** | ronda 11 | banca, retail, entidad pública, control | 11 | 23 de 23 | 569 de 569 | SICOP · garantía mínima del 5 % · garantía hasta el 10 % (F-13) |
-| **Honduras** | ronda 12 | banca, retail, entidad pública, control | 12 | 22 de 22 | 569 de 569 | HonduCompras · garantía mínima del 15 % (F-14) |
+| **Costa Rica** | ronda 11 | banca, retail, entidad pública, salud, control | 11, 17 | 33 de 33 | 701 de 701 | SICOP · garantía mínima del 5 % · garantía hasta el 10 % (F-13) |
+| **Honduras** | ronda 12 | banca, retail, entidad pública, construccion, control | 12, 17 | 32 de 32 | 701 de 701 | HonduCompras · garantía mínima del 15 % (F-14) |
 | **Paraguay** | ronda 13 | banca, retail, entidad pública, control | 13–15 | 23 de 23 | 552 de 552 | SICP · garantía mínima del 5 % · garantía hasta el 10 % (F-15) |
 <!-- /países probados -->
 

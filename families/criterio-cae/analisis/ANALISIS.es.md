@@ -1,14 +1,14 @@
 # Análisis estadístico de las pruebas · familia CAE
 
-Generado por `scripts/analisis_familias.py` desde `tests/evidencias/familias/cae/` · ronda más reciente: 6 · [English](ANALISIS.md)
+Generado por `scripts/analisis_familias.py` desde `tests/evidencias/familias/cae/` · ronda más reciente: 8 · [English](ANALISIS.md)
 
 No se edita a mano: cada cifra sale de la evidencia y el análisis se regenera con cada ronda.
 
 ## En una mirada
 
-La ronda más reciente, la 6, parcial, sobre 1 de las 10 entidades del material: 26 de 26 señales sembradas encontradas (margen del 95 %: 87,1–100 %) y 0 de más; 72 de 72 datos extraídos bien (100 %, margen del 95 %: 94,9–100 %); y 0 de 0 entidades de control sin ninguna señal.
+La ronda más reciente, la 8, parcial, sobre 2 de las 13 entidades del material: 52 de 52 señales sembradas encontradas (margen del 95 %: 93,1–100 %) y 0 de más; 144 de 144 datos extraídos bien (100 %, margen del 95 %: 97,4–100 %); y 0 de 0 entidades de control sin ninguna señal.
 
-Sumando las rondas 1–6, 254 de 257 señales encontradas, 2 de más y 1022 de 1060 datos bien. Las rondas repiten el mismo material: no son muestras independientes, y el margen se calcula sobre los casos de cada una.
+Sumando las rondas 1–8, 332 de 335 señales encontradas, 2 de más y 1238 de 1276 datos bien. Las rondas repiten el mismo material: no son muestras independientes, y el margen se calcula sobre los casos de cada una.
 
 ## Qué se probó y cómo
 
@@ -18,20 +18,20 @@ Cobertura: de las señales sembradas, cuántas encontró. Precisión: de las que
 
 |   |   |
 |---|---|
-| Rondas | 6; la más reciente, la 6, es parcial |
-| Material | Manufactura · México |
+| Rondas | 8; la más reciente, la 8, es parcial |
+| Material | Minería · Perú, energia · Panamá |
 | Entidades de control |  |
-| Corridas de una entidad | 15 |
-| Señales sembradas | 257 |
-| Datos calificados | 1060 |
+| Corridas de una entidad | 18 |
+| Señales sembradas | 335 |
+| Datos calificados | 1276 |
 
-## Resultados acumulados · rondas 1–6
+## Resultados acumulados · rondas 1–8
 
 | Métrica | Casos | Resultado | Margen del 95 % |
 |---|---|---|---|
-| Señales · cobertura | 254 de 257 | 98,8 % | 96,6–99,7 % |
-| Señales · precisión | 254 de 256 | 99,2 % | 97,1–99,8 % |
-| Extracción · datos correctos | 1022 de 1060 | 96,4 % | 95,1–97,4 % |
+| Señales · cobertura | 332 de 335 | 99,1 % | 97,4–99,7 % |
+| Señales · precisión | 332 de 334 | 99,4 % | 97,8–99,9 % |
+| Extracción · datos correctos | 1238 de 1276 | 97 % | 95,9–97,9 % |
 | Control · sin ninguna señal | 4 de 4 | 100 % | 51–100 % |
 
 ## Evolución por ronda
@@ -48,25 +48,28 @@ Una ronda que no corre todas las entidades es parcial: la primera, pequeña, ant
 | 4 | 1 | 100 % | 100 % | 100 % | 0 de 0 | 11,3 M | 0 |
 | 5 | 2 | 100 % | 100 % | 100 % | 0 de 0 | 21,6 M | 0 |
 | 6 | 1 | 100 % | 100 % | 100 % | 0 de 0 | 11,4 M | 0 |
+| 7 | 1 | 100 % | 100 % | 100 % | 0 de 0 | 10,5 M | 0 |
+| 8 | 2 | 100 % | 100 % | 100 % | 0 de 0 | 18,4 M | 0 |
 
-## La ronda más reciente · ronda 6
+## La ronda más reciente · ronda 8
 
 | Métrica | Casos | Resultado | Margen del 95 % |
 |---|---|---|---|
-| Señales · cobertura | 26 de 26 | 100 % | 87,1–100 % |
-| Señales · precisión | 26 de 26 | 100 % | 87,1–100 % |
-| Extracción · datos correctos | 72 de 72 | 100 % | 94,9–100 % |
+| Señales · cobertura | 52 de 52 | 100 % | 93,1–100 % |
+| Señales · precisión | 52 de 52 | 100 % | 93,1–100 % |
+| Extracción · datos correctos | 144 de 144 | 100 % | 97,4–100 % |
 | Control · sin ninguna señal | 0 de 0 | — | — |
 
-## Por industria y país · ronda 6
+## Por industria y país · ronda 8
 
 | Material | Agentes | Señales | De más | Extracción | Tokens |
 |---|---|---|---|---|---|
-| Manufactura · México | Justo, Prudencia, Remedios | 26 de 26 | 0 | 72 de 72 | 11,4 M |
+| Minería · Perú | Justo, Prudencia, Remedios | 26 de 26 | 0 | 72 de 72 | 7,8 M |
+| energia · Panamá | Justo, Prudencia, Remedios | 26 de 26 | 0 | 72 de 72 | 10,6 M |
 
-## Lo que falló, uno por uno · rondas 1–6
+## Lo que falló, uno por uno · rondas 1–8
 
-43 fallas en 15 corridas, cada una con el defecto que la explica: su origen dice si falló el agente o la prueba. Las cifras son las de la calificación original: 1 de esas fallas vino de la prueba —el arnés o la clave—, no del agente, y con la prueba corregida se califican como correctas.
+43 fallas en 18 corridas, cada una con el defecto que la explica: su origen dice si falló el agente o la prueba. Las cifras son las de la calificación original: 1 de esas fallas vino de la prueba —el arnés o la clave—, no del agente, y con la prueba corregida se califican como correctas.
 
 | Ronda | Material | Qué | Dónde | Defecto | Origen |
 |---|---|---|---|---|---|
@@ -134,7 +137,7 @@ Una ronda que no corre todas las entidades es parcial: la primera, pequeña, ant
 
 ## Consumo y próximo paso
 
-Las 6 rondas usaron 164 millones de tokens: 164 millones en las corridas calificadas y 0 en las que se repitieron después de corregir un defecto. En promedio, 10,9 millones por entidad.
+Las 8 rondas usaron 192,9 millones de tokens: 192,9 millones en las corridas calificadas y 0 en las que se repitieron después de corregir un defecto. En promedio, 10,7 millones por entidad.
 
 El material es sintético. Si una versión es estable o de laboratorio lo dice esta evidencia, no su número: estable, con el piso del margen del 95 % en 95 % o más en señales y en datos sobre la corrida más reciente de cada entidad, y ninguna señal en los controles (decisión 0020).
 

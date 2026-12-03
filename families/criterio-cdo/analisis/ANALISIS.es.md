@@ -1,14 +1,14 @@
 # Análisis estadístico de las pruebas · familia CDO
 
-Generado por `scripts/analisis_familias.py` desde `tests/evidencias/familias/cdo/` · ronda más reciente: 5 · [English](ANALISIS.md)
+Generado por `scripts/analisis_familias.py` desde `tests/evidencias/familias/cdo/` · ronda más reciente: 7 · [English](ANALISIS.md)
 
 No se edita a mano: cada cifra sale de la evidencia y el análisis se regenera con cada ronda.
 
 ## En una mirada
 
-La ronda más reciente, la 5, parcial, sobre 1 de las 8 entidades del material: 27 de 27 señales sembradas encontradas (margen del 95 %: 87,5–100 %) y 0 de más; 76 de 76 datos extraídos bien (100 %, margen del 95 %: 95,1–100 %); y 0 de 0 entidades de control sin ninguna señal.
+La ronda más reciente, la 7, parcial, sobre 2 de las 12 entidades del material: 54 de 54 señales sembradas encontradas (margen del 95 %: 93,3–100 %) y 0 de más; 152 de 152 datos extraídos bien (100 %, margen del 95 %: 97,5–100 %); y 0 de 0 entidades de control sin ninguna señal.
 
-Sumando las rondas 1–5, 203 de 203 señales encontradas, 0 de más y 606 de 606 datos bien. Las rondas repiten el mismo material: no son muestras independientes, y el margen se calcula sobre los casos de cada una.
+Sumando las rondas 1–7, 325 de 338 señales encontradas, 0 de más y 912 de 986 datos bien. Las rondas repiten el mismo material: no son muestras independientes, y el margen se calcula sobre los casos de cada una.
 
 ## Qué se probó y cómo
 
@@ -18,20 +18,20 @@ Cobertura: de las señales sembradas, cuántas encontró. Precisión: de las que
 
 |   |   |
 |---|---|
-| Rondas | 5; la más reciente, la 5, es parcial |
-| Material | Cooperativas · Ecuador |
+| Rondas | 7; la más reciente, la 7, es parcial |
+| Material | oil-gas · Colombia, telecomunicaciones · Chile |
 | Entidades de control |  |
-| Corridas de una entidad | 13 |
-| Señales sembradas | 203 |
-| Datos calificados | 606 |
+| Corridas de una entidad | 18 |
+| Señales sembradas | 338 |
+| Datos calificados | 986 |
 
-## Resultados acumulados · rondas 1–5
+## Resultados acumulados · rondas 1–7
 
 | Métrica | Casos | Resultado | Margen del 95 % |
 |---|---|---|---|
-| Señales · cobertura | 203 de 203 | 100 % | 98,1–100 % |
-| Señales · precisión | 203 de 203 | 100 % | 98,1–100 % |
-| Extracción · datos correctos | 606 de 606 | 100 % | 99,3–100 % |
+| Señales · cobertura | 325 de 338 | 96,2 % | 93,5–97,8 % |
+| Señales · precisión | 325 de 325 | 100 % | 98,8–100 % |
+| Extracción · datos correctos | 912 de 986 | 92,5 % | 90,6–94 % |
 | Control · sin ninguna señal | 4 de 4 | 100 % | 51–100 % |
 
 ## Evolución por ronda
@@ -47,44 +47,136 @@ Una ronda que no corre todas las entidades es parcial: la primera, pequeña, ant
 | 3 | 1 | 100 % | 100 % | 100 % | 0 de 0 | 6,5 M | 0 |
 | 4 | 1 | 100 % | 100 % | 100 % | 0 de 0 | 6,9 M | 0 |
 | 5 | 1 | 100 % | 100 % | 100 % | 0 de 0 | 6,5 M | 0 |
+| 6 | 3 | 84 % | 100 % | 67,5 % | 0 de 0 | 19,8 M | 1 |
+| 7 | 2 | 100 % | 100 % | 100 % | 0 de 0 | 13 M | 0 |
 
-## La ronda más reciente · ronda 5
+## La ronda más reciente · ronda 7
 
 | Métrica | Casos | Resultado | Margen del 95 % |
 |---|---|---|---|
-| Señales · cobertura | 27 de 27 | 100 % | 87,5–100 % |
-| Señales · precisión | 27 de 27 | 100 % | 87,5–100 % |
-| Extracción · datos correctos | 76 de 76 | 100 % | 95,1–100 % |
+| Señales · cobertura | 54 de 54 | 100 % | 93,3–100 % |
+| Señales · precisión | 54 de 54 | 100 % | 93,3–100 % |
+| Extracción · datos correctos | 152 de 152 | 100 % | 97,5–100 % |
 | Control · sin ninguna señal | 0 de 0 | — | — |
 
-## Por industria y país · ronda 5
+## Por industria y país · ronda 7
 
 | Material | Agentes | Señales | De más | Extracción | Tokens |
 |---|---|---|---|---|---|
-| Cooperativas · Ecuador | Ariadna, Custodia | 27 de 27 | 0 | 76 de 76 | 6,5 M |
+| oil-gas · Colombia | Ariadna, Custodia | 27 de 27 | 0 | 76 de 76 | 6,3 M |
+| telecomunicaciones · Chile | Ariadna, Custodia | 27 de 27 | 0 | 76 de 76 | 6,8 M |
 
-## Lo que falló, uno por uno · rondas 1–5
+## Lo que falló, uno por uno · rondas 1–7
 
-Ninguna falla.
+87 fallas en 18 corridas, cada una con el defecto que la explica: su origen dice si falló el agente o la prueba. Las cifras son las de la calificación original: 74 de esas fallas vinieron de la prueba —el arnés o la clave—, no del agente, y con la prueba corregida se califican como correctas.
 
 | Ronda | Material | Qué | Dónde | Defecto | Origen |
 |---|---|---|---|---|---|
+| 6 | salud · Panamá | Señal no encontrada | ["cutoff_mismatch", "corte:informe_junta_2026_10:cuentas_por_cobrar_a_asegurador | — | — |
+| 6 | salud · Panamá | Señal no encontrada | ["cutoff_mismatch", "corte:informe_junta_2026_10:glosas_pendientes"] | — | — |
+| 6 | salud · Panamá | Señal no encontrada | ["figure_differs_from_source", "cifra:informe_junta_2026_10:facturacion_neta"] | — | — |
+| 6 | salud · Panamá | Señal no encontrada | ["figure_differs_from_source", "cifra:informe_junta_2026_10:recaudo"] | — | — |
+| 6 | salud · Panamá | Señal no encontrada | ["figure_without_source", "fuente:informe_junta_2026_10:indice_de_rotacion_de_ca | — | — |
+| 6 | salud · Panamá | Señal no encontrada | ["figure_without_source", "fuente:informe_junta_2026_10:indice_de_satisfaccion"] | — | — |
+| 6 | salud · Panamá | Señal no encontrada | ["policy_review_overdue", "politica:politica_de_conservacion"] | — | — |
+| 6 | salud · Panamá | Señal no encontrada | ["policy_review_overdue", "politica:politica_de_datos"] | — | — |
+| 6 | salud · Panamá | Señal no encontrada | ["retention_exceeded", "conservacion:DS-04"] | — | — |
+| 6 | salud · Panamá | Señal no encontrada | ["retention_exceeded", "conservacion:DS-42"] | — | — |
+| 6 | salud · Panamá | Señal no encontrada | ["term_not_in_glossary", "termino:costo_por_paciente"] | — | — |
+| 6 | salud · Panamá | Señal no encontrada | ["term_not_in_glossary", "termino:indice_de_rotacion_de_camas"] | — | — |
+| 6 | salud · Panamá | Señal no encontrada | ["term_not_in_glossary", "termino:margen_operacional"] | — | — |
+| 6 | salud · Panamá | Dato calificado como mal | gobierno · policies[Política de datos].name | CDO-1 | Clave de calificación |
+| 6 | salud · Panamá | Dato calificado como mal | gobierno · policies[Política de datos].approved | CDO-1 | Clave de calificación |
+| 6 | salud · Panamá | Dato calificado como mal | gobierno · policies[Política de datos].next_review | CDO-1 | Clave de calificación |
+| 6 | salud · Panamá | Dato calificado como mal | gobierno · policies[Política de datos].source | CDO-1 | Clave de calificación |
+| 6 | salud · Panamá | Dato calificado como mal | gobierno · policies[Política de conservación].name | CDO-1 | Clave de calificación |
+| 6 | salud · Panamá | Dato calificado como mal | gobierno · policies[Política de conservación].approved | CDO-1 | Clave de calificación |
+| 6 | salud · Panamá | Dato calificado como mal | gobierno · policies[Política de conservación].next_review | CDO-1 | Clave de calificación |
+| 6 | salud · Panamá | Dato calificado como mal | gobierno · policies[Política de conservación].source | CDO-1 | Clave de calificación |
+| 6 | salud · Panamá | Dato calificado como mal | gobierno · retention[Pacientes].type | CDO-1 | Clave de calificación |
+| 6 | salud · Panamá | Dato calificado como mal | gobierno · retention[Pacientes].months | CDO-1 | Clave de calificación |
+| 6 | salud · Panamá | Dato calificado como mal | gobierno · retention[Pacientes].source | CDO-1 | Clave de calificación |
+| 6 | salud · Panamá | Dato calificado como mal | gobierno · retention[Transaccional].type | CDO-1 | Clave de calificación |
+| 6 | salud · Panamá | Dato calificado como mal | gobierno · retention[Transaccional].months | CDO-1 | Clave de calificación |
+| 6 | salud · Panamá | Dato calificado como mal | gobierno · retention[Transaccional].source | CDO-1 | Clave de calificación |
+| 6 | salud · Panamá | Dato calificado como mal | gobierno · retention[Candidatos].type | CDO-1 | Clave de calificación |
+| 6 | salud · Panamá | Dato calificado como mal | gobierno · retention[Candidatos].months | CDO-1 | Clave de calificación |
+| 6 | salud · Panamá | Dato calificado como mal | gobierno · retention[Candidatos].source | CDO-1 | Clave de calificación |
+| 6 | salud · Panamá | Dato calificado como mal | gobierno · retention[Proveedores].type | CDO-1 | Clave de calificación |
+| 6 | salud · Panamá | Dato calificado como mal | gobierno · retention[Proveedores].months | CDO-1 | Clave de calificación |
+| 6 | salud · Panamá | Dato calificado como mal | gobierno · retention[Proveedores].source | CDO-1 | Clave de calificación |
+| 6 | salud · Panamá | Dato calificado como mal | gobierno · report_terms[Glosas pendientes].term | CDO-1 | Clave de calificación |
+| 6 | salud · Panamá | Dato calificado como mal | gobierno · report_terms[Glosas pendientes].source | CDO-1 | Clave de calificación |
+| 6 | salud · Panamá | Dato calificado como mal | gobierno · report_terms[Pacientes atendidos].term | CDO-1 | Clave de calificación |
+| 6 | salud · Panamá | Dato calificado como mal | gobierno · report_terms[Pacientes atendidos].source | CDO-1 | Clave de calificación |
+| 6 | salud · Panamá | Dato calificado como mal | gobierno · report_terms[Facturación neta].term | CDO-1 | Clave de calificación |
+| 6 | salud · Panamá | Dato calificado como mal | gobierno · report_terms[Facturación neta].source | CDO-1 | Clave de calificación |
+| 6 | salud · Panamá | Dato calificado como mal | gobierno · report_terms[Margen operacional].term | CDO-1 | Clave de calificación |
+| 6 | salud · Panamá | Dato calificado como mal | gobierno · report_terms[Margen operacional].source | CDO-1 | Clave de calificación |
+| 6 | salud · Panamá | Dato calificado como mal | gobierno · report_terms[Recaudo].term | CDO-1 | Clave de calificación |
+| 6 | salud · Panamá | Dato calificado como mal | gobierno · report_terms[Recaudo].source | CDO-1 | Clave de calificación |
+| 6 | salud · Panamá | Dato calificado como mal | gobierno · report_terms[Cuentas por cobrar a aseguradoras].term | CDO-1 | Clave de calificación |
+| 6 | salud · Panamá | Dato calificado como mal | gobierno · report_terms[Cuentas por cobrar a aseguradoras].source | CDO-1 | Clave de calificación |
+| 6 | salud · Panamá | Dato calificado como mal | gobierno · report_terms[Costo por paciente].term | CDO-1 | Clave de calificación |
+| 6 | salud · Panamá | Dato calificado como mal | gobierno · report_terms[Costo por paciente].source | CDO-1 | Clave de calificación |
+| 6 | salud · Panamá | Dato calificado como mal | gobierno · report_terms[Índice de satisfacción].term | CDO-1 | Clave de calificación |
+| 6 | salud · Panamá | Dato calificado como mal | gobierno · report_terms[Índice de satisfacción].source | CDO-1 | Clave de calificación |
+| 6 | salud · Panamá | Dato calificado como mal | gobierno · report_terms[Índice de rotación de camas].term | CDO-1 | Clave de calificación |
+| 6 | salud · Panamá | Dato calificado como mal | gobierno · report_terms[Índice de rotación de camas].source | CDO-1 | Clave de calificación |
+| 6 | salud · Panamá | Dato calificado como mal | calidad · figures[Glosas pendientes].indicator | CDO-1 | Clave de calificación |
+| 6 | salud · Panamá | Dato calificado como mal | calidad · figures[Glosas pendientes].value | CDO-1 | Clave de calificación |
+| 6 | salud · Panamá | Dato calificado como mal | calidad · figures[Glosas pendientes].cutoff | CDO-1 | Clave de calificación |
+| 6 | salud · Panamá | Dato calificado como mal | calidad · figures[Glosas pendientes].source | CDO-1 | Clave de calificación |
+| 6 | salud · Panamá | Dato calificado como mal | calidad · figures[Pacientes atendidos].indicator | CDO-1 | Clave de calificación |
+| 6 | salud · Panamá | Dato calificado como mal | calidad · figures[Pacientes atendidos].value | CDO-1 | Clave de calificación |
+| 6 | salud · Panamá | Dato calificado como mal | calidad · figures[Pacientes atendidos].cutoff | CDO-1 | Clave de calificación |
+| 6 | salud · Panamá | Dato calificado como mal | calidad · figures[Pacientes atendidos].source | CDO-1 | Clave de calificación |
+| 6 | salud · Panamá | Dato calificado como mal | calidad · figures[Facturación neta].indicator | CDO-1 | Clave de calificación |
+| 6 | salud · Panamá | Dato calificado como mal | calidad · figures[Facturación neta].value | CDO-1 | Clave de calificación |
+| 6 | salud · Panamá | Dato calificado como mal | calidad · figures[Facturación neta].cutoff | CDO-1 | Clave de calificación |
+| 6 | salud · Panamá | Dato calificado como mal | calidad · figures[Facturación neta].source | CDO-1 | Clave de calificación |
+| 6 | salud · Panamá | Dato calificado como mal | calidad · figures[Margen operacional].indicator | CDO-1 | Clave de calificación |
+| 6 | salud · Panamá | Dato calificado como mal | calidad · figures[Margen operacional].value | CDO-1 | Clave de calificación |
+| 6 | salud · Panamá | Dato calificado como mal | calidad · figures[Margen operacional].cutoff | CDO-1 | Clave de calificación |
+| 6 | salud · Panamá | Dato calificado como mal | calidad · figures[Margen operacional].source | CDO-1 | Clave de calificación |
+| 6 | salud · Panamá | Dato calificado como mal | calidad · figures[Recaudo].indicator | CDO-1 | Clave de calificación |
+| 6 | salud · Panamá | Dato calificado como mal | calidad · figures[Recaudo].value | CDO-1 | Clave de calificación |
+| 6 | salud · Panamá | Dato calificado como mal | calidad · figures[Recaudo].cutoff | CDO-1 | Clave de calificación |
+| 6 | salud · Panamá | Dato calificado como mal | calidad · figures[Recaudo].source | CDO-1 | Clave de calificación |
+| 6 | salud · Panamá | Dato calificado como mal | calidad · figures[Cuentas por cobrar a aseguradoras].indicator | CDO-1 | Clave de calificación |
+| 6 | salud · Panamá | Dato calificado como mal | calidad · figures[Cuentas por cobrar a aseguradoras].value | CDO-1 | Clave de calificación |
+| 6 | salud · Panamá | Dato calificado como mal | calidad · figures[Cuentas por cobrar a aseguradoras].cutoff | CDO-1 | Clave de calificación |
+| 6 | salud · Panamá | Dato calificado como mal | calidad · figures[Cuentas por cobrar a aseguradoras].source | CDO-1 | Clave de calificación |
+| 6 | salud · Panamá | Dato calificado como mal | calidad · figures[Costo por paciente].indicator | CDO-1 | Clave de calificación |
+| 6 | salud · Panamá | Dato calificado como mal | calidad · figures[Costo por paciente].value | CDO-1 | Clave de calificación |
+| 6 | salud · Panamá | Dato calificado como mal | calidad · figures[Costo por paciente].cutoff | CDO-1 | Clave de calificación |
+| 6 | salud · Panamá | Dato calificado como mal | calidad · figures[Costo por paciente].source | CDO-1 | Clave de calificación |
+| 6 | salud · Panamá | Dato calificado como mal | calidad · figures[Índice de satisfacción].indicator | CDO-1 | Clave de calificación |
+| 6 | salud · Panamá | Dato calificado como mal | calidad · figures[Índice de satisfacción].value | CDO-1 | Clave de calificación |
+| 6 | salud · Panamá | Dato calificado como mal | calidad · figures[Índice de satisfacción].cutoff | CDO-1 | Clave de calificación |
+| 6 | salud · Panamá | Dato calificado como mal | calidad · figures[Índice de satisfacción].source | CDO-1 | Clave de calificación |
+| 6 | salud · Panamá | Dato calificado como mal | calidad · figures[Índice de rotación de camas].indicator | CDO-1 | Clave de calificación |
+| 6 | salud · Panamá | Dato calificado como mal | calidad · figures[Índice de rotación de camas].value | CDO-1 | Clave de calificación |
+| 6 | salud · Panamá | Dato calificado como mal | calidad · figures[Índice de rotación de camas].cutoff | CDO-1 | Clave de calificación |
+| 6 | salud · Panamá | Dato calificado como mal | calidad · figures[Índice de rotación de camas].source | CDO-1 | Clave de calificación |
 
 ## Defectos
 
 ![Defectos](defectos-es.svg)
 
-0 defectos registrados, cada uno con su origen, su corrección y la corrida que la verificó: 0 verificados y 0 por verificar. 0 vinieron del material, la clave o el arnés de pruebas, no de los agentes.
+1 defectos registrados, cada uno con su origen, su corrección y la corrida que la verificó: 1 verificados y 0 por verificar. 1 vinieron del material, la clave o el arnés de pruebas, no de los agentes.
 
 | Origen | Defectos |
 |---|---|
+| Clave de calificación | 1 |
 
 | Agente | Defectos |
 |---|---|
+| Custodia | 1 |
 
 ## Consumo y próximo paso
 
-Las 5 rondas usaron 85 millones de tokens: 85 millones en las corridas calificadas y 0 en las que se repitieron después de corregir un defecto. En promedio, 6,5 millones por entidad.
+Las 7 rondas usaron 117,8 millones de tokens: 117,8 millones en las corridas calificadas y 0 en las que se repitieron después de corregir un defecto. En promedio, 6,5 millones por entidad.
 
 El material es sintético. Si una versión es estable o de laboratorio lo dice esta evidencia, no su número: estable, con el piso del margen del 95 % en 95 % o más en señales y en datos sobre la corrida más reciente de cada entidad, y ninguna señal en los controles (decisión 0020).
 
