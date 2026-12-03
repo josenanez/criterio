@@ -110,9 +110,9 @@
        "tasks": [
         "T1"
        ],
+       "type": "conocimiento",
        "essential": true,
-       "source": "10-perfiles/PC-01_contador.docx",
-       "type": "otro"
+       "source": "10-perfiles/PC-01_contador.docx"
       },
       {
        "id": "R2",
@@ -120,9 +120,9 @@
        "tasks": [
         "T2"
        ],
+       "type": "destreza",
        "essential": true,
-       "source": "10-perfiles/PC-01_contador.docx",
-       "type": "otro"
+       "source": "10-perfiles/PC-01_contador.docx"
       },
       {
        "id": "R3",
@@ -130,8 +130,8 @@
        "tasks": [
         "T2"
        ],
-       "source": "10-perfiles/PC-01_contador.docx",
-       "type": "otro"
+       "type": "destreza",
+       "source": "10-perfiles/PC-01_contador.docx"
       },
       {
        "id": "R4",
@@ -176,8 +176,8 @@
        "tasks": [
         "T1"
        ],
-       "source": "10-perfiles/PC-02_contador-tributario.docx",
-       "type": "otro"
+       "type": "conocimiento",
+       "source": "10-perfiles/PC-02_contador-tributario.docx"
       },
       {
        "id": "R2",
@@ -185,8 +185,8 @@
        "tasks": [
         "T2"
        ],
-       "source": "10-perfiles/PC-02_contador-tributario.docx",
-       "type": "otro"
+       "type": "destreza",
+       "source": "10-perfiles/PC-02_contador-tributario.docx"
       },
       {
        "id": "R3",
@@ -194,8 +194,8 @@
        "tasks": [
         "T2"
        ],
-       "source": "10-perfiles/PC-02_contador-tributario.docx",
-       "type": "otro"
+       "type": "destreza",
+       "source": "10-perfiles/PC-02_contador-tributario.docx"
       },
       {
        "id": "R4",
@@ -203,8 +203,8 @@
        "tasks": [
         "T1"
        ],
-       "source": "10-perfiles/PC-02_contador-tributario.docx",
-       "type": "otro"
+       "type": "conocimiento",
+       "source": "10-perfiles/PC-02_contador-tributario.docx"
       },
       {
        "id": "R5",
@@ -242,8 +242,8 @@
        "tasks": [
         "T1"
        ],
-       "source": "10-perfiles/PC-03_auxiliar-contabil.docx",
-       "type": "otro"
+       "type": "destreza",
+       "source": "10-perfiles/PC-03_auxiliar-contabil.docx"
       },
       {
        "id": "R2",
@@ -251,9 +251,9 @@
        "tasks": [
         "T1"
        ],
+       "type": "conocimiento",
        "essential": true,
-       "source": "10-perfiles/PC-03_auxiliar-contabil.docx",
-       "type": "otro"
+       "source": "10-perfiles/PC-03_auxiliar-contabil.docx"
       }
      ],
      "next_review": "2027-02-01"
@@ -288,9 +288,9 @@
        "tasks": [
         "T1"
        ],
+       "type": "conocimiento",
        "essential": true,
-       "source": "10-perfiles/PC-04_analista-de-credito.docx",
-       "type": "otro"
+       "source": "10-perfiles/PC-04_analista-de-credito.docx"
       },
       {
        "id": "R2",
@@ -298,8 +298,8 @@
        "tasks": [
         "T1"
        ],
-       "source": "10-perfiles/PC-04_analista-de-credito.docx",
-       "type": "otro"
+       "type": "conocimiento",
+       "source": "10-perfiles/PC-04_analista-de-credito.docx"
       },
       {
        "id": "R3",
@@ -307,9 +307,9 @@
        "tasks": [
         "T1"
        ],
+       "type": "destreza",
        "essential": true,
-       "source": "10-perfiles/PC-04_analista-de-credito.docx",
-       "type": "otro"
+       "source": "10-perfiles/PC-04_analista-de-credito.docx"
       },
       {
        "id": "R4",
@@ -349,9 +349,9 @@
        "tasks": [
         "T1"
        ],
+       "type": "destreza",
        "essential": true,
-       "source": "10-perfiles/PC-05_caixa.docx",
-       "type": "otro"
+       "source": "10-perfiles/PC-05_caixa.docx"
       }
      ],
      "next_review": "2027-05-01"
@@ -382,9 +382,9 @@
        "tasks": [
         "T1"
        ],
+       "type": "experiencia",
        "essential": true,
-       "source": "10-perfiles/PC-06_coordenador-de-cobranca.docx",
-       "type": "otro"
+       "source": "10-perfiles/PC-06_coordenador-de-cobranca.docx"
       },
       {
        "id": "R2",
@@ -419,7 +419,7 @@
       {
        "id": "K2",
        "type": "empleo",
-       "text": "Analista en Comercial Andina Sintética",
+       "text": "Analista na Comercial Paulista Sintética",
        "cv_source": "30-candidatos/VAC-01/CAN-C01/hoja-de-vida.pdf",
        "support": "30-candidatos/VAC-01/CAN-C01/certificado-laboral.pdf",
        "from": "2019-03",
@@ -465,7 +465,7 @@
       {
        "id": "K2",
        "type": "empleo",
-       "text": "Analista en Comercial Andina Sintética",
+       "text": "Analista na Comercial Paulista Sintética",
        "cv_source": "30-candidatos/VAC-01/CAN-C02/hoja-de-vida.pdf",
        "support": "30-candidatos/VAC-01/CAN-C02/certificado-laboral.pdf",
        "from": "2019-03",
@@ -525,7 +525,7 @@
       {
        "id": "K2",
        "type": "empleo",
-       "text": "Analista en Comercial Andina Sintética",
+       "text": "Analista na Comercial Paulista Sintética",
        "cv_source": "30-candidatos/VAC-01/CAN-C03/hoja-de-vida.pdf",
        "support": "30-candidatos/VAC-01/CAN-C03/certificado-laboral.pdf",
        "from": "2019-03",
@@ -575,7 +575,7 @@
       {
        "id": "K2",
        "type": "empleo",
-       "text": "Analista en Comercial Andina Sintética",
+       "text": "Analista na Comercial Paulista Sintética",
        "cv_source": "30-candidatos/VAC-01/CAN-C04/hoja-de-vida.pdf",
        "support": "30-candidatos/VAC-01/CAN-C04/certificado-laboral.pdf",
        "from": "2019-03",
@@ -625,7 +625,7 @@
       {
        "id": "K2",
        "type": "empleo",
-       "text": "Analista en Comercial Andina Sintética",
+       "text": "Analista na Comercial Paulista Sintética",
        "cv_source": "30-candidatos/VAC-01/CAN-C05/hoja-de-vida.pdf",
        "support": "30-candidatos/VAC-01/CAN-C05/certificado-laboral.pdf",
        "from": "2019-03",
@@ -675,7 +675,7 @@
       {
        "id": "K2",
        "type": "empleo",
-       "text": "Analista en Comercial Andina Sintética",
+       "text": "Analista na Comercial Paulista Sintética",
        "cv_source": "30-candidatos/VAC-01/CAN-C06/hoja-de-vida.pdf",
        "support": "30-candidatos/VAC-01/CAN-C06/certificado-laboral.pdf",
        "from": "2019-03",
@@ -739,7 +739,7 @@
       {
        "id": "K2",
        "type": "empleo",
-       "text": "Analista en Comercial Andina Sintética",
+       "text": "Analista na Comercial Paulista Sintética",
        "cv_source": "30-candidatos/VAC-02/CAN-C07/hoja-de-vida.pdf",
        "support": "30-candidatos/VAC-02/CAN-C07/certificado-laboral.pdf",
        "from": "2019-03",
@@ -785,7 +785,7 @@
       {
        "id": "K2",
        "type": "empleo",
-       "text": "Analista en Comercial Andina Sintética",
+       "text": "Analista na Comercial Paulista Sintética",
        "cv_source": "30-candidatos/VAC-03/CAN-C09/hoja-de-vida.pdf",
        "support": "30-candidatos/VAC-03/CAN-C09/certificado-laboral.pdf",
        "from": "2019-03",
@@ -818,7 +818,7 @@
       {
        "id": "K2",
        "type": "empleo",
-       "text": "Analista en Comercial Andina Sintética",
+       "text": "Analista na Comercial Paulista Sintética",
        "cv_source": "30-candidatos/VAC-01/CAN-C10/hoja-de-vida.pdf",
        "support": "30-candidatos/VAC-01/CAN-C10/certificado-laboral.pdf",
        "from": "2019-03",
@@ -868,7 +868,7 @@
       {
        "id": "K2",
        "type": "empleo",
-       "text": "Analista en Comercial Andina Sintética",
+       "text": "Analista na Comercial Paulista Sintética",
        "cv_source": "30-candidatos/VAC-01/CAN-C11/hoja-de-vida.pdf",
        "support": "30-candidatos/VAC-01/CAN-C11/certificado-laboral.pdf",
        "from": "2019-03",

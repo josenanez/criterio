@@ -607,29 +607,29 @@ ENTIDADES.append(
   "perfiles": [
    dict(id="PC-01", t="Contador", occ="2522-10", ed="Superior completo", last="2025-03-01",
         tasks=["Preparar as demonstrações financeiras mensais", "Revisar os registros contábeis"],
-        reqs=[R("R1", "Contabilidade conforme as IFRS", ["T1"], essential=True), R("R2", "Análise de processos contábeis", ["T2"], essential=True),
-              R("R3", "Avaliação e controle das atividades da área", ["T2"]),
+        reqs=[R("R1", "Contabilidade conforme as IFRS", ["T1"], type="conocimiento", essential=True), R("R2", "Análise de processos contábeis", ["T2"], type="destreza", essential=True),
+              R("R3", "Avaliação e controle das atividades da área", ["T2"], type="destreza"),
               R("R4", "Registro ativo no Conselho Regional de Contabilidade (CRC)", ["T1"], type="certificacion", essential=True)],
         siembra=[("profile_review_overdue", "revision:PC-01")]),
    dict(id="PC-02", t="Contador tributário", occ="2522-10", ed="Superior completo", nxt="2027-03-01",
         tasks=["Preparar as demonstrações financeiras mensais", "Revisar os registros contábeis"],
-        reqs=[R("R1", "Contabilidade conforme as IFRS", ["T1"]), R("R2", "Análise de processos contábeis", ["T2"]),
-              R("R3", "Avaliação e controle das atividades da área", ["T2"]), R("R4", "Legislação tributária brasileira", ["T1"]),
+        reqs=[R("R1", "Contabilidade conforme as IFRS", ["T1"], type="conocimiento"), R("R2", "Análise de processos contábeis", ["T2"], type="destreza"),
+              R("R3", "Avaliação e controle das atividades da área", ["T2"], type="destreza"), R("R4", "Legislação tributária brasileira", ["T1"], type="conocimiento"),
               R("R5", "Homem com menos de 35 anos", [])],
         siembra=[("profiles_overlap", "solape:PC-01:PC-02"), ("requirement_not_allowed", "prohibido:PC-02:R5:idade"),
                  ("requirement_not_allowed", "prohibido:PC-02:R5:sexo"), ("requirement_without_task", "tarea:PC-02:R5")]),
    dict(id="PC-03", t="Auxiliar contábil", occ="4131-10", ed="Ensino médio", nxt="2027-02-01",
         tasks=["Registrar as notas fiscais e os comprovantes"],
-        reqs=[R("R1", "Leitura de documentos contábeis"), R("R2", "Contabilidade básica", essential=True)], siembra=[]),
+        reqs=[R("R1", "Leitura de documentos contábeis", type="destreza"), R("R2", "Contabilidade básica", type="conocimiento", essential=True)], siembra=[]),
    dict(id="PC-04", t="Analista de crédito", occ="2525-25", ed="Superior completo", nxt="2027-04-01",
         tasks=["Analisar as solicitações de crédito", "Verificar a documentação dos solicitantes"],
-        reqs=[R("R1", "Finanças e análise de demonstrações financeiras", ["T1"], essential=True), R("R2", "Contabilidade", ["T1"]),
-              R("R3", "Critério e tomada de decisão de crédito", ["T1"], essential=True), R("R4", "Gozar de boa saúde", ["T2"])],
+        reqs=[R("R1", "Finanças e análise de demonstrações financeiras", ["T1"], type="conocimiento", essential=True), R("R2", "Contabilidade", ["T1"], type="conocimiento"),
+              R("R3", "Critério e tomada de decisão de crédito", ["T1"], type="destreza", essential=True), R("R4", "Gozar de boa saúde", ["T2"])],
         siembra=[("requirement_not_allowed", "prohibido:PC-04:R4:saude")]),
    dict(id="PC-05", t="Caixa", occ="4211-99", ed="Ensino médio", nxt="2027-05-01", tasks=["Receber e pagar valores no caixa"],
-        reqs=[R("R1", "Atendimento ao cliente no caixa", essential=True)], siembra=[("profile_without_occupation", "ocupacion:PC-05")]),
+        reqs=[R("R1", "Atendimento ao cliente no caixa", type="destreza", essential=True)], siembra=[("profile_without_occupation", "ocupacion:PC-05")]),
    dict(id="PC-06", t="Coordenador de cobrança", occ=None, ed="Superior completo", nxt="2027-05-01", tasks=["Coordenar a gestão de cobrança"],
-        reqs=[R("R1", "Experiência em cobrança de carteira", essential=True), R("R2", "Estado civil casado")],
+        reqs=[R("R1", "Experiência em cobrança de carteira", type="experiencia", essential=True), R("R2", "Estado civil casado")],
         siembra=[("profile_without_occupation", "ocupacion:PC-06"), ("requirement_not_allowed", "prohibido:PC-06:R2:estado_civil")]),
   ],
   # (vaga, perfil, abertura, fechamento, prazo, responsável, aprovações)
@@ -878,12 +878,12 @@ Ninguna hoja de vida se procesa sin la autorización de tratamiento de datos del
             sop = car + "certificado-laboral.pdf"
             doc(docs / sop, f"# Certificado laboral\n\n{c['empleo']['empresa']} certifica que la persona trabajó como analista desde el "
                                   f"{c['empleo']['cert_desde']} hasta el {c['empleo']['cert_hasta']}.\n")
-            claims.append({"id": "K2", "type": "empleo", "text": f"Analista en {c['empleo']['empresa']}", "cv_source": cv, "support": sop,
+            claims.append({"id": "K2", "type": "empleo", "text": pt(f"Analista en {c['empleo']['empresa']}") if br else f"Analista en {c['empleo']['empresa']}", "cv_source": cv, "support": sop,
                            "from": c["empleo"]["desde"], "to": c["empleo"]["hasta"], "support_from": c["empleo"]["cert_desde"], "support_to": c["empleo"]["cert_hasta"]})
         if c.get("segundo"):
             sop = car + "certificado-laboral-2.pdf"
             doc(docs / sop, "# Certificado laboral\n\nServicios del Norte Sintéticos certifica que la persona trabajó como analista desde el 2022-06-01 hasta el 2026-08-31.\n")
-            claims.append({"id": "K4", "type": "empleo", "text": "Analista en Servicios del Norte Sintéticos", "cv_source": cv, "support": sop,
+            claims.append({"id": "K4", "type": "empleo", "text": pt("Analista en Servicios del Norte Sintéticos") if br else "Analista en Servicios del Norte Sintéticos", "cv_source": cv, "support": sop,
                            "from": "2022-06", "to": "2026-08", "support_from": "2022-06-01", "support_to": "2026-08-31"})
         if c["cert"]:
             r = next(x for x in pf["requirements"] if x.get("type") == "certificacion")
