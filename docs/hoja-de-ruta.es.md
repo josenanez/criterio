@@ -18,7 +18,7 @@ Todas las familias en un solo documento. Se genera con `scripts/hoja.py` desde l
 | Criterio CLO · Contratos y cumplimiento | Fidel, Constanza | 2.0.0 | Estable | — |
 | Criterio EA · Dirección | Ofelia | 1.7.0 | Estable | Incremento 9 · Las juntas en Claude Meetings |
 | Criterio CCO · El área comercial | Augusto, Valeria | 1.7.0 | Estable | — |
-| Criterio CISO · La seguridad de la información | Alexis, Guillermo, Amparo | 2.0.0 | Estable | — |
+| Criterio CISO · La seguridad de la información | Alexis, Guillermo, Amparo | 2.0.1 | Estable | — |
 | Rostrum · el portal de todas las familias | — | 1.7.0 | — | — |
 
 ## Cada familia, incremento por incremento
