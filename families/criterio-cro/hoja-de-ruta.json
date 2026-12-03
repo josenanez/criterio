@@ -331,6 +331,39 @@
   },
   {
    "incremento": 10,
+   "version": "1.7.0",
+   "estado": "liberada",
+   "industrias": [],
+   "paises": [
+    {
+     "codigo": "AR",
+     "nombre": {
+      "es": "Argentina",
+      "en": "Argentina"
+     }
+    }
+   ],
+   "es": {
+    "titulo": "Los trimestres y la moneda de una exportación GRC",
+    "entra": [
+     "Los indicadores y la exposición por trimestre («2026-Q3» es septiembre); un indicador no falta en un periodo que no ha cerrado",
+     "La moneda en el encabezado («Monto pérdida (ARS)») y el tipo de evento de Basilea",
+     "Los límites y los indicadores en un solo catálogo, y la exposición con sus planes: una fila sin plan no es un plan"
+    ],
+    "prueba": "Severo y Casandra sobre las exportaciones sintetizadas de un banco de Argentina (RSA Archer): 8 de 8 señales, ninguna de más, lo mismo que la clave de la entidad; la prueba de José, fase 3"
+   },
+   "en": {
+    "titulo": "A GRC export's quarters and currency",
+    "entra": [
+     "Indicators and exposure by quarter («2026-Q3» is September); an indicator is not missing for a period that has not closed",
+     "The currency in a header («Monto pérdida (ARS)») and the Basel event type",
+     "Limits and indicators in one catalog, and the exposure with its plans: a row with no plan is not a plan"
+    ],
+    "prueba": "Severo and Casandra on an Argentine bank's synthesised exports (RSA Archer): 8 of 8 signals, none extra, the same as the entity's key; José's test, phase 3"
+   }
+  },
+  {
+   "incremento": 11,
    "version": null,
    "estado": "siguiente",
    "industrias": [],
