@@ -1,0 +1,28 @@
+{
+  "n": 2,
+  "agente": "norma",
+  "comando": "roles-scan",
+  "argumento": "",
+  "inicio": "2026-12-03T12:57:58",
+  "estado": "success",
+  "error": false,
+  "segundos": 52,
+  "turnos": 17,
+  "tokens": 783094,
+  "tokens_salida": 5888,
+  "costo_usd": 0.5691694,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-talento/901777654-consultores-asociados-del-cafe-sinteticos/corridas/2026-11-16-roles-scan-1.md",
+      "estado-talento/901777654-consultores-asociados-del-cafe-sinteticos/corridas/salida-roles-scan.md",
+      "estado-talento/901777654-consultores-asociados-del-cafe-sinteticos/indice.json",
+      "estado-talento/901777654-consultores-asociados-del-cafe-sinteticos/perfiles/2026-11/reporte-roles-scan.md"
+    ],
+    "modificados": [
+      "estado-talento/901777654-consultores-asociados-del-cafe-sinteticos/corridas.json"
+    ],
+    "borrados": []
+  }
+}

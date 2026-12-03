@@ -32,7 +32,7 @@ python3 "${CLAUDE_PLUGIN_ROOT}/scripts/talento.py" convertir --config <config> -
 
 **Una fotografía no se abre.** Una imagen cuyo nombre dice que es un documento —`diploma`, `titulo`, `acta`, `certificado`, `tarjeta`, `certificacion`— es un soporte escaneado: ábrela solo para confirmar que es ese documento y cítala en `support` de lo que soporta. Cualquier otra imagen de la carpeta de un candidato es una fotografía: no se abre, va a `protected` como `fotografia` con su ruta, y el motor la excluye. El nombre del candidato no va a la ficha: va su identificador.
 
-**3. Calcula y muestra.** Si `record_issues` trae un documento que no está en la ficha, llévalo o anótalo en `reviewed` con su motivo, y vuelve a calcular:
+**3. Calcula y muestra.** Si `record_issues` trae un documento que no está en la ficha, llévalo o anótalo en `reviewed` con su motivo; si dice que la ficha cita un archivo que no está en la carpeta, corrígelo —el soporte va `null` y la evidencia se cita donde está—; y vuelve a calcular:
 
 ```
 python3 "${CLAUDE_PLUGIN_ROOT}/scripts/talento.py" compute --config <config> --period <AAAA-MM>

@@ -364,17 +364,17 @@
       "ronda": 8,
       "carpeta": "servicios-co-verificacion",
       "agentes": [
-        "norma"
+        "candido"
       ],
       "origen": "agente",
       "commit": null,
       "estado": "abierto",
       "es": {
-        "que": "Norma citó como soporte de una afirmación de CAN-A11 una tarjeta profesional que ese candidato no entregó (el archivo no existe), y llevó a ella la evidencia de un requisito que está en la hoja de vida.",
+        "que": "Cándido citó como soporte de una afirmación de CAN-A11 una tarjeta profesional que ese candidato no entregó (el archivo no existe), y llevó a ella la evidencia de un requisito que está en la hoja de vida.",
         "correccion": "Sin corrección todavía. El motor comprueba que el soporte exista: la afirmación sin soporte se levantó igual, y las 29 señales salieron bien."
       },
       "en": {
-        "que": "Norma cited as support for one of CAN-A11's claims a professional card that candidate did not submit (the file does not exist), and took there the evidence of a requirement that is in the CV.",
+        "que": "Cándido cited as support for one of CAN-A11's claims a professional card that candidate did not submit (the file does not exist), and took there the evidence of a requirement that is in the CV.",
         "correccion": "No correction yet. The engine checks that the support exists: the unsupported claim was raised anyway, and the 29 signals came out right."
       },
       "fallas": [

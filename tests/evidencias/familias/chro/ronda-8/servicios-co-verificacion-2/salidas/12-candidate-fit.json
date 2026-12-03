@@ -1,0 +1,27 @@
+{
+  "n": 12,
+  "agente": "candido",
+  "comando": "candidate-fit",
+  "argumento": "",
+  "inicio": "2026-12-03T13:05:44",
+  "estado": "success",
+  "error": false,
+  "segundos": 33,
+  "turnos": 7,
+  "tokens": 364339,
+  "tokens_salida": 4078,
+  "costo_usd": 0.1570947,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-talento/901777654-consultores-asociados-del-cafe-sinteticos/corridas/2026-11-16-candidate-fit-1.md",
+      "estado-talento/901777654-consultores-asociados-del-cafe-sinteticos/corridas/salida-candidate-fit.md",
+      "estado-talento/901777654-consultores-asociados-del-cafe-sinteticos/seleccion/2026-11/reporte-candidate-fit.md"
+    ],
+    "modificados": [
+      "estado-talento/901777654-consultores-asociados-del-cafe-sinteticos/corridas.json"
+    ],
+    "borrados": []
+  }
+}

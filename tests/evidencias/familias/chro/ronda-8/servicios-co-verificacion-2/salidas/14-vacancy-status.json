@@ -1,0 +1,28 @@
+{
+  "n": 14,
+  "agente": "candido",
+  "comando": "vacancy-status",
+  "argumento": "",
+  "inicio": "2026-12-03T13:06:43",
+  "estado": "success",
+  "error": false,
+  "segundos": 22,
+  "turnos": 8,
+  "tokens": 402584,
+  "tokens_salida": 2214,
+  "costo_usd": 0.12952139999999998,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-talento/901777654-consultores-asociados-del-cafe-sinteticos/corridas/2026-12-03-vacancy-status-1.md",
+      "estado-talento/901777654-consultores-asociados-del-cafe-sinteticos/corridas/salida-vacancy-status.md"
+    ],
+    "modificados": [
+      ".criterio/rastro-errores.log",
+      "estado-talento/901777654-consultores-asociados-del-cafe-sinteticos/corridas.json",
+      "estado-talento/901777654-consultores-asociados-del-cafe-sinteticos/seleccion/2026-11/resultados.json"
+    ],
+    "borrados": []
+  }
+}

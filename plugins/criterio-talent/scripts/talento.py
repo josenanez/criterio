@@ -663,20 +663,24 @@ def ocupacion(cfg: dict, codigo: str) -> dict:
 
 # ================================================================ Cándido · la selección
 
-ALIAS_VACANTES = {"vacante": ["vacante", "id", "codigo", "id_vacante", "requisicion", "vacancy", "job_id", "requisition_id"],
-                  "perfil": ["perfil", "id_perfil", "perfil_de_cargo", "cargo", "profile", "job_profile"],
-                  "apertura": ["apertura", "fecha_apertura", "abierta_el", "fecha_de_apertura", "opened", "open_date", "posted_date"],
-                  "cierre": ["cierre", "fecha_cierre", "cubierta_el", "fecha_de_cierre", "closed", "close_date", "filled_date"],
+NEGADA = ("no", "nao", "n", "negada", "negado", "rechazada", "revocada", "revogado", "revogada", "false", "0")
+# Las plantillas de la fase 3 de Brasil traen las columnas en portugués (vaga_id, data_abertura…).
+ALIAS_VACANTES = {"vacante": ["vacante", "id", "codigo", "id_vacante", "requisicion", "vacancy", "job_id", "requisition_id", "vaga_id", "id_vaga", "vaga"],
+                  "perfil": ["perfil", "id_perfil", "perfil_de_cargo", "cargo", "profile", "job_profile", "codigo_cbo", "perfil_arquivo"],
+                  "apertura": ["apertura", "fecha_apertura", "abierta_el", "fecha_de_apertura", "opened", "open_date", "posted_date", "data_abertura"],
+                  "cierre": ["cierre", "fecha_cierre", "cubierta_el", "fecha_de_cierre", "closed", "close_date", "filled_date", "data_fechamento"],
                   "estado": ["estado", "status"], "plazo_dias": ["plazo_dias", "plazo", "dias_objetivo", "target_days"],
                   "responsable": ["responsable", "reclutador", "recruiter", "owner"]}
-ALIAS_AUTORIZACIONES = {"candidato": ["candidato", "id_candidato", "titular", "candidate", "candidate_id", "id"],
-                        "fecha": ["fecha", "fecha_autorizacion", "otorgada_el", "date", "consent_date"],
-                        "finalidad": ["finalidad", "proposito", "purpose"], "fuente": ["fuente", "soporte", "documento", "source"]}
-ALIAS_ATS = {"candidato": ["candidato", "id_candidato", "candidate", "candidate_id", "id", "candidate_code", "application_id"],
-             "vacante": ["vacante", "id_vacante", "requisicion", "vacancy", "job_id", "requisition_id"],
-             "fecha": ["fecha", "fecha_postulacion", "postulacion", "aplicacion", "applied", "application_date", "applied_date"],
-             "estado": ["estado", "etapa", "status", "stage", "current_stage", "outcome"],
-             "fecha_estado": ["fecha_estado", "ultima_actividad", "actualizado", "last_activity", "status_date", "updated", "stage_entry_date"]}
+ALIAS_AUTORIZACIONES = {"candidato": ["candidato", "id_candidato", "candidato_id", "titular", "candidate", "candidate_id", "id"],
+                        "fecha": ["fecha", "fecha_autorizacion", "otorgada_el", "date", "consent_date", "data_autorizacao", "data_consentimento"],
+                        "finalidad": ["finalidad", "proposito", "purpose", "finalidade", "finalidade_autorizada"], "fuente": ["fuente", "soporte", "documento", "source"],
+                        # Si el registro dice que el titular no autorizó, esa fila no es una autorización.
+                        "otorgada": ["autorizado", "consentimiento", "consentimento", "consentimento_tratamento", "consent_given", "otorgada"]}
+ALIAS_ATS = {"candidato": ["candidato", "id_candidato", "candidato_id", "candidate", "candidate_id", "id", "candidate_code", "application_id"],
+             "vacante": ["vacante", "id_vacante", "requisicion", "vacancy", "job_id", "requisition_id", "vaga_id", "id_vaga"],
+             "fecha": ["fecha", "fecha_postulacion", "postulacion", "aplicacion", "applied", "application_date", "applied_date", "data_candidatura"],
+             "estado": ["estado", "etapa", "etapa_atual", "status", "stage", "current_stage", "outcome"],
+             "fecha_estado": ["fecha_estado", "ultima_actividad", "actualizado", "last_activity", "status_date", "updated", "stage_entry_date", "data_ultima_movimentacao"]}
 ALIAS_BASE = {"persona": ["persona", "id", "id_persona", "colaborador", "candidato", "person_id"],
               "ocupacion": ["ocupacion", "codigo_ocupacion", "cuoc", "occupation", "onet_soc"],
               "cargo": ["cargo", "cargo_actual", "title", "job_title"], "area": ["area", "dependencia", "department"]}
@@ -749,10 +753,22 @@ def candido(cfg: dict, periodo: str, hoy: dt.date) -> dict:
     citadas |= {str(x.get("cv")) for x in ficha.get("candidates") or []} | {str(e.get("source")) for x in ficha.get("candidates") or [] for e in x.get("evidence") or []}
     citadas |= {str(x.get("source")) for c in ficha.get("candidates") or [] for x in c.get("protected") or []}
     problemas += _sin_ficha(docs, "30-candidatos", citadas, "es una hoja de vida o un soporte; corre talent-scan", IMAGEN)
+    # Un soporte o una evidencia que cita un archivo que no está en la carpeta: el agente lo nombró sin
+    # haberlo visto (CHRO-12). Se corrige en la ficha antes de reportar; el motor no lo da por soportado.
+    def _no_esta(v) -> bool:
+        f_ = str(v or "").split(",")[0].strip()
+        return bool(f_) and not (docs / f_).is_file()
+    for i, c in enumerate(ficha.get("candidates") or []):
+        for j, k in enumerate(c.get("claims") or []):
+            if _no_esta(k.get("support")):
+                problemas.append(f"candidates[{i}].claims[{j}]: el soporte «{k['support']}» no está en la carpeta del candidato; si no llegó, va null")
+        for j, e in enumerate(c.get("evidence") or []):
+            if _no_esta(e.get("source")):
+                problemas.append(f"candidates[{i}].evidence[{j}]: «{e['source']}» no está en la carpeta del candidato; la evidencia se cita donde está")
 
     # Las vacantes.
     vacantes = []
-    t = leer_tabla(docs, "20-vacantes", ("vacantes", "requisiciones", "vacancies"), ["vacante", "apertura"],
+    t = leer_tabla(docs, "20-vacantes", ("vacantes", "requisiciones", "vacancies", "vagas"), ["vacante", "apertura"],
                    ["perfil", "cierre", "estado", "plazo_dias", "responsable"], ALIAS_VACANTES, cols.get("vacancies"), no_proc, "el registro de vacantes")
     objetivo = numero((sel.get("vacancy") or {}).get("target_days"))
     for x in t.filas if t else []:
@@ -773,9 +789,11 @@ def candido(cfg: dict, periodo: str, hoy: dt.date) -> dict:
 
     # Las autorizaciones y la exportación del ATS.
     autoriz: dict[str, dict] = {}
-    ta = leer_tabla(docs, "40-autorizaciones", ("autorizaciones", "consentimientos", "consents"), ["candidato", "fecha"],
-                    ["finalidad", "fuente"], ALIAS_AUTORIZACIONES, cols.get("authorizations"), no_proc, "el registro de autorizaciones")
+    ta = leer_tabla(docs, "40-autorizaciones", ("autorizaciones", "consentimientos", "consents", "autorizacoes", "consentimentos"), ["candidato", "fecha"],
+                    ["finalidad", "fuente", "otorgada"], ALIAS_AUTORIZACIONES, cols.get("authorizations"), no_proc, "el registro de autorizaciones")
     for x in ta.filas if ta else []:
+        if x.get("otorgada") not in (None, "") and norm(x["otorgada"]) in NEGADA:
+            continue
         d = fecha(x["fecha"])
         if d and (x["candidato"] not in autoriz or d < autoriz[x["candidato"]]["fecha"]):
             autoriz[x["candidato"]] = {"fecha": d, "cita": ta.cita(x, docs), "finalidad": x.get("finalidad") or ""}
@@ -908,7 +926,7 @@ def busqueda(cfg: dict, vacante: str, periodo: str) -> dict:
     docs = cfg["_docs"]
     no_proc: list = []
     perfiles, _ = perfiles_de(cfg, periodo)
-    t = leer_tabla(docs, "20-vacantes", ("vacantes", "requisiciones", "vacancies"), ["vacante", "apertura"], ["perfil"], ALIAS_VACANTES,
+    t = leer_tabla(docs, "20-vacantes", ("vacantes", "requisiciones", "vacancies", "vagas"), ["vacante", "apertura"], ["perfil"], ALIAS_VACANTES,
                    (cfg.get("columns") or {}).get("vacancies"), no_proc, "el registro de vacantes")
     fila = next((x for x in (t.filas if t else []) if norm(x["vacante"]) == norm(vacante)), None)
     if not fila:
@@ -1332,6 +1350,16 @@ def selftest() -> int:
         escribir_json(est / "seleccion" / "2026-11" / "ficha.json", f)
         ok("la ficha no copia el dato protegido", [x for x in candido(cfg, "2026-11", hoy)["record_issues"] if "protected" in x],
            ["candidates[1].protected[0]: solo type y source; el dato no se copia a la ficha"])
+        # Un soporte que el candidato no entregó no se cita (CHRO-12).
+        f["candidates"][0]["claims"][0]["support"] = "30-candidatos/VAC-01/CAN-001/tarjeta-inventada.pdf"
+        escribir_json(est / "seleccion" / "2026-11" / "ficha.json", f)
+        _csv(Path(t) / "6.2.3_registro_vagas_2026-09-30.csv", [["vaga_id", "codigo_cbo", "data_abertura", "data_fechamento", "status"],
+                                                               ["VAG-1", "2124-20", "2026-07-01", "", "Aberta"]])
+        ok("la plantilla de vagas de Brasil se lee (fase 3)", Hoja(Path(t) / "6.2.3_registro_vagas_2026-09-30.csv", ["vacante", "apertura"],
+           ["perfil", "cierre", "estado"], ALIAS_VACANTES).faltan, [])
+        ok("un soporte que no está en la carpeta se dice en la ficha (CHRO-12)",
+           [x for x in candido(cfg, "2026-11", hoy)["record_issues"] if "tarjeta-inventada" in x],
+           ["candidates[0].claims[0]: el soporte «30-candidatos/VAC-01/CAN-001/tarjeta-inventada.pdf» no está en la carpeta del candidato; si no llegó, va null"])
         _csv(docs / "50-ats" / "base-interna.csv", [["persona", "ocupacion", "cargo"], ["P-07", "43111", "Auxiliar contable"], ["P-02", "24111", "Analista"],
                                                     ["P-05", "21111", "Físico"]])
         b = busqueda(cfg, "VAC-01", "2026-11")

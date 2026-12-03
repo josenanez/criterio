@@ -1,0 +1,26 @@
+{
+  "n": 4,
+  "agente": "norma",
+  "comando": "profile-check",
+  "argumento": "",
+  "inicio": "2026-12-03T12:59:36",
+  "estado": "success",
+  "error": false,
+  "segundos": 33,
+  "turnos": 9,
+  "tokens": 414906,
+  "tokens_salida": 4430,
+  "costo_usd": 0.16282419999999997,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-talento/901777654-consultores-asociados-del-cafe-sinteticos/corridas/2026-11-16-profile-check-1.md",
+      "estado-talento/901777654-consultores-asociados-del-cafe-sinteticos/corridas/salida-profile-check.md"
+    ],
+    "modificados": [
+      "estado-talento/901777654-consultores-asociados-del-cafe-sinteticos/corridas.json"
+    ],
+    "borrados": []
+  }
+}
