@@ -276,7 +276,7 @@ ALIAS_ESCANER = {
                "activo_id", "asset_id"],
     "vulnerabilidad": ["cve", "cves", "cve_id", "cveid", "definition_cve", "vulnerabilidad", "vulnerability_id", "plugin_id", "definition_id", "plugin", "qid", "id_vulnerabilidad", "vulnerability_cve_ids"],
     "titulo": ["titulo", "title", "name", "plugin_name", "definition_name", "vulnerability", "nombre", "vulnerability_title", "titulo_vulnerabilidad"],
-    "severidad": ["severidad", "severity", "vulnerabilityseveritylevel", "risk", "riesgo", "risk_factor", "vulnerability_severity_level"],
+    "severidad": ["severidad", "severidad_escaner", "severidad_fabricante", "severity", "vulnerabilityseveritylevel", "risk", "riesgo", "risk_factor", "vulnerability_severity_level"],
     "cvss": ["cvss", "cvss_score", "cvssscore", "cvss_base_score", "cvss_v4", "cvss_v4_0_base_score", "definition_cvss4_base_score",
              "cvss_v3_base_score", "definition_cvss3_base_score", "cvss_v3", "puntaje_cvss", "vulnerability_cvss_score", "cvss_base", "cvss3_base", "vulnerability_cvssv3_score"],
     "primera": ["primera_deteccion", "fecha_primera_deteccion", "first_found", "first_seen", "first_observed", "firstseentimestamp", "first_detected", "first_discovered", "date_first_discovered", "detectada"],
@@ -288,6 +288,9 @@ ALIAS_ESCANER = {
     # se reconoce el activo en el seguimiento y en las excepciones, que lo nombran por su código (CISO-18).
     "id_activo": ["asset_id", "id_activo", "activo_id", "id_del_activo", "codigo_activo"],
 }
+LISTA_ESCANEADOS = ("activos_escaneados", "scanned_assets", "assets_scanned", "lista_de_activos")
+ALIAS_LISTA_ESCANEADOS = {"activo": ["activo_id", "activo", "asset_id", "id_activo", "hostname", "host", "asset", "asset_name"],
+                          "ip": ["ip", "ip_address", "direccion_ip", "asset_ip_address"], "fecha": ["fecha_escaneo", "scan_date", "fecha", "last_scanned"]}
 # Los formatos de los fabricantes, cada uno con su fuente y con las columnas que lo identifican.
 # Tenable: la exportación CSV de hallazgos de Tenable Vulnerability Management (F-08): un hallazgo en
 # estado «fixed» ya no se detecta, y no cuenta como abierto. Microsoft Defender: la exportación de
@@ -389,11 +392,22 @@ def catalogo_kev(docs: Path, no_proc: list) -> tuple[dict, str | None]:
 def escaneos(docs: Path, cfg: dict, no_proc: list, excl: list) -> list[dict]:
     """Cada exportación del escáner con su fecha —la del nombre, o la más reciente de sus filas— y
     sus filas: un activo que aparece en una fila, aunque sea informativa, fue escaneado."""
-    out = []
+    out, listas = [], []
     carpeta = docs / "50-escaneos"
     cols = (cfg.get("scanner") or {}).get("columns") or {}
     for p in sorted(carpeta.iterdir()) if carpeta.is_dir() else []:
         if not p.is_file() or p.name.startswith(".") or es_kev(p) or _excluido(p, excl, docs):
+            continue
+        # La lista de los activos que el escaneo cubrió, aparte de sus hallazgos (requerimiento 4.12): dice qué
+        # activo se escaneó aunque no tenga ninguna vulnerabilidad.
+        if any(x in norm(p.stem) for x in LISTA_ESCANEADOS):
+            t = Hoja(p, ["activo"], ["ip", "fecha"], ALIAS_LISTA_ESCANEADOS, (cfg.get("scanner") or {}).get("scanned_columns"))
+            m = FECHA_EN_NOMBRE.search(p.name)
+            f = dt.date(int(m[1]), int(m[2]), int(m[3])) if m else max((fecha(x.get("fecha")) for x in t.filas if fecha(x.get("fecha"))), default=None)
+            if t.faltan or not f:
+                no_proc.append({"archivo": rel(p, docs), "motivo": "la lista de activos escaneados no trae " + (", ".join(t.faltan) if t.faltan else "su fecha")})
+                continue
+            listas.append({"archivo": rel(p, docs), "fecha": f, "activos": {norm(x["activo"]) for x in t.filas} | {norm(x["ip"]) for x in t.filas if x.get("ip")}})
             continue
         es_json = p.suffix.lower() == ".json" or p.name.lower().endswith(".json.gz")
         if p.suffix.lower() not in (".csv", ".xlsx") and not es_json:
@@ -433,6 +447,20 @@ def escaneos(docs: Path, cfg: dict, no_proc: list, excl: list) -> list[dict]:
             no_proc.append({"archivo": rel(p, docs), "motivo": f"{sin_sev} filas sin severidad ni puntaje CVSS: no se les aplica un plazo"})
         nombre, fuente, cubre = formato_escaner(t.cabecera)
         out.append({"archivo": rel(p, docs), "fecha": f, "filas": filas, "activos": activos, "ids": ids, "formato": nombre, "fuente": fuente, "cubre": cubre})
+    # Con la lista, el escaneo de esa fecha cubre todos sus activos: el que está en la lista y no tiene hallazgos
+    # se escaneó y salió limpio. Sin exportación de hallazgos de esa fecha, la lista es un escaneo sin hallazgos.
+    # La lista nombra el activo por su código; la exportación, a veces, por su nombre: se traduce con el código que la exportación trae.
+    nombres = {k: v for e in out for k, v in (e.get("ids") or {}).items()}
+    for l in listas:
+        l["activos"] |= {nombres[a] for a in l["activos"] if a in nombres}
+        e = next((e for e in out if e["fecha"] == l["fecha"]), None)
+        if e:
+            e["activos"] |= l["activos"]
+            e["cubre"] = True
+            e["lista"] = l["archivo"]
+        else:
+            out.append({"archivo": l["archivo"], "fecha": l["fecha"], "filas": [], "activos": l["activos"], "ids": {}, "formato": "lista de activos escaneados",
+                        "fuente": None, "cubre": True, "lista": l["archivo"]})
     return sorted(out, key=lambda e: (e["fecha"], e["archivo"]))
 
 
@@ -447,7 +475,7 @@ DEFECTOS = {
 SEVERIDAD = {
     "kev_past_due": 1, "incident_notification_late": 1, "control_without_evidence": 1, "vuln_past_sla": 1,
     "incident_response_late": 2, "risk_acceptance_expired": 2, "vuln_exception_expired": 2, "restore_test_overdue": 2,
-    "vuln_closed_without_rescan": 2, "access_review_overdue": 2, "third_party_assessment_overdue": 2,
+    "vuln_closed_without_rescan": 2, "access_review_overdue": 2, "access_change_not_executed": 1, "third_party_assessment_overdue": 2,
     "continuity_test_overdue": 2, "control_evidence_stale": 3, "soa_control_unassigned": 3, "asset_not_scanned": 3,
     "incident_without_review": 3,
 }
@@ -539,16 +567,26 @@ ALIAS_SOA = {"control": ["control", "id_control", "numero", "control_id", "codig
 # Una sola tabla de sistemas y terceros, con una columna que dice de qué es cada fila (CISO-17): cada uno
 # toma sus filas por esa columna, y la frecuencia de la revisión o de la evaluación por su nombre común.
 FRECUENCIA_COMUN = ["frecuencia_revision_evaluacion", "frecuencia_revision_o_evaluacion", "frecuencia", "periodicidad"]
-ALIAS_SISTEMAS = {"sistema": ["sistema", "system", "aplicacion", "codigo", "id_sistema", "id_registro"],
+ALIAS_SISTEMAS = {"sistema": ["sistema", "sistema_id", "system", "system_id", "aplicacion", "codigo", "id_sistema", "id_registro"],
                   "revision_dias": ["revision_dias", "revision_accesos_dias", "frecuencia_revision_dias", "cada_dias", "revision_de_accesos",
                                     "frecuencia_revision", "frecuencia_revision_accesos"] + FRECUENCIA_COMUN,
                   "criticidad": ["criticidad", "criticality"], "responsable": ["responsable", "owner", "dueno"], "tipo": ["tipo", "tipo_entidad", "type", "clase"]}
-ALIAS_TERCEROS = {"tercero": ["tercero", "proveedor", "third_party", "vendor", "codigo", "id_tercero", "id_registro"], "critico": ["critico", "critical", "es_critico"],
+ALIAS_TERCEROS = {"tercero": ["tercero", "tercero_id", "proveedor", "proveedor_id", "third_party", "vendor", "vendor_id", "codigo", "id_tercero", "id_registro"], "critico": ["critico", "critical", "es_critico"],
                   # La plantilla de la fase 3 trae una sola columna de frecuencia para sistemas y terceros.
                   "evaluacion_dias": ["evaluacion_dias", "frecuencia_evaluacion_dias", "cada_dias", "reevaluacion_dias", "frecuencia_evaluacion"] + FRECUENCIA_COMUN
                                      + ["frecuencia_revision_accesos"],
                   "criticidad": ["criticidad", "criticality", "nivel"], "servicio": ["servicio", "service"], "tipo": ["tipo", "tipo_entidad", "type", "clase"]}
 ES_SISTEMA = ("sistema", "system", "aplicacion", "application")
+# La revisión de accesos en tabla: la cuenta, la decisión y la fecha en que se ejecutó.
+ALIAS_REVISION_ACCESOS = {"usuario": ["usuario", "usuario_id", "cuenta", "user", "user_id", "account", "login"],
+                          "decision": ["decision", "accion", "resultado", "decision_revision", "action", "outcome"],
+                          "sistema": ["sistema", "sistema_id", "system", "aplicacion"],
+                          "fecha_ejecucion": ["fecha_ejecucion", "ejecutada_el", "fecha_de_ejecucion", "executed_on", "completed_on", "fecha_cambio"],
+                          "fecha_revision": ["fecha_revision", "fecha_de_revision", "review_date", "revisada_el"],
+                          "estado": ["estado_cuenta", "estado", "account_status", "status"], "rol": ["rol", "perfil", "role"],
+                          "revisor": ["revisor", "reviewer", "revisado_por"]}
+CAMBIO_DE_ACCESO = ("revocar", "revoca", "retirar", "eliminar", "dar_de_baja", "baja", "deshabilitar", "bloquear", "modificar", "cambiar", "revoke", "remove",
+                    "disable", "modify", "change")
 ES_TERCERO = ("tercero", "proveedor", "third", "vendor")
 # Con una criticidad por niveles y sin la columna «crítico», cuentan como críticos los dos niveles de arriba:
 # la evaluación periódica de un tercero se le exige al crítico y al alto (third_parties.critical_levels lo cambia).
@@ -639,6 +677,31 @@ def alexis(cfg: dict, periodo: str, hoy: dt.date) -> dict:
         d = fecha(r.get("date"))
         if d and d <= hoy:
             revs.setdefault(norm(r.get("system")), []).append({"fecha": d, "fuente": r.get("source"), "revisor": r.get("reviewer")})
+    # La revisión que llega como tabla (requerimiento 4.10): una fila por cuenta, con su decisión y la fecha en que se ejecutó.
+    # Cuenta como revisión del sistema, y una revocación o un cambio sin fecha de ejecución es una señal.
+    cambios = []
+    carpeta = docs / "20-accesos"
+    for f in sorted(carpeta.iterdir()) if carpeta.is_dir() else []:
+        if not f.is_file() or f.suffix.lower() not in (".xlsx", ".csv") or f.name.startswith((".", "~$")):
+            continue
+        t = Hoja(f, ["usuario", "decision"], ["sistema", "fecha_ejecucion", "fecha_revision", "estado", "rol", "revisor"], ALIAS_REVISION_ACCESOS,
+                 cols.get("access_reviews"))
+        if t.faltan:
+            no_proc.append({"archivo": rel(f, docs), "motivo": f"la revisión de accesos no trae {', '.join(t.faltan)}"})
+            continue
+        sis_nombre = re.match(r"([A-Za-z]+-[A-Za-z0-9]+(?:-\d+)?)_", f.name)
+        m = FECHA_EN_NOMBRE.search(f.name)
+        for x in t.filas:
+            sis = x.get("sistema") or (sis_nombre[1] if sis_nombre else "")
+            d = fecha(x.get("fecha_revision")) or (dt.date(int(m[1]), int(m[2]), int(m[3])) if m else None)
+            if sis and d and d <= hoy and not any(r["fuente"] == rel(f, docs) for r in revs.get(norm(sis), [])):
+                revs.setdefault(norm(sis), []).append({"fecha": d, "fuente": rel(f, docs), "revisor": x.get("revisor")})
+            dec = norm(x["decision"])
+            if dec.startswith(CAMBIO_DE_ACCESO) and not fecha(x.get("fecha_ejecucion")):
+                cambios.append({"sistema": sis, "usuario": x["usuario"], "decision": x["decision"], "revision": iso(d), "estado": x.get("estado") or ""})
+                al.append(alerta("access_change_not_executed", f"{sis} · {x['usuario']}: la revisión del {iso(d) or 'sin fecha'} decidió «{x['decision']}» y no hay fecha de "
+                                 f"ejecución" + (f"; la cuenta figura «{x['estado']}»" if x.get("estado") else ""), t.cita(x, docs),
+                                 dias=(hoy - d).days if d else None, clave=f"revocacion:{norm(sis)}:{norm(x['usuario'])}"))
     sistemas = []
     t = leer_tabla(docs, "00-referencia", ("sistemas",), ["sistema", "revision_dias"], ["criticidad", "responsable", "tipo"], ALIAS_SISTEMAS,
                    cols.get("systems"), no_proc, "la tabla de sistemas con la frecuencia de su revisión de accesos")
@@ -712,7 +775,7 @@ def alexis(cfg: dict, periodo: str, hoy: dt.date) -> dict:
                           "evaluaciones": len(ficha.get("third_party_assessments") or []), "excluidos": excl},
         "soa-status": {"controles": controles},
         "control-evidence": {"controles": [c for c in controles if c["aplicable"]]},
-        "access-reviews": {"sistemas": sistemas},
+        "access-reviews": {"sistemas": sistemas, "cambios": cambios},
         "third-parties": {"terceros": terceros},
         "risk-register": {"riesgos": riesgos},
     }
@@ -728,9 +791,9 @@ def alexis(cfg: dict, periodo: str, hoy: dt.date) -> dict:
 
 # ================================================================ Guillermo · las vulnerabilidades
 
-ALIAS_ACTIVOS = {"activo": ["activo", "host", "hostname", "asset", "nombre", "equipo"],
+ALIAS_ACTIVOS = {"activo": ["activo", "activo_id", "id_activo", "asset_id", "host", "hostname", "asset", "nombre", "equipo"],
                  # La IP del activo: los escáneres lo identifican por ella cuando el inventario lo nombra por su hostname (CISO-14).
-                 "ip": ["ip", "ip_address", "direccion_ip", "asset_ip_address"], "alcance": ["alcance", "en_alcance", "in_scope", "escanear"],
+                 "ip": ["ip", "ip_address", "direccion_ip", "asset_ip_address"], "alcance": ["alcance", "en_alcance", "en_alcance_escaneo", "in_scope", "escanear"],
                  "criticidad": ["criticidad", "criticality"], "responsable": ["responsable", "owner", "dueno"], "tipo": ["tipo", "type"]}
 ALIAS_SEGUIMIENTO = {"activo": ALIAS_ESCANER["activo"], "vulnerabilidad": ALIAS_ESCANER["vulnerabilidad"],
                      "estado": ["estado", "status", "state", "estado_remediacion", "estado_de_remediacion", "remediation_status", "estado_del_ticket"], "cierre": ["fecha_cierre", "cerrada_el", "closed_on", "resuelta_el", "cierre"],
@@ -1210,7 +1273,7 @@ NOMBRE = {"alexis": "Alexis", "guillermo": "Guillermo", "amparo": "Amparo"}
 SENALES_DE = {
     "soa-status": {"soa_control_unassigned"},
     "control-evidence": {"control_without_evidence", "control_evidence_stale"},
-    "access-reviews": {"access_review_overdue"},
+    "access-reviews": {"access_review_overdue", "access_change_not_executed"},
     "third-parties": {"third_party_assessment_overdue"},
     "risk-register": {"risk_acceptance_expired"},
     "vuln-sla": {"vuln_past_sla", "vuln_exception_expired"},
@@ -1251,6 +1314,10 @@ def _cuerpo(r: dict, comando: str, p: dict | None) -> list[str]:
         l += ["| Sistema | Cada | Última revisión | Tocaba | Responsable |", "|---|---|---|---|---|"]
         l += [f"| {s['sistema']} | {s['cada_dias'] or '—'} días | {s['ultima'] or '—'} | {s['vence'] or '—'} | {s['responsable'] or '—'} |" for s in p["sistemas"]]
         l.append("")
+        if p.get("cambios"):
+            l += ["| Sistema | Cuenta | Decisión | Revisión | Estado de la cuenta |", "|---|---|---|---|---|"]
+            l += [f"| {c['sistema']} | {c['usuario']} | {c['decision']} | {c['revision'] or '—'} | {c['estado'] or '—'} |" for c in p["cambios"]]
+            l.append("")
     elif comando == "third-parties":
         l += ["| Tercero | Servicio | Crítico | Cada | Última evaluación | Resultado | Tocaba |", "|---|---|---|---|---|---|---|"]
         l += [f"| {t['tercero']} | {t['servicio'] or '—'} | {_si(t['critico'])} | {t['cada_dias'] or '—'} días | {t['ultima'] or '—'} | {t['resultado'] or '—'} | {t['vence'] or '—'} |"
@@ -1637,6 +1704,34 @@ def selftest() -> int:
         N.corrida(est, "notifications", t / "salida.md", "2026-10", None, hoy, r, "0.0.0")
         c = leer_json(est / "corridas.json", [])[-1]
         ok("la corrida queda en el formato común, con sus hallazgos por caso", (c["que"], c["hallazgos"], "INC-0101" in c["por_caso"]), ("notifications", 6, True))
+    # La lista de activos escaneados (requerimiento 4.12): el activo que está en ella sin hallazgos salió limpio; el que
+    # no está, no se escaneó. Y la revisión de accesos en tabla, con una revocación sin ejecutar.
+    with tempfile.TemporaryDirectory() as tmp:
+        d = Path(tmp)
+        (d / "00-referencia").mkdir()
+        (d / "50-escaneos").mkdir()
+        (d / "20-accesos").mkdir()
+        _csv(d / "00-referencia" / "inventario-activos.csv", [["activo_id", "ip", "en_alcance_escaneo"], ["ACT-1", "10.0.0.1", "Sí"],
+                                                              ["ACT-2", "10.0.0.2", "Sí"], ["ACT-3", "10.0.0.3", "Sí"], ["ACT-4", "10.0.0.4", "No"]])
+        cab = ["activo_id", "hostname", "cve", "severidad_escaner", "cvss_score", "estado", "fecha_primera_deteccion"]
+        _csv(d / "50-escaneos" / "escaneo_2026-09-01.csv", [cab, ["ACT-1", "h1", "CVE-2024-0001", "Alta", "8.1", "Activo", "2026-09-01"],
+                                                             ["ACT-2", "h2", "CVE-2024-0002", "Alta", "8.1", "Activo", "2026-09-01"]])
+        _csv(d / "50-escaneos" / "escaneo_2026-10-01.csv", [cab, ["ACT-1", "h1", "CVE-2024-0001", "Alta", "8.1", "Activo", "2026-09-01"]])
+        _csv(d / "50-escaneos" / "activos-escaneados_2026-10-01.csv", [["activo_id", "ip", "fecha_escaneo"], ["ACT-1", "10.0.0.1", "2026-10-01"],
+                                                                        ["ACT-2", "10.0.0.2", "2026-10-01"]])
+        _csv(d / "20-accesos" / "SYS-01_revision-accesos_2026-09-20.csv", [["usuario", "estado_cuenta", "decision", "fecha_ejecucion"],
+                                                                          ["USR-1", "Activa", "Mantener", ""], ["USR-2", "Activa", "Revocar", ""],
+                                                                          ["USR-3", "Inactiva", "Revocar", "2026-09-21"]])
+        cfg = {"_docs": d, "_estado": d / "e", "entity": {"country": "GT", "id": "1", "name": "x"}, "period": "2026-10",
+               "vulnerability": {"sla_days": {"alta": 30}}}
+        g = guillermo(cfg, "2026-10", hoy)
+        ok("la lista de activos escaneados: ACT-3 no se escaneó, ACT-4 está fuera de alcance",
+           [a["key"] for a in g["alertas"] if a["signal"] == "asset_not_scanned"], ["cobertura:act_3"])
+        ok("la lista de activos escaneados: ACT-2 salió limpio y su vulnerabilidad ya no está abierta",
+           sorted(x["activo"] for x in g["partes"]["vuln-sla"]["abiertas"]), ["h1"])
+        a = alexis(cfg, "2026-10", hoy)
+        ok("la revisión de accesos en tabla: la revocación sin fecha de ejecución es una señal, la ejecutada no",
+           [x["key"] for x in a["alertas"] if x["signal"] == "access_change_not_executed"], ["revocacion:sys_01:usr_2"])
     print(f"\n{'OK' if not fallas else str(len(fallas)) + ' FALLAS'}")
     return 1 if fallas else 0
 

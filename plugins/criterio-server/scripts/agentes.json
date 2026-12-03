@@ -2472,6 +2472,7 @@
     ]
   },
   "senales": {
+    "access_change_not_executed": "Una revisión de accesos decidió revocar o cambiar una cuenta y no hay fecha en que se ejecutó",
     "access_review_overdue": "La revisión de accesos de un sistema pasó su fecha, o no hay ninguna",
     "account_unreconciled": "El saldo de una cuenta en el mayor no es el de su auxiliar (cuentas por cobrar, por pagar, inventarios, activos fijos, intercompañías)",
     "action_plan_missing": "Un hallazgo comunicado no tiene plan de acción, responsable o fecha (norma 15.1)",

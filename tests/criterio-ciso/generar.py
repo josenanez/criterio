@@ -179,6 +179,11 @@ ENTIDADES = [
      "sla": {"critica": 15, "alta": 30, "media": 90, "baja": 180}, "contencion": {"critica": 4, "alta": 24, "media": 72, "baja": 168}, "revision": 15,
      "escaner": "tenable-csv", "excel": True, "pref": "mdc", "sistema": "Sistema de control de la planta concentradora",
      "supervisor": "Servicio Nacional de Geología y Minería", "datos": "Autoridad de protección de datos", "siembra": True},
+    # G1, la cúspide: un banco de Guatemala, con las revisiones de acceso en tabla como las pide el requerimiento de la fase 3.
+    {"carpeta": "banca-gt", "industria": "banca", "pais": "GT", "id": "9876543-2", "nombre": "Banco del Altiplano Sintético", "moneda": "GTQ",
+     "sla": {"critica": 15, "alta": 30, "media": 60, "baja": 120}, "contencion": {"critica": 4, "alta": 24, "media": 72, "baja": 168}, "revision": 10,
+     "escaner": "tenable-csv", "excel": True, "pref": "bas", "sistema": "Core bancario",
+     "supervisor": "Superintendencia de Bancos", "datos": "Autoridad de protección de datos", "siembra": True, "accesos_tabla": True},
     # G5, las industrias delgadas: la construcción y el sector público en Panamá, la logística y las telecomunicaciones en
     # Colombia. Sin un supervisor sectorial de incidentes, la matriz notifica al CSIRT nacional.
     {"carpeta": "construccion-pa", "industria": "construccion", "pais": "PA", "id": "155778901-2-2017", "nombre": "Constructora del Istmo Sintética", "moneda": "USD",
@@ -262,9 +267,23 @@ def alexis(e: dict, docs: Path) -> tuple[dict, list]:
         if siembra and s == "Portal de clientes":
             esperado.append(("access_review_overdue", f"accesos:{S.norm(s)}"))
             continue
-        nombre = documento(docs / "20-accesos" / f"revision-accesos_{slug(s)}_{f}.pdf",
-                           f"# Revisión de accesos · {s}\n\nFecha de la revisión: {f}\n\nRevisó: Jefe de seguridad de la información\n\n"
-                           f"Se revisaron las cuentas activas del sistema contra la nómina vigente; se retiraron las cuentas de personas que salieron.\n")
+        if e.get("accesos_tabla"):
+            # La revisión como la pide el requerimiento (4.10): una fila por cuenta, con la decisión y la fecha en que se ejecutó.
+            # Sembrado: en el sistema principal, una revocación sin ejecutar; la otra revocación se ejecutó (control).
+            nombre = f"revision-accesos_{slug(s)}_{f}.xlsx"
+            pendiente = siembra and s == e["sistema"]
+            (docs / "20-accesos").mkdir(parents=True, exist_ok=True)
+            FMT.a_xlsx_tipado([["sistema", "usuario", "rol", "estado_cuenta", "decision", "fecha_ejecucion", "revisor", "fecha_revision"],
+                               [s, "USR-101", "Operador", "Activa", "Mantener", "", "Jefe de seguridad de la información", f],
+                               [s, "USR-102", "Administrador", "Inactiva", "Revocar", f, "Jefe de seguridad de la información", f],
+                               [s, "USR-103", "Consulta", "Activa", "Revocar", "" if pendiente else f, "Jefe de seguridad de la información", f]],
+                              docs / "20-accesos" / nombre, "Revision")
+            if pendiente:
+                esperado.append(("access_change_not_executed", f"revocacion:{S.norm(s)}:usr_103"))
+        else:
+            nombre = documento(docs / "20-accesos" / f"revision-accesos_{slug(s)}_{f}.pdf",
+                               f"# Revisión de accesos · {s}\n\nFecha de la revisión: {f}\n\nRevisó: Jefe de seguridad de la información\n\n"
+                               f"Se revisaron las cuentas activas del sistema contra la nómina vigente; se retiraron las cuentas de personas que salieron.\n")
         ficha["access_reviews"].append({"system": s, "date": f, "reviewer": "Jefe de seguridad de la información", "source": f"20-accesos/{nombre}"})
     csv_(docs / "00-referencia" / "sistemas.csv", filas)
 

@@ -94,6 +94,7 @@ fuera por omisión: el motor los lista y cada reporte dice cuáles excluyó.
 | `control_evidence_stale` | La evidencia más reciente de un control periódico es anterior a su periodicidad |
 | `soa_control_unassigned` | Un control aplicable no tiene responsable |
 | `access_review_overdue` | La revisión de accesos de un sistema pasó su fecha, o no hay ninguna |
+| `access_change_not_executed` | Una revisión de accesos decidió revocar o cambiar una cuenta y no hay fecha en que se ejecutó |
 | `third_party_assessment_overdue` | La evaluación de seguridad de un tercero crítico pasó su fecha, o no hay ninguna |
 | `risk_acceptance_expired` | Una aceptación de riesgo pasó su fecha de revisión |
 

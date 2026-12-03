@@ -94,6 +94,7 @@ the engine lists them and every report says which it excluded.
 | `control_evidence_stale` | The latest evidence of a periodic control is older than its frequency |
 | `soa_control_unassigned` | An applicable control has no owner |
 | `access_review_overdue` | A system's access review is past its date, or there is none |
+| `access_change_not_executed` | An access review decided to revoke or change an account and there is no date it was carried out |
 | `third_party_assessment_overdue` | A critical third party's security assessment is past its date, or there is none |
 | `risk_acceptance_expired` | A risk acceptance is past its review date |
 

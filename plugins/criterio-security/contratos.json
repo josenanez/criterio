@@ -402,7 +402,8 @@
    "alimenta": [
     "control_without_evidence",
     "asset_not_scanned",
-    "continuity_test_overdue"
+    "continuity_test_overdue",
+    "access_change_not_executed"
    ]
   },
   "soa-and-risks": {

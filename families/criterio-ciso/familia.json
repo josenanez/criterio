@@ -137,7 +137,8 @@
         "senales": [
           "access_review_overdue",
           "third_party_assessment_overdue",
-          "risk_acceptance_expired"
+          "risk_acceptance_expired",
+          "access_change_not_executed"
         ]
       },
       {
@@ -430,6 +431,11 @@
           "id": "access_review_overdue",
           "es": "La revisión de accesos de un sistema pasó su fecha, o no hay ninguna",
           "en": "A system's access review is past its date, or there is none"
+        },
+        {
+          "id": "access_change_not_executed",
+          "es": "Una revisión de accesos decidió revocar o cambiar una cuenta y no hay fecha en que se ejecutó",
+          "en": "An access review decided to revoke or change an account and there is no date it was carried out"
         },
         {
           "id": "third_party_assessment_overdue",
