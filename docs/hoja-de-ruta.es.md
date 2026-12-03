@@ -18,7 +18,7 @@ Todas las familias en un solo documento. Se genera con `scripts/hoja.py` desde l
 | Criterio CLO · Contratos y cumplimiento | Fidel, Constanza | 2.0.0 | Estable | — |
 | Criterio EA · Dirección | Ofelia | 1.7.0 | Estable | Incremento 9 · Las juntas en Claude Meetings |
 | Criterio CCO · El área comercial | Augusto, Valeria | 1.7.0 | Estable | — |
-| Criterio CISO · La seguridad de la información | Alexis, Guillermo, Amparo | 2.1.0 | Estable | — |
+| Criterio CISO · La seguridad de la información | Alexis, Guillermo, Amparo | 2.2.0 | Laboratorio | — |
 | Rostrum · el portal de todas las familias | — | 1.7.0 | — | — |
 
 ## Cada familia, incremento por incremento
@@ -122,6 +122,7 @@ Todas las familias en un solo documento. Se genera con `scripts/hoja.py` desde l
 | 1.9.0 | Liberada | **Más industrias: petróleo y gas, y minería**<br>· Material de prueba de petróleo y gas en Colombia, petróleo y gas en Brasil y minería en Chile, con sus documentos, sus cifras y sus situaciones<br>· En Brasil, la ANP y la ANPD como destinatarios distintos de las notificaciones (CISO-16) | Alexis, Amparo y Guillermo en las 3 entidades: todas las señales esperadas en cada una (25, 26, 25), ninguna de más |
 | 2.0.0 | Liberada | **Las tablas de un banco tal como las exporta**<br>· Sistemas y terceros en una sola tabla, con su tipo y la frecuencia en palabras; la criticidad de un tercero por niveles: el crítico y el alto se evalúan cada periodo<br>· El seguimiento de la remediación y las excepciones en una sola tabla, con el activo por su código y el escaneo por su IP<br>· La matriz de notificaciones y el calendario de continuidad en una sola tabla, con el plazo en palabras y cada prueba por su fecha programada; una constancia sin hora dice que el plazo no se puede comprobar<br>· La revisión posterior de un incidente por severidad y en días hábiles | Alexis, Guillermo y Amparo sobre las exportaciones sintetizadas de un banco de Argentina (Qualys y ServiceNow): 25 de 25 señales, ninguna de más, contra la clave del analista escrita antes de correr; la prueba de José, fase 3 |
 | 2.1.0 | Liberada | **Más industrias: la construcción, el sector público, la logística y las telecomunicaciones**<br>· Material de prueba de una constructora y una autoridad pública en Panamá, y de un operador logístico y uno de telecomunicaciones en Colombia; sin un supervisor sectorial de incidentes, la matriz notifica al CSIRT nacional | Alexis, Guillermo y Amparo en las 4 entidades: todas las señales sembradas, ninguna de más, y 141 de 141 campos en cada una |
+| 2.2.0 | Liberada | **Guatemala, Costa Rica, Paraguay y Honduras: las tablas del requerimiento de la fase 3**<br>· La revisión de accesos en tabla, con la señal nueva de la revocación o el cambio sin fecha de ejecución<br>· La lista de activos escaneados como cobertura: el activo que está sin hallazgos salió limpio; y la fila de una exportación prueba que su código se escaneó<br>· Las columnas del requerimiento: sistema_id, tercero_id, activo_id, en_alcance_escaneo y la severidad del escáner; material de prueba de un banco guatemalteco | Los paquetes de la fase 3 de los cuatro países, regenerados: 11 de 11 señales en cada uno contra la clave del analista escrita antes de correr, ninguna de más |
 
 ## Las familias que vienen
 
