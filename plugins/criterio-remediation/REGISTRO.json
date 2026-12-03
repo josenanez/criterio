@@ -10506,6 +10506,245 @@
       "aceptacion": "una aceptación mientras los términos no cambien, con comprobante en Markdown y PDF, huella SHA-256 de los términos y del comprobante, y bitácora encadenada",
       "anterior": "797640ab95812044e1afaaae9e3cfffead9b3d0053e0e3cb6ac5bdf423f0b81b",
       "sha256": "b93af19845ea34c71269c3aa4eb340d52667cd63789e856c11e1add1821457cd"
+    },
+    {
+      "version": "5.7.0",
+      "fecha": "2026-12-03",
+      "commit": null,
+      "base": "cec3ff47",
+      "etiqueta": "v5.7.0",
+      "familias": {
+        "cae": "1.6.0",
+        "cco": "1.7.0",
+        "cdo": "1.7.0",
+        "cfo": "1.9.0",
+        "chro": "1.7.0",
+        "ciso": "2.2.1",
+        "clo": "2.0.0",
+        "cmo": "1.6.0",
+        "cro": "1.8.1",
+        "cto": "0.9.0",
+        "ea": "1.7.0",
+        "pmo": "1.4.2",
+        "rostrum": "1.7.0"
+      },
+      "liberadas": [
+        "cdo",
+        "chro",
+        "ciso",
+        "cro"
+      ],
+      "versiones": {
+        "criterio-audit-plan": "1.6.0",
+        "criterio-audit-work": "1.6.0",
+        "criterio-cae": "1.6.0",
+        "criterio-remediation": "1.6.0",
+        "criterio-cco": "1.7.0",
+        "criterio-revenue": "1.7.0",
+        "criterio-sales": "1.7.0",
+        "criterio-cdo": "1.7.0",
+        "criterio-data-governance": "1.7.0",
+        "criterio-data-quality": "1.7.0",
+        "criterio-budget": "1.9.0",
+        "criterio-cfo": "1.9.0",
+        "criterio-finance": "1.9.0",
+        "criterio-treasury": "1.9.0",
+        "criterio-chro": "1.7.0",
+        "criterio-roles": "1.7.0",
+        "criterio-talent": "1.7.0",
+        "criterio-ciso": "2.2.1",
+        "criterio-resilience": "2.2.1",
+        "criterio-security": "2.2.1",
+        "criterio-vulnerability": "2.2.1",
+        "criterio-clo": "2.0.0",
+        "criterio-compliance": "2.0.0",
+        "criterio-legal": "2.0.0",
+        "criterio-campaigns": "1.6.0",
+        "criterio-claims": "1.6.0",
+        "criterio-cmo": "1.6.0",
+        "criterio-cro": "1.8.1",
+        "criterio-risk-appetite": "1.8.1",
+        "criterio-risk-events": "1.8.1",
+        "criterio-assets": "0.9.0",
+        "criterio-changes": "0.9.0",
+        "criterio-cto": "0.9.0",
+        "criterio-assistant": "1.7.0",
+        "criterio-ea": "1.7.0",
+        "criterio-pmo": "1.4.2",
+        "criterio-portfolio": "1.4.2",
+        "criterio-product": "1.4.2",
+        "criterio-project": "1.4.2",
+        "criterio-server": "1.7.0"
+      },
+      "calidad": {
+        "cdo": {
+          "etiqueta": "estable",
+          "ronda": 10,
+          "rondas": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            9,
+            10
+          ],
+          "casos": {
+            "señales": 377,
+            "datos": 1108
+          },
+          "version_medida": null,
+          "pisos": {
+            "Señales · cobertura": 98.9,
+            "Datos extraídos": 99.6
+          },
+          "motivo": [],
+          "umbral": 95,
+          "casos_minimos": 73
+        },
+        "chro": {
+          "etiqueta": "estable",
+          "ronda": 11,
+          "rondas": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            11
+          ],
+          "casos": {
+            "señales": 229,
+            "datos": 3920
+          },
+          "version_medida": null,
+          "pisos": {
+            "Señales · cobertura": 98.3,
+            "Datos extraídos": 99.9
+          },
+          "motivo": [],
+          "umbral": 95,
+          "casos_minimos": 73
+        },
+        "ciso": {
+          "etiqueta": "estable",
+          "ronda": 10,
+          "rondas": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "casos": {
+            "señales": 453,
+            "datos": 1357
+          },
+          "version_medida": null,
+          "pisos": {
+            "Señales · cobertura": 99.1,
+            "Datos extraídos": 99.7
+          },
+          "motivo": [],
+          "umbral": 95,
+          "casos_minimos": 73
+        },
+        "cro": {
+          "etiqueta": "estable",
+          "ronda": 9,
+          "rondas": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "casos": {
+            "señales": 278,
+            "datos": 210
+          },
+          "version_medida": null,
+          "pisos": {
+            "Señales · cobertura": 98.6,
+            "Datos extraídos": 98.2
+          },
+          "motivo": [],
+          "umbral": 95,
+          "casos_minimos": 73
+        }
+      },
+      "terminos": {
+        "version": "1.6",
+        "fecha": "2026-11-16",
+        "sha256": {
+          "es": "9926ba27f936402177da9036b3eb64878c262183c0775b193061b22a8ded1561",
+          "en": "a4a1df234745cd8fe495e179cc081712ab709cd51684699df5baa5ba960f4fd6"
+        }
+      },
+      "plugins": {
+        "criterio-assets": "0dd0ecd67e1f9ab83f88e049a8698ee9e6b41a5d701f04f403c69c4d9730da42",
+        "criterio-assistant": "e4894234451e477526bd1a7a98a98bd00c5063b960f186066744388421bb7db6",
+        "criterio-audit-plan": "75ff4031f80aa4b077d5059a23a24975571740fd0b126acfe8eab2426d4fa3c0",
+        "criterio-audit-work": "86a84e823ba0b5be02e1eefde028e680c1be7d7150daf5b48123e9b8ad057d22",
+        "criterio-budget": "0be41f8a5e3a2bad93b0b6979b3799e35a2cd811caa104c6ab8ca2d23c8d9928",
+        "criterio-cae": "f6ba48fbf09ca919fc9f016e6f146e02c7ac220bac022b7e5ac6c40b42cd1a0c",
+        "criterio-campaigns": "7d341010a354502a29c133d1f8823a88becfffac0c0d944654e2856632949701",
+        "criterio-cco": "78b9d3ac008f039ba81f864c056c792032a14cd047b02989faf44627ed276912",
+        "criterio-cdo": "74ece1c05ed7af024567ffa1640fd8bcfb1adc98f56f7d2d689ce07173db3c7c",
+        "criterio-cfo": "b705f670cd8faec87ee4d78481e781f6807a7d9a6b795869c34c27d0a3c382f9",
+        "criterio-changes": "5a1919ff76a1c466418a3c35785c7dda2a642fe294f47b2ffb52006e400c4fd9",
+        "criterio-chro": "fbd1a3b70dd6e57d81a9f399da45396b502e62b7df4cd9eaa5489f453b803d68",
+        "criterio-ciso": "d5f1fc52fa42c2eda082ec14d82e9f75464eec67a73a94af2992fcf9c4ce4165",
+        "criterio-claims": "bd29772814923da306503319fbf4feaaa4670de1a84b1f628ad1f9a13afeaf5e",
+        "criterio-clo": "e7aa47dd5070042939df9b9c7a771a6fcfb937ec76772a583b3946bedf20e28b",
+        "criterio-cmo": "293ae3ac20aa14ae401f6cf7417a8df28a299d657577528dc39b9a9e25db3f5b",
+        "criterio-compliance": "717341d86c75c2a6eaf9a06e35c76f2f5618f82bb085d9f3a13d9adf94f5d4ee",
+        "criterio-cro": "4d2cbe26e135ce4d5cc89c969d8de715e3e30bd21e92ea743e1fa88c0a87a917",
+        "criterio-cto": "fdab5b72621cdf1e1f59108e017a1eac0cd2cb235743b480e7fe1cba15cff003",
+        "criterio-data-governance": "cb7fe3f2860199881ef6b0f951ac3da0f3000fc129b6e2a7d923862f2caf37c5",
+        "criterio-data-quality": "3d9e1ec04ca4324a42a319accc5cd3705f664de7a4d8eb17368d0a88e1badbcc",
+        "criterio-finance": "4a2c9c61ebedb106f44a06e6a62221d359653fb70e5f757644a17f75a82d447f",
+        "criterio-legal": "b274d82d0cb01826668b05ef29e718eeca945f77ca4321138cfd63a69978a44e",
+        "criterio-pmo": "ee7b5ff1468c4fc3057e612856e67bb5fda44c64762ad299f61ca91a9cd37fe3",
+        "criterio-portfolio": "a439b8c7ea6e63f473f614d755fff49863b0914f43cd9a909e87ff0603044d9a",
+        "criterio-product": "85d8aea2b65e3a5c8686d419dbd9f4fc53f575cb792ad0bca3b917b8ec71e93d",
+        "criterio-project": "4bb7189172573fcd40194aa261c76ad3a8b7186a93f70459803804e113c4d99b",
+        "criterio-remediation": "cc490cd560a77593d4d8b5e702defb707e8256808c396eb3e38ed598e6bcacb5",
+        "criterio-resilience": "22ee58729df2f6d3c5f63ab6d2425638227058e8c6951519683da5395f450b4f",
+        "criterio-revenue": "b8bbc37fbff7c8b18cccc4ede4f11237e3d923ed0e90d394c7f0905dc923d15f",
+        "criterio-risk-appetite": "aff2a06af7f137125ae6275ec908adf96fdf574685c24d866aecc4cd321f8ca2",
+        "criterio-risk-events": "31f8c6d5e0face41429d05b2a85cd5cd8f67926a2825b035adcc0827ce99cb25",
+        "criterio-roles": "8b1da3eecedca5475710217c743c2197c45c8502401b131f0a014f752af90b2d",
+        "criterio-sales": "ea2ef95cccacbacf487a7258826cb1a90ef26fafaf1f226601e961f4c34c96c8",
+        "criterio-security": "2d7e63ff8804ba212515d6815218b37d9f2f1efae1f3642542375aeee5b8d4fc",
+        "criterio-server": "1d8bdca0d05d96d11293a410ef822cf0d245540a0eb55fe6467c1998500e17f7",
+        "criterio-talent": "39c8d67fe3f5bb0daf3f7b7bd89b43dfd251b7ae2687ae94dfc8e00a520bbe79",
+        "criterio-treasury": "86fcc92feb5e74efd81c5acb38e48ce128833e78995abe16edbde1f23ed19df1",
+        "criterio-vulnerability": "3dd6b00b977aa62ea1ca7870c5984388f0308b93e3a8a1519129d014539ff5fd"
+      },
+      "destacados": [
+        "cdo"
+      ],
+      "cambios": [
+        "CDO and CHRO read the phase-3 requirement's section 6 as it was delivered",
+        "Phase-3 packages of Guatemala, Costa Rica, Paraguay and Honduras as CISO and CRO test material",
+        "CHRO: a vacancy names its profile by file, and evidence must meet the requirement",
+        "Phase 3, published: the packages of Argentina and Brazil, the twelve rounds, and their roadmap increments"
+      ],
+      "aceptacion": "una aceptación mientras los términos no cambien, con comprobante en Markdown y PDF, huella SHA-256 de los términos y del comprobante, y bitácora encadenada",
+      "anterior": "b93af19845ea34c71269c3aa4eb340d52667cd63789e856c11e1add1821457cd",
+      "sha256": "30844e02020bfea1d1250d85d62137cfe8c071efbf64f70e2e4daf9b8b2537ae"
     }
   ]
 }
