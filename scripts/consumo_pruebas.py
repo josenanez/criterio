@@ -36,8 +36,8 @@ def _material(familia: str, carpeta: str) -> str:
 
 
 def indicador(familia: str, entradas: list) -> dict | None:
-    """El indicador de eficiencia de un agente (decisión 0032): su última pasada —la corrida más reciente
-    con más comandos—, en tokens, costo y segundos, con el modelo de la sesión, que es el del setup; lo
+    """El indicador de eficiencia de un agente (decisión 0032): su última pasada comparable —la corrida más
+    reciente, con más comandos, que tiene una anterior sobre la misma entidad—, en tokens, costo y segundos, con el modelo de la sesión, que es el del setup; lo
     que costó su reloj si ese día no le tocaba nada (dos o tres pasos: el camino corto); y el cambio
     contra la pasada anterior sobre la misma entidad y con el mismo modelo de sesión, en los comandos
     que corrieron en las dos."""
@@ -49,7 +49,15 @@ def indicador(familia: str, entradas: list) -> dict | None:
         setup = next((v for c, v in cs.items() if c.endswith("-setup")), None)
         modelos = [v["modelo"] for v in cs.values() if v.get("modelo")]
         return (setup or {}).get("modelo") or (max(set(modelos), key=modelos.count) if modelos else None)
-    ult = max(entradas, key=lambda e: (num(e["ronda"]), len(e["comandos"])))
+    def previas_de(u):
+        return [e for e in entradas if num(e["ronda"]) < num(u["ronda"]) and _material(familia, e["carpeta"]) == _material(familia, u["carpeta"])
+                and sesion(e["comandos"]) == sesion(u["comandos"])]
+    # La pasada que se compara: la más reciente que tiene una anterior sobre la misma entidad. Una ronda
+    # sobre una entidad nueva (una industria o un país que se suma) no dice si el agente se volvió más
+    # eficiente; sin ninguna comparable, la más reciente.
+    clave = lambda e: (num(e["ronda"]), len(e["comandos"]))
+    con_previa = [e for e in entradas if previas_de(e)]
+    ult = max(con_previa or entradas, key=clave)
     cs = ult["comandos"]
     def suma(d, k):
         v = [x.get(k) for x in d.values() if x.get(k) is not None]
@@ -59,8 +67,7 @@ def indicador(familia: str, entradas: list) -> dict | None:
            "tokens": suma(cs, "tokens"), "costo_usd": suma(cs, "costo_usd"), "segundos": suma(cs, "segundos")}
     reloj = next(((c, v) for c, v in cs.items() if c.endswith("-wake") and v["turnos"] <= 3), None)
     out["sin_pendientes"] = {"comando": reloj[0], "tokens": reloj[1]["tokens"], "segundos": reloj[1]["segundos"]} if reloj else None
-    previas = [e for e in entradas if num(e["ronda"]) < num(ult["ronda"]) and _material(familia, e["carpeta"]) == out["material"]
-               and sesion(e["comandos"]) == out["modelo_sesion"]]
+    previas = previas_de(ult)
     out["contra"] = None
     if previas:
         ant = max(previas, key=lambda e: (num(e["ronda"]), len(e["comandos"])))

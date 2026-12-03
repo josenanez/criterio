@@ -77,16 +77,31 @@
    },
    "pasada": 3795118,
    "indicador": {
-    "ronda": "ronda-8",
-    "carpeta": "energia-pa",
-    "material": "energia-pa",
+    "ronda": "ronda-2",
+    "carpeta": "banca-co",
+    "material": "banca-co",
     "modelo_sesion": "claude-opus-5-5",
     "comandos": 7,
-    "tokens": 3733954,
-    "costo_usd": 2.4434,
-    "segundos": 288,
+    "tokens": 3982809,
+    "costo_usd": 2.3987,
+    "segundos": 290,
     "sin_pendientes": null,
-    "contra": null
+    "contra": {
+     "ronda": "ronda-1",
+     "comandos": 7,
+     "tokens": [
+      4045839,
+      3982809
+     ],
+     "costo_usd": [
+      2.4255,
+      2.3987
+     ],
+     "segundos": [
+      308,
+      290
+     ]
+    }
    }
   },
   "prudencia": {
@@ -165,16 +180,31 @@
    },
    "pasada": 3676016,
    "indicador": {
-    "ronda": "ronda-8",
-    "carpeta": "energia-pa",
-    "material": "energia-pa",
+    "ronda": "ronda-2",
+    "carpeta": "banca-co",
+    "material": "banca-co",
     "modelo_sesion": "claude-opus-5-5",
     "comandos": 7,
-    "tokens": 3531084,
-    "costo_usd": 2.1584,
-    "segundos": 262,
+    "tokens": 3515907,
+    "costo_usd": 2.1446,
+    "segundos": 290,
     "sin_pendientes": null,
-    "contra": null
+    "contra": {
+     "ronda": "ronda-1",
+     "comandos": 7,
+     "tokens": [
+      3854134,
+      3515907
+     ],
+     "costo_usd": [
+      2.6372,
+      2.1446
+     ],
+     "segundos": [
+      311,
+      290
+     ]
+    }
    }
   },
   "remedios": {
@@ -243,16 +273,31 @@
    },
    "pasada": 3354332,
    "indicador": {
-    "ronda": "ronda-8",
-    "carpeta": "energia-pa",
-    "material": "energia-pa",
+    "ronda": "ronda-2",
+    "carpeta": "banca-co",
+    "material": "banca-co",
     "modelo_sesion": "claude-opus-5-5",
     "comandos": 6,
-    "tokens": 3320618,
-    "costo_usd": 2.0622,
-    "segundos": 241,
+    "tokens": 3232127,
+    "costo_usd": 1.9906,
+    "segundos": 247,
     "sin_pendientes": null,
-    "contra": null
+    "contra": {
+     "ronda": "ronda-1",
+     "comandos": 6,
+     "tokens": [
+      3379532,
+      3232127
+     ],
+     "costo_usd": [
+      2.1642,
+      1.9906
+     ],
+     "segundos": [
+      291,
+      247
+     ]
+    }
    }
   },
   "augusto": {
@@ -477,16 +522,31 @@
    },
    "pasada": 3195036,
    "indicador": {
-    "ronda": "ronda-7",
-    "carpeta": "oil-gas-co",
-    "material": "oil-gas-co",
+    "ronda": "ronda-2",
+    "carpeta": "banca-co",
+    "material": "banca-co",
     "modelo_sesion": "claude-opus-5-5",
     "comandos": 6,
-    "tokens": 3164483,
-    "costo_usd": 1.9774,
-    "segundos": 264,
+    "tokens": 3320035,
+    "costo_usd": 2.325,
+    "segundos": 289,
     "sin_pendientes": null,
-    "contra": null
+    "contra": {
+     "ronda": "ronda-1",
+     "comandos": 6,
+     "tokens": [
+      3113705,
+      3320035
+     ],
+     "costo_usd": [
+      1.9701,
+      2.325
+     ],
+     "segundos": [
+      239,
+      289
+     ]
+    }
    }
   },
   "custodia": {
@@ -555,16 +615,31 @@
    },
    "pasada": 3239014,
    "indicador": {
-    "ronda": "ronda-7",
-    "carpeta": "oil-gas-co",
-    "material": "oil-gas-co",
+    "ronda": "ronda-2",
+    "carpeta": "banca-co",
+    "material": "banca-co",
     "modelo_sesion": "claude-opus-5-5",
     "comandos": 6,
-    "tokens": 3108739,
-    "costo_usd": 1.8955,
-    "segundos": 244,
+    "tokens": 3367809,
+    "costo_usd": 2.2211,
+    "segundos": 270,
     "sin_pendientes": null,
-    "contra": null
+    "contra": {
+     "ronda": "ronda-1",
+     "comandos": 6,
+     "tokens": [
+      3332125,
+      3367809
+     ],
+     "costo_usd": [
+      2.3651,
+      2.2211
+     ],
+     "segundos": [
+      267,
+      270
+     ]
+    }
    }
   },
   "aurea": {
@@ -633,20 +708,35 @@
    },
    "pasada": 2385580,
    "indicador": {
-    "ronda": "ronda-17",
-    "carpeta": "energia-cr",
-    "material": "energia-cr",
+    "ronda": "ronda-15",
+    "carpeta": "bc-mx-eficiencia",
+    "material": "bc-mx",
     "modelo_sesion": "claude-opus-5-5",
     "comandos": 6,
-    "tokens": 2233828,
-    "costo_usd": 1.4752,
-    "segundos": 161,
+    "tokens": 2376353,
+    "costo_usd": 1.5035,
+    "segundos": 214,
     "sin_pendientes": {
      "comando": "treasury-wake",
-     "tokens": 99886,
-     "segundos": 7
+     "tokens": 97792,
+     "segundos": 13
     },
-    "contra": null
+    "contra": {
+     "ronda": "ronda-14",
+     "comandos": 6,
+     "tokens": [
+      2501181,
+      2376353
+     ],
+     "costo_usd": [
+      1.9903,
+      1.5035
+     ],
+     "segundos": [
+      212,
+      214
+     ]
+    }
    }
   },
   "clara": {
@@ -745,20 +835,35 @@
    },
    "pasada": 4270823,
    "indicador": {
-    "ronda": "ronda-17",
-    "carpeta": "energia-cr",
-    "material": "energia-cr",
+    "ronda": "ronda-15",
+    "carpeta": "bc-mx-eficiencia",
+    "material": "bc-mx",
     "modelo_sesion": "claude-opus-5-5",
     "comandos": 9,
-    "tokens": 3781481,
-    "costo_usd": 2.2844,
-    "segundos": 301,
+    "tokens": 4029438,
+    "costo_usd": 2.4415,
+    "segundos": 379,
     "sin_pendientes": {
      "comando": "finance-wake",
-     "tokens": 99699,
-     "segundos": 7
+     "tokens": 97640,
+     "segundos": 11
     },
-    "contra": null
+    "contra": {
+     "ronda": "ronda-14",
+     "comandos": 9,
+     "tokens": [
+      4324875,
+      4029438
+     ],
+     "costo_usd": [
+      3.8092,
+      2.4415
+     ],
+     "segundos": [
+      407,
+      379
+     ]
+    }
    }
   },
   "tomas": {
@@ -837,16 +942,31 @@
    },
    "pasada": 4085416,
    "indicador": {
-    "ronda": "ronda-17",
-    "carpeta": "energia-cr",
-    "material": "energia-cr",
+    "ronda": "ronda-15",
+    "carpeta": "bc-mx-eficiencia",
+    "material": "bc-mx",
     "modelo_sesion": "claude-opus-5-5",
     "comandos": 7,
-    "tokens": 3939672,
-    "costo_usd": 2.481,
-    "segundos": 321,
+    "tokens": 4118087,
+    "costo_usd": 2.4587,
+    "segundos": 395,
     "sin_pendientes": null,
-    "contra": null
+    "contra": {
+     "ronda": "ronda-14",
+     "comandos": 7,
+     "tokens": [
+      3924859,
+      4118087
+     ],
+     "costo_usd": [
+      3.2008,
+      2.4587
+     ],
+     "segundos": [
+      368,
+      395
+     ]
+    }
    }
   },
   "candido": {
@@ -935,16 +1055,31 @@
    },
    "pasada": 4541447,
    "indicador": {
-    "ronda": "ronda-9",
-    "carpeta": "oil-gas-ec",
-    "material": "oil-gas-ec",
+    "ronda": "ronda-4",
+    "carpeta": "banca-co",
+    "material": "banca-co",
     "modelo_sesion": "claude-opus-5-5",
-    "comandos": 8,
-    "tokens": 4841714,
-    "costo_usd": 3.1444,
-    "segundos": 353,
+    "comandos": 3,
+    "tokens": 3173123,
+    "costo_usd": 2.0846,
+    "segundos": 240,
     "sin_pendientes": null,
-    "contra": null
+    "contra": {
+     "ronda": "ronda-2",
+     "comandos": 3,
+     "tokens": [
+      2414880,
+      3173123
+     ],
+     "costo_usd": [
+      1.8603,
+      2.0846
+     ],
+     "segundos": [
+      210,
+      240
+     ]
+    }
    }
   },
   "norma": {
@@ -1023,16 +1158,31 @@
    },
    "pasada": 4153328,
    "indicador": {
-    "ronda": "ronda-9",
-    "carpeta": "oil-gas-ec",
-    "material": "oil-gas-ec",
+    "ronda": "ronda-4",
+    "carpeta": "banca-co",
+    "material": "banca-co",
     "modelo_sesion": "claude-opus-5-5",
-    "comandos": 7,
-    "tokens": 4134871,
-    "costo_usd": 2.8932,
-    "segundos": 382,
+    "comandos": 4,
+    "tokens": 3197346,
+    "costo_usd": 2.7197,
+    "segundos": 283,
     "sin_pendientes": null,
-    "contra": null
+    "contra": {
+     "ronda": "ronda-2",
+     "comandos": 4,
+     "tokens": [
+      2955528,
+      3197346
+     ],
+     "costo_usd": [
+      2.1462,
+      2.7197
+     ],
+     "segundos": [
+      282,
+      283
+     ]
+    }
    }
   },
   "alexis": {
@@ -1365,20 +1515,31 @@
    },
    "pasada": 3420591,
    "indicador": {
-    "ronda": "ronda-17",
-    "carpeta": "construccion-hn",
-    "material": "construccion-hn",
-    "modelo_sesion": "claude-opus-5-5",
+    "ronda": "ronda-3",
+    "carpeta": "control-co-verificacion",
+    "material": "control-co",
+    "modelo_sesion": "claude-sonnet-5-5",
     "comandos": 7,
-    "tokens": 2967064,
-    "costo_usd": 2.093,
-    "segundos": 238,
-    "sin_pendientes": {
-     "comando": "compliance-wake",
-     "tokens": 99098,
-     "segundos": 6
-    },
-    "contra": null
+    "tokens": 3656695,
+    "costo_usd": 1.329,
+    "segundos": 304,
+    "sin_pendientes": null,
+    "contra": {
+     "ronda": "ronda-2",
+     "comandos": 7,
+     "tokens": [
+      1394893,
+      3656695
+     ],
+     "costo_usd": [
+      0.6266,
+      1.329
+     ],
+     "segundos": [
+      98,
+      304
+     ]
+    }
    }
   },
   "fidel": {
@@ -1457,20 +1618,31 @@
    },
    "pasada": 3649543,
    "indicador": {
-    "ronda": "ronda-17",
-    "carpeta": "construccion-hn",
-    "material": "construccion-hn",
-    "modelo_sesion": "claude-opus-5-5",
+    "ronda": "ronda-3",
+    "carpeta": "control-co-verificacion",
+    "material": "control-co",
+    "modelo_sesion": "claude-sonnet-5-5",
     "comandos": 7,
-    "tokens": 3652651,
-    "costo_usd": 2.3464,
-    "segundos": 254,
-    "sin_pendientes": {
-     "comando": "legal-wake",
-     "tokens": 99045,
-     "segundos": 6
-    },
-    "contra": null
+    "tokens": 3861015,
+    "costo_usd": 1.4369,
+    "segundos": 390,
+    "sin_pendientes": null,
+    "contra": {
+     "ronda": "ronda-2",
+     "comandos": 7,
+     "tokens": [
+      3902911,
+      3861015
+     ],
+     "costo_usd": [
+      1.4092,
+      1.4369
+     ],
+     "segundos": [
+      279,
+      390
+     ]
+    }
    }
   },
   "lucia": {
@@ -1539,16 +1711,31 @@
    },
    "pasada": 3688581,
    "indicador": {
-    "ronda": "ronda-7",
-    "carpeta": "telecomunicaciones-co",
-    "material": "telecomunicaciones-co",
+    "ronda": "ronda-2",
+    "carpeta": "banca-pe",
+    "material": "banca-pe",
     "modelo_sesion": "claude-opus-5-5",
     "comandos": 6,
-    "tokens": 3702057,
-    "costo_usd": 2.426,
-    "segundos": 293,
+    "tokens": 3493440,
+    "costo_usd": 2.2397,
+    "segundos": 273,
     "sin_pendientes": null,
-    "contra": null
+    "contra": {
+     "ronda": "ronda-1",
+     "comandos": 6,
+     "tokens": [
+      3245374,
+      3493440
+     ],
+     "costo_usd": [
+      1.9695,
+      2.2397
+     ],
+     "segundos": [
+      232,
+      273
+     ]
+    }
    }
   },
   "prospero": {
@@ -1617,16 +1804,31 @@
    },
    "pasada": 3110595,
    "indicador": {
-    "ronda": "ronda-7",
-    "carpeta": "telecomunicaciones-co",
-    "material": "telecomunicaciones-co",
+    "ronda": "ronda-2",
+    "carpeta": "banca-pe",
+    "material": "banca-pe",
     "modelo_sesion": "claude-opus-5-5",
     "comandos": 6,
-    "tokens": 3417119,
-    "costo_usd": 2.0945,
-    "segundos": 243,
+    "tokens": 3184571,
+    "costo_usd": 1.9329,
+    "segundos": 238,
     "sin_pendientes": null,
-    "contra": null
+    "contra": {
+     "ronda": "ronda-1",
+     "comandos": 6,
+     "tokens": [
+      3056912,
+      3184571
+     ],
+     "costo_usd": [
+      1.7694,
+      1.9329
+     ],
+     "segundos": [
+      223,
+      238
+     ]
+    }
    }
   },
   "casandra": {
@@ -1695,16 +1897,31 @@
    },
    "pasada": 3332663,
    "indicador": {
-    "ronda": "ronda-8",
-    "carpeta": "mineria-co",
-    "material": "mineria-co",
+    "ronda": "ronda-2",
+    "carpeta": "banca-co",
+    "material": "banca-co",
     "modelo_sesion": "claude-opus-5-5",
     "comandos": 6,
-    "tokens": 3141737,
-    "costo_usd": 1.7713,
-    "segundos": 212,
+    "tokens": 3233318,
+    "costo_usd": 2.1285,
+    "segundos": 265,
     "sin_pendientes": null,
-    "contra": null
+    "contra": {
+     "ronda": "ronda-1",
+     "comandos": 6,
+     "tokens": [
+      3074450,
+      3233318
+     ],
+     "costo_usd": [
+      1.8753,
+      2.1285
+     ],
+     "segundos": [
+      206,
+      265
+     ]
+    }
    }
   },
   "severo": {
@@ -1773,16 +1990,31 @@
    },
    "pasada": 3371851,
    "indicador": {
-    "ronda": "ronda-8",
-    "carpeta": "mineria-co",
-    "material": "mineria-co",
+    "ronda": "ronda-2",
+    "carpeta": "banca-co",
+    "material": "banca-co",
     "modelo_sesion": "claude-opus-5-5",
     "comandos": 6,
-    "tokens": 3212867,
-    "costo_usd": 2.0686,
-    "segundos": 263,
+    "tokens": 3423673,
+    "costo_usd": 2.573,
+    "segundos": 254,
     "sin_pendientes": null,
-    "contra": null
+    "contra": {
+     "ronda": "ronda-1",
+     "comandos": 6,
+     "tokens": [
+      3061343,
+      3423673
+     ],
+     "costo_usd": [
+      1.9383,
+      2.573
+     ],
+     "segundos": [
+      218,
+      254
+     ]
+    }
    }
   },
   "domingo": {
@@ -2047,16 +2279,31 @@
    },
    "pasada": 4862497,
    "indicador": {
-    "ronda": "ronda-6",
-    "carpeta": "manufactura-br",
-    "material": "manufactura-br",
-    "modelo_sesion": "claude-opus-5-5",
-    "comandos": 9,
-    "tokens": 5508276,
-    "costo_usd": 4.2482,
-    "segundos": 622,
+    "ronda": "ronda-2",
+    "carpeta": "banca",
+    "material": "banca",
+    "modelo_sesion": "claude-sonnet-5-5",
+    "comandos": 2,
+    "tokens": 1643765,
+    "costo_usd": 0.7567,
+    "segundos": 152,
     "sin_pendientes": null,
-    "contra": null
+    "contra": {
+     "ronda": "ronda-1",
+     "comandos": 2,
+     "tokens": [
+      1431080,
+      1643765
+     ],
+     "costo_usd": [
+      0.5508,
+      0.7567
+     ],
+     "segundos": [
+      159,
+      152
+     ]
+    }
    }
   },
   "alba": {
@@ -2175,16 +2422,31 @@
    },
    "pasada": 6718623,
    "indicador": {
-    "ronda": "ronda-12",
-    "carpeta": "logistica",
-    "material": "logistica",
+    "ronda": "ronda-11",
+    "carpeta": "bancos",
+    "material": "bancos",
     "modelo_sesion": "claude-sonnet-5-5",
     "comandos": 11,
-    "tokens": 7080806,
+    "tokens": 7225296,
     "costo_usd": null,
-    "segundos": 613,
+    "segundos": 792,
     "sin_pendientes": null,
-    "contra": null
+    "contra": {
+     "ronda": "ronda-10",
+     "comandos": 11,
+     "tokens": [
+      7164844,
+      7225296
+     ],
+     "costo_usd": [
+      null,
+      null
+     ],
+     "segundos": [
+      621,
+      792
+     ]
+    }
    }
   },
   "samuel": {
@@ -2283,16 +2545,31 @@
    },
    "pasada": 6524059,
    "indicador": {
-    "ronda": "ronda-12",
-    "carpeta": "logistica",
-    "material": "logistica",
+    "ronda": "ronda-11",
+    "carpeta": "bancos",
+    "material": "bancos",
     "modelo_sesion": "claude-sonnet-5-5",
     "comandos": 9,
-    "tokens": 6004345,
+    "tokens": 7279224,
     "costo_usd": null,
-    "segundos": 597,
+    "segundos": 873,
     "sin_pendientes": null,
-    "contra": null
+    "contra": {
+     "ronda": "ronda-10",
+     "comandos": 9,
+     "tokens": [
+      7164640,
+      7279224
+     ],
+     "costo_usd": [
+      null,
+      null
+     ],
+     "segundos": [
+      752,
+      873
+     ]
+    }
    }
   },
   "vera": {
@@ -2471,16 +2748,31 @@
    },
    "pasada": 14951374,
    "indicador": {
-    "ronda": "ronda-12",
-    "carpeta": "logistica",
-    "material": "logistica",
+    "ronda": "ronda-11",
+    "carpeta": "bancos",
+    "material": "bancos",
     "modelo_sesion": "claude-sonnet-5-5",
     "comandos": 16,
-    "tokens": 15242330,
+    "tokens": 15130816,
     "costo_usd": null,
-    "segundos": 1392,
+    "segundos": 1670,
     "sin_pendientes": null,
-    "contra": null
+    "contra": {
+     "ronda": "ronda-10",
+     "comandos": 16,
+     "tokens": [
+      14431320,
+      15130816
+     ],
+     "costo_usd": [
+      null,
+      null
+     ],
+     "segundos": [
+      1319,
+      1670
+     ]
+    }
    }
   }
  }
