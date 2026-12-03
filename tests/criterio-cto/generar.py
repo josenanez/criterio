@@ -92,6 +92,11 @@ ENTIDADES = [
     # Fase 2: Colombia con la energía.
     {"carpeta": "energia-co", "industria": "energia", "pais": "CO", "id": "900555698", "nombre": "Comercializadora de Energía del Caribe Sintética",
      "moneda": "COP", "siembra": set(TODAS), "veces": 2, "escala": 1_000_000},
+    # G5, las industrias delgadas: la construcción en Colombia y la salud en Panamá.
+    {"carpeta": "construccion-co", "industria": "construccion", "pais": "CO", "id": "901888345", "nombre": "Constructora del Valle de Aburrá Sintética",
+     "moneda": "COP", "siembra": set(TODAS), "veces": 2, "escala": 1_000_000},
+    {"carpeta": "salud-pa", "industria": "salud", "pais": "PA", "id": "155767890-2-2019", "nombre": "Clínica Bahía de Panamá Sintética",
+     "moneda": "USD", "siembra": set(TODAS), "veces": 2, "escala": 500},
 ]
 
 # Las repeticiones de cada defecto: la primera vez (1), la segunda (2) y la tercera (3), cada una en su fila.

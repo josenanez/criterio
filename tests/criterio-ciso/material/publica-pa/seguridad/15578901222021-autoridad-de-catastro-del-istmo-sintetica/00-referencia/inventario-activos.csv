@@ -1,0 +1,11 @@
+activo;tipo;criticidad;responsable;alcance
+cat-web-01;servidor;alta;Jefe de infraestructura;sí
+cat-app-01;servidor;media;Jefe de infraestructura;sí
+cat-db-01;servidor;alta;Jefe de infraestructura;sí
+cat-fw-borde-01;red;alta;Jefe de infraestructura;sí
+cat-vpn-01;red;media;Jefe de infraestructura;sí
+cat-ad-01;servidor;alta;Jefe de infraestructura;sí
+cat-correo-01;servidor;media;Jefe de infraestructura;sí
+cat-backup-01;servidor;media;Jefe de infraestructura;sí
+cat-ws-finanzas-01;estación;media;Jefe de infraestructura;sí
+cat-laptop-gerencia;estación;baja;Gerencia;no

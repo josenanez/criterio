@@ -1,0 +1,316 @@
+{
+  "entidad": "Constructora de la Sabana Sintética",
+  "industria": "construccion",
+  "pais": "CO",
+  "hoy": "2026-11-25",
+  "periodo": "2026-11",
+  "siembra": true,
+  "config": {
+    "custodia": {
+      "version": "0.1",
+      "role": "gobierno",
+      "entity": {
+        "id": "901888567",
+        "name": "Constructora de la Sabana Sintética",
+        "country": "CO",
+        "currency": "COP"
+      },
+      "paths": {
+        "documents": "datos/901888567-constructora-de-la-sabana-sintetica",
+        "state": "estado-datos/901888567-constructora-de-la-sabana-sintetica"
+      },
+      "period": "2026-11",
+      "publish_rostrum": true,
+      "methodology": {
+        "tolerance_pct": 0.5
+      },
+      "columns": {},
+      "report": {
+        "language": "es"
+      },
+      "execution": {
+        "workers": 1
+      }
+    },
+    "ariadna": {
+      "version": "0.1",
+      "role": "calidad",
+      "entity": {
+        "id": "901888567",
+        "name": "Constructora de la Sabana Sintética",
+        "country": "CO",
+        "currency": "COP"
+      },
+      "paths": {
+        "documents": "datos/901888567-constructora-de-la-sabana-sintetica",
+        "state": "estado-datos/901888567-constructora-de-la-sabana-sintetica"
+      },
+      "period": "2026-11",
+      "publish_rostrum": true,
+      "methodology": {
+        "tolerance_pct": 0.5
+      },
+      "columns": {},
+      "report": {
+        "language": "es"
+      },
+      "execution": {
+        "workers": 1
+      }
+    }
+  },
+  "respuestas": {
+    "custodia": "el periodo que se evalúa es 2026-11",
+    "ariadna": "el periodo que se evalúa es 2026-11"
+  },
+  "extraccion": {
+    "gobierno": {
+      "policies": [
+        {
+          "name": "Política de datos",
+          "approved": "2024-06-30",
+          "next_review": "2025-06-30",
+          "source": "00-referencia/politica_de_datos.pdf"
+        },
+        {
+          "name": "Política de conservación",
+          "approved": "2025-09-01",
+          "next_review": "2026-03-01",
+          "source": "00-referencia/politica_de_conservacion.pdf"
+        }
+      ],
+      "retention": [
+        {
+          "type": "Compradores",
+          "months": 120,
+          "source": "00-referencia/politica_de_conservacion.pdf"
+        },
+        {
+          "type": "Transaccional",
+          "months": 120,
+          "source": "00-referencia/politica_de_conservacion.pdf"
+        },
+        {
+          "type": "Candidatos",
+          "months": 24,
+          "source": "00-referencia/politica_de_conservacion.pdf"
+        },
+        {
+          "type": "Proveedores",
+          "months": 60,
+          "source": "00-referencia/politica_de_conservacion.pdf"
+        }
+      ],
+      "report_terms": [
+        {
+          "term": "Cuotas vencidas",
+          "source": "20-informes/informe_junta_2026-10.pdf"
+        },
+        {
+          "term": "Compradores activos",
+          "source": "20-informes/informe_junta_2026-10.pdf"
+        },
+        {
+          "term": "Ventas escrituradas",
+          "source": "20-informes/informe_junta_2026-10.pdf"
+        },
+        {
+          "term": "Margen de obra",
+          "source": "20-informes/informe_junta_2026-10.pdf"
+        },
+        {
+          "term": "Recaudo de cuotas iniciales",
+          "source": "20-informes/informe_junta_2026-10.pdf"
+        },
+        {
+          "term": "Avance de obra facturado",
+          "source": "20-informes/informe_junta_2026-10.pdf"
+        },
+        {
+          "term": "Costo por unidad vendida",
+          "source": "20-informes/informe_junta_2026-10.pdf"
+        },
+        {
+          "term": "Índice de satisfacción",
+          "source": "20-informes/informe_junta_2026-10.pdf"
+        },
+        {
+          "term": "Índice de rotación del inventario de unidades",
+          "source": "20-informes/informe_junta_2026-10.pdf"
+        }
+      ],
+      "reviewed": [],
+      "questions": []
+    },
+    "calidad": {
+      "figures": [
+        {
+          "indicator": "Cuotas vencidas",
+          "value": 1180000000,
+          "cutoff": "2026-10-31",
+          "source": "20-informes/informe_junta_2026-10.pdf"
+        },
+        {
+          "indicator": "Compradores activos",
+          "value": 84200,
+          "cutoff": "2026-10-31",
+          "source": "20-informes/informe_junta_2026-10.pdf"
+        },
+        {
+          "indicator": "Ventas escrituradas",
+          "value": 9520000000,
+          "cutoff": "2026-10-31",
+          "source": "20-informes/informe_junta_2026-10.pdf"
+        },
+        {
+          "indicator": "Margen de obra",
+          "value": 3400000000,
+          "cutoff": "2026-10-31",
+          "source": "20-informes/informe_junta_2026-10.pdf"
+        },
+        {
+          "indicator": "Recaudo de cuotas iniciales",
+          "value": 5100000000,
+          "cutoff": "2026-10-31",
+          "source": "20-informes/informe_junta_2026-10.pdf"
+        },
+        {
+          "indicator": "Avance de obra facturado",
+          "value": 7600000000,
+          "cutoff": "2026-10-31",
+          "source": "20-informes/informe_junta_2026-10.pdf"
+        },
+        {
+          "indicator": "Costo por unidad vendida",
+          "value": 185000,
+          "cutoff": "2026-10-31",
+          "source": "20-informes/informe_junta_2026-10.pdf"
+        },
+        {
+          "indicator": "Índice de satisfacción",
+          "value": 8.1,
+          "cutoff": "2026-10-31",
+          "source": "20-informes/informe_junta_2026-10.pdf"
+        },
+        {
+          "indicator": "Índice de rotación del inventario de unidades",
+          "value": 4.2,
+          "cutoff": "2026-10-31",
+          "source": "20-informes/informe_junta_2026-10.pdf"
+        }
+      ],
+      "reviewed": [],
+      "questions": []
+    }
+  },
+  "esperado": [
+    {
+      "signal": "critical_data_without_rule",
+      "key": "critico:comprador_direccion"
+    },
+    {
+      "signal": "critical_data_without_rule",
+      "key": "critico:obra_avance"
+    },
+    {
+      "signal": "cutoff_mismatch",
+      "key": "corte:informe_junta_2026_10:cuotas_vencidas"
+    },
+    {
+      "signal": "cutoff_mismatch",
+      "key": "corte:informe_junta_2026_10:avance_de_obra_facturado"
+    },
+    {
+      "signal": "dataset_without_classification",
+      "key": "clasificacion:DS-03"
+    },
+    {
+      "signal": "dataset_without_classification",
+      "key": "clasificacion:DS-22"
+    },
+    {
+      "signal": "dataset_without_owner",
+      "key": "dueno:DS-02"
+    },
+    {
+      "signal": "dataset_without_owner",
+      "key": "dueno:DS-12"
+    },
+    {
+      "signal": "figure_differs_from_source",
+      "key": "cifra:informe_junta_2026_10:recaudo_de_cuotas_iniciales"
+    },
+    {
+      "signal": "figure_differs_from_source",
+      "key": "cifra:informe_junta_2026_10:ventas_escrituradas"
+    },
+    {
+      "signal": "figure_without_source",
+      "key": "fuente:informe_junta_2026_10:indice_de_rotacion_del_inventario_de_unidades"
+    },
+    {
+      "signal": "figure_without_source",
+      "key": "fuente:informe_junta_2026_10:indice_de_satisfaccion"
+    },
+    {
+      "signal": "lineage_broken",
+      "key": "linaje:compradores_activos:2"
+    },
+    {
+      "signal": "lineage_broken",
+      "key": "linaje:ventas_escrituradas:2"
+    },
+    {
+      "signal": "personal_data_unregistered",
+      "key": "personales:DS-03"
+    },
+    {
+      "signal": "personal_data_unregistered",
+      "key": "personales:DS-32"
+    },
+    {
+      "signal": "policy_review_overdue",
+      "key": "politica:politica_de_conservacion"
+    },
+    {
+      "signal": "policy_review_overdue",
+      "key": "politica:politica_de_datos"
+    },
+    {
+      "signal": "quality_rule_below_threshold",
+      "key": "umbral:RQ-02"
+    },
+    {
+      "signal": "quality_rule_below_threshold",
+      "key": "umbral:RQ-12"
+    },
+    {
+      "signal": "quality_rule_not_run",
+      "key": "corrida:RQ-03"
+    },
+    {
+      "signal": "quality_rule_not_run",
+      "key": "corrida:RQ-22"
+    },
+    {
+      "signal": "retention_exceeded",
+      "key": "conservacion:DS-04"
+    },
+    {
+      "signal": "retention_exceeded",
+      "key": "conservacion:DS-42"
+    },
+    {
+      "signal": "term_not_in_glossary",
+      "key": "termino:costo_por_unidad_vendida"
+    },
+    {
+      "signal": "term_not_in_glossary",
+      "key": "termino:indice_de_rotacion_del_inventario_de_unidades"
+    },
+    {
+      "signal": "term_not_in_glossary",
+      "key": "termino:margen_de_obra"
+    }
+  ]
+}

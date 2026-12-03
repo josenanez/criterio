@@ -179,6 +179,24 @@ ENTIDADES = [
      "sla": {"critica": 15, "alta": 30, "media": 90, "baja": 180}, "contencion": {"critica": 4, "alta": 24, "media": 72, "baja": 168}, "revision": 15,
      "escaner": "tenable-csv", "excel": True, "pref": "mdc", "sistema": "Sistema de control de la planta concentradora",
      "supervisor": "Servicio Nacional de Geología y Minería", "datos": "Autoridad de protección de datos", "siembra": True},
+    # G5, las industrias delgadas: la construcción y el sector público en Panamá, la logística y las telecomunicaciones en
+    # Colombia. Sin un supervisor sectorial de incidentes, la matriz notifica al CSIRT nacional.
+    {"carpeta": "construccion-pa", "industria": "construccion", "pais": "PA", "id": "155778901-2-2017", "nombre": "Constructora del Istmo Sintética", "moneda": "USD",
+     "sla": {"critica": 15, "alta": 30, "media": 90, "baja": 180}, "contencion": {"critica": 6, "alta": 24, "media": 72, "baja": 168}, "revision": 15,
+     "escaner": "defender-json", "excel": True, "pref": "cis", "sistema": "Sistema de gestión de obras",
+     "supervisor": "CSIRT Panamá", "datos": "Autoridad de protección de datos", "siembra": True},
+    {"carpeta": "publica-pa", "industria": "publica", "pais": "PA", "id": "155789012-2-2021", "nombre": "Autoridad de Catastro del Istmo Sintética", "moneda": "USD",
+     "sla": {"critica": 10, "alta": 30, "media": 60, "baja": 120}, "contencion": {"critica": 4, "alta": 24, "media": 72, "baja": 168}, "revision": 10,
+     "escaner": "tenable-csv", "excel": False, "pref": "cat", "sistema": "Sistema de trámites catastrales",
+     "supervisor": "CSIRT Panamá", "datos": "Autoridad de protección de datos", "siembra": True},
+    {"carpeta": "logistica-co", "industria": "logistica", "pais": "CO", "id": "901999456", "nombre": "Operador Logístico del Caribe Sintético", "moneda": "COP",
+     "sla": {"critica": 15, "alta": 30, "media": 90, "baja": 180}, "contencion": {"critica": 6, "alta": 24, "media": 72, "baja": 168}, "revision": 15,
+     "escaner": "ingles-csv", "excel": True, "pref": "olc", "sistema": "Sistema de gestión de bodegas",
+     "supervisor": "Superintendencia de Transporte", "datos": "Autoridad de protección de datos", "siembra": True},
+    {"carpeta": "telecomunicaciones-co", "industria": "telecomunicaciones", "pais": "CO", "id": "901999123", "nombre": "Operador de Fibra del Pacífico Sintético", "moneda": "COP",
+     "sla": {"critica": 10, "alta": 30, "media": 60, "baja": 120}, "contencion": {"critica": 4, "alta": 12, "media": 48, "baja": 120}, "revision": 10,
+     "escaner": "tenable-csv", "excel": False, "pref": "ofp", "sistema": "Plataforma de aprovisionamiento de servicios",
+     "supervisor": "Comisión de Regulación de Comunicaciones", "datos": "Autoridad de protección de datos", "siembra": True},
 ]
 
 # ================================================================ Alexis

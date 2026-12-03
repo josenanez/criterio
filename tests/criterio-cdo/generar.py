@@ -84,6 +84,13 @@ ENTIDADES = [
     # Fase 3: Brasil, con la banca. Todo en portugués, como lo exportan Collibra e Informatica: el registro de las operaciones
     # de tratamiento (ROPA, LGPD art. 37) hace de registro de bases, y las reglas de calidad traen su resultado en la misma
     # tabla, con el corte en la cabecera. Siembra además las operaciones sin base legal y sin plazo.
+    # G5, las industrias delgadas: la construcción y los servicios en Colombia, la logística en Panamá.
+    {"carpeta": "construccion-co", "industria": "construccion", "pais": "CO", "id": "901888567", "nombre": "Constructora de la Sabana Sintética", "moneda": "COP",
+     "siembra": set(TODAS), "veces": 2, "vocabulario": "construccion"},
+    {"carpeta": "servicios-co", "industria": "servicios", "pais": "CO", "id": "901888789", "nombre": "Consultores del Eje Cafetero Sintéticos", "moneda": "COP",
+     "siembra": set(TODAS), "veces": 2, "vocabulario": "servicios"},
+    {"carpeta": "logistica-pa", "industria": "logistica", "pais": "PA", "id": "155790123-2-2018", "nombre": "Operador Logístico de Colón Sintético", "moneda": "USD",
+     "siembra": set(TODAS), "veces": 2, "vocabulario": "logistica"},
     {"carpeta": "banca-br", "industria": "banca", "pais": "BR", "id": "12345678000190", "nombre": "Banco Paulista Sintético", "moneda": "BRL",
      "siembra": set(TODAS) | {"base", "plazo_trat"}, "veces": 2, "vocabulario": "pt", "formato": "br"},
 ]
@@ -157,6 +164,60 @@ VOCABULARIO["oil-gas"] = [
     ("Gerencia comercial", "Gerencia de comercialización de crudo"), ("Gerencia de operaciones", "Gerencia de producción"),
     ("Clientes", "Compradores"), ("Comercial", "Comercialización"), ("Operaciones", "Producción"), ("Crédito", "Yacimientos"),
     ("Riesgo", "HSE"), ("Core", "Sistema de producción"),
+]
+VOCABULARIO["construccion"] = [
+    ("Saldo de los créditos con más de 30 días de mora", "Cuotas de compradores de vivienda con más de 30 días de mora"),
+    ("Clientes con al menos una transacción en los últimos 90 días", "Compradores con al menos un pago de cuota en los últimos 90 días"),
+    ("Ventas menos devoluciones y descuentos", "Ventas de unidades escrituradas menos desistimientos"),
+    ("Utilidad operacional sobre ingresos", "Utilidad de las obras sobre ingresos"),
+    ("Cartera vencida", "Cuotas vencidas"), ("Clientes activos", "Compradores activos"), ("Ventas netas", "Ventas escrituradas"),
+    ("Margen operacional", "Margen de obra"), ("Gastos operacionales", "Gastos de administración de obra"),
+    ("Costo de adquisición", "Costo por unidad vendida"), ("Tasa de retención", "Tasa de desistimiento"), ("Depósitos", "Recaudo de cuotas iniciales"),
+    ("Colocaciones", "Avance de obra facturado"), ("Índice de rotación", "Índice de rotación del inventario de unidades"),
+    ("Campañas de mercadeo", "Campañas de sala de ventas"), ("Beneficiarios", "Cesionarios"), ("Movimientos", "Pagos de cuotas"),
+    ("Cliente.documento", "Comprador.documento"), ("Movimiento.valor", "Pago.valor"), ("Crédito.fecha_desembolso", "Unidad.fecha_escritura"),
+    ("Cliente.correo", "Comprador.correo"), ("Movimiento.fecha", "Pago.fecha"), ("Cuenta.saldo", "Encargo.saldo"),
+    ("Crédito.tasa", "Contrato.valor_unidad"), ("Cliente.ingresos", "Comprador.dirección"), ("Garantía.valor", "Póliza.valor"),
+    ("Crédito.calificación", "Obra.avance"),
+    ("Gerencia comercial", "Gerencia de ventas"), ("Gerencia de operaciones", "Gerencia de obras"),
+    ("Clientes", "Compradores"), ("Comercial", "Ventas"), ("Operaciones", "Obras"), ("Crédito", "Proyectos"),
+    ("Riesgo", "Control de obra"), ("CRM", "Sala de ventas"), ("Core", "Sistema de obras"),
+]
+VOCABULARIO["servicios"] = [
+    ("Saldo de los créditos con más de 30 días de mora", "Facturas de clientes con más de 30 días de mora"),
+    ("Clientes con al menos una transacción en los últimos 90 días", "Clientes con al menos un proyecto facturado en los últimos 90 días"),
+    ("Ventas menos devoluciones y descuentos", "Honorarios facturados menos notas crédito"),
+    ("Utilidad operacional sobre ingresos", "Utilidad de los proyectos sobre honorarios"),
+    ("Cartera vencida", "Cartera vencida de clientes"), ("Clientes activos", "Clientes con proyectos"), ("Ventas netas", "Honorarios netos"),
+    ("Margen operacional", "Margen de proyectos"), ("Gastos operacionales", "Gastos de la firma"),
+    ("Costo de adquisición", "Costo por propuesta ganada"), ("Tasa de retención", "Tasa de renovación de contratos"), ("Depósitos", "Anticipos"),
+    ("Colocaciones", "Horas facturables"), ("Índice de rotación", "Índice de rotación de consultores"),
+    ("Campañas de mercadeo", "Campañas de propuestas"), ("Beneficiarios", "Contactos de los clientes"), ("Movimientos", "Registros de horas"),
+    ("Cliente.documento", "Cliente.NIT"), ("Movimiento.valor", "Hora.valor"), ("Crédito.fecha_desembolso", "Proyecto.fecha_inicio"),
+    ("Cliente.correo", "Cliente.correo"), ("Movimiento.fecha", "Hora.fecha"), ("Cuenta.saldo", "Factura.saldo"),
+    ("Crédito.tasa", "Proyecto.tarifa"), ("Cliente.ingresos", "Contacto.teléfono"), ("Garantía.valor", "Contrato.valor"),
+    ("Crédito.calificación", "Proyecto.estado"),
+    ("Gerencia comercial", "Dirección de negocios"), ("Gerencia de operaciones", "Dirección de proyectos"),
+    ("Clientes", "Clientes"), ("Comercial", "Negocios"), ("Operaciones", "Proyectos"), ("Crédito", "Facturación"),
+    ("Riesgo", "Calidad"), ("CRM", "CRM de propuestas"), ("Core", "Sistema de proyectos"),
+]
+VOCABULARIO["logistica"] = [
+    ("Saldo de los créditos con más de 30 días de mora", "Facturas de clientes de carga con más de 30 días de mora"),
+    ("Clientes con al menos una transacción en los últimos 90 días", "Clientes con al menos un envío en los últimos 90 días"),
+    ("Ventas menos devoluciones y descuentos", "Fletes facturados menos notas crédito"),
+    ("Utilidad operacional sobre ingresos", "Utilidad operacional sobre fletes"),
+    ("Cartera vencida", "Fletes por cobrar vencidos"), ("Clientes activos", "Clientes con envíos"), ("Ventas netas", "Fletes netos"),
+    ("Margen operacional", "Margen operacional"), ("Gastos operacionales", "Gastos de operación de la flota"),
+    ("Costo de adquisición", "Costo por envío"), ("Tasa de retención", "Tasa de entregas a tiempo"), ("Depósitos", "Recaudo contra entrega"),
+    ("Colocaciones", "Contenedores movilizados"), ("Índice de rotación", "Índice de rotación del inventario en bodega"),
+    ("Campañas de mercadeo", "Campañas comerciales"), ("Beneficiarios", "Destinatarios"), ("Movimientos", "Envíos"),
+    ("Cliente.documento", "Remitente.documento"), ("Movimiento.valor", "Envío.valor_flete"), ("Crédito.fecha_desembolso", "Envío.fecha_entrega"),
+    ("Cliente.correo", "Remitente.correo"), ("Movimiento.fecha", "Envío.fecha"), ("Cuenta.saldo", "Factura.saldo"),
+    ("Crédito.tasa", "Tarifa.valor_kilo"), ("Cliente.ingresos", "Destinatario.dirección"), ("Garantía.valor", "Póliza.valor"),
+    ("Crédito.calificación", "Envío.estado"),
+    ("Gerencia comercial", "Gerencia comercial de carga"), ("Gerencia de operaciones", "Gerencia de operaciones logísticas"),
+    ("Operaciones", "Bodegas"), ("Crédito", "Transporte"),
+    ("Riesgo", "Seguridad de la carga"), ("CRM", "Portal de clientes"), ("Core", "Sistema de gestión de transporte"),
 ]
 # Brasil: los términos, los conjuntos, los datos y los dueños en portugués; lo demás lo escribe el formato «br» de construir().
 VOCABULARIO["pt"] = [
