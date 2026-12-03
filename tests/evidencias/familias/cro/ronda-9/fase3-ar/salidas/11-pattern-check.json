@@ -1,0 +1,28 @@
+{
+  "n": 11,
+  "agente": "casandra",
+  "comando": "pattern-check",
+  "argumento": "",
+  "inicio": "2026-12-03T22:21:54",
+  "estado": "success",
+  "error": false,
+  "segundos": 19,
+  "turnos": 7,
+  "tokens": 352947,
+  "tokens_salida": 2538,
+  "costo_usd": 0.1431938,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-riesgos/9100000001-banco-de-argentina-sintetizado/corridas/2026-10-15-pattern-check-1.md",
+      "estado-riesgos/9100000001-banco-de-argentina-sintetizado/corridas/salida-pattern-check.md",
+      "estado-riesgos/9100000001-banco-de-argentina-sintetizado/eventos/2026-09/reporte-pattern-check.md"
+    ],
+    "modificados": [
+      ".criterio/rastro-errores.log",
+      "estado-riesgos/9100000001-banco-de-argentina-sintetizado/corridas.json"
+    ],
+    "borrados": []
+  }
+}

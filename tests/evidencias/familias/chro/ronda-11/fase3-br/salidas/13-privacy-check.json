@@ -1,0 +1,28 @@
+{
+  "n": 13,
+  "agente": "candido",
+  "comando": "privacy-check",
+  "argumento": "",
+  "inicio": "2026-12-03T22:00:57",
+  "estado": "success",
+  "error": false,
+  "segundos": 19,
+  "turnos": 9,
+  "tokens": 358299,
+  "tokens_salida": 2038,
+  "costo_usd": 0.1414154,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-talento/00000000000272-banco-do-brasil-sul-sintetizado/corridas/2026-10-15-privacy-check-1.md",
+      "estado-talento/00000000000272-banco-do-brasil-sul-sintetizado/corridas/salida-privacy-check.md",
+      "estado-talento/00000000000272-banco-do-brasil-sul-sintetizado/seleccion/2026-10/reporte-privacy-check.md"
+    ],
+    "modificados": [
+      ".criterio/rastro-errores.log",
+      "estado-talento/00000000000272-banco-do-brasil-sul-sintetizado/corridas.json"
+    ],
+    "borrados": []
+  }
+}

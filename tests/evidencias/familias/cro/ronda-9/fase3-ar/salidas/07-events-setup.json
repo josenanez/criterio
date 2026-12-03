@@ -1,0 +1,35 @@
+{
+  "n": 7,
+  "agente": "casandra",
+  "comando": "events-setup",
+  "argumento": "riesgos/9100000001-banco-de-argentina-sintetizado",
+  "inicio": "2026-12-03T22:19:21",
+  "estado": "success",
+  "error": false,
+  "segundos": 80,
+  "turnos": 30,
+  "tokens": 1059520,
+  "tokens_salida": 10030,
+  "costo_usd": 0.7730150000000001,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      ".criterio/eventos/9100000001/config.json",
+      ".criterio/terminos/aceptacion-criterio-risk-events-1.8.0-2026-10-15.md",
+      ".criterio/terminos/aceptacion-criterio-risk-events-1.8.0-2026-10-15.pdf",
+      ".criterio/terminos/aceptacion-criterio-risk-events-1.8.0-2026-10-15.sha256",
+      "estado-riesgos/9100000001-banco-de-argentina-sintetizado/corridas/2026-10-15-events-setup-1.md",
+      "estado-riesgos/9100000001-banco-de-argentina-sintetizado/corridas/salida-events-setup.md",
+      "estado-riesgos/9100000001-banco-de-argentina-sintetizado/eventos/2026-09/ficha.json",
+      "estado-riesgos/9100000001-banco-de-argentina-sintetizado/eventos/2026-09/reporte-kri-check.md",
+      "estado-riesgos/9100000001-banco-de-argentina-sintetizado/eventos/2026-09/resultados.json"
+    ],
+    "modificados": [
+      ".criterio/rastro-errores.log",
+      ".criterio/terminos/aceptaciones.json",
+      "estado-riesgos/9100000001-banco-de-argentina-sintetizado/corridas.json"
+    ],
+    "borrados": []
+  }
+}

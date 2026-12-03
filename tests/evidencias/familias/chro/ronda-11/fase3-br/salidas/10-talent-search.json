@@ -1,0 +1,27 @@
+{
+  "n": 10,
+  "agente": "candido",
+  "comando": "talent-search",
+  "argumento": "",
+  "inicio": "2026-12-03T21:59:37",
+  "estado": "success",
+  "error": false,
+  "segundos": 34,
+  "turnos": 14,
+  "tokens": 532587,
+  "tokens_salida": 3695,
+  "costo_usd": 0.37965259999999995,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-talento/00000000000272-banco-do-brasil-sul-sintetizado/corridas/2026-10-15-talent-search-1.md",
+      "estado-talento/00000000000272-banco-do-brasil-sul-sintetizado/corridas/salida-talent-search.md"
+    ],
+    "modificados": [
+      ".criterio/rastro-errores.log",
+      "estado-talento/00000000000272-banco-do-brasil-sul-sintetizado/corridas.json"
+    ],
+    "borrados": []
+  }
+}

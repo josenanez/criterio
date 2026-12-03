@@ -1,0 +1,28 @@
+{
+  "n": 2,
+  "agente": "norma",
+  "comando": "roles-scan",
+  "argumento": "",
+  "inicio": "2026-12-03T21:53:32",
+  "estado": "success",
+  "error": false,
+  "segundos": 43,
+  "turnos": 15,
+  "tokens": 831710,
+  "tokens_salida": 4680,
+  "costo_usd": 0.5051866,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-talento/00000000000272-banco-do-brasil-sul-sintetizado/corridas/2026-10-15-roles-scan-1.md",
+      "estado-talento/00000000000272-banco-do-brasil-sul-sintetizado/corridas/salida-roles-scan.md",
+      "estado-talento/00000000000272-banco-do-brasil-sul-sintetizado/indice.json",
+      "estado-talento/00000000000272-banco-do-brasil-sul-sintetizado/perfiles/2026-09/reporte-roles-scan.md"
+    ],
+    "modificados": [
+      "estado-talento/00000000000272-banco-do-brasil-sul-sintetizado/corridas.json"
+    ],
+    "borrados": []
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "n": 9,
+  "agente": "casandra",
+  "comando": "kri-check",
+  "argumento": "",
+  "inicio": "2026-12-03T22:21:18",
+  "estado": "success",
+  "error": false,
+  "segundos": 20,
+  "turnos": 8,
+  "tokens": 405000,
+  "tokens_salida": 2552,
+  "costo_usd": 0.14959450000000002,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-riesgos/9100000001-banco-de-argentina-sintetizado/corridas/2026-10-15-kri-check-1.md",
+      "estado-riesgos/9100000001-banco-de-argentina-sintetizado/corridas/salida-kri-check.md"
+    ],
+    "modificados": [
+      ".criterio/rastro-errores.log",
+      "estado-riesgos/9100000001-banco-de-argentina-sintetizado/corridas.json"
+    ],
+    "borrados": []
+  }
+}

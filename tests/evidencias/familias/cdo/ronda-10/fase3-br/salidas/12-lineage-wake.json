@@ -1,0 +1,29 @@
+{
+  "n": 12,
+  "agente": "ariadna",
+  "comando": "lineage-wake",
+  "argumento": "",
+  "inicio": "2026-12-03T21:51:18",
+  "estado": "success",
+  "error": false,
+  "segundos": 46,
+  "turnos": 20,
+  "tokens": 750909,
+  "tokens_salida": 5543,
+  "costo_usd": 0.5237262,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-datos/00000000000272-banco-do-brasil-sul-sintetizado/corridas/2026-10-15-lineage-scan-2.md",
+      "estado-datos/00000000000272-banco-do-brasil-sul-sintetizado/corridas/2026-10-15-lineage-wake-1.md",
+      "estado-datos/00000000000272-banco-do-brasil-sul-sintetizado/corridas/salida-lineage-wake.md"
+    ],
+    "modificados": [
+      ".criterio/rastro-errores.log",
+      "estado-datos/00000000000272-banco-do-brasil-sul-sintetizado/corridas.json",
+      "estado-datos/00000000000272-banco-do-brasil-sul-sintetizado/corridas/salida-lineage-scan.md"
+    ],
+    "borrados": []
+  }
+}

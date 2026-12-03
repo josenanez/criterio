@@ -1,0 +1,37 @@
+{
+  "n": 1,
+  "agente": "norma",
+  "comando": "roles-setup",
+  "argumento": "talento/00000000000272-banco-do-brasil-sul-sintetizado",
+  "inicio": "2026-12-03T21:52:05",
+  "estado": "success",
+  "error": false,
+  "segundos": 87,
+  "turnos": 28,
+  "tokens": 1075145,
+  "tokens_salida": 11167,
+  "costo_usd": 0.7716254,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      ".criterio/perfiles/00000000000272/config.json",
+      ".criterio/rastro-errores.log",
+      ".criterio/terminos/aceptacion-criterio-roles-1.6.0-2026-10-15.md",
+      ".criterio/terminos/aceptacion-criterio-roles-1.6.0-2026-10-15.pdf",
+      ".criterio/terminos/aceptacion-criterio-roles-1.6.0-2026-10-15.sha256",
+      ".criterio/terminos/aceptaciones.json",
+      "estado-talento/00000000000272-banco-do-brasil-sul-sintetizado/cache/10-perfis/perfil_analista-credito.docx.md",
+      "estado-talento/00000000000272-banco-do-brasil-sul-sintetizado/cache/10-perfis/perfil_analista-sistemas.docx.md",
+      "estado-talento/00000000000272-banco-do-brasil-sul-sintetizado/cache/manifest.json",
+      "estado-talento/00000000000272-banco-do-brasil-sul-sintetizado/corridas.json",
+      "estado-talento/00000000000272-banco-do-brasil-sul-sintetizado/corridas/2026-10-15-roles-setup-1.md",
+      "estado-talento/00000000000272-banco-do-brasil-sul-sintetizado/corridas/salida-roles-setup.md",
+      "estado-talento/00000000000272-banco-do-brasil-sul-sintetizado/perfiles/2026-09/ficha.json",
+      "estado-talento/00000000000272-banco-do-brasil-sul-sintetizado/perfiles/2026-09/reporte-profile-check.md",
+      "estado-talento/00000000000272-banco-do-brasil-sul-sintetizado/perfiles/2026-09/resultados.json"
+    ],
+    "modificados": [],
+    "borrados": []
+  }
+}

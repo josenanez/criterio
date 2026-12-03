@@ -62,8 +62,10 @@ def evaluar(carpeta: Path, agentes: list[str]) -> dict:
             r = MOTOR[ag](cfg, periodo, hoy)
             obtenido |= {(a["signal"], a["key"]) for a in r["alertas"]}
             issues += [f"{ag}: {x}" for x in r["record_issues"]]
-            if r["no_procesado"]:
-                revisar.append(f"{ag}: no procesó {r['no_procesado']}")
+            # Un paquete de la fase 3 puede traer lo que su documento no dice (la fecha de revisión de la política): la clave lo declara.
+            np = [x for x in r["no_procesado"] if not any(t in x["motivo"] for t in clave.get("no_procesado_esperado") or [])]
+            if np:
+                revisar.append(f"{ag}: no procesó {np}")
     esperado = {(x["signal"], x["key"]) for x in clave["esperado"] if any(x["signal"] in DE[a] for a in agentes)}
     return {"entidad": clave["entidad"], "pais": clave["pais"], "control": not clave["siembra"], "esperado": esperado, "obtenido": obtenido,
             "revisar": revisar, "issues": issues}

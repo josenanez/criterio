@@ -1,0 +1,31 @@
+{
+  "n": 20,
+  "agente": "amparo",
+  "comando": "resilience-wake",
+  "argumento": "",
+  "inicio": "2026-12-03T22:14:19",
+  "estado": "success",
+  "error": false,
+  "segundos": 51,
+  "turnos": 21,
+  "tokens": 721511,
+  "tokens_salida": 6475,
+  "costo_usd": 0.5546616,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/corridas/resiliencia/2026-12-03-resilience-wake-1.html",
+      ".criterio/corridas/resiliencia/2026-12-03-resilience-wake-1.md",
+      ".criterio/en-curso/<sesion>.json",
+      "estado-seguridad/9100000001-banco-de-argentina-sintetizado/corridas/2026-10-15-resilience-scan-2.md",
+      "estado-seguridad/9100000001-banco-de-argentina-sintetizado/corridas/2026-10-15-resilience-wake-1.md",
+      "estado-seguridad/9100000001-banco-de-argentina-sintetizado/corridas/salida-resilience-wake.md"
+    ],
+    "modificados": [
+      ".criterio/corridas/resiliencia/corridas.json",
+      "estado-seguridad/9100000001-banco-de-argentina-sintetizado/corridas.json",
+      "estado-seguridad/9100000001-banco-de-argentina-sintetizado/corridas/salida-resilience-scan.md"
+    ],
+    "borrados": []
+  }
+}

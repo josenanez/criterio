@@ -1,0 +1,30 @@
+{
+  "n": 19,
+  "agente": "amparo",
+  "comando": "continuity-tests",
+  "argumento": "",
+  "inicio": "2026-12-03T22:14:01",
+  "estado": "success",
+  "error": false,
+  "segundos": 18,
+  "turnos": 9,
+  "tokens": 356199,
+  "tokens_salida": 1822,
+  "costo_usd": 0.136727,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/corridas/resiliencia/2026-12-03-continuity-tests-1.html",
+      ".criterio/corridas/resiliencia/2026-12-03-continuity-tests-1.md",
+      ".criterio/en-curso/<sesion>.json",
+      "estado-seguridad/9100000001-banco-de-argentina-sintetizado/corridas/2026-10-15-continuity-tests-1.md",
+      "estado-seguridad/9100000001-banco-de-argentina-sintetizado/corridas/salida-continuity-tests.md",
+      "estado-seguridad/9100000001-banco-de-argentina-sintetizado/resiliencia/2026-10/reporte-continuity-tests.md"
+    ],
+    "modificados": [
+      ".criterio/corridas/resiliencia/corridas.json",
+      "estado-seguridad/9100000001-banco-de-argentina-sintetizado/corridas.json"
+    ],
+    "borrados": []
+  }
+}

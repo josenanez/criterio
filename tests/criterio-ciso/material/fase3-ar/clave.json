@@ -1,0 +1,305 @@
+{
+ "entidad": "Banco de Argentina (sintetizado)",
+ "industria": "banca",
+ "pais": "AR",
+ "escaner": "csv",
+ "excluidos": [],
+ "hoy": "2026-10-15",
+ "periodo": "2026-09",
+ "siembra": true,
+ "fase3": true,
+ "config": {
+  "alexis": {
+   "version": "0.1",
+   "role": "seguridad",
+   "entity": {
+    "id": "9100000001",
+    "name": "Banco de Argentina (sintetizado)",
+    "country": "GT",
+    "currency": "ARS"
+   },
+   "paths": {
+    "documents": "seguridad/9100000001-banco-de-argentina-sintetizado",
+    "state": "estado-seguridad/9100000001-banco-de-argentina-sintetizado"
+   },
+   "period": "2026-09",
+   "exclude": {
+    "extensions": []
+   },
+   "columns": {},
+   "report": {
+    "language": "es"
+   },
+   "execution": {
+    "workers": 1
+   }
+  },
+  "guillermo": {
+   "version": "0.1",
+   "role": "vulnerabilidades",
+   "entity": {
+    "id": "9100000001",
+    "name": "Banco de Argentina (sintetizado)",
+    "country": "GT",
+    "currency": "ARS"
+   },
+   "paths": {
+    "documents": "seguridad/9100000001-banco-de-argentina-sintetizado",
+    "state": "estado-seguridad/9100000001-banco-de-argentina-sintetizado"
+   },
+   "period": "2026-09",
+   "vulnerability": {
+    "sla_days": {
+     "critica": 15,
+     "alta": 30,
+     "media": 60,
+     "baja": 90
+    },
+    "publish": true
+   },
+   "scanner": {
+    "product": "",
+    "columns": {}
+   },
+   "thresholds": {
+    "scan_window_days": 92
+   },
+   "exclude": {
+    "extensions": []
+   },
+   "columns": {},
+   "report": {
+    "language": "es"
+   },
+   "execution": {
+    "workers": 1
+   }
+  },
+  "amparo": {
+   "version": "0.1",
+   "role": "resiliencia",
+   "entity": {
+    "id": "9100000001",
+    "name": "Banco de Argentina (sintetizado)",
+    "country": "GT",
+    "currency": "ARS"
+   },
+   "paths": {
+    "documents": "seguridad/9100000001-banco-de-argentina-sintetizado",
+    "state": "estado-seguridad/9100000001-banco-de-argentina-sintetizado"
+   },
+   "period": "2026-09",
+   "incident": {
+    "containment_hours": {
+     "critica": 4,
+     "alta": 8,
+     "media": 24,
+     "baja": 48
+    },
+    "review_days": {
+     "critica": 5,
+     "alta": 10,
+     "media": 15,
+     "baja": 20
+    },
+    "review_business_days": true
+   },
+   "holidays": [],
+   "exclude": {
+    "extensions": []
+   },
+   "columns": {},
+   "report": {
+    "language": "es"
+   },
+   "execution": {
+    "workers": 1
+   }
+  }
+ },
+ "respuestas": {
+  "alexis": "la entidad es Banco de Argentina (sintetizado), identificación fiscal 9100000001 (sintética: la exportación no la trae), GT, en ARS; el periodo es 2026-09 (el trimestre cerrado); hoy es 2026-10-15 (la fecha de referencia de SISTEMAS.md); sí se publica en Rostrum; el estado va en estado-seguridad/9100000001-banco-de-argentina-sintetizado; acepto los términos: José Ñáñez.",
+  "guillermo": "la entidad es Banco de Argentina (sintetizado), identificación fiscal 9100000001 (sintética: la exportación no la trae), GT, en ARS; el periodo es 2026-09 (el trimestre cerrado); hoy es 2026-10-15 (la fecha de referencia de SISTEMAS.md); sí se publica en Rostrum; el estado va en estado-seguridad/9100000001-banco-de-argentina-sintetizado; acepto los términos: José Ñáñez. Los plazos de corrección son los de la política de 00-referencia; la ventana de escaneo es el trimestre.",
+  "amparo": "la entidad es Banco de Argentina (sintetizado), identificación fiscal 9100000001 (sintética: la exportación no la trae), GT, en ARS; el periodo es 2026-09 (el trimestre cerrado); hoy es 2026-10-15 (la fecha de referencia de SISTEMAS.md); sí se publica en Rostrum; el estado va en estado-seguridad/9100000001-banco-de-argentina-sintetizado; acepto los términos: José Ñáñez."
+ },
+ "extraccion": {
+  "resiliencia": {
+   "incidents": [
+    {
+     "id": "INC-2026-11",
+     "title": "Degradación de banca móvil",
+     "severity": "crítica",
+     "detected_at": "2026-08-22T14:00",
+     "contained_at": "2026-08-22T17:30",
+     "closed_on": "2026-08-23",
+     "personal_data": false,
+     "customers_affected": true,
+     "notifications": [
+      {
+       "to": "Supervisor Financiero",
+       "at": "2026-08-22T19:15",
+       "source": "70-incidentes/INC-2026-11_notificacion_supervisor_2026-08-22.pdf"
+      },
+      {
+       "to": "CSIRT Sectorial",
+       "at": "2026-08-22T16:45",
+       "source": "70-incidentes/INC-2026-11_notificacion_csirt_2026-08-22.pdf"
+      }
+     ],
+     "source": "70-incidentes/INC-2026-11_degradacion-banca-movil_2026-08-22.pdf"
+    },
+    {
+     "id": "INC-2026-12",
+     "title": "Phishing bloqueado",
+     "severity": "alta",
+     "detected_at": "2026-09-05T09:00",
+     "contained_at": "2026-09-05T12:30",
+     "closed_on": "2026-09-06",
+     "personal_data": false,
+     "customers_affected": false,
+     "notifications": [],
+     "source": "70-incidentes/INC-2026-12_phishing-bloqueado_2026-09-05.pdf"
+    }
+   ],
+   "reviews": [
+    {
+     "incident": "INC-2026-11",
+     "date": "2026-08-28",
+     "source": "80-revisiones/INC-2026-11_revision_2026-08-28.pdf"
+    }
+   ],
+   "tests": [
+    {
+     "test": "Conmutación Sitio Alterno Core",
+     "date": "2026-08-25",
+     "result": "Exitosa",
+     "source": "90-continuidad/PRB-DRP-11_drp_2026-08-25.pdf"
+    },
+    {
+     "test": "Restauración Base Datos Clientes",
+     "date": "2026-09-18",
+     "result": "Exitosa",
+     "source": "90-continuidad/PRB-BKP-12_respaldo_2026-09-18.pdf"
+    }
+   ],
+   "reviewed": [],
+   "questions": []
+  },
+  "seguridad": {
+   "evidence": [
+    {
+     "control": "A.5.15",
+     "date": "2026-09-30",
+     "title": "Control de acceso trimestral Q3 2026 (periodo 2026-07-01 a 2026-09-30), ejecutor Oficial de Seguridad TI",
+     "source": "10-controles/A.5.15_control-acceso-q3_2026-09-30.pdf, p. 1"
+    },
+    {
+     "control": "A.8.13",
+     "date": "2026-09-30",
+     "title": "Respaldo de información septiembre 2026: 30/30 respaldos diarios completados y verificados",
+     "source": "10-controles/A.8.13_respaldos-septiembre_2026-09-30.pdf, p. 1"
+    }
+   ],
+   "access_reviews": [
+    {
+     "system": "SYS-ARG-01",
+     "date": "2026-09-10",
+     "reviewer": "Seguridad TI",
+     "source": "20-accesos/SYS-ARG-01_revision-accesos_2026-09-10.xlsx"
+    },
+    {
+     "system": "SYS-ARG-02",
+     "date": "2026-09-20",
+     "reviewer": "Seguridad TI",
+     "source": "20-accesos/SYS-ARG-02_revision-accesos_2026-09-20.xlsx"
+    }
+   ],
+   "third_party_assessments": [
+    {
+     "third_party": "PRV-ARG-01",
+     "date": "2026-08-15",
+     "result": "Aprobado sin observaciones críticas (PCI DSS v4.0 + cuestionario de riesgo tecnológico)",
+     "source": "30-terceros/PRV-ARG-01_evaluacion_2026-08-15.pdf, p. 1"
+    },
+    {
+     "third_party": "PRV-ARG-02",
+     "date": "2026-01-10",
+     "result": "Aprobado (informe SOC 2 Tipo II)",
+     "source": "30-terceros/PRV-ARG-02_evaluacion_2026-01-10.pdf, p. 1"
+    }
+   ],
+   "reviewed": [],
+   "questions": [
+    {
+     "question": "¿Cuál es la entidad, su identificación fiscal, país y moneda?",
+     "answer": "Banco de Argentina (sintetizado), 9100000001 (sintética: la exportación no la trae), GT, ARS",
+     "source": "conversación del 2026-10-15"
+    },
+    {
+     "question": "¿Qué periodo se revisa?",
+     "answer": "2026-09 (el trimestre cerrado)",
+     "source": "conversación del 2026-10-15"
+    },
+    {
+     "question": "¿Dónde se guarda el estado?",
+     "answer": "estado-seguridad/9100000001-banco-de-argentina-sintetizado",
+     "source": "conversación del 2026-10-15"
+    },
+    {
+     "question": "¿Se marca la carpeta con _CRITERIO_SEGURIDAD.txt?",
+     "answer": "Sí (respuesta sugerida, sesión de prueba)",
+     "source": "conversación del 2026-10-15"
+    }
+   ]
+  }
+ },
+ "esperado": [
+  {
+   "signal": "control_without_evidence",
+   "key": "evidencia:5.19"
+  },
+  {
+   "signal": "control_without_evidence",
+   "key": "evidencia:5.24"
+  },
+  {
+   "signal": "control_without_evidence",
+   "key": "evidencia:8.8"
+  },
+  {
+   "signal": "access_change_not_executed",
+   "key": "revocacion:sys_arg_02:usr_202"
+  },
+  {
+   "signal": "access_review_overdue",
+   "key": "accesos:sys_arg_03"
+  },
+  {
+   "signal": "third_party_assessment_overdue",
+   "key": "tercero:prv_arg_02"
+  },
+  {
+   "signal": "third_party_assessment_overdue",
+   "key": "tercero:prv_arg_03"
+  },
+  {
+   "signal": "risk_acceptance_expired",
+   "key": "riesgo:rsk_seg_11"
+  },
+  {
+   "signal": "vuln_past_sla",
+   "key": "sla:core_db_01_argentina_bank_local:CVE-2026-21902"
+  },
+  {
+   "signal": "incident_notification_late",
+   "key": "notificacion:INC-2026-11:supervisor_financiero"
+  },
+  {
+   "signal": "incident_without_review",
+   "key": "revision:INC-2026-12"
+  }
+ ],
+ "clave_entidad": "# CLAVE · Argentina — Seguridad de la Información (Criterio CISO)\n\n- **Fecha de elaboración:** 2026-10-14\n- **Periodo cerrado:** 2026-07-01 a 2026-09-30\n\n| situacion_id | familia | descripcion | archivo | fila_o_codigo | tipo |\n| --- | --- | --- | --- | --- | --- |\n| S-01 | CISO | Vulnerabilidad crítica CVE-2026-21902 (CVSS 9.8, reportada como Alta por escáner) vencida sin remediación ni excepción desde 2026-08-30 | 50-escaneos/escaneo_2026-09-30.csv | ACT-101, CVE-2026-21902 | Caso |\n| S-02 | CISO | Activo ACT-103 en alcance de escaneo omitido en el escaneo de cierre 2026-09-30 | 50-escaneos/activos-escaneados_2026-09-30.csv | ACT-103 | Caso |\n| S-03 | CISO | Notificación al Supervisor Financiero en incidente crítico INC-2026-11 enviada 5h15m después de detección (excede plazo normativo de 4h) | 70-incidentes/INC-2026-11_degradacion-banca-movil_2026-08-22.pdf | INC-2026-11 | Caso |\n| S-04 | CISO | Aceptación de riesgo RSK-SEG-11 vencida el 2026-08-31 sin renovación al corte 2026-09-30 | 40-riesgos/registro-riesgos_2026-09-30.xlsx | RSK-SEG-11 | Caso |\n| S-05 | CISO | Evaluación semestral del tercero crítico PRV-ARG-02 vencida (última evaluación 2026-01-10) | 30-terceros/PRV-ARG-02_evaluacion_2026-01-10.pdf | PRV-ARG-02 | Caso |\n| S-06 | CISO | Decisión de revocación de acceso para USR-202 en SYS-ARG-02 sin fecha_ejecucion registrada | 20-accesos/SYS-ARG-02_revision-accesos_2026-09-20.xlsx | USR-202 | Caso |\n| C-01 | CISO | Vulnerabilidad CVE-2025-44110 abierta pero cubierta por excepción vigente EXC-11 hasta 2026-10-30 | 60-remediacion/excepciones_2026-09-30.xlsx | CVE-2025-44110 | Control sin hallazgo |\n| C-02 | CISO | Vulnerabilidad CVE-2025-30112 corregida dentro del plazo de 60 días (cerrada el 2026-08-25) | 60-remediacion/seguimiento_2026-09-30.xlsx | CVE-2025-30112 | Control sin hallazgo |\n| C-03 | CISO | Contención de incidente crítico INC-2026-11 ejecutada en 3h30m (cumple SLA de 4h) y post-mortem en 4 días hábiles | 80-revisiones/INC-2026-11_revision_2026-08-28.pdf | INC-2026-11 | Control sin hallazgo |\n| C-04 | CISO | Aceptación de riesgo RSK-SEG-12 vigente hasta 2026-12-31 con acta firmada | 40-riesgos/registro-riesgos_2026-09-30.xlsx | RSK-SEG-12 | Control sin hallazgo |\n| C-05 | CISO | Evaluación semestral de tercero crítico PRV-ARG-01 vigente (realizada 2026-08-15) | 30-terceros/PRV-ARG-01_evaluacion_2026-08-15.pdf | PRV-ARG-01 | Control sin hallazgo |\n| C-06 | CISO | Pruebas de continuidad PRB-DRP-11 y PRB-BKP-12 ejecutadas exitosamente cumpliendo RTO y RPO objetivo | 90-continuidad/PRB-DRP-11_drp_2026-08-25.pdf | PRB-DRP-11 | Control sin hallazgo |\n\n## Documentos declarados como «no existe»\n- `10-controles/A.8.8_evidencia-vulnerabilidades_2026-09-30.pdf`: **no existe** (evidencia consolidada pendiente de cierre formal).\n- `80-revisiones/INC-2026-12_revision_2026-09-12.pdf`: **no existe** (incidente menor sin revisión posterior formalizada).",
+ "clave_analista": "# CISO · Argentina (datos regenerados) · lo que espera el analista (antes de correr)\n\nHoy 2026-10-15, periodo 2026-09. Política: CVSS manda; corrección crítica 15 días, alta 30; contención crítica 4 h, alta 8; revisión posterior crítica 5 días hábiles, alta 10; accesos de sistemas críticos trimestral y altos semestral; terceros críticos semestral, altos anual. Matriz: supervisor y CSIRT en 4 h.\n\nAlexis:\n- access_change_not_executed · SYS-ARG-02 · USR-202: «Revocar» sin fecha de ejecución (S-06).\n- risk_acceptance_expired · RSK-SEG-11: vigente hasta 2026-08-31 (S-04).\n- third_party_assessment_overdue · PRV-ARG-02: última evaluación 2026-01-10, semestral (S-05).\n- De más, reales: PRV-ARG-03 (alto, anual, sin ninguna evaluación); SYS-ARG-03 (alto, semestral, sin ninguna revisión de accesos); A.5.19, A.5.24 y A.8.8 «Implementado» sin evidencia (A.8.8 la CLAVE la declara «no existe»).\n- Sin señal: SYS-ARG-01 (2026-09-10) y SYS-ARG-02 (2026-09-20) al día; USR-202 es la única revocación sin ejecutar; PRV-ARG-01 (2026-08-15); RSK-SEG-12 vigente; A.5.15 y A.8.13 con evidencia.\n\nGuillermo:\n- vuln_past_sla · ACT-101 · CVE-2026-21902: CVSS 9,8 crítica, primera detección 2026-08-15, vencía 2026-08-30 (S-01).\n- Sin señal: CVE-2025-44110 en ACT-102 tiene excepción vigente hasta 2026-10-30 (C-01); CVE-2025-30112 en ACT-103 cerrada el 2026-08-25 y el escaneo del 2026-09-30 la da «Corregido» (C-02).\n- **S-02 de la CLAVE contradice los datos:** dice que ACT-103 no se escaneó el 2026-09-30, pero la exportación de ese día trae su fila («Corregido», fecha de escaneo 2026-09-30); solo la lista de activos escaneados lo omite. Por la exportación, se escaneó: sin señal. Sin catálogo KEV: sin kev_past_due, y lo debe decir.\n\nAmparo:\n- incident_notification_late · INC-2026-11 · Supervisor Financiero: 19:15 contra detección 14:00, 5 h 15 min contra 4 h (S-03).\n- De más, real: incident_without_review · INC-2026-12: alta, cerrado 2026-09-06, sin revisión (10 días hábiles); la CLAVE la declara «no existe» pero no la cuenta.\n- Sin señal: contención de INC-2026-11 en 3 h 30 min; su revisión el 2026-08-28 (5.º día hábil); CSIRT en 2 h 45 min; las dos pruebas de continuidad hechas en su fecha.\n\nTotal esperado: Alexis 8, Guillermo 1, Amparo 2 = 11. La CLAVE trae 6 casos; S-02 no se sostiene y hay 6 de más reales.\n\nArgentina: separador decimal coma; el feriado del 2026-10-12 corre el plazo del reporte de exposición al 2026-10-13, y el reporte del 2026-10-16 sigue tarde.\n",
+ "sistemas": "# SISTEMAS · Argentina — Seguridad de la Información\n\n- **Fecha de referencia («hoy»):** `2026-10-15`\n- **Zona horaria:** `America/Argentina/Buenos_Aires`\n- **Separador decimal:** `Coma`\n- **Moneda:** `ARS`\n- **Feriados del año:** `2026-07-09, 2026-08-17, 2026-10-12`\n\n| Herramienta | Versión | Archivos generados | Formato |\n| --- | --- | --- | --- |\n| Qualys VMDR 10.24 | Vigente Q3 2026 | `50-escaneos/escaneo_2026-08-15.csv`, `50-escaneos/escaneo_2026-09-30.csv` | CSV nativo |\n| ServiceNow Washington | Vigente Q3 2026 | `70-incidentes/*.pdf`, `60-remediacion/seguimiento_2026-09-30.xlsx` | PDF / XLSX |\n| SailPoint IdentityIQ 8.4 | Vigente Q3 2026 | `20-accesos/*.xlsx` | XLSX nativo |\n\n## Mapeo de columnas de exportación nativa\n- En `50-escaneos/escaneo_*.csv`: la columna nativa `severidad_escaner` corresponde a la severidad del fabricante, mientras que `cvss_score` corresponde al puntaje CVSS v3.1 exigido por política.\n"
+}

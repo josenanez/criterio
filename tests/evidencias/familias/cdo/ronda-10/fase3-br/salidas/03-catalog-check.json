@@ -1,0 +1,28 @@
+{
+  "n": 3,
+  "agente": "custodia",
+  "comando": "catalog-check",
+  "argumento": "",
+  "inicio": "2026-12-03T21:46:58",
+  "estado": "success",
+  "error": false,
+  "segundos": 26,
+  "turnos": 10,
+  "tokens": 455482,
+  "tokens_salida": 3041,
+  "costo_usd": 0.16124259999999999,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-datos/00000000000272-banco-do-brasil-sul-sintetizado/corridas/2026-10-15-catalog-check-1.md",
+      "estado-datos/00000000000272-banco-do-brasil-sul-sintetizado/corridas/salida-catalog-check.md",
+      "estado-datos/00000000000272-banco-do-brasil-sul-sintetizado/gobierno/2026-10/reporte-catalog-check.md",
+      "estado-datos/00000000000272-banco-do-brasil-sul-sintetizado/gobierno/2026-10/resultados.json"
+    ],
+    "modificados": [
+      "estado-datos/00000000000272-banco-do-brasil-sul-sintetizado/corridas.json"
+    ],
+    "borrados": []
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "n": 6,
+  "agente": "custodia",
+  "comando": "governance-wake",
+  "argumento": "",
+  "inicio": "2026-12-03T21:48:01",
+  "estado": "success",
+  "error": false,
+  "segundos": 44,
+  "turnos": 17,
+  "tokens": 727410,
+  "tokens_salida": 5083,
+  "costo_usd": 0.4810586,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-datos/00000000000272-banco-do-brasil-sul-sintetizado/corridas/2026-10-15-governance-scan-2.md",
+      "estado-datos/00000000000272-banco-do-brasil-sul-sintetizado/corridas/2026-10-15-governance-wake-1.md",
+      "estado-datos/00000000000272-banco-do-brasil-sul-sintetizado/corridas/salida-governance-wake.md"
+    ],
+    "modificados": [
+      ".criterio/rastro-errores.log",
+      "estado-datos/00000000000272-banco-do-brasil-sul-sintetizado/cache/manifest.json",
+      "estado-datos/00000000000272-banco-do-brasil-sul-sintetizado/corridas.json",
+      "estado-datos/00000000000272-banco-do-brasil-sul-sintetizado/corridas/salida-governance-scan.md"
+    ],
+    "borrados": []
+  }
+}

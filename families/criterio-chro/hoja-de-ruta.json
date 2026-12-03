@@ -316,6 +316,39 @@
   },
   {
    "incremento": 10,
+   "version": "1.7.0",
+   "estado": "liberada",
+   "industrias": [],
+   "paises": [
+    {
+     "codigo": "BR",
+     "nombre": {
+      "es": "Brasil",
+      "en": "Brazil"
+     }
+    }
+   ],
+   "es": {
+    "titulo": "Brasil: el trimestre, el perfil por su archivo y la evidencia que cumple el requisito",
+    "entra": [
+     "Las carpetas del requerimiento (10-perfis, 20-vagas, 30-candidatos) y la vacante cubierta tarde en los meses que entrega la organización",
+     "El perfil de una vacante reconocido por su archivo",
+     "La evidencia de un requisito tiene que cumplirlo (CHRO-14)"
+    ],
+    "prueba": "El paquete de Brasil de la fase 3, publicado como material: 10 de 10 señales contra la clave del analista, ninguna de más"
+   },
+   "en": {
+    "titulo": "Brazil: the quarter, the profile by its file and evidence that meets the requirement",
+    "entra": [
+     "The requirement's folders (10-perfis, 20-vagas, 30-candidatos) and the vacancy filled late within the months the organisation delivers",
+     "A vacancy's profile recognised by its file",
+     "A requirement's evidence must meet it (CHRO-14)"
+    ],
+    "prueba": "Brazil's phase-3 package, published as material: 10 of 10 signals against the analyst's key, none extra"
+   }
+  },
+  {
+   "incremento": 11,
    "version": null,
    "estado": "siguiente",
    "industrias": [],

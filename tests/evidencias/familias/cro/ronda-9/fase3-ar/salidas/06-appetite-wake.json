@@ -1,0 +1,28 @@
+{
+  "n": 6,
+  "agente": "severo",
+  "comando": "appetite-wake",
+  "argumento": "",
+  "inicio": "2026-12-03T22:18:38",
+  "estado": "success",
+  "error": false,
+  "segundos": 43,
+  "turnos": 17,
+  "tokens": 631944,
+  "tokens_salida": 4810,
+  "costo_usd": 0.47457819999999995,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-riesgos/9100000001-banco-de-argentina-sintetizado/corridas/2026-10-15-appetite-scan-2.md",
+      "estado-riesgos/9100000001-banco-de-argentina-sintetizado/corridas/2026-10-15-appetite-wake-1.md",
+      "estado-riesgos/9100000001-banco-de-argentina-sintetizado/corridas/salida-appetite-wake.md"
+    ],
+    "modificados": [
+      "estado-riesgos/9100000001-banco-de-argentina-sintetizado/corridas.json",
+      "estado-riesgos/9100000001-banco-de-argentina-sintetizado/corridas/salida-appetite-scan.md"
+    ],
+    "borrados": []
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "n": 3,
+  "agente": "norma",
+  "comando": "profile-build",
+  "argumento": "",
+  "inicio": "2026-12-03T21:54:15",
+  "estado": "success",
+  "error": false,
+  "segundos": 43,
+  "turnos": 11,
+  "tokens": 564608,
+  "tokens_salida": 4871,
+  "costo_usd": 0.4671632,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-talento/00000000000272-banco-do-brasil-sul-sintetizado/corridas/2026-10-15-profile-build-1.md",
+      "estado-talento/00000000000272-banco-do-brasil-sul-sintetizado/corridas/salida-profile-build.md"
+    ],
+    "modificados": [
+      ".criterio/rastro-errores.log",
+      "estado-talento/00000000000272-banco-do-brasil-sul-sintetizado/corridas.json"
+    ],
+    "borrados": []
+  }
+}

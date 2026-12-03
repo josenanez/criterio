@@ -1,0 +1,29 @@
+{
+  "n": 4,
+  "agente": "severo",
+  "comando": "framework-check",
+  "argumento": "",
+  "inicio": "2026-12-03T22:17:56",
+  "estado": "success",
+  "error": false,
+  "segundos": 23,
+  "turnos": 7,
+  "tokens": 354286,
+  "tokens_salida": 3289,
+  "costo_usd": 0.1523031,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      ".criterio/rastro-errores.log",
+      "estado-riesgos/9100000001-banco-de-argentina-sintetizado/apetito/2026-10/reporte-framework-check.md",
+      "estado-riesgos/9100000001-banco-de-argentina-sintetizado/apetito/2026-10/resultados.json",
+      "estado-riesgos/9100000001-banco-de-argentina-sintetizado/corridas/2026-10-15-framework-check-1.md",
+      "estado-riesgos/9100000001-banco-de-argentina-sintetizado/corridas/salida-framework-check.md"
+    ],
+    "modificados": [
+      "estado-riesgos/9100000001-banco-de-argentina-sintetizado/corridas.json"
+    ],
+    "borrados": []
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "n": 12,
+  "agente": "casandra",
+  "comando": "events-wake",
+  "argumento": "",
+  "inicio": "2026-12-03T22:22:14",
+  "estado": "success",
+  "error": false,
+  "segundos": 37,
+  "turnos": 14,
+  "tokens": 703050,
+  "tokens_salida": 4262,
+  "costo_usd": 0.48907200000000006,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-riesgos/9100000001-banco-de-argentina-sintetizado/corridas/2026-10-15-events-scan-2.md",
+      "estado-riesgos/9100000001-banco-de-argentina-sintetizado/corridas/2026-10-15-events-wake-1.md",
+      "estado-riesgos/9100000001-banco-de-argentina-sintetizado/corridas/salida-events-wake.md"
+    ],
+    "modificados": [
+      "estado-riesgos/9100000001-banco-de-argentina-sintetizado/corridas.json",
+      "estado-riesgos/9100000001-banco-de-argentina-sintetizado/corridas/salida-events-scan.md"
+    ],
+    "borrados": []
+  }
+}

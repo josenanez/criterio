@@ -1,0 +1,28 @@
+{
+  "n": 2,
+  "agente": "alexis",
+  "comando": "security-scan",
+  "argumento": "",
+  "inicio": "2026-12-03T22:03:53",
+  "estado": "success",
+  "error": false,
+  "segundos": 44,
+  "turnos": 18,
+  "tokens": 718279,
+  "tokens_salida": 5496,
+  "costo_usd": 0.5498802,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-seguridad/9100000001-banco-de-argentina-sintetizado/corridas/2026-10-15-security-scan-1.md",
+      "estado-seguridad/9100000001-banco-de-argentina-sintetizado/corridas/salida-security-scan.md",
+      "estado-seguridad/9100000001-banco-de-argentina-sintetizado/indice.json",
+      "estado-seguridad/9100000001-banco-de-argentina-sintetizado/seguridad/2026-09/reporte-security-scan.md"
+    ],
+    "modificados": [
+      "estado-seguridad/9100000001-banco-de-argentina-sintetizado/corridas.json"
+    ],
+    "borrados": []
+  }
+}

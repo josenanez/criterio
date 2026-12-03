@@ -1,0 +1,30 @@
+{
+  "n": 12,
+  "agente": "guillermo",
+  "comando": "kev-check",
+  "argumento": "",
+  "inicio": "2026-12-03T22:09:42",
+  "estado": "success",
+  "error": false,
+  "segundos": 23,
+  "turnos": 10,
+  "tokens": 421209,
+  "tokens_salida": 2672,
+  "costo_usd": 0.1626838,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/corridas/vulnerabilidades/2026-12-03-kev-check-1.html",
+      ".criterio/corridas/vulnerabilidades/2026-12-03-kev-check-1.md",
+      ".criterio/en-curso/<sesion>.json",
+      "estado-seguridad/9100000001-banco-de-argentina-sintetizado/corridas/2026-10-15-kev-check-1.md",
+      "estado-seguridad/9100000001-banco-de-argentina-sintetizado/corridas/salida-kev-check.md",
+      "estado-seguridad/9100000001-banco-de-argentina-sintetizado/vulnerabilidades/2026-10/reporte-kev-check.md"
+    ],
+    "modificados": [
+      ".criterio/corridas/vulnerabilidades/corridas.json",
+      "estado-seguridad/9100000001-banco-de-argentina-sintetizado/corridas.json"
+    ],
+    "borrados": []
+  }
+}

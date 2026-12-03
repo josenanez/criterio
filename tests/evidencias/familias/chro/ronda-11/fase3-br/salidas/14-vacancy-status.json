@@ -1,0 +1,27 @@
+{
+  "n": 14,
+  "agente": "candido",
+  "comando": "vacancy-status",
+  "argumento": "",
+  "inicio": "2026-12-03T22:01:15",
+  "estado": "success",
+  "error": false,
+  "segundos": 21,
+  "turnos": 8,
+  "tokens": 404565,
+  "tokens_salida": 2769,
+  "costo_usd": 0.15268990000000002,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-talento/00000000000272-banco-do-brasil-sul-sintetizado/corridas/2026-10-15-vacancy-status-1.md",
+      "estado-talento/00000000000272-banco-do-brasil-sul-sintetizado/corridas/salida-vacancy-status.md",
+      "estado-talento/00000000000272-banco-do-brasil-sul-sintetizado/seleccion/2026-10/reporte-vacancy-status.md"
+    ],
+    "modificados": [
+      "estado-talento/00000000000272-banco-do-brasil-sul-sintetizado/corridas.json"
+    ],
+    "borrados": []
+  }
+}

@@ -364,6 +364,39 @@
   },
   {
    "incremento": 10,
+   "version": "1.7.0",
+   "estado": "liberada",
+   "industrias": [],
+   "paises": [
+    {
+     "codigo": "BR",
+     "nombre": {
+      "es": "Brasil",
+      "en": "Brazil"
+     }
+    }
+   ],
+   "es": {
+    "titulo": "Brasil: la sección 6 del requerimiento, como la entregó la organización",
+    "entra": [
+     "Las carpetas y tablas del requerimiento: la tabla de conservación, que fija el plazo cuando corre desde el registro del dato",
+     "La revisión vencida del registro de un conjunto en el catálogo y de una operación en el ROPA, con la periodicidad de la política",
+     "El linaje que nombra el conjunto de origen, y la cifra del informe por su código"
+    ],
+    "prueba": "El paquete de Brasil de la fase 3, publicado como material: 13 de 13 señales contra la clave del analista, ninguna de más"
+   },
+   "en": {
+    "titulo": "Brazil: section 6 of the requirement, as the organisation delivered it",
+    "entra": [
+     "The requirement's folders and tables: the retention table, which sets the term when it runs from the record's date",
+     "The overdue review of a dataset's catalog entry and of a ROPA operation, with the policy's period",
+     "Lineage that names the source dataset, and the report's figure by its code"
+    ],
+    "prueba": "Brazil's phase-3 package, published as material: 13 of 13 signals against the analyst's key, none extra"
+   }
+  },
+  {
+   "incremento": 11,
    "version": null,
    "estado": "siguiente",
    "industrias": [],

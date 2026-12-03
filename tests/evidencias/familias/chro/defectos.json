@@ -421,6 +421,32 @@
           "seleccion · candidates[*].claims[K2].text"
         ]
       ]
+    },
+    {
+      "id": "CHRO-14",
+      "ronda": 11,
+      "carpeta": "fase3-br",
+      "agentes": [
+        "candido"
+      ],
+      "origen": "instrucciones",
+      "commit": "3d01cebe",
+      "estado": "corregido",
+      "es": {
+        "que": "Cándido registró como evidencia del requisito R2 de CND-032 una experiencia de 2 años y 4 meses, cuando el perfil pide 3: cv-record no decía que la evidencia tiene que cumplir el requisito. No cambió ninguna señal, porque el perfil no marca R2 como obligatorio.",
+        "correccion": "cv-record dice que un requisito no tiene evidencia cuando la hoja de vida dice menos de lo que el perfil pide. Se verifica en la siguiente ronda de Brasil."
+      },
+      "en": {
+        "que": "Cándido recorded as evidence of CND-032's requirement R2 two years and four months of experience, when the profile asks for three: cv-record did not say evidence must meet the requirement. No signal changed, since the profile does not mark R2 as mandatory.",
+        "correccion": "cv-record says a requirement has no evidence when the CV states less than the profile asks. It is verified in the next Brazilian round."
+      },
+      "fallas": [
+        [
+          11,
+          "fase3-br",
+          "seleccion · candidates[CND-032].evidence[R2]"
+        ]
+      ]
     }
   ]
 }

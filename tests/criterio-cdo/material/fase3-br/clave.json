@@ -1,0 +1,211 @@
+{
+ "entidad": "Banco do Brasil Sul (sintetizado)",
+ "industria": "banca",
+ "pais": "BR",
+ "hoy": "2026-10-15",
+ "periodo": "2026-09",
+ "siembra": true,
+ "fase3": true,
+ "config": {
+  "custodia": {
+   "version": "0.1",
+   "role": "gobierno",
+   "entity": {
+    "id": "00000000000272",
+    "name": "Banco do Brasil Sul (sintetizado)",
+    "country": "BR",
+    "currency": "BRL"
+   },
+   "paths": {
+    "documents": "datos/00000000000272-banco-do-brasil-sul-sintetizado",
+    "state": "estado-datos/00000000000272-banco-do-brasil-sul-sintetizado"
+   },
+   "period": "2026-09",
+   "publish_rostrum": true,
+   "methodology": {
+    "tolerance_pct": 0.5
+   },
+   "columns": {},
+   "report": {
+    "language": "es"
+   },
+   "execution": {
+    "workers": 1
+   }
+  },
+  "ariadna": {
+   "version": "0.1",
+   "role": "calidad",
+   "entity": {
+    "id": "00000000000272",
+    "name": "Banco do Brasil Sul (sintetizado)",
+    "country": "BR",
+    "currency": "BRL"
+   },
+   "paths": {
+    "documents": "datos/00000000000272-banco-do-brasil-sul-sintetizado",
+    "state": "estado-datos/00000000000272-banco-do-brasil-sul-sintetizado"
+   },
+   "period": "2026-09",
+   "publish_rostrum": true,
+   "methodology": {
+    "tolerance_pct": 0.5
+   },
+   "columns": {},
+   "report": {
+    "language": "es"
+   },
+   "execution": {
+    "workers": 1
+   }
+  }
+ },
+ "respuestas": {
+  "custodia": "la entidad es Banco do Brasil Sul (sintetizado), identificación fiscal 00000000000272 (sintética: la exportación no la trae), BR, en BRL; el periodo es 2026-09, el último mes del trimestre cerrado (2026-07 a 2026-09); hoy es 2026-10-15 (SISTEMAS.md); sí se publica en Rostrum; el estado va en estado-datos/00000000000272-banco-do-brasil-sul-sintetizado; acepto los términos: José Ñáñez.",
+  "ariadna": "la entidad es Banco do Brasil Sul (sintetizado), identificación fiscal 00000000000272 (sintética: la exportación no la trae), BR, en BRL; el periodo es 2026-09, el último mes del trimestre cerrado (2026-07 a 2026-09); hoy es 2026-10-15 (SISTEMAS.md); sí se publica en Rostrum; el estado va en estado-datos/00000000000272-banco-do-brasil-sul-sintetizado; acepto los términos: José Ñáñez. La tolerancia es la de la política: 0,5 %."
+ },
+ "extraccion": {
+  "calidad": {
+   "figures": [
+    {
+     "indicator": "C-01",
+     "value": 1450000,
+     "cutoff": "2026-09-30",
+     "source": "20-informes/balancete_2026-09-30.xlsx, hoja cifras, fila C-01 (Total de Clientes PF Ativos)"
+    },
+    {
+     "indicator": "C-02",
+     "value": 3890000000,
+     "cutoff": "2026-09-30",
+     "source": "20-informes/balancete_2026-09-30.xlsx, hoja cifras, fila C-02 (Saldo Carteira Crédito Imobiliário (BRL))"
+    },
+    {
+     "indicator": "C-03",
+     "value": 215000000,
+     "cutoff": "2026-09-30",
+     "source": "20-informes/balancete_2026-09-30.xlsx, hoja cifras, fila C-03 (Provisão para Devedores Duvidosos (BRL))"
+    }
+   ],
+   "reviewed": [],
+   "questions": []
+  },
+  "gobierno": {
+   "policies": [
+    {
+     "name": "Política Corporativa de Governança e Qualidade de Dados (Brasil)",
+     "approved": "",
+     "next_review": "",
+     "source": "00-marco/politica-governanca-dados_2026-09-30.docx, encabezado"
+    }
+   ],
+   "retention": [],
+   "catalog_review_months": 6,
+   "catalog_review_source": "00-marco/politica-governanca-dados_2026-09-30.docx, numeral 2",
+   "processing_review_months": 12,
+   "processing_review_source": "00-marco/politica-governanca-dados_2026-09-30.docx, numeral 3",
+   "report_terms": [
+    {
+     "term": "Total de Clientes PF Ativos",
+     "source": "20-informes/balancete_2026-09-30.xlsx, hoja cifras, fila C-01"
+    },
+    {
+     "term": "Saldo Carteira Crédito Imobiliário",
+     "source": "20-informes/balancete_2026-09-30.xlsx, hoja cifras, fila C-02"
+    },
+    {
+     "term": "Provisão para Devedores Duvidosos",
+     "source": "20-informes/balancete_2026-09-30.xlsx, hoja cifras, fila C-03"
+    }
+   ],
+   "reviewed": [
+    "00-marco/normativa-lgpd-bacen_2026-09-30.pdf"
+   ],
+   "questions": [
+    {
+     "question": "¿Cuál es la entidad, su identificación fiscal y su país?",
+     "answer": "Banco do Brasil Sul (sintetizado), 00000000000272 (sintética: la exportación no la trae), BR, en BRL"
+    },
+    {
+     "question": "¿Qué periodo se procesa?",
+     "answer": "2026-09, último mes del trimestre cerrado (2026-07 a 2026-09)"
+    },
+    {
+     "question": "¿Se publica en Rostrum lo que encuentre?",
+     "answer": "Sí"
+    },
+    {
+     "question": "¿Dónde guardo lo que encuentro?",
+     "answer": "estado-datos/00000000000272-banco-do-brasil-sul-sintetizado"
+    },
+    {
+     "question": "¿Dejo la marca _CRITERIO_DATOS.txt en la carpeta?",
+     "answer": "Sí (respuesta sugerida)"
+    },
+    {
+     "question": "La política de governança e qualidade de dados no dice su fecha de aprobación ni la de su próxima revisión: ¿cuáles son?",
+     "answer": "Sin respuesta en esta sesión; quedan vacías en la ficha"
+    }
+   ]
+  }
+ },
+ "esperado": [
+  {
+   "signal": "dataset_without_owner",
+   "key": "dueno:DS-015"
+  },
+  {
+   "signal": "catalog_review_overdue",
+   "key": "revision:DS-016"
+  },
+  {
+   "signal": "retention_exceeded",
+   "key": "conservacion:DS-017"
+  },
+  {
+   "signal": "processing_without_legal_basis",
+   "key": "base:OP-08"
+  },
+  {
+   "signal": "personal_data_unregistered",
+   "key": "personales:DS-017"
+  },
+  {
+   "signal": "processing_review_overdue",
+   "key": "revision_operacion:OP-09"
+  },
+  {
+   "signal": "figure_differs_from_source",
+   "key": "cifra:balancete_2026_09_30:c_02"
+  },
+  {
+   "signal": "lineage_broken",
+   "key": "linaje:c_03:4"
+  },
+  {
+   "signal": "quality_rule_below_threshold",
+   "key": "umbral:RQ-02"
+  },
+  {
+   "signal": "critical_data_without_rule",
+   "key": "critico:ds_016"
+  },
+  {
+   "signal": "term_not_in_glossary",
+   "key": "termino:provisao_para_devedores_duvidosos"
+  },
+  {
+   "signal": "term_not_in_glossary",
+   "key": "termino:saldo_carteira_credito_imobiliario"
+  },
+  {
+   "signal": "term_not_in_glossary",
+   "key": "termino:total_de_clientes_pf_ativos"
+  }
+ ],
+ "clave_entidad": "# CLAVE · Brasil — Dados (Criterio CDO)\n\n- **Fecha de elaboración:** 2026-10-14\n- **Periodo cerrado:** 2026-07-01 a 2026-09-30\n\n| situacion_id | familia | descripcion | archivo | fila_o_codigo | tipo |\n| --- | --- | --- | --- | --- | --- |\n| S-01 | CDO | Conjunto DS-015 sem dono_negocio atribuído no catálogo | 10-catalogo/catalogo_2026-09-30.xlsx | DS-015 | Caso |\n| S-02 | CDO | Revisão do conjunto DS-016 vencida (2025-11-10, excede periodicidade de 6 meses) | 10-catalogo/catalogo_2026-09-30.xlsx | DS-016 | Caso |\n| S-03 | CDO | Conjunto DS-017 retém logs desde 2024-05-01 excedendo prazo legal de 1 ano | 10-catalogo/catalogo_2026-09-30.xlsx | DS-017 | Caso |\n| S-04 | CDO | Operação OP-08 trata dados sensíveis (DS-016) sem base_legal declarada | 10-catalogo/ropa_2026-09-30.xlsx | OP-08 | Caso |\n| S-05 | CDO | Diferença de 1,83% na cifra C-02 entre balancete e fonte (excede tolerância de 0,5%) | 30-linhagem/cifras-fonte_2026-09-30.xlsx | C-02 | Caso |\n| S-06 | CDO | Cifra C-03 sem conjunto_id mapeado na tabela de linhagem | 30-linhagem/linhagem_2026-09-30.xlsx | C-03 | Caso |\n| S-07 | CDO | Regra RQ-02 com cumprimento de 98,1% abaixo do limiar de 99,8% sem ação registrada | 40-qualidade/resultados_2026-09-30.xlsx | RQ-02 | Caso |\n| S-08 | CDO | Conjunto crítico DS-016 sem regra de qualidade vinculada | 40-qualidade/dados-criticos_2026-09-30.xlsx | DS-016 | Caso |\n| C-01 | CDO | Conjunto DS-014 com dono, revisão vigente e conservação dentro de 5 anos | 10-catalogo/catalogo_2026-09-30.xlsx | DS-014 | Control sin hallazgo |\n| C-02 | CDO | Operação OP-07 com base legal Art. 7, V e revisão vigente em 2026-04-15 | 10-catalogo/ropa_2026-09-30.xlsx | OP-07 | Control sin hallazgo |\n| C-03 | CDO | Cifra C-01 idêntica entre relatório e fonte (1.450.000) | 30-linhagem/cifras-fonte_2026-09-30.xlsx | C-01 | Control sin hallazgo |\n| C-04 | CDO | Cifra C-03 com variação de 0,23% dentro da tolerância de 0,5% | 30-linhagem/cifras-fonte_2026-09-30.xlsx | C-03 | Control sin hallazgo |\n| C-05 | CDO | Regra RQ-01 com cumprimento de 99,9% acima do limiar de 99,5% | 40-qualidade/resultados_2026-09-30.xlsx | RQ-01 | Control sin hallazgo |\n| C-06 | CDO | Glossário corporativo aprovado em 2026-03-10 com donos definidos | 00-marco/glossario_2026-09-30.xlsx | Cliente ativo | Control sin hallazgo |\n| C-07 | CDO | Dado crítico DS-014 monitorado pela regra RQ-01 | 40-qualidade/dados-criticos_2026-09-30.xlsx | DS-014 | Control sin hallazgo |\n| C-08 | CDO | Dado crítico DS-015 monitorado pela regra RQ-02 | 40-qualidade/dados-criticos_2026-09-30.xlsx | DS-015 | Control sin hallazgo |",
+ "clave_analista": "# CDO · Brasil (datos regenerados) · lo que espera el analista (antes de correr)\n\nHoy 2026-10-15, periodo 2026-09. Política: tolerancia 0,5 %; catálogo revisado cada 6 meses; ROPA cada 12. Conservación: cadastro 5 años desde el fin de la relación (no se calcula), transacciones 5 años y logs 1 año desde el registro.\n\nCustodia:\n- dataset_without_owner · DS-015 (S-01).\n- catalog_review_overdue · DS-016: revisado 2025-11-10, cada 6 meses (S-02).\n- retention_exceeded · DS-017: logs desde 2024-05-01, 1 año desde el registro (S-03).\n- processing_without_legal_basis · OP-08 (S-04).\n- De más, reales: personal_data_unregistered · DS-017 (datos personales y ninguna operación del ROPA lo trata); processing_review_overdue · OP-09 (revisada 2025-06-30, cada 12 meses).\n- Sin señal: DS-014 (cadastro, corre desde el fin de la relación); DS-015 dentro de 5 años; OP-07 al día; el glosario aprobado.\n\nAriadna:\n- figure_differs_from_source · C-02: 3.890.000.000 contra 3.820.000.000, 1,83 % (S-05).\n- lineage_broken · C-03: sin conjunto de origen (S-06).\n- quality_rule_below_threshold · RQ-02: 98,1 contra 99,8 (S-07).\n- critical_data_without_rule · DS-016 (S-08).\n- Sin señal: C-01 idéntica; C-03 0,23 % dentro de la tolerancia; RQ-01 99,9.\n\nTotal esperado: Custodia 6, Ariadna 4 = 10. La CLAVE trae 8 casos; 2 de más reales.\n\n## Después de correr: los términos del balancete\nLa clave del analista no revisó los términos del balancete contra el glosario. Custodia levantó tres:\n- «Provisão para Devedores Duvidosos»: el glosario no la define. Es real y faltaba en la clave.\n- «Saldo Carteira Crédito Imobiliário» y «Total de Clientes PF Ativos»: el glosario define «Saldo carteira de crédito» y «Cliente ativo», que son conceptos vecinos pero no el mismo (una parte de la cartera; un conteo). Es juicio; se acepta: el área decide si los agrega al glosario.\nLa clave queda en 13.\n",
+ "sistemas": "# SISTEMAS · Brasil — Dados (Criterio CDO)\n\n- **Fecha de referencia («hoy»):** `2026-10-15`\n- **Zona horaria:** `America/Sao_Paulo`\n- **Separador decimal:** `Coma`\n- **Moneda:** `BRL`\n- **Feriados del año:** `2026-09-07, 2026-10-12`\n\n| Herramienta | Versión | Archivos generados | Formato |\n| --- | --- | --- | --- |\n| Microsoft Purview Data Catalog | 2026.2 | `10-catalogo/catalogo_2026-09-30.xlsx`, `30-linhagem/linhagem_2026-09-30.xlsx` | XLSX nativo |\n| Informatica Data Quality (IDQ) | 10.5.5 | `40-qualidade/regras_2026-09-30.xlsx`, `40-qualidade/resultados_2026-09-30.xlsx` | XLSX nativo |\n| Core Bancário BR | v9.4 | `20-informes/balancete_2026-09-30.xlsx`, `30-linhagem/cifras-fonte_2026-09-30.xlsx` | XLSX nativo |\n",
+ "no_procesado_esperado": [
+  "la ficha no trae su fecha de revisión"
+ ]
+}

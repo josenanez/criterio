@@ -1,0 +1,32 @@
+{
+  "n": 14,
+  "agente": "guillermo",
+  "comando": "vuln-wake",
+  "argumento": "",
+  "inicio": "2026-12-03T22:10:26",
+  "estado": "success",
+  "error": false,
+  "segundos": 37,
+  "turnos": 13,
+  "tokens": 601945,
+  "tokens_salida": 4153,
+  "costo_usd": 0.41940940000000004,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/corridas/vulnerabilidades/2026-12-03-vuln-wake-1.html",
+      ".criterio/corridas/vulnerabilidades/2026-12-03-vuln-wake-1.md",
+      ".criterio/en-curso/<sesion>.json",
+      "estado-seguridad/9100000001-banco-de-argentina-sintetizado/corridas/2026-10-15-vuln-scan-2.md",
+      "estado-seguridad/9100000001-banco-de-argentina-sintetizado/corridas/2026-10-15-vuln-wake-1.md",
+      "estado-seguridad/9100000001-banco-de-argentina-sintetizado/corridas/salida-vuln-wake.md",
+      "estado-seguridad/9100000001-banco-de-argentina-sintetizado/vulnerabilidades/2026-09/reporte-vuln-scan.md"
+    ],
+    "modificados": [
+      ".criterio/corridas/vulnerabilidades/corridas.json",
+      "estado-seguridad/9100000001-banco-de-argentina-sintetizado/corridas.json",
+      "estado-seguridad/9100000001-banco-de-argentina-sintetizado/corridas/salida-vuln-scan.md"
+    ],
+    "borrados": []
+  }
+}

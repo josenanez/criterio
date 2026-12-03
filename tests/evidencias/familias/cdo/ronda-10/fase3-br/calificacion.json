@@ -1,0 +1,19 @@
+{
+  "entidad": "cdo-br-2",
+  "agentes": [
+    "ariadna",
+    "custodia"
+  ],
+  "tokens": 6910646,
+  "senales": {
+    "esperadas": 13,
+    "acertadas": 13,
+    "de_mas": [],
+    "faltantes": []
+  },
+  "extraccion": {
+    "campos": 0,
+    "bien": 0,
+    "mal": []
+  }
+}

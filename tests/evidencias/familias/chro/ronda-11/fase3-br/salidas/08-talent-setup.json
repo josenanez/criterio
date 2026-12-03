@@ -1,0 +1,43 @@
+{
+  "n": 8,
+  "agente": "candido",
+  "comando": "talent-setup",
+  "argumento": "talento/00000000000272-banco-do-brasil-sul-sintetizado",
+  "inicio": "2026-12-03T21:56:46",
+  "estado": "success",
+  "error": false,
+  "segundos": 129,
+  "turnos": 31,
+  "tokens": 1461721,
+  "tokens_salida": 16535,
+  "costo_usd": 1.0646445999999998,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      ".criterio/seleccion/00000000000272/config.json",
+      ".criterio/terminos/aceptacion-criterio-talent-1.6.0-2026-10-15.md",
+      ".criterio/terminos/aceptacion-criterio-talent-1.6.0-2026-10-15.pdf",
+      ".criterio/terminos/aceptacion-criterio-talent-1.6.0-2026-10-15.sha256",
+      "estado-talento/00000000000272-banco-do-brasil-sul-sintetizado/cache/00-marco/CBO2002_Ocupacoes_Oficial.csv.md",
+      "estado-talento/00000000000272-banco-do-brasil-sul-sintetizado/cache/00-marco/politica-selecao_2026-09-30.docx.md",
+      "estado-talento/00000000000272-banco-do-brasil-sul-sintetizado/cache/20-vagas/vagas_2026-09-30.xlsx.md",
+      "estado-talento/00000000000272-banco-do-brasil-sul-sintetizado/cache/30-candidatos/VG-12/CND-031.pdf.md",
+      "estado-talento/00000000000272-banco-do-brasil-sul-sintetizado/cache/30-candidatos/VG-12/CND-032.pdf.md",
+      "estado-talento/00000000000272-banco-do-brasil-sul-sintetizado/cache/30-candidatos/VG-15/CND-041.pdf.md",
+      "estado-talento/00000000000272-banco-do-brasil-sul-sintetizado/cache/30-candidatos/ats_2026-09-30.xlsx.md",
+      "estado-talento/00000000000272-banco-do-brasil-sul-sintetizado/cache/30-candidatos/autorizacoes_2026-09-30.xlsx.md",
+      "estado-talento/00000000000272-banco-do-brasil-sul-sintetizado/corridas/2026-10-15-talent-setup-1.md",
+      "estado-talento/00000000000272-banco-do-brasil-sul-sintetizado/corridas/salida-talent-setup.md",
+      "estado-talento/00000000000272-banco-do-brasil-sul-sintetizado/seleccion/2026-09/ficha.json",
+      "estado-talento/00000000000272-banco-do-brasil-sul-sintetizado/seleccion/2026-09/reporte-vacancy-status.md",
+      "estado-talento/00000000000272-banco-do-brasil-sul-sintetizado/seleccion/2026-09/resultados.json"
+    ],
+    "modificados": [
+      ".criterio/terminos/aceptaciones.json",
+      "estado-talento/00000000000272-banco-do-brasil-sul-sintetizado/cache/manifest.json",
+      "estado-talento/00000000000272-banco-do-brasil-sul-sintetizado/corridas.json"
+    ],
+    "borrados": []
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "n": 6,
+  "agente": "alexis",
+  "comando": "third-parties",
+  "argumento": "",
+  "inicio": "2026-12-03T22:05:39",
+  "estado": "success",
+  "error": false,
+  "segundos": 18,
+  "turnos": 7,
+  "tokens": 352226,
+  "tokens_salida": 1885,
+  "costo_usd": 0.1345822,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/corridas/seguridad/2026-12-03-third-parties-1.html",
+      ".criterio/corridas/seguridad/2026-12-03-third-parties-1.md",
+      ".criterio/en-curso/<sesion>.json",
+      "estado-seguridad/9100000001-banco-de-argentina-sintetizado/corridas/2026-10-15-third-parties-1.md",
+      "estado-seguridad/9100000001-banco-de-argentina-sintetizado/corridas/salida-third-parties.md",
+      "estado-seguridad/9100000001-banco-de-argentina-sintetizado/seguridad/2026-10/reporte-third-parties.md"
+    ],
+    "modificados": [
+      ".criterio/corridas/seguridad/corridas.json",
+      "estado-seguridad/9100000001-banco-de-argentina-sintetizado/corridas.json"
+    ],
+    "borrados": []
+  }
+}

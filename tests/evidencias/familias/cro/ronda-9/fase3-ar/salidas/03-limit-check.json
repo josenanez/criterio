@@ -1,0 +1,26 @@
+{
+  "n": 3,
+  "agente": "severo",
+  "comando": "limit-check",
+  "argumento": "",
+  "inicio": "2026-12-03T22:17:28",
+  "estado": "success",
+  "error": false,
+  "segundos": 28,
+  "turnos": 9,
+  "tokens": 464066,
+  "tokens_salida": 3300,
+  "costo_usd": 0.1712561,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-riesgos/9100000001-banco-de-argentina-sintetizado/corridas/2026-10-15-limit-check-1.md",
+      "estado-riesgos/9100000001-banco-de-argentina-sintetizado/corridas/salida-limit-check.md"
+    ],
+    "modificados": [
+      "estado-riesgos/9100000001-banco-de-argentina-sintetizado/corridas.json"
+    ],
+    "borrados": []
+  }
+}

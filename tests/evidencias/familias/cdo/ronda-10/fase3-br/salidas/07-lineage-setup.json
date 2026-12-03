@@ -1,0 +1,35 @@
+{
+  "n": 7,
+  "agente": "ariadna",
+  "comando": "lineage-setup",
+  "argumento": "datos/00000000000272-banco-do-brasil-sul-sintetizado",
+  "inicio": "2026-12-03T21:48:45",
+  "estado": "success",
+  "error": false,
+  "segundos": 60,
+  "turnos": 18,
+  "tokens": 686660,
+  "tokens_salida": 7659,
+  "costo_usd": 0.5928032,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/calidad/00000000000272/config.json",
+      ".criterio/en-curso/<sesion>.json",
+      ".criterio/terminos/aceptacion-criterio-data-quality-1.6.0-2026-10-15.md",
+      ".criterio/terminos/aceptacion-criterio-data-quality-1.6.0-2026-10-15.pdf",
+      ".criterio/terminos/aceptacion-criterio-data-quality-1.6.0-2026-10-15.sha256",
+      "estado-datos/00000000000272-banco-do-brasil-sul-sintetizado/calidad/2026-09/ficha.json",
+      "estado-datos/00000000000272-banco-do-brasil-sul-sintetizado/calidad/2026-09/reporte-figure-check.md",
+      "estado-datos/00000000000272-banco-do-brasil-sul-sintetizado/calidad/2026-09/resultados.json",
+      "estado-datos/00000000000272-banco-do-brasil-sul-sintetizado/corridas/2026-10-15-lineage-setup-1.md",
+      "estado-datos/00000000000272-banco-do-brasil-sul-sintetizado/corridas/salida-lineage-setup.md"
+    ],
+    "modificados": [
+      ".criterio/rastro-errores.log",
+      ".criterio/terminos/aceptaciones.json",
+      "estado-datos/00000000000272-banco-do-brasil-sul-sintetizado/corridas.json"
+    ],
+    "borrados": []
+  }
+}

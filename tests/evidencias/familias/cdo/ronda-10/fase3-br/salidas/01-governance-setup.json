@@ -1,0 +1,41 @@
+{
+  "n": 1,
+  "agente": "custodia",
+  "comando": "governance-setup",
+  "argumento": "datos/00000000000272-banco-do-brasil-sul-sintetizado",
+  "inicio": "2026-12-03T21:44:51",
+  "estado": "success",
+  "error": false,
+  "segundos": 78,
+  "turnos": 22,
+  "tokens": 1093838,
+  "tokens_salida": 9117,
+  "costo_usd": 0.7392746000000002,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      ".criterio/gobierno/00000000000272/config.json",
+      ".criterio/rastro-errores.log",
+      ".criterio/terminos/aceptacion-criterio-data-governance-1.6.0-2026-10-15.md",
+      ".criterio/terminos/aceptacion-criterio-data-governance-1.6.0-2026-10-15.pdf",
+      ".criterio/terminos/aceptacion-criterio-data-governance-1.6.0-2026-10-15.sha256",
+      ".criterio/terminos/aceptaciones.json",
+      "datos/00000000000272-banco-do-brasil-sul-sintetizado/_CRITERIO_DATOS.txt",
+      "estado-datos/00000000000272-banco-do-brasil-sul-sintetizado/cache/00-marco/conservacao_2026-09-30.xlsx.md",
+      "estado-datos/00000000000272-banco-do-brasil-sul-sintetizado/cache/00-marco/glossario_2026-09-30.xlsx.md",
+      "estado-datos/00000000000272-banco-do-brasil-sul-sintetizado/cache/00-marco/normativa-lgpd-bacen_2026-09-30.pdf.md",
+      "estado-datos/00000000000272-banco-do-brasil-sul-sintetizado/cache/00-marco/politica-governanca-dados_2026-09-30.docx.md",
+      "estado-datos/00000000000272-banco-do-brasil-sul-sintetizado/cache/20-informes/balancete_2026-09-30.xlsx.md",
+      "estado-datos/00000000000272-banco-do-brasil-sul-sintetizado/cache/manifest.json",
+      "estado-datos/00000000000272-banco-do-brasil-sul-sintetizado/corridas.json",
+      "estado-datos/00000000000272-banco-do-brasil-sul-sintetizado/corridas/2026-10-15-governance-setup-1.md",
+      "estado-datos/00000000000272-banco-do-brasil-sul-sintetizado/corridas/salida-governance-setup.md",
+      "estado-datos/00000000000272-banco-do-brasil-sul-sintetizado/gobierno/2026-09/ficha.json",
+      "estado-datos/00000000000272-banco-do-brasil-sul-sintetizado/gobierno/2026-09/reporte-catalog-check.md",
+      "estado-datos/00000000000272-banco-do-brasil-sul-sintetizado/gobierno/2026-09/resultados.json"
+    ],
+    "modificados": [],
+    "borrados": []
+  }
+}

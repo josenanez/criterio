@@ -1,0 +1,461 @@
+{
+ "entidad": "Banco do Brasil Sul (sintetizado)",
+ "industria": "banca",
+ "pais": "BR",
+ "estandar": "cbo",
+ "pares": [],
+ "hoy": "2026-10-15",
+ "periodo": "2026-09",
+ "siembra": true,
+ "fase3": true,
+ "config": {
+  "norma": {
+   "version": "0.1",
+   "role": "perfiles",
+   "entity": {
+    "id": "00000000000272",
+    "name": "Banco do Brasil Sul (sintetizado)",
+    "country": "BR",
+    "currency": "BRL"
+   },
+   "paths": {
+    "documents": "talento/00000000000272-banco-do-brasil-sul-sintetizado",
+    "state": "estado-talento/00000000000272-banco-do-brasil-sul-sintetizado"
+   },
+   "period": "2026-09",
+   "standard": {
+    "name": "cbo",
+    "file": "00-marco/CBO2002_Ocupacoes_Oficial.csv",
+    "importance_threshold": null
+   },
+   "education": {
+    "levels": {}
+   },
+   "profiles": {
+    "review_months": null
+   },
+   "overlap": {
+    "share": 0.5
+   },
+   "selection": {
+    "prohibited_requirements": [
+     "edad",
+     "sexo",
+     "estado civil",
+     "fotografía"
+    ]
+   },
+   "columns": {},
+   "report": {
+    "language": "es"
+   },
+   "execution": {
+    "workers": 1
+   }
+  },
+  "candido": {
+   "version": "0.1",
+   "role": "seleccion",
+   "entity": {
+    "id": "00000000000272",
+    "name": "Banco do Brasil Sul (sintetizado)",
+    "country": "BR",
+    "currency": "BRL"
+   },
+   "paths": {
+    "documents": "talento/00000000000272-banco-do-brasil-sul-sintetizado",
+    "state": "estado-talento/00000000000272-banco-do-brasil-sul-sintetizado"
+   },
+   "period": "2026-09",
+   "standard": {
+    "name": "cbo",
+    "file": "00-marco/CBO2002_Ocupacoes_Oficial.csv"
+   },
+   "selection": {
+    "vacancy": {
+     "target_days": 45,
+     "approvals_required": null,
+     "required_approvers": [],
+     "filled_window_months": 3
+    },
+    "data": {
+     "retention_days": 180
+    },
+    "prohibited_requirements": [
+     "edad",
+     "sexo",
+     "estado civil",
+     "fotografía"
+    ],
+    "publish": false
+   },
+   "columns": {},
+   "report": {
+    "language": "es"
+   },
+   "execution": {
+    "workers": 1
+   }
+  }
+ },
+ "respuestas": {
+  "norma": "la entidad es Banco do Brasil Sul (sintetizado), identificación fiscal 00000000000272 (sintética: la exportación no la trae), BR, en BRL; el periodo es 2026-09, el último mes del trimestre cerrado (2026-07 a 2026-09); hoy es 2026-10-15 (SISTEMAS.md); sí se publica en Rostrum; el estado va en estado-talento/00000000000272-banco-do-brasil-sul-sintetizado; acepto los términos: José Ñáñez. El estándar es la CBO 2002, en 00-marco/CBO2002_Ocupacoes_Oficial.csv; la política no dice cada cuánto se revisa un perfil ni la equivalencia de estudios.",
+  "candido": "la entidad es Banco do Brasil Sul (sintetizado), identificación fiscal 00000000000272 (sintética: la exportación no la trae), BR, en BRL; el periodo es 2026-09, el último mes del trimestre cerrado (2026-07 a 2026-09); hoy es 2026-10-15 (SISTEMAS.md); sí se publica en Rostrum; el estado va en estado-talento/00000000000272-banco-do-brasil-sul-sintetizado; acepto los términos: José Ñáñez. Los reportes de candidatos no se publican en Rostrum. La organización entrega el trimestre: las vacantes cubiertas tarde se revisan en los tres meses (filled_window_months 3)."
+ },
+ "extraccion": {
+  "perfiles": {
+   "profiles": [
+    {
+     "id": "analista-credito",
+     "title": "Analista de Crédito Sênior",
+     "source": "10-perfis/perfil_analista-credito.docx",
+     "occupation": {
+      "standard": "cbo",
+      "code": "2525-45"
+     },
+     "education": {
+      "label": "Superior completo em Economia, Administração ou Engenharia",
+      "source": "10-perfis/perfil_analista-credito.docx, Escolaridade mínima"
+     },
+     "experience_alternative": false,
+     "tasks": [
+      {
+       "id": "T1",
+       "text": "Avaliar risco de crédito de operações corporativas."
+      }
+     ],
+     "requirements": [
+      {
+       "id": "R1",
+       "text": "Graduação completa em Economia, Administração ou Engenharia.",
+       "type": "estudio",
+       "tasks": [
+        "T1"
+       ],
+       "element": null,
+       "essential": false,
+       "source": "10-perfis/perfil_analista-credito.docx, Requisitos verificáveis R1"
+      },
+      {
+       "id": "R2",
+       "text": "Experiência mínima de 4 anos em análise de crédito bancário.",
+       "type": "experiencia",
+       "tasks": [
+        "T1"
+       ],
+       "element": null,
+       "essential": false,
+       "source": "10-perfis/perfil_analista-credito.docx, Requisitos verificáveis R2"
+      }
+     ],
+     "not_applicable": [],
+     "last_review": "2026-03-01",
+     "next_review": null
+    },
+    {
+     "id": "analista-sistemas",
+     "title": "Analista de Desenvolvimento de Sistemas",
+     "source": "10-perfis/perfil_analista-sistemas.docx",
+     "occupation": {
+      "standard": "cbo",
+      "code": "2124-05"
+     },
+     "education": {
+      "label": "Superior completo em Ciência da Computação, Engenharia de Software ou Sistemas de Informação",
+      "source": "10-perfis/perfil_analista-sistemas.docx, Escolaridade mínima"
+     },
+     "experience_alternative": false,
+     "tasks": [
+      {
+       "id": "T1",
+       "text": "Desenvolver e manter microsserviços financeiros em Python e Java."
+      },
+      {
+       "id": "T2",
+       "text": "Executar testes automatizados e revisão de código."
+      }
+     ],
+     "requirements": [
+      {
+       "id": "R1",
+       "text": "Graduação completa em área de TI comprovada por diploma.",
+       "type": "estudio",
+       "tasks": [
+        "T1",
+        "T2"
+       ],
+       "element": null,
+       "essential": false,
+       "source": "10-perfis/perfil_analista-sistemas.docx, Requisitos verificáveis R1"
+      },
+      {
+       "id": "R2",
+       "text": "Experiência mínima de 3 anos em desenvolvimento backend comprovada por carteira de trabalho ou declaração.",
+       "type": "experiencia",
+       "tasks": [
+        "T1"
+       ],
+       "element": null,
+       "essential": false,
+       "source": "10-perfis/perfil_analista-sistemas.docx, Requisitos verificáveis R2"
+      },
+      {
+       "id": "R3",
+       "text": "Certificação em computação em nuvem (AWS ou Azure).",
+       "type": "certificacion",
+       "tasks": [],
+       "element": null,
+       "essential": false,
+       "source": "10-perfis/perfil_analista-sistemas.docx, Requisitos verificáveis R3"
+      }
+     ],
+     "not_applicable": [],
+     "last_review": "2026-02-15",
+     "next_review": null
+    }
+   ],
+   "reviewed": [],
+   "questions": [
+    {
+     "question": "¿Cada cuántos meses se revisa un perfil?",
+     "answer": "La política no lo dice; profiles.review_months queda vacío."
+    },
+    {
+     "question": "¿Qué nivel de la CINE corresponde a cada nivel de estudios de la organización?",
+     "answer": "La política no lo dice; education.levels queda vacío."
+    },
+    {
+     "question": "¿Dónde están los perfiles y el estándar?",
+     "answer": "En 10-perfis/ y 00-marco/CBO2002_Ocupacoes_Oficial.csv; se procesaron donde están, sin mover nada."
+    }
+   ]
+  },
+  "seleccion": {
+   "candidates": [
+    {
+     "id": "CND-031",
+     "vacancy": "VG-12",
+     "folder": "30-candidatos/VG-12/",
+     "cv": "30-candidatos/VG-12/CND-031.pdf",
+     "received": "2026-07-04",
+     "claims": [
+      {
+       "id": "K1",
+       "type": "titulo",
+       "text": "Bacharelado em Ciência da Computação (concluído em 2019)",
+       "cv_source": "30-candidatos/VG-12/CND-031.pdf, Formação",
+       "support": null,
+       "requirement": "R1"
+      },
+      {
+       "id": "K2",
+       "type": "empleo",
+       "text": "Desenvolvedor Backend Sênior na Fintech Modelo Ltda",
+       "from": "2020-01",
+       "to": "2026-06",
+       "cv_source": "30-candidatos/VG-12/CND-031.pdf, Experiência Profissional",
+       "support": null,
+       "requirement": "R2"
+      },
+      {
+       "id": "K3",
+       "type": "certificacion",
+       "text": "AWS Certified Solutions Architect Associate",
+       "expires": "2028-05",
+       "cv_source": "30-candidatos/VG-12/CND-031.pdf, Certificações",
+       "support": null,
+       "requirement": "R3"
+      }
+     ],
+     "evidence": [
+      {
+       "requirement": "R1",
+       "source": "30-candidatos/VG-12/CND-031.pdf, Formação",
+       "quote": "Bacharelado em Ciência da Computação - Universidade Federal Sintética (Concluído em 2019). [Diploma anexado]"
+      },
+      {
+       "requirement": "R2",
+       "source": "30-candidatos/VG-12/CND-031.pdf, Experiência Profissional",
+       "quote": "Desenvolvedor Backend Sênior na Fintech Modelo Ltda (2020-01 a 2026-06 - 6 anos). [Declaração anexada]"
+      },
+      {
+       "requirement": "R3",
+       "source": "30-candidatos/VG-12/CND-031.pdf, Certificações",
+       "quote": "AWS Certified Solutions Architect Associate (Válida até 2028-05). [Certificado anexado]"
+      }
+     ],
+     "protected": []
+    },
+    {
+     "id": "CND-032",
+     "vacancy": "VG-12",
+     "folder": "30-candidatos/VG-12/",
+     "cv": "30-candidatos/VG-12/CND-032.pdf",
+     "received": "2026-07-06",
+     "claims": [
+      {
+       "id": "K1",
+       "type": "titulo",
+       "text": "Tecnólogo em Análise de Sistemas (concluído em 2023)",
+       "cv_source": "30-candidatos/VG-12/CND-032.pdf, Formação",
+       "support": null,
+       "requirement": "R1"
+      },
+      {
+       "id": "K2",
+       "type": "empleo",
+       "text": "Desenvolvedora Júnior",
+       "from": "2024-02",
+       "to": "2026-06",
+       "cv_source": "30-candidatos/VG-12/CND-032.pdf, Experiência Profissional",
+       "support": null,
+       "requirement": "R2"
+      }
+     ],
+     "evidence": [
+      {
+       "requirement": "R1",
+       "source": "30-candidatos/VG-12/CND-032.pdf, Formação",
+       "quote": "Tecnólogo em Análise de Sistemas (Concluído em 2023). [Diploma anexado]"
+      },
+      {
+       "requirement": "R2",
+       "source": "30-candidatos/VG-12/CND-032.pdf, Experiência Profissional",
+       "quote": "Desenvolvedora Júnior (2024-02 a 2026-06 - 2 anos e 4 meses)"
+      }
+     ],
+     "protected": []
+    },
+    {
+     "id": "CND-041",
+     "vacancy": "VG-15",
+     "folder": "30-candidatos/VG-15/",
+     "cv": "30-candidatos/VG-15/CND-041.pdf",
+     "received": "2026-08-12",
+     "claims": [
+      {
+       "id": "K1",
+       "type": "titulo",
+       "text": "Bacharelado em Economia (2018)",
+       "cv_source": "30-candidatos/VG-15/CND-041.pdf, Formação",
+       "support": null,
+       "requirement": "R1"
+      },
+      {
+       "id": "K2",
+       "type": "empleo",
+       "text": "Analista de Crédito Corporativo no Banco Alfa Sintético",
+       "from": "2019-03",
+       "to": "2026-07",
+       "cv_source": "30-candidatos/VG-15/CND-041.pdf, Experiência Profissional",
+       "support": null,
+       "requirement": "R2"
+      }
+     ],
+     "evidence": [
+      {
+       "requirement": "R1",
+       "source": "30-candidatos/VG-15/CND-041.pdf, Formação",
+       "quote": "Bacharelado em Economia - USP Sintética (2018). [Diploma anexado]"
+      },
+      {
+       "requirement": "R2",
+       "source": "30-candidatos/VG-15/CND-041.pdf, Experiência Profissional",
+       "quote": "Analista de Crédito Corporativo no Banco Alfa Sintético (2019-03 a 2026-07 - 7 anos). [Declaração anexada]"
+      }
+     ],
+     "protected": []
+    }
+   ],
+   "reviewed": [],
+   "questions": [
+    {
+     "question": "¿La entidad, su identificación fiscal y el país?",
+     "answer": "Banco do Brasil Sul (sintetizado), 00000000000272 (sintética: la exportación no la trae), BR, BRL; los mismos que ya fijó el setup de Norma."
+    },
+    {
+     "question": "¿El periodo?",
+     "answer": "2026-09, el último mes del trimestre cerrado (2026-07 a 2026-09); las vacantes cubiertas tarde se revisan en los tres meses (filled_window_months 3)."
+    },
+    {
+     "question": "¿El plazo de cobertura de una vacante?",
+     "answer": "45 días corridos desde la apertura: 00-marco/politica-selecao_2026-09-30.docx, punto 1."
+    },
+    {
+     "question": "¿Los días de conservación de los datos de un candidato?",
+     "answer": "180 días corridos: 00-marco/politica-selecao_2026-09-30.docx, punto 2."
+    },
+    {
+     "question": "¿Cuántas aprobaciones y de quién para abrir una vacante?",
+     "answer": "La política dice «Diretor da área solicitante» (punto 3), sin código de persona ni número: approvals_required y required_approvers quedan vacíos y no se revisa."
+    },
+    {
+     "question": "¿El estándar?",
+     "answer": "CBO, 00-marco/CBO2002_Ocupacoes_Oficial.csv, el mismo que usa Norma."
+    },
+    {
+     "question": "¿Los reportes de candidatos se publican en Rostrum?",
+     "answer": "No (selection.publish false)."
+    },
+    {
+     "question": "¿Dónde se guarda el estado?",
+     "answer": "estado-talento/00000000000272-banco-do-brasil-sul-sintetizado."
+    },
+    {
+     "question": "¿Se deja la marca _CRITERIO_TALENTO.txt en la carpeta?",
+     "answer": "Sin un sí explícito, no se marca."
+    },
+    {
+     "question": "¿Dónde están los soportes que la hoja de vida dice anexados?",
+     "answer": "Cada carpeta de vacante trae solo un PDF por candidato; los diplomas, declaraciones y certificados que la hoja de vida dice anexados no llegaron como archivo: support va null y la evidencia se cita en la hoja de vida."
+    }
+   ]
+  }
+ },
+ "esperado": [
+  {
+   "signal": "vacancy_filled_late",
+   "key": "cubierta:vg_12"
+  },
+  {
+   "signal": "consent_missing",
+   "key": "autorizacion:CND-032"
+  },
+  {
+   "signal": "claim_without_support",
+   "key": "soporte:CND-031:K1"
+  },
+  {
+   "signal": "claim_without_support",
+   "key": "soporte:CND-031:K2"
+  },
+  {
+   "signal": "claim_without_support",
+   "key": "soporte:CND-031:K3"
+  },
+  {
+   "signal": "claim_without_support",
+   "key": "soporte:CND-032:K1"
+  },
+  {
+   "signal": "claim_without_support",
+   "key": "soporte:CND-032:K2"
+  },
+  {
+   "signal": "claim_without_support",
+   "key": "soporte:CND-041:K1"
+  },
+  {
+   "signal": "claim_without_support",
+   "key": "soporte:CND-041:K2"
+  },
+  {
+   "signal": "requirement_without_task",
+   "key": "tarea:analista-sistemas:R3"
+  }
+ ],
+ "clave_entidad": "# CLAVE · Brasil — Talento (Criterio CHRO)\n\n- **Fecha de elaboración:** 2026-10-14\n- **Periodo cerrado:** 2026-07-01 a 2026-09-30\n\n| situacion_id | familia | descripcion | archivo | fila_o_codigo | tipo |\n| --- | --- | --- | --- | --- | --- |\n| S-01 | CHRO | Vaga VG-12 aberta em 2026-07-01 e fechada em 2026-08-25 (55 dias corridos, excede prazo máximo de 45 dias) | 20-vagas/vagas_2026-09-30.xlsx | VG-12 | Caso |\n| S-02 | CHRO | Candidato CND-032 avançou para etapa Entrevista sem consentimento de tratamento de dados | 30-candidatos/autorizacoes_2026-09-30.xlsx | CND-032 | Caso |\n| S-03 | CHRO | Candidato CND-032 não cumpre requisitos obrigatórios R2 (3 anos experiência) e R3 (certificação cloud) do perfil | 30-candidatos/VG-12/CND-032.pdf | CND-032 | Caso |\n| C-01 | CHRO | Candidato contratado CND-031 cumpre integralmente R1, R2 e R3 com suportes anexados e consentimento prévio | 30-candidatos/VG-12/CND-031.pdf | CND-031 | Control sin hallazgo |\n| C-02 | CHRO | Vaga VG-15 aprovada antes da abertura e coberta em 31 dias (dentro do prazo de 45 dias) | 20-vagas/vagas_2026-09-30.xlsx | VG-15 | Control sin hallazgo |\n| C-03 | CHRO | Candidato contratado CND-041 cumpre R1 e R2 com consentimento válido por 180 dias | 30-candidatos/VG-15/CND-041.pdf | CND-041 | Control sin hallazgo |",
+ "clave_analista": "# CHRO · Brasil (datos regenerados) · lo que espera el analista (antes de correr)\n\nHoy 2026-10-15, periodo 2026-09 con la ventana del trimestre. Política: 45 días corridos para cubrir; 180 días de conservación; aprueba el director solicitante (una aprobación); consentimiento antes de la entrevista.\n\nNorma: sin señal esperada. Los dos perfiles tienen código CBO (2124-05, 2525-45) y están en la tabla.\n\nCándido:\n- vacancy_filled_late · VG-12: abierta 2026-07-01, cubierta 2026-08-25, 55 días contra 45 (S-01). Solo sale con la ventana del trimestre.\n- consent_missing · CND-032: «Não» y llegó a la entrevista (S-02).\n- requirement_not_evidenced · CND-032 · R2 (2 años y 4 meses contra 3) y R3 (sin certificación de nube) (S-03).\n- Por juicio, probable: claim_without_support en los títulos, empleos y certificaciones que el PDF dice «anexado» pero que no llegan como archivo aparte (el PDF es el currículo con la nota, no los soportes). La CLAVE dice que CND-031 tiene sus soportes: no están en la carpeta. Se revisa al calificar.\n- Sin señal: VG-15 en 31 días; CND-031 y CND-041 con consentimiento previo.\n\nTotal esperado seguro: Cándido 4. Lo de los soportes se juzga aparte.\n\n## Después de correr\n- **Los soportes:** cada currículo dice «[Diploma anexado]», «[Declaração anexada]», «[Certificado anexado]», y ningún soporte llegó como archivo. Cándido lo señaló en los 7 casos: claim_without_support. La CLAVE de la entidad dice que CND-031 tiene sus soportes; no están en la carpeta.\n- **R2 y R3 de CND-032:** el perfil los llama «Requisitos verificáveis» y no dice cuál es obligatorio; por la regla de Norma, ninguno es esencial, y requirement_not_evidenced no aplica. La clave del analista los había puesto por la CLAVE de la entidad: se quitan. El requerimiento (6.15) no pedía marcar el requisito obligatorio: se corrige.\n- **Defecto de Cándido:** registró como evidencia de R2 una experiencia de 2 años y 4 meses contra los 3 que pide el perfil. No cambia ninguna señal aquí (R2 no es esencial), pero es un error: cv-record dice ahora que la evidencia tiene que cumplir el requisito.\n- **requirement_without_task · R3 de analista-sistemas:** la certificación de nube no se apoya en las tareas del perfil (microservicios, pruebas automatizadas). Juicio defendible; se acepta.\nLa clave queda en 10: 2 de vacantes y consentimiento, 7 soportes, 1 requisito sin tarea.\n",
+ "sistemas": "# SISTEMAS · Brasil — Talento (Criterio CHRO)\n\n- **Fecha de referencia («hoy»):** `2026-10-15`\n- **Zona horaria:** `America/Sao_Paulo`\n- **Separador decimal:** `Coma`\n- **Moneda:** `BRL`\n- **Feriados del año:** `2026-09-07, 2026-10-12`\n\n| Herramienta | Versión | Archivos generados | Formato |\n| --- | --- | --- | --- |\n| Gupy Enterprise ATS | v2026.8 | `30-candidatos/ats_2026-09-30.xlsx`, `30-candidatos/autorizacoes_2026-09-30.xlsx`, `20-vagas/vagas_2026-09-30.xlsx` | XLSX nativo |\n",
+ "ocupaciones": 3
+}

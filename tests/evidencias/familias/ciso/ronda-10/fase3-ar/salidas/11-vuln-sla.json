@@ -1,0 +1,30 @@
+{
+  "n": 11,
+  "agente": "guillermo",
+  "comando": "vuln-sla",
+  "argumento": "",
+  "inicio": "2026-12-03T22:09:23",
+  "estado": "success",
+  "error": false,
+  "segundos": 20,
+  "turnos": 7,
+  "tokens": 355459,
+  "tokens_salida": 2796,
+  "costo_usd": 0.1480545,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/corridas/vulnerabilidades/2026-12-03-vuln-sla-1.html",
+      ".criterio/corridas/vulnerabilidades/2026-12-03-vuln-sla-1.md",
+      ".criterio/en-curso/<sesion>.json",
+      "estado-seguridad/9100000001-banco-de-argentina-sintetizado/corridas/2026-10-15-vuln-sla-1.md",
+      "estado-seguridad/9100000001-banco-de-argentina-sintetizado/corridas/salida-vuln-sla.md",
+      "estado-seguridad/9100000001-banco-de-argentina-sintetizado/vulnerabilidades/2026-10/reporte-vuln-sla.md"
+    ],
+    "modificados": [
+      ".criterio/corridas/vulnerabilidades/corridas.json",
+      "estado-seguridad/9100000001-banco-de-argentina-sintetizado/corridas.json"
+    ],
+    "borrados": []
+  }
+}

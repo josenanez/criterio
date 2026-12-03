@@ -1,0 +1,29 @@
+{
+  "n": 12,
+  "agente": "candido",
+  "comando": "candidate-fit",
+  "argumento": "",
+  "inicio": "2026-12-03T22:00:38",
+  "estado": "success",
+  "error": false,
+  "segundos": 19,
+  "turnos": 8,
+  "tokens": 404943,
+  "tokens_salida": 2247,
+  "costo_usd": 0.1466629,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-talento/00000000000272-banco-do-brasil-sul-sintetizado/corridas/2026-10-15-candidate-fit-1.md",
+      "estado-talento/00000000000272-banco-do-brasil-sul-sintetizado/corridas/salida-candidate-fit.md",
+      "estado-talento/00000000000272-banco-do-brasil-sul-sintetizado/seleccion/2026-10/reporte-candidate-fit.md",
+      "estado-talento/00000000000272-banco-do-brasil-sul-sintetizado/seleccion/2026-10/resultados.json"
+    ],
+    "modificados": [
+      ".criterio/rastro-errores.log",
+      "estado-talento/00000000000272-banco-do-brasil-sul-sintetizado/corridas.json"
+    ],
+    "borrados": []
+  }
+}

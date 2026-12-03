@@ -1,0 +1,30 @@
+{
+  "n": 7,
+  "agente": "norma",
+  "comando": "roles-wake",
+  "argumento": "",
+  "inicio": "2026-12-03T21:56:04",
+  "estado": "success",
+  "error": false,
+  "segundos": 41,
+  "turnos": 15,
+  "tokens": 575651,
+  "tokens_salida": 5131,
+  "costo_usd": 0.46614239999999996,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-talento/00000000000272-banco-do-brasil-sul-sintetizado/corridas/2026-10-15-roles-scan-2.md",
+      "estado-talento/00000000000272-banco-do-brasil-sul-sintetizado/corridas/2026-10-15-roles-wake-1.md",
+      "estado-talento/00000000000272-banco-do-brasil-sul-sintetizado/corridas/salida-roles-wake.md"
+    ],
+    "modificados": [
+      ".criterio/rastro-errores.log",
+      "estado-talento/00000000000272-banco-do-brasil-sul-sintetizado/cache/manifest.json",
+      "estado-talento/00000000000272-banco-do-brasil-sul-sintetizado/corridas.json",
+      "estado-talento/00000000000272-banco-do-brasil-sul-sintetizado/corridas/salida-roles-scan.md"
+    ],
+    "borrados": []
+  }
+}

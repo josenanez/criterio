@@ -414,6 +414,63 @@
   },
   {
    "incremento": 12,
+   "version": "1.8.1",
+   "estado": "liberada",
+   "industrias": [],
+   "paises": [
+    {
+     "codigo": "AR",
+     "nombre": {
+      "es": "Argentina",
+      "en": "Argentina"
+     }
+    },
+    {
+     "codigo": "GT",
+     "nombre": {
+      "es": "Guatemala",
+      "en": "Guatemala"
+     }
+    },
+    {
+     "codigo": "CR",
+     "nombre": {
+      "es": "Costa Rica",
+      "en": "Costa Rica"
+     }
+    },
+    {
+     "codigo": "PY",
+     "nombre": {
+      "es": "Paraguay",
+      "en": "Paraguay"
+     }
+    },
+    {
+     "codigo": "HN",
+     "nombre": {
+      "es": "Honduras",
+      "en": "Honduras"
+     }
+    }
+   ],
+   "es": {
+    "titulo": "Los paquetes de la fase 3 de cinco países, publicados",
+    "entra": [
+     "Los paquetes de Argentina, Guatemala, Costa Rica, Paraguay y Honduras como material de prueba, con la configuración y las fichas de cada agente y la clave del analista"
+    ],
+    "prueba": "7 de 7 señales en cada uno de los cinco países contra la clave del analista escrita antes de correr, ninguna de más"
+   },
+   "en": {
+    "titulo": "Five countries' phase-3 packages, published",
+    "entra": [
+     "The packages of Argentina, Guatemala, Costa Rica, Paraguay and Honduras as test material, with each agent's configuration and records and the analyst's key"
+    ],
+    "prueba": "7 of 7 signals in each of the five countries against the analyst's key written before running, none extra"
+   }
+  },
+  {
+   "incremento": 13,
    "version": null,
    "estado": "siguiente",
    "industrias": [],
