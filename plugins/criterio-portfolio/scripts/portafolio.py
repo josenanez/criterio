@@ -2288,7 +2288,30 @@ def _selftest_cadencia():
     responder_peticion(tmp, "p1", hoy)
     d6 = due(vacio, tmp, hoy)
 
+    # El camino corto del reloj (decisión 0032) en la PMO: sin términos aceptados no se calla aunque no
+    # toque nada; con términos y nada que hacer, el motor deja la corrida registrada sin otro paso.
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import terminos
+    sesion = tmp / "sesion"
+    cfg_c = sesion / ".criterio" / "portafolio" / "config.json"
+    cfg_c.parent.mkdir(parents=True)
+    cfg_c.write_text(json.dumps({**json.loads(cfg.read_text(encoding="utf-8")),
+                                 "paths": {"state": "estado-pmo"}}), encoding="utf-8")
+    est = sesion / "estado-pmo"
+    (est / "records").mkdir(parents=True)
+    for que in ("sweep", "report", "confirmation"):
+        ran(est, que, hoy)
+    reg = lambda s, q, h, sal: corrida(s, q, h, salida=sal, nota="no tocaba nada").get("id")
+    c1 = despertar_corto(cfg_c, hoy, "portfolio-wake", due, reg)
+    terminos.aceptar(cfg_c, "Prueba", hoy=hoy)
+    c2 = despertar_corto(cfg_c, hoy, "portfolio-wake", due, reg)
+
     salida = [
+        ("reloj corto · sin términos no se calla", c1["callado"], False),
+        ("reloj corto · sin términos no registra", "registrado" in c1, False),
+        ("reloj corto · con términos y nada que hacer, se calla", c2["callado"], True),
+        ("reloj corto · y deja la corrida registrada",
+         bool(c2.get("registrado")) and (est / "corridas" / f'{c2["registrado"]}.md').is_file(), True),
         ("cadencia · toca hoy", sorted(d1["due"]), ["confirmation", "report", "sweep"]),
         ("cadencia · el comité rueda", d1["detail"]["committee"]["next"], "2026-10-01"),
         ("cadencia · el informe se anticipa", d1["detail"]["committee"]["report_on"], "2026-09-29"),
