@@ -108,13 +108,13 @@ def hallar(carpeta: Path, *patrones: str) -> list[Path]:
 PERSONAL_CLASES = {"personal", "personales", "sensible", "sensibles", "sensitive", "dato_personal", "datos_personales", "pii", "dato_sensible"}
 
 ALIAS = {
-    "catalogo": {"conjunto": ["conjunto", "conjunto_de_datos", "dataset", "id", "codigo", "tabla", "asset", "asset_id"],
-                 "nombre": ["nombre", "descripcion", "name", "description", "full_name"],
+    "catalogo": {"conjunto": ["conjunto", "conjunto_de_datos", "conjunto_id", "dataset", "id", "codigo", "tabla", "asset", "asset_id"],
+                 "nombre": ["nombre", "descripcion", "nome_conjunto", "nome", "name", "description", "full_name"],
                  "dueno": ["dueno", "dueno_de_negocio", "propietario", "responsable", "owner", "data_owner", "business_owner"],
-                 "clasificacion": ["clasificacion", "confidencialidad", "nivel_de_clasificacion", "classification", "sensitivity", "data_classification"],
-                 "tipo": ["tipo", "tipo_de_dato", "categoria", "type", "category", "asset_type"],
+                 "clasificacion": ["clasificacion", "confidencialidad", "nivel_de_clasificacion", "classificacao", "classification", "sensitivity", "data_classification"],
+                 "tipo": ["tipo", "tipo_de_dato", "tipo_dado", "categoria", "type", "category", "asset_type"],
                  "personales": ["datos_personales", "personales", "contiene_datos_personales", "pii", "personal_data"],
-                 "antiguo": ["dato_mas_antiguo", "registro_mas_antiguo", "desde", "fecha_mas_antigua", "oldest_record"],
+                 "antiguo": ["dato_mas_antiguo", "registro_mas_antiguo", "desde", "fecha_mas_antigua", "data_registro_mais_antigo", "registro_mais_antigo", "oldest_record"],
                  # Si el propio catálogo dice que el conjunto está en el registro de bases personales (Collibra) (CDO-12).
                  "en_registro": ["en_registro", "registrado", "in_personal_data_registry", "in_registry", "registered"],
                  "sistema": ["sistema", "sistema_de_origen", "fuente", "system", "source_system"]},

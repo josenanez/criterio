@@ -139,8 +139,9 @@ def hallar(carpeta: Path, *patrones: str) -> list[Path]:
     if not carpeta.is_dir():
         return []
     pats = [norm(x) for x in patrones]
+    # «4.4_sistemas_y_terceros_2026-09-30»: el número del ítem del requerimiento no es parte del nombre.
     return sorted(p for p in carpeta.iterdir() if p.is_file() and not p.name.startswith(".")
-                  and p.suffix.lower() in (".csv", ".xlsx") and any(norm(p.stem).startswith(x) for x in pats))
+                  and p.suffix.lower() in (".csv", ".xlsx") and any(re.sub(r"^[\d_]+", "", norm(p.stem)).startswith(x) for x in pats))
 
 
 def leer_tabla(docs: Path, carpeta: str, patrones: tuple, requeridas: list, opcionales: list, alias: dict,
@@ -271,13 +272,14 @@ CAMPOS_KEV = {
 # La exportación de un escáner: ninguna marca entra en la 0.1.0 (ADR 0023). Las cabeceras de uso
 # común, y el mapeo del setup (`scanner.columns`) para lo que no coincida.
 ALIAS_ESCANER = {
-    "activo": ["activo", "host", "hostname", "asset", "asset_name", "devicename", "ip", "ip_address", "direccion_ip", "dns_name", "netbios_name", "equipo", "asset_ip_address", "asset_hostname"],
+    "activo": ["activo", "host", "hostname", "asset", "asset_name", "devicename", "ip", "ip_address", "direccion_ip", "dns_name", "netbios_name", "equipo", "asset_ip_address", "asset_hostname",
+               "activo_id", "asset_id"],
     "vulnerabilidad": ["cve", "cves", "cve_id", "cveid", "definition_cve", "vulnerabilidad", "vulnerability_id", "plugin_id", "definition_id", "plugin", "qid", "id_vulnerabilidad", "vulnerability_cve_ids"],
-    "titulo": ["titulo", "title", "name", "plugin_name", "definition_name", "vulnerability", "nombre", "vulnerability_title"],
+    "titulo": ["titulo", "title", "name", "plugin_name", "definition_name", "vulnerability", "nombre", "vulnerability_title", "titulo_vulnerabilidad"],
     "severidad": ["severidad", "severity", "vulnerabilityseveritylevel", "risk", "riesgo", "risk_factor", "vulnerability_severity_level"],
     "cvss": ["cvss", "cvss_score", "cvssscore", "cvss_base_score", "cvss_v4", "cvss_v4_0_base_score", "definition_cvss4_base_score",
              "cvss_v3_base_score", "definition_cvss3_base_score", "cvss_v3", "puntaje_cvss", "vulnerability_cvss_score", "cvss_base", "cvss3_base", "vulnerability_cvssv3_score"],
-    "primera": ["primera_deteccion", "first_found", "first_seen", "first_observed", "firstseentimestamp", "first_detected", "first_discovered", "date_first_discovered", "detectada"],
+    "primera": ["primera_deteccion", "fecha_primera_deteccion", "first_found", "first_seen", "first_observed", "firstseentimestamp", "first_detected", "first_discovered", "date_first_discovered", "detectada"],
     "fecha": ["fecha_escaneo", "scan_date", "fecha", "last_seen", "lastseentimestamp", "last_found", "last_detected", "date_most_recently_discovered"],
     "estado": ["estado", "state", "status", "vulnerability_status", "vuln_status"],
     # El identificador del fabricante, para el hallazgo sin CVE: Plugin ID en Tenable (F-08), QID en Qualys.
@@ -537,13 +539,15 @@ ALIAS_SOA = {"control": ["control", "id_control", "numero", "control_id", "codig
 # Una sola tabla de sistemas y terceros, con una columna que dice de qué es cada fila (CISO-17): cada uno
 # toma sus filas por esa columna, y la frecuencia de la revisión o de la evaluación por su nombre común.
 FRECUENCIA_COMUN = ["frecuencia_revision_evaluacion", "frecuencia_revision_o_evaluacion", "frecuencia", "periodicidad"]
-ALIAS_SISTEMAS = {"sistema": ["sistema", "system", "aplicacion", "codigo", "id_sistema"],
+ALIAS_SISTEMAS = {"sistema": ["sistema", "system", "aplicacion", "codigo", "id_sistema", "id_registro"],
                   "revision_dias": ["revision_dias", "revision_accesos_dias", "frecuencia_revision_dias", "cada_dias", "revision_de_accesos",
-                                    "frecuencia_revision"] + FRECUENCIA_COMUN,
-                  "criticidad": ["criticidad", "criticality"], "responsable": ["responsable", "owner", "dueno"], "tipo": ["tipo", "type", "clase"]}
-ALIAS_TERCEROS = {"tercero": ["tercero", "proveedor", "third_party", "vendor", "codigo", "id_tercero"], "critico": ["critico", "critical", "es_critico"],
-                  "evaluacion_dias": ["evaluacion_dias", "frecuencia_evaluacion_dias", "cada_dias", "reevaluacion_dias", "frecuencia_evaluacion"] + FRECUENCIA_COMUN,
-                  "criticidad": ["criticidad", "criticality", "nivel"], "servicio": ["servicio", "service"], "tipo": ["tipo", "type", "clase"]}
+                                    "frecuencia_revision", "frecuencia_revision_accesos"] + FRECUENCIA_COMUN,
+                  "criticidad": ["criticidad", "criticality"], "responsable": ["responsable", "owner", "dueno"], "tipo": ["tipo", "tipo_entidad", "type", "clase"]}
+ALIAS_TERCEROS = {"tercero": ["tercero", "proveedor", "third_party", "vendor", "codigo", "id_tercero", "id_registro"], "critico": ["critico", "critical", "es_critico"],
+                  # La plantilla de la fase 3 trae una sola columna de frecuencia para sistemas y terceros.
+                  "evaluacion_dias": ["evaluacion_dias", "frecuencia_evaluacion_dias", "cada_dias", "reevaluacion_dias", "frecuencia_evaluacion"] + FRECUENCIA_COMUN
+                                     + ["frecuencia_revision_accesos"],
+                  "criticidad": ["criticidad", "criticality", "nivel"], "servicio": ["servicio", "service"], "tipo": ["tipo", "tipo_entidad", "type", "clase"]}
 ES_SISTEMA = ("sistema", "system", "aplicacion", "application")
 ES_TERCERO = ("tercero", "proveedor", "third", "vendor")
 # Con una criticidad por niveles y sin la columna «crítico», cuentan como críticos los dos niveles de arriba:
@@ -554,9 +558,9 @@ CRITICOS = ("critico", "critica", "critical", "alto", "alta", "high")
 def de_tipo(x: dict, prefijos: tuple) -> bool:
     """En una tabla mixta, si la fila es de este tipo; sin la columna, todas lo son."""
     return x.get("tipo") in (None, "") or norm(x["tipo"]).startswith(prefijos)
-ALIAS_RIESGOS = {"riesgo": ["riesgo", "id", "id_riesgo", "codigo", "risk"], "descripcion": ["descripcion", "description"],
+ALIAS_RIESGOS = {"riesgo": ["riesgo", "id", "id_riesgo", "riesgo_id", "codigo", "risk"], "descripcion": ["descripcion", "description"],
                  "decision": ["decision", "tratamiento", "treatment"], "aceptado_por": ["aceptado_por", "aprobado_por", "accepted_by"],
-                 "revision": ["revision", "fecha_revision", "revisar_el", "vence", "vigencia", "review_date"]}
+                 "revision": ["revision", "fecha_revision", "revisar_el", "vence", "vigencia", "vigencia_hasta", "vigente_hasta", "review_date"]}
 OPERANDO = ("implementado", "implementada", "operando", "operativo", "operativa", "en_operacion", "implemented", "operating")
 
 
@@ -734,7 +738,7 @@ ALIAS_SEGUIMIENTO = {"activo": ALIAS_ESCANER["activo"], "vulnerabilidad": ALIAS_
 ALIAS_EXCEPCIONES = {"vulnerabilidad": ALIAS_ESCANER["vulnerabilidad"], "activo": ALIAS_ESCANER["activo"],
                      "vence": ["vence", "vencimiento", "valida_hasta", "expira", "expires", "expiration_date", "expiry_date", "valid_until", "vigencia_hasta", "vigente_hasta",
                                "vencimiento_excepcion", "vence_la_excepcion", "excepcion_vence", "exception_expiry"],
-                     "aprobada_por": ["aprobada_por", "aprobo", "approved_by"],
+                     "aprobada_por": ["aprobada_por", "aprobo", "approved_by", "aprobador_excepcion", "aprobador"],
                      # En una sola tabla de seguimiento y excepciones, la columna que dice si la fila tiene una.
                      "tiene_excepcion": ["tiene_excepcion", "con_excepcion", "excepcion", "has_exception"]}
 CERRADA = ("cerrada", "cerrado", "closed", "resuelta", "resuelto", "remediada", "remediado", "fixed", "corregida", "corregido")
@@ -909,15 +913,16 @@ def guillermo(cfg: dict, periodo: str, hoy: dt.date) -> dict:
 
 # ================================================================ Amparo · la respuesta y la recuperación
 
-ALIAS_MATRIZ = {"destinatario": ["destinatario", "a_quien", "notificar_a", "recipient", "autoridad", "destinatario_alcance"],
-                "cuando": ["cuando", "condicion", "aplica", "when", "si", "evento", "evento_prueba", "tipo_de_incidente"],
-                "plazo_horas": ["plazo_horas", "horas", "plazo", "deadline_hours", "plazo_fecha_programada"],
+ALIAS_MATRIZ = {"destinatario": ["destinatario", "a_quien", "notificar_a", "recipient", "autoridad", "destinatario_alcance", "destinatario_notificacion"],
+                "cuando": ["cuando", "condicion", "aplica", "when", "si", "evento", "evento_prueba", "tipo_de_incidente", "tipo_evento"],
+                "plazo_horas": ["plazo_horas", "horas", "plazo", "deadline_hours", "plazo_fecha_programada", "plazo_notificacion_horas"],
+                "severidad": ["severidad", "severity"],
                 "categoria": ["categoria", "tipo_de_fila", "seccion"],
                 # Un plazo en días hábiles, como el de la autoridad de datos de Brasil (tres días úteis).
                 "plazo_dias_habiles": ["plazo_dias_habiles", "dias_habiles", "prazo_dias_uteis", "dias_uteis", "deadline_business_days"],
-                "norma": ["norma", "fuente", "regulacion", "base"]}
-ALIAS_CALENDARIO = {"prueba": ["prueba", "nombre", "test", "plan", "evento_prueba"], "tipo": ["tipo", "type"], "frecuencia_dias": ["frecuencia_dias", "cada_dias", "frecuencia", "periodicidad"],
-                    "programada": ["fecha_programada", "programada", "plazo_fecha_programada", "scheduled", "fecha"],
+                "norma": ["norma", "fuente", "regulacion", "base", "articulo_norma"]}
+ALIAS_CALENDARIO = {"prueba": ["prueba", "nombre", "test", "plan", "evento_prueba", "tipo_prueba"], "tipo": ["tipo", "type"], "frecuencia_dias": ["frecuencia_dias", "cada_dias", "frecuencia", "periodicidad"],
+                    "programada": ["fecha_programada", "programada", "plazo_fecha_programada", "prueba_continuidad_fecha", "scheduled", "fecha"],
                     "sistema": ["sistema", "system", "respaldo", "destinatario_alcance", "alcance"], "responsable": ["responsable", "owner"],
                     "categoria": ["categoria", "tipo_de_fila", "seccion"]}
 
@@ -1098,13 +1103,13 @@ def amparo(cfg: dict, periodo: str, hoy: dt.date) -> dict:
     # 2 · Las notificaciones de la matriz.
     notifs = []
     t = leer_tabla(docs, "00-referencia", ("matriz_notificaciones", "notificaciones", "matriz"), ["destinatario", "cuando"],
-                   ["plazo_horas", "plazo_dias_habiles", "norma", "categoria"], ALIAS_MATRIZ, cols.get("notifications"), no_proc, "la matriz de notificaciones")
+                   ["plazo_horas", "plazo_dias_habiles", "norma", "categoria", "severidad"], ALIAS_MATRIZ, cols.get("notifications"), no_proc, "la matriz de notificaciones")
     reglas = []
     feriados = set(cfg.get("holidays") or [])
     for x in t.filas if t else []:
         if x.get("categoria") not in (None, "") and not norm(x["categoria"]).startswith(("notificacion", "notification")):
             continue
-        c = cuando_de(x["cuando"])
+        c = cuando_de(x["cuando"]) or cuando_de(x.get("severidad"))
         h, dh = numero(x.get("plazo_horas")), numero(x.get("plazo_dias_habiles"))
         if h is None and dh is None:
             h, dh = plazo_en_palabras(x.get("plazo_horas"))
@@ -1114,7 +1119,7 @@ def amparo(cfg: dict, periodo: str, hoy: dt.date) -> dict:
                 f"el plazo «{str(x.get('plazo_horas') or x.get('plazo_dias_habiles') or '')[:60]}» no es un número de horas ni de días hábiles")})
             continue
         # «Supervisor financiero + CSIRT nacional»: cada destinatario es su propia notificación.
-        for d_ in [z.strip() for z in re.split(r"\s+\+\s+|\s*;\s*", str(x["destinatario"])) if z.strip()]:
+        for d_ in [z.strip() for z in re.split(r"\s+[+/]\s+|\s*;\s*", str(x["destinatario"])) if z.strip()]:
             reglas.append({"destinatario": d_, "cuando": c, "horas": h, "dias_habiles": None if h is not None else int(dh),
                            "norma": x.get("norma") or "", "cita": t.cita(x, docs)})
 
@@ -1422,6 +1427,9 @@ def selftest() -> int:
     ok("informativa no es una vulnerabilidad", severidad("None", None), "ninguna")
     ok("el mismo control escrito de tres formas", {control_id("A.8.13"), control_id("8.13"), control_id("A 8.13 Respaldo")}, {"8.13"})
     ok("una periodicidad en palabras o en días", [dias_de("trimestral"), dias_de("90"), dias_de("cada 30 días"), dias_de("")], [92, 90, 30, None])
+    with tempfile.TemporaryDirectory() as t_:
+        (Path(t_) / "4.4_sistemas_y_terceros_2026-09-30.csv").write_text("tipo_entidad,id_registro\n", encoding="utf-8")
+        ok("el número del ítem del requerimiento no es parte del nombre", [p.name for p in hallar(Path(t_), "sistemas")], ["4.4_sistemas_y_terceros_2026-09-30.csv"])
     ok("una fecha con hora", fecha_hora("2026-09-14T10:30"), dt.datetime(2026, 9, 14, 10, 30))
     ok("una fecha con hora, día primero", fecha_hora("14/09/2026 10:30"), dt.datetime(2026, 9, 14, 10, 30))
     ok("los CVE de una celda", cves("CVE-2024-3400, cve-2023-4966"), ["CVE-2023-4966", "CVE-2024-3400"])

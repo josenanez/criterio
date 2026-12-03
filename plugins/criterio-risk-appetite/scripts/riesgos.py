@@ -116,15 +116,15 @@ def hallar(carpeta: Path, *patrones: str) -> list[Path]:
 
 
 ALIAS = {
-    "matriz": {"riesgo": ["riesgo", "id_riesgo", "codigo", "id", "risk_id", "risk", "risco"],
+    "matriz": {"riesgo": ["riesgo", "id_riesgo", "riesgo_id", "codigo", "id", "risk_id", "risk", "risco"],
                "nombre": ["nombre", "descripcion", "nombre_del_riesgo", "descripcion_del_riesgo", "name", "description", "nome"],
                "calificacion": ["calificacion_residual", "calificacion", "nivel", "riesgo_residual", "nivel_residual", "severidad", "rating", "residual_rating", "level", "classificacao", "nivel_de_risco"],
                "proceso": ["proceso", "area", "proceso_unidad", "process", "processo"],
-               "dueno": ["dueno", "dueno_del_riesgo", "responsable", "propietario", "owner", "risk_owner", "responsavel"],
+               "dueno": ["dueno", "dueno_del_riesgo", "dueno_riesgo", "responsable", "propietario", "owner", "risk_owner", "responsavel"],
                # La matriz que trae el límite y el indicador de cada riesgo (cuentan si existen en el marco).
-               "limite_asociado": ["limite_asociado", "limite_relacionado", "associated_limit", "linked_limit", "limite_associado"],
-               "kri_asociado": ["kri_asociado", "indicador_asociado", "associated_kri", "linked_kri", "kri_associado"]},
-    "limites": {"limite": ["limite", "id_limite", "codigo", "id", "limit_id", "limit"],
+               "limite_asociado": ["limite_asociado", "limite_asociado_id", "limite_relacionado", "associated_limit", "linked_limit", "limite_associado"],
+               "kri_asociado": ["kri_asociado", "kri_asociado_id", "indicador_asociado", "associated_kri", "linked_kri", "kri_associado"]},
+    "limites": {"limite": ["limite", "id_limite", "limite_id", "codigo", "codigo_id", "id", "limit_id", "limit"],
                 "valor": ["valor_del_limite", "valor_limite", "nivel_del_limite", "maximo", "limit_value", "valor_do_limite", "valor", "value"],
                 "riesgo": ["riesgo", "id_riesgo", "riesgo_asociado", "riesgo_indicador_asociado", "risk_id", "risk", "risco"],
                 "metrica": ["metrica", "indicador", "medida", "nombre_del_limite", "nombre", "metric", "limit_name"],
@@ -134,8 +134,11 @@ ALIAS = {
                 # La fecha de la última revisión, cuando el marco no trae la próxima: vence a los meses del marco.
                 "ultima_revision": ["fecha_ultima_revision", "fecha_de_ultima_revision", "ultima_revision", "last_review", "last_review_date",
                                     "data_da_ultima_revisao", "ultima_revisao"],
-                "unidad": ["unidad", "unidad_de_medida", "unit", "unit_of_measure", "unidade"]},
-    "indicadores": {"indicador": ["indicador", "id_indicador", "kri", "id_kri", "codigo", "id", "indicator"],
+                "unidad": ["unidad", "unidad_de_medida", "unit", "unit_of_measure", "unidade"],
+                # Límites e indicadores en un solo catálogo, con una columna que dice cuál es cada fila.
+                "clase": ["tipo_de_fila", "clase", "tipo_registro", "tipo"]},
+    "indicadores": {"indicador": ["indicador", "id_indicador", "kri", "id_kri", "kri_id", "codigo", "codigo_id", "id", "indicator"],
+                    "clase": ["tipo_de_fila", "clase", "tipo_registro", "tipo"],
                     "nombre": ["nombre", "descripcion", "nombre_kri", "nombre_del_indicador", "name", "description", "nome"],
                     "riesgo": ["riesgo", "id_riesgo", "riesgo_asociado", "risk_id", "risk", "risco"],
                     "alerta": ["umbral_de_alerta", "umbral_alerta", "alerta", "amber", "warning_threshold", "limiar_de_alerta"],
@@ -144,13 +147,13 @@ ALIAS = {
                                "valor_limite", "valor_del_limite"],
                     "sentido": ["sentido", "direccion", "direction"],
                     "dueno": ["dueno", "responsable", "owner", "responsavel"]},
-    "exposicion": {"limite": ["limite", "id_limite", "codigo", "limit_id", "limit"],
-                   "valor": ["exposicion", "valor", "valor_reportado", "valor_medido", "valor_expuesto", "exposicion_reportada", "exposure", "value", "measured_value", "exposicao"],
-                   "periodo": ["periodo", "corte", "fecha_de_corte", "fecha_corte", "mes", "period", "as_of", "data_de_corte"],
+    "exposicion": {"limite": ["limite", "id_limite", "limite_id", "codigo", "limit_id", "limit"],
+                   "valor": ["exposicion", "valor", "valor_reportado", "valor_medido", "valor_expuesto", "exposicion_reportada", "exposicion_actual", "exposure", "value", "measured_value", "exposicao"],
+                   "periodo": ["periodo", "corte", "fecha_de_corte", "fecha_corte", "corte_trimestre", "mes", "period", "as_of", "data_de_corte"],
                    "reporte": ["fecha_de_reporte", "fecha_reporte", "reportado_el", "reported_on", "report_date", "data_do_reporte", "data_de_reporte"],
                    "area": ["area", "reporta", "area_que_reporta", "unidad", "business_unit"]},
-    "planes": {"limite": ["limite", "id_limite", "limit_id", "limit"],
-               "id": ["id_plan", "plan_id", "codigo_plan", "id_do_plano", "id_plan_exceso", "id_del_plan"],
+    "planes": {"limite": ["limite", "id_limite", "limite_id", "limit_id", "limit"],
+               "id": ["id_plan", "plan_id", "codigo_plan", "id_do_plano", "id_plan_exceso", "id_del_plan", "plan_accion_id"],
                "plan": ["plan", "plan_de_accion", "descripcion_del_plan_de_accion", "accion", "action_plan", "action", "plano_de_acao", "plano", "acao"],
                "responsable": ["responsable", "dueno", "owner", "responsavel"],
                "fecha": ["fecha_compromiso", "fecha_comprometida", "fecha_comprometida_plan", "fecha", "vence", "due_date", "data_compromisso", "prazo"],
@@ -159,14 +162,14 @@ ALIAS = {
                "exceso": ["fecha_del_exceso", "fecha_exceso", "breach_date", "data_do_excesso", "fecha_corte", "fecha_de_corte"],
                "estado": ["estado_plan", "estado_del_plan", "estado", "status", "situacion", "situacao"],
                "aprobacion": ["aprobado_por", "aprobador", "aprobador_del_exceso_dispensa", "aprobacion", "approved_by", "aprovado_por"]},
-    "valores": {"indicador": ["indicador", "id_indicador", "kri", "indicator"],
-                "valor": ["valor", "valor_medido", "resultado", "value", "measured_value"],
-                "periodo": ["periodo", "mes", "corte", "period"]},
-    "acciones": {"indicador": ["indicador", "id_indicador", "kri", "indicator"],
+    "valores": {"indicador": ["indicador", "id_indicador", "kri", "kri_id", "indicator"],
+                "valor": ["valor", "valor_medido", "valor_registrado", "resultado", "value", "measured_value"],
+                "periodo": ["periodo", "mes", "corte", "periodo_corte", "period"]},
+    "acciones": {"indicador": ["indicador", "id_indicador", "kri", "kri_id", "indicator"],
                  "accion": ["accion", "accion_registrada", "accion_acordada", "plan", "action", "acao", "acao_registrada"],
-                 "periodo": ["periodo", "mes", "period"],
+                 "periodo": ["periodo", "mes", "periodo_corte", "period"],
                  "responsable": ["responsable", "dueno", "owner", "responsavel"]},
-    "eventos": {"evento": ["evento", "id_evento", "codigo", "id", "event_id", "event"],
+    "eventos": {"evento": ["evento", "id_evento", "evento_id", "codigo", "id", "event_id", "event"],
                 "ocurrencia": ["fecha_de_ocurrencia", "fecha_ocurrencia", "ocurrencia", "occurrence_date", "data_de_ocorrencia"],
                 "descubrimiento": ["fecha_de_descubrimiento", "fecha_descubrimiento", "descubrimiento", "discovery_date", "data_de_descoberta"],
                 "registro": ["fecha_de_registro", "fecha_registro", "registro", "registered_on", "registration_date", "data_de_registro"],
@@ -175,8 +178,11 @@ ALIAS = {
                          "event_type", "basel_event_type", "type"],
                 "causa": ["causa", "causa_raiz", "categoria_causa", "cause", "root_cause"],
                 "monto": ["monto", "perdida", "monto_de_perdida", "monto_perdida", "monto_de_la_perdida", "perdida_bruta", "gross_loss", "amount", "loss", "valor_da_perda", "perda"],
-                "riesgo": ["riesgo", "id_riesgo", "riesgo_asociado", "id_riesgo_asociado", "risk_id", "risk", "risco"]},
+                "riesgo": ["riesgo", "id_riesgo", "riesgo_asociado", "id_riesgo_asociado", "riesgo_matriz_id", "risk_id", "risk", "risco"]},
 }
+# En el catálogo único, qué filas son límites y cuáles indicadores.
+ES_LIMITE = ("limite", "limit", "apetito")
+ES_INDICADOR = ("kri", "indicador", "indicator", "kpi")
 REQ = {"matriz": ["riesgo"], "limites": ["limite", "valor"], "indicadores": ["indicador"], "exposicion": ["limite", "valor"],
        "planes": ["limite"], "valores": ["indicador", "valor"], "acciones": ["indicador"], "eventos": ["evento"]}
 PATRONES = {"matriz": ("matriz", "risk_register", "mapa_de_riesgos"), "limites": ("limites", "limits"),
@@ -208,6 +214,10 @@ def tabla(cfg: dict, que: str, no_proc: list, periodo: str | None = None) -> Hoj
         no_proc.append({"archivo": rel(t.ruta, docs), "motivo": f"{que}: no trae una columna reconocible para {', '.join(t.faltan)}; "
                                                                 f"di cuál es en la configuración (columns.{que})"})
         return None
+    # Un catálogo con límites e indicadores, y una columna que dice cuál es cada fila: cada tabla toma las suyas.
+    if que in ("limites", "indicadores") and "clase" in t.mapa and any(norm(x.get("clase")).startswith(ES_LIMITE + ES_INDICADOR) for x in t.filas):
+        suyas = ES_LIMITE if que == "limites" else ES_INDICADOR
+        t.filas = [x for x in t.filas if norm(x.get("clase")).startswith(suyas)]
     return t
 
 
