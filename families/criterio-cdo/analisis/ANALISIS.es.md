@@ -1,14 +1,14 @@
 # Análisis estadístico de las pruebas · familia CDO
 
-Generado por `scripts/analisis_familias.py` desde `tests/evidencias/familias/cdo/` · ronda más reciente: 7 · [English](ANALISIS.md)
+Generado por `scripts/analisis_familias.py` desde `tests/evidencias/familias/cdo/` · ronda más reciente: 9 · [English](ANALISIS.md)
 
 No se edita a mano: cada cifra sale de la evidencia y el análisis se regenera con cada ronda.
 
 ## En una mirada
 
-La ronda más reciente, la 7, parcial, sobre 2 de las 13 entidades del material: 54 de 54 señales sembradas encontradas (margen del 95 %: 93,3–100 %) y 0 de más; 152 de 152 datos extraídos bien (100 %, margen del 95 %: 97,5–100 %); y 0 de 0 entidades de control sin ninguna señal.
+La ronda más reciente, la 9, parcial, sobre 3 de las 16 entidades del material: 81 de 81 señales sembradas encontradas (margen del 95 %: 95,4–100 %) y 0 de más; 228 de 228 datos extraídos bien (100 %, margen del 95 %: 98,3–100 %); y 0 de 0 entidades de control sin ninguna señal.
 
-Sumando las rondas 1–7, 325 de 338 señales encontradas, 0 de más y 912 de 986 datos bien. Las rondas repiten el mismo material: no son muestras independientes, y el margen se calcula sobre los casos de cada una.
+Sumando las rondas 1–9, 437 de 450 señales encontradas, 0 de más y 1216 de 1290 datos bien. Las rondas repiten el mismo material: no son muestras independientes, y el margen se calcula sobre los casos de cada una.
 
 ## Qué se probó y cómo
 
@@ -18,20 +18,20 @@ Cobertura: de las señales sembradas, cuántas encontró. Precisión: de las que
 
 |   |   |
 |---|---|
-| Rondas | 7; la más reciente, la 7, es parcial |
-| Material | oil-gas · Colombia, telecomunicaciones · Chile |
+| Rondas | 9; la más reciente, la 9, es parcial |
+| Material | Servicios · Colombia, construccion · Colombia, logistica · Panamá |
 | Entidades de control |  |
-| Corridas de una entidad | 18 |
-| Señales sembradas | 338 |
-| Datos calificados | 986 |
+| Corridas de una entidad | 22 |
+| Señales sembradas | 450 |
+| Datos calificados | 1290 |
 
-## Resultados acumulados · rondas 1–7
+## Resultados acumulados · rondas 1–9
 
 | Métrica | Casos | Resultado | Margen del 95 % |
 |---|---|---|---|
-| Señales · cobertura | 325 de 338 | 96,2 % | 93,5–97,8 % |
-| Señales · precisión | 325 de 325 | 100 % | 98,8–100 % |
-| Extracción · datos correctos | 912 de 986 | 92,5 % | 90,6–94 % |
+| Señales · cobertura | 437 de 450 | 97,1 % | 95,1–98,4 % |
+| Señales · precisión | 437 de 437 | 100 % | 99,1–100 % |
+| Extracción · datos correctos | 1216 de 1290 | 94,3 % | 92,8–95,5 % |
 | Control · sin ninguna señal | 4 de 4 | 100 % | 51–100 % |
 
 ## Evolución por ronda
@@ -49,26 +49,29 @@ Una ronda que no corre todas las entidades es parcial: la primera, pequeña, ant
 | 5 | 1 | 100 % | 100 % | 100 % | 0 de 0 | 6,5 M | 0 |
 | 6 | 3 | 84 % | 100 % | 67,5 % | 0 de 0 | 19,8 M | 1 |
 | 7 | 2 | 100 % | 100 % | 100 % | 0 de 0 | 13 M | 0 |
+| 8 | 1 | 100 % | 100 % | 100 % | 0 de 0 | 6,7 M | 0 |
+| 9 | 3 | 100 % | 100 % | 100 % | 0 de 0 | 19,9 M | 0 |
 
-## La ronda más reciente · ronda 7
+## La ronda más reciente · ronda 9
 
 | Métrica | Casos | Resultado | Margen del 95 % |
 |---|---|---|---|
-| Señales · cobertura | 54 de 54 | 100 % | 93,3–100 % |
-| Señales · precisión | 54 de 54 | 100 % | 93,3–100 % |
-| Extracción · datos correctos | 152 de 152 | 100 % | 97,5–100 % |
+| Señales · cobertura | 81 de 81 | 100 % | 95,4–100 % |
+| Señales · precisión | 81 de 81 | 100 % | 95,4–100 % |
+| Extracción · datos correctos | 228 de 228 | 100 % | 98,3–100 % |
 | Control · sin ninguna señal | 0 de 0 | — | — |
 
-## Por industria y país · ronda 7
+## Por industria y país · ronda 9
 
 | Material | Agentes | Señales | De más | Extracción | Tokens |
 |---|---|---|---|---|---|
-| oil-gas · Colombia | Ariadna, Custodia | 27 de 27 | 0 | 76 de 76 | 6,3 M |
-| telecomunicaciones · Chile | Ariadna, Custodia | 27 de 27 | 0 | 76 de 76 | 6,8 M |
+| Servicios · Colombia | Ariadna, Custodia | 27 de 27 | 0 | 76 de 76 | 6,8 M |
+| construccion · Colombia | Ariadna, Custodia | 27 de 27 | 0 | 76 de 76 | 6,1 M |
+| logistica · Panamá | Ariadna, Custodia | 27 de 27 | 0 | 76 de 76 | 7 M |
 
-## Lo que falló, uno por uno · rondas 1–7
+## Lo que falló, uno por uno · rondas 1–9
 
-87 fallas en 18 corridas, cada una con el defecto que la explica: su origen dice si falló el agente o la prueba. Las cifras son las de la calificación original: 74 de esas fallas vinieron de la prueba —el arnés o la clave—, no del agente, y con la prueba corregida se califican como correctas.
+87 fallas en 22 corridas, cada una con el defecto que la explica: su origen dice si falló el agente o la prueba. Las cifras son las de la calificación original: 74 de esas fallas vinieron de la prueba —el arnés o la clave—, no del agente, y con la prueba corregida se califican como correctas.
 
 | Ronda | Material | Qué | Dónde | Defecto | Origen |
 |---|---|---|---|---|---|
@@ -176,7 +179,7 @@ Una ronda que no corre todas las entidades es parcial: la primera, pequeña, ant
 
 ## Consumo y próximo paso
 
-Las 7 rondas usaron 117,8 millones de tokens: 117,8 millones en las corridas calificadas y 0 en las que se repitieron después de corregir un defecto. En promedio, 6,5 millones por entidad.
+Las 9 rondas usaron 144,4 millones de tokens: 144,4 millones en las corridas calificadas y 0 en las que se repitieron después de corregir un defecto. En promedio, 6,6 millones por entidad.
 
 El material es sintético. Si una versión es estable o de laboratorio lo dice esta evidencia, no su número: estable, con el piso del margen del 95 % en 95 % o más en señales y en datos sobre la corrida más reciente de cada entidad, y ninguna señal en los controles (decisión 0020).
 

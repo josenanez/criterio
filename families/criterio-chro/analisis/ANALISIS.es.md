@@ -1,14 +1,14 @@
 # Análisis estadístico de las pruebas · familia CHRO
 
-Generado por `scripts/analisis_familias.py` desde `tests/evidencias/familias/chro/` · ronda más reciente: 9 · [English](ANALISIS.md)
+Generado por `scripts/analisis_familias.py` desde `tests/evidencias/familias/chro/` · ronda más reciente: 10 · [English](ANALISIS.md)
 
 No se edita a mano: cada cifra sale de la evidencia y el análisis se regenera con cada ronda.
 
 ## En una mirada
 
-La ronda más reciente, la 9, parcial, sobre 1 de las 12 entidades del material: 22 de 22 señales sembradas encontradas (margen del 95 %: 85,1–100 %) y 0 de más; 305 de 305 datos extraídos bien (100 %, margen del 95 %: 98,7–100 %); y 0 de 0 entidades de control sin ninguna señal.
+La ronda más reciente, la 10, parcial, sobre 1 de las 12 entidades del material: 26 de 26 señales sembradas encontradas (margen del 95 %: 87,1–100 %) y 0 de más; 435 de 435 datos extraídos bien (100 %, margen del 95 %: 99,1–100 %); y 0 de 0 entidades de control sin ninguna señal.
 
-Sumando las rondas 1–9, 366 de 367 señales encontradas, 7 de más y 5566 de 5636 datos bien. Las rondas repiten el mismo material: no son muestras independientes, y el margen se calcula sobre los casos de cada una.
+Sumando las rondas 1–10, 392 de 393 señales encontradas, 7 de más y 6001 de 6071 datos bien. Las rondas repiten el mismo material: no son muestras independientes, y el margen se calcula sobre los casos de cada una.
 
 ## Qué se probó y cómo
 
@@ -18,20 +18,20 @@ Cobertura: de las señales sembradas, cuántas encontró. Precisión: de las que
 
 |   |   |
 |---|---|
-| Rondas | 9; la más reciente, la 9, es parcial |
-| Material | oil-gas · Ecuador |
+| Rondas | 10; la más reciente, la 10, es parcial |
+| Material | Banca · Brasil |
 | Entidades de control |  |
-| Corridas de una entidad | 19 |
-| Señales sembradas | 367 |
-| Datos calificados | 5636 |
+| Corridas de una entidad | 20 |
+| Señales sembradas | 393 |
+| Datos calificados | 6071 |
 
-## Resultados acumulados · rondas 1–9
+## Resultados acumulados · rondas 1–10
 
 | Métrica | Casos | Resultado | Margen del 95 % |
 |---|---|---|---|
-| Señales · cobertura | 366 de 367 | 99,7 % | 98,4–100 % |
-| Señales · precisión | 366 de 373 | 98,1 % | 96,1–99,1 % |
-| Extracción · datos correctos | 5566 de 5636 | 98,8 % | 98,4–99,1 % |
+| Señales · cobertura | 392 de 393 | 99,7 % | 98,5–100 % |
+| Señales · precisión | 392 de 399 | 98,2 % | 96,4–99,2 % |
+| Extracción · datos correctos | 6001 de 6071 | 98,8 % | 98,5–99,1 % |
 | Control · sin ninguna señal | 4 de 5 | 80 % | 37,5–96,4 % |
 
 ## Evolución por ronda
@@ -51,25 +51,26 @@ Una ronda que no corre todas las entidades es parcial: la primera, pequeña, ant
 | 7 | 1 | 100 % | 100 % | 100 % | 0 de 0 | 9,1 M | 0 |
 | 8 | 5 | 100 % | 99,3 % | 99,5 % | 0 de 0 | 44,1 M | 3 |
 | 9 | 1 | 100 % | 100 % | 100 % | 0 de 0 | 9 M | 0 |
+| 10 | 1 | 100 % | 100 % | 100 % | 0 de 0 | 9 M | 1 |
 
-## La ronda más reciente · ronda 9
+## La ronda más reciente · ronda 10
 
 | Métrica | Casos | Resultado | Margen del 95 % |
 |---|---|---|---|
-| Señales · cobertura | 22 de 22 | 100 % | 85,1–100 % |
-| Señales · precisión | 22 de 22 | 100 % | 85,1–100 % |
-| Extracción · datos correctos | 305 de 305 | 100 % | 98,7–100 % |
+| Señales · cobertura | 26 de 26 | 100 % | 87,1–100 % |
+| Señales · precisión | 26 de 26 | 100 % | 87,1–100 % |
+| Extracción · datos correctos | 435 de 435 | 100 % | 99,1–100 % |
 | Control · sin ninguna señal | 0 de 0 | — | — |
 
-## Por industria y país · ronda 9
+## Por industria y país · ronda 10
 
 | Material | Agentes | Señales | De más | Extracción | Tokens |
 |---|---|---|---|---|---|
-| oil-gas · Ecuador | Cándido, Norma | 22 de 22 | 0 | 305 de 305 | 9 M |
+| Banca · Brasil | Cándido, Norma | 26 de 26 | 0 | 435 de 435 | 9 M |
 
-## Lo que falló, uno por uno · rondas 1–9
+## Lo que falló, uno por uno · rondas 1–10
 
-78 fallas en 19 corridas, cada una con el defecto que la explica: su origen dice si falló el agente o la prueba. Las cifras son las de la calificación original: 16 de esas fallas vinieron de la prueba —el arnés o la clave—, no del agente, y con la prueba corregida se califican como correctas.
+78 fallas en 20 corridas, cada una con el defecto que la explica: su origen dice si falló el agente o la prueba. Las cifras son las de la calificación original: 16 de esas fallas vinieron de la prueba —el arnés o la clave—, no del agente, y con la prueba corregida se califican como correctas.
 
 | Ronda | Material | Qué | Dónde | Defecto | Origen |
 |---|---|---|---|---|---|
@@ -156,24 +157,24 @@ Una ronda que no corre todas las entidades es parcial: la primera, pequeña, ant
 
 ![Defectos](defectos-es.svg)
 
-12 defectos registrados, cada uno con su origen, su corrección y la corrida que la verificó: 12 verificados y 0 por verificar. 8 vinieron del material, la clave o el arnés de pruebas, no de los agentes.
+13 defectos registrados, cada uno con su origen, su corrección y la corrida que la verificó: 13 verificados y 0 por verificar. 9 vinieron del material, la clave o el arnés de pruebas, no de los agentes.
 
 | Origen | Defectos |
 |---|---|
 | Material de prueba | 4 |
+| Clave de calificación | 3 |
 | Instrucciones del agente | 3 |
-| Clave de calificación | 2 |
 | Arnés de pruebas | 2 |
 | Comportamiento del modelo | 1 |
 
 | Agente | Defectos |
 |---|---|
-| Cándido | 7 |
-| Norma | 5 |
+| Cándido | 8 |
+| Norma | 6 |
 
 ## Consumo y próximo paso
 
-Las 9 rondas usaron 144,4 millones de tokens: 144,4 millones en las corridas calificadas y 0 en las que se repitieron después de corregir un defecto. En promedio, 7,6 millones por entidad.
+Las 10 rondas usaron 153,5 millones de tokens: 153,5 millones en las corridas calificadas y 0 en las que se repitieron después de corregir un defecto. En promedio, 7,7 millones por entidad.
 
 El material es sintético. Si una versión es estable o de laboratorio lo dice esta evidencia, no su número: estable, con el piso del margen del 95 % en 95 % o más en señales y en datos sobre la corrida más reciente de cada entidad, y ninguna señal en los controles (decisión 0020).
 
