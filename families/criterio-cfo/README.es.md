@@ -378,7 +378,7 @@ tiene que levantar, con el mismo detalle, **y qué no prueba el material**, en
 | **Chile** | ronda 5 | retail, minería, control | 5 | 26 de 26 | 24 de 24 | SII · RUT del emisor, tipo y folio · IVA del 19 % (F-16) |
 | **México** | ronda 6 | banca, retail, control | 6, 14–15 | 36 de 36 | 32 de 32 | SAT · RFC del emisor, serie y folio · IVA del 16 % (F-19) |
 | **Brasil** | ronda 7 | retail, minería, control | 7 | 24 de 24 | 24 de 25 | SEFAZ · chave de acesso de 44 dígitos · ICMS del 18 % (F-21, F-22) |
-| **Argentina** | ronda 8 | retail, minería, oil-gas, construccion, control | 8, 16–17 | 52 de 52 | 41 de 41 | ARCA · CAE · IVA del 21 % (F-24, F-25) |
+| **Argentina** | ronda 8 | retail, minería, construccion, oil-gas, control | 8, 16–17 | 52 de 52 | 41 de 41 | ARCA · CAE · IVA del 21 % (F-24, F-25) |
 | **Panamá** | ronda 9 | banca, retail, control | 9 | 27 de 27 | 24 de 24 | DGI · CUFE · ITBMS del 7 % (F-27, F-28) |
 | **Guatemala** | ronda 10 | retail, minería, servicios, control | 10, 16 | 35 de 35 | 33 de 33 | SAT · número de autorización (UUID) · IVA del 12 % (F-30, F-31, F-32) |
 | **Costa Rica** | ronda 11 | banca, retail, energia, control | 11, 17 | 40 de 40 | 33 de 33 | Ministerio de Hacienda · clave numérica (cincuenta posiciones) · IVA del 13 % (F-34, F-35) |

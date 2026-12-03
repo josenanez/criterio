@@ -282,6 +282,9 @@ ALIAS_ESCANER = {
     "estado": ["estado", "state", "status", "vulnerability_status", "vuln_status"],
     # El identificador del fabricante, para el hallazgo sin CVE: Plugin ID en Tenable (F-08), QID en Qualys.
     "plugin": ["plugin_id", "definition_id", "plugin", "qid"],
+    # El código del activo en el inventario, cuando la exportación lo trae además de su IP o su nombre: con él
+    # se reconoce el activo en el seguimiento y en las excepciones, que lo nombran por su código (CISO-18).
+    "id_activo": ["asset_id", "id_activo", "activo_id", "id_del_activo", "codigo_activo"],
 }
 # Los formatos de los fabricantes, cada uno con su fuente y con las columnas que lo identifican.
 # Tenable: la exportación CSV de hallazgos de Tenable Vulnerability Management (F-08): un hallazgo en
@@ -399,7 +402,7 @@ def escaneos(docs: Path, cfg: dict, no_proc: list, excl: list) -> list[dict]:
         except (OSError, ValueError) as err:
             no_proc.append({"archivo": rel(p, docs), "motivo": f"el JSON no se pudo leer: {err}"})
             continue
-        t = Hoja(p, ["activo", "vulnerabilidad"], ["titulo", "severidad", "cvss", "primera", "fecha", "estado", "plugin"], ALIAS_ESCANER, cols, crudas)
+        t = Hoja(p, ["activo", "vulnerabilidad"], ["titulo", "severidad", "cvss", "primera", "fecha", "estado", "plugin", "id_activo"], ALIAS_ESCANER, cols, crudas)
         if t.faltan:
             no_proc.append({"archivo": rel(p, docs), "motivo": f"faltan las columnas {', '.join(t.faltan)}: dilas en scanner.columns"})
             continue
@@ -408,10 +411,12 @@ def escaneos(docs: Path, cfg: dict, no_proc: list, excl: list) -> list[dict]:
         if not f:
             no_proc.append({"archivo": rel(p, docs), "motivo": "sin la fecha del escaneo, en el nombre del archivo o en una columna"})
             continue
-        filas, activos = [], set()
+        filas, activos, ids = [], set(), {}
         sin_sev = 0
         for x in t.filas:
             activos.add(norm(x["activo"]))
+            if x.get("id_activo") not in (None, ""):
+                ids[norm(x["id_activo"])] = norm(x["activo"])
             # Un hallazgo que el escáner ya no detecta (Tenable, «fixed», F-08) prueba que el activo se
             # escaneó, y no está abierto.
             if norm(x.get("estado")) in FIJADO:
@@ -425,7 +430,7 @@ def escaneos(docs: Path, cfg: dict, no_proc: list, excl: list) -> list[dict]:
         if sin_sev:
             no_proc.append({"archivo": rel(p, docs), "motivo": f"{sin_sev} filas sin severidad ni puntaje CVSS: no se les aplica un plazo"})
         nombre, fuente, cubre = formato_escaner(t.cabecera)
-        out.append({"archivo": rel(p, docs), "fecha": f, "filas": filas, "activos": activos, "formato": nombre, "fuente": fuente, "cubre": cubre})
+        out.append({"archivo": rel(p, docs), "fecha": f, "filas": filas, "activos": activos, "ids": ids, "formato": nombre, "fuente": fuente, "cubre": cubre})
     return sorted(out, key=lambda e: (e["fecha"], e["archivo"]))
 
 
@@ -491,8 +496,10 @@ def revisar_config(cfg: dict, rol: str) -> list[str]:
         faltan = [s for s in SEVERIDADES if s not in cont]
         if faltan:
             p.append(f"incident.containment_hours: faltan los plazos de contención de {', '.join(faltan)}, en horas, como los dice la política de respuesta a incidentes")
-        if numero((cfg.get("incident") or {}).get("review_days")) is None:
-            p.append("incident.review_days vacío: los días que da la política para la revisión posterior de un incidente cerrado")
+        _rd = (cfg.get("incident") or {}).get("review_days")
+        if (numero(_rd) is None and not isinstance(_rd, dict)) or (isinstance(_rd, dict) and not plazos(cfg, "incident", "review_days")):
+            p.append("incident.review_days vacío: los días que da la política para la revisión posterior de un incidente cerrado, uno para todo o uno por severidad "
+                     "({\"critica\": 5, \"alta\": 10}); incident.review_business_days en true si son hábiles")
     return p
 
 
@@ -527,11 +534,26 @@ ALIAS_SOA = {"control": ["control", "id_control", "numero", "control_id", "codig
              "aplicable": ["aplicable", "aplica", "applicable", "incluido"], "estado": ["estado", "implementacion", "estado_implementacion", "status"],
              "responsable": ["responsable", "dueno", "owner", "propietario"], "periodicidad": ["periodicidad", "frecuencia", "frequency", "cada"],
              "justificacion": ["justificacion", "justification"]}
-ALIAS_SISTEMAS = {"sistema": ["sistema", "system", "aplicacion"], "revision_dias": ["revision_dias", "revision_accesos_dias", "frecuencia_revision_dias", "cada_dias", "revision_de_accesos"],
-                  "criticidad": ["criticidad", "criticality"], "responsable": ["responsable", "owner", "dueno"]}
-ALIAS_TERCEROS = {"tercero": ["tercero", "proveedor", "third_party", "vendor"], "critico": ["critico", "critical", "es_critico"],
-                  "evaluacion_dias": ["evaluacion_dias", "frecuencia_evaluacion_dias", "cada_dias", "reevaluacion_dias"],
-                  "servicio": ["servicio", "service"]}
+# Una sola tabla de sistemas y terceros, con una columna que dice de qué es cada fila (CISO-17): cada uno
+# toma sus filas por esa columna, y la frecuencia de la revisión o de la evaluación por su nombre común.
+FRECUENCIA_COMUN = ["frecuencia_revision_evaluacion", "frecuencia_revision_o_evaluacion", "frecuencia", "periodicidad"]
+ALIAS_SISTEMAS = {"sistema": ["sistema", "system", "aplicacion", "codigo", "id_sistema"],
+                  "revision_dias": ["revision_dias", "revision_accesos_dias", "frecuencia_revision_dias", "cada_dias", "revision_de_accesos",
+                                    "frecuencia_revision"] + FRECUENCIA_COMUN,
+                  "criticidad": ["criticidad", "criticality"], "responsable": ["responsable", "owner", "dueno"], "tipo": ["tipo", "type", "clase"]}
+ALIAS_TERCEROS = {"tercero": ["tercero", "proveedor", "third_party", "vendor", "codigo", "id_tercero"], "critico": ["critico", "critical", "es_critico"],
+                  "evaluacion_dias": ["evaluacion_dias", "frecuencia_evaluacion_dias", "cada_dias", "reevaluacion_dias", "frecuencia_evaluacion"] + FRECUENCIA_COMUN,
+                  "criticidad": ["criticidad", "criticality", "nivel"], "servicio": ["servicio", "service"], "tipo": ["tipo", "type", "clase"]}
+ES_SISTEMA = ("sistema", "system", "aplicacion", "application")
+ES_TERCERO = ("tercero", "proveedor", "third", "vendor")
+# Con una criticidad por niveles y sin la columna «crítico», cuentan como críticos los dos niveles de arriba:
+# la evaluación periódica de un tercero se le exige al crítico y al alto (third_parties.critical_levels lo cambia).
+CRITICOS = ("critico", "critica", "critical", "alto", "alta", "high")
+
+
+def de_tipo(x: dict, prefijos: tuple) -> bool:
+    """En una tabla mixta, si la fila es de este tipo; sin la columna, todas lo son."""
+    return x.get("tipo") in (None, "") or norm(x["tipo"]).startswith(prefijos)
 ALIAS_RIESGOS = {"riesgo": ["riesgo", "id", "id_riesgo", "codigo", "risk"], "descripcion": ["descripcion", "description"],
                  "decision": ["decision", "tratamiento", "treatment"], "aceptado_por": ["aceptado_por", "aprobado_por", "accepted_by"],
                  "revision": ["revision", "fecha_revision", "revisar_el", "vence", "vigencia", "review_date"]}
@@ -614,9 +636,11 @@ def alexis(cfg: dict, periodo: str, hoy: dt.date) -> dict:
         if d and d <= hoy:
             revs.setdefault(norm(r.get("system")), []).append({"fecha": d, "fuente": r.get("source"), "revisor": r.get("reviewer")})
     sistemas = []
-    t = leer_tabla(docs, "00-referencia", ("sistemas",), ["sistema", "revision_dias"], ["criticidad", "responsable"], ALIAS_SISTEMAS,
+    t = leer_tabla(docs, "00-referencia", ("sistemas",), ["sistema", "revision_dias"], ["criticidad", "responsable", "tipo"], ALIAS_SISTEMAS,
                    cols.get("systems"), no_proc, "la tabla de sistemas con la frecuencia de su revisión de accesos")
     for x in t.filas if t else []:
+        if not de_tipo(x, ES_SISTEMA):
+            continue
         dias = dias_de(x["revision_dias"])
         hechas = sorted(revs.get(norm(x["sistema"]), []), key=lambda e: e["fecha"])
         ultima = hechas[-1] if hechas else None
@@ -640,10 +664,14 @@ def alexis(cfg: dict, periodo: str, hoy: dt.date) -> dict:
         if d and d <= hoy:
             evals.setdefault(norm(r.get("third_party")), []).append({"fecha": d, "fuente": r.get("source"), "resultado": r.get("result")})
     terceros = []
-    t = leer_tabla(docs, "00-referencia", ("terceros",), ["tercero", "evaluacion_dias"], ["critico", "servicio"], ALIAS_TERCEROS,
-                   cols.get("third_parties"), no_proc, "el registro de terceros con la frecuencia de su evaluación")
+    t = leer_tabla(docs, "00-referencia", ("terceros", "sistemas_y_terceros"), ["tercero", "evaluacion_dias"], ["critico", "criticidad", "servicio", "tipo"],
+                   ALIAS_TERCEROS, cols.get("third_parties"), no_proc, "el registro de terceros con la frecuencia de su evaluación")
+    niveles = {norm(v) for v in ((cfg.get("third_parties") or {}).get("critical_levels") or CRITICOS)}
     for x in t.filas if t else []:
-        critico = si(x.get("critico")) if x.get("critico") not in (None, "") else True
+        if not de_tipo(x, ES_TERCERO):
+            continue
+        critico = (si(x.get("critico")) if x.get("critico") not in (None, "") else
+                   norm(x["criticidad"]) in niveles if x.get("criticidad") not in (None, "") else True)
         dias = dias_de(x["evaluacion_dias"])
         hechas = sorted(evals.get(norm(x["tercero"]), []), key=lambda e: e["fecha"])
         ultima = hechas[-1] if hechas else None
@@ -701,10 +729,14 @@ ALIAS_ACTIVOS = {"activo": ["activo", "host", "hostname", "asset", "nombre", "eq
                  "ip": ["ip", "ip_address", "direccion_ip", "asset_ip_address"], "alcance": ["alcance", "en_alcance", "in_scope", "escanear"],
                  "criticidad": ["criticidad", "criticality"], "responsable": ["responsable", "owner", "dueno"], "tipo": ["tipo", "type"]}
 ALIAS_SEGUIMIENTO = {"activo": ALIAS_ESCANER["activo"], "vulnerabilidad": ALIAS_ESCANER["vulnerabilidad"],
-                     "estado": ["estado", "status", "state"], "cierre": ["fecha_cierre", "cerrada_el", "closed_on", "resuelta_el", "cierre"],
+                     "estado": ["estado", "status", "state", "estado_remediacion", "estado_de_remediacion", "remediation_status", "estado_del_ticket"], "cierre": ["fecha_cierre", "cerrada_el", "closed_on", "resuelta_el", "cierre"],
                      "ticket": ["ticket", "caso", "id_ticket", "solicitud"]}
 ALIAS_EXCEPCIONES = {"vulnerabilidad": ALIAS_ESCANER["vulnerabilidad"], "activo": ALIAS_ESCANER["activo"],
-                     "vence": ["vence", "vencimiento", "valida_hasta", "expira", "expires", "expiration_date", "expiry_date", "valid_until", "vigencia_hasta", "vigente_hasta"], "aprobada_por": ["aprobada_por", "aprobo", "approved_by"]}
+                     "vence": ["vence", "vencimiento", "valida_hasta", "expira", "expires", "expiration_date", "expiry_date", "valid_until", "vigencia_hasta", "vigente_hasta",
+                               "vencimiento_excepcion", "vence_la_excepcion", "excepcion_vence", "exception_expiry"],
+                     "aprobada_por": ["aprobada_por", "aprobo", "approved_by"],
+                     # En una sola tabla de seguimiento y excepciones, la columna que dice si la fila tiene una.
+                     "tiene_excepcion": ["tiene_excepcion", "con_excepcion", "excepcion", "has_exception"]}
 CERRADA = ("cerrada", "cerrado", "closed", "resuelta", "resuelto", "remediada", "remediado", "fixed", "corregida", "corregido")
 
 
@@ -748,10 +780,21 @@ def guillermo(cfg: dict, periodo: str, hoy: dt.date) -> dict:
 
     # Las excepciones aprobadas.
     excepciones = []
-    t = leer_tabla(docs, "60-remediacion", ("excepciones",), ["vulnerabilidad", "vence"], ["activo", "aprobada_por"], ALIAS_EXCEPCIONES,
+    # El seguimiento y las excepciones nombran el activo por su código; el escaneo, por su IP o su nombre.
+    equiv: dict[str, str] = {}
+    for e in scans:
+        equiv.update(e.get("ids") or {})
+
+    def canon(v) -> str:
+        n = norm(v)
+        return equiv.get(n, n)
+    t = leer_tabla(docs, "60-remediacion", ("excepciones", "remediacion_y_excepciones", "seguimiento_y_excepciones"), ["vulnerabilidad", "vence"],
+                   ["activo", "aprobada_por", "tiene_excepcion"], ALIAS_EXCEPCIONES,
                    cols.get("exceptions"), no_proc, "el registro de excepciones")   # sin columnas, se dice (CISO-15)
     for x in t.filas if t else []:
-        excepciones.append({"vuln": vuln_id(x["vulnerabilidad"]), "a": norm(x.get("activo")), "activo": x.get("activo") or "",
+        if (x.get("tiene_excepcion") not in (None, "") and not si(x["tiene_excepcion"])) or x.get("vence") in (None, ""):
+            continue
+        excepciones.append({"vuln": vuln_id(x["vulnerabilidad"]), "a": canon(x.get("activo")) if x.get("activo") else "", "activo": x.get("activo") or "",
                             "vence": fecha(x["vence"]), "aprobada_por": x.get("aprobada_por") or "", "cita": t.cita(x, docs)})
 
     def excepcion(a: str, v: str) -> dict | None:
@@ -798,7 +841,7 @@ def guillermo(cfg: dict, periodo: str, hoy: dt.date) -> dict:
     for x in t.filas if t else []:
         if norm(x["estado"]) not in CERRADA:
             continue
-        a, v, cerro = norm(x["activo"]), vuln_id(x["vulnerabilidad"]), fecha(x.get("cierre"))
+        a, v, cerro = canon(x["activo"]), vuln_id(x["vulnerabilidad"]), fecha(x.get("cierre"))
         if not cerro:
             no_proc.append({"archivo": rel(t.ruta, docs), "motivo": f"fila {x['_fila']}: cerrada sin fecha de cierre"})
             continue
@@ -866,13 +909,44 @@ def guillermo(cfg: dict, periodo: str, hoy: dt.date) -> dict:
 
 # ================================================================ Amparo · la respuesta y la recuperación
 
-ALIAS_MATRIZ = {"destinatario": ["destinatario", "a_quien", "notificar_a", "recipient", "autoridad"], "cuando": ["cuando", "condicion", "aplica", "when", "si"],
-                "plazo_horas": ["plazo_horas", "horas", "plazo", "deadline_hours"],
+ALIAS_MATRIZ = {"destinatario": ["destinatario", "a_quien", "notificar_a", "recipient", "autoridad", "destinatario_alcance"],
+                "cuando": ["cuando", "condicion", "aplica", "when", "si", "evento", "evento_prueba", "tipo_de_incidente"],
+                "plazo_horas": ["plazo_horas", "horas", "plazo", "deadline_hours", "plazo_fecha_programada"],
+                "categoria": ["categoria", "tipo_de_fila", "seccion"],
                 # Un plazo en días hábiles, como el de la autoridad de datos de Brasil (tres días úteis).
                 "plazo_dias_habiles": ["plazo_dias_habiles", "dias_habiles", "prazo_dias_uteis", "dias_uteis", "deadline_business_days"],
                 "norma": ["norma", "fuente", "regulacion", "base"]}
-ALIAS_CALENDARIO = {"prueba": ["prueba", "nombre", "test", "plan"], "tipo": ["tipo", "type"], "frecuencia_dias": ["frecuencia_dias", "cada_dias", "frecuencia", "periodicidad"],
-                    "sistema": ["sistema", "system", "respaldo"], "responsable": ["responsable", "owner"]}
+ALIAS_CALENDARIO = {"prueba": ["prueba", "nombre", "test", "plan", "evento_prueba"], "tipo": ["tipo", "type"], "frecuencia_dias": ["frecuencia_dias", "cada_dias", "frecuencia", "periodicidad"],
+                    "programada": ["fecha_programada", "programada", "plazo_fecha_programada", "scheduled", "fecha"],
+                    "sistema": ["sistema", "system", "respaldo", "destinatario_alcance", "alcance"], "responsable": ["responsable", "owner"],
+                    "categoria": ["categoria", "tipo_de_fila", "seccion"]}
+
+
+# Una sola tabla con la matriz de notificaciones y el calendario de continuidad, una columna dice de cuál es
+# cada fila (CISO-19). El evento y el plazo vienen en palabras: «Incidente crítico (P1)», «dentro de las 2 horas».
+def cuando_de(v) -> str | None:
+    n = norm(v)
+    if n in CUANDO:
+        return CUANDO[n]
+    if re.search(r"datos_personales|brecha_de_datos|personal_data", n):
+        return "datos"
+    if re.search(r"cliente", n):
+        return "clientes"
+    if re.search(r"critic|p1\b|_p1|grave", n):
+        return "critica"
+    if re.search(r"alt[oa]|p2\b|_p2", n):
+        return "alta"
+    return None
+
+
+def plazo_en_palabras(v) -> tuple:
+    """(horas, días hábiles) de un plazo escrito: «dentro de las 2 horas», «en 5 días hábiles»."""
+    t = str(v or "").lower()
+    m = re.search(r"(\d+(?:[.,]\d+)?)\s*(?:horas?|hours?|h\b)", t)
+    if m:
+        return float(m[1].replace(",", ".")), None
+    m = re.search(r"(\d+)\s*d[ií]as?\s*(?:h[áa]biles|[úu]teis|business)", t)
+    return (None, int(m[1])) if m else (None, None)
 CUANDO = {"todos": "todos", "todo": "todos", "siempre": "todos", "all": "todos",
           "critica": "critica", "criticos": "critica", "criticas": "critica", "solo_criticos": "critica",
           "alta_o_mas": "alta", "alta_o_superior": "alta", "critica_o_alta": "alta", "alta_y_critica": "alta",
@@ -893,7 +967,8 @@ def revisar_ficha_amparo(f: dict) -> list[str]:
             if x.get(c) and not fecha_hora(x[c]):
                 p.append(f"incidents[{i}]: {c} «{x[c]}» no es una fecha con hora")
         for j, n in enumerate(x.get("notifications") or []):
-            for c in ("to", "at", "source"):
+            # Una constancia que no dice la hora va sin `at`: el motor dice que el plazo no se puede comprobar.
+            for c in ("to", "source"):
                 if n.get(c) in (None, ""):
                     p.append(f"incidents[{i}].notifications[{j}]: falta {c}")
     for k, campos in (("reviews", ("incident", "date", "source")), ("tests", ("test", "date", "source"))):
@@ -912,6 +987,46 @@ def aplica(cuando: str, inc: dict) -> bool:
             or (cuando == "datos" and inc["datos"]) or (cuando == "clientes" and inc["clientes"]))
 
 
+def _palabras_prueba(v) -> set:
+    return {w for w in norm(v).split("_") if len(w) > 2 and not w.isdigit() and w not in ("prueba", "informe", "del", "los", "las", "test", "plan")}
+
+
+def programadas(docs: Path, cols: dict, no_proc: list, hechas: dict, hoy: dt.date, al: list) -> list:
+    """Las pruebas con fecha programada de una tabla mixta: la que pasó su fecha sin un informe desde
+    quince días antes de esa fecha está vencida. El informe se reconoce por las palabras de la prueba."""
+    rutas = hallar(docs / "00-referencia", "matriz", "calendario")
+    if not rutas:
+        no_proc.append({"archivo": "00-referencia/", "motivo": "no está el calendario de continuidad"})
+        return []
+    t = Hoja(rutas[-1], ["prueba", "programada"], ["sistema", "responsable", "categoria"], ALIAS_CALENDARIO, cols.get("calendar"))
+    if t.faltan:
+        no_proc.append({"archivo": rel(t.ruta, docs), "motivo": f"faltan las columnas {', '.join(t.faltan)}"})
+        return []
+    out = []
+    for x in t.filas:
+        if x.get("categoria") not in (None, "") and not norm(x["categoria"]).startswith(("continuidad", "prueba", "continuity", "recuperacion")):
+            continue
+        cuando = fecha(x["programada"])
+        if not cuando:
+            continue
+        pal = _palabras_prueba(x["prueba"])
+        restaura = bool(pal & {"restauracion", "restore", "respaldo", "respaldos", "backup", "backups"})
+        lista = sorted((e for k, v in hechas.items() for e in v
+                        if len(pal & _palabras_prueba(k)) >= min(2, len(pal)) and e["fecha"] >= cuando - dt.timedelta(days=15)),
+                       key=lambda e: e["fecha"])
+        hecha = lista[0] if lista else None
+        out.append({"prueba": x["prueba"], "tipo": "restauración" if restaura else "continuidad", "sistema": x.get("sistema") or "",
+                    "programada": iso(cuando), "ultima": iso(hecha["fecha"]) if hecha else None, "resultado": hecha["resultado"] if hecha else None,
+                    "vence": iso(cuando)})
+        if hecha or cuando >= hoy:
+            continue
+        k = norm(x["prueba"])
+        al.append(alerta("restore_test_overdue" if restaura else "continuity_test_overdue",
+                         f"{x['prueba']}: programada el {iso(cuando)} y sin informe de la prueba", t.cita(x, docs),
+                         responsable=x.get("responsable") or None, dias=(hoy - cuando).days, clave=f"prueba:{k}"))
+    return out
+
+
 def amparo(cfg: dict, periodo: str, hoy: dt.date) -> dict:
     _pais(cfg)
     docs = cfg["_docs"]
@@ -922,7 +1037,12 @@ def amparo(cfg: dict, periodo: str, hoy: dt.date) -> dict:
     no_proc: list[dict] = list(excl)
     cols = cfg.get("columns") or {}
     cont = plazos(cfg, "incident", "containment_hours")
-    rev_dias = numero((cfg.get("incident") or {}).get("review_days"))
+    # La revisión posterior: un plazo para todo o uno por severidad, en días calendario o hábiles (CISO-20).
+    _rd = (cfg.get("incident") or {}).get("review_days")
+    rev_sev = plazos(cfg, "incident", "review_days") if isinstance(_rd, dict) else {}
+    rev_dias = numero(_rd) if not isinstance(_rd, dict) else None
+    rev_habiles = bool((cfg.get("incident") or {}).get("review_business_days"))
+    feriados = set(cfg.get("holidays") or [])
     corte = fin_del_dia(hoy)
     citadas = {str(x.get("source")) for x in ficha.get("incidents") or []} | \
               {str(n.get("source")) for x in ficha.get("incidents") or [] for n in x.get("notifications") or []} | \
@@ -964,29 +1084,39 @@ def amparo(cfg: dict, periodo: str, hoy: dt.date) -> dict:
             elif tomo is None and horas(i["det"], corte) > limite:
                 al.append(alerta("incident_response_late", f"{i['id']}{' · ' + i['titulo'] if i['titulo'] else ''}: {i['sev']}, detectado el {i['det'].isoformat(timespec='minutes')} "
                                  f"y sin contención registrada; la política da {limite:g} horas", cita, clave=f"contencion:{i['id']}"))
-        if i["cerrado"] and rev_dias is not None:
-            tope = i["cerrado"] + dt.timedelta(days=int(rev_dias))
+        rdias = rev_sev.get(i["sev"]) if rev_sev else rev_dias
+        if i["cerrado"] and rdias is not None:
+            tope = N.dia_habil(i["cerrado"], int(rdias), feriados) if rev_habiles else i["cerrado"] + dt.timedelta(days=int(rdias))
+            unidad = f"{int(rdias)} días{' hábiles' if rev_habiles else ''}"
             if not rv and tope < hoy:
-                al.append(alerta("incident_without_review", f"{i['id']}: cerrado el {iso(i['cerrado'])} y sin revisión posterior; la política da {int(rev_dias)} días",
+                al.append(alerta("incident_without_review", f"{i['id']}: cerrado el {iso(i['cerrado'])} y sin revisión posterior; la política da {unidad}",
                                  cita, dias=(hoy - tope).days, clave=f"revision:{i['id']}"))
             elif rv and rv[0]["fecha"] > tope:
-                al.append(alerta("incident_without_review", f"{i['id']}: cerrado el {iso(i['cerrado'])} y revisado el {iso(rv[0]['fecha'])}, fuera de los {int(rev_dias)} días de la política",
+                al.append(alerta("incident_without_review", f"{i['id']}: cerrado el {iso(i['cerrado'])} y revisado el {iso(rv[0]['fecha'])}, fuera de los {unidad} de la política",
                                  [cita, {"archivo": rv[0]["fuente"]}], dias=(rv[0]["fecha"] - tope).days, clave=f"revision:{i['id']}"))
 
     # 2 · Las notificaciones de la matriz.
     notifs = []
-    t = leer_tabla(docs, "00-referencia", ("matriz_notificaciones", "notificaciones"), ["destinatario", "cuando"], ["plazo_horas", "plazo_dias_habiles", "norma"],
-                   ALIAS_MATRIZ, cols.get("notifications"), no_proc, "la matriz de notificaciones")
+    t = leer_tabla(docs, "00-referencia", ("matriz_notificaciones", "notificaciones", "matriz"), ["destinatario", "cuando"],
+                   ["plazo_horas", "plazo_dias_habiles", "norma", "categoria"], ALIAS_MATRIZ, cols.get("notifications"), no_proc, "la matriz de notificaciones")
     reglas = []
     feriados = set(cfg.get("holidays") or [])
     for x in t.filas if t else []:
-        c = CUANDO.get(norm(x["cuando"]))
-        h, dh = numero(x.get("plazo_horas")), numero(x.get("plazo_dias_habiles"))
-        if not c or (h is None and dh is None):
-            no_proc.append({"archivo": rel(t.ruta, docs), "motivo": f"fila {x['_fila']}: «{x['cuando']}» no es todos, crítica, alta o más, datos personales ni clientes afectados, o el plazo no es un número de horas ni de días hábiles"})
+        if x.get("categoria") not in (None, "") and not norm(x["categoria"]).startswith(("notificacion", "notification")):
             continue
-        reglas.append({"destinatario": x["destinatario"], "cuando": c, "horas": h, "dias_habiles": None if h is not None else int(dh),
-                       "norma": x.get("norma") or "", "cita": t.cita(x, docs)})
+        c = cuando_de(x["cuando"])
+        h, dh = numero(x.get("plazo_horas")), numero(x.get("plazo_dias_habiles"))
+        if h is None and dh is None:
+            h, dh = plazo_en_palabras(x.get("plazo_horas"))
+        if not c or (h is None and dh is None):
+            no_proc.append({"archivo": rel(t.ruta, docs), "motivo": f"fila {x['_fila']}: " + (
+                f"«{x['cuando']}» no es todos, crítica, alta o más, datos personales ni clientes afectados" if not c else
+                f"el plazo «{str(x.get('plazo_horas') or x.get('plazo_dias_habiles') or '')[:60]}» no es un número de horas ni de días hábiles")})
+            continue
+        # «Supervisor financiero + CSIRT nacional»: cada destinatario es su propia notificación.
+        for d_ in [z.strip() for z in re.split(r"\s+\+\s+|\s*;\s*", str(x["destinatario"])) if z.strip()]:
+            reglas.append({"destinatario": d_, "cuando": c, "horas": h, "dias_habiles": None if h is not None else int(dh),
+                           "norma": x.get("norma") or "", "cita": t.cita(x, docs)})
 
     def plazo_de(r: dict) -> str:
         return f"{r['horas']:g} horas" if r["horas"] is not None else f"{r['dias_habiles']} días hábiles"
@@ -1001,8 +1131,9 @@ def amparo(cfg: dict, periodo: str, hoy: dt.date) -> dict:
             d = norm(r["destinatario"])
             # El destinatario por sus palabras completas: «ANP» (el regulador del petróleo) no es «ANPD» (el de los datos).
             dp = set(d.split("_"))
-            hecha = sorted((n for n in i["notifs"] if n["cuando"] and (dp <= set(norm(n["a"]).split("_")) or set(norm(n["a"]).split("_")) <= dp)),
-                           key=lambda n: n["cuando"])
+            es_suya = [n for n in i["notifs"] if dp <= set(norm(n["a"]).split("_")) or set(norm(n["a"]).split("_")) <= dp]
+            hecha = sorted((n for n in es_suya if n["cuando"]), key=lambda n: n["cuando"])
+            sin_hora = [n for n in es_suya if not n["cuando"]]
             n = hecha[0] if hecha else None
             notifs.append({"incidente": i["id"], "destinatario": r["destinatario"], "tope": tope.isoformat(timespec="minutes"),
                            "hecha": n["cuando"].isoformat(timespec="minutes") if n else None, "norma": r["norma"],
@@ -1012,6 +1143,10 @@ def amparo(cfg: dict, periodo: str, hoy: dt.date) -> dict:
                 al.append(alerta("incident_notification_late", f"{i['id']} → {r['destinatario']}: notificado el {n['cuando'].isoformat(timespec='minutes')}, "
                                  f"{horas(tope, n['cuando']):g} horas después del plazo de {plazo_de(r)}{' (' + r['norma'] + ')' if r['norma'] else ''}",
                                  [r["cita"], {"archivo": n["fuente"]}], clave=k))
+            elif not n and sin_hora and tope < corte:
+                al.append(alerta("incident_notification_late", f"{i['id']} → {r['destinatario']}: hay constancia de la notificación pero no dice la hora; "
+                                 f"el plazo de {plazo_de(r)}{' (' + r['norma'] + ')' if r['norma'] else ''} no se puede comprobar",
+                                 [r["cita"], {"archivo": sin_hora[0]["fuente"]}], clave=k))
             elif not n and tope < corte:
                 al.append(alerta("incident_notification_late", f"{i['id']} → {r['destinatario']}: la matriz pide notificar en {plazo_de(r)}"
                                  f"{' (' + r['norma'] + ')' if r['norma'] else ''} y la ficha no registra la notificación",
@@ -1025,7 +1160,10 @@ def amparo(cfg: dict, periodo: str, hoy: dt.date) -> dict:
             hechas.setdefault(norm(x.get("test")), []).append({"fecha": d, "fuente": x.get("source"), "resultado": x.get("result")})
     pruebas = []
     t = leer_tabla(docs, "00-referencia", ("calendario",), ["prueba", "tipo", "frecuencia_dias"], ["sistema", "responsable"], ALIAS_CALENDARIO,
-                   cols.get("calendar"), no_proc, "el calendario de continuidad")
+                   cols.get("calendar"), [] if hallar(docs / "00-referencia", "matriz") else no_proc, "el calendario de continuidad")
+    if t is None:
+        # El calendario dentro de la matriz, con la fecha programada de cada prueba (CISO-19).
+        pruebas += programadas(docs, cols, no_proc, hechas, hoy, al)
     for x in t.filas if t else []:
         dias = dias_de(x["frecuencia_dias"])
         restaura = norm(x["tipo"]).startswith(RESTAURACION)
@@ -1046,7 +1184,7 @@ def amparo(cfg: dict, periodo: str, hoy: dt.date) -> dict:
     partes = {
         "resilience-scan": {"incidentes": len(incs), "revisiones": sum(len(v) for v in revisiones.values()), "pruebas": len(ficha.get("tests") or []),
                             "excluidos": excl, "fuentes": ["F-04"]},
-        "incident-timeline": {"incidentes": linea, "plazos": {s: cont.get(s) for s in SEVERIDADES}, "revision_dias": rev_dias, "fuentes": ["F-04"]},
+        "incident-timeline": {"incidentes": linea, "plazos": {s: cont.get(s) for s in SEVERIDADES}, "revision_dias": rev_sev or rev_dias, "revision_habiles": rev_habiles, "fuentes": ["F-04"]},
         "notifications": {"notificaciones": notifs},
         "continuity-tests": {"pruebas": pruebas},
     }
@@ -1147,7 +1285,9 @@ def _cuerpo(r: dict, comando: str, p: dict | None) -> list[str]:
     elif comando == "incident-timeline":
         pl = p["plazos"]
         l += ["**Plazos de contención de la política:** " + " · ".join(f"{s} {pl[s]:g} h" if pl[s] is not None else f"{s} —" for s in SEVERIDADES)
-              + (f" · **Revisión posterior:** {int(p['revision_dias'])} días" if p["revision_dias"] is not None else ""), "",
+              + ((f" · **Revisión posterior:** " + (", ".join(f"{k} {int(v)}" for k, v in p["revision_dias"].items()) if isinstance(p["revision_dias"], dict)
+                                                    else str(int(p["revision_dias"]))) + f" días{' hábiles' if p.get('revision_habiles') else ''}")
+                 if p["revision_dias"] not in (None, {}) else ""), "",
               "| Incidente | Severidad | Detectado | Contenido | Horas | Plazo | Cerrado | Revisión |", "|---|---|---|---|---|---|---|---|"]
         l += [f"| {i['id']}{' · ' + i['titulo'] if i['titulo'] else ''} | {i['severidad']} | {i['detectado']} | {i['contenido'] or '—'} | "
               f"{_m(i['horas']) if i['horas'] is not None else '—'} | {_m(i['plazo_horas']) if i['plazo_horas'] is not None else '—'} | {i['cerrado'] or '—'} | {i['revision'] or '—'} |"
@@ -1357,6 +1497,19 @@ def selftest() -> int:
             ("risk_acceptance_expired", "riesgo:r_01"), ("soa_control_unassigned", "responsable:8.16"),
             ("third_party_assessment_overdue", "tercero:pagos_dos")])
         ok("Alexis: la ficha está completa y cita lo que hay", r["record_issues"], [])
+        # Una sola tabla de sistemas y terceros, con su tipo y la criticidad por niveles (CISO-17): lo mismo.
+        antes_ = sorted((a["signal"], a["key"]) for a in r["alertas"])
+        orig = {f: f.read_text(encoding="utf-8") for f in (ref / "sistemas.csv", ref / "terceros.csv")}
+        for f in orig:
+            f.unlink()
+        _csv(ref / "sistemas-y-terceros.csv", [["Inventario de sistemas y terceros"], [], ["Tipo", "Código", "Criticidad", "Frecuencia Revisión / Evaluación"],
+                                              ["Sistema", "Core bancario", "Crítico", "90"], ["Sistema", "Correo", "Medio", "180"],
+                                              ["Tercero", "Nube Uno", "Crítico", "Anual"], ["Tercero", "Papelería", "Bajo", "Anual"], ["Tercero", "Pagos Dos", "Alto", "365"]])
+        ok("Alexis: sistemas y terceros en una sola tabla dan lo mismo (CISO-17)",
+           sorted((a["signal"], a["key"]) for a in alexis(cfg, "2026-10", hoy)["alertas"]), antes_)
+        (ref / "sistemas-y-terceros.csv").unlink()
+        for f, txt in orig.items():
+            f.write_text(txt, encoding="utf-8")
         ok("Alexis: lo excluido queda en lo no procesado", sum(1 for x in r["no_procesado"] if x["motivo"].startswith("excluido")), 2)
         md = reporte(r, "control-evidence", "0.0.0")
         ok("el reporte sigue el orden común", [x for x in md.splitlines() if x.startswith("## ")],
@@ -1392,6 +1545,20 @@ def selftest() -> int:
             ("vuln_closed_without_rescan", "cierre:srv_01:CVE-2024-3400"), ("vuln_closed_without_rescan", "cierre:srv_03:CVE-2022-9999"),
             ("vuln_exception_expired", "excepcion:CVE-2022-2222:srv_03"), ("vuln_past_sla", "sla:srv_01:CVE-2024-3400"),
             ("vuln_past_sla", "sla:srv_03:CVE-2022-2222")])
+        # El seguimiento y las excepciones en una sola tabla (CISO-18): lo mismo.
+        antes_ = sorted((a["signal"], a["key"]) for a in r["alertas"])
+        orig = {f: f.read_text(encoding="utf-8") for f in (docs / "60-remediacion" / "excepciones.csv", docs / "60-remediacion" / "seguimiento.csv")}
+        for f in orig:
+            f.unlink()
+        _csv(docs / "60-remediacion" / "remediacion-y-excepciones.csv",
+             [["Activo", "CVE", "Estado Remediación", "Fecha Cierre", "Tiene Excepción", "Aprobada Por", "Vencimiento Excepción"],
+              ["srv-01", "CVE-2023-1111", "Cerrada", "2026-09-01", "No", "", ""], ["srv-01", "CVE-2024-3400", "Cerrada", "2026-09-15", "No", "", ""],
+              ["srv-03", "CVE-2022-9999", "Cerrada", "2026-10-12", "No", "", ""], ["srv-03", "CVE-2022-2222", "Abierta", "", "Sí", "CISO", "2026-09-30"]])
+        ok("Guillermo: seguimiento y excepciones en una sola tabla dan lo mismo (CISO-18)",
+           sorted((a["signal"], a["key"]) for a in guillermo(cfg, "2026-10", hoy)["alertas"]), antes_)
+        (docs / "60-remediacion" / "remediacion-y-excepciones.csv").unlink()
+        for f, txt in orig.items():
+            f.write_text(txt, encoding="utf-8")
         ok("Guillermo: lo que el último escaneo no encontró ya no está abierto",
            sorted((x["activo"], x["vulnerabilidad"]) for x in r["partes"]["vuln-sla"]["abiertas"]),
            [("srv-01", "CVE-2024-3400"), ("srv-02", "CVE-2025-5555"), ("srv-03", "CVE-2022-2222")])
@@ -1427,6 +1594,37 @@ def selftest() -> int:
             ("incident_notification_late", "notificacion:INC-0102:comite_de_riesgos"),
             ("incident_response_late", "contencion:INC-0101"), ("incident_without_review", "revision:INC-0101"),
             ("restore_test_overdue", "prueba:restauracion_del_core")])
+        # La matriz y el calendario en una sola tabla, el evento y el plazo en palabras, la prueba con fecha
+        # programada (CISO-19); la revisión por severidad en días hábiles (CISO-20); una constancia sin hora.
+        orig = {f: f.read_text(encoding="utf-8") for f in (ref / "matriz-notificaciones.csv", ref / "calendario-continuidad.csv")}
+        for f in orig:
+            f.unlink()
+        _csv(ref / "matriz-notificaciones-continuidad.csv",
+             [["Categoría", "Evento / Prueba", "Destinatario / Alcance", "Plazo / Fecha Programada"],
+              ["Notificación", "Incidente cibernético crítico (P1)", "Superintendencia + Comité de riesgos", "dentro de las 24 horas de detectado"],
+              ["Notificación", "Brecha de datos personales", "Autoridad de datos", "72 horas"],
+              ["Notificación", "Incidente crítico", "Auditoría", "según la norma vigente"],
+              ["Continuidad", "Plan de continuidad del core", "Core bancario", "2026-09-30"],
+              ["Continuidad", "Restauración de respaldos del core", "Core bancario", "2026-06-01"]])
+        cfg["incident"] = {"containment_hours": {"critica": 4, "alta": 24, "media": 72, "baja": 168},
+                           "review_days": {"critica": 5, "media": 3}, "review_business_days": True}
+        f_ = est / "resiliencia" / "2026-10" / "ficha.json"
+        fi = leer_json(f_, {})
+        fi["incidents"][0]["notifications"][0].pop("at")
+        fi["tests"][1]["test"] = "Restauración de respaldos del core"
+        escribir_json(f_, fi)
+        r2 = amparo(cfg, "2026-10", hoy)
+        ok("Amparo: una sola tabla de notificaciones y pruebas, la revisión en días hábiles por severidad (CISO-19, CISO-20)",
+           sorted((a["signal"], a["key"]) for a in r2["alertas"]),
+           [("continuity_test_overdue", "prueba:plan_de_continuidad_del_core"), ("incident_notification_late", "notificacion:INC-0101:autoridad_de_datos"),
+            ("incident_notification_late", "notificacion:INC-0101:superintendencia"),
+            ("incident_response_late", "contencion:INC-0101"), ("incident_without_review", "revision:INC-0101")])
+        ok("Amparo: la constancia sin hora se dice así, no como no hecha",
+           any("no dice la hora" in a["detail"] for a in r2["alertas"] if a["key"] == "notificacion:INC-0101:superintendencia"), True)
+        ok("Amparo: el plazo que no es un número se dice", any("según la norma vigente" in x["motivo"] for x in r2["no_procesado"]), True)
+        for f, txt in orig.items():
+            f.write_text(txt, encoding="utf-8")
+        (ref / "matriz-notificaciones-continuidad.csv").unlink()
         (t / "salida.md").write_text("lo que se mostró", encoding="utf-8")
         N.corrida(est, "notifications", t / "salida.md", "2026-10", None, hoy, r, "0.0.0")
         c = leer_json(est / "corridas.json", [])[-1]

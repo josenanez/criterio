@@ -41,6 +41,7 @@ from __future__ import annotations
 import calendar
 import datetime as dt
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -70,6 +71,9 @@ REGULADOR = {"CO": "F-10", "PE": "F-11", "BR": "F-12"}
 
 # ================================================================ las tablas
 
+MONEDA_AL_FINAL = re.compile(r"_(ars|bob|brl|clp|cop|crc|dop|eur|gtq|hnl|mxn|nio|pab|pen|pyg|usd|uyu|ves)$")
+
+
 class Hoja:
     """Una tabla con sus columnas canónicas, por su cabecera o por el mapeo de la configuración, y la
     fila de origen de cada dato para citarla."""
@@ -88,10 +92,13 @@ class Hoja:
                 inicio = i
                 break
         cab = [norm(x) for x in filas[inicio]]
+        # «Monto pérdida (ARS)»: la moneda entre paréntesis no cambia la columna.
+        sin_moneda = [MONEDA_AL_FINAL.sub("", c) for c in cab]
         for campo, cs in cand.items():
             for c in cs:
-                if c in cab and cab.index(c) not in self.mapa.values():
-                    self.mapa[campo] = cab.index(c)
+                i = cab.index(c) if c in cab else (sin_moneda.index(c) if c in sin_moneda else None)
+                if i is not None and i not in self.mapa.values():
+                    self.mapa[campo] = i
                     break
         self.faltan = [c for c in requeridas if c not in self.mapa]
         if self.faltan:
@@ -137,32 +144,35 @@ ALIAS = {
                 "ultima_revision": ["fecha_ultima_revision", "fecha_de_ultima_revision", "ultima_revision", "last_review", "last_review_date",
                                     "data_da_ultima_revisao", "ultima_revisao"],
                 "unidad": ["unidad", "unidad_de_medida", "unit", "unit_of_measure", "unidade"]},
-    "indicadores": {"indicador": ["indicador", "id_indicador", "kri", "codigo", "id", "indicator"],
+    "indicadores": {"indicador": ["indicador", "id_indicador", "kri", "id_kri", "codigo", "id", "indicator"],
                     "nombre": ["nombre", "descripcion", "nombre_kri", "nombre_del_indicador", "name", "description", "nome"],
                     "riesgo": ["riesgo", "id_riesgo", "riesgo_asociado", "risk_id", "risk", "risco"],
                     "alerta": ["umbral_de_alerta", "umbral_alerta", "alerta", "amber", "warning_threshold", "limiar_de_alerta"],
-                    "limite": ["umbral_de_limite", "umbral_limite", "limite", "red", "limit_threshold", "limiar_de_limite"],
+                    "limite": ["umbral_de_limite", "umbral_limite", "limite", "red", "limit_threshold", "limiar_de_limite",
+                               # El catálogo que trae límites e indicadores juntos: el umbral de límite del indicador es el valor del límite.
+                               "valor_limite", "valor_del_limite"],
                     "sentido": ["sentido", "direccion", "direction"],
                     "dueno": ["dueno", "responsable", "owner", "responsavel"]},
     "exposicion": {"limite": ["limite", "id_limite", "codigo", "limit_id", "limit"],
-                   "valor": ["exposicion", "valor", "valor_reportado", "valor_medido", "exposure", "value", "measured_value", "exposicao"],
+                   "valor": ["exposicion", "valor", "valor_reportado", "valor_medido", "valor_expuesto", "exposicion_reportada", "exposure", "value", "measured_value", "exposicao"],
                    "periodo": ["periodo", "corte", "fecha_de_corte", "fecha_corte", "mes", "period", "as_of", "data_de_corte"],
                    "reporte": ["fecha_de_reporte", "fecha_reporte", "reportado_el", "reported_on", "report_date", "data_do_reporte", "data_de_reporte"],
                    "area": ["area", "reporta", "area_que_reporta", "unidad", "business_unit"]},
     "planes": {"limite": ["limite", "id_limite", "limit_id", "limit"],
-               "id": ["id_plan", "plan_id", "codigo_plan", "id_do_plano"],
+               "id": ["id_plan", "plan_id", "codigo_plan", "id_do_plano", "id_plan_exceso", "id_del_plan"],
                "plan": ["plan", "plan_de_accion", "descripcion_del_plan_de_accion", "accion", "action_plan", "action", "plano_de_acao", "plano", "acao"],
                "responsable": ["responsable", "dueno", "owner", "responsavel"],
-               "fecha": ["fecha_compromiso", "fecha_comprometida", "fecha", "vence", "due_date", "data_compromisso", "prazo"],
+               "fecha": ["fecha_compromiso", "fecha_comprometida", "fecha_comprometida_plan", "fecha", "vence", "due_date", "data_compromisso", "prazo"],
                # El exceso al que responde el plan, su estado y quién lo aprobó, si la tabla los trae.
-               "exceso": ["fecha_del_exceso", "fecha_exceso", "breach_date", "data_do_excesso"],
-               "estado": ["estado", "status", "situacion", "situacao"],
+               # En la tabla de exposición con sus planes, el exceso es el del corte de la fila.
+               "exceso": ["fecha_del_exceso", "fecha_exceso", "breach_date", "data_do_excesso", "fecha_corte", "fecha_de_corte"],
+               "estado": ["estado_plan", "estado_del_plan", "estado", "status", "situacion", "situacao"],
                "aprobacion": ["aprobado_por", "aprobador", "aprobador_del_exceso_dispensa", "aprobacion", "approved_by", "aprovado_por"]},
     "valores": {"indicador": ["indicador", "id_indicador", "kri", "indicator"],
                 "valor": ["valor", "valor_medido", "resultado", "value", "measured_value"],
                 "periodo": ["periodo", "mes", "corte", "period"]},
     "acciones": {"indicador": ["indicador", "id_indicador", "kri", "indicator"],
-                 "accion": ["accion", "accion_registrada", "plan", "action", "acao", "acao_registrada"],
+                 "accion": ["accion", "accion_registrada", "accion_acordada", "plan", "action", "acao", "acao_registrada"],
                  "periodo": ["periodo", "mes", "period"],
                  "responsable": ["responsable", "dueno", "owner", "responsavel"]},
     "eventos": {"evento": ["evento", "id_evento", "codigo", "id", "event_id", "event"],
@@ -170,10 +180,10 @@ ALIAS = {
                 "descubrimiento": ["fecha_de_descubrimiento", "fecha_descubrimiento", "descubrimiento", "discovery_date", "data_de_descoberta"],
                 "registro": ["fecha_de_registro", "fecha_registro", "registro", "registered_on", "registration_date", "data_de_registro"],
                 "proceso": ["proceso", "area", "process", "processo"],
-                "tipo": ["tipo", "tipo_de_evento", "tipo_de_evento_basilea", "tipo_evento_basilea", "categoria_basilea", "clase", "categoria",
+                "tipo": ["tipo", "tipo_de_evento", "tipo_de_evento_basilea", "tipo_evento_basilea", "categoria_basilea", "tipo_basilea", "clase_basilea", "categoria",
                          "event_type", "basel_event_type", "type"],
                 "causa": ["causa", "causa_raiz", "categoria_causa", "cause", "root_cause"],
-                "monto": ["monto", "perdida", "monto_de_perdida", "perdida_bruta", "gross_loss", "amount", "loss", "valor_da_perda", "perda"],
+                "monto": ["monto", "perdida", "monto_de_perdida", "monto_perdida", "monto_de_la_perdida", "perdida_bruta", "gross_loss", "amount", "loss", "valor_da_perda", "perda"],
                 "riesgo": ["riesgo", "id_riesgo", "riesgo_asociado", "id_riesgo_asociado", "risk_id", "risk", "risco"]},
 }
 REQ = {"matriz": ["riesgo"], "limites": ["limite", "valor"], "indicadores": ["indicador"], "exposicion": ["limite", "valor"],
@@ -210,13 +220,26 @@ def tabla(cfg: dict, que: str, no_proc: list, periodo: str | None = None) -> Hoj
     return t
 
 
+TRIMESTRE = re.compile(r"(\d{4})\s*[-_/ ]?\s*[QqTt]\s*([1-4])\b|\b[QqTt]\s*([1-4])\s*[-_/ ]?\s*(\d{4})")
+
+
+def mes_de(p) -> str:
+    """El mes de un periodo: «2026-09-30», «2026-09» o un trimestre («2026-Q3», «T3 2026»), que es su último mes."""
+    p = str(p or "").strip()
+    d = fecha(p)
+    if d:
+        return iso(d)[:7]
+    m = TRIMESTRE.search(p)
+    if m:
+        a, q = (m[1], m[2]) if m[1] else (m[4], m[3])
+        return f"{a}-{int(q) * 3:02d}"
+    return p[:7]
+
+
 def _del_periodo(x: dict, periodo: str) -> bool:
     """Una fila sin periodo es del periodo de su archivo; una con periodo, solo si es el que se evalúa."""
     p = str(x.get("periodo") or "").strip()
-    if not p:
-        return True
-    d = fecha(p)
-    return (iso(d)[:7] if d else p[:7]) == periodo
+    return not p or mes_de(p) == periodo
 
 
 # ================================================================ la configuración
@@ -367,6 +390,9 @@ def severo(cfg: dict, periodo: str, hoy: dt.date) -> dict:
             exposiciones[norm(x["limite"])] = x
     planes: dict[str, list] = {}
     for x in pla.filas if pla else []:
+        # En la exposición con sus planes, una fila sin plan no es un plan (CRO-…): solo el límite y su corte.
+        if not any(str(x.get(k) or "").strip() for k in ("id", "plan", "fecha")):
+            continue
         exc = fecha(x.get("exceso"))
         if exc and exc > fin:                     # un plan de un exceso posterior al periodo no lo cubre
             continue
@@ -562,7 +588,8 @@ def casandra(cfg: dict, periodo: str, hoy: dt.date) -> dict:
         indicadores.append({"indicador": x["indicador"], "nombre": x.get("nombre"), "riesgo": x.get("riesgo"), "alerta": alerta_u, "limite": limite_u,
                             "sentido": "menor es peor" if menor else "mayor es peor", "valor": v, "zona": zona, "accion": k in con_accion})
         if r is None:
-            if val is not None:
+            # Un periodo que todavía no cierra no tiene por qué tener su valor.
+            if val is not None and _fin(periodo) < hoy:
                 al.append(alerta("kri_not_reported", f"{nom}: no tiene valor en {periodo}", kri.cita(x, docs), responsable=x.get("dueno") or None,
                                  clave=f"reporte:{x['indicador']}"))
             continue
@@ -800,6 +827,16 @@ def selftest() -> int:
     def _x(ruta: Path, filas: list[list]) -> None:
         ruta.parent.mkdir(parents=True, exist_ok=True)
         _xlsx(ruta, filas)
+
+    # Las exportaciones GRC de la fase 3: los trimestres, la moneda en el encabezado y la exposición con sus planes.
+    ok("un trimestre es su último mes", [mes_de(x) for x in ("2026-Q3", "T3 2026", "Q2-2026", "2026-09-30", "2026-09")],
+       ["2026-09", "2026-09", "2026-06", "2026-09", "2026-09"])
+    with tempfile.TemporaryDirectory() as t_:
+        f_ = Path(t_) / "eventos.xlsx"
+        _x(f_, [["Base de eventos"], [], ["ID Evento", "Tipo Basilea", "Monto Pérdida (ARS)"], ["EVT-01", "Fraude Externo", 65000000]])
+        h_ = Hoja(f_, ["evento"], ["tipo", "monto"], ALIAS["eventos"])
+        ok("la moneda entre paréntesis no cambia la columna", (h_.faltan, h_.filas[0].get("tipo"), h_.filas[0].get("monto")),
+           ([], "Fraude Externo", "65000000"))
 
     hoy = dt.date(2026, 11, 25)
     ok("el cierre del periodo", [iso(_fin("2026-10")), iso(_fin("2024-02"))], ["2026-10-31", "2024-02-29"])

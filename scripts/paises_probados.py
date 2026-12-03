@@ -149,7 +149,7 @@ def seccion(sigla: str, i: str) -> str:
             todos = set().union(*(x["agentes"] for x in de_e))
             ultima.append(max((x for x in de_e if x["agentes"] == todos), key=lambda x: (x["ronda"], x["carpeta"])))
         ents = sorted({(x["control"], x["industria"]) for x in de_c},
-                      key=lambda v: (v[0], ORDEN.index(v[1]) if v[1] in ORDEN else len(ORDEN)))
+                      key=lambda v: (v[0], ORDEN.index(v[1]) if v[1] in ORDEN else len(ORDEN), v[1]))
         nombres = [t["control"] if ctl else t["publica"] if ind == "publica" else t["ind"].get(ind, ind) for ctl, ind in ents]
         a, b = sum(x["acertadas"] for x in ultima), sum(x["esperadas"] for x in ultima)
         mas = sum(x["de_mas"] for x in ultima)

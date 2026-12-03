@@ -378,7 +378,7 @@ family, in [`docs/pruebas.md`](../../docs/pruebas.md).
 | **Chile** | round 5 | retail, mining, control | 5 | 26 of 26 | 24 of 24 | SII · IVA at 19 % (F-16) |
 | **Mexico** | round 6 | banking, retail, control | 6, 14–15 | 36 of 36 | 32 of 32 | SAT · IVA at 16 % (F-19) |
 | **Brazil** | round 7 | retail, mining, control | 7 | 24 of 24 | 24 of 25 | SEFAZ · ICMS at 18 % (F-21, F-22) |
-| **Argentina** | round 8 | retail, mining, oil-gas, construccion, control | 8, 16–17 | 52 of 52 | 41 of 41 | ARCA · IVA at 21 % (F-24, F-25) |
+| **Argentina** | round 8 | retail, mining, construccion, oil-gas, control | 8, 16–17 | 52 of 52 | 41 of 41 | ARCA · IVA at 21 % (F-24, F-25) |
 | **Panama** | round 9 | banking, retail, control | 9 | 27 of 27 | 24 of 24 | DGI · ITBMS at 7 % (F-27, F-28) |
 | **Guatemala** | round 10 | retail, mining, servicios, control | 10, 16 | 35 of 35 | 33 of 33 | SAT · IVA at 12 % (F-30, F-31, F-32) |
 | **Costa Rica** | round 11 | banking, retail, energia, control | 11, 17 | 40 of 40 | 33 of 33 | Ministerio de Hacienda · IVA at 13 % (F-34, F-35) |
