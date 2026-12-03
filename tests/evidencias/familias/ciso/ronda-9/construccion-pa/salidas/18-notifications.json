@@ -1,0 +1,30 @@
+{
+  "n": 18,
+  "agente": "amparo",
+  "comando": "notifications",
+  "argumento": "",
+  "inicio": "2026-12-03T17:32:31",
+  "estado": "success",
+  "error": false,
+  "segundos": 25,
+  "turnos": 8,
+  "tokens": 357360,
+  "tokens_salida": 2948,
+  "costo_usd": 0.152339,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/corridas/resiliencia/2026-12-03-notifications-1.html",
+      ".criterio/corridas/resiliencia/2026-12-03-notifications-1.md",
+      ".criterio/corridas/resiliencia/corridas.json",
+      ".criterio/en-curso/<sesion>.json",
+      "estado-seguridad/15577890122017-constructora-del-istmo-sintetica/corridas/2026-10-15-notifications-1.md",
+      "estado-seguridad/15577890122017-constructora-del-istmo-sintetica/corridas/salida-notifications.md",
+      "estado-seguridad/15577890122017-constructora-del-istmo-sintetica/resiliencia/2026-10/reporte-notifications.md"
+    ],
+    "modificados": [
+      "estado-seguridad/15577890122017-constructora-del-istmo-sintetica/corridas.json"
+    ],
+    "borrados": []
+  }
+}

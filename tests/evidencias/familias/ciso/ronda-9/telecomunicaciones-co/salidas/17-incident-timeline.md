@@ -1,0 +1,45 @@
+# /criterio-resilience:incident-timeline 
+
+Tres incidentes piden atención: dos contenidos fuera de plazo (o sin contener) y uno cerrado sin revisión posterior. Quién notifica y qué se hace es de una persona.
+
+# La línea de tiempo de cada incidente · Operador de Fibra del Pacífico Sintético · periodo 2026-10
+
+**Entidad:** Operador de Fibra del Pacífico Sintético (901999123) · **Fecha de corte:** 2026-10-15 · **Procesado:** 2026-10-15 · **Agente:** Amparo, versión 2.0.1 · **Comando:** `incident-timeline`
+
+## Lo que hay que atender
+
+| # | Señal | Qué | Monto | Responsable | Días | Cita |
+|---|---|---|---|---|---|---|
+| 1 | Un incidente se contuvo después del plazo de su severidad en la política, o sigue sin contener pasado ese plazo (`incident_response_late`) | INC-OFP-102 · Acceso indebido a una cuenta privilegiada: alta, contenido en 18 horas y la política da 12 | — | — | — | `70-incidentes/INC-OFP-102_informe.docx, línea de tiempo` |
+| 2 | Un incidente se contuvo después del plazo de su severidad en la política, o sigue sin contener pasado ese plazo (`incident_response_late`) | INC-OFP-106 · Malware en una estación de trabajo de finanzas: alta, detectado el 2026-09-28T16:45 y sin contención registrada; la política da 12 horas | — | — | — | `70-incidentes/INC-OFP-106_informe.docx, línea de tiempo` |
+| 3 | Un incidente cerrado no tiene su revisión posterior dentro del plazo (`incident_without_review`) | INC-OFP-105: cerrado el 2026-08-25 y sin revisión posterior; la política da 10 días | — | — | 41 | `70-incidentes/INC-OFP-105_informe.docx, línea de tiempo` |
+
+## El resultado
+
+**Plazos de contención de la política:** critica 4 h · alta 12 h · media 48 h · baja 120 h · **Revisión posterior:** 10 días
+
+| Incidente | Severidad | Detectado | Contenido | Horas | Plazo | Cerrado | Revisión |
+|---|---|---|---|---|---|---|---|
+| INC-OFP-105 · Correo de suplantación con un enlace malicioso | baja | 2026-08-18T10:00 | 2026-08-19T16:00 | 30,00 | 120,00 | 2026-08-25 | — |
+| INC-OFP-101 · Ransomware contenido en un servidor de archivos | critica | 2026-09-03T09:10 | 2026-09-03T12:40 | 3,50 | 4,00 | 2026-09-08 | 2026-09-12 |
+| INC-OFP-102 · Acceso indebido a una cuenta privilegiada | alta | 2026-09-10T14:00 | 2026-09-11T08:00 | 18,00 | 12,00 | 2026-09-15 | 2026-09-20 |
+| INC-OFP-103 · Exfiltración de una base de datos de clientes | critica | 2026-09-22T07:30 | 2026-09-22T11:00 | 3,50 | 4,00 | 2026-09-26 | 2026-09-30 |
+| INC-OFP-106 · Malware en una estación de trabajo de finanzas | alta | 2026-09-28T16:45 | — | — | 12,00 | — | — |
+| INC-OFP-104 · Indisponibilidad del portal por denegación de servicio | media | 2026-10-01T11:00 | 2026-10-02T07:00 | 20,00 | 48,00 | — | — |
+
+## Lo que no se pudo procesar
+
+- `00-referencia/credenciales-vpn.txt`: excluido por omisión: por su nombre es una credencial o una llave
+- `10-controles/A.8.24_certificados/servidor-web.pem`: excluido por omisión: .pem es una llave, una credencial o un respaldo
+- `90-continuidad/respaldo-correo-2026-06-20.zip`: excluido por omisión: .zip es una llave, una credencial o un respaldo
+
+## Las preguntas que hizo
+
+Ninguna en esta corrida.
+
+## Fuentes
+
+- `70-incidentes/INC-OFP-102_informe.docx, línea de tiempo`
+- `70-incidentes/INC-OFP-105_informe.docx, línea de tiempo`
+- `70-incidentes/INC-OFP-106_informe.docx, línea de tiempo`
+- Fuentes técnicas: F-04 (families/criterio-ciso/FUENTES.es.md)

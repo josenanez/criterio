@@ -1,0 +1,31 @@
+{
+  "n": 8,
+  "agente": "alexis",
+  "comando": "security-wake",
+  "argumento": "",
+  "inicio": "2026-12-03T17:40:21",
+  "estado": "success",
+  "error": false,
+  "segundos": 53,
+  "turnos": 17,
+  "tokens": 543924,
+  "tokens_salida": 6129,
+  "costo_usd": 0.48323900000000003,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/corridas/seguridad/2026-12-03-security-wake-1.html",
+      ".criterio/corridas/seguridad/2026-12-03-security-wake-1.md",
+      ".criterio/en-curso/<sesion>.json",
+      "estado-seguridad/15578901222021-autoridad-de-catastro-del-istmo-sintetica/corridas/2026-10-15-security-scan-2.md",
+      "estado-seguridad/15578901222021-autoridad-de-catastro-del-istmo-sintetica/corridas/2026-10-15-security-wake-1.md",
+      "estado-seguridad/15578901222021-autoridad-de-catastro-del-istmo-sintetica/corridas/salida-security-wake.md"
+    ],
+    "modificados": [
+      ".criterio/corridas/seguridad/corridas.json",
+      "estado-seguridad/15578901222021-autoridad-de-catastro-del-istmo-sintetica/corridas.json",
+      "estado-seguridad/15578901222021-autoridad-de-catastro-del-istmo-sintetica/corridas/salida-security-scan.md"
+    ],
+    "borrados": []
+  }
+}

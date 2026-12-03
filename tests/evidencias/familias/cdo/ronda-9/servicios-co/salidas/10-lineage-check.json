@@ -1,0 +1,28 @@
+{
+  "n": 10,
+  "agente": "ariadna",
+  "comando": "lineage-check",
+  "argumento": "",
+  "inicio": "2026-12-03T17:09:29",
+  "estado": "success",
+  "error": false,
+  "segundos": 22,
+  "turnos": 10,
+  "tokens": 406475,
+  "tokens_salida": 1872,
+  "costo_usd": 0.12804179999999998,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-datos/901888789-consultores-del-eje-cafetero-sinteticos/calidad/2026-11/reporte-lineage-check.md",
+      "estado-datos/901888789-consultores-del-eje-cafetero-sinteticos/corridas/2026-11-25-lineage-check-1.md",
+      "estado-datos/901888789-consultores-del-eje-cafetero-sinteticos/corridas/salida-lineage-check.md"
+    ],
+    "modificados": [
+      ".criterio/rastro-errores.log",
+      "estado-datos/901888789-consultores-del-eje-cafetero-sinteticos/corridas.json"
+    ],
+    "borrados": []
+  }
+}

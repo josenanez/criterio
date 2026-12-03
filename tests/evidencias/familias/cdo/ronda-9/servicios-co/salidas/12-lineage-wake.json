@@ -1,0 +1,28 @@
+{
+  "n": 12,
+  "agente": "ariadna",
+  "comando": "lineage-wake",
+  "argumento": "",
+  "inicio": "2026-12-03T17:10:23",
+  "estado": "success",
+  "error": false,
+  "segundos": 50,
+  "turnos": 15,
+  "tokens": 732892,
+  "tokens_salida": 5937,
+  "costo_usd": 0.47526660000000004,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-datos/901888789-consultores-del-eje-cafetero-sinteticos/corridas/2026-11-25-lineage-scan-2.md",
+      "estado-datos/901888789-consultores-del-eje-cafetero-sinteticos/corridas/2026-11-25-lineage-wake-1.md",
+      "estado-datos/901888789-consultores-del-eje-cafetero-sinteticos/corridas/salida-lineage-wake.md"
+    ],
+    "modificados": [
+      "estado-datos/901888789-consultores-del-eje-cafetero-sinteticos/corridas.json",
+      "estado-datos/901888789-consultores-del-eje-cafetero-sinteticos/corridas/salida-lineage-scan.md"
+    ],
+    "borrados": []
+  }
+}

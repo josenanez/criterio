@@ -1,0 +1,28 @@
+{
+  "n": 8,
+  "agente": "ariadna",
+  "comando": "lineage-scan",
+  "argumento": "",
+  "inicio": "2026-12-03T17:17:00",
+  "estado": "success",
+  "error": false,
+  "segundos": 51,
+  "turnos": 17,
+  "tokens": 684903,
+  "tokens_salida": 6236,
+  "costo_usd": 0.4814404000000001,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-datos/155790123-2-2018-operador-logistico-de-colon-sintetico/calidad/2026-11/reporte-lineage-scan.md",
+      "estado-datos/155790123-2-2018-operador-logistico-de-colon-sintetico/corridas/2026-11-25-lineage-scan-1.md",
+      "estado-datos/155790123-2-2018-operador-logistico-de-colon-sintetico/corridas/salida-lineage-scan.md"
+    ],
+    "modificados": [
+      ".criterio/rastro-errores.log",
+      "estado-datos/155790123-2-2018-operador-logistico-de-colon-sintetico/corridas.json"
+    ],
+    "borrados": []
+  }
+}

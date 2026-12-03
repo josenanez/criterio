@@ -1,0 +1,29 @@
+{
+  "n": 17,
+  "agente": "amparo",
+  "comando": "incident-timeline",
+  "argumento": "",
+  "inicio": "2026-12-03T17:48:22",
+  "estado": "success",
+  "error": false,
+  "segundos": 25,
+  "turnos": 10,
+  "tokens": 365356,
+  "tokens_salida": 3149,
+  "costo_usd": 0.144891,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/corridas/resiliencia/2026-12-03-incident-timeline-1.html",
+      ".criterio/corridas/resiliencia/2026-12-03-incident-timeline-1.md",
+      ".criterio/en-curso/<sesion>.json",
+      "estado-seguridad/15578901222021-autoridad-de-catastro-del-istmo-sintetica/corridas/2026-10-15-incident-timeline-1.md",
+      "estado-seguridad/15578901222021-autoridad-de-catastro-del-istmo-sintetica/corridas/salida-incident-timeline.md"
+    ],
+    "modificados": [
+      ".criterio/corridas/resiliencia/corridas.json",
+      "estado-seguridad/15578901222021-autoridad-de-catastro-del-istmo-sintetica/corridas.json"
+    ],
+    "borrados": []
+  }
+}

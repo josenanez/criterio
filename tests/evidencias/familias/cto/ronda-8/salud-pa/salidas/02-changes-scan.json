@@ -1,0 +1,28 @@
+{
+  "n": 2,
+  "agente": "fausto",
+  "comando": "changes-scan",
+  "argumento": "",
+  "inicio": "2026-12-03T16:47:31",
+  "estado": "success",
+  "error": false,
+  "segundos": 45,
+  "turnos": 15,
+  "tokens": 767704,
+  "tokens_salida": 4918,
+  "costo_usd": 0.4605158,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-tecnologia/155767890-2-2019-clinica-bahia-de-panama-sintetica/cambios/2026-10/reporte-changes-scan.md",
+      "estado-tecnologia/155767890-2-2019-clinica-bahia-de-panama-sintetica/corridas/2026-11-25-changes-scan-1.md",
+      "estado-tecnologia/155767890-2-2019-clinica-bahia-de-panama-sintetica/corridas/salida-changes-scan.md",
+      "estado-tecnologia/155767890-2-2019-clinica-bahia-de-panama-sintetica/indice.json"
+    ],
+    "modificados": [
+      "estado-tecnologia/155767890-2-2019-clinica-bahia-de-panama-sintetica/corridas.json"
+    ],
+    "borrados": []
+  }
+}

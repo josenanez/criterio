@@ -1,0 +1,28 @@
+{
+  "n": 9,
+  "agente": "domingo",
+  "comando": "asset-check",
+  "argumento": "",
+  "inicio": "2026-12-03T16:43:31",
+  "estado": "success",
+  "error": false,
+  "segundos": 22,
+  "turnos": 8,
+  "tokens": 355139,
+  "tokens_salida": 2635,
+  "costo_usd": 0.1471228,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-tecnologia/901888345-constructora-del-valle-de-aburra-sintetica/activos/2026-11/reporte-asset-check.md",
+      "estado-tecnologia/901888345-constructora-del-valle-de-aburra-sintetica/activos/2026-11/resultados.json",
+      "estado-tecnologia/901888345-constructora-del-valle-de-aburra-sintetica/corridas/2026-11-25-asset-check-1.md",
+      "estado-tecnologia/901888345-constructora-del-valle-de-aburra-sintetica/corridas/salida-asset-check.md"
+    ],
+    "modificados": [
+      "estado-tecnologia/901888345-constructora-del-valle-de-aburra-sintetica/corridas.json"
+    ],
+    "borrados": []
+  }
+}

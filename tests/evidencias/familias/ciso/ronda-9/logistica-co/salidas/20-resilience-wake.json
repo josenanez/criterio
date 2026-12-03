@@ -1,0 +1,31 @@
+{
+  "n": 20,
+  "agente": "amparo",
+  "comando": "resilience-wake",
+  "argumento": "",
+  "inicio": "2026-12-03T18:05:39",
+  "estado": "success",
+  "error": false,
+  "segundos": 50,
+  "turnos": 16,
+  "tokens": 583294,
+  "tokens_salida": 5927,
+  "costo_usd": 0.46176339999999994,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/corridas/resiliencia/2026-12-03-resilience-wake-1.html",
+      ".criterio/corridas/resiliencia/2026-12-03-resilience-wake-1.md",
+      ".criterio/en-curso/<sesion>.json",
+      "estado-seguridad/901999456-operador-logistico-del-caribe-sintetico/corridas/2026-10-15-resilience-scan-2.md",
+      "estado-seguridad/901999456-operador-logistico-del-caribe-sintetico/corridas/2026-10-15-resilience-wake-1.md",
+      "estado-seguridad/901999456-operador-logistico-del-caribe-sintetico/corridas/salida-resilience-wake.md"
+    ],
+    "modificados": [
+      ".criterio/corridas/resiliencia/corridas.json",
+      "estado-seguridad/901999456-operador-logistico-del-caribe-sintetico/corridas.json",
+      "estado-seguridad/901999456-operador-logistico-del-caribe-sintetico/corridas/salida-resilience-scan.md"
+    ],
+    "borrados": []
+  }
+}

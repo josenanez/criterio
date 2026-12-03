@@ -1,0 +1,26 @@
+{
+  "n": 4,
+  "agente": "alexis",
+  "comando": "control-evidence",
+  "argumento": "",
+  "inicio": "2026-12-03T17:53:55",
+  "estado": "success",
+  "error": false,
+  "segundos": 29,
+  "turnos": 9,
+  "tokens": 471885,
+  "tokens_salida": 3713,
+  "costo_usd": 0.1696995,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-seguridad/901999456-operador-logistico-del-caribe-sintetico/corridas/2026-10-15-control-evidence-1.md",
+      "estado-seguridad/901999456-operador-logistico-del-caribe-sintetico/corridas/salida-control-evidence.md"
+    ],
+    "modificados": [
+      "estado-seguridad/901999456-operador-logistico-del-caribe-sintetico/corridas.json"
+    ],
+    "borrados": []
+  }
+}

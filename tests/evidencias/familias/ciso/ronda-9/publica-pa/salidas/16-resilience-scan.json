@@ -1,0 +1,30 @@
+{
+  "n": 16,
+  "agente": "amparo",
+  "comando": "resilience-scan",
+  "argumento": "",
+  "inicio": "2026-12-03T17:47:16",
+  "estado": "success",
+  "error": false,
+  "segundos": 66,
+  "turnos": 15,
+  "tokens": 770883,
+  "tokens_salida": 8114,
+  "costo_usd": 0.6859319999999999,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/corridas/resiliencia/2026-12-03-resilience-scan-1.html",
+      ".criterio/corridas/resiliencia/2026-12-03-resilience-scan-1.md",
+      ".criterio/corridas/resiliencia/corridas.json",
+      ".criterio/en-curso/<sesion>.json",
+      "estado-seguridad/15578901222021-autoridad-de-catastro-del-istmo-sintetica/corridas/2026-10-15-resilience-scan-1.md",
+      "estado-seguridad/15578901222021-autoridad-de-catastro-del-istmo-sintetica/corridas/salida-resilience-scan.md",
+      "estado-seguridad/15578901222021-autoridad-de-catastro-del-istmo-sintetica/resiliencia/2026-10/reporte-resilience-scan.md"
+    ],
+    "modificados": [
+      "estado-seguridad/15578901222021-autoridad-de-catastro-del-istmo-sintetica/corridas.json"
+    ],
+    "borrados": []
+  }
+}

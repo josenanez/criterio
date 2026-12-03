@@ -1,0 +1,29 @@
+{
+  "n": 6,
+  "agente": "custodia",
+  "comando": "governance-wake",
+  "argumento": "",
+  "inicio": "2026-12-03T17:14:50",
+  "estado": "success",
+  "error": false,
+  "segundos": 51,
+  "turnos": 19,
+  "tokens": 826782,
+  "tokens_salida": 5670,
+  "costo_usd": 0.5209636000000001,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-datos/155790123-2-2018-operador-logistico-de-colon-sintetico/corridas/2026-11-25-governance-scan-2.md",
+      "estado-datos/155790123-2-2018-operador-logistico-de-colon-sintetico/corridas/2026-11-25-governance-wake-1.md",
+      "estado-datos/155790123-2-2018-operador-logistico-de-colon-sintetico/corridas/salida-governance-wake.md"
+    ],
+    "modificados": [
+      ".criterio/rastro-errores.log",
+      "estado-datos/155790123-2-2018-operador-logistico-de-colon-sintetico/corridas.json",
+      "estado-datos/155790123-2-2018-operador-logistico-de-colon-sintetico/corridas/salida-governance-scan.md"
+    ],
+    "borrados": []
+  }
+}

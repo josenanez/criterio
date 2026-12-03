@@ -1,0 +1,20 @@
+{
+  "entidad": "Autoridad de Catastro del Istmo Sintética",
+  "agentes": [
+    "alexis",
+    "amparo",
+    "guillermo"
+  ],
+  "tokens": 10796618,
+  "senales": {
+    "esperadas": 25,
+    "acertadas": 25,
+    "de_mas": [],
+    "faltantes": []
+  },
+  "extraccion": {
+    "campos": 141,
+    "bien": 141,
+    "mal": []
+  }
+}

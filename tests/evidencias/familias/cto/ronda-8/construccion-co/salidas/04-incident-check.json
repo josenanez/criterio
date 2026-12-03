@@ -1,0 +1,28 @@
+{
+  "n": 4,
+  "agente": "fausto",
+  "comando": "incident-check",
+  "argumento": "",
+  "inicio": "2026-12-03T16:39:48",
+  "estado": "success",
+  "error": false,
+  "segundos": 21,
+  "turnos": 7,
+  "tokens": 351536,
+  "tokens_salida": 2493,
+  "costo_usd": 0.1420261,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-tecnologia/901888345-constructora-del-valle-de-aburra-sintetica/cambios/2026-11/reporte-incident-check.md",
+      "estado-tecnologia/901888345-constructora-del-valle-de-aburra-sintetica/corridas/2026-11-25-incident-check-1.md",
+      "estado-tecnologia/901888345-constructora-del-valle-de-aburra-sintetica/corridas/salida-incident-check.md"
+    ],
+    "modificados": [
+      ".criterio/rastro-errores.log",
+      "estado-tecnologia/901888345-constructora-del-valle-de-aburra-sintetica/corridas.json"
+    ],
+    "borrados": []
+  }
+}

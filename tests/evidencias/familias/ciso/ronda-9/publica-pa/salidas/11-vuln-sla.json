@@ -1,0 +1,29 @@
+{
+  "n": 11,
+  "agente": "guillermo",
+  "comando": "vuln-sla",
+  "argumento": "",
+  "inicio": "2026-12-03T17:43:27",
+  "estado": "success",
+  "error": false,
+  "segundos": 26,
+  "turnos": 7,
+  "tokens": 358400,
+  "tokens_salida": 3273,
+  "costo_usd": 0.1403335,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/corridas/vulnerabilidades/2026-12-03-vuln-sla-1.html",
+      ".criterio/corridas/vulnerabilidades/2026-12-03-vuln-sla-1.md",
+      ".criterio/en-curso/<sesion>.json",
+      "estado-seguridad/15578901222021-autoridad-de-catastro-del-istmo-sintetica/corridas/2026-10-15-vuln-sla-1.md",
+      "estado-seguridad/15578901222021-autoridad-de-catastro-del-istmo-sintetica/corridas/salida-vuln-sla.md"
+    ],
+    "modificados": [
+      ".criterio/corridas/vulnerabilidades/corridas.json",
+      "estado-seguridad/15578901222021-autoridad-de-catastro-del-istmo-sintetica/corridas.json"
+    ],
+    "borrados": []
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "n": 11,
+  "agente": "guillermo",
+  "comando": "vuln-sla",
+  "argumento": "",
+  "inicio": "2026-12-03T17:59:08",
+  "estado": "success",
+  "error": false,
+  "segundos": 27,
+  "turnos": 7,
+  "tokens": 358692,
+  "tokens_salida": 3254,
+  "costo_usd": 0.1408493,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-seguridad/901999456-operador-logistico-del-caribe-sintetico/corridas/2026-10-15-vuln-sla-1.md",
+      "estado-seguridad/901999456-operador-logistico-del-caribe-sintetico/corridas/salida-vuln-sla.md"
+    ],
+    "modificados": [
+      "estado-seguridad/901999456-operador-logistico-del-caribe-sintetico/corridas.json"
+    ],
+    "borrados": []
+  }
+}

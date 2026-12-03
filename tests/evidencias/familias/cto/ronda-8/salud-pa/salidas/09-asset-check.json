@@ -1,0 +1,29 @@
+{
+  "n": 9,
+  "agente": "domingo",
+  "comando": "asset-check",
+  "argumento": "",
+  "inicio": "2026-12-03T16:52:08",
+  "estado": "success",
+  "error": false,
+  "segundos": 23,
+  "turnos": 8,
+  "tokens": 405040,
+  "tokens_salida": 2219,
+  "costo_usd": 0.1316066,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-tecnologia/155767890-2-2019-clinica-bahia-de-panama-sintetica/activos/2026-11/reporte-asset-check.md",
+      "estado-tecnologia/155767890-2-2019-clinica-bahia-de-panama-sintetica/activos/2026-11/resultados.json",
+      "estado-tecnologia/155767890-2-2019-clinica-bahia-de-panama-sintetica/corridas/2026-11-25-asset-check-1.md",
+      "estado-tecnologia/155767890-2-2019-clinica-bahia-de-panama-sintetica/corridas/salida-asset-check.md"
+    ],
+    "modificados": [
+      ".criterio/rastro-errores.log",
+      "estado-tecnologia/155767890-2-2019-clinica-bahia-de-panama-sintetica/corridas.json"
+    ],
+    "borrados": []
+  }
+}

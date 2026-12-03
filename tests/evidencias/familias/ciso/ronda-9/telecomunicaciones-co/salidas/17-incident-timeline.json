@@ -1,0 +1,26 @@
+{
+  "n": 17,
+  "agente": "amparo",
+  "comando": "incident-timeline",
+  "argumento": "",
+  "inicio": "2026-12-03T18:20:00",
+  "estado": "success",
+  "error": false,
+  "segundos": 29,
+  "turnos": 9,
+  "tokens": 414495,
+  "tokens_salida": 3460,
+  "costo_usd": 0.15560590000000002,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-seguridad/901999123-operador-de-fibra-del-pacifico-sintetico/corridas/2026-10-15-incident-timeline-1.md",
+      "estado-seguridad/901999123-operador-de-fibra-del-pacifico-sintetico/corridas/salida-incident-timeline.md"
+    ],
+    "modificados": [
+      "estado-seguridad/901999123-operador-de-fibra-del-pacifico-sintetico/corridas.json"
+    ],
+    "borrados": []
+  }
+}

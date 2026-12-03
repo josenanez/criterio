@@ -1,0 +1,27 @@
+{
+  "n": 9,
+  "agente": "ariadna",
+  "comando": "figure-check",
+  "argumento": "",
+  "inicio": "2026-12-03T17:17:52",
+  "estado": "success",
+  "error": false,
+  "segundos": 27,
+  "turnos": 8,
+  "tokens": 358670,
+  "tokens_salida": 3199,
+  "costo_usd": 0.14563389999999998,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-datos/155790123-2-2018-operador-logistico-de-colon-sintetico/corridas/2026-11-25-figure-check-1.md",
+      "estado-datos/155790123-2-2018-operador-logistico-de-colon-sintetico/corridas/salida-figure-check.md"
+    ],
+    "modificados": [
+      ".criterio/rastro-errores.log",
+      "estado-datos/155790123-2-2018-operador-logistico-de-colon-sintetico/corridas.json"
+    ],
+    "borrados": []
+  }
+}

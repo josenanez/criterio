@@ -1,0 +1,35 @@
+{
+  "n": 7,
+  "agente": "ariadna",
+  "comando": "lineage-setup",
+  "argumento": "datos/901888567-constructora-de-la-sabana-sintetica",
+  "inicio": "2026-12-03T16:58:33",
+  "estado": "success",
+  "error": false,
+  "segundos": 78,
+  "turnos": 15,
+  "tokens": 695452,
+  "tokens_salida": 9890,
+  "costo_usd": 0.658345,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/calidad/901888567/config.json",
+      ".criterio/en-curso/<sesion>.json",
+      ".criterio/terminos/aceptacion-criterio-data-quality-1.5.1-2026-11-25.md",
+      ".criterio/terminos/aceptacion-criterio-data-quality-1.5.1-2026-11-25.pdf",
+      ".criterio/terminos/aceptacion-criterio-data-quality-1.5.1-2026-11-25.sha256",
+      "estado-datos/901888567-constructora-de-la-sabana-sintetica/calidad/2026-11/ficha.json",
+      "estado-datos/901888567-constructora-de-la-sabana-sintetica/calidad/2026-11/reporte-figure-check.md",
+      "estado-datos/901888567-constructora-de-la-sabana-sintetica/calidad/2026-11/resultados.json",
+      "estado-datos/901888567-constructora-de-la-sabana-sintetica/corridas/2026-11-25-lineage-setup-1.md",
+      "estado-datos/901888567-constructora-de-la-sabana-sintetica/corridas/salida-lineage-setup.md"
+    ],
+    "modificados": [
+      ".criterio/rastro-errores.log",
+      ".criterio/terminos/aceptaciones.json",
+      "estado-datos/901888567-constructora-de-la-sabana-sintetica/corridas.json"
+    ],
+    "borrados": []
+  }
+}

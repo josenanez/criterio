@@ -1,0 +1,30 @@
+{
+  "n": 3,
+  "agente": "alexis",
+  "comando": "soa-status",
+  "argumento": "",
+  "inicio": "2026-12-03T17:53:31",
+  "estado": "success",
+  "error": false,
+  "segundos": 23,
+  "turnos": 9,
+  "tokens": 361145,
+  "tokens_salida": 3008,
+  "costo_usd": 0.1397278,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/corridas/seguridad/2026-12-03-soa-status-1.html",
+      ".criterio/corridas/seguridad/2026-12-03-soa-status-1.md",
+      ".criterio/en-curso/<sesion>.json",
+      "estado-seguridad/901999456-operador-logistico-del-caribe-sintetico/corridas/2026-10-15-soa-status-1.md",
+      "estado-seguridad/901999456-operador-logistico-del-caribe-sintetico/corridas/salida-soa-status.md",
+      "estado-seguridad/901999456-operador-logistico-del-caribe-sintetico/seguridad/2026-10/reporte-soa-status.md"
+    ],
+    "modificados": [
+      ".criterio/corridas/seguridad/corridas.json",
+      "estado-seguridad/901999456-operador-logistico-del-caribe-sintetico/corridas.json"
+    ],
+    "borrados": []
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "n": 14,
+  "agente": "guillermo",
+  "comando": "vuln-wake",
+  "argumento": "",
+  "inicio": "2026-12-03T17:44:42",
+  "estado": "success",
+  "error": false,
+  "segundos": 42,
+  "turnos": 7,
+  "tokens": 387151,
+  "tokens_salida": 4615,
+  "costo_usd": 0.35329920000000004,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/corridas/vulnerabilidades/2026-12-03-vuln-wake-1.html",
+      ".criterio/corridas/vulnerabilidades/2026-12-03-vuln-wake-1.md",
+      ".criterio/en-curso/<sesion>.json",
+      "estado-seguridad/15578901222021-autoridad-de-catastro-del-istmo-sintetica/corridas/2026-10-15-vuln-scan-2.md",
+      "estado-seguridad/15578901222021-autoridad-de-catastro-del-istmo-sintetica/corridas/2026-10-15-vuln-wake-1.md",
+      "estado-seguridad/15578901222021-autoridad-de-catastro-del-istmo-sintetica/corridas/salida-vuln-wake.md"
+    ],
+    "modificados": [
+      ".criterio/corridas/vulnerabilidades/corridas.json",
+      "estado-seguridad/15578901222021-autoridad-de-catastro-del-istmo-sintetica/corridas.json",
+      "estado-seguridad/15578901222021-autoridad-de-catastro-del-istmo-sintetica/corridas/salida-vuln-scan.md"
+    ],
+    "borrados": []
+  }
+}

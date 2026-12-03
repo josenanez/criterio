@@ -1,0 +1,27 @@
+{
+  "n": 5,
+  "agente": "custodia",
+  "comando": "glossary-check",
+  "argumento": "",
+  "inicio": "2026-12-03T16:57:18",
+  "estado": "success",
+  "error": false,
+  "segundos": 24,
+  "turnos": 7,
+  "tokens": 354910,
+  "tokens_salida": 2485,
+  "costo_usd": 0.1302372,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-datos/901888567-constructora-de-la-sabana-sintetica/corridas/2026-11-25-glossary-check-1.md",
+      "estado-datos/901888567-constructora-de-la-sabana-sintetica/corridas/salida-glossary-check.md",
+      "estado-datos/901888567-constructora-de-la-sabana-sintetica/gobierno/2026-11/reporte-glossary-check.md"
+    ],
+    "modificados": [
+      "estado-datos/901888567-constructora-de-la-sabana-sintetica/corridas.json"
+    ],
+    "borrados": []
+  }
+}

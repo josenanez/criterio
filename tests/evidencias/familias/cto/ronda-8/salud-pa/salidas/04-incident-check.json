@@ -1,0 +1,28 @@
+{
+  "n": 4,
+  "agente": "fausto",
+  "comando": "incident-check",
+  "argumento": "",
+  "inicio": "2026-12-03T16:48:38",
+  "estado": "success",
+  "error": false,
+  "segundos": 21,
+  "turnos": 8,
+  "tokens": 402711,
+  "tokens_salida": 2050,
+  "costo_usd": 0.128047,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      ".criterio/rastro-errores.log",
+      "estado-tecnologia/155767890-2-2019-clinica-bahia-de-panama-sintetica/cambios/2026-11/reporte-incident-check.md",
+      "estado-tecnologia/155767890-2-2019-clinica-bahia-de-panama-sintetica/corridas/2026-11-25-incident-check-1.md",
+      "estado-tecnologia/155767890-2-2019-clinica-bahia-de-panama-sintetica/corridas/salida-incident-check.md"
+    ],
+    "modificados": [
+      "estado-tecnologia/155767890-2-2019-clinica-bahia-de-panama-sintetica/corridas.json"
+    ],
+    "borrados": []
+  }
+}

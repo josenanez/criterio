@@ -1,0 +1,29 @@
+{
+  "n": 12,
+  "agente": "domingo",
+  "comando": "cloud-check",
+  "argumento": "",
+  "inicio": "2026-12-03T16:53:17",
+  "estado": "success",
+  "error": false,
+  "segundos": 25,
+  "turnos": 8,
+  "tokens": 405081,
+  "tokens_salida": 3018,
+  "costo_usd": 0.1432063,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-tecnologia/155767890-2-2019-clinica-bahia-de-panama-sintetica/activos/2026-10/reporte-cloud-check.md",
+      "estado-tecnologia/155767890-2-2019-clinica-bahia-de-panama-sintetica/activos/2026-11/reporte-cloud-check.md",
+      "estado-tecnologia/155767890-2-2019-clinica-bahia-de-panama-sintetica/corridas/2026-11-25-cloud-check-1.md",
+      "estado-tecnologia/155767890-2-2019-clinica-bahia-de-panama-sintetica/corridas/salida-cloud-check.md"
+    ],
+    "modificados": [
+      ".criterio/rastro-errores.log",
+      "estado-tecnologia/155767890-2-2019-clinica-bahia-de-panama-sintetica/corridas.json"
+    ],
+    "borrados": []
+  }
+}

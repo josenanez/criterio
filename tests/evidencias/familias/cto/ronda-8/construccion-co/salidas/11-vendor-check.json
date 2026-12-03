@@ -1,0 +1,27 @@
+{
+  "n": 11,
+  "agente": "domingo",
+  "comando": "vendor-check",
+  "argumento": "",
+  "inicio": "2026-12-03T16:44:13",
+  "estado": "success",
+  "error": false,
+  "segundos": 41,
+  "turnos": 11,
+  "tokens": 510404,
+  "tokens_salida": 2671,
+  "costo_usd": 0.166687,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-tecnologia/901888345-constructora-del-valle-de-aburra-sintetica/activos/2026-11/reporte-vendor-check.md",
+      "estado-tecnologia/901888345-constructora-del-valle-de-aburra-sintetica/corridas/2026-11-25-vendor-check-1.md",
+      "estado-tecnologia/901888345-constructora-del-valle-de-aburra-sintetica/corridas/salida-vendor-check.md"
+    ],
+    "modificados": [
+      "estado-tecnologia/901888345-constructora-del-valle-de-aburra-sintetica/corridas.json"
+    ],
+    "borrados": []
+  }
+}

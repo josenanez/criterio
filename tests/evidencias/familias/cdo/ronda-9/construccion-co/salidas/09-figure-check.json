@@ -1,0 +1,26 @@
+{
+  "n": 9,
+  "agente": "ariadna",
+  "comando": "figure-check",
+  "argumento": "",
+  "inicio": "2026-12-03T17:00:35",
+  "estado": "success",
+  "error": false,
+  "segundos": 27,
+  "turnos": 8,
+  "tokens": 410143,
+  "tokens_salida": 3078,
+  "costo_usd": 0.147797,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-datos/901888567-constructora-de-la-sabana-sintetica/corridas/2026-11-25-figure-check-1.md",
+      "estado-datos/901888567-constructora-de-la-sabana-sintetica/corridas/salida-figure-check.md"
+    ],
+    "modificados": [
+      "estado-datos/901888567-constructora-de-la-sabana-sintetica/corridas.json"
+    ],
+    "borrados": []
+  }
+}

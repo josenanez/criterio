@@ -317,6 +317,42 @@
   },
   {
    "incremento": 9,
+   "version": "0.9.0",
+   "estado": "liberada",
+   "industrias": [],
+   "paises": [
+    {
+     "codigo": "CO",
+     "nombre": {
+      "es": "Colombia",
+      "en": "Colombia"
+     }
+    },
+    {
+     "codigo": "PA",
+     "nombre": {
+      "es": "Panamá",
+      "en": "Panama"
+     }
+    }
+   ],
+   "es": {
+    "titulo": "Más industrias: la construcción y la salud",
+    "entra": [
+     "Material de prueba de una constructora en Colombia y una clínica en Panamá, con sus servicios, sus activos, su software, sus proveedores y sus cuentas"
+    ],
+    "prueba": "Domingo y Fausto en las 2 entidades: 24 de 24 señales en cada una, ninguna de más, y 61 de 61 campos"
+   },
+   "en": {
+    "titulo": "More industries: construction and healthcare",
+    "entra": [
+     "Test material for a construction company in Colombia and a clinic in Panama, with their services, assets, software, suppliers and accounts"
+    ],
+    "prueba": "Domingo and Fausto on the 2 entities: 24 of 24 signals in each, none extra, and 61 of 61 fields"
+   }
+  },
+  {
+   "incremento": 10,
    "version": null,
    "estado": "siguiente",
    "industrias": [],

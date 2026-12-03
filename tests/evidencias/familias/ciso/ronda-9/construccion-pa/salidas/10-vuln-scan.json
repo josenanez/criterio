@@ -1,0 +1,26 @@
+{
+  "n": 10,
+  "agente": "guillermo",
+  "comando": "vuln-scan",
+  "argumento": "",
+  "inicio": "2026-12-03T17:26:48",
+  "estado": "success",
+  "error": false,
+  "segundos": 20,
+  "turnos": 3,
+  "tokens": 150733,
+  "tokens_salida": 1600,
+  "costo_usd": 0.2137388,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/corridas/vulnerabilidades/2026-12-03-vuln-scan-1.html",
+      ".criterio/corridas/vulnerabilidades/2026-12-03-vuln-scan-1.md",
+      ".criterio/en-curso/<sesion>.json"
+    ],
+    "modificados": [
+      ".criterio/corridas/vulnerabilidades/corridas.json"
+    ],
+    "borrados": []
+  }
+}

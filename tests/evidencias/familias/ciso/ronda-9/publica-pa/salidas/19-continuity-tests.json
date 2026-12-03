@@ -1,0 +1,27 @@
+{
+  "n": 19,
+  "agente": "amparo",
+  "comando": "continuity-tests",
+  "argumento": "",
+  "inicio": "2026-12-03T17:49:11",
+  "estado": "success",
+  "error": false,
+  "segundos": 21,
+  "turnos": 7,
+  "tokens": 354099,
+  "tokens_salida": 1777,
+  "costo_usd": 0.1224839,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-seguridad/15578901222021-autoridad-de-catastro-del-istmo-sintetica/corridas/2026-10-15-continuity-tests-1.md",
+      "estado-seguridad/15578901222021-autoridad-de-catastro-del-istmo-sintetica/corridas/salida-continuity-tests.md",
+      "estado-seguridad/15578901222021-autoridad-de-catastro-del-istmo-sintetica/resiliencia/2026-10/reporte-continuity-tests.md"
+    ],
+    "modificados": [
+      "estado-seguridad/15578901222021-autoridad-de-catastro-del-istmo-sintetica/corridas.json"
+    ],
+    "borrados": []
+  }
+}

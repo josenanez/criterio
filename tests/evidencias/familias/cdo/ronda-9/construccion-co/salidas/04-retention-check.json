@@ -1,0 +1,28 @@
+{
+  "n": 4,
+  "agente": "custodia",
+  "comando": "retention-check",
+  "argumento": "",
+  "inicio": "2026-12-03T16:56:53",
+  "estado": "success",
+  "error": false,
+  "segundos": 25,
+  "turnos": 8,
+  "tokens": 407392,
+  "tokens_salida": 2979,
+  "costo_usd": 0.141074,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-datos/901888567-constructora-de-la-sabana-sintetica/corridas/2026-11-25-retention-check-1.md",
+      "estado-datos/901888567-constructora-de-la-sabana-sintetica/corridas/salida-retention-check.md",
+      "estado-datos/901888567-constructora-de-la-sabana-sintetica/gobierno/2026-11/reporte-retention-check.md"
+    ],
+    "modificados": [
+      ".criterio/rastro-errores.log",
+      "estado-datos/901888567-constructora-de-la-sabana-sintetica/corridas.json"
+    ],
+    "borrados": []
+  }
+}

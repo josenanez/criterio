@@ -1,0 +1,30 @@
+{
+  "n": 10,
+  "agente": "guillermo",
+  "comando": "vuln-scan",
+  "argumento": "",
+  "inicio": "2026-12-03T17:58:22",
+  "estado": "success",
+  "error": false,
+  "segundos": 45,
+  "turnos": 11,
+  "tokens": 490821,
+  "tokens_salida": 5297,
+  "costo_usd": 0.38697480000000006,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/corridas/vulnerabilidades/2026-12-03-vuln-scan-1.html",
+      ".criterio/corridas/vulnerabilidades/2026-12-03-vuln-scan-1.md",
+      ".criterio/en-curso/<sesion>.json",
+      "estado-seguridad/901999456-operador-logistico-del-caribe-sintetico/corridas/2026-10-15-vuln-scan-1.md",
+      "estado-seguridad/901999456-operador-logistico-del-caribe-sintetico/corridas/salida-vuln-scan.md",
+      "estado-seguridad/901999456-operador-logistico-del-caribe-sintetico/vulnerabilidades/2026-10/reporte-vuln-scan.md"
+    ],
+    "modificados": [
+      ".criterio/corridas/vulnerabilidades/corridas.json",
+      "estado-seguridad/901999456-operador-logistico-del-caribe-sintetico/corridas.json"
+    ],
+    "borrados": []
+  }
+}

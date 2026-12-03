@@ -1,0 +1,35 @@
+{
+  "n": 11,
+  "agente": "guillermo",
+  "comando": "vuln-sla",
+  "argumento": "",
+  "inicio": "2026-12-03T17:27:08",
+  "estado": "success",
+  "error": false,
+  "segundos": 32,
+  "turnos": 13,
+  "tokens": 527387,
+  "tokens_salida": 3759,
+  "costo_usd": 0.18765069999999998,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/corridas/vulnerabilidades/2026-12-03-vuln-sla-1.html",
+      ".criterio/corridas/vulnerabilidades/2026-12-03-vuln-sla-1.md",
+      ".criterio/en-curso/<sesion>.json",
+      ".criterio/terminos/aceptacion-criterio-vulnerability-2.0.1-2026-10-15.md",
+      ".criterio/terminos/aceptacion-criterio-vulnerability-2.0.1-2026-10-15.pdf",
+      ".criterio/terminos/aceptacion-criterio-vulnerability-2.0.1-2026-10-15.sha256",
+      "estado-seguridad/15577890122017-constructora-del-istmo-sintetica/corridas/2026-10-15-vuln-sla-1.md",
+      "estado-seguridad/15577890122017-constructora-del-istmo-sintetica/corridas/salida-vuln-sla.md",
+      "estado-seguridad/15577890122017-constructora-del-istmo-sintetica/vulnerabilidades/2026-10/reporte-vuln-sla.md"
+    ],
+    "modificados": [
+      ".criterio/corridas/vulnerabilidades/corridas.json",
+      ".criterio/terminos/aceptaciones.json",
+      ".criterio/vulnerabilidades/15577890122017/config.json",
+      "estado-seguridad/15577890122017-constructora-del-istmo-sintetica/corridas.json"
+    ],
+    "borrados": []
+  }
+}

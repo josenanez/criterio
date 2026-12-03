@@ -1,0 +1,27 @@
+{
+  "n": 9,
+  "agente": "ariadna",
+  "comando": "figure-check",
+  "argumento": "",
+  "inicio": "2026-12-03T17:09:10",
+  "estado": "success",
+  "error": false,
+  "segundos": 20,
+  "turnos": 8,
+  "tokens": 409860,
+  "tokens_salida": 1703,
+  "costo_usd": 0.1342888,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-datos/901888789-consultores-del-eje-cafetero-sinteticos/corridas/2026-11-25-figure-check-1.md",
+      "estado-datos/901888789-consultores-del-eje-cafetero-sinteticos/corridas/salida-figure-check.md"
+    ],
+    "modificados": [
+      ".criterio/rastro-errores.log",
+      "estado-datos/901888789-consultores-del-eje-cafetero-sinteticos/corridas.json"
+    ],
+    "borrados": []
+  }
+}

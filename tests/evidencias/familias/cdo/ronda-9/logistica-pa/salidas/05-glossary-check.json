@@ -1,0 +1,28 @@
+{
+  "n": 5,
+  "agente": "custodia",
+  "comando": "glossary-check",
+  "argumento": "",
+  "inicio": "2026-12-03T17:14:22",
+  "estado": "success",
+  "error": false,
+  "segundos": 28,
+  "turnos": 9,
+  "tokens": 463035,
+  "tokens_salida": 3107,
+  "costo_usd": 0.15085380000000004,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-datos/155790123-2-2018-operador-logistico-de-colon-sintetico/corridas/2026-11-25-glossary-check-1.md",
+      "estado-datos/155790123-2-2018-operador-logistico-de-colon-sintetico/corridas/salida-glossary-check.md",
+      "estado-datos/155790123-2-2018-operador-logistico-de-colon-sintetico/gobierno/2026-11/reporte-glossary-check.md"
+    ],
+    "modificados": [
+      ".criterio/rastro-errores.log",
+      "estado-datos/155790123-2-2018-operador-logistico-de-colon-sintetico/corridas.json"
+    ],
+    "borrados": []
+  }
+}

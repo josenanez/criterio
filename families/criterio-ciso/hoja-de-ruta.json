@@ -389,6 +389,42 @@
     ],
     "prueba": "Alexis, Guillermo and Amparo on an Argentine bank's synthesised exports (Qualys and ServiceNow): 25 of 25 signals, none extra, against the analyst's key written before running; José's test, phase 3"
    }
+  },
+  {
+   "incremento": 14,
+   "version": "2.1.0",
+   "estado": "liberada",
+   "industrias": [],
+   "paises": [
+    {
+     "codigo": "CO",
+     "nombre": {
+      "es": "Colombia",
+      "en": "Colombia"
+     }
+    },
+    {
+     "codigo": "PA",
+     "nombre": {
+      "es": "Panamá",
+      "en": "Panama"
+     }
+    }
+   ],
+   "es": {
+    "titulo": "Más industrias: la construcción, el sector público, la logística y las telecomunicaciones",
+    "entra": [
+     "Material de prueba de una constructora y una autoridad pública en Panamá, y de un operador logístico y uno de telecomunicaciones en Colombia; sin un supervisor sectorial de incidentes, la matriz notifica al CSIRT nacional"
+    ],
+    "prueba": "Alexis, Guillermo y Amparo en las 4 entidades: todas las señales sembradas, ninguna de más, y 141 de 141 campos en cada una"
+   },
+   "en": {
+    "titulo": "More industries: construction, the public sector, logistics and telecommunications",
+    "entra": [
+     "Test material for a construction company and a public authority in Panama, and a logistics operator and a telecommunications operator in Colombia; without a sector incident supervisor, the matrix notifies the national CSIRT"
+    ],
+    "prueba": "Alexis, Guillermo and Amparo on the 4 entities: every seeded signal, none extra, and 141 of 141 fields in each"
+   }
   }
  ]
 }

@@ -1,0 +1,30 @@
+{
+  "n": 18,
+  "agente": "amparo",
+  "comando": "notifications",
+  "argumento": "",
+  "inicio": "2026-12-03T18:04:45",
+  "estado": "success",
+  "error": false,
+  "segundos": 27,
+  "turnos": 9,
+  "tokens": 408977,
+  "tokens_salida": 3006,
+  "costo_usd": 0.1433289,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/corridas/resiliencia/2026-12-03-notifications-1.html",
+      ".criterio/corridas/resiliencia/2026-12-03-notifications-1.md",
+      ".criterio/en-curso/<sesion>.json",
+      "estado-seguridad/901999456-operador-logistico-del-caribe-sintetico/corridas/2026-10-15-notifications-1.md",
+      "estado-seguridad/901999456-operador-logistico-del-caribe-sintetico/corridas/salida-notifications.md",
+      "estado-seguridad/901999456-operador-logistico-del-caribe-sintetico/resiliencia/2026-10/reporte-notifications.md"
+    ],
+    "modificados": [
+      ".criterio/corridas/resiliencia/corridas.json",
+      "estado-seguridad/901999456-operador-logistico-del-caribe-sintetico/corridas.json"
+    ],
+    "borrados": []
+  }
+}

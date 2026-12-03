@@ -1,0 +1,26 @@
+{
+  "n": 3,
+  "agente": "custodia",
+  "comando": "catalog-check",
+  "argumento": "",
+  "inicio": "2026-12-03T17:05:04",
+  "estado": "success",
+  "error": false,
+  "segundos": 21,
+  "turnos": 7,
+  "tokens": 352446,
+  "tokens_salida": 2126,
+  "costo_usd": 0.12441260000000001,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-datos/901888789-consultores-del-eje-cafetero-sinteticos/corridas/2026-11-25-catalog-check-1.md",
+      "estado-datos/901888789-consultores-del-eje-cafetero-sinteticos/corridas/salida-catalog-check.md"
+    ],
+    "modificados": [
+      "estado-datos/901888789-consultores-del-eje-cafetero-sinteticos/corridas.json"
+    ],
+    "borrados": []
+  }
+}

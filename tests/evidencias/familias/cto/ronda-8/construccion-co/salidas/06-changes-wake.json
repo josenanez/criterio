@@ -1,0 +1,28 @@
+{
+  "n": 6,
+  "agente": "fausto",
+  "comando": "changes-wake",
+  "argumento": "",
+  "inicio": "2026-12-03T16:40:31",
+  "estado": "success",
+  "error": false,
+  "segundos": 46,
+  "turnos": 15,
+  "tokens": 680205,
+  "tokens_salida": 5118,
+  "costo_usd": 0.4873726000000001,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-tecnologia/901888345-constructora-del-valle-de-aburra-sintetica/corridas/2026-11-25-changes-scan-2.md",
+      "estado-tecnologia/901888345-constructora-del-valle-de-aburra-sintetica/corridas/2026-11-25-changes-wake-1.md",
+      "estado-tecnologia/901888345-constructora-del-valle-de-aburra-sintetica/corridas/salida-changes-wake.md"
+    ],
+    "modificados": [
+      "estado-tecnologia/901888345-constructora-del-valle-de-aburra-sintetica/corridas.json",
+      "estado-tecnologia/901888345-constructora-del-valle-de-aburra-sintetica/corridas/salida-changes-scan.md"
+    ],
+    "borrados": []
+  }
+}

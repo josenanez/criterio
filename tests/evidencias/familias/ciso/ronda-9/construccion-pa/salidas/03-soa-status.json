@@ -1,0 +1,30 @@
+{
+  "n": 3,
+  "agente": "alexis",
+  "comando": "soa-status",
+  "argumento": "",
+  "inicio": "2026-12-03T17:22:46",
+  "estado": "success",
+  "error": false,
+  "segundos": 19,
+  "turnos": 7,
+  "tokens": 354363,
+  "tokens_salida": 1590,
+  "costo_usd": 0.1346795,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/corridas/seguridad/2026-12-03-soa-status-1.html",
+      ".criterio/corridas/seguridad/2026-12-03-soa-status-1.md",
+      ".criterio/en-curso/<sesion>.json",
+      "estado-seguridad/15577890122017-constructora-del-istmo-sintetica/corridas/2026-10-15-soa-status-1.md",
+      "estado-seguridad/15577890122017-constructora-del-istmo-sintetica/corridas/salida-soa-status.md",
+      "estado-seguridad/15577890122017-constructora-del-istmo-sintetica/seguridad/2026-10/reporte-soa-status.md"
+    ],
+    "modificados": [
+      ".criterio/corridas/seguridad/corridas.json",
+      "estado-seguridad/15577890122017-constructora-del-istmo-sintetica/corridas.json"
+    ],
+    "borrados": []
+  }
+}

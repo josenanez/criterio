@@ -1,0 +1,28 @@
+{
+  "n": 12,
+  "agente": "domingo",
+  "comando": "cloud-check",
+  "argumento": "",
+  "inicio": "2026-12-03T16:44:53",
+  "estado": "success",
+  "error": false,
+  "segundos": 27,
+  "turnos": 8,
+  "tokens": 405753,
+  "tokens_salida": 3215,
+  "costo_usd": 0.16035970000000002,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-tecnologia/901888345-constructora-del-valle-de-aburra-sintetica/activos/2026-10/reporte-cloud-check.md",
+      "estado-tecnologia/901888345-constructora-del-valle-de-aburra-sintetica/activos/2026-11/reporte-cloud-check.md",
+      "estado-tecnologia/901888345-constructora-del-valle-de-aburra-sintetica/corridas/2026-11-25-cloud-check-1.md",
+      "estado-tecnologia/901888345-constructora-del-valle-de-aburra-sintetica/corridas/salida-cloud-check.md"
+    ],
+    "modificados": [
+      "estado-tecnologia/901888345-constructora-del-valle-de-aburra-sintetica/corridas.json"
+    ],
+    "borrados": []
+  }
+}

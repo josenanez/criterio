@@ -1,0 +1,29 @@
+{
+  "n": 6,
+  "agente": "custodia",
+  "comando": "governance-wake",
+  "argumento": "",
+  "inicio": "2026-12-03T17:06:19",
+  "estado": "success",
+  "error": false,
+  "segundos": 48,
+  "turnos": 16,
+  "tokens": 568564,
+  "tokens_salida": 5491,
+  "costo_usd": 0.43999020000000005,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-datos/901888789-consultores-del-eje-cafetero-sinteticos/corridas/2026-11-25-governance-scan-2.md",
+      "estado-datos/901888789-consultores-del-eje-cafetero-sinteticos/corridas/2026-11-25-governance-wake-1.md",
+      "estado-datos/901888789-consultores-del-eje-cafetero-sinteticos/corridas/salida-governance-wake.md"
+    ],
+    "modificados": [
+      ".criterio/rastro-errores.log",
+      "estado-datos/901888789-consultores-del-eje-cafetero-sinteticos/corridas.json",
+      "estado-datos/901888789-consultores-del-eje-cafetero-sinteticos/corridas/salida-governance-scan.md"
+    ],
+    "borrados": []
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "n": 8,
+  "agente": "domingo",
+  "comando": "assets-scan",
+  "argumento": "",
+  "inicio": "2026-12-03T16:51:20",
+  "estado": "success",
+  "error": false,
+  "segundos": 48,
+  "turnos": 14,
+  "tokens": 724388,
+  "tokens_salida": 5317,
+  "costo_usd": 0.4622414,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-tecnologia/155767890-2-2019-clinica-bahia-de-panama-sintetica/activos/2026-10/reporte-assets-scan.md",
+      "estado-tecnologia/155767890-2-2019-clinica-bahia-de-panama-sintetica/corridas/2026-11-25-assets-scan-1.md",
+      "estado-tecnologia/155767890-2-2019-clinica-bahia-de-panama-sintetica/corridas/salida-assets-scan.md"
+    ],
+    "modificados": [
+      "estado-tecnologia/155767890-2-2019-clinica-bahia-de-panama-sintetica/corridas.json"
+    ],
+    "borrados": []
+  }
+}
