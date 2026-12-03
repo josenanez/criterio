@@ -367,15 +367,15 @@
         "candido"
       ],
       "origen": "agente",
-      "commit": null,
-      "estado": "abierto",
+      "commit": "57564780",
+      "estado": "verificado",
       "es": {
         "que": "Cándido citó como soporte de una afirmación de CAN-A11 una tarjeta profesional que ese candidato no entregó (el archivo no existe), y llevó a ella la evidencia de un requisito que está en la hoja de vida.",
-        "correccion": "Sin corrección todavía. El motor comprueba que el soporte exista: la afirmación sin soporte se levantó igual, y las 29 señales salieron bien."
+        "correccion": "El motor dice en la ficha cuando un soporte o una evidencia cita un archivo que no está en la carpeta del candidato, y las instrucciones de Cándido dicen que va null. La ronda se repitió: 29 de 29 señales y 481 de 481 campos."
       },
       "en": {
         "que": "Cándido cited as support for one of CAN-A11's claims a professional card that candidate did not submit (the file does not exist), and took there the evidence of a requirement that is in the CV.",
-        "correccion": "No correction yet. The engine checks that the support exists: the unsupported claim was raised anyway, and the 29 signals came out right."
+        "correccion": "The engine says in the record issues when a support or an evidence cites a file that is not in the candidate's folder, and Cándido's instructions say it goes null. The round was repeated: 29 of 29 signals and 481 of 481 fields."
       },
       "fallas": [
         [

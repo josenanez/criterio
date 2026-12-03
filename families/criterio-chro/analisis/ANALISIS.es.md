@@ -8,7 +8,7 @@ No se edita a mano: cada cifra sale de la evidencia y el análisis se regenera c
 
 La ronda más reciente, la 9, parcial, sobre 1 de las 11 entidades del material: 22 de 22 señales sembradas encontradas (margen del 95 %: 85,1–100 %) y 0 de más; 305 de 305 datos extraídos bien (100 %, margen del 95 %: 98,7–100 %); y 0 de 0 entidades de control sin ninguna señal.
 
-Sumando las rondas 1–9, 337 de 338 señales encontradas, 7 de más y 5085 de 5155 datos bien. Las rondas repiten el mismo material: no son muestras independientes, y el margen se calcula sobre los casos de cada una.
+Sumando las rondas 1–9, 366 de 367 señales encontradas, 7 de más y 5566 de 5636 datos bien. Las rondas repiten el mismo material: no son muestras independientes, y el margen se calcula sobre los casos de cada una.
 
 ## Qué se probó y cómo
 
@@ -21,17 +21,17 @@ Cobertura: de las señales sembradas, cuántas encontró. Precisión: de las que
 | Rondas | 9; la más reciente, la 9, es parcial |
 | Material | oil-gas · Ecuador |
 | Entidades de control |  |
-| Corridas de una entidad | 18 |
-| Señales sembradas | 338 |
-| Datos calificados | 5155 |
+| Corridas de una entidad | 19 |
+| Señales sembradas | 367 |
+| Datos calificados | 5636 |
 
 ## Resultados acumulados · rondas 1–9
 
 | Métrica | Casos | Resultado | Margen del 95 % |
 |---|---|---|---|
-| Señales · cobertura | 337 de 338 | 99,7 % | 98,3–100 % |
-| Señales · precisión | 337 de 344 | 98 % | 95,8–99,1 % |
-| Extracción · datos correctos | 5085 de 5155 | 98,6 % | 98,2–99 % |
+| Señales · cobertura | 366 de 367 | 99,7 % | 98,4–100 % |
+| Señales · precisión | 366 de 373 | 98,1 % | 96,1–99,1 % |
+| Extracción · datos correctos | 5566 de 5636 | 98,8 % | 98,4–99,1 % |
 | Control · sin ninguna señal | 4 de 5 | 80 % | 37,5–96,4 % |
 
 ## Evolución por ronda
@@ -49,7 +49,7 @@ Una ronda que no corre todas las entidades es parcial: la primera, pequeña, ant
 | 5 | 1 | 100 % | 100 % | 100 % | 0 de 0 | 9 M | 0 |
 | 6 | 1 | 100 % | 100 % | 100 % | 0 de 0 | 8,2 M | 0 |
 | 7 | 1 | 100 % | 100 % | 100 % | 0 de 0 | 9,1 M | 0 |
-| 8 | 4 | 100 % | 99,1 % | 99,4 % | 0 de 0 | 35,1 M | 3 |
+| 8 | 5 | 100 % | 99,3 % | 99,5 % | 0 de 0 | 44,1 M | 3 |
 | 9 | 1 | 100 % | 100 % | 100 % | 0 de 0 | 9 M | 0 |
 
 ## La ronda más reciente · ronda 9
@@ -69,7 +69,7 @@ Una ronda que no corre todas las entidades es parcial: la primera, pequeña, ant
 
 ## Lo que falló, uno por uno · rondas 1–9
 
-78 fallas en 18 corridas, cada una con el defecto que la explica: su origen dice si falló el agente o la prueba. Las cifras son las de la calificación original: 16 de esas fallas vinieron de la prueba —el arnés o la clave—, no del agente, y con la prueba corregida se califican como correctas.
+78 fallas en 19 corridas, cada una con el defecto que la explica: su origen dice si falló el agente o la prueba. Las cifras son las de la calificación original: 16 de esas fallas vinieron de la prueba —el arnés o la clave—, no del agente, y con la prueba corregida se califican como correctas.
 
 | Ronda | Material | Qué | Dónde | Defecto | Origen |
 |---|---|---|---|---|---|
@@ -156,7 +156,7 @@ Una ronda que no corre todas las entidades es parcial: la primera, pequeña, ant
 
 ![Defectos](defectos-es.svg)
 
-12 defectos registrados, cada uno con su origen, su corrección y la corrida que la verificó: 11 verificados y 1 por verificar. 8 vinieron del material, la clave o el arnés de pruebas, no de los agentes.
+12 defectos registrados, cada uno con su origen, su corrección y la corrida que la verificó: 12 verificados y 0 por verificar. 8 vinieron del material, la clave o el arnés de pruebas, no de los agentes.
 
 | Origen | Defectos |
 |---|---|
@@ -168,12 +168,12 @@ Una ronda que no corre todas las entidades es parcial: la primera, pequeña, ant
 
 | Agente | Defectos |
 |---|---|
-| Norma | 6 |
-| Cándido | 6 |
+| Cándido | 7 |
+| Norma | 5 |
 
 ## Consumo y próximo paso
 
-Las 9 rondas usaron 135,4 millones de tokens: 135,4 millones en las corridas calificadas y 0 en las que se repitieron después de corregir un defecto. En promedio, 7,5 millones por entidad.
+Las 9 rondas usaron 144,4 millones de tokens: 144,4 millones en las corridas calificadas y 0 en las que se repitieron después de corregir un defecto. En promedio, 7,6 millones por entidad.
 
 El material es sintético. Si una versión es estable o de laboratorio lo dice esta evidencia, no su número: estable, con el piso del margen del 95 % en 95 % o más en señales y en datos sobre la corrida más reciente de cada entidad, y ninguna señal en los controles (decisión 0020).
 

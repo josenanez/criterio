@@ -8,7 +8,7 @@ Not edited by hand: every figure comes from the evidence and the analysis is reg
 
 The most recent round, round 9, partial, on 1 of the material's 11 entities: 22 of 22 seeded signals found (95% margin: 85.1–100%) and 0 extra; 305 of 305 data items extracted right (100%, 95% margin: 98.7–100%); and 0 of 0 control entities with no signal at all.
 
-Across rounds 1–9, 337 of 338 signals found, 7 extra and 5085 of 5155 data items right. The rounds repeat the same material: they are not independent samples, and the margin is computed over each round's cases.
+Across rounds 1–9, 366 of 367 signals found, 7 extra and 5566 of 5636 data items right. The rounds repeat the same material: they are not independent samples, and the margin is computed over each round's cases.
 
 ## What was tested and how
 
@@ -21,17 +21,17 @@ Coverage: of the seeded signals, how many were found. Precision: of those raised
 | Rounds | 9; the most recent, round 9, is partial |
 | Material | oil-gas · Ecuador |
 | Control entities |  |
-| Entity runs | 18 |
-| Seeded signals | 338 |
-| Data items graded | 5155 |
+| Entity runs | 19 |
+| Seeded signals | 367 |
+| Data items graded | 5636 |
 
 ## Cumulative results · rounds 1–9
 
 | Measure | Cases | Result | 95% margin |
 |---|---|---|---|
-| Signals · coverage | 337 of 338 | 99.7% | 98.3–100% |
-| Signals · precision | 337 of 344 | 98% | 95.8–99.1% |
-| Extraction · data right | 5085 of 5155 | 98.6% | 98.2–99% |
+| Signals · coverage | 366 of 367 | 99.7% | 98.4–100% |
+| Signals · precision | 366 of 373 | 98.1% | 96.1–99.1% |
+| Extraction · data right | 5566 of 5636 | 98.8% | 98.4–99.1% |
 | Control · with no signal | 4 of 5 | 80% | 37.5–96.4% |
 
 ## Round by round
@@ -49,7 +49,7 @@ A round that does not run every entity is partial: the first, small one, before 
 | 5 | 1 | 100% | 100% | 100% | 0 of 0 | 9 M | 0 |
 | 6 | 1 | 100% | 100% | 100% | 0 of 0 | 8.2 M | 0 |
 | 7 | 1 | 100% | 100% | 100% | 0 of 0 | 9.1 M | 0 |
-| 8 | 4 | 100% | 99.1% | 99.4% | 0 of 0 | 35.1 M | 3 |
+| 8 | 5 | 100% | 99.3% | 99.5% | 0 of 0 | 44.1 M | 3 |
 | 9 | 1 | 100% | 100% | 100% | 0 of 0 | 9 M | 0 |
 
 ## The most recent round · round 9
@@ -69,7 +69,7 @@ A round that does not run every entity is partial: the first, small one, before 
 
 ## What failed, one by one · rounds 1–9
 
-78 failures in 18 runs, each with the defect that explains it: its origin says whether the agent or the test failed. The figures are those of the original grading: 16 of those failures came from the test —the harness or the key—, not from the agent, and with the test fixed they grade as right.
+78 failures in 19 runs, each with the defect that explains it: its origin says whether the agent or the test failed. The figures are those of the original grading: 16 of those failures came from the test —the harness or the key—, not from the agent, and with the test fixed they grade as right.
 
 | Round | Material | What | Where | Defect | Origin |
 |---|---|---|---|---|---|
@@ -156,7 +156,7 @@ A round that does not run every entity is partial: the first, small one, before 
 
 ![Defects](defectos-en.svg)
 
-12 defects logged, each with its origin, its fix and the run that verified it: 11 verified and 1 to verify. 8 came from the material, the key or the test harness, not from the agents.
+12 defects logged, each with its origin, its fix and the run that verified it: 12 verified and 0 to verify. 8 came from the material, the key or the test harness, not from the agents.
 
 | Origin | Defects |
 |---|---|
@@ -168,12 +168,12 @@ A round that does not run every entity is partial: the first, small one, before 
 
 | Agent | Defects |
 |---|---|
-| Norma | 6 |
-| Cándido | 6 |
+| Cándido | 7 |
+| Norma | 5 |
 
 ## Cost and next step
 
-The 9 rounds used 135.4 million tokens: 135.4 million in the graded runs and 0 in the ones repeated after fixing a defect. On average, 7.5 million per entity.
+The 9 rounds used 144.4 million tokens: 144.4 million in the graded runs and 0 in the ones repeated after fixing a defect. On average, 7.6 million per entity.
 
 The material is synthetic. Whether a version is stable or laboratory is said by this evidence, not its number: stable, with the floor of the 95% margin at 95% or more for signals and data over each entity's most recent run, and no signal in the controls (decision 0020).
 
