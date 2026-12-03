@@ -81,6 +81,11 @@ ENTIDADES = [
     # Fase 2: Chile con las telecomunicaciones: un operador, con sus suscriptores, sus líneas y sus consumos.
     {"carpeta": "telecomunicaciones-cl", "industria": "telecomunicaciones", "pais": "CL", "id": "76654321-7", "nombre": "Telecomunicaciones del Biobío Sintéticas", "moneda": "CLP",
      "siembra": set(TODAS), "veces": 2, "vocabulario": "telecomunicaciones"},
+    # Fase 3: Brasil, con la banca. Todo en portugués, como lo exportan Collibra e Informatica: el registro de las operaciones
+    # de tratamiento (ROPA, LGPD art. 37) hace de registro de bases, y las reglas de calidad traen su resultado en la misma
+    # tabla, con el corte en la cabecera. Siembra además las operaciones sin base legal y sin plazo.
+    {"carpeta": "banca-br", "industria": "banca", "pais": "BR", "id": "12345678000190", "nombre": "Banco Paulista Sintético", "moneda": "BRL",
+     "siembra": set(TODAS) | {"base", "plazo_trat"}, "veces": 2, "vocabulario": "pt", "formato": "br"},
 ]
 
 # El vocabulario de una industria: lo que en la banca es un cliente, un movimiento o una cartera vencida, en la
@@ -153,6 +158,33 @@ VOCABULARIO["oil-gas"] = [
     ("Clientes", "Compradores"), ("Comercial", "Comercialización"), ("Operaciones", "Producción"), ("Crédito", "Yacimientos"),
     ("Riesgo", "HSE"), ("Core", "Sistema de producción"),
 ]
+# Brasil: los términos, los conjuntos, los datos y los dueños en portugués; lo demás lo escribe el formato «br» de construir().
+VOCABULARIO["pt"] = [
+    ("Saldo de los créditos con más de 30 días de mora", "Saldo das operações de crédito com mais de 30 dias de atraso"),
+    ("Clientes con al menos una transacción en los últimos 90 días", "Clientes com pelo menos uma transação nos últimos 90 dias"),
+    ("Ventas menos devoluciones y descuentos", "Receita menos devoluções e descontos"),
+    ("Utilidad operacional sobre ingresos", "Lucro operacional sobre receitas"),
+    ("Indicador de gestión del informe", "Indicador de gestão do informe"), ("Saldo al cierre del mes", "Saldo no fechamento do mês"),
+    ("Política de calidad de datos", "Política de qualidade de dados"), ("Política de conservación", "Política de conservação"),
+    ("Política de datos", "Política de dados"),
+    ("Cartera vencida", "Carteira vencida"), ("Clientes activos", "Clientes ativos"), ("Ventas netas", "Receita líquida"),
+    ("Margen operacional", "Margem operacional"), ("Costo de adquisición", "Custo de aquisição"), ("Tasa de retención", "Taxa de retenção"),
+    ("Índice de satisfacción", "Índice de satisfação"), ("Participación de mercado", "Participação de mercado"),
+    ("Gastos operacionales", "Despesas operacionais"), ("Colocaciones", "Operações de crédito"), ("Provisiones", "Provisões"),
+    ("Índice de rotación", "Índice de rotatividade"),
+    ("Pagos a proveedores", "Pagamentos a fornecedores"), ("Campañas de mercadeo", "Campanhas de marketing"),
+    ("Contratos con proveedores", "Contratos com fornecedores"), ("Inventario de activos", "Inventário de ativos"),
+    ("Visitantes de las sedes", "Visitantes das agências"), ("Candidatos a prácticas", "Candidatos a estágio"),
+    ("Proveedores históricos", "Fornecedores históricos"), ("Indicadores de gestión", "Indicadores de gestão"), ("Beneficiarios", "Beneficiários"),
+    ("Cliente.documento", "Cliente.CPF"), ("Movimiento.valor", "Movimentação.valor"), ("Crédito.fecha_desembolso", "Crédito.data_liberação"),
+    ("Proveedor.correo", "Fornecedor.email"), ("Cliente.correo", "Cliente.email"), ("Movimiento.fecha", "Movimentação.data"),
+    ("Cuenta.saldo", "Conta.saldo"), ("Crédito.tasa", "Crédito.taxa"), ("Cliente.ingresos", "Cliente.renda"), ("Garantía.valor", "Garantia.valor"),
+    ("Crédito.calificación", "Crédito.rating"),
+    ("Gerencia comercial", "Diretoria comercial"), ("Gerencia de operaciones", "Diretoria de operações"), ("Gestión humana", "Gestão de pessoas"),
+    ("Planeación", "Planejamento"), ("Finanzas", "Finanças"), ("Operaciones", "Operações"), ("Riesgo", "Risco"),
+    ("Movimientos", "Movimentações"), ("Proveedores", "Fornecedores"), ("Transaccional", "Transacional"), ("Restringida", "Restrita"),
+    ("Bodega", "Data warehouse"), ("Archivo", "Arquivo"),
+]
 SUST: list[tuple[str, str]] = []
 
 
@@ -222,16 +254,29 @@ def construir(e: dict) -> dict:
     revision_datos = "2025-06-30" if "politica" in s else "2026-12-15"   # vencida o el mes que viene (control)
     if "politica" in s:
         esp("policy_review_overdue", "politica:politica_de_datos")
-    _pdf(f"# Política de datos · {e['nombre']}\n\nAprobada por la junta directiva el 2024-06-30.\n\nPróxima revisión: {revision_datos}.\n\n"
-         "Cada conjunto del catálogo tiene un dueño de negocio y una clasificación de confidencialidad: pública, interna, confidencial o restringida.\n\n"
-         f"Una cifra de un informe de dirección no puede diferir de su fuente en más del {TOLERANCIA:g} % al mismo corte.\n",
-         docs / "00-referencia" / "politica_de_datos.pdf")
+    br = e.get("formato") == "br"
+    if br:
+        _pdf(f"# Política de dados · {e['nombre']}\n\nAprovada pelo conselho de administração em 2024-06-30.\n\nPróxima revisão: {revision_datos}.\n\n"
+             "Cada conjunto do catálogo tem um responsável de negócio (data owner) e uma classificação de confidencialidade: pública, interna, confidencial ou restrita.\n\n"
+             f"Um número de um informe da diretoria não pode diferir da sua fonte em mais de {TOLERANCIA:g} % na mesma data de corte.\n",
+             docs / "00-referencia" / "politica_de_datos.pdf")
+    else:
+        _pdf(f"# Política de datos · {e['nombre']}\n\nAprobada por la junta directiva el 2024-06-30.\n\nPróxima revisión: {revision_datos}.\n\n"
+             "Cada conjunto del catálogo tiene un dueño de negocio y una clasificación de confidencialidad: pública, interna, confidencial o restringida.\n\n"
+             f"Una cifra de un informe de dirección no puede diferir de su fuente en más del {TOLERANCIA:g} % al mismo corte.\n",
+             docs / "00-referencia" / "politica_de_datos.pdf")
     revision_cons = "2026-03-01" if 2 in veces("politica") else "2027-09-01"
     for i in veces("politica"):
         esp("policy_review_overdue", f"politica:{REP['politica'][i][1]}")
-    _pdf(f"# Política de conservación · {e['nombre']}\n\nAprobada por la junta directiva el 2025-09-01.\n\nPróxima revisión: {revision_cons}.\n\n"
-         "## Plazos de conservación\n\n- Clientes: 120 meses.\n- Transaccional: 120 meses.\n- Candidatos: 24 meses.\n- Proveedores: 60 meses.\n",
-         docs / "00-referencia" / "politica_de_conservacion.pdf")
+    if br:
+        _pdf(f"# Política de conservação · {e['nombre']}\n\nAprovada pelo conselho de administração em 2025-09-01.\n\nPróxima revisão: {revision_cons}.\n\n"
+             "## Prazos de conservação, contados desde o registro\n\n- Clientes: 120 meses.\n- Transacional: 120 meses.\n- Candidatos: 24 meses.\n- Fornecedores: 60 meses.\n\n"
+             "Cada operação de tratamento de dados pessoais consta do registro de operações (LGPD, art. 37) com a sua base legal (arts. 7º e 11) e o seu prazo de conservação.\n",
+             docs / "00-referencia" / "politica_de_conservacion.pdf")
+    else:
+        _pdf(f"# Política de conservación · {e['nombre']}\n\nAprobada por la junta directiva el 2025-09-01.\n\nPróxima revisión: {revision_cons}.\n\n"
+             "## Plazos de conservación\n\n- Clientes: 120 meses.\n- Transaccional: 120 meses.\n- Candidatos: 24 meses.\n- Proveedores: 60 meses.\n",
+             docs / "00-referencia" / "politica_de_conservacion.pdf")
     if 3 in veces("politica"):
         _pdf(f"# Política de calidad de datos · {e['nombre']}\n\nAprobada por la junta directiva el 2023-05-15.\n\nPróxima revisión: 2025-05-15.\n\n"
              "Cada dato crítico tiene al menos una regla de calidad, con su umbral, que corre cada mes.\n",
@@ -240,12 +285,12 @@ def construir(e: dict) -> dict:
     glosario_extra = ([[REP["sin_fuente"][i][0], "Indicador de gestión del informe", "Planeación"] for i in veces("sin_fuente")]
                       + [[REP["cifra"][i][0], "Saldo al cierre del mes", "Finanzas"] for i in veces("cifra")]
                       + [[REP["corte"][i][0], "Saldo al cierre del mes", "Finanzas"] for i in veces("corte")])
-    _xlsx([["Término", "Definición", "Dueño"],
+    _xlsx([["Termo de Negócio", "Definição Oficial", "Data Owner"] if br else ["Término", "Definición", "Dueño"],
            ["Cartera vencida", "Saldo de los créditos con más de 30 días de mora", "Riesgo"],
            ["Clientes activos", "Clientes con al menos una transacción en los últimos 90 días", "Comercial"],
            ["Ventas netas", "Ventas menos devoluciones y descuentos", "Finanzas"]] +
           ([] if "termino" in s else [["Margen operacional", "Utilidad operacional sobre ingresos", "Finanzas"]]) + glosario_extra,
-          docs / "00-referencia" / "glosario.xlsx")
+          docs / "00-referencia" / ("glossario-negocio.xlsx" if br else "glosario.xlsx"))
     politicas = [{"name": "Política de datos", "approved": "2024-06-30", "next_review": revision_datos, "source": "00-referencia/politica_de_datos.pdf"},
                  {"name": "Política de conservación", "approved": "2025-09-01", "next_review": revision_cons, "source": "00-referencia/politica_de_conservacion.pdf"}]
     if 3 in veces("politica"):
@@ -259,7 +304,8 @@ def construir(e: dict) -> dict:
     cand = "2023-06-01" if "conservacion" in s else "2025-01-01"
     if "conservacion" in s:
         esp("retention_exceeded", "conservacion:DS-04")
-    cat = [["Conjunto", "Nombre", "Dueño", "Clasificación", "Tipo", "Datos personales", "Dato más antiguo", "Sistema"],
+    cat = [["ID Conjunto", "Nome", "Data Owner", "Classificação", "Tipo de Dado", "Contém Dados Pessoais", "Data Registro Mais Antigo", "Sistema Origem"] if br else
+           ["Conjunto", "Nombre", "Dueño", "Clasificación", "Tipo", "Datos personales", "Dato más antiguo", "Sistema"],
            ["DS-01", "Clientes", "Gerencia comercial", "Confidencial", "Clientes", "Sí", "2018-03-01", "CRM"],
            ["DS-02", "Movimientos", "" if "dueno" in s else "Gerencia de operaciones", "Restringida", "Transaccional", "No", "2017-01-01", "Core"],
            ["DS-03", "Proveedores", "Compras", "" if "clasificacion" in s else "Interna", "Proveedores", "Sí", "2023-01-01", "ERP"],
@@ -285,13 +331,40 @@ def construir(e: dict) -> dict:
         esp("dataset_without_owner", "dueno:DS-02")
     if "clasificacion" in s:
         esp("dataset_without_classification", "clasificacion:DS-03")
-    _xlsx(cat, docs / "10-catalogo" / "catalogo_datos.xlsx")
-    registro = [["Conjunto", "Número de registro", "Fecha de registro"], ["DS-01", "RB-0001", "2019-04-01"], ["DS-04", "RB-0002", "2021-05-10"]]
-    if "personales" not in s:
-        registro.append(["DS-03", "RB-0003", "2023-02-01"])
+    if br:
+        cat = [[{"Sí": "Sim", "No": "Não"}.get(c, c) for c in f] for f in cat]
+    _xlsx(cat, docs / "10-catalogo" / ("catalogo-dados-collibra.xlsx" if br else "catalogo_datos.xlsx"))
+    if not br:
+        registro = [["Conjunto", "Número de registro", "Fecha de registro"], ["DS-01", "RB-0001", "2019-04-01"], ["DS-04", "RB-0002", "2021-05-10"]]
+        if "personales" not in s:
+            registro.append(["DS-03", "RB-0003", "2023-02-01"])
+        else:
+            esp("personal_data_unregistered", "personales:DS-03")
+        _xlsx(registro, docs / "10-catalogo" / "registro_de_bases_personales.xlsx")
     else:
-        esp("personal_data_unregistered", "personales:DS-03")
-    _xlsx(registro, docs / "10-catalogo" / "registro_de_bases_personales.xlsx")
+        # El ROPA (LGPD art. 37): con una fila de título, como sale de la herramienta. Sin registro de bases, es el registro.
+        ropa = [["Banco Paulista Sintético · Registro das Operações de Tratamento (ROPA · LGPD art. 37)", "", "", "", "", ""], ["", "", "", "", "", ""],
+                ["ID Operação", "Processo / Operação", "Conjunto de Dados", "Finalidade", "Base Legal (LGPD)", "Prazo Conservação"],
+                ["ROPA-01", "Gestão de clientes", "DS-01", "Execução do contrato de conta", "Execução de contrato (Art. 7º, V)", "120 meses"],
+                ["ROPA-02", "Recrutamento e seleção", "DS-04", "Processo seletivo", "Consentimento (Art. 7º, I)", "24 meses"]]
+        if "personales" not in s:
+            ropa.append(["ROPA-03", "Gestão de fornecedores", "DS-03", "Contratação de fornecedores", "Execução de contrato (Art. 7º, V)", "60 meses"])
+        else:
+            esp("personal_data_unregistered", "personales:DS-03")
+        # Sembrado: una operación sin base legal y otra con un plazo «Indefinido»; con veces 2, otra de cada una.
+        if "base" in s:
+            ropa.append(["ROPA-04", "Perfilamento comercial", "DS-01", "Oferta de produtos por comportamento", "", "12 meses"])
+            esp("processing_without_legal_basis", "base:ROPA-04")
+        if "plazo_trat" in s:
+            ropa.append(["ROPA-05", "Prevenção à fraude", "DS-01", "Monitoramento de transações", "Prevenção à fraude (Art. 11, II, g)", "Indefinido"])
+            esp("processing_without_retention_term", "plazo_tratamiento:ROPA-05")
+        if 2 in veces("base"):
+            ropa.append(["ROPA-06", "Pesquisa de satisfação", "DS-01", "Pesquisa com clientes", "A definir", "6 meses"])
+            esp("processing_without_legal_basis", "base:ROPA-06")
+        if 2 in veces("plazo_trat"):
+            ropa.append(["ROPA-07", "Banco de talentos", "DS-04", "Vagas futuras", "Consentimento (Art. 7º, I)", "Indeterminado"])
+            esp("processing_without_retention_term", "plazo_tratamiento:ROPA-07")
+        _xlsx(ropa, docs / "10-catalogo" / "registro-operacoes-tratamento-ropa.xlsx")
 
     # ------------------------------------------------------------ 20-informes
     # Las cifras del informe de junta de octubre, con corte al 31 de octubre.
@@ -334,9 +407,14 @@ def construir(e: dict) -> dict:
         lineas.append(("Índice de rotación", 4.2))
         esp("figure_without_source", "fuente:informe_junta_2026_10:indice_de_rotacion")
     inf = "20-informes/informe_junta_2026-10.pdf"
-    _pdf(f"# Informe de gestión a la junta directiva · octubre de 2026\n\n{e['nombre']}. Cifras con corte al 31 de octubre de 2026.\n\n"
-         "| Indicador | Valor |\n|---|---|\n" + "\n".join(f"| {k} | {_pesos(v) if v >= 1000 else str(v).replace('.', ',')} |" for k, v in lineas) + "\n",
-         docs / inf)
+    if br:
+        _pdf(f"# Informe de gestão ao conselho de administração · outubro de 2026\n\n{e['nombre']}. Números com data de corte em 31 de outubro de 2026.\n\n"
+             "| Indicador | Valor |\n|---|---|\n" + "\n".join(f"| {k} | {_pesos(v) if v >= 1000 else str(v).replace('.', ',')} |" for k, v in lineas) + "\n",
+             docs / inf)
+    else:
+        _pdf(f"# Informe de gestión a la junta directiva · octubre de 2026\n\n{e['nombre']}. Cifras con corte al 31 de octubre de 2026.\n\n"
+             "| Indicador | Valor |\n|---|---|\n" + "\n".join(f"| {k} | {_pesos(v) if v >= 1000 else str(v).replace('.', ',')} |" for k, v in lineas) + "\n",
+             docs / inf)
     terminos = [{"term": k, "source": inf} for k, _ in lineas]
     if "termino" in s:
         esp("term_not_in_glossary", "termino:margen_operacional")
@@ -346,7 +424,7 @@ def construir(e: dict) -> dict:
     figures = [{"indicator": k, "value": v, "cutoff": corte, "source": inf} for k, v in lineas]
 
     # ------------------------------------------------------------ 30-calidad
-    lin = [["Indicador", "Paso", "Sistema de origen", "Conjunto"],
+    lin = [["Indicador", "Passo", "Sistema Origem", "Conjunto de Dados"] if br else ["Indicador", "Paso", "Sistema de origen", "Conjunto"],
            ["Cartera vencida", "1", "Core", "DS-02"], ["Cartera vencida", "2", "Bodega", "DS-05"],
            ["Clientes activos", "1", "CRM", "DS-01"], ["Clientes activos", "2", "" if "linaje" in s else "Bodega", "DS-05"],
            ["Ventas netas", "1", "ERP", "DS-05"], ["Margen operacional", "1", "ERP", "DS-05"]]
@@ -355,14 +433,15 @@ def construir(e: dict) -> dict:
     for i in veces("linaje"):                          # el segundo paso, sin su sistema de origen
         lin.append([REP["linaje"][i], "2", "", "DS-05"])
         esp("lineage_broken", f"linaje:{_norm(REP['linaje'][i])}:2")
-    _xlsx(lin, docs / "30-calidad" / "linaje.xlsx")
-    _xlsx([["Indicador", "Corte", "Valor"]] + [[k, c, v] for k, vs in fuente.items() for c, v in sorted(vs.items(), reverse=True)],
-          docs / "30-calidad" / "cifras_fuente.xlsx")
+    _xlsx(lin, docs / "30-calidad" / ("linhagem.xlsx" if br else "linaje.xlsx"))
+    _xlsx([["Indicador", "Data Corte", "Valor"] if br else ["Indicador", "Corte", "Valor"]] + [[k, c, v] for k, vs in fuente.items() for c, v in sorted(vs.items(), reverse=True)],
+          docs / "30-calidad" / ("cifras-fonte.xlsx" if br else "cifras_fuente.xlsx"))
     reglas = [["Regla", "Dato", "Umbral"], ["RQ-01", "Cliente.documento", 99], ["RQ-02", "Movimiento.valor", 98], ["RQ-03", "Crédito.fecha_desembolso", 97],
               ["RQ-04", "Proveedor.correo", 90]]
     reglas += [[REP["umbral"][i][0], REP["umbral"][i][1], REP["umbral"][i][2]] for i in veces("umbral")]
     reglas += [[REP["corrida"][i][0], REP["corrida"][i][1], REP["corrida"][i][2]] for i in veces("corrida")]
-    _xlsx(reglas, docs / "30-calidad" / "reglas_calidad.xlsx")
+    if not br:
+        _xlsx(reglas, docs / "30-calidad" / "reglas_calidad.xlsx")
     resultados = [["Regla", "Periodo", "Resultado"], ["RQ-01", PERIODO, 99.6], ["RQ-02", PERIODO, 96.1 if "umbral" in s else 98.0]]
     if "umbral" in s:
         esp("quality_rule_below_threshold", "umbral:RQ-02")
@@ -376,8 +455,14 @@ def construir(e: dict) -> dict:
     for i in veces("corrida"):
         esp("quality_rule_not_run", f"corrida:{REP['corrida'][i][0]}")
     # RQ-04 no corrió, y Proveedor.correo no es crítico: no es una señal.
-    _xlsx(resultados, docs / "30-calidad" / "resultados_calidad.xlsx")
-    criticos = [["Dato", "Dueño"], ["Cliente.documento", "Comercial"], ["Movimiento.valor", "Operaciones"], ["Crédito.fecha_desembolso", "Crédito"]]
+    if not br:
+        _xlsx(resultados, docs / "30-calidad" / "resultados_calidad.xlsx")
+    else:
+        # Informatica: la regla con su resultado en la misma tabla, y el corte en la cabecera; sin resultado, la celda vacía.
+        res = {f[0]: f[2] for f in resultados[1:]}
+        _xlsx([["ID Regra", "Dado", "Limiar Mínimo (%)", "Resultado Corte 2026-11-30 (%)"]] + [[r[0], r[1], r[2], res.get(r[0], "")] for r in reglas[1:]],
+              docs / "30-calidad" / "regras-qualidade-resultados.xlsx")
+    criticos = [["Dado Crítico", "Data Owner"] if br else ["Dato", "Dueño"], ["Cliente.documento", "Comercial"], ["Movimiento.valor", "Operaciones"], ["Crédito.fecha_desembolso", "Crédito"]]
     criticos += [[REP["corrida"][i][1], "Finanzas"] for i in veces("corrida")]
     for i in veces("sin_regla"):
         criticos.append([REP["sin_regla"][i], "Riesgo"])
@@ -385,7 +470,7 @@ def construir(e: dict) -> dict:
     if "sin_regla" in s:
         criticos.append(["Crédito.calificación", "Riesgo"])
         esp("critical_data_without_rule", "critico:credito_calificacion")
-    _xlsx(criticos, docs / "30-calidad" / "datos_criticos.xlsx")
+    _xlsx(criticos, docs / "30-calidad" / ("dados-criticos.xlsx" if br else "datos_criticos.xlsx"))
 
     def cfg(rol: str) -> dict:
         return {"version": "0.1", "role": rol, "entity": {"id": e["id"], "name": e["nombre"], "country": e["pais"], "currency": e["moneda"]},

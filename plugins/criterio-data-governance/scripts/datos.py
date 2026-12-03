@@ -45,7 +45,7 @@ from nucleo import (  # noqa: E402
 ESTRUCTURA = AQUI / "estructura.json"
 SUB = {"custodia": "gobierno", "ariadna": "calidad"}
 NOMBRE = {"custodia": "Custodia", "ariadna": "Ariadna"}
-SI = ("si", "sí", "x", "yes", "true", "1", "s")
+SI = ("si", "sí", "x", "yes", "true", "1", "s", "sim")
 
 
 def _si(v) -> bool:
@@ -57,6 +57,17 @@ def _lista(v) -> list[str]:
 
 
 # ================================================================ las tablas
+
+def _sin_fecha(cabecera) -> tuple[str, str | None]:
+    """Una cabecera sin la fecha que lleva al final, y esa fecha: «Valor na Fonte (2026-09-30)» → (valor_na_fonte, 2026-09-30)."""
+    n = norm(cabecera)
+    m = re.search(r"_(\d{4})_(\d{2})_(\d{2})$", n) or re.search(r"_(\d{2})_(\d{2})_(\d{4})$", n)
+    if not m:
+        return n, None
+    g = m.groups()
+    f = f"{g[0]}-{g[1]}-{g[2]}" if len(g[0]) == 4 else f"{g[2]}-{g[1]}-{g[0]}"
+    return n[:m.start()], f
+
 
 class Hoja:
     """Una tabla con sus columnas canónicas, por su cabecera o por el mapeo de la configuración, y la
@@ -72,22 +83,29 @@ class Hoja:
             return
         inicio = 0
         for i, f in enumerate(filas[:15]):
-            if any(set(cand[c]) & {norm(x) for x in f} for c in requeridas):
+            if any(set(cand[c]) & ({norm(x) for x in f} | {_sin_fecha(x)[0] for x in f}) for c in requeridas):
                 inicio = i
                 break
         cab = [norm(x) for x in filas[inicio]]
+        # «Valor na Fonte (2026-09-30)», «Resultado Corte 2026-09-30 (%)»: la fecha del corte va en la cabecera.
+        base = [_sin_fecha(x) for x in filas[inicio]]
+        self.fecha_cabecera = next((f for _, f in base if f), None)
         for campo, cs in cand.items():
             for c in cs:
-                if c in cab and cab.index(c) not in self.mapa.values():
-                    self.mapa[campo] = cab.index(c)
+                j = cab.index(c) if c in cab else next((k for k, (b, f) in enumerate(base) if f and b == c), None)
+                if j is not None and j not in self.mapa.values():
+                    self.mapa[campo] = j
                     break
-        self.faltan = [c for c in requeridas if c not in self.mapa]
+        # Sin columna de corte, el corte es el de la cabecera.
+        virtual = {c: self.fecha_cabecera for c in ("corte", "periodo") if c in cand and c not in self.mapa and self.fecha_cabecera}
+        self.faltan = [c for c in requeridas if c not in self.mapa and c not in virtual]
         if self.faltan:
             return
         for k, f in enumerate(filas[inicio + 1:], start=inicio + 2):
             if not any(str(x).strip() for x in f):
                 continue
             d = {c: (str(f[i]).strip() if i < len(f) and f[i] is not None else "") for c, i in self.mapa.items()}
+            d.update(virtual)
             if not all(d.get(c) for c in requeridas):
                 continue
             d["_fila"] = k
@@ -106,49 +124,73 @@ def hallar(carpeta: Path, *patrones: str) -> list[Path]:
 
 
 PERSONAL_CLASES = {"personal", "personales", "sensible", "sensibles", "sensitive", "dato_personal", "datos_personales", "pii", "dato_sensible"}
+# Una clasificación es de datos personales si alguna de sus palabras lo dice: «Confidencial / Pessoal», «Sensível (Biometria / CPF)».
+PERSONAL_PALABRAS = {"personal", "personales", "pessoal", "pessoais", "sensible", "sensibles", "sensivel", "sensiveis", "sensitive", "pii"}
+
+
+def _es_personal(clasificacion) -> bool:
+    n = norm(clasificacion)
+    return n in PERSONAL_CLASES or bool(set(n.split("_")) & PERSONAL_PALABRAS)
+
+
+# Lo que en una base legal o un plazo quiere decir que no lo hay.
+SIN_DEFINIR = {"", "n_a", "na", "nd", "pendente", "pendiente", "a_definir", "por_definir", "sin_definir", "nao_definida", "nao_definido",
+               "tbd", "indefinido", "indefinida", "indeterminado", "indeterminada", "indefinite", "undefined", "none", "nenhuma", "ninguna"}
 
 ALIAS = {
-    "catalogo": {"conjunto": ["conjunto", "conjunto_de_datos", "conjunto_id", "dataset", "id", "codigo", "tabla", "asset", "asset_id"],
-                 "nombre": ["nombre", "descripcion", "nome_conjunto", "nome", "name", "description", "full_name"],
+    "catalogo": {"conjunto": ["conjunto", "conjunto_de_datos", "conjunto_id", "id_conjunto", "dataset", "id", "codigo", "tabla", "asset", "asset_id"],
+                 "nombre": ["nombre", "descripcion", "nome_conjunto", "nome", "nome_tecnico", "nombre_tecnico", "name", "technical_name", "description", "full_name"],
                  "dueno": ["dueno", "dueno_de_negocio", "propietario", "responsable", "owner", "data_owner", "business_owner"],
                  "clasificacion": ["clasificacion", "confidencialidad", "nivel_de_clasificacion", "classificacao", "classification", "sensitivity", "data_classification"],
-                 "tipo": ["tipo", "tipo_de_dato", "tipo_dado", "categoria", "type", "category", "asset_type"],
-                 "personales": ["datos_personales", "personales", "contiene_datos_personales", "pii", "personal_data"],
+                 "tipo": ["tipo", "tipo_de_dato", "tipo_dado", "tipo_de_dado", "categoria", "type", "category", "asset_type"],
+                 "personales": ["datos_personales", "personales", "contiene_datos_personales", "contem_dados_pessoais", "dados_pessoais", "pii", "personal_data"],
                  "antiguo": ["dato_mas_antiguo", "registro_mas_antiguo", "desde", "fecha_mas_antigua", "data_registro_mais_antigo", "registro_mais_antigo", "oldest_record"],
                  # Si el propio catálogo dice que el conjunto está en el registro de bases personales (Collibra) (CDO-12).
                  "en_registro": ["en_registro", "registrado", "in_personal_data_registry", "in_registry", "registered"],
-                 "sistema": ["sistema", "sistema_de_origen", "fuente", "system", "source_system"]},
+                 "sistema": ["sistema", "sistema_de_origen", "sistema_origem", "fuente", "system", "source_system"]},
     "registro": {"conjunto": ["conjunto", "conjunto_de_datos", "base", "base_de_datos", "dataset", "nombre_base_de_datos", "nombre_de_la_base_de_datos", "database_name"],
                  "numero": ["numero_de_registro", "registro", "radicado", "registration_number", "radicado_rnbd"],
                  "fecha": ["fecha_de_registro", "fecha", "registered_on", "fecha_actualizacion_sic"]},
-    "glosario": {"termino": ["termino", "indicador", "concepto", "term", "term_id", "name"],
-                 "definicion": ["definicion", "descripcion", "definition"],
-                 "estado": ["estado", "status", "approval_status"],
-                 "dueno": ["dueno", "responsable", "owner"]},
-    "linaje": {"indicador": ["indicador", "cifra", "metrica", "indicator", "metric"],
-               "paso": ["paso", "orden", "step"],
-               "sistema": ["sistema_de_origen", "sistema", "origen", "source_system", "system"],
-               "conjunto": ["conjunto", "conjunto_de_datos", "tabla", "dataset"]},
-    "fuente": {"indicador": ["indicador", "cifra", "metrica", "indicator", "metric"],
-               "corte": ["corte", "fecha_de_corte", "periodo", "cutoff", "as_of"],
-               "valor": ["valor", "cifra_fuente", "value"]},
-    "reglas": {"regla": ["regla", "id", "codigo", "rule", "rule_id"],
-               "dato": ["dato", "campo", "elemento", "data_element", "field", "target_asset", "target", "asset"],
-               "umbral": ["umbral", "minimo", "meta", "threshold", "threshold_pct", "threshold_"]},
-    "resultados": {"regla": ["regla", "id_regla", "rule", "rule_id"],
-                   "periodo": ["periodo", "mes", "corte", "period", "execution_date", "run_date"],
-                   "resultado": ["resultado", "porcentaje", "cumplimiento", "score", "result", "pass_rate", "pass_rate_pct"]},
-    "criticos": {"dato": ["dato", "dato_critico", "elemento", "campo", "critical_data_element", "data_element"],
-                 "dueno": ["dueno", "responsable", "owner"]},
+    "glosario": {"termino": ["termino", "termino_de_negocio", "termo_de_negocio", "termo", "indicador", "concepto", "term", "term_id", "name"],
+                 "definicion": ["definicion", "definicion_oficial", "definicao_oficial", "definicao", "descripcion", "definition"],
+                 "estado": ["estado", "estado_de_aprobacion", "status_aprovacao", "status", "approval_status"],
+                 "dueno": ["dueno", "responsable", "data_owner", "owner"]},
+    "linaje": {"indicador": ["indicador", "indicador_informe", "indicador_del_informe", "cifra", "metrica", "indicator", "metric"],
+               "paso": ["paso", "passo", "orden", "ordem", "step"],
+               "sistema": ["sistema_de_origen", "sistema", "sistema_origem", "fuente_origen", "fonte_origem", "origen", "source_system", "system"],
+               "conjunto": ["conjunto", "conjunto_de_datos", "conjunto_de_dados", "conjunto_id", "tabla", "dataset"]},
+    "fuente": {"indicador": ["indicador", "indicador_informe", "indicador_del_informe", "cifra", "metrica", "indicator", "metric"],
+               "corte": ["corte", "fecha_de_corte", "data_corte", "data_de_corte", "periodo", "cutoff", "as_of"],
+               "valor": ["valor", "cifra_fuente", "valor_fuente", "valor_en_la_fuente", "valor_na_fonte", "value", "source_value"]},
+    "reglas": {"regla": ["regla", "id", "codigo", "rule", "rule_id", "id_regla", "regra", "id_regra", "id_dado_critico", "id_dato_critico", "id_cde"],
+               "dato": ["dato", "dado", "campo", "elemento", "dato_critico", "dado_critico", "dado_critico_cde", "data_element", "field", "target_asset", "target", "asset"],
+               "umbral": ["umbral", "umbral_minimo", "minimo", "limiar", "limiar_minimo", "meta", "threshold", "threshold_pct", "threshold_"]},
+    "resultados": {"regla": ["regla", "id_regla", "regra", "id_regra", "id_dado_critico", "id_dato_critico", "id_cde", "rule", "rule_id"],
+                   "periodo": ["periodo", "mes", "corte", "data_execucao", "fecha_de_ejecucion", "period", "execution_date", "run_date"],
+                   "resultado": ["resultado", "resultado_corte", "porcentaje", "cumplimiento", "score", "result", "pass_rate", "pass_rate_pct"]},
+    "criticos": {"dato": ["dato", "dato_critico", "dado_critico", "dado_critico_cde", "elemento", "campo", "critical_data_element", "data_element"],
+                 "dueno": ["dueno", "responsable", "data_owner", "owner"]},
+    # El registro de las operaciones de tratamiento (LGPD art. 37; RAT en otros países): cada operación con su base legal y su plazo.
+    "operaciones": {"operacion": ["operacion", "id_operacion", "operacion_id", "id_operacao", "operacao_id", "id_ropa", "ropa_id", "operation_id", "id"],
+                    "conjunto": ["conjunto", "conjunto_de_datos", "conjunto_de_dados", "conjunto_id", "dataset"],
+                    "proceso": ["proceso", "processo", "processo_operacao", "proceso_operacion", "operacion_nombre", "process", "operation"],
+                    "finalidad": ["finalidad", "finalidade", "purpose"],
+                    "base": ["base_legal", "base_legal_lgpd", "base_de_licitud", "base_juridica", "fundamento_legal", "legal_basis", "lawful_basis"],
+                    "plazo": ["plazo_de_conservacion", "plazo_conservacion", "prazo_conservacao", "prazo_de_conservacao", "conservacion", "retention", "retention_period"]},
 }
 REQ = {"catalogo": ["conjunto"], "registro": ["conjunto"], "glosario": ["termino"], "linaje": ["indicador"],
-       "fuente": ["indicador", "corte", "valor"], "reglas": ["regla", "dato"], "resultados": ["regla", "resultado"], "criticos": ["dato"]}
+       "fuente": ["indicador", "corte", "valor"], "reglas": ["regla", "dato"], "resultados": ["regla", "resultado"], "criticos": ["dato"],
+       "operaciones": ["operacion"]}
 PATRONES = {"catalogo": ("catalogo", "catalog"), "registro": ("registro_de_bases", "registro_bases", "bases_personales", "rnbd"),
-            "glosario": ("glosario", "glossary"), "linaje": ("linaje", "lineage"), "fuente": ("cifras_fuente", "valores_fuente", "source_figures"),
-            "reglas": ("reglas_calidad", "reglas_de_calidad", "quality_rules"), "resultados": ("resultados_calidad", "resultados_de_calidad", "quality_results"),
-            "criticos": ("datos_criticos", "critical_data")}
+            "glosario": ("glosario", "glossario", "glossary"), "linaje": ("linaje", "linhagem", "lineage"),
+            "fuente": ("cifras_fuente", "valores_fuente", "cifras_fonte", "valores_fonte", "source_figures"),
+            "reglas": ("reglas_calidad", "reglas_de_calidad", "regras_qualidade", "regras_de_qualidade", "quality_rules"),
+            "resultados": ("resultados_calidad", "resultados_de_calidad", "resultados_qualidade", "resultados_de_qualidade", "quality_results"),
+            "criticos": ("datos_criticos", "dados_criticos", "critical_data"),
+            "operaciones": ("ropa", "operacoes_tratamento", "operacoes_de_tratamento", "operaciones_tratamiento", "operaciones_de_tratamiento",
+                            "actividades_de_tratamiento", "registro_de_actividades", "processing_activities", "records_of_processing")}
 CARPETA = {"catalogo": "10-catalogo", "registro": "10-catalogo", "glosario": "00-referencia", "linaje": "30-calidad", "fuente": "30-calidad",
-           "reglas": "30-calidad", "resultados": "30-calidad", "criticos": "30-calidad"}
+           "reglas": "30-calidad", "resultados": "30-calidad", "criticos": "30-calidad", "operaciones": "10-catalogo"}
 
 
 def tabla(cfg: dict, que: str, no_proc: list) -> Hoja | None:
@@ -164,6 +206,15 @@ def tabla(cfg: dict, que: str, no_proc: list) -> Hoja | None:
     return t
 
 
+def tabla_en(cfg: dict, que: str, otra: Hoja | None) -> Hoja | None:
+    """La tabla `que` leída de otra que la trae junto con lo suyo —el linaje con las cifras de la fuente, las reglas con su
+    resultado—, cuando no viene aparte. Si esa otra no trae sus columnas, no hay tabla y no se dice nada: falta la de siempre."""
+    if otra is None:
+        return None
+    t = Hoja(otra.ruta, REQ[que], [c for c in ALIAS[que] if c not in REQ[que]], ALIAS[que], (cfg.get("columns") or {}).get(que))
+    return None if t.faltan else t
+
+
 # ================================================================ la configuración
 
 DEFECTOS = {"report": {"language": "es"}, "methodology": {"tolerance_pct": 0.5}}
@@ -172,6 +223,7 @@ SEVERIDAD = {
     "dataset_without_owner": 2, "retention_exceeded": 2, "cutoff_mismatch": 2, "lineage_broken": 2, "quality_rule_below_threshold": 2,
     "quality_rule_not_run": 2, "critical_data_without_rule": 2,
     "dataset_without_classification": 3, "policy_review_overdue": 3, "term_not_in_glossary": 3,
+    "processing_without_legal_basis": 1, "processing_without_retention_term": 2,
 }
 N.SEVERIDAD.update(SEVERIDAD)
 
@@ -248,7 +300,7 @@ def custodia(cfg: dict, periodo: str, hoy: dt.date) -> dict:
     ficha = _ficha(cfg, "custodia", periodo)
     al: list[dict] = []
     no_proc: list[dict] = []
-    cat, reg, glo = (tabla(cfg, q, no_proc) for q in ("catalogo", "registro", "glosario"))
+    cat, reg, glo, ops = (tabla(cfg, q, no_proc) for q in ("catalogo", "registro", "glosario", "operaciones"))
     if cat is None and not any(x["motivo"].startswith("catalogo") for x in no_proc):
         no_proc.append({"archivo": "10-catalogo", "motivo": "no está la exportación del catálogo de datos: sin ella no se calcula el gobierno de los conjuntos"})
     politicas, plazos, terminos = ficha.get("policies") or [], ficha.get("retention") or [], ficha.get("report_terms") or []
@@ -284,9 +336,14 @@ def custodia(cfg: dict, periodo: str, hoy: dt.date) -> dict:
     # 4 · Lo que se conserva contra el plazo de la política.
     meses = {norm(x.get("type")): numero(x.get("months")) for x in plazos if numero(x.get("months")) is not None}
     fuente_plazo = {norm(x.get("type")): x.get("source") for x in plazos}
+    # Cuando el catálogo no trae el tipo de dato, la ficha dice qué conjuntos cubre cada plazo de la política (`datasets`).
+    por_conjunto = {norm(c): norm(x.get("type")) for x in plazos if numero(x.get("months")) is not None for c in (x.get("datasets") or [])}
     conservacion = []
     for x in filas:
         tipo, antiguo = norm(x.get("tipo")), fecha(x.get("antiguo"))
+        if tipo not in meses and norm(x["conjunto"]) in por_conjunto:
+            tipo = por_conjunto[norm(x["conjunto"])]
+            x = {**x, "tipo": next((y.get("type") for y in plazos if norm(y.get("type")) == tipo), x.get("tipo"))}
         if not tipo or tipo not in meses or not antiguo:
             continue
         limite = _meses_atras(hoy, meses[tipo])
@@ -307,33 +364,57 @@ def custodia(cfg: dict, periodo: str, hoy: dt.date) -> dict:
         if not t or t in vistos:
             continue
         vistos.add(t)
-        definido = t in glosario
-        lista_terminos.append({"termino": x.get("term"), "informe": _archivo(x.get("source")), "definido": definido})
+        # El glosario puede definir el término con otras palabras: la ficha dice cuál de sus términos es (`glossary_term`), y ese tiene que estar.
+        g = norm(x.get("glossary_term"))
+        definido = (g in glosario) if g else (t in glosario)
+        lista_terminos.append({"termino": x.get("term"), "informe": _archivo(x.get("source")), "definido": definido,
+                               "en_glosario": x.get("glossary_term") or None})
         if glo is not None and not definido:
             al.append(alerta("term_not_in_glossary", f"«{x.get('term')}»: el informe lo usa y el glosario de negocio no lo define", _cita(x.get("source")),
                              clave=f"termino:{t}"))
     # 6 · Cada conjunto con datos personales contra el registro de bases de la organización.
-    registrados = {norm(x["conjunto"]) for x in (reg.filas if reg else [])}
+    # Sin registro de bases, el de la organización es el de las operaciones de tratamiento (LGPD art. 37): un conjunto con datos
+    # personales que ninguna operación trata no está registrado.
+    registro = reg if reg is not None else ops
+    registrados = {norm(x.get("conjunto")) for x in (registro.filas if registro else []) if x.get("conjunto")}
+    nombre_registro = ("registro de bases de datos personales de la organización" if reg is not None
+                       else "registro de las operaciones de tratamiento de la organización")
     personales = []
     for x in filas:
         # Datos personales: lo dice la columna, o la clasificación (personal, sensible) (CDO-12).
-        if not (_si(x.get("personales")) or norm(x.get("clasificacion")) in PERSONAL_CLASES):
+        if not (_si(x.get("personales")) or _es_personal(x.get("clasificacion"))):
             continue
         dentro = norm(x["conjunto"]) in registrados or _si(x.get("en_registro"))
         personales.append({"conjunto": x["conjunto"], "nombre": x.get("nombre"), "registrado": dentro})
-        if reg is None:
+        if registro is None:
             continue
         if not dentro:
             al.append(alerta("personal_data_unregistered", f"{x['conjunto']} · {x.get('nombre') or ''}: el catálogo dice que tiene datos personales y no está en el "
-                             f"registro de bases de datos personales de la organización", [cat.cita(x, docs), {"archivo": rel(reg.ruta, docs)}],
+                             f"{nombre_registro}", [cat.cita(x, docs), {"archivo": rel(registro.ruta, docs)}],
                              responsable=x.get("dueno") or None, clave=f"personales:{x['conjunto']}"))
-    if personales and reg is None:
+    # 7 · Cada operación de tratamiento con su base legal y su plazo de conservación.
+    operaciones = []
+    for x in ops.filas if ops else []:
+        oid, cita = x["operacion"], ops.cita(x, docs)
+        nom = f"{oid} · {x.get('proceso') or x.get('finalidad') or ''}".strip(" ·")
+        sin_base, sin_plazo = norm(x.get("base")) in SIN_DEFINIR, norm(x.get("plazo")) in SIN_DEFINIR
+        operaciones.append({"operacion": oid, "proceso": x.get("proceso"), "conjunto": x.get("conjunto"), "finalidad": x.get("finalidad"),
+                            "base": x.get("base") or None, "plazo": x.get("plazo") or None})
+        if sin_base:
+            al.append(alerta("processing_without_legal_basis", f"{nom}: el registro de operaciones de tratamiento no le asigna una base legal"
+                             + (f" (dice «{x.get('base')}»)" if x.get("base") else ""), cita, clave=f"base:{oid}"))
+        if sin_plazo:
+            al.append(alerta("processing_without_retention_term", f"{nom}: el registro de operaciones de tratamiento no fija cuánto se conservan sus datos"
+                             + (f" (dice «{x.get('plazo')}»)" if x.get("plazo") else ""), cita, clave=f"plazo_tratamiento:{oid}"))
+    if personales and registro is None:
         no_proc.append({"archivo": "10-catalogo", "motivo": "no está el registro de bases de datos personales de la organización: sin él no se sabe qué base con datos personales falta"})
     partes = {
-        "governance-scan": {"conjuntos": len(conjuntos), "politicas": len(politicas), "terminos": len(lista_terminos), "personales": len(personales), "fuentes": ["F-01"]},
+        "governance-scan": {"conjuntos": len(conjuntos), "politicas": len(politicas), "terminos": len(lista_terminos), "personales": len(personales),
+                            "operaciones": len(operaciones), "fuentes": ["F-01"]},
         "catalog-check": {"conjuntos": conjuntos, "fuentes": ["F-01"]},
-        "retention-check": {"politicas": revisiones, "conservacion": conservacion, "fuentes": ["F-01"]},
-        "glossary-check": {"terminos": lista_terminos, "personales": personales, "fuentes": ["F-01"]},
+        "retention-check": {"politicas": revisiones, "conservacion": conservacion, "operaciones": operaciones, "fuentes": ["F-01"]},
+        "glossary-check": {"terminos": lista_terminos, "personales": personales, "operaciones": operaciones,
+                           "registro": nombre_registro if registro is not None else None, "fuentes": ["F-01"]},
     }
     vence = sorted(({"fecha": r["revision"], "que": f"{r['politica']} · revisión", "caso": r["politica"], "estado": "pendiente", "comando": "retention-check"}
                     for r in revisiones if r["revision"] and 0 <= (fecha(r["revision"]) - hoy).days <= 30), key=lambda v: (v["fecha"], v["que"]))
@@ -357,6 +438,9 @@ def ariadna(cfg: dict, periodo: str, hoy: dt.date) -> dict:
     tol = numero(metodologia(cfg).get("tolerance_pct"))
     tol = 0.0 if tol is None else tol
     lin, fue, reglas, res, crit = (tabla(cfg, q, no_proc) for q in ("linaje", "fuente", "reglas", "resultados", "criticos"))
+    # Una exportación que trae el linaje con la cifra de la fuente, o la regla con su resultado, en la misma tabla (Informatica, Collibra).
+    fue = fue or tabla_en(cfg, "fuente", lin)
+    res = res or tabla_en(cfg, "resultados", reglas)
     cifras = ficha.get("figures") or []
     citadas = {str(x.get("source")) for x in cifras} | {str(s) for s in ficha.get("reviewed") or []}
     problemas = _sin_ficha(docs, "20-informes", citadas, "es un informe con cifras; corre lineage-scan")
@@ -387,19 +471,19 @@ def ariadna(cfg: dict, periodo: str, hoy: dt.date) -> dict:
         estado = "coincide"
         if not tiene:
             estado = "sin fuente"
-            al.append(alerta("figure_without_source", f"{nom}: {v:,.0f} no tiene fuente en el linaje ni en las cifras de la fuente exportadas", _cita(x.get("source")),
+            al.append(alerta("figure_without_source", f"{nom}: {_n(v)} no tiene fuente en el linaje ni en las cifras de la fuente exportadas", _cita(x.get("source")),
                              monto=v, clave=f"fuente:{inf}:{ind}"))
         elif en_corte and _iguales(v, en_corte[1], tol):
             estado = "coincide"
         elif otro:
             estado = "otro corte"
-            al.append(alerta("cutoff_mismatch", f"{nom}: el informe declara el corte {iso(corte) or 'sin fecha'}, y su cifra, {v:,.0f}, es la de la fuente al {iso(otro[0])}",
+            al.append(alerta("cutoff_mismatch", f"{nom}: el informe declara el corte {iso(corte) or 'sin fecha'}, y su cifra, {_n(v)}, es la de la fuente al {iso(otro[0])}",
                              [_cita(x.get("source")), fue.cita(otro[2], docs)], monto=v, clave=f"corte:{inf}:{ind}"))
         elif en_corte:
             estado = "distinta"
             dif = v - en_corte[1]
-            al.append(alerta("figure_differs_from_source", f"{nom}: el informe trae {v:,.0f} y la fuente {en_corte[1]:,.0f} al mismo corte, {iso(corte)}: "
-                             f"una diferencia de {dif:,.0f}, más allá de la tolerancia del {tol:g} %", [_cita(x.get("source")), fue.cita(en_corte[2], docs)],
+            al.append(alerta("figure_differs_from_source", f"{nom}: el informe trae {_n(v)} y la fuente {_n(en_corte[1])} al mismo corte, {iso(corte)}: "
+                             f"una diferencia de {_n(dif)}, más allá de la tolerancia del {tol:g} %", [_cita(x.get("source")), fue.cita(en_corte[2], docs)],
                              monto=abs(dif), clave=f"cifra:{inf}:{ind}"))
         else:
             estado = "sin cifra al corte"
@@ -457,8 +541,8 @@ def ariadna(cfg: dict, periodo: str, hoy: dt.date) -> dict:
 
 SENALES_DE = {
     "catalog-check": {"dataset_without_owner", "dataset_without_classification"},
-    "retention-check": {"policy_review_overdue", "retention_exceeded"},
-    "glossary-check": {"term_not_in_glossary", "personal_data_unregistered"},
+    "retention-check": {"policy_review_overdue", "retention_exceeded", "processing_without_retention_term"},
+    "glossary-check": {"term_not_in_glossary", "personal_data_unregistered", "processing_without_legal_basis"},
     "figure-check": {"figure_without_source", "figure_differs_from_source", "cutoff_mismatch"},
     "lineage-check": {"lineage_broken"},
     "rule-check": {"quality_rule_below_threshold", "quality_rule_not_run", "critical_data_without_rule"},
@@ -475,7 +559,10 @@ def _sn(b) -> str:
 
 
 def _n(v) -> str:
-    return "—" if v is None else f"{v:,.0f}"
+    """Una cifra con sus decimales cuando los tiene: 1,485,200,000 · 3.42 · -0.16."""
+    if v is None:
+        return "—"
+    return f"{v:,.0f}" if float(v).is_integer() or abs(v) >= 1000 else f"{v:,.4f}".rstrip("0").rstrip(".")
 
 
 def _cuerpo(r: dict, comando: str, p: dict | None) -> list[str]:
@@ -495,15 +582,24 @@ def _cuerpo(r: dict, comando: str, p: dict | None) -> list[str]:
         if p["conservacion"]:
             l += ["", "| Conjunto | Tipo | Plazo | Registro más antiguo | Lo que vence antes del |", "|---|---|---|---|---|"]
             l += [f"| {x['conjunto']} | {x['tipo']} | {int(x['meses'])} meses | {x['antiguo']} | {x['limite']} |" for x in p["conservacion"]]
+        if p.get("operaciones"):
+            l += ["", "| Operación de tratamiento | Conjunto | Plazo de conservación |", "|---|---|---|"]
+            l += [f"| {x['operacion']} · {x['proceso'] or ''} | {x['conjunto'] or '—'} | {x['plazo'] or '—'} |" for x in p["operaciones"]]
         l += ["", "Qué se borra o se archiva lo decide el dueño del dato con la política: aquí se dice qué pasó su plazo.", ""]
     elif comando == "glossary-check":
         if p["terminos"]:
             l += ["| Término | Informe | En el glosario |", "|---|---|---|"] + [f"| {x['termino']} | `{x['informe']}` | {_sn(x['definido'])} |" for x in p["terminos"]]
             l.append("")
         if p["personales"]:
-            l += ["| Conjunto con datos personales | En el registro de bases |", "|---|---|"] + [f"| {x['conjunto']} · {x['nombre'] or ''} | {_sn(x['registrado'])} |" for x in p["personales"]]
+            col = "En el registro de operaciones" if (p.get("registro") or "").startswith("registro de las operaciones") else "En el registro de bases"
+            l += [f"| Conjunto con datos personales | {col} |", "|---|---|"] + [f"| {x['conjunto']} · {x['nombre'] or ''} | {_sn(x['registrado'])} |" for x in p["personales"]]
             l.append("")
-        l += ["Lo que exige la ley de cada país sobre el registro de bases de datos personales lo confirma el área: aquí se compara el catálogo con el registro de la organización.", ""]
+        if p.get("operaciones"):
+            l += ["| Operación de tratamiento | Conjunto | Finalidad | Base legal |", "|---|---|---|---|"]
+            l += [f"| {x['operacion']} · {x['proceso'] or ''} | {x['conjunto'] or '—'} | {x['finalidad'] or '—'} | {x['base'] or '—'} |" for x in p["operaciones"]]
+            l.append("")
+        l += ["Lo que exige la ley de cada país sobre el registro de bases de datos personales y sobre las bases legales lo confirma el área: aquí se compara "
+              "el catálogo con el registro de la organización y se dice qué operación no tiene base legal o plazo.", ""]
     elif comando == "lineage-scan":
         l += [f"**Cifras de los informes en la ficha:** {p['cifras']} · **Indicadores con linaje:** {p['indicadores']} · **Reglas de calidad:** {p['reglas']}.", ""]
     elif comando == "figure-check":
@@ -663,6 +759,61 @@ def selftest() -> int:
            ["## Lo que hay que atender", "## El resultado", "## Lo que no se pudo procesar", "## Las preguntas que hizo", "## Fuentes"])
         sin_tol = dict(cfg, methodology={})
         ok("la configuración de Ariadna pide la tolerancia", any("tolerance_pct" in x for x in revisar_config(sin_tol, "ariadna")), True)
+
+    # Brasil: el registro de operaciones de tratamiento (LGPD art. 37) en lugar del registro de bases, la clasificación en portugués,
+    # el plazo de la política por conjunto, el término del glosario con otras palabras, y las tablas que traen dos cosas juntas.
+    with tempfile.TemporaryDirectory() as tmp:
+        t = Path(tmp)
+        docs, est = t / "dados" / "br", t / "estado" / "br"
+        titulo = [["BANCO PRUEBA S.A.", None, None], [None, None, None]]
+        _x(docs / "10-catalogo" / "catalogo-dados-collibra.xlsx", [
+            ["ID Conjunto", "Nome Técnico", "Data Owner", "Classificação", "Data Registro Mais Antigo"],
+            ["DS-A", "tb_contratos", "OWN-1", "Confidencial / Pessoal", "2019-03-10"],
+            ["DS-B", "dm_indicadores", "OWN-2", "Confidencial", "2020-01-15"],
+            ["DS-C", "tb_leads", "OWN-3", "Pessoal", "2024-02-10"],
+            ["DS-D", "tb_candidatos", "OWN-4", "Sensível (Biometria)", "2025-05-12"]])
+        _x(docs / "10-catalogo" / "registro-operacoes-tratamento-ropa.xlsx", titulo + [
+            ["ID Operação", "Processo / Operação", "Conjunto de Dados", "Finalidade", "Base Legal (LGPD)", "Prazo Conservação"],
+            ["ROPA-1", "Crédito", "DS-A", "Análise de crédito", "Execução de contrato (Art. 7º, V)", "5 anos após quitação"],
+            ["ROPA-2", "Campanhas", "DS-C", "Ofertas", "Legítimo interesse (Art. 7º, IX)", "6 meses"],
+            ["ROPA-3", "Score comportamental", "DS-A", "Perfilamento", None, "Indefinido"]])
+        _x(docs / "00-referencia" / "glossario-negocio.xlsx", titulo + [["ID Termo", "Termo de Negócio", "Definição Oficial"],
+                                                                         ["G-1", "Carteira de Crédito Ativa", "Saldo vigente"]])
+        (docs / "20-informes").mkdir(parents=True)
+        (docs / "20-informes" / "informe.pdf").write_text("doc", encoding="utf-8")
+        (docs / "00-referencia" / "politica.pdf").write_text("doc", encoding="utf-8")
+        escribir_json(est / "gobierno" / "2026-09" / "ficha.json", {
+            "retention": [{"type": "Leads", "months": 6, "datasets": ["DS-C"], "source": "00-referencia/politica.pdf"}],
+            "report_terms": [{"term": "Carteira de Crédito Ativa Total", "glossary_term": "Carteira de Crédito Ativa", "source": "20-informes/informe.pdf"},
+                             {"term": "Ticket médio", "glossary_term": "Ticket médio", "source": "20-informes/informe.pdf"}]})
+        cfg = {"entity": {"id": "1", "name": "Prueba", "country": "BR"}, "period": "2026-09", "_docs": docs, "_estado": est, "methodology": {"tolerance_pct": 0.5}}
+        r = custodia(cfg, "2026-09", dt.date(2026, 10, 15))
+        ok("Brasil · Custodia: base legal, plazo, registro y conservación desde el ROPA, y ninguna de más",
+           sorted((a["signal"], a["key"]) for a in r["alertas"]),
+           [("personal_data_unregistered", "personales:DS-D"), ("processing_without_legal_basis", "base:ROPA-3"),
+            ("processing_without_retention_term", "plazo_tratamiento:ROPA-3"), ("retention_exceeded", "conservacion:DS-C"),
+            ("term_not_in_glossary", "termino:ticket_medio")])
+        ok("Brasil · «Confidencial» sola no es dato personal; «Pessoal» y «Sensível» sí",
+           [x["conjunto"] for x in r["partes"]["glossary-check"]["personales"]], ["DS-A", "DS-C", "DS-D"])
+        ok("Brasil · el reporte dice que el registro es el de las operaciones",
+           "En el registro de operaciones" in reporte(r, "glossary-check", "0.0.0"), True)
+
+        _x(docs / "30-calidad" / "linhagem-e-reconciliacao-fontes.xlsx", titulo + [
+            ["Indicador Informe", "Fonte Origem", "Valor no Informe", "Valor na Fonte (2026-09-30)", "Diferença"],
+            ["Carteira de Crédito Ativa Total", "DS-A", 1485200000, 1485200000, 0],
+            ["Índice de Inadimplência >90 dias (%)", "DS-B", 3.42, 3.58, -0.16]])
+        _x(docs / "30-calidad" / "regras-qualidade-dados-criticos.xlsx", titulo + [
+            ["ID Dado Crítico", "Dado Crítico (CDE)", "Conjunto", "Limiar Mínimo (%)", "Resultado Corte 2026-09-30 (%)"],
+            ["CDE-01", "CPF do Titular", "DS-A", 99, 99.85], ["CDE-03", "Data de Nascimento", "DS-A", 99, 96.2]])
+        escribir_json(est / "calidad" / "2026-09" / "ficha.json", {"figures": [
+            {"indicator": "Carteira de Crédito Ativa Total", "value": 1485200000, "cutoff": "2026-09-30", "source": "20-informes/informe.pdf"},
+            {"indicator": "Índice de Inadimplência >90 dias (%)", "value": 3.42, "cutoff": "2026-09-30", "source": "20-informes/informe.pdf"}]})
+        r = ariadna(cfg, "2026-09", dt.date(2026, 10, 15))
+        ok("Brasil · Ariadna: la cifra de la fuente y el resultado de la regla salen de la misma tabla, con el corte de la cabecera",
+           sorted((a["signal"], a["key"]) for a in r["alertas"]),
+           [("figure_differs_from_source", "cifra:informe:indice_de_inadimplencia_90_dias"), ("quality_rule_below_threshold", "umbral:CDE-03")])
+        dif = next(a["detail"] for a in r["alertas"] if a["signal"] == "figure_differs_from_source")
+        ok("Brasil · una cifra con decimales no se redondea", "trae 3.42 y la fuente 3.58" in dif and "diferencia de -0.16" in dif, True)
     print(f"\n{'Todo bien' if not fallas else str(len(fallas)) + ' fallas'}.")
     return 1 if fallas else 0
 

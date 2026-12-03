@@ -54,6 +54,8 @@ salen de [`familia.json`](familia.json), [`carpetas.json`](carpetas.json) y [`fu
 | `consent_missing` | No hay autorización de tratamiento de datos del candidato, o es posterior a recibir sus datos |
 | `retention_exceeded` | Los datos de un candidato pasaron el tiempo de conservación de la política y siguen en la carpeta |
 | `vacancy_past_target` | Una vacante sigue abierta después del plazo de cobertura de la política |
+| `vacancy_filled_late` | Una vacante se cubrió en el periodo después del plazo de cobertura de la política |
+| `vacancy_without_approval` | Una vacante se abrió sin las aprobaciones que pide la política de selección |
 <!-- /chro:senales -->
 
 ## Los comandos de Norma, en orden de importancia

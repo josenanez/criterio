@@ -21,7 +21,7 @@ Aplica **data-policy**.
 
 ## Flujo
 
-Cada término que usan los informes de dirección contra el glosario de negocio, y cada conjunto que el catálogo marca con datos personales contra el registro de bases de datos personales de la organización. Lo que exige la ley de cada país sobre ese registro lo confirma el área: aquí se compara el catálogo con el registro.
+Cada término que usan los informes de dirección contra el glosario de negocio, y cada conjunto que el catálogo marca con datos personales contra el registro de bases de datos personales de la organización. Sin registro de bases, el registro es el de las operaciones de tratamiento (en Brasil, el ROPA del art. 37 de la LGPD), y cada operación se revisa contra su base legal: la que no tiene una se señala. Lo que exige la ley de cada país sobre ese registro y sobre las bases legales lo confirma el área: aquí se compara el catálogo con el registro.
 
 ```
 python3 "${CLAUDE_PLUGIN_ROOT}/scripts/datos.py" reporte --config <config> --period <AAAA-MM> --what glossary-check

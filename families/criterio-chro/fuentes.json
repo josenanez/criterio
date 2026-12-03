@@ -53,6 +53,25 @@
      "estado": "verificada",
      "nota": "Procesada desde la descarga oficial que trajo José Francisco Ñáñez. La Resolución 1344 hace el mantenimiento anual sobre la CUOC 2025 (art. 1), la da como insumo para la gestión del talento humano y los manuales de funciones del empleo público y privado (art. 2, parágrafo 1) y fija un año para adoptarla (art. 3). Los perfiles ocupacionales traen, por cada una de sus 682 ocupaciones, su descripción, funciones, denominaciones, nivel de competencia, conocimientos, destrezas, ocupaciones afines y equivalencia con la CIUO-08. El documento de la CUOC 2026, numeral 3.2, ata el nivel de competencia a la CINE 2011: nivel 1, CINE 1; nivel 2, CINE 2 a 4; nivel 3, CINE 5; nivel 4, CINE 6 o superior, y dice que la experiencia puede reemplazar la enseñanza formal",
      "uso": "El estándar de Norma por omisión: la ocupación con sus destrezas, conocimientos, funciones y nivel de competencia, y el nivel de estudios que ese nivel suele exigir. Con él, el Reglamento (UE) 2024/1689 (F-04) y el 2026/1744 (F-05) fijan lo que la familia no hace con un candidato: decidir, puntuar u ordenar"
+    },
+    {
+     "id": "F-06",
+     "fuente": "Ministério do Trabalho e Emprego (Brasil) · Classificação Brasileira de Ocupações, CBO 2002",
+     "version": "CBO 2002, código de seis dígitos: la familia ocupacional en cuatro y la ocupación en dos (2124-05)",
+     "enlaces": [
+      [
+       "gov.br/trabalho-e-emprego · CBO",
+       "https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/cbo/informacoes-gerais"
+      ],
+      [
+       "cbo.mte.gov.br",
+       "https://cbo.mte.gov.br/cbosite/pages/pesquisas/BuscaPorTitulo.jsf"
+      ]
+     ],
+     "consultada": "2026-12-03",
+     "estado": "verificada",
+     "nota": "El Ministério la presenta como el documento que normaliza el reconocimiento de las ocupaciones del mercado de trabajo brasileño; el Guia Brasileiro de Ocupações (2026) toma de ella las características de cada ocupación y no la reemplaza. La página no publica un formato único de descarga: el motor procesa la exportación que trae la organización y reconoce el código y el título por su columna",
+     "uso": "El estándar de Norma en Brasil: el código de ocupación de cada perfil, su título y sus sinónimos, y las actividades si la descarga trae el perfil ocupacional"
     }
    ]
   },

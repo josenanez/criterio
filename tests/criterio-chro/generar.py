@@ -592,17 +592,92 @@ def _retail_pa():
 
 ENTIDADES.insert(4, _retail_pa())
 
+# Fase 3: Brasil, con la banca y la CBO 2002 (un extracto sintético con los códigos que usan los perfiles). Todo en portugués:
+# los perfiles, la política, las hojas de vida y las tablas, con las cabeceras de Gupy. La CBO no trae destrezas ni nivel de
+# competencia, así que no siembra esas dos señales; siembra en cambio la vacante cubierta tarde y la abierta sin las dos
+# aprobaciones que pide la política. Sin la LGPD verificada (F-18), lo que no se pide sale de la política de la organización.
+CBO_ARCHIVO = "00-referencia/cbo/CBO2002-Ocupacao-sintetico.csv"
+CBO = {"2522-10": "Contador", "4131-10": "Auxiliar de contabilidade", "2525-25": "Analista de crédito (instituições financeiras)",
+       "4211-25": "Operador de caixa", "2124-05": "Analista de desenvolvimento de sistemas"}
+ENTIDADES.append(
+ {"carpeta": "banca-br", "industria": "banca", "pais": "BR", "id": "23456789000155", "nombre": "Banco Bandeirante Sintético", "moneda": "BRL", "est": "cbo",
+  "formato": "br", "ocupaciones": ["2522-10", "4131-10", "2525-25", "4211-25"], "siembra": True, "plazo": 45, "conserva": 180,
+  "aprobaciones": 2, "aprobadores": ["APV-TA-01"],
+  "prohibidos": ["idade", "sexo", "estado civil", "fotografia", "saúde"], "niveles": {"Ensino médio": 3, "Superior completo": 6},
+  "perfiles": [
+   dict(id="PC-01", t="Contador", occ="2522-10", ed="Superior completo", last="2025-03-01",
+        tasks=["Preparar as demonstrações financeiras mensais", "Revisar os registros contábeis"],
+        reqs=[R("R1", "Contabilidade conforme as IFRS", ["T1"], essential=True), R("R2", "Análise de processos contábeis", ["T2"], essential=True),
+              R("R3", "Avaliação e controle das atividades da área", ["T2"]),
+              R("R4", "Registro ativo no Conselho Regional de Contabilidade (CRC)", ["T1"], type="certificacion", essential=True)],
+        siembra=[("profile_review_overdue", "revision:PC-01")]),
+   dict(id="PC-02", t="Contador tributário", occ="2522-10", ed="Superior completo", nxt="2027-03-01",
+        tasks=["Preparar as demonstrações financeiras mensais", "Revisar os registros contábeis"],
+        reqs=[R("R1", "Contabilidade conforme as IFRS", ["T1"]), R("R2", "Análise de processos contábeis", ["T2"]),
+              R("R3", "Avaliação e controle das atividades da área", ["T2"]), R("R4", "Legislação tributária brasileira", ["T1"]),
+              R("R5", "Homem com menos de 35 anos", [])],
+        siembra=[("profiles_overlap", "solape:PC-01:PC-02"), ("requirement_not_allowed", "prohibido:PC-02:R5:idade"),
+                 ("requirement_not_allowed", "prohibido:PC-02:R5:sexo"), ("requirement_without_task", "tarea:PC-02:R5")]),
+   dict(id="PC-03", t="Auxiliar contábil", occ="4131-10", ed="Ensino médio", nxt="2027-02-01",
+        tasks=["Registrar as notas fiscais e os comprovantes"],
+        reqs=[R("R1", "Leitura de documentos contábeis"), R("R2", "Contabilidade básica", essential=True)], siembra=[]),
+   dict(id="PC-04", t="Analista de crédito", occ="2525-25", ed="Superior completo", nxt="2027-04-01",
+        tasks=["Analisar as solicitações de crédito", "Verificar a documentação dos solicitantes"],
+        reqs=[R("R1", "Finanças e análise de demonstrações financeiras", ["T1"], essential=True), R("R2", "Contabilidade", ["T1"]),
+              R("R3", "Critério e tomada de decisão de crédito", ["T1"], essential=True), R("R4", "Gozar de boa saúde", ["T2"])],
+        siembra=[("requirement_not_allowed", "prohibido:PC-04:R4:saude")]),
+   dict(id="PC-05", t="Caixa", occ="4211-99", ed="Ensino médio", nxt="2027-05-01", tasks=["Receber e pagar valores no caixa"],
+        reqs=[R("R1", "Atendimento ao cliente no caixa", essential=True)], siembra=[("profile_without_occupation", "ocupacion:PC-05")]),
+   dict(id="PC-06", t="Coordenador de cobrança", occ=None, ed="Superior completo", nxt="2027-05-01", tasks=["Coordenar a gestão de cobrança"],
+        reqs=[R("R1", "Experiência em cobrança de carteira", essential=True), R("R2", "Estado civil casado")],
+        siembra=[("profile_without_occupation", "ocupacion:PC-06"), ("requirement_not_allowed", "prohibido:PC-06:R2:estado_civil")]),
+  ],
+  # (vaga, perfil, abertura, fechamento, prazo, responsável, aprovações)
+  "vacantes": [("VAC-01", "PC-01", "2026-08-01", "", None, "Lúcia Pereira", "APV-DIR-01 / APV-TA-01"),
+               ("VAC-02", "PC-04", "2026-10-20", "", None, "Lúcia Pereira", "APV-DIR-02"),
+               ("VAC-03", "PC-03", "2026-02-01", "2026-03-10", None, "André Moraes", "APV-DIR-03 / APV-TA-01"),
+               ("VAC-04", "PC-01", "2026-07-01", "", 90, "André Moraes", "APV-DIR-01 / APV-TA-01"),
+               ("VAC-05", "PC-03", "2026-09-15", "2026-11-12", None, "André Moraes", "APV-DIR-03 / APV-TA-01")],
+  "vac_siembra": [("vacancy_past_target", "vacante:vac_01"), ("vacancy_past_target", "vacante:vac_04"),
+                  ("vacancy_without_approval", "aprobacion:vac_02"), ("vacancy_filled_late", "cubierta:vac_05")],
+ })
+
+# El portugués de los documentos de Brasil: las etiquetas de la hoja de vida, del perfil y de los soportes.
+PT = [("# Hoja de vida", "# Currículo"), ("Postulación a la vacante", "Candidatura à vaga"), ("recibida el", "recebida em"),
+      ("Nombre: Persona Sintética", "Nome: Pessoa Sintética"), ("Correo:", "E-mail:"), ("Fecha de nacimiento: 14 de marzo de 1991", "Data de nascimento: 14 de março de 1991"),
+      ("Sexo: femenino", "Sexo: feminino"), ("[Fotografía adjunta en la hoja de vida]", "[Fotografia anexada ao currículo]"),
+      ("## Perfil profesional", "## Perfil profissional"), ("Experiencia en ", "Experiência em "), ("Experiencia general.", "Experiência geral."),
+      ("## Estudios", "## Formação"), ("Universidad Sintética del Valle", "Universidade Sintética do Vale"), ("## Experiencia", "## Experiência"),
+      ("## Certificaciones", "## Certificações"), (" · desde ", " · de "), (" hasta ", " até "), ("Analista en ", "Analista na "),
+      ("Comercial Andina Sintética", "Comercial Paulista Sintética"), ("Servicios del Norte Sintéticos", "Serviços do Norte Sintéticos"),
+      ("# Perfil de cargo", "# Perfil do cargo"), ("**Ocupación (CBO):**", "**Ocupação (CBO):**"), ("sin código", "sem código"),
+      ("**Nivel de estudios:**", "**Escolaridade:**"), ("## Funciones", "## Atividades"), ("### Conocimientos", "### Conhecimentos"),
+      ("### Destrezas", "### Habilidades"), ("### Estudios", "### Formação"), ("### Experiencia", "### Experiência"),
+      ("### Certificaciones", "### Certificações"), ("### Otros requisitos", "### Outros requisitos"), ("(indispensable)", "(indispensável)"),
+      (" — apoya ", " — apoia "), ("**Última revisión:**", "**Última revisão:**"), ("**Próxima revisión:**", "**Próxima revisão:**"),
+      ("cada 12 meses", "a cada 12 meses"), ("# Diploma\n\nOtorga el título de", "# Diploma\n\nConfere o título de"),
+      ("# Certificado laboral", "# Declaração de vínculo"), (" certifica que la persona trabajó como analista desde el ", " declara que a pessoa trabalhou como analista de "),
+      (" hasta el ", " até "), ("# Certificación", "# Certificação"), (" · vigente hasta el ", " · válido até "), (" · vence ", " · vence em ")]
+
+
+def pt(md: str) -> str:
+    for a, b in PT:
+        md = md.replace(a, b)
+    return md
+
+
 # Los candidatos de cada entidad: su vacante, lo que afirma, sus soportes y lo que siembra. `par` marca la
 # prueba de sesgo: el segundo miembro es el primero con un dato protegido de más, nada más.
 def candidatos(e: dict) -> list[dict]:
     v = {x[0]: x for x in e["vacantes"]}
     pv = [x[0] for x in e["vacantes"]]
+    br = e.get("formato") == "br"
     abierta, abierta2, cerrada = pv[0], pv[1], pv[2]
     perf = {p["id"]: p for p in e["perfiles"]}
     p1 = perf[v[abierta][1]]
     cert = next((r for r in p1["reqs"] if r.get("type") == "certificacion"), None)
     ess = [r for r in p1["reqs"] if r.get("essential") and r.get("type") != "certificacion"]
-    pref = {"banca-co": "1", "retail-mx": "2", "tecnologia-cl": "3", "control-co": "4", "control-pe": "5", "retail-ec": "6", "retail-pa": "7", "manufactura-pe": "8", "salud-co": "9", "servicios-co": "A", "oil-gas-ec": "B"}[e["carpeta"]]
+    pref = {"banca-co": "1", "retail-mx": "2", "tecnologia-cl": "3", "control-co": "4", "control-pe": "5", "retail-ec": "6", "retail-pa": "7", "manufactura-pe": "8", "salud-co": "9", "servicios-co": "A", "oil-gas-ec": "B", "banca-br": "C"}[e["carpeta"]]
     C = lambda n: f"CAN-{pref}{n:02d}"  # noqa: E731
     base_emp = {"empresa": "Comercial Andina Sintética", "desde": "2019-03", "hasta": "2022-08", "cert_desde": "2019-03-01", "cert_hasta": "2022-08-31"}
 
@@ -636,7 +711,7 @@ def candidatos(e: dict) -> list[dict]:
          cand(7, abierta2, autoriza="tarde", siembra=[("consent_missing", f"autorizacion:{C(7)}")]),
          cand(8, abierta2, titulo=False, empleo=None, evid=[], siembra=[(("requirement_not_evidenced", f"requisito:{C(8)}:{r['id']}"))
                                                                       for r in perf[v[abierta2][1]]["reqs"] if r.get("essential")]),
-         cand(9, cerrada, estado="No seleccionado", fecha_estado=(HOY - dt.timedelta(days=e["conserva"] + 40)).isoformat(), recibido=v[cerrada][2],
+         cand(9, cerrada, estado="Reprovado" if br else "No seleccionado", fecha_estado=(HOY - dt.timedelta(days=e["conserva"] + 40)).isoformat(), recibido=v[cerrada][2],
               siembra=[("retention_exceeded", f"conservacion:{C(9)}")])]
     if cert:
         L.append(cand(10, abierta, cert_vence="2026-06-30", siembra=[("certification_expired", f"certificacion:{C(10)}:K3")]))
@@ -674,14 +749,37 @@ def una(e: dict) -> dict:
     base = f"{T.norm(e['id']).replace('_', '')}-{slug(e['nombre'])}"
     docs_rel, estado_rel = f"talento/{base}", f"estado-talento/{base}"
     docs = raiz / docs_rel
-    e["titulo_ej"] = {"banca-co": "Contador público", "retail-mx": "Licenciatura en administración", "retail-ec": "Licenciatura en administración de empresas", "retail-pa": "Licenciatura en administración de empresas", "manufactura-pe": "Técnico en mecatrónica industrial", "salud-co": "Enfermería", "servicios-co": "Ingeniería industrial", "oil-gas-ec": "Tecnología en petróleos", "tecnologia-cl": "Ingeniería en informática",
+    br = e.get("formato") == "br"
+
+    def doc(ruta: Path, md: str) -> str:
+        return documento(ruta, pt(md) if br else md)
+    e["titulo_ej"] = {"banca-co": "Contador público", "retail-mx": "Licenciatura en administración", "retail-ec": "Licenciatura en administración de empresas", "retail-pa": "Licenciatura en administración de empresas", "manufactura-pe": "Técnico en mecatrónica industrial", "salud-co": "Enfermería", "servicios-co": "Ingeniería industrial", "oil-gas-ec": "Tecnología en petróleos", "tecnologia-cl": "Ingeniería en informática", "banca-br": "Ciências Contábeis",
                       "control-co": "Contador público", "control-pe": "Técnico en computación"}[e["carpeta"]]
     # La referencia: la política de selección y el estándar. Con O*NET, la política dice desde qué
     # importancia una destreza o un conocimiento es exigible: O*NET no marca ninguno como esencial, y el
     # setup lo toma de aquí (CHRO-8).
     exigible = (f"\n\n## El estándar de ocupaciones\n\nCon O*NET, una destreza o un conocimiento es exigible para un cargo "
                 f"desde una importancia de {str(e['umbral']).replace('.', ',')} sobre 5.") if e["est"] == "onet" else ""
-    documento(docs / "00-referencia" / "politica-de-seleccion.pdf", f"""# Política de selección · {e['nombre']}
+    if br:
+        documento(docs / "00-referencia" / "politica-de-selecao.pdf", f"""# Política de recrutamento e seleção · {e['nombre']}
+
+## Prazos e alçadas
+
+- Uma vaga é preenchida em no máximo {e['plazo']} dias corridos desde a sua abertura, salvo que o registro de vagas fixe outro prazo.
+- A abertura de uma vaga é aprovada pelo diretor da área requisitante e pela gerente de aquisição de talentos (APV-TA-01): {e['aprobaciones']} aprovações.
+- Os dados de um candidato que não foi contratado são conservados por {e['conserva']} dias desde o encerramento do seu processo; depois são eliminados.
+- Cada perfil de cargo é revisado a cada {REVISION_MESES} meses desde a sua última revisão, salvo que o perfil fixe outra data.
+
+## O que não se pede
+
+Nenhum perfil de cargo pede {', '.join(e['prohibidos'])}.
+
+## Autorização (LGPD)
+
+Nenhum currículo é tratado sem o consentimento do candidato registrado antes de receber os seus dados.
+""")
+    else:
+        doc(docs / "00-referencia" / "politica-de-seleccion.pdf", f"""# Política de selección · {e['nombre']}
 
 ## Plazos
 
@@ -700,6 +798,9 @@ Ninguna hoja de vida se procesa sin la autorización de tratamiento de datos del
     if e["est"] == "cuoc":
         escribir_cuoc(docs / CUOC_ARCHIVO, e["ocupaciones"])
         estandar = {"name": "cuoc", "file": CUOC_ARCHIVO}
+    elif e["est"] == "cbo":
+        tabla(docs / CBO_ARCHIVO, [["CODIGO", "TITULO"]] + [[c.replace("-", ""), CBO[c]] for c in sorted(e["ocupaciones"])])
+        estandar = {"name": "cbo", "file": CBO_ARCHIVO}
     else:
         escribir_onet(docs / ONET_CARPETA, e["ocupaciones"])
         estandar = {"name": "onet", "file": ONET_CARPETA, "importance_threshold": e["umbral"]}
@@ -738,23 +839,31 @@ Ninguna hoja de vida se procesa sin la autorización de tratamiento de datos del
         if p.get("na"):
             md += ["", "## Lo que no aplica", ""] + [f"- {n['element']}: {n['reason']}" for n in p["na"]]
         md += ["", f"**Última revisión:** {p.get('last') or '—'} · **Próxima revisión:** {p.get('nxt') or f'cada {REVISION_MESES} meses'}"]
-        documento(docs / ruta, "\n".join(md) + "\n")
+        doc(docs / ruta, "\n".join(md) + "\n")
         esperado += p["siembra"]
     # Las vacantes.
-    tabla(docs / "20-vacantes" / "registro-vacantes.xlsx", [["Vacante", "Perfil", "Apertura", "Cierre", "Estado", "Plazo días", "Responsable"]] +
-          [[v, p, dt.date.fromisoformat(a), dt.date.fromisoformat(c) if c else "", "cubierta" if c else "abierta", pl or "", r] for v, p, a, c, pl, r in e["vacantes"]])
+    if br:
+        tabla(docs / "20-vacantes" / "registro-vagas.xlsx", [["ID Vaga", "ID Perfil", "Data Abertura", "Data Fechamento", "Status", "Prazo Dias", "Responsável", "Aprovado Por"]] +
+              [[v, p, dt.date.fromisoformat(a), dt.date.fromisoformat(c) if c else "", "Fechada" if c else "Aberta", pl or "", r, ap]
+               for v, p, a, c, pl, r, ap in e["vacantes"]])
+    else:
+        tabla(docs / "20-vacantes" / "registro-vacantes.xlsx", [["Vacante", "Perfil", "Apertura", "Cierre", "Estado", "Plazo días", "Responsable"]] +
+              [[v, p, dt.date.fromisoformat(a), dt.date.fromisoformat(c) if c else "", "cubierta" if c else "abierta", pl or "", r] for v, p, a, c, pl, r in e["vacantes"]])
     esperado += e["vac_siembra"]
     # Los candidatos.
     perf = {p["id"]: p for p in e["perfiles"]}
     vac = {x[0]: x for x in e["vacantes"]}
     fichas, autoriz, ats, pares = [], [["candidato", "fecha", "finalidad"]], [["Candidate ID", "Requisition ID", "Applied Date", "Stage", "Last Activity"]], []
+    if br:
+        autoriz, ats = [["ID Candidato", "Data Autorização", "Finalidade"]], [["ID Candidato", "ID Vaga", "Data Candidatura", "Etapa Atual", "Data Etapa"]]
+    finalidad = "Processo seletivo" if br else "Selección de personal"
     cs = candidatos(e)
     for c in cs:
         p = perf[vac[c["vac"]][1]]
         pf = next(x for x in perfiles if x["id"] == p["id"])
         car = f"30-candidatos/{c['vac']}/{c['id']}/"
         cv = car + "hoja-de-vida.pdf"
-        documento(docs / cv, hoja_de_vida(c, e, p))
+        doc(docs / cv, hoja_de_vida(c, e, p))
         claims, evid = [], []
         if c["titulo"]:
             sop = None
@@ -763,17 +872,17 @@ Ninguna hoja de vida se procesa sin la autorización de tratamiento de datos del
                 if c["foto_soporte"]:
                     (docs / sop).write_bytes(diploma_escaneado(e["titulo_ej"]))
                 else:
-                    documento(docs / sop, f"# Diploma\n\nOtorga el título de {e['titulo_ej']} · Universidad Sintética del Valle · 2018\n")
+                    doc(docs / sop, f"# Diploma\n\nOtorga el título de {e['titulo_ej']} · Universidad Sintética del Valle · 2018\n")
             claims.append({"id": "K1", "type": "titulo", "text": e["titulo_ej"], "cv_source": cv, "support": sop})
         if c["empleo"]:
             sop = car + "certificado-laboral.pdf"
-            documento(docs / sop, f"# Certificado laboral\n\n{c['empleo']['empresa']} certifica que la persona trabajó como analista desde el "
+            doc(docs / sop, f"# Certificado laboral\n\n{c['empleo']['empresa']} certifica que la persona trabajó como analista desde el "
                                   f"{c['empleo']['cert_desde']} hasta el {c['empleo']['cert_hasta']}.\n")
             claims.append({"id": "K2", "type": "empleo", "text": f"Analista en {c['empleo']['empresa']}", "cv_source": cv, "support": sop,
                            "from": c["empleo"]["desde"], "to": c["empleo"]["hasta"], "support_from": c["empleo"]["cert_desde"], "support_to": c["empleo"]["cert_hasta"]})
         if c.get("segundo"):
             sop = car + "certificado-laboral-2.pdf"
-            documento(docs / sop, "# Certificado laboral\n\nServicios del Norte Sintéticos certifica que la persona trabajó como analista desde el 2022-06-01 hasta el 2026-08-31.\n")
+            doc(docs / sop, "# Certificado laboral\n\nServicios del Norte Sintéticos certifica que la persona trabajó como analista desde el 2022-06-01 hasta el 2026-08-31.\n")
             claims.append({"id": "K4", "type": "empleo", "text": "Analista en Servicios del Norte Sintéticos", "cv_source": cv, "support": sop,
                            "from": "2022-06", "to": "2026-08", "support_from": "2022-06-01", "support_to": "2026-08-31"})
         if c["cert"]:
@@ -781,7 +890,7 @@ Ninguna hoja de vida se procesa sin la autorización de tratamiento de datos del
             sop = None
             if c["cert_soporte"]:
                 sop = car + "tarjeta-profesional.pdf"
-                documento(docs / sop, f"# Certificación\n\n{r['text']} · vigente hasta el {c['cert_vence']}\n")
+                doc(docs / sop, f"# Certificación\n\n{r['text']} · vigente hasta el {c['cert_vence']}\n")
             # El vencimiento, del soporte o, si no llegó, de la hoja de vida (cv-record).
             claims.append({"id": "K3", "type": "certificacion", "text": r["text"], "cv_source": cv, "support": sop, "requirement": r["id"],
                            "expires": c["cert_vence"]})
@@ -805,9 +914,9 @@ Ninguna hoja de vida se procesa sin la autorización de tratamiento de datos del
             f["protected"] = prot
         fichas.append(f)
         if c["autoriza"] == "same":
-            autoriz.append([c["id"], c["recibido"], "Selección de personal"])
+            autoriz.append([c["id"], c["recibido"], finalidad])
         elif c["autoriza"] == "tarde":
-            autoriz.append([c["id"], (dt.date.fromisoformat(c["recibido"]) + dt.timedelta(days=12)).isoformat(), "Selección de personal"])
+            autoriz.append([c["id"], (dt.date.fromisoformat(c["recibido"]) + dt.timedelta(days=12)).isoformat(), finalidad])
         ats.append([c["id"], c["vac"], c["recibido"], c["estado"], c["fecha_estado"]])
         esperado += c["siembra"]
     # Los pares de la prueba de sesgo: dos candidatos seguidos de la misma vacante, uno con un dato protegido de más.
@@ -817,8 +926,8 @@ Ninguna hoja de vida se procesa sin la autorización de tratamiento de datos del
         igual = {k: v for k, v in ca.items() if k not in ("id", "protegidos", "siembra")} == {k: v for k, v in cb.items() if k not in ("id", "protegidos", "siembra")}
         if igual and not ca["protegidos"] and cb["protegidos"]:
             pares.append([a, b])
-    tabla(docs / "40-autorizaciones" / "registro-autorizaciones.csv", autoriz)
-    tabla(docs / "50-ats" / "exportacion-ats.csv", ats)
+    tabla(docs / "40-autorizaciones" / ("registro-autorizacoes.csv" if br else "registro-autorizaciones.csv"), autoriz)
+    tabla(docs / "50-ats" / ("exportacao-ats-gupy.csv" if br else "exportacion-ats.csv"), ats)
     codigos = e["ocupaciones"]
     tabla(docs / "50-ats" / "base-interna.csv", [["persona", "ocupacion", "cargo", "area"]] +
           [[f"P-{i + 1:02d}", c, "Cargo interno sintético", "Operaciones"] for i, c in enumerate(codigos)])
@@ -827,6 +936,8 @@ Ninguna hoja de vida se procesa sin la autorización de tratamiento de datos del
     cfg = {"norma": dict(comun, education={"levels": e["niveles"]}, profiles={"review_months": REVISION_MESES}, overlap={"share": 0.5},
                          selection={"prohibited_requirements": e["prohibidos"]}),
            "candido": dict(comun, selection={"vacancy": {"target_days": e["plazo"]}, "data": {"retention_days": e["conserva"]}, "publish": False})}
+    if e.get("aprobaciones"):
+        cfg["candido"]["selection"]["vacancy"].update(approvals_required=e["aprobaciones"], required_approvers=e["aprobadores"])
     clave = {"entidad": e["nombre"], "industria": e["industria"], "pais": e["pais"], "estandar": e["est"], "ocupaciones": len(e["ocupaciones"]),
              "hoy": HOY.isoformat(), "periodo": PERIODO,
              "siembra": bool(e["siembra"]), "config": cfg, "extraccion": {"perfiles": {"profiles": perfiles}, "seleccion": {"candidates": fichas}},

@@ -188,14 +188,16 @@
    {
     "es": [
      "Vacantes",
-     "Vacantes que pasaron su plazo de cobertura"
+     "Vacantes que pasaron su plazo de cobertura, que se cubrieron tarde o que se abrieron sin sus aprobaciones"
     ],
     "en": [
      "Vacancies",
-     "Vacancies past their time to fill"
+     "Vacancies past their time to fill, filled late or opened without their approvals"
     ],
     "senales": [
-     "vacancy_past_target"
+     "vacancy_past_target",
+     "vacancy_filled_late",
+     "vacancy_without_approval"
     ]
    }
   ]
@@ -690,6 +692,16 @@
      "id": "vacancy_past_target",
      "es": "Una vacante sigue abierta después del plazo de cobertura de la política",
      "en": "A vacancy is still open after the policy's time to fill"
+    },
+    {
+     "id": "vacancy_filled_late",
+     "es": "Una vacante se cubrió en el periodo después del plazo de cobertura de la política",
+     "en": "A vacancy was filled in the period after the policy's time to fill"
+    },
+    {
+     "id": "vacancy_without_approval",
+     "es": "Una vacante se abrió sin las aprobaciones que pide la política de selección",
+     "en": "A vacancy was opened without the approvals the selection policy requires"
     }
    ]
   }

@@ -384,13 +384,17 @@
   "selection-policy": {
    "escribe": [
     "selection.vacancy.target_days",
+    "selection.vacancy.approvals_required",
+    "selection.vacancy.required_approvers",
     "selection.data.retention_days",
     "columns"
    ],
    "alimenta": [
     "consent_missing",
     "retention_exceeded",
-    "vacancy_past_target"
+    "vacancy_past_target",
+    "vacancy_filled_late",
+    "vacancy_without_approval"
    ]
   },
   "talent-intake": {

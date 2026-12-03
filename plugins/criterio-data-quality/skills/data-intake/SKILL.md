@@ -24,12 +24,15 @@ El motor reconoce las columnas por su nombre y por sus variantes más comunes, e
 |---|---|---|---|---|
 | El catálogo de datos | `10-catalogo/catalogo` | `conjunto` | `nombre`, `dueno`, `clasificacion`, `tipo`, `datos_personales`, `dato_mas_antiguo`, `sistema` | `catalogo` |
 | El registro de bases de datos personales | `10-catalogo/registro_de_bases` | `conjunto` | `numero_de_registro`, `fecha_de_registro` | `registro` |
+| El registro de las operaciones de tratamiento (ROPA, LGPD art. 37) | `10-catalogo/` con `ropa` u `operacoes_tratamento` en el nombre | `operacion` | `conjunto`, `proceso`, `finalidad`, `base_legal`, `plazo_conservacion` | `operaciones` |
 | El glosario de negocio | `00-referencia/glosario` | `termino` | `definicion`, `dueno` | `glosario` |
 | El linaje | `30-calidad/linaje` | `indicador` | `paso`, `sistema_de_origen`, `conjunto` | `linaje` |
 | Las cifras de la fuente | `30-calidad/cifras_fuente` | `indicador`, `corte`, `valor` | — | `fuente` |
 | Las reglas de calidad | `30-calidad/reglas_calidad` | `regla`, `dato` | `umbral` | `reglas` |
 | Los resultados de las reglas | `30-calidad/resultados_calidad` | `regla`, `resultado` | `periodo` | `resultados` |
 | Los datos críticos | `30-calidad/datos_criticos` | `dato` | `dueno` | `criticos` |
+
+Reconoce también las cabeceras en portugués («ID Conjunto», «Termo de Negócio», «Limiar Mínimo (%)») y la fecha de corte escrita en la cabecera («Valor na Fonte (2026-09-30)»). **Dos tablas en una:** si el linaje trae la cifra de la fuente, o las reglas traen su resultado, el motor las procesa de esa misma tabla cuando no llegan aparte. **Sin registro de bases,** el registro de las operaciones de tratamiento hace de registro: un conjunto con datos personales que ninguna operación trata no está registrado.
 
 Cuando una tabla llama una columna de otra forma, el motor dice cuál falta. **No adivines**: pregúntale a la persona cómo se llama y regístralo en `columns` de la configuración, por tabla.
 

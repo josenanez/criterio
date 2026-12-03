@@ -297,7 +297,9 @@
         "personal_data_unregistered",
         "lineage_broken",
         "critical_data_without_rule",
-        "quality_rule_not_run"
+        "quality_rule_not_run",
+        "processing_without_legal_basis",
+        "processing_without_retention_term"
       ]
     },
     "data-policy": {

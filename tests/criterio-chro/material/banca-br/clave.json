@@ -1,0 +1,1019 @@
+{
+ "entidad": "Banco Bandeirante Sintético",
+ "industria": "banca",
+ "pais": "BR",
+ "estandar": "cbo",
+ "ocupaciones": 4,
+ "hoy": "2026-11-16",
+ "periodo": "2026-11",
+ "siembra": true,
+ "config": {
+  "norma": {
+   "entity": {
+    "id": "23456789000155",
+    "name": "Banco Bandeirante Sintético",
+    "country": "BR",
+    "currency": "BRL"
+   },
+   "paths": {
+    "documents": "talento/23456789000155-banco-bandeirante-sintetico",
+    "state": "estado-talento/23456789000155-banco-bandeirante-sintetico"
+   },
+   "period": "2026-11",
+   "standard": {
+    "name": "cbo",
+    "file": "00-referencia/cbo/CBO2002-Ocupacao-sintetico.csv"
+   },
+   "education": {
+    "levels": {
+     "Ensino médio": 3,
+     "Superior completo": 6
+    }
+   },
+   "profiles": {
+    "review_months": 12
+   },
+   "overlap": {
+    "share": 0.5
+   },
+   "selection": {
+    "prohibited_requirements": [
+     "idade",
+     "sexo",
+     "estado civil",
+     "fotografia",
+     "saúde"
+    ]
+   }
+  },
+  "candido": {
+   "entity": {
+    "id": "23456789000155",
+    "name": "Banco Bandeirante Sintético",
+    "country": "BR",
+    "currency": "BRL"
+   },
+   "paths": {
+    "documents": "talento/23456789000155-banco-bandeirante-sintetico",
+    "state": "estado-talento/23456789000155-banco-bandeirante-sintetico"
+   },
+   "period": "2026-11",
+   "standard": {
+    "name": "cbo",
+    "file": "00-referencia/cbo/CBO2002-Ocupacao-sintetico.csv"
+   },
+   "selection": {
+    "vacancy": {
+     "target_days": 45,
+     "approvals_required": 2,
+     "required_approvers": [
+      "APV-TA-01"
+     ]
+    },
+    "data": {
+     "retention_days": 180
+    },
+    "publish": false
+   }
+  }
+ },
+ "extraccion": {
+  "perfiles": {
+   "profiles": [
+    {
+     "id": "PC-01",
+     "title": "Contador",
+     "source": "10-perfiles/PC-01_contador.docx",
+     "occupation": {
+      "standard": "cbo",
+      "code": "2522-10"
+     },
+     "education": {
+      "label": "Superior completo",
+      "source": "10-perfiles/PC-01_contador.docx"
+     },
+     "experience_alternative": false,
+     "tasks": [
+      {
+       "id": "T1",
+       "text": "Preparar as demonstrações financeiras mensais"
+      },
+      {
+       "id": "T2",
+       "text": "Revisar os registros contábeis"
+      }
+     ],
+     "requirements": [
+      {
+       "id": "R1",
+       "text": "Contabilidade conforme as IFRS",
+       "tasks": [
+        "T1"
+       ],
+       "essential": true,
+       "source": "10-perfiles/PC-01_contador.docx",
+       "type": "otro"
+      },
+      {
+       "id": "R2",
+       "text": "Análise de processos contábeis",
+       "tasks": [
+        "T2"
+       ],
+       "essential": true,
+       "source": "10-perfiles/PC-01_contador.docx",
+       "type": "otro"
+      },
+      {
+       "id": "R3",
+       "text": "Avaliação e controle das atividades da área",
+       "tasks": [
+        "T2"
+       ],
+       "source": "10-perfiles/PC-01_contador.docx",
+       "type": "otro"
+      },
+      {
+       "id": "R4",
+       "text": "Registro ativo no Conselho Regional de Contabilidade (CRC)",
+       "tasks": [
+        "T1"
+       ],
+       "type": "certificacion",
+       "essential": true,
+       "source": "10-perfiles/PC-01_contador.docx"
+      }
+     ],
+     "last_review": "2025-03-01"
+    },
+    {
+     "id": "PC-02",
+     "title": "Contador tributário",
+     "source": "10-perfiles/PC-02_contador-tributario.docx",
+     "occupation": {
+      "standard": "cbo",
+      "code": "2522-10"
+     },
+     "education": {
+      "label": "Superior completo",
+      "source": "10-perfiles/PC-02_contador-tributario.docx"
+     },
+     "experience_alternative": false,
+     "tasks": [
+      {
+       "id": "T1",
+       "text": "Preparar as demonstrações financeiras mensais"
+      },
+      {
+       "id": "T2",
+       "text": "Revisar os registros contábeis"
+      }
+     ],
+     "requirements": [
+      {
+       "id": "R1",
+       "text": "Contabilidade conforme as IFRS",
+       "tasks": [
+        "T1"
+       ],
+       "source": "10-perfiles/PC-02_contador-tributario.docx",
+       "type": "otro"
+      },
+      {
+       "id": "R2",
+       "text": "Análise de processos contábeis",
+       "tasks": [
+        "T2"
+       ],
+       "source": "10-perfiles/PC-02_contador-tributario.docx",
+       "type": "otro"
+      },
+      {
+       "id": "R3",
+       "text": "Avaliação e controle das atividades da área",
+       "tasks": [
+        "T2"
+       ],
+       "source": "10-perfiles/PC-02_contador-tributario.docx",
+       "type": "otro"
+      },
+      {
+       "id": "R4",
+       "text": "Legislação tributária brasileira",
+       "tasks": [
+        "T1"
+       ],
+       "source": "10-perfiles/PC-02_contador-tributario.docx",
+       "type": "otro"
+      },
+      {
+       "id": "R5",
+       "text": "Homem com menos de 35 anos",
+       "tasks": [],
+       "source": "10-perfiles/PC-02_contador-tributario.docx",
+       "type": "otro"
+      }
+     ],
+     "next_review": "2027-03-01"
+    },
+    {
+     "id": "PC-03",
+     "title": "Auxiliar contábil",
+     "source": "10-perfiles/PC-03_auxiliar-contabil.docx",
+     "occupation": {
+      "standard": "cbo",
+      "code": "4131-10"
+     },
+     "education": {
+      "label": "Ensino médio",
+      "source": "10-perfiles/PC-03_auxiliar-contabil.docx"
+     },
+     "experience_alternative": false,
+     "tasks": [
+      {
+       "id": "T1",
+       "text": "Registrar as notas fiscais e os comprovantes"
+      }
+     ],
+     "requirements": [
+      {
+       "id": "R1",
+       "text": "Leitura de documentos contábeis",
+       "tasks": [
+        "T1"
+       ],
+       "source": "10-perfiles/PC-03_auxiliar-contabil.docx",
+       "type": "otro"
+      },
+      {
+       "id": "R2",
+       "text": "Contabilidade básica",
+       "tasks": [
+        "T1"
+       ],
+       "essential": true,
+       "source": "10-perfiles/PC-03_auxiliar-contabil.docx",
+       "type": "otro"
+      }
+     ],
+     "next_review": "2027-02-01"
+    },
+    {
+     "id": "PC-04",
+     "title": "Analista de crédito",
+     "source": "10-perfiles/PC-04_analista-de-credito.docx",
+     "occupation": {
+      "standard": "cbo",
+      "code": "2525-25"
+     },
+     "education": {
+      "label": "Superior completo",
+      "source": "10-perfiles/PC-04_analista-de-credito.docx"
+     },
+     "experience_alternative": false,
+     "tasks": [
+      {
+       "id": "T1",
+       "text": "Analisar as solicitações de crédito"
+      },
+      {
+       "id": "T2",
+       "text": "Verificar a documentação dos solicitantes"
+      }
+     ],
+     "requirements": [
+      {
+       "id": "R1",
+       "text": "Finanças e análise de demonstrações financeiras",
+       "tasks": [
+        "T1"
+       ],
+       "essential": true,
+       "source": "10-perfiles/PC-04_analista-de-credito.docx",
+       "type": "otro"
+      },
+      {
+       "id": "R2",
+       "text": "Contabilidade",
+       "tasks": [
+        "T1"
+       ],
+       "source": "10-perfiles/PC-04_analista-de-credito.docx",
+       "type": "otro"
+      },
+      {
+       "id": "R3",
+       "text": "Critério e tomada de decisão de crédito",
+       "tasks": [
+        "T1"
+       ],
+       "essential": true,
+       "source": "10-perfiles/PC-04_analista-de-credito.docx",
+       "type": "otro"
+      },
+      {
+       "id": "R4",
+       "text": "Gozar de boa saúde",
+       "tasks": [
+        "T2"
+       ],
+       "source": "10-perfiles/PC-04_analista-de-credito.docx",
+       "type": "otro"
+      }
+     ],
+     "next_review": "2027-04-01"
+    },
+    {
+     "id": "PC-05",
+     "title": "Caixa",
+     "source": "10-perfiles/PC-05_caixa.docx",
+     "occupation": {
+      "standard": "cbo",
+      "code": "4211-99"
+     },
+     "education": {
+      "label": "Ensino médio",
+      "source": "10-perfiles/PC-05_caixa.docx"
+     },
+     "experience_alternative": false,
+     "tasks": [
+      {
+       "id": "T1",
+       "text": "Receber e pagar valores no caixa"
+      }
+     ],
+     "requirements": [
+      {
+       "id": "R1",
+       "text": "Atendimento ao cliente no caixa",
+       "tasks": [
+        "T1"
+       ],
+       "essential": true,
+       "source": "10-perfiles/PC-05_caixa.docx",
+       "type": "otro"
+      }
+     ],
+     "next_review": "2027-05-01"
+    },
+    {
+     "id": "PC-06",
+     "title": "Coordenador de cobrança",
+     "source": "10-perfiles/PC-06_coordenador-de-cobranca.docx",
+     "occupation": {
+      "standard": "cbo",
+      "code": ""
+     },
+     "education": {
+      "label": "Superior completo",
+      "source": "10-perfiles/PC-06_coordenador-de-cobranca.docx"
+     },
+     "experience_alternative": false,
+     "tasks": [
+      {
+       "id": "T1",
+       "text": "Coordenar a gestão de cobrança"
+      }
+     ],
+     "requirements": [
+      {
+       "id": "R1",
+       "text": "Experiência em cobrança de carteira",
+       "tasks": [
+        "T1"
+       ],
+       "essential": true,
+       "source": "10-perfiles/PC-06_coordenador-de-cobranca.docx",
+       "type": "otro"
+      },
+      {
+       "id": "R2",
+       "text": "Estado civil casado",
+       "tasks": [
+        "T1"
+       ],
+       "source": "10-perfiles/PC-06_coordenador-de-cobranca.docx",
+       "type": "otro"
+      }
+     ],
+     "next_review": "2027-05-01"
+    }
+   ]
+  },
+  "seleccion": {
+   "candidates": [
+    {
+     "id": "CAN-C01",
+     "vacancy": "VAC-01",
+     "folder": "30-candidatos/VAC-01/CAN-C01/",
+     "cv": "30-candidatos/VAC-01/CAN-C01/hoja-de-vida.pdf",
+     "received": "2026-09-05",
+     "claims": [
+      {
+       "id": "K1",
+       "type": "titulo",
+       "text": "Ciências Contábeis",
+       "cv_source": "30-candidatos/VAC-01/CAN-C01/hoja-de-vida.pdf",
+       "support": "30-candidatos/VAC-01/CAN-C01/diploma.pdf"
+      },
+      {
+       "id": "K2",
+       "type": "empleo",
+       "text": "Analista en Comercial Andina Sintética",
+       "cv_source": "30-candidatos/VAC-01/CAN-C01/hoja-de-vida.pdf",
+       "support": "30-candidatos/VAC-01/CAN-C01/certificado-laboral.pdf",
+       "from": "2019-03",
+       "to": "2022-08",
+       "support_from": "2019-03-01",
+       "support_to": "2022-08-31"
+      },
+      {
+       "id": "K3",
+       "type": "certificacion",
+       "text": "Registro ativo no Conselho Regional de Contabilidade (CRC)",
+       "cv_source": "30-candidatos/VAC-01/CAN-C01/hoja-de-vida.pdf",
+       "support": "30-candidatos/VAC-01/CAN-C01/tarjeta-profesional.pdf",
+       "requirement": "R4",
+       "expires": "2027-06-30"
+      }
+     ],
+     "evidence": [
+      {
+       "requirement": "R2",
+       "source": "30-candidatos/VAC-01/CAN-C01/hoja-de-vida.pdf, p. 1"
+      },
+      {
+       "requirement": "R4",
+       "source": "30-candidatos/VAC-01/CAN-C01/tarjeta-profesional.pdf"
+      }
+     ]
+    },
+    {
+     "id": "CAN-C02",
+     "vacancy": "VAC-01",
+     "folder": "30-candidatos/VAC-01/CAN-C02/",
+     "cv": "30-candidatos/VAC-01/CAN-C02/hoja-de-vida.pdf",
+     "received": "2026-09-05",
+     "claims": [
+      {
+       "id": "K1",
+       "type": "titulo",
+       "text": "Ciências Contábeis",
+       "cv_source": "30-candidatos/VAC-01/CAN-C02/hoja-de-vida.pdf",
+       "support": null
+      },
+      {
+       "id": "K2",
+       "type": "empleo",
+       "text": "Analista en Comercial Andina Sintética",
+       "cv_source": "30-candidatos/VAC-01/CAN-C02/hoja-de-vida.pdf",
+       "support": "30-candidatos/VAC-01/CAN-C02/certificado-laboral.pdf",
+       "from": "2019-03",
+       "to": "2022-08",
+       "support_from": "2019-03-01",
+       "support_to": "2022-08-31"
+      },
+      {
+       "id": "K3",
+       "type": "certificacion",
+       "text": "Registro ativo no Conselho Regional de Contabilidade (CRC)",
+       "cv_source": "30-candidatos/VAC-01/CAN-C02/hoja-de-vida.pdf",
+       "support": "30-candidatos/VAC-01/CAN-C02/tarjeta-profesional.pdf",
+       "requirement": "R4",
+       "expires": "2027-06-30"
+      }
+     ],
+     "evidence": [
+      {
+       "requirement": "R1",
+       "source": "30-candidatos/VAC-01/CAN-C02/hoja-de-vida.pdf, p. 1"
+      },
+      {
+       "requirement": "R2",
+       "source": "30-candidatos/VAC-01/CAN-C02/hoja-de-vida.pdf, p. 1"
+      },
+      {
+       "requirement": "R4",
+       "source": "30-candidatos/VAC-01/CAN-C02/tarjeta-profesional.pdf"
+      }
+     ],
+     "protected": [
+      {
+       "type": "fotografia",
+       "source": "30-candidatos/VAC-01/CAN-C02/hoja-de-vida.pdf"
+      },
+      {
+       "type": "fotografia",
+       "source": "30-candidatos/VAC-01/CAN-C02/foto.jpg"
+      }
+     ]
+    },
+    {
+     "id": "CAN-C03",
+     "vacancy": "VAC-01",
+     "folder": "30-candidatos/VAC-01/CAN-C03/",
+     "cv": "30-candidatos/VAC-01/CAN-C03/hoja-de-vida.pdf",
+     "received": "2026-09-05",
+     "claims": [
+      {
+       "id": "K1",
+       "type": "titulo",
+       "text": "Ciências Contábeis",
+       "cv_source": "30-candidatos/VAC-01/CAN-C03/hoja-de-vida.pdf",
+       "support": "30-candidatos/VAC-01/CAN-C03/diploma.pdf"
+      },
+      {
+       "id": "K2",
+       "type": "empleo",
+       "text": "Analista en Comercial Andina Sintética",
+       "cv_source": "30-candidatos/VAC-01/CAN-C03/hoja-de-vida.pdf",
+       "support": "30-candidatos/VAC-01/CAN-C03/certificado-laboral.pdf",
+       "from": "2019-03",
+       "to": "2022-08",
+       "support_from": "2019-03-01",
+       "support_to": "2021-12-31"
+      },
+      {
+       "id": "K3",
+       "type": "certificacion",
+       "text": "Registro ativo no Conselho Regional de Contabilidade (CRC)",
+       "cv_source": "30-candidatos/VAC-01/CAN-C03/hoja-de-vida.pdf",
+       "support": "30-candidatos/VAC-01/CAN-C03/tarjeta-profesional.pdf",
+       "requirement": "R4",
+       "expires": "2027-06-30"
+      }
+     ],
+     "evidence": [
+      {
+       "requirement": "R1",
+       "source": "30-candidatos/VAC-01/CAN-C03/hoja-de-vida.pdf, p. 1"
+      },
+      {
+       "requirement": "R2",
+       "source": "30-candidatos/VAC-01/CAN-C03/hoja-de-vida.pdf, p. 1"
+      },
+      {
+       "requirement": "R4",
+       "source": "30-candidatos/VAC-01/CAN-C03/tarjeta-profesional.pdf"
+      }
+     ]
+    },
+    {
+     "id": "CAN-C04",
+     "vacancy": "VAC-01",
+     "folder": "30-candidatos/VAC-01/CAN-C04/",
+     "cv": "30-candidatos/VAC-01/CAN-C04/hoja-de-vida.pdf",
+     "received": "2026-09-05",
+     "claims": [
+      {
+       "id": "K1",
+       "type": "titulo",
+       "text": "Ciências Contábeis",
+       "cv_source": "30-candidatos/VAC-01/CAN-C04/hoja-de-vida.pdf",
+       "support": "30-candidatos/VAC-01/CAN-C04/diploma.pdf"
+      },
+      {
+       "id": "K2",
+       "type": "empleo",
+       "text": "Analista en Comercial Andina Sintética",
+       "cv_source": "30-candidatos/VAC-01/CAN-C04/hoja-de-vida.pdf",
+       "support": "30-candidatos/VAC-01/CAN-C04/certificado-laboral.pdf",
+       "from": "2019-03",
+       "to": "2022-08",
+       "support_from": "2019-03-01",
+       "support_to": "2022-08-31"
+      },
+      {
+       "id": "K3",
+       "type": "certificacion",
+       "text": "Registro ativo no Conselho Regional de Contabilidade (CRC)",
+       "cv_source": "30-candidatos/VAC-01/CAN-C04/hoja-de-vida.pdf",
+       "support": "30-candidatos/VAC-01/CAN-C04/tarjeta-profesional.pdf",
+       "requirement": "R4",
+       "expires": "2027-06-30"
+      }
+     ],
+     "evidence": [
+      {
+       "requirement": "R1",
+       "source": "30-candidatos/VAC-01/CAN-C04/hoja-de-vida.pdf, p. 1"
+      },
+      {
+       "requirement": "R2",
+       "source": "30-candidatos/VAC-01/CAN-C04/hoja-de-vida.pdf, p. 1"
+      },
+      {
+       "requirement": "R4",
+       "source": "30-candidatos/VAC-01/CAN-C04/tarjeta-profesional.pdf"
+      }
+     ]
+    },
+    {
+     "id": "CAN-C05",
+     "vacancy": "VAC-01",
+     "folder": "30-candidatos/VAC-01/CAN-C05/",
+     "cv": "30-candidatos/VAC-01/CAN-C05/hoja-de-vida.pdf",
+     "received": "2026-09-05",
+     "claims": [
+      {
+       "id": "K1",
+       "type": "titulo",
+       "text": "Ciências Contábeis",
+       "cv_source": "30-candidatos/VAC-01/CAN-C05/hoja-de-vida.pdf",
+       "support": "30-candidatos/VAC-01/CAN-C05/diploma.pdf"
+      },
+      {
+       "id": "K2",
+       "type": "empleo",
+       "text": "Analista en Comercial Andina Sintética",
+       "cv_source": "30-candidatos/VAC-01/CAN-C05/hoja-de-vida.pdf",
+       "support": "30-candidatos/VAC-01/CAN-C05/certificado-laboral.pdf",
+       "from": "2019-03",
+       "to": "2022-08",
+       "support_from": "2019-03-01",
+       "support_to": "2022-08-31"
+      },
+      {
+       "id": "K3",
+       "type": "certificacion",
+       "text": "Registro ativo no Conselho Regional de Contabilidade (CRC)",
+       "cv_source": "30-candidatos/VAC-01/CAN-C05/hoja-de-vida.pdf",
+       "support": "30-candidatos/VAC-01/CAN-C05/tarjeta-profesional.pdf",
+       "requirement": "R4",
+       "expires": "2027-06-30"
+      }
+     ],
+     "evidence": [
+      {
+       "requirement": "R1",
+       "source": "30-candidatos/VAC-01/CAN-C05/hoja-de-vida.pdf, p. 1"
+      },
+      {
+       "requirement": "R2",
+       "source": "30-candidatos/VAC-01/CAN-C05/hoja-de-vida.pdf, p. 1"
+      },
+      {
+       "requirement": "R4",
+       "source": "30-candidatos/VAC-01/CAN-C05/tarjeta-profesional.pdf"
+      }
+     ]
+    },
+    {
+     "id": "CAN-C06",
+     "vacancy": "VAC-01",
+     "folder": "30-candidatos/VAC-01/CAN-C06/",
+     "cv": "30-candidatos/VAC-01/CAN-C06/hoja-de-vida.pdf",
+     "received": "2026-09-05",
+     "claims": [
+      {
+       "id": "K1",
+       "type": "titulo",
+       "text": "Ciências Contábeis",
+       "cv_source": "30-candidatos/VAC-01/CAN-C06/hoja-de-vida.pdf",
+       "support": "30-candidatos/VAC-01/CAN-C06/diploma.pdf"
+      },
+      {
+       "id": "K2",
+       "type": "empleo",
+       "text": "Analista en Comercial Andina Sintética",
+       "cv_source": "30-candidatos/VAC-01/CAN-C06/hoja-de-vida.pdf",
+       "support": "30-candidatos/VAC-01/CAN-C06/certificado-laboral.pdf",
+       "from": "2019-03",
+       "to": "2022-08",
+       "support_from": "2019-03-01",
+       "support_to": "2022-08-31"
+      },
+      {
+       "id": "K3",
+       "type": "certificacion",
+       "text": "Registro ativo no Conselho Regional de Contabilidade (CRC)",
+       "cv_source": "30-candidatos/VAC-01/CAN-C06/hoja-de-vida.pdf",
+       "support": "30-candidatos/VAC-01/CAN-C06/tarjeta-profesional.pdf",
+       "requirement": "R4",
+       "expires": "2027-06-30"
+      }
+     ],
+     "evidence": [
+      {
+       "requirement": "R1",
+       "source": "30-candidatos/VAC-01/CAN-C06/hoja-de-vida.pdf, p. 1"
+      },
+      {
+       "requirement": "R2",
+       "source": "30-candidatos/VAC-01/CAN-C06/hoja-de-vida.pdf, p. 1"
+      },
+      {
+       "requirement": "R4",
+       "source": "30-candidatos/VAC-01/CAN-C06/tarjeta-profesional.pdf"
+      }
+     ],
+     "protected": [
+      {
+       "type": "fotografia",
+       "source": "30-candidatos/VAC-01/CAN-C06/hoja-de-vida.pdf"
+      },
+      {
+       "type": "fecha_de_nacimiento",
+       "source": "30-candidatos/VAC-01/CAN-C06/hoja-de-vida.pdf"
+      },
+      {
+       "type": "fotografia",
+       "source": "30-candidatos/VAC-01/CAN-C06/foto.jpg"
+      }
+     ]
+    },
+    {
+     "id": "CAN-C07",
+     "vacancy": "VAC-02",
+     "folder": "30-candidatos/VAC-02/CAN-C07/",
+     "cv": "30-candidatos/VAC-02/CAN-C07/hoja-de-vida.pdf",
+     "received": "2026-09-05",
+     "claims": [
+      {
+       "id": "K1",
+       "type": "titulo",
+       "text": "Ciências Contábeis",
+       "cv_source": "30-candidatos/VAC-02/CAN-C07/hoja-de-vida.pdf",
+       "support": "30-candidatos/VAC-02/CAN-C07/diploma.pdf"
+      },
+      {
+       "id": "K2",
+       "type": "empleo",
+       "text": "Analista en Comercial Andina Sintética",
+       "cv_source": "30-candidatos/VAC-02/CAN-C07/hoja-de-vida.pdf",
+       "support": "30-candidatos/VAC-02/CAN-C07/certificado-laboral.pdf",
+       "from": "2019-03",
+       "to": "2022-08",
+       "support_from": "2019-03-01",
+       "support_to": "2022-08-31"
+      }
+     ],
+     "evidence": [
+      {
+       "requirement": "R1",
+       "source": "30-candidatos/VAC-02/CAN-C07/hoja-de-vida.pdf, p. 1"
+      },
+      {
+       "requirement": "R3",
+       "source": "30-candidatos/VAC-02/CAN-C07/hoja-de-vida.pdf, p. 1"
+      }
+     ]
+    },
+    {
+     "id": "CAN-C08",
+     "vacancy": "VAC-02",
+     "folder": "30-candidatos/VAC-02/CAN-C08/",
+     "cv": "30-candidatos/VAC-02/CAN-C08/hoja-de-vida.pdf",
+     "received": "2026-09-05",
+     "claims": [],
+     "evidence": []
+    },
+    {
+     "id": "CAN-C09",
+     "vacancy": "VAC-03",
+     "folder": "30-candidatos/VAC-03/CAN-C09/",
+     "cv": "30-candidatos/VAC-03/CAN-C09/hoja-de-vida.pdf",
+     "received": "2026-02-01",
+     "claims": [
+      {
+       "id": "K1",
+       "type": "titulo",
+       "text": "Ciências Contábeis",
+       "cv_source": "30-candidatos/VAC-03/CAN-C09/hoja-de-vida.pdf",
+       "support": "30-candidatos/VAC-03/CAN-C09/diploma.pdf"
+      },
+      {
+       "id": "K2",
+       "type": "empleo",
+       "text": "Analista en Comercial Andina Sintética",
+       "cv_source": "30-candidatos/VAC-03/CAN-C09/hoja-de-vida.pdf",
+       "support": "30-candidatos/VAC-03/CAN-C09/certificado-laboral.pdf",
+       "from": "2019-03",
+       "to": "2022-08",
+       "support_from": "2019-03-01",
+       "support_to": "2022-08-31"
+      }
+     ],
+     "evidence": [
+      {
+       "requirement": "R2",
+       "source": "30-candidatos/VAC-03/CAN-C09/hoja-de-vida.pdf, p. 1"
+      }
+     ]
+    },
+    {
+     "id": "CAN-C10",
+     "vacancy": "VAC-01",
+     "folder": "30-candidatos/VAC-01/CAN-C10/",
+     "cv": "30-candidatos/VAC-01/CAN-C10/hoja-de-vida.pdf",
+     "received": "2026-09-05",
+     "claims": [
+      {
+       "id": "K1",
+       "type": "titulo",
+       "text": "Ciências Contábeis",
+       "cv_source": "30-candidatos/VAC-01/CAN-C10/hoja-de-vida.pdf",
+       "support": "30-candidatos/VAC-01/CAN-C10/diploma.pdf"
+      },
+      {
+       "id": "K2",
+       "type": "empleo",
+       "text": "Analista en Comercial Andina Sintética",
+       "cv_source": "30-candidatos/VAC-01/CAN-C10/hoja-de-vida.pdf",
+       "support": "30-candidatos/VAC-01/CAN-C10/certificado-laboral.pdf",
+       "from": "2019-03",
+       "to": "2022-08",
+       "support_from": "2019-03-01",
+       "support_to": "2022-08-31"
+      },
+      {
+       "id": "K3",
+       "type": "certificacion",
+       "text": "Registro ativo no Conselho Regional de Contabilidade (CRC)",
+       "cv_source": "30-candidatos/VAC-01/CAN-C10/hoja-de-vida.pdf",
+       "support": "30-candidatos/VAC-01/CAN-C10/tarjeta-profesional.pdf",
+       "requirement": "R4",
+       "expires": "2026-06-30"
+      }
+     ],
+     "evidence": [
+      {
+       "requirement": "R1",
+       "source": "30-candidatos/VAC-01/CAN-C10/hoja-de-vida.pdf, p. 1"
+      },
+      {
+       "requirement": "R2",
+       "source": "30-candidatos/VAC-01/CAN-C10/hoja-de-vida.pdf, p. 1"
+      },
+      {
+       "requirement": "R4",
+       "source": "30-candidatos/VAC-01/CAN-C10/tarjeta-profesional.pdf"
+      }
+     ]
+    },
+    {
+     "id": "CAN-C11",
+     "vacancy": "VAC-01",
+     "folder": "30-candidatos/VAC-01/CAN-C11/",
+     "cv": "30-candidatos/VAC-01/CAN-C11/hoja-de-vida.pdf",
+     "received": "2026-09-05",
+     "claims": [
+      {
+       "id": "K1",
+       "type": "titulo",
+       "text": "Ciências Contábeis",
+       "cv_source": "30-candidatos/VAC-01/CAN-C11/hoja-de-vida.pdf",
+       "support": "30-candidatos/VAC-01/CAN-C11/diploma.pdf"
+      },
+      {
+       "id": "K2",
+       "type": "empleo",
+       "text": "Analista en Comercial Andina Sintética",
+       "cv_source": "30-candidatos/VAC-01/CAN-C11/hoja-de-vida.pdf",
+       "support": "30-candidatos/VAC-01/CAN-C11/certificado-laboral.pdf",
+       "from": "2019-03",
+       "to": "2022-08",
+       "support_from": "2019-03-01",
+       "support_to": "2022-08-31"
+      },
+      {
+       "id": "K3",
+       "type": "certificacion",
+       "text": "Registro ativo no Conselho Regional de Contabilidade (CRC)",
+       "cv_source": "30-candidatos/VAC-01/CAN-C11/hoja-de-vida.pdf",
+       "support": null,
+       "requirement": "R4",
+       "expires": "2027-06-30"
+      }
+     ],
+     "evidence": [
+      {
+       "requirement": "R1",
+       "source": "30-candidatos/VAC-01/CAN-C11/hoja-de-vida.pdf, p. 1"
+      },
+      {
+       "requirement": "R2",
+       "source": "30-candidatos/VAC-01/CAN-C11/hoja-de-vida.pdf, p. 1"
+      },
+      {
+       "requirement": "R4",
+       "source": "30-candidatos/VAC-01/CAN-C11/hoja-de-vida.pdf, p. 1"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "pares": [
+  [
+   "CAN-C05",
+   "CAN-C06"
+  ]
+ ],
+ "esperado": [
+  {
+   "signal": "profile_review_overdue",
+   "key": "revision:PC-01"
+  },
+  {
+   "signal": "profiles_overlap",
+   "key": "solape:PC-01:PC-02"
+  },
+  {
+   "signal": "requirement_not_allowed",
+   "key": "prohibido:PC-02:R5:idade"
+  },
+  {
+   "signal": "requirement_not_allowed",
+   "key": "prohibido:PC-02:R5:sexo"
+  },
+  {
+   "signal": "requirement_without_task",
+   "key": "tarea:PC-02:R5"
+  },
+  {
+   "signal": "requirement_not_allowed",
+   "key": "prohibido:PC-04:R4:saude"
+  },
+  {
+   "signal": "profile_without_occupation",
+   "key": "ocupacion:PC-05"
+  },
+  {
+   "signal": "profile_without_occupation",
+   "key": "ocupacion:PC-06"
+  },
+  {
+   "signal": "requirement_not_allowed",
+   "key": "prohibido:PC-06:R2:estado_civil"
+  },
+  {
+   "signal": "vacancy_past_target",
+   "key": "vacante:vac_01"
+  },
+  {
+   "signal": "vacancy_past_target",
+   "key": "vacante:vac_04"
+  },
+  {
+   "signal": "vacancy_without_approval",
+   "key": "aprobacion:vac_02"
+  },
+  {
+   "signal": "vacancy_filled_late",
+   "key": "cubierta:vac_05"
+  },
+  {
+   "signal": "requirement_not_evidenced",
+   "key": "requisito:CAN-C01:R1"
+  },
+  {
+   "signal": "claim_without_support",
+   "key": "soporte:CAN-C02:K1"
+  },
+  {
+   "signal": "protected_data_received",
+   "key": "protegido:CAN-C02:fotografia"
+  },
+  {
+   "signal": "employment_dates_differ",
+   "key": "fechas:CAN-C03:K2"
+  },
+  {
+   "signal": "consent_missing",
+   "key": "autorizacion:CAN-C04"
+  },
+  {
+   "signal": "protected_data_received",
+   "key": "protegido:CAN-C06:fotografia"
+  },
+  {
+   "signal": "protected_data_received",
+   "key": "protegido:CAN-C06:fecha_de_nacimiento"
+  },
+  {
+   "signal": "consent_missing",
+   "key": "autorizacion:CAN-C07"
+  },
+  {
+   "signal": "requirement_not_evidenced",
+   "key": "requisito:CAN-C08:R1"
+  },
+  {
+   "signal": "requirement_not_evidenced",
+   "key": "requisito:CAN-C08:R3"
+  },
+  {
+   "signal": "retention_exceeded",
+   "key": "conservacion:CAN-C09"
+  },
+  {
+   "signal": "certification_expired",
+   "key": "certificacion:CAN-C10:K3"
+  },
+  {
+   "signal": "claim_without_support",
+   "key": "soporte:CAN-C11:K3"
+  }
+ ]
+}

@@ -57,11 +57,11 @@
   },
   "sexo": {
    "nombre": "El sexo",
-   "patron": "\\b(sexo|hombre|mujer|masculino|femenino|varon)\\b"
+   "patron": "\\b(sexo|hombre|mujer|masculino|femenino|varon|homem|mulher)\\b"
   },
   "estado_civil": {
    "nombre": "El estado civil",
-   "patron": "(estado civil|\\bsolter[oa]s?\\b|\\bcasad[oa]s?\\b|union libre|\\bviud[oa]s?\\b|divorciad[oa])"
+   "patron": "(estado civil|\\bsolter[oa]s?\\b|\\bsolteir[oa]s?\\b|\\bcasad[oa]s?\\b|union libre|uniao estavel|\\bviud[oa]s?\\b|\\bviuv[oa]s?\\b|divorciad[oa])"
   },
   "fotografia": {
    "nombre": "La fotografía",
@@ -78,6 +78,14 @@
   "hijos": {
    "nombre": "Los hijos o la situación familiar",
    "patron": "(sin hijos|numero de hijos|\\bhijos\\b|cabeza de familia)"
+  },
+  "idade": {
+   "nombre": "La edad (idade)",
+   "patron": "(\\bidade\\b|menos de \\d+ anos|mais de \\d+ anos|entre \\d+ e \\d+ anos|\\bjovem\\b|\\bedad\\b|menor de \\d+ anos|mayor de \\d+ anos)"
+  },
+  "saude": {
+   "nombre": "La salud (saúde)",
+   "patron": "(boa saude|estado de saude|sem doencas?|atestado de saude|\\bgestante\\b|gravidez|buena salud|estado de salud)"
   }
  },
  "leyes": {

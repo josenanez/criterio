@@ -18,7 +18,9 @@
   },
   "selection": {
     "vacancy": {
-      "target_days": null
+      "target_days": null,
+      "approvals_required": null,
+      "required_approvers": []
     },
     "data": {
       "retention_days": null

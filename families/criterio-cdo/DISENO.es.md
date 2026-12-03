@@ -39,6 +39,8 @@ salen de [`familia.json`](familia.json), [`carpetas.json`](carpetas.json) y [`fu
 | `retention_exceeded` | Un conjunto conserva registros más tiempo del que fija la política para su tipo |
 | `term_not_in_glossary` | Un término de un informe de dirección no tiene su definición en el glosario de negocio |
 | `personal_data_unregistered` | Un conjunto con datos personales no está en el registro de bases de datos personales de la organización |
+| `processing_without_legal_basis` | Una operación del registro de operaciones de tratamiento no tiene base legal |
+| `processing_without_retention_term` | Una operación del registro de operaciones de tratamiento no fija cuánto se conservan sus datos |
 
 **Ariadna · La calidad y el linaje**
 

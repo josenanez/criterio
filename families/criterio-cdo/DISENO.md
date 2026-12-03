@@ -39,6 +39,8 @@ here: they come from [`familia.json`](familia.json), [`carpetas.json`](carpetas.
 | `retention_exceeded` | A dataset keeps records longer than the policy sets for its type |
 | `term_not_in_glossary` | A term in a management report has no definition in the business glossary |
 | `personal_data_unregistered` | A dataset with personal data is not in the organisation's register of personal databases |
+| `processing_without_legal_basis` | A processing operation in the record of processing activities has no legal basis |
+| `processing_without_retention_term` | A processing operation in the record of processing activities sets no retention term for its data |
 
 **Ariadna · Quality and lineage**
 

@@ -38,7 +38,7 @@ MATERIAL = AQUI / "material"
 FAMILIA = json.loads((RAIZ / "families" / "criterio-chro" / "familia.json").read_text(encoding="utf-8"))
 DE = {a["id"]: {s["id"] for s in a["senales"]} for a in FAMILIA["agentes"]}
 MOTOR = {"norma": T.norma, "candido": T.candido}
-PROTEGIDO = ("14 de marzo de 1991", "femenino")
+PROTEGIDO = ("14 de marzo de 1991", "femenino", "14 de março de 1991", "feminino")
 
 
 def sembrar(clave: dict, estado: Path) -> None:

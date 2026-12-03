@@ -1,0 +1,332 @@
+{
+  "entidad": "Banco Paulista Sintético",
+  "industria": "banca",
+  "pais": "BR",
+  "hoy": "2026-11-25",
+  "periodo": "2026-11",
+  "siembra": true,
+  "config": {
+    "custodia": {
+      "version": "0.1",
+      "role": "gobierno",
+      "entity": {
+        "id": "12345678000190",
+        "name": "Banco Paulista Sintético",
+        "country": "BR",
+        "currency": "BRL"
+      },
+      "paths": {
+        "documents": "datos/12345678000190-banco-paulista-sintetico",
+        "state": "estado-datos/12345678000190-banco-paulista-sintetico"
+      },
+      "period": "2026-11",
+      "publish_rostrum": true,
+      "methodology": {
+        "tolerance_pct": 0.5
+      },
+      "columns": {},
+      "report": {
+        "language": "es"
+      },
+      "execution": {
+        "workers": 1
+      }
+    },
+    "ariadna": {
+      "version": "0.1",
+      "role": "calidad",
+      "entity": {
+        "id": "12345678000190",
+        "name": "Banco Paulista Sintético",
+        "country": "BR",
+        "currency": "BRL"
+      },
+      "paths": {
+        "documents": "datos/12345678000190-banco-paulista-sintetico",
+        "state": "estado-datos/12345678000190-banco-paulista-sintetico"
+      },
+      "period": "2026-11",
+      "publish_rostrum": true,
+      "methodology": {
+        "tolerance_pct": 0.5
+      },
+      "columns": {},
+      "report": {
+        "language": "es"
+      },
+      "execution": {
+        "workers": 1
+      }
+    }
+  },
+  "respuestas": {
+    "custodia": "el periodo que se evalúa es 2026-11",
+    "ariadna": "el periodo que se evalúa es 2026-11"
+  },
+  "extraccion": {
+    "gobierno": {
+      "policies": [
+        {
+          "name": "Política de dados",
+          "approved": "2024-06-30",
+          "next_review": "2025-06-30",
+          "source": "00-referencia/politica_de_datos.pdf"
+        },
+        {
+          "name": "Política de conservação",
+          "approved": "2025-09-01",
+          "next_review": "2026-03-01",
+          "source": "00-referencia/politica_de_conservacion.pdf"
+        }
+      ],
+      "retention": [
+        {
+          "type": "Clientes",
+          "months": 120,
+          "source": "00-referencia/politica_de_conservacion.pdf"
+        },
+        {
+          "type": "Transacional",
+          "months": 120,
+          "source": "00-referencia/politica_de_conservacion.pdf"
+        },
+        {
+          "type": "Candidatos",
+          "months": 24,
+          "source": "00-referencia/politica_de_conservacion.pdf"
+        },
+        {
+          "type": "Fornecedores",
+          "months": 60,
+          "source": "00-referencia/politica_de_conservacion.pdf"
+        }
+      ],
+      "report_terms": [
+        {
+          "term": "Carteira vencida",
+          "source": "20-informes/informe_junta_2026-10.pdf"
+        },
+        {
+          "term": "Clientes ativos",
+          "source": "20-informes/informe_junta_2026-10.pdf"
+        },
+        {
+          "term": "Receita líquida",
+          "source": "20-informes/informe_junta_2026-10.pdf"
+        },
+        {
+          "term": "Margem operacional",
+          "source": "20-informes/informe_junta_2026-10.pdf"
+        },
+        {
+          "term": "Depósitos",
+          "source": "20-informes/informe_junta_2026-10.pdf"
+        },
+        {
+          "term": "Operações de crédito",
+          "source": "20-informes/informe_junta_2026-10.pdf"
+        },
+        {
+          "term": "Custo de aquisição",
+          "source": "20-informes/informe_junta_2026-10.pdf"
+        },
+        {
+          "term": "Índice de satisfação",
+          "source": "20-informes/informe_junta_2026-10.pdf"
+        },
+        {
+          "term": "Índice de rotatividade",
+          "source": "20-informes/informe_junta_2026-10.pdf"
+        }
+      ],
+      "reviewed": [],
+      "questions": []
+    },
+    "calidad": {
+      "figures": [
+        {
+          "indicator": "Carteira vencida",
+          "value": 1180000000,
+          "cutoff": "2026-10-31",
+          "source": "20-informes/informe_junta_2026-10.pdf"
+        },
+        {
+          "indicator": "Clientes ativos",
+          "value": 84200,
+          "cutoff": "2026-10-31",
+          "source": "20-informes/informe_junta_2026-10.pdf"
+        },
+        {
+          "indicator": "Receita líquida",
+          "value": 9520000000,
+          "cutoff": "2026-10-31",
+          "source": "20-informes/informe_junta_2026-10.pdf"
+        },
+        {
+          "indicator": "Margem operacional",
+          "value": 3400000000,
+          "cutoff": "2026-10-31",
+          "source": "20-informes/informe_junta_2026-10.pdf"
+        },
+        {
+          "indicator": "Depósitos",
+          "value": 5100000000,
+          "cutoff": "2026-10-31",
+          "source": "20-informes/informe_junta_2026-10.pdf"
+        },
+        {
+          "indicator": "Operações de crédito",
+          "value": 7600000000,
+          "cutoff": "2026-10-31",
+          "source": "20-informes/informe_junta_2026-10.pdf"
+        },
+        {
+          "indicator": "Custo de aquisição",
+          "value": 185000,
+          "cutoff": "2026-10-31",
+          "source": "20-informes/informe_junta_2026-10.pdf"
+        },
+        {
+          "indicator": "Índice de satisfação",
+          "value": 8.1,
+          "cutoff": "2026-10-31",
+          "source": "20-informes/informe_junta_2026-10.pdf"
+        },
+        {
+          "indicator": "Índice de rotatividade",
+          "value": 4.2,
+          "cutoff": "2026-10-31",
+          "source": "20-informes/informe_junta_2026-10.pdf"
+        }
+      ],
+      "reviewed": [],
+      "questions": []
+    }
+  },
+  "esperado": [
+    {
+      "signal": "critical_data_without_rule",
+      "key": "critico:cliente_renda"
+    },
+    {
+      "signal": "critical_data_without_rule",
+      "key": "critico:credito_rating"
+    },
+    {
+      "signal": "cutoff_mismatch",
+      "key": "corte:informe_junta_2026_10:carteira_vencida"
+    },
+    {
+      "signal": "cutoff_mismatch",
+      "key": "corte:informe_junta_2026_10:operacoes_de_credito"
+    },
+    {
+      "signal": "dataset_without_classification",
+      "key": "clasificacion:DS-03"
+    },
+    {
+      "signal": "dataset_without_classification",
+      "key": "clasificacion:DS-22"
+    },
+    {
+      "signal": "dataset_without_owner",
+      "key": "dueno:DS-02"
+    },
+    {
+      "signal": "dataset_without_owner",
+      "key": "dueno:DS-12"
+    },
+    {
+      "signal": "figure_differs_from_source",
+      "key": "cifra:informe_junta_2026_10:depositos"
+    },
+    {
+      "signal": "figure_differs_from_source",
+      "key": "cifra:informe_junta_2026_10:receita_liquida"
+    },
+    {
+      "signal": "figure_without_source",
+      "key": "fuente:informe_junta_2026_10:indice_de_rotatividade"
+    },
+    {
+      "signal": "figure_without_source",
+      "key": "fuente:informe_junta_2026_10:indice_de_satisfacao"
+    },
+    {
+      "signal": "lineage_broken",
+      "key": "linaje:clientes_ativos:2"
+    },
+    {
+      "signal": "lineage_broken",
+      "key": "linaje:receita_liquida:2"
+    },
+    {
+      "signal": "personal_data_unregistered",
+      "key": "personales:DS-03"
+    },
+    {
+      "signal": "personal_data_unregistered",
+      "key": "personales:DS-32"
+    },
+    {
+      "signal": "policy_review_overdue",
+      "key": "politica:politica_de_conservacao"
+    },
+    {
+      "signal": "policy_review_overdue",
+      "key": "politica:politica_de_dados"
+    },
+    {
+      "signal": "processing_without_legal_basis",
+      "key": "base:ROPA-04"
+    },
+    {
+      "signal": "processing_without_legal_basis",
+      "key": "base:ROPA-06"
+    },
+    {
+      "signal": "processing_without_retention_term",
+      "key": "plazo_tratamiento:ROPA-05"
+    },
+    {
+      "signal": "processing_without_retention_term",
+      "key": "plazo_tratamiento:ROPA-07"
+    },
+    {
+      "signal": "quality_rule_below_threshold",
+      "key": "umbral:RQ-02"
+    },
+    {
+      "signal": "quality_rule_below_threshold",
+      "key": "umbral:RQ-12"
+    },
+    {
+      "signal": "quality_rule_not_run",
+      "key": "corrida:RQ-03"
+    },
+    {
+      "signal": "quality_rule_not_run",
+      "key": "corrida:RQ-22"
+    },
+    {
+      "signal": "retention_exceeded",
+      "key": "conservacion:DS-04"
+    },
+    {
+      "signal": "retention_exceeded",
+      "key": "conservacion:DS-42"
+    },
+    {
+      "signal": "term_not_in_glossary",
+      "key": "termino:custo_de_aquisicao"
+    },
+    {
+      "signal": "term_not_in_glossary",
+      "key": "termino:indice_de_rotatividade"
+    },
+    {
+      "signal": "term_not_in_glossary",
+      "key": "termino:margem_operacional"
+    }
+  ]
+}

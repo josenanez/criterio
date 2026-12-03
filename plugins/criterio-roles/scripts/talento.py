@@ -233,6 +233,49 @@ def _cuoc(ruta: Path) -> dict | None:
     return {"estandar": "cuoc", "fuente": "F-03", "archivo": ruta, "ocupaciones": ocup}
 
 
+# La CBO 2002 del Ministério do Trabalho e Emprego de Brasil (F-06): la ocupación con su código de seis dígitos —la
+# familia, cuatro, y la ocupación, dos: 2124-05—. La descarga se procesa como llega: un archivo, o una carpeta con el de
+# las ocupaciones y, si vienen, el de los sinónimos y el del perfil ocupacional con las actividades.
+CBO_CODIGO = ("codigo", "codigo_cbo", "cod_ocupacao", "codigo_ocupacao", "cbo")
+CBO_TITULO = ("titulo", "titulo_ocupacao_cbo", "titulo_ocupacao", "nome_ocupacao", "ocupacao")
+
+
+def _codigo_cbo(v) -> str:
+    d = re.sub(r"\D", "", str(v or ""))
+    return f"{d[:4]}-{d[4:6]}" if len(d) == 6 else ""
+
+
+def _cbo(ruta: Path) -> dict | None:
+    archivos = sorted(p for p in (ruta.iterdir() if ruta.is_dir() else [ruta]) if p.is_file() and p.suffix.lower() in (".csv", ".txt", ".xlsx"))
+    ocup: dict[str, dict] = {}
+    for a in archivos:
+        filas = filas_de(a)
+        k = next((i for i, f in enumerate(filas[:10]) if {norm(x) for x in f} & set(CBO_CODIGO)), -1)
+        if k < 0:
+            continue
+        cab = [norm(x) for x in filas[k]]
+        cc = next(cab.index(c) for c in CBO_CODIGO if c in cab)
+        ct = next((cab.index(c) for c in CBO_TITULO if c in cab), None)
+        cd = next((cab.index(c) for c in ("descricao_sumaria", "descricao", "nome_atividade", "atividade") if c in cab), None)
+        sinonimos = "sinonimo" in norm(a.stem)
+        for f in filas[k + 1:]:
+            c = _codigo_cbo(f[cc] if cc < len(f) else "")
+            if not c:
+                continue
+            titulo = _limpio(f[ct]) if ct is not None and ct < len(f) else ""
+            o = ocup.get(c)
+            if o is None and sinonimos:
+                continue
+            if o is None:
+                o = ocup[c] = {"codigo": c, "nombre": titulo, "destrezas": [], "conocimientos": [], "funciones": [], "denominaciones": [titulo] if titulo else [],
+                               "afines": [], "nivel": None, "ciuo": None, "estandar": "cbo"}
+            elif sinonimos and titulo:
+                o["denominaciones"].append(titulo)
+            if cd is not None and cd < len(f) and _limpio(f[cd]):
+                o["funciones"].append(_limpio(f[cd]))
+    return {"estandar": "cbo", "fuente": "F-06", "archivo": ruta, "ocupaciones": ocup} if ocup else None
+
+
 def _onet(carpeta: Path, umbral: float | None) -> dict | None:
     archivos = {norm(p.stem): p for p in carpeta.iterdir() if p.is_file() and p.suffix.lower() in (".xlsx", ".csv", ".txt")}
     if ONET_ARCHIVOS["ocupaciones"] not in archivos:
@@ -296,6 +339,8 @@ def estandar(cfg: dict, no_proc: list) -> dict | None:
             r = _cuoc(ruta)
         elif nombre == "onet":
             r = _onet(ruta if ruta.is_dir() else ruta.parent, numero(est.get("importance_threshold")))
+        elif nombre == "cbo":
+            r = _cbo(ruta)
         else:
             r = None
     except (zipfile.BadZipFile, KeyError, ValueError, OSError) as e:
@@ -312,6 +357,8 @@ def codigo_ocupacion(v, nombre: str) -> str:
     if nombre == "cuoc":
         d = re.sub(r"\D", "", s)
         return d[:5] if len(d) >= 5 else d
+    if nombre == "cbo":
+        return _codigo_cbo(s) or s
     m = re.search(r"\d{2}-\d{4}(\.\d{2})?", s)
     if not m:
         return s
@@ -364,6 +411,7 @@ SEVERIDAD = {
     "requirement_not_allowed": 1, "consent_missing": 1, "retention_exceeded": 1,
     "profile_without_occupation": 2, "education_level_inconsistent": 2, "claim_without_support": 2,
     "employment_dates_differ": 2, "certification_expired": 2, "vacancy_past_target": 2,
+    "vacancy_filled_late": 3, "vacancy_without_approval": 2,
     "essential_skill_missing": 3, "requirement_without_task": 3, "profiles_overlap": 3, "profile_review_overdue": 3,
     "requirement_not_evidenced": 3, "protected_data_received": 3,
 }
@@ -403,10 +451,10 @@ def revisar_config(cfg: dict, rol: str) -> list[str]:
         p.append("period vacío: el periodo que se evalúa, AAAA-MM")
     est = cfg.get("standard") or {}
     if rol == "norma":
-        if norm(est.get("name")) not in ("cuoc", "onet"):
-            p.append("standard.name: el estándar de ocupaciones, cuoc u onet")
+        if norm(est.get("name")) not in ("cuoc", "onet", "cbo"):
+            p.append("standard.name: el estándar de ocupaciones, cuoc, onet o cbo")
         if not est.get("file"):
-            p.append("standard.file: la descarga oficial del estándar en la carpeta de referencia (el Excel de los perfiles ocupacionales de la CUOC, o la carpeta de O*NET)")
+            p.append("standard.file: la descarga oficial del estándar en la carpeta de referencia (el Excel de los perfiles ocupacionales de la CUOC, la carpeta de O*NET o la descarga de la CBO)")
         if norm(est.get("name")) == "onet" and numero(est.get("importance_threshold")) is None:
             p.append("standard.importance_threshold: O*NET da la importancia de cada destreza de 1 a 5; desde qué valor es exigible lo fija la organización")
     if rol == "candido":
@@ -654,29 +702,32 @@ def ocupacion(cfg: dict, codigo: str) -> dict:
 
 # ================================================================ Cándido · la selección
 
-NEGADA = ("no", "nao", "n", "negada", "negado", "rechazada", "revocada", "revogado", "revogada", "false", "0")
+NEGADA = ("no", "nao", "n", "negada", "negado", "rechazada", "revocada", "revogado", "revogada", "false", "0",
+          "pendente", "pendiente", "ausente", "pendente_ausente", "pendiente_ausente", "sem_autorizacao", "sin_autorizacion")
 # Las plantillas de la fase 3 de Brasil traen las columnas en portugués (vaga_id, data_abertura…).
 ALIAS_VACANTES = {"vacante": ["vacante", "id", "codigo", "id_vacante", "requisicion", "vacancy", "job_id", "requisition_id", "vaga_id", "id_vaga", "vaga"],
                   "perfil": ["perfil", "id_perfil", "perfil_de_cargo", "cargo", "profile", "job_profile", "codigo_cbo", "perfil_arquivo"],
                   "apertura": ["apertura", "fecha_apertura", "abierta_el", "fecha_de_apertura", "opened", "open_date", "posted_date", "data_abertura"],
                   "cierre": ["cierre", "fecha_cierre", "cubierta_el", "fecha_de_cierre", "closed", "close_date", "filled_date", "data_fechamento"],
-                  "estado": ["estado", "status"], "plazo_dias": ["plazo_dias", "plazo", "dias_objetivo", "target_days"],
-                  "responsable": ["responsable", "reclutador", "recruiter", "owner"]}
+                  "estado": ["estado", "status"], "plazo_dias": ["plazo_dias", "plazo", "prazo_dias", "prazo", "dias_objetivo", "target_days"],
+                  "responsable": ["responsable", "responsavel", "reclutador", "recrutador", "recruiter", "owner"],
+                  "aprobaciones": ["aprobado_por", "aprobaciones", "aprobadores", "aprovado_por", "aprovacoes", "aprovadores", "approved_by", "approvals"]}
 ALIAS_AUTORIZACIONES = {"candidato": ["candidato", "id_candidato", "candidato_id", "titular", "candidate", "candidate_id", "id"],
                         "fecha": ["fecha", "fecha_autorizacion", "otorgada_el", "date", "consent_date", "data_autorizacao", "data_consentimento"],
                         "finalidad": ["finalidad", "proposito", "purpose", "finalidade", "finalidade_autorizada"], "fuente": ["fuente", "soporte", "documento", "source"],
                         # Si el registro dice que el titular no autorizó, esa fila no es una autorización.
-                        "otorgada": ["autorizado", "consentimiento", "consentimento", "consentimento_tratamento", "consent_given", "otorgada"]}
+                        "otorgada": ["autorizado", "consentimiento", "consentimento", "consentimento_tratamento", "status_consentimento_lgpd",
+                                     "status_consentimento", "estado_consentimiento", "consent_given", "consent_status", "otorgada"]}
 ALIAS_ATS = {"candidato": ["candidato", "id_candidato", "candidato_id", "candidate", "candidate_id", "id", "candidate_code", "application_id"],
              "vacante": ["vacante", "id_vacante", "requisicion", "vacancy", "job_id", "requisition_id", "vaga_id", "id_vaga"],
              "fecha": ["fecha", "fecha_postulacion", "postulacion", "aplicacion", "applied", "application_date", "applied_date", "data_candidatura"],
              "estado": ["estado", "etapa", "etapa_atual", "status", "stage", "current_stage", "outcome"],
-             "fecha_estado": ["fecha_estado", "ultima_actividad", "actualizado", "last_activity", "status_date", "updated", "stage_entry_date", "data_ultima_movimentacao"]}
+             "fecha_estado": ["fecha_estado", "ultima_actividad", "actualizado", "last_activity", "status_date", "updated", "stage_entry_date", "data_ultima_movimentacao", "data_etapa", "ultima_atualizacao"]}
 ALIAS_BASE = {"persona": ["persona", "id", "id_persona", "colaborador", "candidato", "person_id"],
               "ocupacion": ["ocupacion", "codigo_ocupacion", "cuoc", "occupation", "onet_soc"],
               "cargo": ["cargo", "cargo_actual", "title", "job_title"], "area": ["area", "dependencia", "department"]}
 TERMINADO = ("no_seleccionado", "rechazado", "descartado", "retirado", "desistio", "cerrado", "declinado", "not_selected", "rejected",
-             "withdrawn", "closed", "declined")
+             "withdrawn", "closed", "declined", "reprovado", "nao_selecionado", "desistiu", "desistente", "recusado")
 CONTRATADO = ("contratado", "seleccionado", "vinculado", "ingreso", "hired", "selected")
 IMAGEN = (".jpg", ".jpeg", ".png", ".heic", ".webp", ".gif", ".bmp")
 # Lo que llega de un candidato y no se trata: la ficha registra solo su tipo, de esta lista, y dónde.
@@ -760,8 +811,11 @@ def candido(cfg: dict, periodo: str, hoy: dt.date) -> dict:
     # Las vacantes.
     vacantes = []
     t = leer_tabla(docs, "20-vacantes", ("vacantes", "requisiciones", "vacancies", "vagas"), ["vacante", "apertura"],
-                   ["perfil", "cierre", "estado", "plazo_dias", "responsable"], ALIAS_VACANTES, cols.get("vacancies"), no_proc, "el registro de vacantes")
+                   ["perfil", "cierre", "estado", "plazo_dias", "responsable", "aprobaciones"], ALIAS_VACANTES, cols.get("vacancies"), no_proc, "el registro de vacantes")
     objetivo = numero((sel.get("vacancy") or {}).get("target_days"))
+    # Las aprobaciones que pide la política para abrir una vacante: cuántas y, si las nombra, de quién (selection.vacancy).
+    pide = numero((sel.get("vacancy") or {}).get("approvals_required"))
+    quienes = [str(a).strip() for a in (sel.get("vacancy") or {}).get("required_approvers") or [] if str(a).strip()]
     for x in t.filas if t else []:
         ab, ci = fecha(x["apertura"]), fecha(x.get("cierre"))
         plazo = numero(x.get("plazo_dias")) or objetivo
@@ -774,6 +828,20 @@ def candido(cfg: dict, periodo: str, hoy: dt.date) -> dict:
             al.append(alerta("vacancy_past_target", f"{x['vacante']}{' · ' + x['perfil'] if x.get('perfil') else ''}: abierta desde el {iso(ab)}; "
                              f"la política da {int(plazo)} días y el plazo venció el {iso(tope)}", t.cita(x, docs),
                              responsable=x.get("responsable") or None, dias=(hoy - tope).days, clave=f"vacante:{norm(x['vacante'])}"))
+        # Cubierta en el periodo, pero después del plazo: la del mes anterior la dijo la corrida de ese mes.
+        if ab and ci and tope and ci > tope and iso(ci)[:7] == periodo:
+            al.append(alerta("vacancy_filled_late", f"{x['vacante']}{' · ' + x['perfil'] if x.get('perfil') else ''}: abierta el {iso(ab)} y cubierta el {iso(ci)}, "
+                             f"a los {(ci - ab).days} días; la política da {int(plazo)}", t.cita(x, docs),
+                             responsable=x.get("responsable") or None, dias=(ci - tope).days, clave=f"cubierta:{norm(x['vacante'])}"))
+        if (pide or quienes) and x.get("aprobaciones") is not None:
+            dadas = [a.strip() for a in re.split(r"\s*(?:/|,|;|\+|\s+y\s+|\s+e\s+|\s+and\s+)\s*", x.get("aprobaciones") or "") if a.strip()]
+            faltan = [q for q in quienes if norm(q) not in {norm(a) for a in dadas}]
+            if (pide and len(dadas) < pide) or faltan:
+                al.append(alerta("vacancy_without_approval", f"{x['vacante']}{' · ' + x['perfil'] if x.get('perfil') else ''}: registra "
+                                 + (f"{len(dadas)} aprobación{'' if len(dadas) == 1 else 'es'} ({', '.join(dadas)})" if dadas else "ninguna aprobación")
+                                 + (f" y la política pide {int(pide)}" if pide and len(dadas) < pide else "")
+                                 + (f"; falta la de {', '.join(faltan)}" if faltan else ""), t.cita(x, docs),
+                                 responsable=x.get("responsable") or None, clave=f"aprobacion:{norm(x['vacante'])}"))
         if x.get("perfil") and perfiles and x["perfil"] not in perfil:
             no_proc.append({"archivo": rel(t.ruta, docs), "motivo": f"fila {x['_fila']}: el perfil {x['perfil']} de la vacante {x['vacante']} no está entre los que procesó Norma"})
     vac = {v["vacante"]: v for v in vacantes}
@@ -995,7 +1063,7 @@ SENALES_DE = {
     "cv-check": {"claim_without_support", "certification_expired", "employment_dates_differ"},
     "candidate-fit": {"requirement_not_evidenced"},
     "privacy-check": {"protected_data_received", "consent_missing", "retention_exceeded"},
-    "vacancy-status": {"vacancy_past_target"},
+    "vacancy-status": {"vacancy_past_target", "vacancy_filled_late", "vacancy_without_approval"},
 }
 
 
@@ -1357,6 +1425,29 @@ def selftest() -> int:
         ok("la búsqueda: las denominaciones, los esenciales y la base interna por su identificador",
            (b["titulos"], [x["persona"] for x in b["internos"]], b["cadena"].startswith('("Contador" OR "Contadora")')),
            (["Contador", "Contadora"], ["P-02", "P-07"], True))
+
+    # Brasil: la CBO como estándar, la vacante cubierta tarde, la que se abrió sin las dos aprobaciones y el consentimiento pendiente.
+    with tempfile.TemporaryDirectory() as t:
+        d = Path(t) / "talento" / "br"
+        _csv(d / "00-referencia" / "CBO2002-Ocupacao.csv", [["CODIGO", "TITULO"], ["212405", "Analista de desenvolvimento de sistemas"], ["252210", "Contador"]])
+        cbo = estandar({"_docs": d, "standard": {"name": "cbo", "file": "00-referencia/CBO2002-Ocupacao.csv"}}, [])
+        ok("Brasil · la CBO se lee de su descarga, con el código de seis dígitos",
+           (sorted(cbo["ocupaciones"]), cbo["ocupaciones"]["2522-10"]["nombre"], codigo_ocupacion("2522.10", "cbo")), (["2124-05", "2522-10"], "Contador", "2522-10"))
+        _csv(d / "20-vacantes" / "registro-vagas.csv", [["ID Vaga", "ID Perfil", "Data Abertura", "Data Fechamento", "Status", "Aprovado Por"],
+                                                        ["VAG-1", "PRF-01", "2026-07-05", "2026-08-02", "Fechada", "APV-DIR-01 / APV-TA-01"],
+                                                        ["VAG-2", "PRF-02", "2026-07-15", "2026-09-05", "Fechada", "APV-DIR-02 / APV-TA-01"],
+                                                        ["VAG-3", "PRF-03", "2026-08-10", "", "Aberta", "APV-DIR-03"]])
+        _csv(d / "40-autorizaciones" / "registro-autorizacoes.csv", [["ID Candidato", "ID Vaga", "Data Autorização", "Status Consentimento LGPD"],
+                                                                     ["CAND-1", "VAG-2", "2026-07-20", "Consentimento Assinado"],
+                                                                     ["CAND-2", "VAG-2", "2026-07-26", "Pendente / Ausente"]])
+        cfg_br = {"_docs": d, "_estado": Path(t) / "estado", "entity": {"id": "1", "name": "Prueba", "country": "BR"}, "period": "2026-09",
+                  "selection": {"vacancy": {"target_days": 30, "approvals_required": 2, "required_approvers": ["APV-TA-01"]}, "data": {}}}
+        r = candido(cfg_br, "2026-09", dt.date(2026, 9, 30))
+        ok("Brasil · la vacante cubierta tarde en el periodo, la abierta fuera de plazo y la que no tiene las dos aprobaciones",
+           sorted((a["signal"], a["key"]) for a in r["alertas"] if a["signal"].startswith("vacancy")),
+           [("vacancy_filled_late", "cubierta:vag_2"), ("vacancy_past_target", "vacante:vag_3"), ("vacancy_without_approval", "aprobacion:vag_3")])
+        ok("Brasil · «Pendente / Ausente» no es una autorización",
+           [a for a in (_fila for _fila in [norm("Pendente / Ausente")]) if a in NEGADA], ["pendente_ausente"])
     print(f"\n{'todo en orden' if not fallas else str(len(fallas)) + ' fallas'}")
     return 1 if fallas else 0
 

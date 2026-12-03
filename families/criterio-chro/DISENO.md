@@ -54,6 +54,8 @@ here: they come from [`familia.json`](familia.json), [`carpetas.json`](carpetas.
 | `consent_missing` | There is no data-processing authorisation for the candidate, or it postdates receiving their data |
 | `retention_exceeded` | A candidate's data is past the policy's retention period and is still in the folder |
 | `vacancy_past_target` | A vacancy is still open after the policy's time to fill |
+| `vacancy_filled_late` | A vacancy was filled in the period after the policy's time to fill |
+| `vacancy_without_approval` | A vacancy was opened without the approvals the selection policy requires |
 <!-- /chro:senales -->
 
 ## Norma's commands, in order of importance

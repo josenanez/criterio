@@ -21,7 +21,7 @@ Aplica **data-policy**.
 
 ## Flujo
 
-Cada política de la ficha contra su fecha de revisión, y cada conjunto del catálogo contra el plazo que la política de conservación fija para su tipo, desde su registro más antiguo. Qué se archiva o se borra lo decide el dueño del dato con la política.
+Cada política de la ficha contra su fecha de revisión, y cada conjunto del catálogo contra el plazo que la política de conservación fija para su tipo, desde su registro más antiguo; y cada operación del registro de operaciones de tratamiento con su plazo de conservación, si lo fija. Qué se archiva o se borra lo decide el dueño del dato con la política.
 
 ```
 python3 "${CLAUDE_PLUGIN_ROOT}/scripts/datos.py" reporte --config <config> --period <AAAA-MM> --what retention-check
