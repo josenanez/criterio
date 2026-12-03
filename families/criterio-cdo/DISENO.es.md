@@ -41,6 +41,8 @@ salen de [`familia.json`](familia.json), [`carpetas.json`](carpetas.json) y [`fu
 | `personal_data_unregistered` | Un conjunto con datos personales no está en el registro de bases de datos personales de la organización |
 | `processing_without_legal_basis` | Una operación del registro de operaciones de tratamiento no tiene base legal |
 | `processing_without_retention_term` | Una operación del registro de operaciones de tratamiento no fija cuánto se conservan sus datos |
+| `catalog_review_overdue` | El registro de un conjunto en el catálogo pasó la periodicidad de revisión que fija la política |
+| `processing_review_overdue` | Una operación del registro de operaciones de tratamiento pasó la periodicidad de revisión que fija la política |
 
 **Ariadna · La calidad y el linaje**
 

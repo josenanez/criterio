@@ -104,7 +104,8 @@
         ],
         "senales": [
           "dataset_without_owner",
-          "dataset_without_classification"
+          "dataset_without_classification",
+          "catalog_review_overdue"
         ]
       },
       {
@@ -134,7 +135,8 @@
         "senales": [
           "term_not_in_glossary",
           "personal_data_unregistered",
-          "processing_without_legal_basis"
+          "processing_without_legal_basis",
+          "processing_review_overdue"
         ]
       },
       {
@@ -395,6 +397,16 @@
           "id": "processing_without_retention_term",
           "es": "Una operación del registro de operaciones de tratamiento no fija cuánto se conservan sus datos",
           "en": "A processing operation in the record of processing activities sets no retention term for its data"
+        },
+        {
+          "id": "catalog_review_overdue",
+          "es": "El registro de un conjunto en el catálogo pasó la periodicidad de revisión que fija la política",
+          "en": "A dataset's catalog entry is past the review period the policy sets"
+        },
+        {
+          "id": "processing_review_overdue",
+          "es": "Una operación del registro de operaciones de tratamiento pasó la periodicidad de revisión que fija la política",
+          "en": "A processing operation in the record of processing activities is past the review period the policy sets"
         }
       ]
     },

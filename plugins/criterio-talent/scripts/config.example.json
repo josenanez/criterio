@@ -20,7 +20,8 @@
     "vacancy": {
       "target_days": null,
       "approvals_required": null,
-      "required_approvers": []
+      "required_approvers": [],
+      "filled_window_months": 1
     },
     "data": {
       "retention_days": null

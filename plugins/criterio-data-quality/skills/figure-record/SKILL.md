@@ -18,7 +18,7 @@ Una ficha por periodo, en `<estado>/calidad/<AAAA-MM>/ficha.json`. El linaje, la
 
 ## Cómo se decide cada uno
 
-- **`indicator`**: el nombre del indicador como lo escribe el informe.
+- **`indicator`**: el nombre del indicador como lo escribe el informe. Si el informe numera sus cifras con un código (`cifra_id`: C-01, C-02…), `indicator` es ese código: con él se cruza con el linaje y con las cifras de la fuente.
 - **`value`**: la cifra como número, sin separadores ni símbolo de moneda: `1.250.000.000` es `1250000000`. Un porcentaje va como número: `14,2 %` es `14.2`.
 - **`cutoff`**: la fecha de corte que el informe declara para esa cifra —«con corte al 31 de octubre de 2026» es `2026-10-31`—. Si el informe no la dice, va vacía y se pregunta.
 - **`reviewed`**: los informes de `20-informes/` que se procesaron y no traen ninguna cifra. Un informe citado en una cifra no va aquí, ni las tablas que procesa el motor: el linaje, las cifras de la fuente, las reglas y sus resultados.

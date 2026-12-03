@@ -140,35 +140,37 @@ SIN_DEFINIR = {"", "n_a", "na", "nd", "pendente", "pendiente", "a_definir", "por
 ALIAS = {
     "catalogo": {"conjunto": ["conjunto", "conjunto_de_datos", "conjunto_id", "id_conjunto", "dataset", "id", "codigo", "tabla", "asset", "asset_id"],
                  "nombre": ["nombre", "descripcion", "nome_conjunto", "nome", "nome_tecnico", "nombre_tecnico", "name", "technical_name", "description", "full_name"],
-                 "dueno": ["dueno", "dueno_de_negocio", "propietario", "responsable", "owner", "data_owner", "business_owner"],
+                 "dueno": ["dueno", "dueno_de_negocio", "dono_negocio", "dono", "propietario", "responsable", "owner", "data_owner", "business_owner"],
                  "clasificacion": ["clasificacion", "confidencialidad", "nivel_de_clasificacion", "classificacao", "classification", "sensitivity", "data_classification"],
                  "tipo": ["tipo", "tipo_de_dato", "tipo_dado", "tipo_de_dado", "categoria", "type", "category", "asset_type"],
                  "personales": ["datos_personales", "personales", "contiene_datos_personales", "contem_dados_pessoais", "dados_pessoais", "pii", "personal_data"],
                  "antiguo": ["dato_mas_antiguo", "registro_mas_antiguo", "desde", "fecha_mas_antigua", "data_registro_mais_antigo", "registro_mais_antigo", "oldest_record"],
                  # Si el propio catálogo dice que el conjunto está en el registro de bases personales (Collibra) (CDO-12).
                  "en_registro": ["en_registro", "registrado", "in_personal_data_registry", "in_registry", "registered"],
-                 "sistema": ["sistema", "sistema_de_origen", "sistema_origem", "fuente", "system", "source_system"]},
+                 "sistema": ["sistema", "sistema_de_origen", "sistema_origem", "fuente", "system", "source_system"],
+                 # La fecha de la última revisión del registro del conjunto en el catálogo (requerimiento 6.5).
+                 "revision": ["data_ultima_revisao", "fecha_ultima_revision", "fecha_de_ultima_revision", "ultima_revision", "last_review", "last_reviewed"]},
     "registro": {"conjunto": ["conjunto", "conjunto_de_datos", "base", "base_de_datos", "dataset", "nombre_base_de_datos", "nombre_de_la_base_de_datos", "database_name"],
                  "numero": ["numero_de_registro", "registro", "radicado", "registration_number", "radicado_rnbd"],
                  "fecha": ["fecha_de_registro", "fecha", "registered_on", "fecha_actualizacion_sic"]},
     "glosario": {"termino": ["termino", "termino_de_negocio", "termo_de_negocio", "termo", "indicador", "concepto", "term", "term_id", "name"],
                  "definicion": ["definicion", "definicion_oficial", "definicao_oficial", "definicao", "descripcion", "definition"],
                  "estado": ["estado", "estado_de_aprobacion", "status_aprovacao", "status", "approval_status"],
-                 "dueno": ["dueno", "responsable", "data_owner", "owner"]},
-    "linaje": {"indicador": ["indicador", "indicador_informe", "indicador_del_informe", "cifra", "metrica", "indicator", "metric"],
+                 "dueno": ["dueno", "dono", "responsable", "data_owner", "owner"]},
+    "linaje": {"indicador": ["indicador", "cifra_id", "indicador_informe", "indicador_del_informe", "cifra", "metrica", "indicator", "metric"],
                "paso": ["paso", "passo", "orden", "ordem", "step"],
                "sistema": ["sistema_de_origen", "sistema", "sistema_origem", "fuente_origen", "fonte_origem", "origen", "source_system", "system"],
                "conjunto": ["conjunto", "conjunto_de_datos", "conjunto_de_dados", "conjunto_id", "tabla", "dataset"]},
-    "fuente": {"indicador": ["indicador", "indicador_informe", "indicador_del_informe", "cifra", "metrica", "indicator", "metric"],
+    "fuente": {"indicador": ["indicador", "cifra_id", "indicador_informe", "indicador_del_informe", "cifra", "metrica", "indicator", "metric"],
                "corte": ["corte", "fecha_de_corte", "data_corte", "data_de_corte", "periodo", "cutoff", "as_of"],
-               "valor": ["valor", "cifra_fuente", "valor_fuente", "valor_en_la_fuente", "valor_na_fonte", "value", "source_value"]},
-    "reglas": {"regla": ["regla", "id", "codigo", "rule", "rule_id", "id_regla", "regra", "id_regra", "id_dado_critico", "id_dato_critico", "id_cde"],
-               "dato": ["dato", "dado", "campo", "elemento", "dato_critico", "dado_critico", "dado_critico_cde", "data_element", "field", "target_asset", "target", "asset"],
-               "umbral": ["umbral", "umbral_minimo", "minimo", "limiar", "limiar_minimo", "meta", "threshold", "threshold_pct", "threshold_"]},
-    "resultados": {"regla": ["regla", "id_regla", "regra", "id_regra", "id_dado_critico", "id_dato_critico", "id_cde", "rule", "rule_id"],
+               "valor": ["valor", "valor_fonte", "cifra_fuente", "valor_fuente", "valor_en_la_fuente", "valor_na_fonte", "value", "source_value"]},
+    "reglas": {"regla": ["regla", "regla_id", "regra_id", "id", "codigo", "rule", "rule_id", "id_regla", "regra", "id_regra", "id_dado_critico", "id_dato_critico", "id_cde"],
+               "dato": ["dato", "dado", "campo", "elemento", "dato_critico", "dado_critico", "dado_critico_cde", "data_element", "field", "target_asset", "target", "asset", "conjunto_id", "conjunto"],
+               "umbral": ["umbral", "umbral_minimo", "umbral_porcentual", "limiar_percentual", "minimo", "limiar", "limiar_minimo", "meta", "threshold", "threshold_pct", "threshold_"]},
+    "resultados": {"regla": ["regla", "regla_id", "regra_id", "id_regla", "regra", "id_regra", "id_dado_critico", "id_dato_critico", "id_cde", "rule", "rule_id"],
                    "periodo": ["periodo", "mes", "corte", "data_execucao", "fecha_de_ejecucion", "period", "execution_date", "run_date"],
-                   "resultado": ["resultado", "resultado_corte", "porcentaje", "cumplimiento", "score", "result", "pass_rate", "pass_rate_pct"]},
-    "criticos": {"dato": ["dato", "dato_critico", "dado_critico", "dado_critico_cde", "elemento", "campo", "critical_data_element", "data_element"],
+                   "resultado": ["resultado", "resultado_corte", "percentual_cumprimento", "porcentaje_cumplimiento", "porcentaje", "cumplimiento", "score", "result", "pass_rate", "pass_rate_pct"]},
+    "criticos": {"dato": ["dato", "dato_critico", "dado_critico", "dado_critico_cde", "elemento", "campo", "critical_data_element", "data_element", "conjunto_id", "conjunto"],
                  "dueno": ["dueno", "responsable", "data_owner", "owner"]},
     # El registro de las operaciones de tratamiento (LGPD art. 37; RAT en otros países): cada operación con su base legal y su plazo.
     "operaciones": {"operacion": ["operacion", "id_operacion", "operacion_id", "id_operacao", "operacao_id", "id_ropa", "ropa_id", "operation_id", "id"],
@@ -176,26 +178,37 @@ ALIAS = {
                     "proceso": ["proceso", "processo", "processo_operacao", "proceso_operacion", "operacion_nombre", "process", "operation"],
                     "finalidad": ["finalidad", "finalidade", "purpose"],
                     "base": ["base_legal", "base_legal_lgpd", "base_de_licitud", "base_juridica", "fundamento_legal", "legal_basis", "lawful_basis"],
-                    "plazo": ["plazo_de_conservacion", "plazo_conservacion", "prazo_conservacao", "prazo_de_conservacao", "conservacion", "retention", "retention_period"]},
+                    "plazo": ["plazo_de_conservacion", "plazo_conservacion", "prazo_conservacao", "prazo_de_conservacao", "conservacion", "retention", "retention_period"],
+                    "revision": ["data_revisao", "fecha_revision", "fecha_de_revision", "ultima_revision", "last_review", "review_date"]},
+    # La tabla de conservación (requerimiento 6.3): cada tipo de dato con su plazo y desde cuándo se cuenta.
+    "conservacion": {"tipo": ["tipo_dado", "tipo_de_dato", "tipo_de_dado", "tipo", "tipo_dato", "data_type"],
+                     "anos": ["prazo_conservacao_anos", "plazo_conservacion_anos", "plazo_anos", "anos", "years", "retention_years"],
+                     "meses": ["prazo_conservacao_meses", "plazo_conservacion_meses", "plazo_meses", "meses", "months", "retention_months"],
+                     "desde": ["contado_desde", "desde", "counted_from", "inicio_del_plazo"],
+                     "fuente": ["fonte", "fuente", "norma", "source"]},
 }
 REQ = {"catalogo": ["conjunto"], "registro": ["conjunto"], "glosario": ["termino"], "linaje": ["indicador"],
        "fuente": ["indicador", "corte", "valor"], "reglas": ["regla", "dato"], "resultados": ["regla", "resultado"], "criticos": ["dato"],
-       "operaciones": ["operacion"]}
+       "operaciones": ["operacion"], "conservacion": ["tipo"]}
 PATRONES = {"catalogo": ("catalogo", "catalog"), "registro": ("registro_de_bases", "registro_bases", "bases_personales", "rnbd"),
             "glosario": ("glosario", "glossario", "glossary"), "linaje": ("linaje", "linhagem", "lineage"),
             "fuente": ("cifras_fuente", "valores_fuente", "cifras_fonte", "valores_fonte", "source_figures"),
-            "reglas": ("reglas_calidad", "reglas_de_calidad", "regras_qualidade", "regras_de_qualidade", "quality_rules"),
-            "resultados": ("resultados_calidad", "resultados_de_calidad", "resultados_qualidade", "resultados_de_qualidade", "quality_results"),
+            "reglas": ("reglas_calidad", "reglas_de_calidad", "regras_qualidade", "regras_de_qualidade", "quality_rules", "regras", "reglas"),
+            "resultados": ("resultados_calidad", "resultados_de_calidad", "resultados_qualidade", "resultados_de_qualidade", "quality_results", "resultados"),
             "criticos": ("datos_criticos", "dados_criticos", "critical_data"),
+            "conservacion": ("conservacao", "conservacion", "plazos_de_conservacion", "retencion", "retention"),
             "operaciones": ("ropa", "operacoes_tratamento", "operacoes_de_tratamento", "operaciones_tratamiento", "operaciones_de_tratamiento",
                             "actividades_de_tratamiento", "registro_de_actividades", "processing_activities", "records_of_processing")}
-CARPETA = {"catalogo": "10-catalogo", "registro": "10-catalogo", "glosario": "00-referencia", "linaje": "30-calidad", "fuente": "30-calidad",
-           "reglas": "30-calidad", "resultados": "30-calidad", "criticos": "30-calidad", "operaciones": "10-catalogo"}
+# Cada tabla en su carpeta; la segunda es la que le da el requerimiento de la fase 3 (sección 6, en portugués).
+CARPETA = {"catalogo": ("10-catalogo",), "registro": ("10-catalogo",), "glosario": ("00-referencia", "00-marco"), "linaje": ("30-calidad", "30-linhagem"),
+           "fuente": ("30-calidad", "30-linhagem"), "reglas": ("30-calidad", "40-qualidade"), "resultados": ("30-calidad", "40-qualidade"),
+           "criticos": ("30-calidad", "40-qualidade"), "operaciones": ("10-catalogo",), "conservacion": ("00-referencia", "00-marco")}
+ALTERNAS = {"00-referencia": ("00-marco",), "30-calidad": ("30-linhagem", "40-qualidade")}
 
 
 def tabla(cfg: dict, que: str, no_proc: list) -> Hoja | None:
     docs = cfg["_docs"]
-    rutas = hallar(docs / CARPETA[que], *PATRONES[que])
+    rutas = next((r for c in CARPETA[que] if (r := hallar(docs / c, *PATRONES[que]))), [])
     if not rutas:
         return None
     t = Hoja(rutas[-1], REQ[que], [c for c in ALIAS[que] if c not in REQ[que]], ALIAS[que], (cfg.get("columns") or {}).get(que))
@@ -223,7 +236,7 @@ SEVERIDAD = {
     "dataset_without_owner": 2, "retention_exceeded": 2, "cutoff_mismatch": 2, "lineage_broken": 2, "quality_rule_below_threshold": 2,
     "quality_rule_not_run": 2, "critical_data_without_rule": 2,
     "dataset_without_classification": 3, "policy_review_overdue": 3, "term_not_in_glossary": 3,
-    "processing_without_legal_basis": 1, "processing_without_retention_term": 2,
+    "processing_without_legal_basis": 1, "processing_without_retention_term": 2, "catalog_review_overdue": 3, "processing_review_overdue": 3,
 }
 N.SEVERIDAD.update(SEVERIDAD)
 
@@ -278,8 +291,8 @@ def _sin_ficha(docs: Path, carpeta: str, citadas: set, aviso: str) -> list[str]:
     """Los documentos escritos de una carpeta que la ficha no cita: se le dice a quien la escribe."""
     out = []
     citadas = {_archivo(s) for s in citadas}
-    base = docs / carpeta
-    for p in sorted(x for x in base.rglob("*") if x.is_file() and not x.name.startswith(".")) if base.is_dir() else []:
+    for p in sorted(x for c in (carpeta,) + ALTERNAS.get(carpeta, ()) if (docs / c).is_dir() for x in (docs / c).rglob("*")
+                    if x.is_file() and not x.name.startswith(".")):
         if p.suffix.lower() in (".csv", ".xlsx"):
             continue
         if rel(p, docs) not in citadas:
@@ -300,7 +313,7 @@ def custodia(cfg: dict, periodo: str, hoy: dt.date) -> dict:
     ficha = _ficha(cfg, "custodia", periodo)
     al: list[dict] = []
     no_proc: list[dict] = []
-    cat, reg, glo, ops = (tabla(cfg, q, no_proc) for q in ("catalogo", "registro", "glosario", "operaciones"))
+    cat, reg, glo, ops, cons = (tabla(cfg, q, no_proc) for q in ("catalogo", "registro", "glosario", "operaciones", "conservacion"))
     if cat is None and not any(x["motivo"].startswith("catalogo") for x in no_proc):
         no_proc.append({"archivo": "10-catalogo", "motivo": "no está la exportación del catálogo de datos: sin ella no se calcula el gobierno de los conjuntos"})
     politicas, plazos, terminos = ficha.get("policies") or [], ficha.get("retention") or [], ficha.get("report_terms") or []
@@ -323,6 +336,12 @@ def custodia(cfg: dict, periodo: str, hoy: dt.date) -> dict:
         if not x.get("clasificacion"):
             al.append(alerta("dataset_without_classification", f"{nom}: el catálogo no trae su clasificación de confidencialidad", cita,
                              responsable=x.get("dueno") or None, clave=f"clasificacion:{cid}"))
+        # 2b · El registro del conjunto contra la periodicidad de revisión del catálogo que fija la política (requerimiento 6.2).
+        rev, cada = fecha(x.get("revision")), numero(ficha.get("catalog_review_months"))
+        if rev and cada and _meses_atras(hoy, cada) > rev:
+            al.append(alerta("catalog_review_overdue", f"{nom}: su registro en el catálogo se revisó el {iso(rev)} y la política pide revisarlo cada {int(cada)} meses",
+                             [cita] + ([_cita(ficha.get("catalog_review_source"))] if ficha.get("catalog_review_source") else []),
+                             responsable=x.get("dueno") or None, dias=(hoy - rev).days, clave=f"revision:{cid}"))
     # 3 · Cada política contra su fecha de revisión.
     revisiones = []
     for x in politicas:
@@ -336,6 +355,18 @@ def custodia(cfg: dict, periodo: str, hoy: dt.date) -> dict:
     # 4 · Lo que se conserva contra el plazo de la política.
     meses = {norm(x.get("type")): numero(x.get("months")) for x in plazos if numero(x.get("months")) is not None}
     fuente_plazo = {norm(x.get("type")): x.get("source") for x in plazos}
+    # La tabla de conservación (requerimiento 6.3): cuenta el plazo que corre desde el registro del dato; el que corre desde un
+    # evento que el catálogo no trae —el fin de la relación— no se calcula.
+    for x in cons.filas if cons else []:
+        t = norm(x["tipo"])
+        m = numero(x.get("meses")) or ((numero(x.get("anos")) or 0) * 12) or None
+        desde = norm(x.get("desde"))
+        if t in meses or not m:
+            continue
+        if desde and not any(k in desde for k in ("registro", "record", "criacao", "creacion", "coleta", "recoleccion", "captura", "creation")):
+            continue
+        meses[t] = m
+        fuente_plazo[t] = cons.cita(x, docs)
     # Cuando el catálogo no trae el tipo de dato, la ficha dice qué conjuntos cubre cada plazo de la política (`datasets`).
     por_conjunto = {norm(c): norm(x.get("type")) for x in plazos if numero(x.get("months")) is not None for c in (x.get("datasets") or [])}
     conservacion = []
@@ -351,7 +382,8 @@ def custodia(cfg: dict, periodo: str, hoy: dt.date) -> dict:
         if antiguo < limite:
             al.append(alerta("retention_exceeded", f"{x['conjunto']} · {x.get('nombre') or ''}: conserva registros desde el {iso(antiguo)}, y la política fija "
                              f"{int(meses[tipo])} meses para «{x.get('tipo')}»: todo lo anterior al {iso(limite)} pasó su plazo",
-                             [cat.cita(x, docs)] + ([_cita(fuente_plazo[tipo])] if fuente_plazo.get(tipo) else []),
+                             [cat.cita(x, docs)] + ([fuente_plazo[tipo] if isinstance(fuente_plazo[tipo], dict) else _cita(fuente_plazo[tipo])]
+                                                   if fuente_plazo.get(tipo) else []),
                              responsable=x.get("dueno") or None, dias=(limite - antiguo).days, clave=f"conservacion:{x['conjunto']}"))
     # 5 · Cada término de los informes contra el glosario.
     glosario = {norm(x["termino"]) for x in (glo.filas if glo else [])}
@@ -406,6 +438,11 @@ def custodia(cfg: dict, periodo: str, hoy: dt.date) -> dict:
         if sin_plazo:
             al.append(alerta("processing_without_retention_term", f"{nom}: el registro de operaciones de tratamiento no fija cuánto se conservan sus datos"
                              + (f" (dice «{x.get('plazo')}»)" if x.get("plazo") else ""), cita, clave=f"plazo_tratamiento:{oid}"))
+        rev, cada = fecha(x.get("revision")), numero(ficha.get("processing_review_months"))
+        if rev and cada and _meses_atras(hoy, cada) > rev:
+            al.append(alerta("processing_review_overdue", f"{nom}: la operación se revisó el {iso(rev)} y la política pide revisar el registro cada {int(cada)} meses",
+                             [cita] + ([_cita(ficha.get("processing_review_source"))] if ficha.get("processing_review_source") else []),
+                             dias=(hoy - rev).days, clave=f"revision_operacion:{oid}"))
     if personales and registro is None:
         no_proc.append({"archivo": "10-catalogo", "motivo": "no está el registro de bases de datos personales de la organización: sin él no se sabe qué base con datos personales falta"})
     partes = {
@@ -493,10 +530,12 @@ def ariadna(cfg: dict, periodo: str, hoy: dt.date) -> dict:
     # 4 · Cada paso del linaje con su sistema de origen.
     linaje = []
     for ind, ps in sorted(pasos.items()):
-        rotos = [p for p in ps if not p.get("sistema")]
+        # Sin columna de sistema (requerimiento 6.8), el origen de la cifra es su conjunto.
+        rotos = [p for p in ps if not (p.get("sistema") if "sistema" in lin.mapa else p.get("conjunto"))]
         linaje.append({"indicador": ps[0]["indicador"], "pasos": len(ps), "rotos": [p.get("paso") or str(p["_fila"]) for p in rotos]})
         for p in rotos:
-            al.append(alerta("lineage_broken", f"«{p['indicador']}»: el paso {p.get('paso') or '(sin número)'} del linaje no tiene su sistema de origen", lin.cita(p, docs),
+            al.append(alerta("lineage_broken", f"«{p['indicador']}»: el paso {p.get('paso') or '(sin número)'} del linaje no tiene su "
+                             + ("sistema" if "sistema" in lin.mapa else "conjunto") + " de origen", lin.cita(p, docs),
                              clave=f"linaje:{ind}:{norm(p.get('paso') or p['_fila'])}"))
     # 5, 6 y 7 · Cada regla de calidad contra su umbral y su corrida, y cada dato crítico con su regla.
     criticos = {norm(x["dato"]): x for x in (crit.filas if crit else [])}
@@ -540,9 +579,9 @@ def ariadna(cfg: dict, periodo: str, hoy: dt.date) -> dict:
 # ================================================================ el reporte
 
 SENALES_DE = {
-    "catalog-check": {"dataset_without_owner", "dataset_without_classification"},
+    "catalog-check": {"dataset_without_owner", "dataset_without_classification", "catalog_review_overdue"},
     "retention-check": {"policy_review_overdue", "retention_exceeded", "processing_without_retention_term"},
-    "glossary-check": {"term_not_in_glossary", "personal_data_unregistered", "processing_without_legal_basis"},
+    "glossary-check": {"term_not_in_glossary", "personal_data_unregistered", "processing_without_legal_basis", "processing_review_overdue"},
     "figure-check": {"figure_without_source", "figure_differs_from_source", "cutoff_mismatch"},
     "lineage-check": {"lineage_broken"},
     "rule-check": {"quality_rule_below_threshold", "quality_rule_not_run", "critical_data_without_rule"},
@@ -630,7 +669,8 @@ def despertar(cfg: dict, rol: str, hoy: dt.date) -> dict:
     if not periodo:
         return {"toca": [], "motivo": ["falta el periodo en la configuración"], "hoy": iso(hoy), "callado": False}
     docs = cfg["_docs"]
-    nueva = lambda carpeta, desde: [p for p in (docs / carpeta).rglob("*") if p.is_file() and (not desde or dt.date.fromtimestamp(p.stat().st_mtime) >= desde)] if (docs / carpeta).is_dir() else []  # noqa: E731
+    nueva = lambda carpeta, desde: [p for c in (carpeta,) + ALTERNAS.get(carpeta, ()) if (docs / c).is_dir() for p in (docs / c).rglob("*")
+                                    if p.is_file() and (not desde or dt.date.fromtimestamp(p.stat().st_mtime) >= desde)]  # noqa: E731
     scan = {"custodia": "governance-scan", "ariadna": "lineage-scan"}[rol]
     carpetas = {"custodia": ("10-catalogo", "20-informes"), "ariadna": ("20-informes", "30-calidad")}[rol]
     u = ultima(scan)
@@ -814,6 +854,37 @@ def selftest() -> int:
            [("figure_differs_from_source", "cifra:informe:indice_de_inadimplencia_90_dias"), ("quality_rule_below_threshold", "umbral:CDE-03")])
         dif = next(a["detail"] for a in r["alertas"] if a["signal"] == "figure_differs_from_source")
         ok("Brasil · una cifra con decimales no se redondea", "trae 3.42 y la fuente 3.58" in dif and "diferencia de -0.16" in dif, True)
+
+    # El requerimiento de la fase 3 (sección 6): sus carpetas (00-marco, 30-linhagem, 40-qualidade), la tabla de conservación,
+    # la revisión del catálogo y del ROPA, y el linaje que nombra el conjunto en lugar del sistema.
+    with tempfile.TemporaryDirectory() as tmp:
+        docs, est = Path(tmp) / "dados", Path(tmp) / "estado"
+        _x(docs / "00-marco" / "conservacao.xlsx", [["tipo_dado", "prazo_conservacao_anos", "contado_desde"],
+                                                    ["Cadastro", 5, "Fim do relacionamento"], ["Logs", 1, "Data do registro"]])
+        _x(docs / "10-catalogo" / "catalogo.xlsx", [["conjunto_id", "nome", "dono_negocio", "classificacao", "tipo_dado", "contem_dados_pessoais",
+                                                    "data_registro_mais_antigo", "data_ultima_revisao"],
+                                                   ["DS-1", "Clientes", "Varejo", "Confidencial", "Cadastro", "Sim", "2015-01-01", "2026-06-15"],
+                                                   ["DS-2", "Logs", "Segurança", "Interna", "Logs", "Não", "2024-05-01", "2025-11-10"]])
+        _x(docs / "10-catalogo" / "ropa.xlsx", [["operacao_id", "conjunto_id", "finalidade", "base_legal", "prazo_conservacao", "data_revisao"],
+                                                ["OP-1", "DS-1", "Crédito", "Art. 7, V", 5, "2026-04-15"], ["OP-2", "DS-1", "Relatórios", "Art. 7, II", 5, "2025-06-30"]])
+        _x(docs / "30-linhagem" / "linhagem.xlsx", [["cifra_id", "informe", "conjunto_id"], ["C-01", "balancete.xlsx", "DS-1"], ["C-02", "balancete.xlsx", ""]])
+        _x(docs / "30-linhagem" / "cifras-fonte.xlsx", [["cifra_id", "valor_fonte", "data_corte"], ["C-01", 100, "2026-09-30"], ["C-02", 200, "2026-09-30"]])
+        _x(docs / "40-qualidade" / "regras.xlsx", [["regra_id", "conjunto_id", "limiar_percentual"], ["RQ-1", "DS-1", 99.5]])
+        _x(docs / "40-qualidade" / "resultados.xlsx", [["regra_id", "data_execucao", "percentual_cumprimento"], ["RQ-1", "2026-09-28", 98.0]])
+        _x(docs / "40-qualidade" / "dados-criticos.xlsx", [["conjunto_id", "motivo"], ["DS-1", "Base regulatória"], ["DS-2", "Logs de acesso"]])
+        _x(docs / "20-informes" / "balancete.xlsx", [["cifra_id", "valor"], ["C-01", 100], ["C-02", 200]])
+        escribir_json(est / "gobierno" / "2026-09" / "ficha.json", {"catalog_review_months": 6, "processing_review_months": 12})
+        escribir_json(est / "calidad" / "2026-09" / "ficha.json", {"figures": [
+            {"indicator": "C-01", "value": 100, "cutoff": "2026-09-30", "source": "20-informes/balancete.xlsx"},
+            {"indicator": "C-02", "value": 200, "cutoff": "2026-09-30", "source": "20-informes/balancete.xlsx"}]})
+        cfg = {"entity": {"id": "1", "name": "Prueba", "country": "BR"}, "period": "2026-09", "_docs": docs, "_estado": est, "methodology": {"tolerance_pct": 0.5}}
+        hoy6 = dt.date(2026, 10, 15)
+        ok("Sección 6 · Custodia: los logs pasan su año desde el registro, el cadastro no se calcula, el catálogo y el ROPA vencidos",
+           sorted((a["signal"], a["key"]) for a in custodia(cfg, "2026-09", hoy6)["alertas"]),
+           [("catalog_review_overdue", "revision:DS-2"), ("processing_review_overdue", "revision_operacion:OP-2"), ("retention_exceeded", "conservacion:DS-2")])
+        ok("Sección 6 · Ariadna: el linaje sin conjunto, la regla bajo el umbral y el dato crítico sin regla, desde 30-linhagem y 40-qualidade",
+           sorted((a["signal"], a["key"]) for a in ariadna(cfg, "2026-09", hoy6)["alertas"]),
+           [("critical_data_without_rule", "critico:ds_2"), ("lineage_broken", "linaje:c_02:3"), ("quality_rule_below_threshold", "umbral:RQ-1")])
     print(f"\n{'Todo bien' if not fallas else str(len(fallas)) + ' fallas'}.")
     return 1 if fallas else 0
 

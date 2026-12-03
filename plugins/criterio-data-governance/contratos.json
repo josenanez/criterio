@@ -315,12 +315,16 @@
       "escribe": [
         "policies[]",
         "retention[]",
-        "report_terms[]"
+        "report_terms[]",
+        "catalog_review_months",
+        "processing_review_months"
       ],
       "alimenta": [
         "policy_review_overdue",
         "retention_exceeded",
-        "term_not_in_glossary"
+        "term_not_in_glossary",
+        "catalog_review_overdue",
+        "processing_review_overdue"
       ]
     }
   }

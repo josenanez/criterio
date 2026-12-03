@@ -9,6 +9,7 @@ description: "La política de selección de la organización y los registros de 
 
 - `selection.vacancy.target_days`: los días que da la política para cubrir una vacante, contados desde su apertura. Una vacante puede traer su propio plazo en el registro (`plazo_dias`), y ese manda.
 - `selection.vacancy.approvals_required` y `selection.vacancy.required_approvers`: cuántas aprobaciones pide la política para abrir una vacante y, si nombra a alguien con su código, quién tiene que estar siempre (por ejemplo, el gerente de selección, `APV-TA-01`). Con eso, una vacante del registro con menos aprobaciones, o sin la de esa persona, es una señal. Si la política no lo dice, van vacías y no se revisa.
+- `selection.vacancy.filled_window_months`: cuántos meses hacia atrás, desde el fin del periodo, se revisan las vacantes cubiertas después del plazo. Por omisión, 1: el mes del periodo. Si la organización entrega el trimestre, 3.
 - `selection.data.retention_days`: los días que la política conserva los datos de un candidato cuyo proceso terminó sin quedar en el cargo, contados desde la fecha en que terminó.
 - `selection.prohibited_requirements`: lo que la política prohíbe pedir en un perfil —la edad, el sexo, el estado civil, la fotografía—. Se suma a los datos sensibles de la ley del país.
 - `selection.publish`: si los reportes de candidatos se publican en Rostrum. Por omisión, no: se publican los perfiles y el estado de las vacantes, y los candidatos solo con su identificador si la configuración lo dice.

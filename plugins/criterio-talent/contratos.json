@@ -386,6 +386,7 @@
     "selection.vacancy.target_days",
     "selection.vacancy.approvals_required",
     "selection.vacancy.required_approvers",
+    "selection.vacancy.filled_window_months",
     "selection.data.retention_days",
     "columns"
    ],

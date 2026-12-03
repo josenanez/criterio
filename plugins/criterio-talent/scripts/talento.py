@@ -108,6 +108,19 @@ class Hoja:
         return {"archivo": rel(self.ruta, docs), "fila": x.get("_fila")}
 
 
+# Las carpetas del requerimiento de la fase 3 (sección 6, en portugués): las mismas tablas en otra carpeta. La de siempre
+# manda; si no está, la del requerimiento.
+ALTERNAS = {"00-referencia": ("00-marco",), "10-perfiles": ("10-perfis",), "20-vacantes": ("20-vagas",),
+            "40-autorizaciones": ("30-candidatos",), "50-ats": ("30-candidatos",)}
+
+
+def carpeta_de(docs: Path, carpeta: str) -> Path:
+    """La carpeta de los documentos, o la que el requerimiento de la fase 3 le da a lo mismo."""
+    if (docs / carpeta).is_dir():
+        return docs / carpeta
+    return next((docs / c for c in ALTERNAS.get(carpeta, ()) if (docs / c).is_dir()), docs / carpeta)
+
+
 def hallar(carpeta: Path, *patrones: str) -> list[Path]:
     """Las tablas de una carpeta cuyo nombre lleva alguno de los patrones."""
     if not carpeta.is_dir():
@@ -118,7 +131,7 @@ def hallar(carpeta: Path, *patrones: str) -> list[Path]:
 
 def leer_tabla(docs: Path, carpeta: str, patrones: tuple, requeridas: list, opcionales: list, alias: dict,
                columnas: dict | None, no_proc: list, que: str) -> Hoja | None:
-    rutas = hallar(docs / carpeta, *patrones)
+    rutas = hallar(carpeta_de(docs, carpeta), *patrones)
     if not rutas:
         return None
     t = Hoja(rutas[-1], requeridas, opcionales, alias, columnas)
@@ -503,7 +516,7 @@ def _sin_ficha(docs: Path, carpeta: str, citadas: set, aviso: str, saltar: tuple
     en la carpeta de un candidato no se cita: el motor la toma por una fotografía y la excluye."""
     out = []
     citadas = {str(s).split(",")[0].strip() for s in citadas}
-    base = docs / carpeta
+    base = carpeta_de(docs, carpeta)
     for p in sorted(x for x in base.rglob("*") if x.is_file() and not x.name.startswith(".")) if base.is_dir() else []:
         if p.suffix.lower() in (".csv", ".xlsx") + tuple(saltar):
             continue
@@ -720,7 +733,7 @@ ALIAS_VACANTES = {"vacante": ["vacante", "id", "codigo", "id_vacante", "requisic
                   "cierre": ["cierre", "fecha_cierre", "cubierta_el", "fecha_de_cierre", "closed", "close_date", "filled_date", "data_fechamento"],
                   "estado": ["estado", "status"], "plazo_dias": ["plazo_dias", "plazo", "prazo_dias", "prazo", "dias_objetivo", "target_days"],
                   "responsable": ["responsable", "responsavel", "reclutador", "recrutador", "recruiter", "owner"],
-                  "aprobaciones": ["aprobado_por", "aprobaciones", "aprobadores", "aprovado_por", "aprovacoes", "aprovadores", "approved_by", "approvals"]}
+                  "aprobaciones": ["aprobado_por", "aprobaciones", "aprobadores", "aprobador", "aprovador", "aprovado_por", "aprovacoes", "aprovadores", "approved_by", "approvals"]}
 ALIAS_AUTORIZACIONES = {"candidato": ["candidato", "id_candidato", "candidato_id", "titular", "candidate", "candidate_id", "id"],
                         "fecha": ["fecha", "fecha_autorizacion", "otorgada_el", "date", "consent_date", "data_autorizacao", "data_consentimento"],
                         "finalidad": ["finalidad", "proposito", "purpose", "finalidade", "finalidade_autorizada"], "fuente": ["fuente", "soporte", "documento", "source"],
@@ -825,6 +838,9 @@ def candido(cfg: dict, periodo: str, hoy: dt.date) -> dict:
     # Las aprobaciones que pide la política para abrir una vacante: cuántas y, si las nombra, de quién (selection.vacancy).
     pide = numero((sel.get("vacancy") or {}).get("approvals_required"))
     quienes = [str(a).strip() for a in (sel.get("vacancy") or {}).get("required_approvers") or [] if str(a).strip()]
+    ventana = int(numero((sel.get("vacancy") or {}).get("filled_window_months")) or 1)
+    a_, m_ = int(periodo[:4]), int(periodo[5:7])
+    meses_ventana = {f"{a_ + (m_ - 1 - i) // 12:04d}-{(m_ - 1 - i) % 12 + 1:02d}" for i in range(max(1, ventana))}
     for x in t.filas if t else []:
         ab, ci = fecha(x["apertura"]), fecha(x.get("cierre"))
         plazo = numero(x.get("plazo_dias")) or objetivo
@@ -837,8 +853,9 @@ def candido(cfg: dict, periodo: str, hoy: dt.date) -> dict:
             al.append(alerta("vacancy_past_target", f"{x['vacante']}{' · ' + x['perfil'] if x.get('perfil') else ''}: abierta desde el {iso(ab)}; "
                              f"la política da {int(plazo)} días y el plazo venció el {iso(tope)}", t.cita(x, docs),
                              responsable=x.get("responsable") or None, dias=(hoy - tope).days, clave=f"vacante:{norm(x['vacante'])}"))
-        # Cubierta en el periodo, pero después del plazo: la del mes anterior la dijo la corrida de ese mes.
-        if ab and ci and tope and ci > tope and iso(ci)[:7] == periodo:
+        # Cubierta en el periodo, pero después del plazo: la del mes anterior la dijo la corrida de ese mes. Si la organización
+        # entrega el trimestre, la ventana son esos meses (selection.vacancy.filled_window_months).
+        if ab and ci and tope and ci > tope and iso(ci)[:7] in meses_ventana:
             al.append(alerta("vacancy_filled_late", f"{x['vacante']}{' · ' + x['perfil'] if x.get('perfil') else ''}: abierta el {iso(ab)} y cubierta el {iso(ci)}, "
                              f"a los {(ci - ab).days} días; la política da {int(plazo)}", t.cita(x, docs),
                              responsable=x.get("responsable") or None, dias=(ci - tope).days, clave=f"cubierta:{norm(x['vacante'])}"))
@@ -1153,7 +1170,7 @@ def despertar(cfg: dict, rol: str, hoy: dt.date) -> dict:
     if not periodo:
         return {"toca": [], "motivo": ["falta el periodo en la configuración"], "hoy": iso(hoy), "callado": False}
     docs = cfg["_docs"]
-    nueva = lambda carpeta, desde: [p for p in (docs / carpeta).rglob("*") if p.is_file() and (not desde or dt.date.fromtimestamp(p.stat().st_mtime) >= desde)] if (docs / carpeta).is_dir() else []  # noqa: E731
+    nueva = lambda carpeta, desde: [p for p in carpeta_de(docs, carpeta).rglob("*") if p.is_file() and (not desde or dt.date.fromtimestamp(p.stat().st_mtime) >= desde)] if carpeta_de(docs, carpeta).is_dir() else []  # noqa: E731
     scan = {"norma": "roles-scan", "candido": "talent-scan"}[rol]
     carpetas = {"norma": ("10-perfiles",), "candido": ("20-vacantes", "30-candidatos", "40-autorizaciones", "50-ats")}[rol]
     u = ultima(scan)
@@ -1455,6 +1472,19 @@ def selftest() -> int:
         ok("Brasil · la vacante cubierta tarde en el periodo, la abierta fuera de plazo y la que no tiene las dos aprobaciones",
            sorted((a["signal"], a["key"]) for a in r["alertas"] if a["signal"].startswith("vacancy")),
            [("vacancy_filled_late", "cubierta:vag_2"), ("vacancy_past_target", "vacante:vag_3"), ("vacancy_without_approval", "aprobacion:vag_3")])
+        # Las carpetas del requerimiento de la fase 3 (20-vagas, autorizaciones y ATS en 30-candidatos) y la ventana del trimestre.
+        d2 = Path(t) / "talento" / "br2"
+        _csv(d2 / "20-vagas" / "vagas.csv", [["vaga_id", "perfil", "data_abertura", "data_fechamento", "status", "aprovador"],
+                                              ["VG-12", "PRF-1", "2026-07-01", "2026-08-25", "Fechada", "Diretor de TI"]])
+        _csv(d2 / "30-candidatos" / "autorizacoes.csv", [["candidato_id", "vaga_id", "consentimento", "data_consentimento"], ["CND-1", "VG-12", "Não", ""]])
+        _csv(d2 / "30-candidatos" / "ats.csv", [["candidato_id", "vaga_id", "data_candidatura", "etapa_atual", "data_etapa"],
+                                                ["CND-1", "VG-12", "2026-07-06", "Entrevista", "2026-07-18"]])
+        cfg2 = dict(cfg_br, _docs=d2, selection={"vacancy": {"target_days": 45, "filled_window_months": 3}, "data": {}})
+        ok("Sección 6 · la vacante cubierta tarde en agosto cuenta con la ventana del trimestre, desde 20-vagas",
+           [a["key"] for a in candido(cfg2, "2026-09", dt.date(2026, 10, 15))["alertas"] if a["signal"] == "vacancy_filled_late"], ["cubierta:vg_12"])
+        cfg2["selection"]["vacancy"]["filled_window_months"] = 1
+        ok("Sección 6 · con la ventana de un mes, la de agosto la dijo la corrida de agosto",
+           [a["key"] for a in candido(cfg2, "2026-09", dt.date(2026, 10, 15))["alertas"] if a["signal"] == "vacancy_filled_late"], [])
         ok("Brasil · «Pendente / Ausente» no es una autorización",
            [a for a in (_fila for _fila in [norm("Pendente / Ausente")]) if a in NEGADA], ["pendente_ausente"])
     print(f"\n{'todo en orden' if not fallas else str(len(fallas)) + ' fallas'}")

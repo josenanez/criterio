@@ -947,8 +947,11 @@ Ninguna hoja de vida se procesa sin la autorización de tratamiento de datos del
 
 
 def main() -> int:
+    # Se borra solo lo que este archivo genera: los paquetes de la fase 3 (fase3-*) los trajo la organización y no se regeneran.
     if SALIDA.exists():
-        shutil.rmtree(SALIDA)
+        for d in SALIDA.iterdir():
+            if d.is_dir() and not d.name.startswith("fase3-"):
+                shutil.rmtree(d)
     total = 0
     for e in ENTIDADES:
         c = una(e)

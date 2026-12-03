@@ -41,6 +41,8 @@ here: they come from [`familia.json`](familia.json), [`carpetas.json`](carpetas.
 | `personal_data_unregistered` | A dataset with personal data is not in the organisation's register of personal databases |
 | `processing_without_legal_basis` | A processing operation in the record of processing activities has no legal basis |
 | `processing_without_retention_term` | A processing operation in the record of processing activities sets no retention term for its data |
+| `catalog_review_overdue` | A dataset's catalog entry is past the review period the policy sets |
+| `processing_review_overdue` | A processing operation in the record of processing activities is past the review period the policy sets |
 
 **Ariadna · Quality and lineage**
 
