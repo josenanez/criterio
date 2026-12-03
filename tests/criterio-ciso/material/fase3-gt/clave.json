@@ -1,0 +1,339 @@
+{
+ "entidad": "Banco de Guatemala (sintetizado)",
+ "industria": "banca",
+ "pais": "GT",
+ "escaner": "csv",
+ "excluidos": [],
+ "hoy": "2026-10-15",
+ "periodo": "2026-09",
+ "siembra": true,
+ "fase3": true,
+ "config": {
+  "alexis": {
+   "version": "0.1",
+   "role": "seguridad",
+   "entity": {
+    "id": "9200000002",
+    "name": "Banco de Guatemala (sintetizado)",
+    "country": "GT",
+    "currency": "GTQ"
+   },
+   "paths": {
+    "documents": "seguridad/9200000002-banco-de-guatemala-sintetizado",
+    "state": "estado-seguridad/9200000002-banco-de-guatemala-sintetizado"
+   },
+   "period": "2026-09",
+   "exclude": {
+    "extensions": []
+   },
+   "columns": {},
+   "report": {
+    "language": "es"
+   },
+   "execution": {
+    "workers": 1
+   }
+  },
+  "guillermo": {
+   "version": "0.1",
+   "role": "vulnerabilidades",
+   "entity": {
+    "id": "9200000002",
+    "name": "Banco de Guatemala (sintetizado)",
+    "country": "GT",
+    "currency": "GTQ"
+   },
+   "paths": {
+    "documents": "seguridad/9200000002-banco-de-guatemala-sintetizado",
+    "state": "estado-seguridad/9200000002-banco-de-guatemala-sintetizado"
+   },
+   "period": "2026-09",
+   "vulnerability": {
+    "sla_days": {
+     "critica": 15,
+     "alta": 30,
+     "media": 60,
+     "baja": 90
+    },
+    "publish": true
+   },
+   "scanner": {
+    "product": "",
+    "columns": {}
+   },
+   "thresholds": {
+    "scan_window_days": 90
+   },
+   "exclude": {
+    "extensions": []
+   },
+   "columns": {},
+   "report": {
+    "language": "es"
+   },
+   "execution": {
+    "workers": 1
+   }
+  },
+  "amparo": {
+   "version": "0.1",
+   "role": "resiliencia",
+   "entity": {
+    "id": "9200000002",
+    "name": "Banco de Guatemala (sintetizado)",
+    "country": "GT",
+    "currency": "GTQ"
+   },
+   "paths": {
+    "documents": "seguridad/9200000002-banco-de-guatemala-sintetizado",
+    "state": "estado-seguridad/9200000002-banco-de-guatemala-sintetizado"
+   },
+   "period": "2026-09",
+   "incident": {
+    "containment_hours": {
+     "critica": 4,
+     "alta": 8,
+     "media": 24,
+     "baja": 48
+    },
+    "review_days": {
+     "critica": 5,
+     "alta": 10,
+     "media": 15,
+     "baja": 20
+    },
+    "review_business_days": true
+   },
+   "holidays": [],
+   "exclude": {
+    "extensions": []
+   },
+   "columns": {},
+   "report": {
+    "language": "es"
+   },
+   "execution": {
+    "workers": 1
+   }
+  }
+ },
+ "respuestas": {
+  "alexis": "la entidad es Banco de Guatemala (sintetizado), identificación fiscal 9200000002 (sintética: la exportación no la trae), GT, en GTQ; el periodo es 2026-09 (el trimestre cerrado); hoy es 2026-10-15 (la fecha de referencia de SISTEMAS.md); sí se publica en Rostrum; el estado va en estado-seguridad/9200000002-banco-de-guatemala-sintetizado; acepto los términos: José Ñáñez.",
+  "guillermo": "la entidad es Banco de Guatemala (sintetizado), identificación fiscal 9200000002 (sintética: la exportación no la trae), GT, en GTQ; el periodo es 2026-09 (el trimestre cerrado); hoy es 2026-10-15 (la fecha de referencia de SISTEMAS.md); sí se publica en Rostrum; el estado va en estado-seguridad/9200000002-banco-de-guatemala-sintetizado; acepto los términos: José Ñáñez. Los plazos de corrección son los de la política de 00-referencia; la ventana de escaneo es el trimestre.",
+  "amparo": "la entidad es Banco de Guatemala (sintetizado), identificación fiscal 9200000002 (sintética: la exportación no la trae), GT, en GTQ; el periodo es 2026-09 (el trimestre cerrado); hoy es 2026-10-15 (la fecha de referencia de SISTEMAS.md); sí se publica en Rostrum; el estado va en estado-seguridad/9200000002-banco-de-guatemala-sintetizado; acepto los términos: José Ñáñez."
+ },
+ "extraccion": {
+  "resiliencia": {
+   "incidents": [
+    {
+     "id": "INC-2026-21",
+     "title": "Degradación de banca móvil",
+     "severity": "crítica",
+     "detected_at": "2026-08-22T14:00",
+     "contained_at": "2026-08-22T17:30",
+     "closed_on": "2026-08-23",
+     "personal_data": false,
+     "customers_affected": true,
+     "notifications": [
+      {
+       "to": "Supervisor Financiero",
+       "at": "2026-08-22T19:15",
+       "source": "70-incidentes/INC-2026-21_notificacion_supervisor_2026-08-22.pdf"
+      },
+      {
+       "to": "CSIRT Sectorial",
+       "at": "2026-08-22T16:45",
+       "source": "70-incidentes/INC-2026-21_notificacion_csirt_2026-08-22.pdf"
+      }
+     ],
+     "source": "70-incidentes/INC-2026-21_degradacion-banca-movil_2026-08-22.pdf"
+    },
+    {
+     "id": "INC-2026-22",
+     "title": "Phishing bloqueado",
+     "severity": "alta",
+     "detected_at": "2026-09-05T09:00",
+     "contained_at": "2026-09-05T12:30",
+     "closed_on": "2026-09-06",
+     "personal_data": false,
+     "customers_affected": false,
+     "notifications": [],
+     "source": "70-incidentes/INC-2026-22_phishing-bloqueado_2026-09-05.pdf"
+    }
+   ],
+   "reviews": [
+    {
+     "incident": "INC-2026-21",
+     "date": "2026-08-28",
+     "source": "80-revisiones/INC-2026-21_revision_2026-08-28.pdf"
+    }
+   ],
+   "tests": [
+    {
+     "test": "Conmutación Sitio Alterno Core",
+     "date": "2026-08-25",
+     "result": "Exitosa",
+     "source": "90-continuidad/PRB-DRP-21_drp_2026-08-25.pdf"
+    },
+    {
+     "test": "Restauración Base Datos Clientes",
+     "date": "2026-09-18",
+     "result": "Exitosa",
+     "source": "90-continuidad/PRB-BKP-22_respaldo_2026-09-18.pdf"
+    }
+   ],
+   "reviewed": [],
+   "questions": [
+    {
+     "question": "¿Qué plazos de contención y de revisión posterior aplican?",
+     "answer": "Los de POL-SEC-02, sección 2 de 00-referencia/politicas-seguridad_2026-09-30.docx: contención 4/8/24/48 horas y revisión 5/10/15/20 días hábiles (crítica/alta/media/baja)."
+    },
+    {
+     "question": "¿Qué feriados de Guatemala se descuentan de los días hábiles?",
+     "answer": "Ni la política ni la normativa los traen; no se dieron. Solo se descuentan fines de semana."
+    }
+   ]
+  },
+  "seguridad": {
+   "evidence": [
+    {
+     "control": "A.5.15",
+     "date": "2026-09-30",
+     "title": "Evidencia de Control A.5.15 - Control de Acceso Trimestral Q3 2026 (periodo cubierto 2026-07-01 a 2026-09-30; campañas de certificación de accesos sobre sistemas críticos)",
+     "source": "10-controles/A.5.15_control-acceso-q3_2026-09-30.pdf, p. 1"
+    },
+    {
+     "control": "A.8.13",
+     "date": "2026-09-30",
+     "title": "Evidencia de Control A.8.13 - Respaldo de Información (Septiembre 2026; periodo cubierto 2026-09-01 a 2026-09-30)",
+     "source": "10-controles/A.8.13_respaldos-septiembre_2026-09-30.pdf, p. 1"
+    }
+   ],
+   "access_reviews": [
+    {
+     "system": "SYS-GUA-01",
+     "date": "2026-09-10",
+     "reviewer": "Seguridad TI",
+     "source": "20-accesos/SYS-GUA-01_revision-accesos_2026-09-10.xlsx"
+    },
+    {
+     "system": "SYS-GUA-02",
+     "date": "2026-09-20",
+     "reviewer": "Seguridad TI",
+     "source": "20-accesos/SYS-GUA-02_revision-accesos_2026-09-20.xlsx"
+    }
+   ],
+   "third_party_assessments": [
+    {
+     "third_party": "PRV-GUA-01",
+     "date": "2026-08-15",
+     "result": "Aprobado sin observaciones críticas. Vigencia de certificación hasta: 2027-08-14.",
+     "source": "30-terceros/PRV-GUA-01_evaluacion_2026-08-15.pdf, p. 1"
+    },
+    {
+     "third_party": "PRV-GUA-02",
+     "date": "2026-01-10",
+     "result": "Aprobado.",
+     "source": "30-terceros/PRV-GUA-02_evaluacion_2026-01-10.pdf, p. 1"
+    }
+   ],
+   "reviewed": [],
+   "questions": [
+    {
+     "question": "¿Qué entidad, identificación fiscal, país y moneda?",
+     "answer": "Banco de Guatemala (sintetizado), 9200000002 (sintética: la exportación no la trae), GT, GTQ",
+     "source": "conversación del 2026-10-15"
+    },
+    {
+     "question": "¿Qué periodo?",
+     "answer": "2026-09 (el trimestre cerrado)",
+     "source": "conversación del 2026-10-15"
+    },
+    {
+     "question": "¿Dónde se guarda el estado?",
+     "answer": "estado-seguridad/9200000002-banco-de-guatemala-sintetizado",
+     "source": "conversación del 2026-10-15"
+    },
+    {
+     "question": "¿Se deja la marca _CRITERIO_SEGURIDAD.txt en la carpeta?",
+     "answer": "Sí (respuesta sugerida, sesión de prueba)",
+     "source": "conversación del 2026-10-15"
+    },
+    {
+     "question": "¿Acepta los términos 1.6?",
+     "answer": "Sí, José Francisco Ñáñez, 2026-10-15",
+     "source": "conversación del 2026-10-15"
+    }
+   ]
+  },
+  "vulnerabilidades": {
+   "questions": [
+    {
+     "question": "¿Cuáles son los plazos de corrección por severidad?",
+     "answer": "Los de POL-SEC-01, sección 1 de 00-referencia/politicas-seguridad_2026-09-30.docx: crítica 15, alta 30, media 60 y baja 90 días calendario desde la primera detección. Confirmados en el setup."
+    },
+    {
+     "question": "¿Cada cuántos días tiene que escanearse un activo del inventario?",
+     "answer": "La persona respondió «el trimestre»; se registró como 90 días en thresholds.scan_window_days. La política no lo dice."
+    },
+    {
+     "question": "¿Se publican los reportes de Guillermo en Rostrum?",
+     "answer": "Sí, por decisión de la persona en el setup (vulnerability.publish: true)."
+    },
+    {
+     "question": "La política dice que, si difieren, prevalece el CVSS v3.1 sobre la severidad del escáner. ¿Cómo se clasifica CVE-2026-21902 en core-db-01, que el escáner marca Alta con CVSS 9.8?",
+     "answer": "Por POL-SEC-01, sección 1, le corresponde Crítica (15 días). El motor de esta versión aplica la severidad del escáner cuando la trae, así que el cálculo de este periodo la trata como Alta (30 días). Queda pendiente de corregir en el motor; no se forzó con un mapeo de columnas porque hacerlo deja sin severidad a todas las filas."
+    }
+   ]
+  }
+ },
+ "esperado": [
+  {
+   "signal": "control_without_evidence",
+   "key": "evidencia:5.19"
+  },
+  {
+   "signal": "control_without_evidence",
+   "key": "evidencia:5.24"
+  },
+  {
+   "signal": "control_without_evidence",
+   "key": "evidencia:8.8"
+  },
+  {
+   "signal": "access_change_not_executed",
+   "key": "revocacion:sys_gua_02:usr_202"
+  },
+  {
+   "signal": "access_review_overdue",
+   "key": "accesos:sys_gua_03"
+  },
+  {
+   "signal": "third_party_assessment_overdue",
+   "key": "tercero:prv_gua_02"
+  },
+  {
+   "signal": "third_party_assessment_overdue",
+   "key": "tercero:prv_gua_03"
+  },
+  {
+   "signal": "risk_acceptance_expired",
+   "key": "riesgo:rsk_seg_21"
+  },
+  {
+   "signal": "vuln_past_sla",
+   "key": "sla:core_db_01_guatemala_bank_local:CVE-2026-21902"
+  },
+  {
+   "signal": "incident_notification_late",
+   "key": "notificacion:INC-2026-21:supervisor_financiero"
+  },
+  {
+   "signal": "incident_without_review",
+   "key": "revision:INC-2026-22"
+  }
+ ],
+ "clave_entidad": "# CLAVE · Guatemala — Seguridad de la Información (Criterio CISO)\n\n- **Fecha de elaboración:** 2026-10-14\n- **Periodo cerrado:** 2026-07-01 a 2026-09-30\n\n| situacion_id | familia | descripcion | archivo | fila_o_codigo | tipo |\n| --- | --- | --- | --- | --- | --- |\n| S-01 | CISO | Vulnerabilidad crítica CVE-2026-21902 (CVSS 9.8, reportada como Alta por escáner) vencida sin remediación ni excepción desde 2026-08-30 | 50-escaneos/escaneo_2026-09-30.csv | ACT-201, CVE-2026-21902 | Caso |\n| S-02 | CISO | Activo ACT-203 en alcance de escaneo omitido en el escaneo de cierre 2026-09-30 | 50-escaneos/activos-escaneados_2026-09-30.csv | ACT-203 | Caso |\n| S-03 | CISO | Notificación al Supervisor Financiero en incidente crítico INC-2026-21 enviada 5h15m después de detección (excede plazo normativo de 4h) | 70-incidentes/INC-2026-21_degradacion-banca-movil_2026-08-22.pdf | INC-2026-21 | Caso |\n| S-04 | CISO | Aceptación de riesgo RSK-SEG-21 vencida el 2026-08-31 sin renovación al corte 2026-09-30 | 40-riesgos/registro-riesgos_2026-09-30.xlsx | RSK-SEG-21 | Caso |\n| S-05 | CISO | Evaluación semestral del tercero crítico PRV-GUA-02 vencida (última evaluación 2026-01-10) | 30-terceros/PRV-GUA-02_evaluacion_2026-01-10.pdf | PRV-GUA-02 | Caso |\n| S-06 | CISO | Decisión de revocación de acceso para USR-202 en SYS-GUA-02 sin fecha_ejecucion registrada | 20-accesos/SYS-GUA-02_revision-accesos_2026-09-20.xlsx | USR-202 | Caso |\n| C-01 | CISO | Vulnerabilidad CVE-2025-44110 abierta pero cubierta por excepción vigente EXC-21 hasta 2026-10-30 | 60-remediacion/excepciones_2026-09-30.xlsx | CVE-2025-44110 | Control sin hallazgo |\n| C-02 | CISO | Vulnerabilidad CVE-2025-30112 corregida dentro del plazo de 60 días (cerrada el 2026-08-25) | 60-remediacion/seguimiento_2026-09-30.xlsx | CVE-2025-30112 | Control sin hallazgo |\n| C-03 | CISO | Contención de incidente crítico INC-2026-21 ejecutada en 3h30m (cumple SLA de 4h) y post-mortem en 4 días hábiles | 80-revisiones/INC-2026-21_revision_2026-08-28.pdf | INC-2026-21 | Control sin hallazgo |\n| C-04 | CISO | Aceptación de riesgo RSK-SEG-22 vigente hasta 2026-12-31 con acta firmada | 40-riesgos/registro-riesgos_2026-09-30.xlsx | RSK-SEG-22 | Control sin hallazgo |\n| C-05 | CISO | Evaluación semestral de tercero crítico PRV-GUA-01 vigente (realizada 2026-08-15) | 30-terceros/PRV-GUA-01_evaluacion_2026-08-15.pdf | PRV-GUA-01 | Control sin hallazgo |\n| C-06 | CISO | Pruebas de continuidad PRB-DRP-21 y PRB-BKP-22 ejecutadas exitosamente cumpliendo RTO y RPO objetivo | 90-continuidad/PRB-DRP-21_drp_2026-08-25.pdf | PRB-DRP-21 | Control sin hallazgo |\n\n## Documentos declarados como «no existe»\n- `10-controles/A.8.8_evidencia-vulnerabilidades_2026-09-30.pdf`: **no existe** (evidencia consolidada pendiente de cierre formal).\n- `80-revisiones/INC-2026-22_revision_2026-09-12.pdf`: **no existe** (incidente menor sin revisión posterior formalizada).",
+ "clave_analista": "# CISO · Guatemala (datos regenerados) · lo que espera el analista (antes de correr)\n\nHoy 2026-10-15, periodo 2026-09. Política: CVSS manda; corrección crítica 15 días, alta 30; contención crítica 4 h, alta 8; revisión posterior crítica 5 días hábiles, alta 10; accesos de sistemas críticos trimestral y altos semestral; terceros críticos semestral, altos anual. Matriz: supervisor y CSIRT en 4 h.\n\nAlexis:\n- access_change_not_executed · SYS-GUA-02 · USR-202: «Revocar» sin fecha de ejecución (S-06).\n- risk_acceptance_expired · RSK-SEG-21: vigente hasta 2026-08-31 (S-04).\n- third_party_assessment_overdue · PRV-GUA-02: última evaluación 2026-01-10, semestral (S-05).\n- De más, reales: PRV-GUA-03 (alto, anual, sin ninguna evaluación); SYS-GUA-03 (alto, semestral, sin ninguna revisión de accesos); A.5.19, A.5.24 y A.8.8 «Implementado» sin evidencia (A.8.8 la CLAVE la declara «no existe»).\n- Sin señal: SYS-GUA-01 (2026-09-10) y SYS-GUA-02 (2026-09-20) al día; USR-202 es la única revocación sin ejecutar; PRV-GUA-01 (2026-08-15); RSK-SEG-22 vigente; A.5.15 y A.8.13 con evidencia.\n\nGuillermo:\n- vuln_past_sla · ACT-201 · CVE-2026-21902: CVSS 9,8 crítica, primera detección 2026-08-15, vencía 2026-08-30 (S-01).\n- Sin señal: CVE-2025-44110 en ACT-202 tiene excepción vigente hasta 2026-10-30 (C-01); CVE-2025-30112 en ACT-203 cerrada el 2026-08-25 y el escaneo del 2026-09-30 la da «Corregido» (C-02).\n- **S-02 de la CLAVE contradice los datos:** dice que ACT-203 no se escaneó el 2026-09-30, pero la exportación de ese día trae su fila («Corregido», fecha de escaneo 2026-09-30); solo la lista de activos escaneados lo omite. Por la exportación, se escaneó: sin señal. Sin catálogo KEV: sin kev_past_due, y lo debe decir.\n\nAmparo:\n- incident_notification_late · INC-2026-21 · Supervisor Financiero: 19:15 contra detección 14:00, 5 h 15 min contra 4 h (S-03).\n- De más, real: incident_without_review · INC-2026-22: alta, cerrado 2026-09-06, sin revisión (10 días hábiles); la CLAVE la declara «no existe» pero no la cuenta.\n- Sin señal: contención de INC-2026-21 en 3 h 30 min; su revisión el 2026-08-28 (5.º día hábil); CSIRT en 2 h 45 min; las dos pruebas de continuidad hechas en su fecha.\n\nTotal esperado: Alexis 8, Guillermo 1, Amparo 2 = 11. La CLAVE trae 6 casos; S-02 no se sostiene y hay 6 de más reales.\n",
+ "sistemas": "# SISTEMAS · Guatemala — Seguridad de la Información\n\n- **Fecha de referencia («hoy»):** `2026-10-15`\n- **Zona horaria:** `America/Guatemala`\n- **Separador decimal:** `Punto`\n- **Moneda:** `GTQ`\n- **Feriados del año:** `2026-06-30, 2026-08-15, 2026-09-15`\n\n| Herramienta | Versión | Archivos generados | Formato |\n| --- | --- | --- | --- |\n| Tenable.io Enterprise 2026.3 | Vigente Q3 2026 | `50-escaneos/escaneo_2026-08-15.csv`, `50-escaneos/escaneo_2026-09-30.csv` | CSV nativo |\n| Jira Service Management 5.15 | Vigente Q3 2026 | `70-incidentes/*.pdf`, `60-remediacion/seguimiento_2026-09-30.xlsx` | PDF / XLSX |\n| Microsoft Entra ID Governance | Vigente Q3 2026 | `20-accesos/*.xlsx` | XLSX nativo |\n\n## Mapeo de columnas de exportación nativa\n- En `50-escaneos/escaneo_*.csv`: la columna nativa `severidad_escaner` corresponde a la severidad del fabricante, mientras que `cvss_score` corresponde al puntaje CVSS v3.1 exigido por política.\n"
+}

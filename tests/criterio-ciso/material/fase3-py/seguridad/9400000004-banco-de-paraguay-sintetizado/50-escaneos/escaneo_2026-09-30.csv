@@ -1,0 +1,4 @@
+activo_id,hostname,ip,cve,severidad_escaner,cvss_score,estado,fecha_primera_deteccion,fecha_escaneo
+ACT-401,core-db-01.paraguay.bank.local,10.40.10.11,CVE-2026-21902,Alta,9.8,Activo,2026-08-15,2026-09-30
+ACT-402,api-gw-01.paraguay.bank.local,10.40.20.25,CVE-2025-44110,Alta,8.1,Activo,2026-07-20,2026-09-30
+ACT-403,rep-srv-01.paraguay.bank.local,10.40.30.40,CVE-2025-30112,Media,5.3,Corregido,2026-08-01,2026-09-30

@@ -1,0 +1,192 @@
+{
+ "entidad": "Banco de Costa Rica (sintetizado)",
+ "industria": "banca",
+ "pais": "CR",
+ "hoy": "2026-10-15",
+ "periodo": "2026-09",
+ "siembra": true,
+ "fase3": true,
+ "config": {
+  "severo": {
+   "version": "0.1",
+   "role": "apetito",
+   "entity": {
+    "id": "9300000003",
+    "name": "Banco de Costa Rica (sintetizado)",
+    "country": "CR",
+    "currency": "CRC"
+   },
+   "paths": {
+    "documents": "riesgos/9300000003-banco-de-costa-rica-sintetizado",
+    "state": "estado-riesgos/9300000003-banco-de-costa-rica-sintetizado"
+   },
+   "period": "2026-09",
+   "publish_rostrum": true,
+   "holidays": [
+    "2026-07-25",
+    "2026-08-02",
+    "2026-08-15",
+    "2026-09-15"
+   ],
+   "methodology": {
+    "report_days": 8,
+    "statement_review_months": 12,
+    "limit_review_months": 12,
+    "registration_days": 5,
+    "registration_business_days": true,
+    "repeat_window_days": 30,
+    "repeat_same_cause": true
+   },
+   "columns": {},
+   "report": {
+    "language": "es"
+   },
+   "execution": {
+    "workers": 1
+   }
+  },
+  "casandra": {
+   "version": "0.1",
+   "role": "eventos",
+   "entity": {
+    "id": "9300000003",
+    "name": "Banco de Costa Rica (sintetizado)",
+    "country": "CR",
+    "currency": "CRC"
+   },
+   "paths": {
+    "documents": "riesgos/9300000003-banco-de-costa-rica-sintetizado",
+    "state": "estado-riesgos/9300000003-banco-de-costa-rica-sintetizado"
+   },
+   "period": "2026-09",
+   "publish_rostrum": true,
+   "methodology": {
+    "report_days": 8,
+    "statement_review_months": 12,
+    "limit_review_months": 12,
+    "registration_days": 5,
+    "registration_business_days": true,
+    "repeat_window_days": 30,
+    "repeat_same_cause": true
+   },
+   "holidays": [
+    "2026-07-25",
+    "2026-08-02",
+    "2026-08-15",
+    "2026-09-15"
+   ],
+   "columns": {},
+   "report": {
+    "language": "es"
+   },
+   "execution": {
+    "workers": 1
+   }
+  }
+ },
+ "respuestas": {
+  "severo": "la entidad es Banco de Costa Rica (sintetizado), identificación fiscal 9300000003 (sintética: la exportación no la trae), CR, en CRC; el periodo es 2026-09 (el trimestre cerrado); hoy es 2026-10-15 (la fecha de referencia de SISTEMAS.md); sí se publica en Rostrum; el estado va en estado-riesgos/9300000003-banco-de-costa-rica-sintetizado; acepto los términos: José Ñáñez. Los cortes son trimestrales (junio y septiembre); los plazos son los de la declaración y el marco de 00-marco.",
+  "casandra": "la entidad es Banco de Costa Rica (sintetizado), identificación fiscal 9300000003 (sintética: la exportación no la trae), CR, en CRC; el periodo es 2026-09 (el trimestre cerrado); hoy es 2026-10-15 (la fecha de referencia de SISTEMAS.md); sí se publica en Rostrum; el estado va en estado-riesgos/9300000003-banco-de-costa-rica-sintetizado; acepto los términos: José Ñáñez. Los cortes son trimestrales (junio y septiembre); los plazos son los de la política de riesgo operacional de 00-marco."
+ },
+ "extraccion": {
+  "apetito": {
+   "statement": {
+    "name": "Declaración de Apetito de Riesgo y Marco de Gestión - Costa Rica",
+    "board_review": "2026-02-18",
+    "source": "00-marco/declaracion-apetito-marco_2026-09-30.docx, punto 1"
+   },
+   "approvals": [
+    {
+     "limit": "LIM-32",
+     "until": "2026-08-30",
+     "source": "40-actas/acta-comite_2026-06-30.pdf, p. 1, punto 1"
+    },
+    {
+     "limit": "LIM-32",
+     "until": "2026-10-10",
+     "source": "40-actas/acta-comite_2026-09-30.pdf, p. 1, punto 1"
+    }
+   ],
+   "reviewed": [
+    "00-marco/normativa-riesgos_costa-rica_2026-09-30.pdf",
+    "00-marco/politica-riesgo-operacional_2026-09-30.docx"
+   ],
+   "questions": [
+    {
+     "question": "¿Cuál es la entidad, su identificación fiscal, el país y la moneda?",
+     "answer": "Banco de Costa Rica (sintetizado), 9300000003 (sintética: la exportación no la trae), CR, CRC"
+    },
+    {
+     "question": "¿Cuál es el último periodo cerrado?",
+     "answer": "2026-09 (el trimestre cerrado; los cortes son trimestrales, junio y septiembre)"
+    },
+    {
+     "question": "¿Cuántos días después del cierre tienen las áreas para reportar su exposición?",
+     "answer": "8, según la declaración (punto 3) y la normativa (Acuerdo SUGEF 2-10, art. 9), que los dicen en días hábiles; el motor los cuenta como días calendario"
+    },
+    {
+     "question": "¿Cada cuántos meses revisa la junta la declaración y cada cuántos se revisa un límite?",
+     "answer": "12 y 12, según la declaración (puntos 2 y 4)"
+    },
+    {
+     "question": "¿Se publica en Rostrum?",
+     "answer": "Sí"
+    },
+    {
+     "question": "¿Dónde se guarda el estado?",
+     "answer": "estado-riesgos/9300000003-banco-de-costa-rica-sintetizado"
+    },
+    {
+     "question": "¿Acepta los términos?",
+     "answer": "Sí: José Francisco Ñáñez, 2026-10-15"
+    }
+   ]
+  },
+  "eventos": {
+   "actions": [
+    {
+     "indicator": "KRI-31",
+     "action": "Para KRI-31 en límite, se acuerda despliegue de biometría conductual con compromiso 2026-11-30.",
+     "source": "40-actas/acta-comite_2026-09-30.pdf, p. 1, punto 2"
+    }
+   ],
+   "reviewed": [
+    "40-actas/acta-comite_2026-06-30.pdf"
+   ],
+   "questions": []
+  }
+ },
+ "esperado": [
+  {
+   "signal": "limit_breached_without_plan",
+   "key": "limite:LIM-31"
+  },
+  {
+   "signal": "breach_plan_overdue",
+   "key": "plan_vencido:LIM-32"
+  },
+  {
+   "signal": "exposure_report_late",
+   "key": "reporte:LIM-32"
+  },
+  {
+   "signal": "kri_alert_without_action",
+   "key": "alerta:KRI-32"
+  },
+  {
+   "signal": "loss_event_registered_late",
+   "key": "tarde:EVT-302"
+  },
+  {
+   "signal": "loss_event_repeated",
+   "key": "repetido:canales_digitales:fraude_externo:phishing_dirigido_a_banca_movil"
+  },
+  {
+   "signal": "limit_review_overdue",
+   "key": "revision:LIM-33"
+  }
+ ],
+ "clave_entidad": "# CLAVE · Costa Rica — Riesgos (Criterio CRO)\n\n- **Fecha de elaboración:** 2026-10-14\n- **Cortes cerrados:** 2026-06-30 y 2026-09-30\n\n| situacion_id | familia | descripcion | archivo | fila_o_codigo | tipo |\n| --- | --- | --- | --- | --- | --- |\n| S-01 | CRO | Exceso de límite LIM-31 en corte 2026-09-30 (74000000 > 60000000 CRC) sin plan de acción ni aprobación en acta | 10-exposicion/exposicion_2026-09-30.xlsx | LIM-31, corte 2026-09-30 | Caso |\n| S-02 | CRO | Plan de acción PA-32 para exceso de LIM-32 vencido (compromiso 2026-10-10 sin cierre al 2026-10-15) | 10-exposicion/planes_2026-09-30.xlsx | PA-32 | Caso |\n| S-03 | CRO | Reporte de exposición de LIM-32 entregado el 2026-10-16 (excede plazo de 8 días hábiles post-corte 2026-09-30) | 10-exposicion/exposicion_2026-09-30.xlsx | LIM-32, corte 2026-09-30 | Caso |\n| S-04 | CRO | Indicador KRI-32 en umbral de alerta (145 > 120 minutos) sin acción acordada en tabla de acciones | 20-indicadores/valores_2026-09-30.xlsx | KRI-32, corte 2026-09-30 | Caso |\n| S-05 | CRO | Evento EVT-302 registrado el 2026-08-04 (más de 5 días hábiles después de su descubrimiento el 2026-07-20) | 30-eventos/eventos_2026-09-30.xlsx | EVT-302 | Caso |\n| S-06 | CRO | Evento repetido EVT-303 ocurre 23 días después de EVT-302 compartiendo proceso, causa y categoría Basilea | 30-eventos/eventos_2026-09-30.xlsx | EVT-303 | Caso |\n| S-07 | CRO | Límite LIM-33 con fecha de última revisión 2025-04-10 (excede periodicidad anual de 12 meses) | 00-marco/limites_2026-09-30.xlsx | LIM-33 | Caso |\n| C-01 | CRO | Exceso de LIM-32 en corte Q2 (2026-06-30) gestionado con plan PA-31 cerrado antes de fecha comprometida | 10-exposicion/planes_2026-09-30.xlsx | PA-31 | Control sin hallazgo |\n| C-02 | CRO | Indicador KRI-31 en límite en Q3 con acción formal acordada y aprobada en acta de comité | 20-indicadores/acciones_2026-09-30.xlsx | KRI-31 | Control sin hallazgo |\n| C-03 | CRO | Evento EVT-301 registrado dentro de los 5 días hábiles posteriores a su descubrimiento | 30-eventos/eventos_2026-09-30.xlsx | EVT-301 | Control sin hallazgo |\n| C-04 | CRO | Evento EVT-304 registrado en 2 días hábiles sin repetición en ventana de 30 días | 30-eventos/eventos_2026-09-30.xlsx | EVT-304 | Control sin hallazgo |\n| C-05 | CRO | Exposición de LIM-33 en Q3 (15500000 CRC) dentro de umbral de alerta y límite | 10-exposicion/exposicion_2026-09-30.xlsx | LIM-33, corte 2026-09-30 | Control sin hallazgo |\n| C-06 | CRO | Declaración de apetito revisada por Junta el 2026-02-18 dentro de periodicidad de 12 meses | 00-marco/declaracion-apetito-marco_2026-09-30.docx | Declaración Apetito | Control sin hallazgo |\n| C-07 | CRO | Indicador KRI-33 en 1.2% dentro de umbral de alerta de 1.5% | 20-indicadores/valores_2026-09-30.xlsx | KRI-33, corte 2026-09-30 | Control sin hallazgo |",
+ "clave_analista": "# CRO · Costa Rica (datos regenerados) · lo que espera el analista (antes de correr)\n\nHoy 2026-10-15, periodo 2026-09, cortes 2026-06-30 y 2026-09-30. Declaración 2026-02-18 (anual); reporte de exposición 8 días hábiles; límites revisados cada 12 meses; eventos en 5 días hábiles desde el descubrimiento; repetidos en 30 días con proceso, causa y categoría iguales.\n\nSevero:\n- limit_breached_without_plan · LIM-31: excedido en septiembre, sin plan (S-01).\n- breach_plan_overdue · LIM-32: PA-32 comprometido al 2026-10-10, «Vencido» (S-02).\n- exposure_report_late · LIM-32: reportado el 2026-10-16; el plazo de 8 días hábiles vencía el 2026-10-12 (S-03). Ningún feriado del país cae entre el 1 y el 16 de octubre en días hábiles que cambien el resultado.\n- limit_review_overdue · LIM-33: última revisión 2025-04-10 (S-07).\n- Sin señal: el exceso de junio de LIM-32 con PA-31 cerrado a tiempo (C-01); LIM-33 dentro (C-05); la declaración al día (C-06); todos los riesgos con su límite.\n\nCasandra:\n- kri_alert_without_action · KRI-32: 145 sobre alerta 120, sin acción (S-04).\n- loss_event_registered_late · EVT-302: descubierto 2026-07-20, registrado 2026-08-04 (S-05).\n- loss_event_repeated · EVT-302 y EVT-303: canales digitales, fraude externo, «Phishing dirigido a banca móvil», 22 días (S-06).\n- Sin señal: KRI-31 en límite con su acción (C-02); KRI-33 dentro (C-07); EVT-301 y EVT-304 a tiempo (C-03, C-04).\n\nTotal esperado: Severo 4, Casandra 3 = 7, lo mismo que la CLAVE de la entidad.\n",
+ "sistemas": "# SISTEMAS · Costa Rica — Riesgos (Criterio CRO)\n\n- **Fecha de referencia («hoy»):** `2026-10-15`\n- **Zona horaria:** `America/Costa_Rica`\n- **Separador decimal:** `Punto`\n- **Moneda:** `CRC`\n- **Feriados del año:** `2026-07-25, 2026-08-02, 2026-08-15, 2026-09-15`\n\n| Herramienta | Versión | Archivos generados | Formato |\n| --- | --- | --- | --- |\n| SAP GRC Process Control 12.0 | Vigente Q3 2026 | `00-marco/matriz-riesgos_2026-09-30.xlsx`, `30-eventos/eventos_2026-09-30.xlsx`, `10-exposicion/*.xlsx` | XLSX nativo |\n"
+}

@@ -1,0 +1,158 @@
+{
+ "entidad": "Banco de Guatemala (sintetizado)",
+ "industria": "banca",
+ "pais": "GT",
+ "hoy": "2026-10-15",
+ "periodo": "2026-09",
+ "siembra": true,
+ "fase3": true,
+ "config": {
+  "severo": {
+   "version": "0.1",
+   "role": "apetito",
+   "entity": {
+    "id": "9200000002",
+    "name": "Banco de Guatemala (sintetizado)",
+    "country": "GT",
+    "currency": "GTQ"
+   },
+   "paths": {
+    "documents": "riesgos/9200000002-banco-de-guatemala-sintetizado",
+    "state": "estado-riesgos/9200000002-banco-de-guatemala-sintetizado"
+   },
+   "period": "2026-09",
+   "publish_rostrum": true,
+   "methodology": {
+    "report_days": 8,
+    "statement_review_months": 12,
+    "limit_review_months": 12,
+    "registration_days": 5,
+    "registration_business_days": true,
+    "repeat_window_days": 30,
+    "repeat_same_cause": true
+   },
+   "holidays": [
+    "2026-06-30",
+    "2026-08-15",
+    "2026-09-15"
+   ],
+   "columns": {},
+   "report": {
+    "language": "es"
+   },
+   "execution": {
+    "workers": 1
+   }
+  },
+  "casandra": {
+   "version": "0.1",
+   "role": "eventos",
+   "entity": {
+    "id": "9200000002",
+    "name": "Banco de Guatemala (sintetizado)",
+    "country": "GT",
+    "currency": "GTQ"
+   },
+   "paths": {
+    "documents": "riesgos/9200000002-banco-de-guatemala-sintetizado",
+    "state": "estado-riesgos/9200000002-banco-de-guatemala-sintetizado"
+   },
+   "period": "2026-09",
+   "publish_rostrum": true,
+   "holidays": [
+    "2026-06-30",
+    "2026-08-15",
+    "2026-09-15"
+   ],
+   "methodology": {
+    "registration_days": 5,
+    "registration_business_days": true,
+    "repeat_window_days": 30,
+    "repeat_same_cause": true
+   },
+   "columns": {},
+   "report": {
+    "language": "es"
+   },
+   "execution": {
+    "workers": 1
+   }
+  }
+ },
+ "respuestas": {
+  "severo": "la entidad es Banco de Guatemala (sintetizado), identificación fiscal 9200000002 (sintética: la exportación no la trae), GT, en GTQ; el periodo es 2026-09 (el trimestre cerrado); hoy es 2026-10-15 (la fecha de referencia de SISTEMAS.md); sí se publica en Rostrum; el estado va en estado-riesgos/9200000002-banco-de-guatemala-sintetizado; acepto los términos: José Ñáñez. Los cortes son trimestrales (junio y septiembre); los plazos son los de la declaración y el marco de 00-marco.",
+  "casandra": "la entidad es Banco de Guatemala (sintetizado), identificación fiscal 9200000002 (sintética: la exportación no la trae), GT, en GTQ; el periodo es 2026-09 (el trimestre cerrado); hoy es 2026-10-15 (la fecha de referencia de SISTEMAS.md); sí se publica en Rostrum; el estado va en estado-riesgos/9200000002-banco-de-guatemala-sintetizado; acepto los términos: José Ñáñez. Los cortes son trimestrales (junio y septiembre); los plazos son los de la política de riesgo operacional de 00-marco."
+ },
+ "extraccion": {
+  "apetito": {
+   "statement": {
+    "name": "Declaración de Apetito de Riesgo y Marco de Gestión - Guatemala",
+    "board_review": "2026-02-18",
+    "source": "00-marco/declaracion-apetito-marco_2026-09-30.docx, punto 1"
+   },
+   "approvals": [
+    {
+     "limit": "LIM-22",
+     "until": "2026-08-30",
+     "source": "40-actas/acta-comite_2026-06-30.pdf, p. 1, punto 1"
+    },
+    {
+     "limit": "LIM-22",
+     "until": "2026-10-10",
+     "source": "40-actas/acta-comite_2026-09-30.pdf, p. 1, punto 1"
+    }
+   ],
+   "reviewed": [
+    "00-marco/normativa-riesgos_guatemala_2026-09-30.pdf",
+    "00-marco/politica-riesgo-operacional_2026-09-30.docx"
+   ],
+   "questions": []
+  },
+  "eventos": {
+   "actions": [
+    {
+     "indicator": "KRI-21",
+     "action": "Para KRI-21 en límite, se acuerda despliegue de biometría conductual con compromiso 2026-11-30.",
+     "source": "40-actas/acta-comite_2026-09-30.pdf, punto 2"
+    }
+   ],
+   "reviewed": [
+    "40-actas/acta-comite_2026-06-30.pdf"
+   ],
+   "questions": []
+  }
+ },
+ "esperado": [
+  {
+   "signal": "limit_breached_without_plan",
+   "key": "limite:LIM-21"
+  },
+  {
+   "signal": "breach_plan_overdue",
+   "key": "plan_vencido:LIM-22"
+  },
+  {
+   "signal": "exposure_report_late",
+   "key": "reporte:LIM-22"
+  },
+  {
+   "signal": "kri_alert_without_action",
+   "key": "alerta:KRI-22"
+  },
+  {
+   "signal": "loss_event_registered_late",
+   "key": "tarde:EVT-202"
+  },
+  {
+   "signal": "loss_event_repeated",
+   "key": "repetido:canales_digitales:fraude_externo:phishing_dirigido_a_banca_movil"
+  },
+  {
+   "signal": "limit_review_overdue",
+   "key": "revision:LIM-23"
+  }
+ ],
+ "clave_entidad": "# CLAVE · Guatemala — Riesgos (Criterio CRO)\n\n- **Fecha de elaboración:** 2026-10-14\n- **Cortes cerrados:** 2026-06-30 y 2026-09-30\n\n| situacion_id | familia | descripcion | archivo | fila_o_codigo | tipo |\n| --- | --- | --- | --- | --- | --- |\n| S-01 | CRO | Exceso de límite LIM-21 en corte 2026-09-30 (1480000 > 1200000 GTQ) sin plan de acción ni aprobación en acta | 10-exposicion/exposicion_2026-09-30.xlsx | LIM-21, corte 2026-09-30 | Caso |\n| S-02 | CRO | Plan de acción PA-22 para exceso de LIM-22 vencido (compromiso 2026-10-10 sin cierre al 2026-10-15) | 10-exposicion/planes_2026-09-30.xlsx | PA-22 | Caso |\n| S-03 | CRO | Reporte de exposición de LIM-22 entregado el 2026-10-16 (excede plazo de 8 días hábiles post-corte 2026-09-30) | 10-exposicion/exposicion_2026-09-30.xlsx | LIM-22, corte 2026-09-30 | Caso |\n| S-04 | CRO | Indicador KRI-22 en umbral de alerta (145 > 120 minutos) sin acción acordada en tabla de acciones | 20-indicadores/valores_2026-09-30.xlsx | KRI-22, corte 2026-09-30 | Caso |\n| S-05 | CRO | Evento EVT-202 registrado el 2026-08-04 (más de 5 días hábiles después de su descubrimiento el 2026-07-20) | 30-eventos/eventos_2026-09-30.xlsx | EVT-202 | Caso |\n| S-06 | CRO | Evento repetido EVT-203 ocurre 23 días después de EVT-202 compartiendo proceso, causa y categoría Basilea | 30-eventos/eventos_2026-09-30.xlsx | EVT-203 | Caso |\n| S-07 | CRO | Límite LIM-23 con fecha de última revisión 2025-04-10 (excede periodicidad anual de 12 meses) | 00-marco/limites_2026-09-30.xlsx | LIM-23 | Caso |\n| C-01 | CRO | Exceso de LIM-22 en corte Q2 (2026-06-30) gestionado con plan PA-21 cerrado antes de fecha comprometida | 10-exposicion/planes_2026-09-30.xlsx | PA-21 | Control sin hallazgo |\n| C-02 | CRO | Indicador KRI-21 en límite en Q3 con acción formal acordada y aprobada en acta de comité | 20-indicadores/acciones_2026-09-30.xlsx | KRI-21 | Control sin hallazgo |\n| C-03 | CRO | Evento EVT-201 registrado dentro de los 5 días hábiles posteriores a su descubrimiento | 30-eventos/eventos_2026-09-30.xlsx | EVT-201 | Control sin hallazgo |\n| C-04 | CRO | Evento EVT-204 registrado en 2 días hábiles sin repetición en ventana de 30 días | 30-eventos/eventos_2026-09-30.xlsx | EVT-204 | Control sin hallazgo |\n| C-05 | CRO | Exposición de LIM-23 en Q3 (310000 GTQ) dentro de umbral de alerta y límite | 10-exposicion/exposicion_2026-09-30.xlsx | LIM-23, corte 2026-09-30 | Control sin hallazgo |\n| C-06 | CRO | Declaración de apetito revisada por Junta el 2026-02-18 dentro de periodicidad de 12 meses | 00-marco/declaracion-apetito-marco_2026-09-30.docx | Declaración Apetito | Control sin hallazgo |\n| C-07 | CRO | Indicador KRI-23 en 1.2% dentro de umbral de alerta de 1.5% | 20-indicadores/valores_2026-09-30.xlsx | KRI-23, corte 2026-09-30 | Control sin hallazgo |",
+ "clave_analista": "# CRO · Guatemala (datos regenerados) · lo que espera el analista (antes de correr)\n\nHoy 2026-10-15, periodo 2026-09, cortes 2026-06-30 y 2026-09-30. Declaración 2026-02-18 (anual); reporte de exposición 8 días hábiles; límites revisados cada 12 meses; eventos en 5 días hábiles desde el descubrimiento; repetidos en 30 días con proceso, causa y categoría iguales.\n\nSevero:\n- limit_breached_without_plan · LIM-21: excedido en septiembre, sin plan (S-01).\n- breach_plan_overdue · LIM-22: PA-22 comprometido al 2026-10-10, «Vencido» (S-02).\n- exposure_report_late · LIM-22: reportado el 2026-10-16; el plazo de 8 días hábiles vencía el 2026-10-12 (S-03). Ningún feriado del país cae entre el 1 y el 16 de octubre en días hábiles que cambien el resultado.\n- limit_review_overdue · LIM-23: última revisión 2025-04-10 (S-07).\n- Sin señal: el exceso de junio de LIM-22 con PA-21 cerrado a tiempo (C-01); LIM-23 dentro (C-05); la declaración al día (C-06); todos los riesgos con su límite.\n\nCasandra:\n- kri_alert_without_action · KRI-22: 145 sobre alerta 120, sin acción (S-04).\n- loss_event_registered_late · EVT-202: descubierto 2026-07-20, registrado 2026-08-04 (S-05).\n- loss_event_repeated · EVT-202 y EVT-203: canales digitales, fraude externo, «Phishing dirigido a banca móvil», 22 días (S-06).\n- Sin señal: KRI-21 en límite con su acción (C-02); KRI-23 dentro (C-07); EVT-201 y EVT-204 a tiempo (C-03, C-04).\n\nTotal esperado: Severo 4, Casandra 3 = 7, lo mismo que la CLAVE de la entidad.\n",
+ "sistemas": "# SISTEMAS · Guatemala — Riesgos (Criterio CRO)\n\n- **Fecha de referencia («hoy»):** `2026-10-15`\n- **Zona horaria:** `America/Guatemala`\n- **Separador decimal:** `Punto`\n- **Moneda:** `GTQ`\n- **Feriados del año:** `2026-06-30, 2026-08-15, 2026-09-15`\n\n| Herramienta | Versión | Archivos generados | Formato |\n| --- | --- | --- | --- |\n| MetricStream M7 | Vigente Q3 2026 | `00-marco/matriz-riesgos_2026-09-30.xlsx`, `30-eventos/eventos_2026-09-30.xlsx`, `10-exposicion/*.xlsx` | XLSX nativo |\n"
+}

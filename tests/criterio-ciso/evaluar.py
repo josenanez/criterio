@@ -72,10 +72,12 @@ def evaluar(carpeta: Path, agentes: list[str]) -> dict:
                 revisar.append(f"{ag}: un resultado guarda el contenido de algo excluido")
             # Con solo exportaciones de Defender la cobertura no se calcula, y el motor lo dice (F-09): es lo esperado.
             otros = [x for x in r["no_procesado"] if not x["motivo"].startswith("excluido")
-                     and not (clave["escaner"] == "defender-json" and x["motivo"].startswith("las exportaciones de Microsoft Defender"))]
+                     and not (clave["escaner"] == "defender-json" and x["motivo"].startswith("las exportaciones de Microsoft Defender"))
+                     and not (clave.get("fase3") and x["motivo"].startswith("no está el catálogo KEV"))]
             if otros:
                 revisar.append(f"{ag}: no procesó {otros}")
-            if ag == "guillermo":
+            # Un paquete de la fase 3 (lo trajo la organización) no tiene las tres exportaciones ni el KEV del material sintético.
+            if ag == "guillermo" and not clave.get("fase3"):
                 esc = r["partes"]["vuln-scan"]["escaneos"]
                 if len(esc) != 3:
                     revisar.append(f"guillermo: procesó {len(esc)} exportaciones del escáner y son 3")
