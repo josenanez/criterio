@@ -9529,6 +9529,186 @@
       "aceptacion": "una aceptación mientras los términos no cambien, con comprobante en Markdown y PDF, huella SHA-256 de los términos y del comprobante, y bitácora encadenada",
       "anterior": "1c7f5e9cf1cd373679ca0f973e14576aec66aa5299144f49d8e221408e426a89",
       "sha256": "79dcc11bbf7af4d61b30cfd168508f1327bec5627ff2b4d752804863772c6907"
+    },
+    {
+      "version": "5.4.0",
+      "fecha": "2026-12-03",
+      "commit": null,
+      "base": "b82869e8",
+      "etiqueta": "v5.4.0",
+      "familias": {
+        "cae": "1.6.0",
+        "cco": "1.7.0",
+        "cdo": "1.5.0",
+        "cfo": "1.9.0",
+        "chro": "1.5.0",
+        "ciso": "2.0.0",
+        "clo": "2.0.0",
+        "cmo": "1.6.0",
+        "cro": "1.7.0",
+        "cto": "0.8.0",
+        "ea": "1.7.0",
+        "pmo": "1.4.2",
+        "rostrum": "1.7.0"
+      },
+      "liberadas": [
+        "ciso",
+        "cro"
+      ],
+      "versiones": {
+        "criterio-audit-plan": "1.6.0",
+        "criterio-audit-work": "1.6.0",
+        "criterio-cae": "1.6.0",
+        "criterio-remediation": "1.6.0",
+        "criterio-cco": "1.7.0",
+        "criterio-revenue": "1.7.0",
+        "criterio-sales": "1.7.0",
+        "criterio-cdo": "1.5.0",
+        "criterio-data-governance": "1.5.0",
+        "criterio-data-quality": "1.5.0",
+        "criterio-budget": "1.9.0",
+        "criterio-cfo": "1.9.0",
+        "criterio-finance": "1.9.0",
+        "criterio-treasury": "1.9.0",
+        "criterio-chro": "1.5.0",
+        "criterio-roles": "1.5.0",
+        "criterio-talent": "1.5.0",
+        "criterio-ciso": "2.0.0",
+        "criterio-resilience": "2.0.0",
+        "criterio-security": "2.0.0",
+        "criterio-vulnerability": "2.0.0",
+        "criterio-clo": "2.0.0",
+        "criterio-compliance": "2.0.0",
+        "criterio-legal": "2.0.0",
+        "criterio-campaigns": "1.6.0",
+        "criterio-claims": "1.6.0",
+        "criterio-cmo": "1.6.0",
+        "criterio-cro": "1.7.0",
+        "criterio-risk-appetite": "1.7.0",
+        "criterio-risk-events": "1.7.0",
+        "criterio-assets": "0.8.0",
+        "criterio-changes": "0.8.0",
+        "criterio-cto": "0.8.0",
+        "criterio-assistant": "1.7.0",
+        "criterio-ea": "1.7.0",
+        "criterio-pmo": "1.4.2",
+        "criterio-portfolio": "1.4.2",
+        "criterio-product": "1.4.2",
+        "criterio-project": "1.4.2",
+        "criterio-server": "1.7.0"
+      },
+      "calidad": {
+        "ciso": {
+          "etiqueta": "estable",
+          "ronda": 8,
+          "rondas": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "casos": {
+            "señales": 300,
+            "datos": 793
+          },
+          "version_medida": null,
+          "pisos": {
+            "Señales · cobertura": 98.7,
+            "Datos extraídos": 99.5
+          },
+          "motivo": [],
+          "umbral": 95,
+          "casos_minimos": 73
+        },
+        "cro": {
+          "etiqueta": "estable",
+          "ronda": 8,
+          "rondas": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "casos": {
+            "señales": 243,
+            "datos": 210
+          },
+          "version_medida": null,
+          "pisos": {
+            "Señales · cobertura": 98.4,
+            "Datos extraídos": 98.2
+          },
+          "motivo": [],
+          "umbral": 95,
+          "casos_minimos": 73
+        }
+      },
+      "terminos": {
+        "version": "1.6",
+        "fecha": "2026-11-16",
+        "sha256": {
+          "es": "9926ba27f936402177da9036b3eb64878c262183c0775b193061b22a8ded1561",
+          "en": "a4a1df234745cd8fe495e179cc081712ab709cd51684699df5baa5ba960f4fd6"
+        }
+      },
+      "plugins": {
+        "criterio-assets": "0dd0ecd67e1f9ab83f88e049a8698ee9e6b41a5d701f04f403c69c4d9730da42",
+        "criterio-assistant": "e4894234451e477526bd1a7a98a98bd00c5063b960f186066744388421bb7db6",
+        "criterio-audit-plan": "75ff4031f80aa4b077d5059a23a24975571740fd0b126acfe8eab2426d4fa3c0",
+        "criterio-audit-work": "86a84e823ba0b5be02e1eefde028e680c1be7d7150daf5b48123e9b8ad057d22",
+        "criterio-budget": "0be41f8a5e3a2bad93b0b6979b3799e35a2cd811caa104c6ab8ca2d23c8d9928",
+        "criterio-cae": "f6ba48fbf09ca919fc9f016e6f146e02c7ac220bac022b7e5ac6c40b42cd1a0c",
+        "criterio-campaigns": "7d341010a354502a29c133d1f8823a88becfffac0c0d944654e2856632949701",
+        "criterio-cco": "78b9d3ac008f039ba81f864c056c792032a14cd047b02989faf44627ed276912",
+        "criterio-cdo": "74ece1c05ed7af024567ffa1640fd8bcfb1adc98f56f7d2d689ce07173db3c7c",
+        "criterio-cfo": "b705f670cd8faec87ee4d78481e781f6807a7d9a6b795869c34c27d0a3c382f9",
+        "criterio-changes": "5a1919ff76a1c466418a3c35785c7dda2a642fe294f47b2ffb52006e400c4fd9",
+        "criterio-chro": "fbd1a3b70dd6e57d81a9f399da45396b502e62b7df4cd9eaa5489f453b803d68",
+        "criterio-ciso": "d5f1fc52fa42c2eda082ec14d82e9f75464eec67a73a94af2992fcf9c4ce4165",
+        "criterio-claims": "bd29772814923da306503319fbf4feaaa4670de1a84b1f628ad1f9a13afeaf5e",
+        "criterio-clo": "e7aa47dd5070042939df9b9c7a771a6fcfb937ec76772a583b3946bedf20e28b",
+        "criterio-cmo": "293ae3ac20aa14ae401f6cf7417a8df28a299d657577528dc39b9a9e25db3f5b",
+        "criterio-compliance": "717341d86c75c2a6eaf9a06e35c76f2f5618f82bb085d9f3a13d9adf94f5d4ee",
+        "criterio-cro": "4d2cbe26e135ce4d5cc89c969d8de715e3e30bd21e92ea743e1fa88c0a87a917",
+        "criterio-cto": "fdab5b72621cdf1e1f59108e017a1eac0cd2cb235743b480e7fe1cba15cff003",
+        "criterio-data-governance": "d1fa5e86af22a88d6a749f561a0a83672afa2578bd2272d77900ff05ff3f8025",
+        "criterio-data-quality": "a1f1af9eaea8bf4920dea3166262b33c16b0fe90ee6b9d76000579a99b219b7d",
+        "criterio-finance": "4a2c9c61ebedb106f44a06e6a62221d359653fb70e5f757644a17f75a82d447f",
+        "criterio-legal": "b274d82d0cb01826668b05ef29e718eeca945f77ca4321138cfd63a69978a44e",
+        "criterio-pmo": "ee7b5ff1468c4fc3057e612856e67bb5fda44c64762ad299f61ca91a9cd37fe3",
+        "criterio-portfolio": "57b69cebd984acfc9feb297f3c5badd0b5216c449a441c6d246c8f8911044e9e",
+        "criterio-product": "c5710d9ccb728d23faa5af383e721d9c3795f8c401138934b4208d248b094e20",
+        "criterio-project": "32aee053b32eecf85d0141667e42d6bef1e0f339b322be09311dc37c41ebbb9e",
+        "criterio-remediation": "cc490cd560a77593d4d8b5e702defb707e8256808c396eb3e38ed598e6bcacb5",
+        "criterio-resilience": "0ac1d5f8cf10aeb67f6326fffe33ec96490cb7f70652779b3fbc73a57e9155d5",
+        "criterio-revenue": "b8bbc37fbff7c8b18cccc4ede4f11237e3d923ed0e90d394c7f0905dc923d15f",
+        "criterio-risk-appetite": "090490a1ccd2d43ac71adf66ec28d7c2c289a03b5df2c3f1a9da962445b2799b",
+        "criterio-risk-events": "28fbb63e286ca948ffb8f0b9ad778862bd0c4531ad50335e94a762a9b5969c33",
+        "criterio-roles": "e7b540b0d5c445ac6b4109748d46308950b043e9dae857abb5ab936a64f062e0",
+        "criterio-sales": "ea2ef95cccacbacf487a7258826cb1a90ef26fafaf1f226601e961f4c34c96c8",
+        "criterio-security": "aeaf617588d9e3f15bcd6f0a402c99a0715856a3f8895dae3700085cfbdbc2e7",
+        "criterio-server": "98b5512a3e4031a0bcf0e6f682544fd68253a4ecb225ce15ccf0b40f9a1ff967",
+        "criterio-talent": "46849674fb27b1ebfc5f4e07ec884f1a6347a294445116f6bf60412f7dba4ff9",
+        "criterio-treasury": "86fcc92feb5e74efd81c5acb38e48ce128833e78995abe16edbde1f23ed19df1",
+        "criterio-vulnerability": "1b932a74ac5a5101028eca6bc54df06804366e60b75393835eda931399bcd0b5"
+      },
+      "destacados": [
+        "Criterio CISO and CRO read a bank's security and GRC tables as its tools export them: combined tables, deadlines in words, business days by severity, quarters and the currency in a header"
+      ],
+      "cambios": [
+        "CISO and CRO: the GRC and security exports of a bank, as its tools leave them",
+        "CISO and CRO roadmap: the Argentine lot of phase 3"
+      ],
+      "aceptacion": "una aceptación mientras los términos no cambien, con comprobante en Markdown y PDF, huella SHA-256 de los términos y del comprobante, y bitácora encadenada",
+      "anterior": "79dcc11bbf7af4d61b30cfd168508f1327bec5627ff2b4d752804863772c6907",
+      "sha256": "95c3650162473b0fc7f76e821a81d5bda29c9fadda8f9c23681e0e0c44d19655"
     }
   ]
 }

@@ -18,7 +18,7 @@ Todas las familias en un solo documento. Se genera con `scripts/hoja.py` desde l
 | Criterio CLO · Contratos y cumplimiento | Fidel, Constanza | 2.0.0 | Estable | — |
 | Criterio EA · Dirección | Ofelia | 1.7.0 | Estable | Incremento 9 · Las juntas en Claude Meetings |
 | Criterio CCO · El área comercial | Augusto, Valeria | 1.7.0 | Estable | — |
-| Criterio CISO · La seguridad de la información | Alexis, Guillermo, Amparo | 1.9.0 | Estable | — |
+| Criterio CISO · La seguridad de la información | Alexis, Guillermo, Amparo | 2.0.0 | Estable | — |
 | Rostrum · el portal de todas las familias | — | 1.7.0 | — | — |
 
 ## Cada familia, incremento por incremento
@@ -120,6 +120,7 @@ Todas las familias en un solo documento. Se genera con `scripts/hoja.py` desde l
 | 1.7.0 | Liberada | **Panamá**<br>· Una entidad de la banca en Panamá, con todas las señales sembradas, corrida por Alexis, Guillermo y Amparo | La ronda 6 en Panamá: 25 de 25 señales y 8 de 8 datos |
 | 1.8.0 | Liberada | **Qualys VMDR y Rapid7 InsightVM**<br>· Las detecciones de Qualys VMDR y de Rapid7 InsightVM con su estado, su severidad y su CVSS, el inventario de activos de Qualys y el registro de excepciones, desde exportaciones reales<br>· El inventario se cruza con los escaneos también por la IP; un registro de excepciones con columnas que no se reconocen se dice, no se descarta<br>· El catálogo KEV oficial de CISA | Guillermo sobre dos escaneos de cada escáner: 29 vulnerabilidades fuera de plazo, 26 del catálogo KEV vencidas y 2 activos sin escaneo, con la excepción vigente respetada; exacto contra la clave del analista; la prueba de José con exportaciones reales sintetizadas (2026-12-01) |
 | 1.9.0 | Liberada | **Más industrias: petróleo y gas, y minería**<br>· Material de prueba de petróleo y gas en Colombia, petróleo y gas en Brasil y minería en Chile, con sus documentos, sus cifras y sus situaciones<br>· En Brasil, la ANP y la ANPD como destinatarios distintos de las notificaciones (CISO-16) | Alexis, Amparo y Guillermo en las 3 entidades: todas las señales esperadas en cada una (25, 26, 25), ninguna de más |
+| 2.0.0 | Liberada | **Las tablas de un banco tal como las exporta**<br>· Sistemas y terceros en una sola tabla, con su tipo y la frecuencia en palabras; la criticidad de un tercero por niveles: el crítico y el alto se evalúan cada periodo<br>· El seguimiento de la remediación y las excepciones en una sola tabla, con el activo por su código y el escaneo por su IP<br>· La matriz de notificaciones y el calendario de continuidad en una sola tabla, con el plazo en palabras y cada prueba por su fecha programada; una constancia sin hora dice que el plazo no se puede comprobar<br>· La revisión posterior de un incidente por severidad y en días hábiles | Alexis, Guillermo y Amparo sobre las exportaciones sintetizadas de un banco de Argentina (Qualys y ServiceNow): 25 de 25 señales, ninguna de más, contra la clave del analista escrita antes de correr; la prueba de José, fase 3 |
 
 ## Las familias que vienen
 
