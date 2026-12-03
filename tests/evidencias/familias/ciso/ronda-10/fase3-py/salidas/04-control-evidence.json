@@ -1,0 +1,27 @@
+{
+  "n": 4,
+  "agente": "alexis",
+  "comando": "control-evidence",
+  "argumento": "",
+  "inicio": "2026-12-03T20:40:16",
+  "estado": "success",
+  "error": false,
+  "segundos": 29,
+  "turnos": 10,
+  "tokens": 526041,
+  "tokens_salida": 3347,
+  "costo_usd": 0.1761287,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-seguridad/9400000004-banco-de-paraguay-sintetizado/corridas/2026-10-15-control-evidence-1.md",
+      "estado-seguridad/9400000004-banco-de-paraguay-sintetizado/corridas/salida-control-evidence.md",
+      "estado-seguridad/9400000004-banco-de-paraguay-sintetizado/seguridad/2026-10/reporte-control-evidence.md"
+    ],
+    "modificados": [
+      "estado-seguridad/9400000004-banco-de-paraguay-sintetizado/corridas.json"
+    ],
+    "borrados": []
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "n": 20,
+  "agente": "amparo",
+  "comando": "resilience-wake",
+  "argumento": "",
+  "inicio": "2026-12-03T20:51:47",
+  "estado": "success",
+  "error": false,
+  "segundos": 63,
+  "turnos": 23,
+  "tokens": 992302,
+  "tokens_salida": 6432,
+  "costo_usd": 0.6163292000000001,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-seguridad/9400000004-banco-de-paraguay-sintetizado/corridas/2026-10-15-resilience-scan-2.md",
+      "estado-seguridad/9400000004-banco-de-paraguay-sintetizado/corridas/2026-10-15-resilience-wake-1.md",
+      "estado-seguridad/9400000004-banco-de-paraguay-sintetizado/corridas/salida-resilience-wake.md",
+      "estado-seguridad/9400000004-banco-de-paraguay-sintetizado/resiliencia/2026-10/ficha.json",
+      "estado-seguridad/9400000004-banco-de-paraguay-sintetizado/resiliencia/2026-10/reporte-resilience-scan.md"
+    ],
+    "modificados": [
+      "estado-seguridad/9400000004-banco-de-paraguay-sintetizado/corridas.json",
+      "estado-seguridad/9400000004-banco-de-paraguay-sintetizado/corridas/salida-resilience-scan.md",
+      "estado-seguridad/9400000004-banco-de-paraguay-sintetizado/resiliencia/2026-10/resultados.json"
+    ],
+    "borrados": []
+  }
+}

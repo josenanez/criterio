@@ -1,0 +1,30 @@
+{
+  "n": 19,
+  "agente": "amparo",
+  "comando": "continuity-tests",
+  "argumento": "",
+  "inicio": "2026-12-03T20:27:27",
+  "estado": "success",
+  "error": false,
+  "segundos": 23,
+  "turnos": 7,
+  "tokens": 354088,
+  "tokens_salida": 2788,
+  "costo_usd": 0.13248,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/corridas/resiliencia/2026-12-03-continuity-tests-1.html",
+      ".criterio/corridas/resiliencia/2026-12-03-continuity-tests-1.md",
+      ".criterio/en-curso/<sesion>.json",
+      "estado-seguridad/9300000003-banco-de-costa-rica-sintetizado/corridas/2026-10-15-continuity-tests-1.md",
+      "estado-seguridad/9300000003-banco-de-costa-rica-sintetizado/corridas/salida-continuity-tests.md",
+      "estado-seguridad/9300000003-banco-de-costa-rica-sintetizado/resiliencia/2026-10/reporte-continuity-tests.md"
+    ],
+    "modificados": [
+      ".criterio/corridas/resiliencia/corridas.json",
+      "estado-seguridad/9300000003-banco-de-costa-rica-sintetizado/corridas.json"
+    ],
+    "borrados": []
+  }
+}

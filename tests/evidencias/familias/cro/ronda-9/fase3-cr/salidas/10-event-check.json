@@ -1,0 +1,29 @@
+{
+  "n": 10,
+  "agente": "casandra",
+  "comando": "event-check",
+  "argumento": "",
+  "inicio": "2026-12-03T20:36:01",
+  "estado": "success",
+  "error": false,
+  "segundos": 22,
+  "turnos": 9,
+  "tokens": 454854,
+  "tokens_salida": 2119,
+  "costo_usd": 0.1353015,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-riesgos/9300000003-banco-de-costa-rica-sintetizado/corridas/2026-10-15-event-check-1.md",
+      "estado-riesgos/9300000003-banco-de-costa-rica-sintetizado/corridas/salida-event-check.md",
+      "estado-riesgos/9300000003-banco-de-costa-rica-sintetizado/eventos/2026-10/reporte-event-check.md",
+      "estado-riesgos/9300000003-banco-de-costa-rica-sintetizado/eventos/2026-10/resultados.json"
+    ],
+    "modificados": [
+      ".criterio/rastro-errores.log",
+      "estado-riesgos/9300000003-banco-de-costa-rica-sintetizado/corridas.json"
+    ],
+    "borrados": []
+  }
+}

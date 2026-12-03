@@ -1,0 +1,31 @@
+{
+  "n": 20,
+  "agente": "amparo",
+  "comando": "resilience-wake",
+  "argumento": "",
+  "inicio": "2026-12-03T21:14:04",
+  "estado": "success",
+  "error": false,
+  "segundos": 56,
+  "turnos": 20,
+  "tokens": 818004,
+  "tokens_salida": 5947,
+  "costo_usd": 0.5096388,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/corridas/resiliencia/2026-12-03-resilience-wake-1.html",
+      ".criterio/corridas/resiliencia/2026-12-03-resilience-wake-1.md",
+      ".criterio/en-curso/<sesion>.json",
+      "estado-seguridad/9500000005-banco-de-honduras-sintetizado/corridas/2026-10-15-resilience-scan-2.md",
+      "estado-seguridad/9500000005-banco-de-honduras-sintetizado/corridas/2026-10-15-resilience-wake-1.md",
+      "estado-seguridad/9500000005-banco-de-honduras-sintetizado/corridas/salida-resilience-wake.md"
+    ],
+    "modificados": [
+      ".criterio/corridas/resiliencia/corridas.json",
+      "estado-seguridad/9500000005-banco-de-honduras-sintetizado/corridas.json",
+      "estado-seguridad/9500000005-banco-de-honduras-sintetizado/corridas/salida-resilience-scan.md"
+    ],
+    "borrados": []
+  }
+}

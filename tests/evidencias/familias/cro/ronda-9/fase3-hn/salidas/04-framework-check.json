@@ -1,0 +1,28 @@
+{
+  "n": 4,
+  "agente": "severo",
+  "comando": "framework-check",
+  "argumento": "",
+  "inicio": "2026-12-03T21:19:04",
+  "estado": "success",
+  "error": false,
+  "segundos": 21,
+  "turnos": 7,
+  "tokens": 353281,
+  "tokens_salida": 2500,
+  "costo_usd": 0.1282455,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-riesgos/9500000005-banco-de-honduras-sintetizado/apetito/2026-10/reporte-framework-check.md",
+      "estado-riesgos/9500000005-banco-de-honduras-sintetizado/apetito/2026-10/resultados.json",
+      "estado-riesgos/9500000005-banco-de-honduras-sintetizado/corridas/2026-10-15-framework-check-1.md",
+      "estado-riesgos/9500000005-banco-de-honduras-sintetizado/corridas/salida-framework-check.md"
+    ],
+    "modificados": [
+      "estado-riesgos/9500000005-banco-de-honduras-sintetizado/corridas.json"
+    ],
+    "borrados": []
+  }
+}

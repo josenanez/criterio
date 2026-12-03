@@ -1,0 +1,45 @@
+{
+  "n": 15,
+  "agente": "amparo",
+  "comando": "resilience-setup",
+  "argumento": "seguridad/9400000004-banco-de-paraguay-sintetizado",
+  "inicio": "2026-12-03T20:47:55",
+  "estado": "success",
+  "error": false,
+  "segundos": 114,
+  "turnos": 36,
+  "tokens": 1566869,
+  "tokens_salida": 13155,
+  "costo_usd": 1.008493,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/corridas/resiliencia/2026-12-03-resilience-setup-1.html",
+      ".criterio/corridas/resiliencia/2026-12-03-resilience-setup-1.md",
+      ".criterio/corridas/resiliencia/corridas.json",
+      ".criterio/en-curso/<sesion>.json",
+      ".criterio/resiliencia/9400000004/config.json",
+      ".criterio/terminos/aceptacion-criterio-resilience-2.1.0-2026-10-15.md",
+      ".criterio/terminos/aceptacion-criterio-resilience-2.1.0-2026-10-15.pdf",
+      ".criterio/terminos/aceptacion-criterio-resilience-2.1.0-2026-10-15.sha256",
+      "estado-seguridad/9400000004-banco-de-paraguay-sintetizado/cache/70-incidentes/INC-2026-41_degradacion-banca-movil_2026-08-22.pdf.md",
+      "estado-seguridad/9400000004-banco-de-paraguay-sintetizado/cache/70-incidentes/INC-2026-41_notificacion_csirt_2026-08-22.pdf.md",
+      "estado-seguridad/9400000004-banco-de-paraguay-sintetizado/cache/70-incidentes/INC-2026-41_notificacion_supervisor_2026-08-22.pdf.md",
+      "estado-seguridad/9400000004-banco-de-paraguay-sintetizado/cache/70-incidentes/INC-2026-42_phishing-bloqueado_2026-09-05.pdf.md",
+      "estado-seguridad/9400000004-banco-de-paraguay-sintetizado/cache/80-revisiones/INC-2026-41_revision_2026-08-28.pdf.md",
+      "estado-seguridad/9400000004-banco-de-paraguay-sintetizado/cache/90-continuidad/PRB-BKP-42_respaldo_2026-09-18.pdf.md",
+      "estado-seguridad/9400000004-banco-de-paraguay-sintetizado/cache/90-continuidad/PRB-DRP-41_drp_2026-08-25.pdf.md",
+      "estado-seguridad/9400000004-banco-de-paraguay-sintetizado/corridas/2026-10-15-resilience-setup-1.md",
+      "estado-seguridad/9400000004-banco-de-paraguay-sintetizado/corridas/salida-resilience-setup.md",
+      "estado-seguridad/9400000004-banco-de-paraguay-sintetizado/resiliencia/2026-09/ficha.json",
+      "estado-seguridad/9400000004-banco-de-paraguay-sintetizado/resiliencia/2026-09/reporte-incident-timeline.md",
+      "estado-seguridad/9400000004-banco-de-paraguay-sintetizado/resiliencia/2026-09/resultados.json"
+    ],
+    "modificados": [
+      ".criterio/terminos/aceptaciones.json",
+      "estado-seguridad/9400000004-banco-de-paraguay-sintetizado/cache/manifest.json",
+      "estado-seguridad/9400000004-banco-de-paraguay-sintetizado/corridas.json"
+    ],
+    "borrados": []
+  }
+}

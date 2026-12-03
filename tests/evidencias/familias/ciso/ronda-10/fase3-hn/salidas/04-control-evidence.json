@@ -1,0 +1,30 @@
+{
+  "n": 4,
+  "agente": "alexis",
+  "comando": "control-evidence",
+  "argumento": "",
+  "inicio": "2026-12-03T21:03:31",
+  "estado": "success",
+  "error": false,
+  "segundos": 25,
+  "turnos": 9,
+  "tokens": 462233,
+  "tokens_salida": 2968,
+  "costo_usd": 0.14900750000000001,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/corridas/seguridad/2026-12-03-control-evidence-1.html",
+      ".criterio/corridas/seguridad/2026-12-03-control-evidence-1.md",
+      ".criterio/en-curso/<sesion>.json",
+      "estado-seguridad/9500000005-banco-de-honduras-sintetizado/corridas/2026-10-15-control-evidence-1.md",
+      "estado-seguridad/9500000005-banco-de-honduras-sintetizado/corridas/salida-control-evidence.md",
+      "estado-seguridad/9500000005-banco-de-honduras-sintetizado/seguridad/2026-10/reporte-control-evidence.md"
+    ],
+    "modificados": [
+      ".criterio/corridas/seguridad/corridas.json",
+      "estado-seguridad/9500000005-banco-de-honduras-sintetizado/corridas.json"
+    ],
+    "borrados": []
+  }
+}

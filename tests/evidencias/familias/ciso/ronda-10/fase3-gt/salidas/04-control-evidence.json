@@ -1,0 +1,27 @@
+{
+  "n": 4,
+  "agente": "alexis",
+  "comando": "control-evidence",
+  "argumento": "",
+  "inicio": "2026-12-03T19:53:22",
+  "estado": "success",
+  "error": false,
+  "segundos": 25,
+  "turnos": 8,
+  "tokens": 361441,
+  "tokens_salida": 3222,
+  "costo_usd": 0.1642152,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-seguridad/9200000002-banco-de-guatemala-sintetizado/corridas/2026-10-15-control-evidence-1.md",
+      "estado-seguridad/9200000002-banco-de-guatemala-sintetizado/corridas/salida-control-evidence.md",
+      "estado-seguridad/9200000002-banco-de-guatemala-sintetizado/seguridad/2026-10/reporte-control-evidence.md"
+    ],
+    "modificados": [
+      "estado-seguridad/9200000002-banco-de-guatemala-sintetizado/corridas.json"
+    ],
+    "borrados": []
+  }
+}

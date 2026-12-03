@@ -1,0 +1,45 @@
+{
+  "n": 9,
+  "agente": "guillermo",
+  "comando": "vuln-setup",
+  "argumento": "seguridad/9500000005-banco-de-honduras-sintetizado",
+  "inicio": "2026-12-03T21:06:24",
+  "estado": "success",
+  "error": false,
+  "segundos": 90,
+  "turnos": 29,
+  "tokens": 1026935,
+  "tokens_salida": 10566,
+  "costo_usd": 0.757611,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/corridas/vulnerabilidades/2026-12-03-vuln-setup-1.html",
+      ".criterio/corridas/vulnerabilidades/2026-12-03-vuln-setup-1.md",
+      ".criterio/corridas/vulnerabilidades/corridas.json",
+      ".criterio/en-curso/<sesion>.json",
+      ".criterio/terminos/aceptacion-criterio-vulnerability-2.1.0-2026-10-15.md",
+      ".criterio/terminos/aceptacion-criterio-vulnerability-2.1.0-2026-10-15.pdf",
+      ".criterio/terminos/aceptacion-criterio-vulnerability-2.1.0-2026-10-15.sha256",
+      ".criterio/vulnerabilidades/9500000005/config.json",
+      "estado-seguridad/9500000005-banco-de-honduras-sintetizado/cache/00-referencia/calendario-continuidad_2026-09-30.xlsx.md",
+      "estado-seguridad/9500000005-banco-de-honduras-sintetizado/cache/00-referencia/declaracion-aplicabilidad_2026-09-30.xlsx.md",
+      "estado-seguridad/9500000005-banco-de-honduras-sintetizado/cache/00-referencia/inventario-activos_2026-09-30.xlsx.md",
+      "estado-seguridad/9500000005-banco-de-honduras-sintetizado/cache/00-referencia/matriz-notificaciones_2026-09-30.xlsx.md",
+      "estado-seguridad/9500000005-banco-de-honduras-sintetizado/cache/00-referencia/normativa_honduras_2026-09-30.pdf.md",
+      "estado-seguridad/9500000005-banco-de-honduras-sintetizado/cache/00-referencia/politicas-seguridad_2026-09-30.docx.md",
+      "estado-seguridad/9500000005-banco-de-honduras-sintetizado/cache/00-referencia/sistemas_2026-09-30.xlsx.md",
+      "estado-seguridad/9500000005-banco-de-honduras-sintetizado/cache/00-referencia/terceros_2026-09-30.xlsx.md",
+      "estado-seguridad/9500000005-banco-de-honduras-sintetizado/corridas/2026-10-15-vuln-setup-1.md",
+      "estado-seguridad/9500000005-banco-de-honduras-sintetizado/corridas/salida-vuln-setup.md",
+      "estado-seguridad/9500000005-banco-de-honduras-sintetizado/vulnerabilidades/2026-09/reporte-vuln-sla.md",
+      "estado-seguridad/9500000005-banco-de-honduras-sintetizado/vulnerabilidades/2026-09/resultados.json"
+    ],
+    "modificados": [
+      ".criterio/terminos/aceptaciones.json",
+      "estado-seguridad/9500000005-banco-de-honduras-sintetizado/cache/manifest.json",
+      "estado-seguridad/9500000005-banco-de-honduras-sintetizado/corridas.json"
+    ],
+    "borrados": []
+  }
+}

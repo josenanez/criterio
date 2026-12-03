@@ -1,0 +1,43 @@
+{
+  "n": 1,
+  "agente": "severo",
+  "comando": "appetite-setup",
+  "argumento": "riesgos/9300000003-banco-de-costa-rica-sintetizado",
+  "inicio": "2026-12-03T20:28:52",
+  "estado": "success",
+  "error": false,
+  "segundos": 115,
+  "turnos": 18,
+  "tokens": 1119847,
+  "tokens_salida": 12621,
+  "costo_usd": 0.8393307999999999,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/apetito/9300000003/config.json",
+      ".criterio/en-curso/<sesion>.json",
+      ".criterio/rastro-errores.log",
+      ".criterio/terminos/aceptacion-criterio-risk-appetite-1.7.1-2026-10-15.md",
+      ".criterio/terminos/aceptacion-criterio-risk-appetite-1.7.1-2026-10-15.pdf",
+      ".criterio/terminos/aceptacion-criterio-risk-appetite-1.7.1-2026-10-15.sha256",
+      ".criterio/terminos/aceptaciones.json",
+      "estado-riesgos/9300000003-banco-de-costa-rica-sintetizado/apetito/2026-09/ficha.json",
+      "estado-riesgos/9300000003-banco-de-costa-rica-sintetizado/apetito/2026-09/reporte-limit-check.md",
+      "estado-riesgos/9300000003-banco-de-costa-rica-sintetizado/apetito/2026-09/resultados.json",
+      "estado-riesgos/9300000003-banco-de-costa-rica-sintetizado/cache/00-marco/declaracion-apetito-marco_2026-09-30.docx.md",
+      "estado-riesgos/9300000003-banco-de-costa-rica-sintetizado/cache/00-marco/indicadores_2026-09-30.xlsx.md",
+      "estado-riesgos/9300000003-banco-de-costa-rica-sintetizado/cache/00-marco/limites_2026-09-30.xlsx.md",
+      "estado-riesgos/9300000003-banco-de-costa-rica-sintetizado/cache/00-marco/matriz-riesgos_2026-09-30.xlsx.md",
+      "estado-riesgos/9300000003-banco-de-costa-rica-sintetizado/cache/00-marco/normativa-riesgos_costa-rica_2026-09-30.pdf.md",
+      "estado-riesgos/9300000003-banco-de-costa-rica-sintetizado/cache/00-marco/politica-riesgo-operacional_2026-09-30.docx.md",
+      "estado-riesgos/9300000003-banco-de-costa-rica-sintetizado/cache/40-actas/acta-comite_2026-06-30.pdf.md",
+      "estado-riesgos/9300000003-banco-de-costa-rica-sintetizado/cache/40-actas/acta-comite_2026-09-30.pdf.md",
+      "estado-riesgos/9300000003-banco-de-costa-rica-sintetizado/cache/manifest.json",
+      "estado-riesgos/9300000003-banco-de-costa-rica-sintetizado/corridas.json",
+      "estado-riesgos/9300000003-banco-de-costa-rica-sintetizado/corridas/2026-10-15-appetite-setup-1.md",
+      "estado-riesgos/9300000003-banco-de-costa-rica-sintetizado/corridas/salida-appetite-setup.md"
+    ],
+    "modificados": [],
+    "borrados": []
+  }
+}

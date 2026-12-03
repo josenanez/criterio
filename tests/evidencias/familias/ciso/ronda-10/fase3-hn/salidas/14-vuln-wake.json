@@ -1,0 +1,31 @@
+{
+  "n": 14,
+  "agente": "guillermo",
+  "comando": "vuln-wake",
+  "argumento": "",
+  "inicio": "2026-12-03T21:09:34",
+  "estado": "success",
+  "error": false,
+  "segundos": 56,
+  "turnos": 18,
+  "tokens": 740614,
+  "tokens_salida": 6212,
+  "costo_usd": 0.4859062,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/corridas/vulnerabilidades/2026-12-03-vuln-wake-1.html",
+      ".criterio/corridas/vulnerabilidades/2026-12-03-vuln-wake-1.md",
+      ".criterio/en-curso/<sesion>.json",
+      "estado-seguridad/9500000005-banco-de-honduras-sintetizado/corridas/2026-10-15-vuln-scan-2.md",
+      "estado-seguridad/9500000005-banco-de-honduras-sintetizado/corridas/2026-10-15-vuln-wake-1.md",
+      "estado-seguridad/9500000005-banco-de-honduras-sintetizado/corridas/salida-vuln-wake.md"
+    ],
+    "modificados": [
+      ".criterio/corridas/vulnerabilidades/corridas.json",
+      "estado-seguridad/9500000005-banco-de-honduras-sintetizado/corridas.json",
+      "estado-seguridad/9500000005-banco-de-honduras-sintetizado/corridas/salida-vuln-scan.md"
+    ],
+    "borrados": []
+  }
+}

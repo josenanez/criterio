@@ -1,0 +1,35 @@
+{
+  "n": 7,
+  "agente": "casandra",
+  "comando": "events-setup",
+  "argumento": "riesgos/9500000005-banco-de-honduras-sintetizado",
+  "inicio": "2026-12-03T21:20:41",
+  "estado": "success",
+  "error": false,
+  "segundos": 68,
+  "turnos": 20,
+  "tokens": 796967,
+  "tokens_salida": 8063,
+  "costo_usd": 0.6192052,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      ".criterio/eventos/9500000005/config.json",
+      ".criterio/terminos/aceptacion-criterio-risk-events-1.7.1-2026-10-15.md",
+      ".criterio/terminos/aceptacion-criterio-risk-events-1.7.1-2026-10-15.pdf",
+      ".criterio/terminos/aceptacion-criterio-risk-events-1.7.1-2026-10-15.sha256",
+      "estado-riesgos/9500000005-banco-de-honduras-sintetizado/corridas/2026-10-15-events-setup-1.md",
+      "estado-riesgos/9500000005-banco-de-honduras-sintetizado/corridas/salida-events-setup.md",
+      "estado-riesgos/9500000005-banco-de-honduras-sintetizado/eventos/2026-09/ficha.json",
+      "estado-riesgos/9500000005-banco-de-honduras-sintetizado/eventos/2026-09/reporte-kri-check.md",
+      "estado-riesgos/9500000005-banco-de-honduras-sintetizado/eventos/2026-09/resultados.json"
+    ],
+    "modificados": [
+      ".criterio/rastro-errores.log",
+      ".criterio/terminos/aceptaciones.json",
+      "estado-riesgos/9500000005-banco-de-honduras-sintetizado/corridas.json"
+    ],
+    "borrados": []
+  }
+}

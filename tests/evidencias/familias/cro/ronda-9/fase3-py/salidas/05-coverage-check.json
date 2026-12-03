@@ -1,0 +1,27 @@
+{
+  "n": 5,
+  "agente": "severo",
+  "comando": "coverage-check",
+  "argumento": "",
+  "inicio": "2026-12-03T20:55:55",
+  "estado": "success",
+  "error": false,
+  "segundos": 24,
+  "turnos": 9,
+  "tokens": 404789,
+  "tokens_salida": 2626,
+  "costo_usd": 0.1366755,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-riesgos/9400000004-banco-de-paraguay-sintetizado/apetito/2026-10/reporte-coverage-check.md",
+      "estado-riesgos/9400000004-banco-de-paraguay-sintetizado/corridas/2026-10-15-coverage-check-1.md",
+      "estado-riesgos/9400000004-banco-de-paraguay-sintetizado/corridas/salida-coverage-check.md"
+    ],
+    "modificados": [
+      "estado-riesgos/9400000004-banco-de-paraguay-sintetizado/corridas.json"
+    ],
+    "borrados": []
+  }
+}

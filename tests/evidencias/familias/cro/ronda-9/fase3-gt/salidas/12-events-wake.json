@@ -1,0 +1,29 @@
+{
+  "n": 12,
+  "agente": "casandra",
+  "comando": "events-wake",
+  "argumento": "",
+  "inicio": "2026-12-03T20:13:01",
+  "estado": "success",
+  "error": false,
+  "segundos": 44,
+  "turnos": 19,
+  "tokens": 731596,
+  "tokens_salida": 4414,
+  "costo_usd": 0.4681972000000001,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-riesgos/9200000002-banco-de-guatemala-sintetizado/corridas/2026-10-15-events-scan-2.md",
+      "estado-riesgos/9200000002-banco-de-guatemala-sintetizado/corridas/2026-10-15-events-wake-1.md",
+      "estado-riesgos/9200000002-banco-de-guatemala-sintetizado/corridas/salida-events-wake.md"
+    ],
+    "modificados": [
+      ".criterio/rastro-errores.log",
+      "estado-riesgos/9200000002-banco-de-guatemala-sintetizado/corridas.json",
+      "estado-riesgos/9200000002-banco-de-guatemala-sintetizado/corridas/salida-events-scan.md"
+    ],
+    "borrados": []
+  }
+}

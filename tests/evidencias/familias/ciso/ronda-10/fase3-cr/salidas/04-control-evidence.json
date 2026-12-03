@@ -1,0 +1,28 @@
+{
+  "n": 4,
+  "agente": "alexis",
+  "comando": "control-evidence",
+  "argumento": "",
+  "inicio": "2026-12-03T20:16:49",
+  "estado": "success",
+  "error": false,
+  "segundos": 28,
+  "turnos": 9,
+  "tokens": 491151,
+  "tokens_salida": 3136,
+  "costo_usd": 0.18664230000000004,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-seguridad/9300000003-banco-de-costa-rica-sintetizado/corridas/2026-10-15-control-evidence-1.md",
+      "estado-seguridad/9300000003-banco-de-costa-rica-sintetizado/corridas/salida-control-evidence.md",
+      "estado-seguridad/9300000003-banco-de-costa-rica-sintetizado/seguridad/2026-10/reporte-control-evidence.md"
+    ],
+    "modificados": [
+      "estado-seguridad/9300000003-banco-de-costa-rica-sintetizado/corridas.json",
+      "estado-seguridad/9300000003-banco-de-costa-rica-sintetizado/seguridad/2026-09/reporte-control-evidence.md"
+    ],
+    "borrados": []
+  }
+}

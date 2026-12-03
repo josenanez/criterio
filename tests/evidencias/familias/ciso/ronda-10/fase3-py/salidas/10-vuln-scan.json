@@ -1,0 +1,30 @@
+{
+  "n": 10,
+  "agente": "guillermo",
+  "comando": "vuln-scan",
+  "argumento": "",
+  "inicio": "2026-12-03T20:45:16",
+  "estado": "success",
+  "error": false,
+  "segundos": 42,
+  "turnos": 11,
+  "tokens": 370281,
+  "tokens_salida": 4753,
+  "costo_usd": 0.3347644,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/corridas/vulnerabilidades/2026-12-03-vuln-scan-1.html",
+      ".criterio/corridas/vulnerabilidades/2026-12-03-vuln-scan-1.md",
+      ".criterio/en-curso/<sesion>.json",
+      "estado-seguridad/9400000004-banco-de-paraguay-sintetizado/corridas/2026-10-15-vuln-scan-1.md",
+      "estado-seguridad/9400000004-banco-de-paraguay-sintetizado/corridas/salida-vuln-scan.md",
+      "estado-seguridad/9400000004-banco-de-paraguay-sintetizado/vulnerabilidades/2026-09/reporte-vuln-scan.md"
+    ],
+    "modificados": [
+      ".criterio/corridas/vulnerabilidades/corridas.json",
+      "estado-seguridad/9400000004-banco-de-paraguay-sintetizado/corridas.json"
+    ],
+    "borrados": []
+  }
+}

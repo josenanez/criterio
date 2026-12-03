@@ -1,0 +1,19 @@
+{
+  "entidad": "cro-hn-2",
+  "agentes": [
+    "casandra",
+    "severo"
+  ],
+  "tokens": 6877483,
+  "senales": {
+    "esperadas": 7,
+    "acertadas": 7,
+    "de_mas": [],
+    "faltantes": []
+  },
+  "extraccion": {
+    "campos": 0,
+    "bien": 0,
+    "mal": []
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "n": 3,
+  "agente": "alexis",
+  "comando": "soa-status",
+  "argumento": "",
+  "inicio": "2026-12-03T20:39:57",
+  "estado": "success",
+  "error": false,
+  "segundos": 18,
+  "turnos": 8,
+  "tokens": 402982,
+  "tokens_salida": 1862,
+  "costo_usd": 0.12538610000000003,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/corridas/seguridad/2026-12-03-soa-status-1.html",
+      ".criterio/corridas/seguridad/2026-12-03-soa-status-1.md",
+      ".criterio/en-curso/<sesion>.json",
+      "estado-seguridad/9400000004-banco-de-paraguay-sintetizado/corridas/2026-10-15-soa-status-1.md",
+      "estado-seguridad/9400000004-banco-de-paraguay-sintetizado/corridas/salida-soa-status.md",
+      "estado-seguridad/9400000004-banco-de-paraguay-sintetizado/seguridad/2026-10/reporte-soa-status.md",
+      "estado-seguridad/9400000004-banco-de-paraguay-sintetizado/seguridad/2026-10/resultados.json"
+    ],
+    "modificados": [
+      ".criterio/corridas/seguridad/corridas.json",
+      "estado-seguridad/9400000004-banco-de-paraguay-sintetizado/corridas.json"
+    ],
+    "borrados": []
+  }
+}

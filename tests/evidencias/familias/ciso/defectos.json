@@ -107,6 +107,32 @@
       "fallas": [],
       "verificacion": "control-co",
       "ronda_verificacion": 1
+    },
+    {
+      "id": "CISO-5",
+      "ronda": 10,
+      "carpeta": "fase3-cr",
+      "agentes": [
+        "alexis"
+      ],
+      "origen": "clave",
+      "commit": "daf0ae22",
+      "estado": "verificado",
+      "es": {
+        "que": "La clave del analista, escrita antes de correr, daba la revocación sin ejecutar de Costa Rica a la cuenta USR-302, por un reemplazo de códigos; el paquete la da a USR-202, en los cuatro países. Alexis la señaló bien.",
+        "correccion": "La clave dice USR-202 en Costa Rica, Paraguay y Honduras, y la ronda de Costa Rica se volvió a calificar sin repetir comandos: 11 de 11 señales, ninguna de más."
+      },
+      "en": {
+        "que": "The analyst's key, written before running, gave Costa Rica's unexecuted revocation to account USR-302, through a code replacement; the package gives it to USR-202, in all four countries. Alexis flagged it right.",
+        "correccion": "The key says USR-202 in Costa Rica, Paraguay and Honduras, and the Costa Rica round was graded again without repeating commands: 11 of 11 signals, none extra."
+      },
+      "fallas": [
+        [
+          10,
+          "fase3-cr",
+          "access_change_not_executed · revocacion:sys_cos_02"
+        ]
+      ]
     }
   ]
 }

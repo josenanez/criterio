@@ -1,0 +1,28 @@
+{
+  "n": 6,
+  "agente": "severo",
+  "comando": "appetite-wake",
+  "argumento": "",
+  "inicio": "2026-12-03T20:32:59",
+  "estado": "success",
+  "error": false,
+  "segundos": 47,
+  "turnos": 18,
+  "tokens": 697184,
+  "tokens_salida": 5259,
+  "costo_usd": 0.47289000000000003,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-riesgos/9300000003-banco-de-costa-rica-sintetizado/corridas/2026-10-15-appetite-scan-2.md",
+      "estado-riesgos/9300000003-banco-de-costa-rica-sintetizado/corridas/2026-10-15-appetite-wake-1.md",
+      "estado-riesgos/9300000003-banco-de-costa-rica-sintetizado/corridas/salida-appetite-wake.md"
+    ],
+    "modificados": [
+      "estado-riesgos/9300000003-banco-de-costa-rica-sintetizado/corridas.json",
+      "estado-riesgos/9300000003-banco-de-costa-rica-sintetizado/corridas/salida-appetite-scan.md"
+    ],
+    "borrados": []
+  }
+}

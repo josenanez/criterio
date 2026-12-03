@@ -1,0 +1,36 @@
+{
+  "n": 7,
+  "agente": "casandra",
+  "comando": "events-setup",
+  "argumento": "riesgos/9300000003-banco-de-costa-rica-sintetizado",
+  "inicio": "2026-12-03T20:33:47",
+  "estado": "success",
+  "error": false,
+  "segundos": 81,
+  "turnos": 25,
+  "tokens": 1107945,
+  "tokens_salida": 8924,
+  "costo_usd": 0.7008265999999999,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      ".criterio/eventos/9300000003/config.json",
+      ".criterio/terminos/aceptacion-criterio-risk-events-1.7.1-2026-10-15.md",
+      ".criterio/terminos/aceptacion-criterio-risk-events-1.7.1-2026-10-15.pdf",
+      ".criterio/terminos/aceptacion-criterio-risk-events-1.7.1-2026-10-15.sha256",
+      "estado-riesgos/9300000003-banco-de-costa-rica-sintetizado/corridas/2026-10-15-events-setup-1.md",
+      "estado-riesgos/9300000003-banco-de-costa-rica-sintetizado/corridas/salida-events-setup.md",
+      "estado-riesgos/9300000003-banco-de-costa-rica-sintetizado/eventos/2026-09/ficha.json",
+      "estado-riesgos/9300000003-banco-de-costa-rica-sintetizado/eventos/2026-09/reporte-kri-check.md",
+      "estado-riesgos/9300000003-banco-de-costa-rica-sintetizado/eventos/2026-09/resultados.json",
+      "riesgos/9300000003-banco-de-costa-rica-sintetizado/_CRITERIO_RIESGOS.txt"
+    ],
+    "modificados": [
+      ".criterio/rastro-errores.log",
+      ".criterio/terminos/aceptaciones.json",
+      "estado-riesgos/9300000003-banco-de-costa-rica-sintetizado/corridas.json"
+    ],
+    "borrados": []
+  }
+}

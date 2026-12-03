@@ -1,0 +1,29 @@
+{
+  "n": 4,
+  "agente": "severo",
+  "comando": "framework-check",
+  "argumento": "",
+  "inicio": "2026-12-03T20:08:15",
+  "estado": "success",
+  "error": false,
+  "segundos": 23,
+  "turnos": 9,
+  "tokens": 458362,
+  "tokens_salida": 2155,
+  "costo_usd": 0.1524082,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-riesgos/9200000002-banco-de-guatemala-sintetizado/apetito/2026-10/reporte-framework-check.md",
+      "estado-riesgos/9200000002-banco-de-guatemala-sintetizado/apetito/2026-10/resultados.json",
+      "estado-riesgos/9200000002-banco-de-guatemala-sintetizado/corridas/2026-10-15-framework-check-1.md",
+      "estado-riesgos/9200000002-banco-de-guatemala-sintetizado/corridas/salida-framework-check.md"
+    ],
+    "modificados": [
+      ".criterio/rastro-errores.log",
+      "estado-riesgos/9200000002-banco-de-guatemala-sintetizado/corridas.json"
+    ],
+    "borrados": []
+  }
+}

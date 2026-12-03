@@ -1,0 +1,28 @@
+{
+  "n": 2,
+  "agente": "severo",
+  "comando": "appetite-scan",
+  "argumento": "",
+  "inicio": "2026-12-03T20:54:29",
+  "estado": "success",
+  "error": false,
+  "segundos": 39,
+  "turnos": 15,
+  "tokens": 713547,
+  "tokens_salida": 4099,
+  "costo_usd": 0.4213628,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-riesgos/9400000004-banco-de-paraguay-sintetizado/apetito/2026-09/reporte-appetite-scan.md",
+      "estado-riesgos/9400000004-banco-de-paraguay-sintetizado/corridas/2026-10-15-appetite-scan-1.md",
+      "estado-riesgos/9400000004-banco-de-paraguay-sintetizado/corridas/salida-appetite-scan.md",
+      "estado-riesgos/9400000004-banco-de-paraguay-sintetizado/indice.json"
+    ],
+    "modificados": [
+      "estado-riesgos/9400000004-banco-de-paraguay-sintetizado/corridas.json"
+    ],
+    "borrados": []
+  }
+}

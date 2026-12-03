@@ -1,0 +1,29 @@
+{
+  "n": 9,
+  "agente": "casandra",
+  "comando": "kri-check",
+  "argumento": "",
+  "inicio": "2026-12-03T20:11:50",
+  "estado": "success",
+  "error": false,
+  "segundos": 25,
+  "turnos": 9,
+  "tokens": 455406,
+  "tokens_salida": 2635,
+  "costo_usd": 0.15504330000000002,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-riesgos/9200000002-banco-de-guatemala-sintetizado/corridas/2026-10-15-kri-check-1.md",
+      "estado-riesgos/9200000002-banco-de-guatemala-sintetizado/corridas/salida-kri-check.md",
+      "estado-riesgos/9200000002-banco-de-guatemala-sintetizado/eventos/2026-10/reporte-kri-check.md",
+      "estado-riesgos/9200000002-banco-de-guatemala-sintetizado/eventos/2026-10/resultados.json"
+    ],
+    "modificados": [
+      ".criterio/rastro-errores.log",
+      "estado-riesgos/9200000002-banco-de-guatemala-sintetizado/corridas.json"
+    ],
+    "borrados": []
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "n": 16,
+  "agente": "amparo",
+  "comando": "resilience-scan",
+  "argumento": "",
+  "inicio": "2026-12-03T21:12:20",
+  "estado": "success",
+  "error": false,
+  "segundos": 45,
+  "turnos": 18,
+  "tokens": 693881,
+  "tokens_salida": 4708,
+  "costo_usd": 0.46650680000000005,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-seguridad/9500000005-banco-de-honduras-sintetizado/corridas/2026-10-15-resilience-scan-1.md",
+      "estado-seguridad/9500000005-banco-de-honduras-sintetizado/corridas/salida-resilience-scan.md",
+      "estado-seguridad/9500000005-banco-de-honduras-sintetizado/resiliencia/2026-09/reporte-resilience-scan.md"
+    ],
+    "modificados": [
+      "estado-seguridad/9500000005-banco-de-honduras-sintetizado/corridas.json"
+    ],
+    "borrados": []
+  }
+}

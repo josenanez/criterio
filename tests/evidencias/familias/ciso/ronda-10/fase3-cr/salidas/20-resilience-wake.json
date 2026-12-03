@@ -1,0 +1,31 @@
+{
+  "n": 20,
+  "agente": "amparo",
+  "comando": "resilience-wake",
+  "argumento": "",
+  "inicio": "2026-12-03T20:27:50",
+  "estado": "success",
+  "error": false,
+  "segundos": 61,
+  "turnos": 19,
+  "tokens": 757302,
+  "tokens_salida": 6298,
+  "costo_usd": 0.5099473999999999,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/corridas/resiliencia/2026-12-03-resilience-wake-1.html",
+      ".criterio/corridas/resiliencia/2026-12-03-resilience-wake-1.md",
+      ".criterio/en-curso/<sesion>.json",
+      "estado-seguridad/9300000003-banco-de-costa-rica-sintetizado/corridas/2026-10-15-resilience-scan-2.md",
+      "estado-seguridad/9300000003-banco-de-costa-rica-sintetizado/corridas/2026-10-15-resilience-wake-1.md",
+      "estado-seguridad/9300000003-banco-de-costa-rica-sintetizado/corridas/salida-resilience-wake.md"
+    ],
+    "modificados": [
+      ".criterio/corridas/resiliencia/corridas.json",
+      "estado-seguridad/9300000003-banco-de-costa-rica-sintetizado/corridas.json",
+      "estado-seguridad/9300000003-banco-de-costa-rica-sintetizado/corridas/salida-resilience-scan.md"
+    ],
+    "borrados": []
+  }
+}

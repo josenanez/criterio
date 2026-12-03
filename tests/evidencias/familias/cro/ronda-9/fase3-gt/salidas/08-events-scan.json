@@ -1,0 +1,27 @@
+{
+  "n": 8,
+  "agente": "casandra",
+  "comando": "events-scan",
+  "argumento": "",
+  "inicio": "2026-12-03T20:11:06",
+  "estado": "success",
+  "error": false,
+  "segundos": 44,
+  "turnos": 15,
+  "tokens": 686399,
+  "tokens_salida": 4616,
+  "costo_usd": 0.44141880000000006,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-riesgos/9200000002-banco-de-guatemala-sintetizado/corridas/2026-10-15-events-scan-1.md",
+      "estado-riesgos/9200000002-banco-de-guatemala-sintetizado/corridas/salida-events-scan.md",
+      "estado-riesgos/9200000002-banco-de-guatemala-sintetizado/eventos/2026-09/reporte-events-scan.md"
+    ],
+    "modificados": [
+      "estado-riesgos/9200000002-banco-de-guatemala-sintetizado/corridas.json"
+    ],
+    "borrados": []
+  }
+}

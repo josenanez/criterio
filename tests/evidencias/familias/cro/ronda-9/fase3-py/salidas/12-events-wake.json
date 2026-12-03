@@ -1,0 +1,32 @@
+{
+  "n": 12,
+  "agente": "casandra",
+  "comando": "events-wake",
+  "argumento": "",
+  "inicio": "2026-12-03T20:59:52",
+  "estado": "success",
+  "error": false,
+  "segundos": 57,
+  "turnos": 23,
+  "tokens": 864873,
+  "tokens_salida": 6916,
+  "costo_usd": 0.5437988,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-riesgos/9400000004-banco-de-paraguay-sintetizado/corridas/2026-10-15-events-scan-2.md",
+      "estado-riesgos/9400000004-banco-de-paraguay-sintetizado/corridas/2026-10-15-events-wake-1.md",
+      "estado-riesgos/9400000004-banco-de-paraguay-sintetizado/corridas/salida-events-wake.md",
+      "estado-riesgos/9400000004-banco-de-paraguay-sintetizado/eventos/2026-10/ficha.json",
+      "estado-riesgos/9400000004-banco-de-paraguay-sintetizado/eventos/2026-10/reporte-events-scan.md"
+    ],
+    "modificados": [
+      ".criterio/rastro-errores.log",
+      "estado-riesgos/9400000004-banco-de-paraguay-sintetizado/corridas.json",
+      "estado-riesgos/9400000004-banco-de-paraguay-sintetizado/corridas/salida-events-scan.md",
+      "estado-riesgos/9400000004-banco-de-paraguay-sintetizado/eventos/2026-10/resultados.json"
+    ],
+    "borrados": []
+  }
+}

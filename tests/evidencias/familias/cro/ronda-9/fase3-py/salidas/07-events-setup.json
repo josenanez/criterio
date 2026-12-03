@@ -1,0 +1,36 @@
+{
+  "n": 7,
+  "agente": "casandra",
+  "comando": "events-setup",
+  "argumento": "riesgos/9400000004-banco-de-paraguay-sintetizado",
+  "inicio": "2026-12-03T20:57:04",
+  "estado": "success",
+  "error": false,
+  "segundos": 58,
+  "turnos": 15,
+  "tokens": 715954,
+  "tokens_salida": 6525,
+  "costo_usd": 0.547372,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      ".criterio/eventos/9400000004/config.json",
+      ".criterio/terminos/aceptacion-criterio-risk-events-1.7.1-2026-10-15.md",
+      ".criterio/terminos/aceptacion-criterio-risk-events-1.7.1-2026-10-15.pdf",
+      ".criterio/terminos/aceptacion-criterio-risk-events-1.7.1-2026-10-15.sha256",
+      "estado-riesgos/9400000004-banco-de-paraguay-sintetizado/corridas/2026-10-15-events-setup-1.md",
+      "estado-riesgos/9400000004-banco-de-paraguay-sintetizado/corridas/salida-events-setup.md",
+      "estado-riesgos/9400000004-banco-de-paraguay-sintetizado/eventos/2026-09/ficha.json",
+      "estado-riesgos/9400000004-banco-de-paraguay-sintetizado/eventos/2026-09/reporte-kri-check.md",
+      "estado-riesgos/9400000004-banco-de-paraguay-sintetizado/eventos/2026-09/resultados.json",
+      "riesgos/9400000004-banco-de-paraguay-sintetizado/_CRITERIO_RIESGOS.txt"
+    ],
+    "modificados": [
+      ".criterio/rastro-errores.log",
+      ".criterio/terminos/aceptaciones.json",
+      "estado-riesgos/9400000004-banco-de-paraguay-sintetizado/corridas.json"
+    ],
+    "borrados": []
+  }
+}

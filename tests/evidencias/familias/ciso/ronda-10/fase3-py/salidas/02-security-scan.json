@@ -1,0 +1,31 @@
+{
+  "n": 2,
+  "agente": "alexis",
+  "comando": "security-scan",
+  "argumento": "",
+  "inicio": "2026-12-03T20:38:51",
+  "estado": "success",
+  "error": false,
+  "segundos": 67,
+  "turnos": 25,
+  "tokens": 715876,
+  "tokens_salida": 8058,
+  "costo_usd": 0.5755648,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/corridas/seguridad/2026-12-03-security-scan-1.html",
+      ".criterio/corridas/seguridad/2026-12-03-security-scan-1.md",
+      ".criterio/en-curso/<sesion>.json",
+      "estado-seguridad/9400000004-banco-de-paraguay-sintetizado/corridas/2026-10-15-security-scan-1.md",
+      "estado-seguridad/9400000004-banco-de-paraguay-sintetizado/corridas/salida-security-scan.md",
+      "estado-seguridad/9400000004-banco-de-paraguay-sintetizado/indice.json",
+      "estado-seguridad/9400000004-banco-de-paraguay-sintetizado/seguridad/2026-09/reporte-security-scan.md"
+    ],
+    "modificados": [
+      ".criterio/corridas/seguridad/corridas.json",
+      "estado-seguridad/9400000004-banco-de-paraguay-sintetizado/corridas.json"
+    ],
+    "borrados": []
+  }
+}

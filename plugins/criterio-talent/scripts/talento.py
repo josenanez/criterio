@@ -813,6 +813,12 @@ def candido(cfg: dict, periodo: str, hoy: dt.date) -> dict:
     sel = cfg.get("selection") or {}
     perfiles, de_periodo = perfiles_de(cfg, periodo)
     perfil = {p.get("id"): p for p in perfiles}
+    # El registro de vacantes puede nombrar el perfil por su archivo (requerimiento 6.16): «perfil_analista-sistemas.docx».
+    for p_ in perfiles:
+        src = str(p_.get("source") or "").split(",")[0].strip()
+        if src:
+            for k in (Path(src).name, Path(src).stem, src):
+                perfil.setdefault(k, p_)
     citadas = {str(k.get(c)) for x in ficha.get("candidates") or [] for k in x.get("claims") or [] for c in ("cv_source", "support")}
     citadas |= {str(x.get("cv")) for x in ficha.get("candidates") or []} | {str(e.get("source")) for x in ficha.get("candidates") or [] for e in x.get("evidence") or []}
     citadas |= {str(x.get("source")) for c in ficha.get("candidates") or [] for x in c.get("protected") or []}

@@ -1,0 +1,30 @@
+{
+  "n": 13,
+  "agente": "guillermo",
+  "comando": "scan-coverage",
+  "argumento": "",
+  "inicio": "2026-12-03T21:09:14",
+  "estado": "success",
+  "error": false,
+  "segundos": 20,
+  "turnos": 7,
+  "tokens": 353050,
+  "tokens_salida": 1833,
+  "costo_usd": 0.1197666,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/corridas/vulnerabilidades/2026-12-03-scan-coverage-1.html",
+      ".criterio/corridas/vulnerabilidades/2026-12-03-scan-coverage-1.md",
+      ".criterio/en-curso/<sesion>.json",
+      "estado-seguridad/9500000005-banco-de-honduras-sintetizado/corridas/2026-10-15-scan-coverage-1.md",
+      "estado-seguridad/9500000005-banco-de-honduras-sintetizado/corridas/salida-scan-coverage.md",
+      "estado-seguridad/9500000005-banco-de-honduras-sintetizado/vulnerabilidades/2026-10/reporte-scan-coverage.md"
+    ],
+    "modificados": [
+      ".criterio/corridas/vulnerabilidades/corridas.json",
+      "estado-seguridad/9500000005-banco-de-honduras-sintetizado/corridas.json"
+    ],
+    "borrados": []
+  }
+}

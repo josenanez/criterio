@@ -1,0 +1,29 @@
+{
+  "n": 12,
+  "agente": "casandra",
+  "comando": "events-wake",
+  "argumento": "",
+  "inicio": "2026-12-03T21:23:33",
+  "estado": "success",
+  "error": false,
+  "segundos": 38,
+  "turnos": 17,
+  "tokens": 667042,
+  "tokens_salida": 4100,
+  "costo_usd": 0.4101706,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-riesgos/9500000005-banco-de-honduras-sintetizado/corridas/2026-10-15-events-scan-2.md",
+      "estado-riesgos/9500000005-banco-de-honduras-sintetizado/corridas/2026-10-15-events-wake-1.md",
+      "estado-riesgos/9500000005-banco-de-honduras-sintetizado/corridas/salida-events-wake.md"
+    ],
+    "modificados": [
+      ".criterio/rastro-errores.log",
+      "estado-riesgos/9500000005-banco-de-honduras-sintetizado/corridas.json",
+      "estado-riesgos/9500000005-banco-de-honduras-sintetizado/corridas/salida-events-scan.md"
+    ],
+    "borrados": []
+  }
+}

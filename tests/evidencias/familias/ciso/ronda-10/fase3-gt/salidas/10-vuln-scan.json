@@ -1,0 +1,31 @@
+{
+  "n": 10,
+  "agente": "guillermo",
+  "comando": "vuln-scan",
+  "argumento": "",
+  "inicio": "2026-12-03T19:57:46",
+  "estado": "success",
+  "error": false,
+  "segundos": 38,
+  "turnos": 10,
+  "tokens": 412256,
+  "tokens_salida": 3768,
+  "costo_usd": 0.33913139999999997,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/corridas/vulnerabilidades/2026-12-03-vuln-scan-1.html",
+      ".criterio/corridas/vulnerabilidades/2026-12-03-vuln-scan-1.md",
+      ".criterio/en-curso/<sesion>.json",
+      "estado-seguridad/9200000002-banco-de-guatemala-sintetizado/corridas/2026-10-15-vuln-scan-1.md",
+      "estado-seguridad/9200000002-banco-de-guatemala-sintetizado/corridas/salida-vuln-scan.md",
+      "estado-seguridad/9200000002-banco-de-guatemala-sintetizado/vulnerabilidades/2026-10/reporte-vuln-scan.md",
+      "estado-seguridad/9200000002-banco-de-guatemala-sintetizado/vulnerabilidades/2026-10/resultados.json"
+    ],
+    "modificados": [
+      ".criterio/corridas/vulnerabilidades/corridas.json",
+      "estado-seguridad/9200000002-banco-de-guatemala-sintetizado/corridas.json"
+    ],
+    "borrados": []
+  }
+}

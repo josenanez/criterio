@@ -1,0 +1,30 @@
+{
+  "n": 10,
+  "agente": "guillermo",
+  "comando": "vuln-scan",
+  "argumento": "",
+  "inicio": "2026-12-03T20:21:02",
+  "estado": "success",
+  "error": false,
+  "segundos": 37,
+  "turnos": 10,
+  "tokens": 417853,
+  "tokens_salida": 3760,
+  "costo_usd": 0.315499,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/corridas/vulnerabilidades/2026-12-03-vuln-scan-1.html",
+      ".criterio/corridas/vulnerabilidades/2026-12-03-vuln-scan-1.md",
+      ".criterio/en-curso/<sesion>.json",
+      "estado-seguridad/9300000003-banco-de-costa-rica-sintetizado/corridas/2026-10-15-vuln-scan-1.md",
+      "estado-seguridad/9300000003-banco-de-costa-rica-sintetizado/corridas/salida-vuln-scan.md",
+      "estado-seguridad/9300000003-banco-de-costa-rica-sintetizado/vulnerabilidades/2026-09/reporte-vuln-scan.md"
+    ],
+    "modificados": [
+      ".criterio/corridas/vulnerabilidades/corridas.json",
+      "estado-seguridad/9300000003-banco-de-costa-rica-sintetizado/corridas.json"
+    ],
+    "borrados": []
+  }
+}

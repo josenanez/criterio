@@ -1,0 +1,30 @@
+{
+  "n": 7,
+  "agente": "alexis",
+  "comando": "risk-register",
+  "argumento": "",
+  "inicio": "2026-12-03T19:54:34",
+  "estado": "success",
+  "error": false,
+  "segundos": 17,
+  "turnos": 7,
+  "tokens": 351619,
+  "tokens_salida": 1718,
+  "costo_usd": 0.1321545,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/corridas/seguridad/2026-12-03-risk-register-1.html",
+      ".criterio/corridas/seguridad/2026-12-03-risk-register-1.md",
+      ".criterio/en-curso/<sesion>.json",
+      "estado-seguridad/9200000002-banco-de-guatemala-sintetizado/corridas/2026-10-15-risk-register-1.md",
+      "estado-seguridad/9200000002-banco-de-guatemala-sintetizado/corridas/salida-risk-register.md",
+      "estado-seguridad/9200000002-banco-de-guatemala-sintetizado/seguridad/2026-10/reporte-risk-register.md"
+    ],
+    "modificados": [
+      ".criterio/corridas/seguridad/corridas.json",
+      "estado-seguridad/9200000002-banco-de-guatemala-sintetizado/corridas.json"
+    ],
+    "borrados": []
+  }
+}

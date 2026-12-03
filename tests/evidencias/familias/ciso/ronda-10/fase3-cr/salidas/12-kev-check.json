@@ -1,0 +1,30 @@
+{
+  "n": 12,
+  "agente": "guillermo",
+  "comando": "kev-check",
+  "argumento": "",
+  "inicio": "2026-12-03T20:22:02",
+  "estado": "success",
+  "error": false,
+  "segundos": 22,
+  "turnos": 9,
+  "tokens": 364780,
+  "tokens_salida": 2334,
+  "costo_usd": 0.13465500000000002,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/corridas/vulnerabilidades/2026-12-03-kev-check-1.html",
+      ".criterio/corridas/vulnerabilidades/2026-12-03-kev-check-1.md",
+      ".criterio/en-curso/<sesion>.json",
+      "estado-seguridad/9300000003-banco-de-costa-rica-sintetizado/corridas/2026-10-15-kev-check-1.md",
+      "estado-seguridad/9300000003-banco-de-costa-rica-sintetizado/corridas/salida-kev-check.md",
+      "estado-seguridad/9300000003-banco-de-costa-rica-sintetizado/vulnerabilidades/2026-10/reporte-kev-check.md"
+    ],
+    "modificados": [
+      ".criterio/corridas/vulnerabilidades/corridas.json",
+      "estado-seguridad/9300000003-banco-de-costa-rica-sintetizado/corridas.json"
+    ],
+    "borrados": []
+  }
+}

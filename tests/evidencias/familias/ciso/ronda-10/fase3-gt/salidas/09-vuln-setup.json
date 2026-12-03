@@ -1,0 +1,38 @@
+{
+  "n": 9,
+  "agente": "guillermo",
+  "comando": "vuln-setup",
+  "argumento": "seguridad/9200000002-banco-de-guatemala-sintetizado",
+  "inicio": "2026-12-03T19:55:35",
+  "estado": "success",
+  "error": false,
+  "segundos": 132,
+  "turnos": 34,
+  "tokens": 1502899,
+  "tokens_salida": 14739,
+  "costo_usd": 1.0819670000000001,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/corridas/vulnerabilidades/2026-12-03-vuln-setup-1.html",
+      ".criterio/corridas/vulnerabilidades/2026-12-03-vuln-setup-1.md",
+      ".criterio/corridas/vulnerabilidades/corridas.json",
+      ".criterio/en-curso/<sesion>.json",
+      ".criterio/terminos/aceptacion-criterio-vulnerability-2.1.0-2026-10-15.md",
+      ".criterio/terminos/aceptacion-criterio-vulnerability-2.1.0-2026-10-15.pdf",
+      ".criterio/terminos/aceptacion-criterio-vulnerability-2.1.0-2026-10-15.sha256",
+      ".criterio/vulnerabilidades/9200000002/config.json",
+      "estado-seguridad/9200000002-banco-de-guatemala-sintetizado/corridas/2026-10-15-vuln-setup-1.md",
+      "estado-seguridad/9200000002-banco-de-guatemala-sintetizado/corridas/salida-vuln-setup.md",
+      "estado-seguridad/9200000002-banco-de-guatemala-sintetizado/vulnerabilidades/2026-09/ficha.json",
+      "estado-seguridad/9200000002-banco-de-guatemala-sintetizado/vulnerabilidades/2026-09/reporte-vuln-sla.md",
+      "estado-seguridad/9200000002-banco-de-guatemala-sintetizado/vulnerabilidades/2026-09/resultados.json"
+    ],
+    "modificados": [
+      ".criterio/terminos/aceptaciones.json",
+      "estado-seguridad/9200000002-banco-de-guatemala-sintetizado/cache/manifest.json",
+      "estado-seguridad/9200000002-banco-de-guatemala-sintetizado/corridas.json"
+    ],
+    "borrados": []
+  }
+}

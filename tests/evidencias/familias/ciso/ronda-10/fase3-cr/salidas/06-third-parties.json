@@ -1,0 +1,30 @@
+{
+  "n": 6,
+  "agente": "alexis",
+  "comando": "third-parties",
+  "argumento": "",
+  "inicio": "2026-12-03T20:17:41",
+  "estado": "success",
+  "error": false,
+  "segundos": 34,
+  "turnos": 8,
+  "tokens": 359524,
+  "tokens_salida": 4251,
+  "costo_usd": 0.15688680000000002,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/corridas/seguridad/2026-12-03-third-parties-1.html",
+      ".criterio/corridas/seguridad/2026-12-03-third-parties-1.md",
+      ".criterio/en-curso/<sesion>.json",
+      "estado-seguridad/9300000003-banco-de-costa-rica-sintetizado/corridas/2026-10-15-third-parties-1.md",
+      "estado-seguridad/9300000003-banco-de-costa-rica-sintetizado/corridas/salida-third-parties.md",
+      "estado-seguridad/9300000003-banco-de-costa-rica-sintetizado/seguridad/2026-10/reporte-third-parties.md"
+    ],
+    "modificados": [
+      ".criterio/corridas/seguridad/corridas.json",
+      "estado-seguridad/9300000003-banco-de-costa-rica-sintetizado/corridas.json"
+    ],
+    "borrados": []
+  }
+}

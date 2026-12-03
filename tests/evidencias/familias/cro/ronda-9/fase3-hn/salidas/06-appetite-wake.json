@@ -1,0 +1,32 @@
+{
+  "n": 6,
+  "agente": "severo",
+  "comando": "appetite-wake",
+  "argumento": "",
+  "inicio": "2026-12-03T21:19:50",
+  "estado": "success",
+  "error": false,
+  "segundos": 51,
+  "turnos": 20,
+  "tokens": 807375,
+  "tokens_salida": 5854,
+  "costo_usd": 0.5138302,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-riesgos/9500000005-banco-de-honduras-sintetizado/apetito/2026-10/ficha.json",
+      "estado-riesgos/9500000005-banco-de-honduras-sintetizado/apetito/2026-10/reporte-appetite-scan.md",
+      "estado-riesgos/9500000005-banco-de-honduras-sintetizado/corridas/2026-10-15-appetite-scan-2.md",
+      "estado-riesgos/9500000005-banco-de-honduras-sintetizado/corridas/2026-10-15-appetite-wake-1.md",
+      "estado-riesgos/9500000005-banco-de-honduras-sintetizado/corridas/salida-appetite-wake.md"
+    ],
+    "modificados": [
+      ".criterio/rastro-errores.log",
+      "estado-riesgos/9500000005-banco-de-honduras-sintetizado/apetito/2026-10/resultados.json",
+      "estado-riesgos/9500000005-banco-de-honduras-sintetizado/corridas.json",
+      "estado-riesgos/9500000005-banco-de-honduras-sintetizado/corridas/salida-appetite-scan.md"
+    ],
+    "borrados": []
+  }
+}

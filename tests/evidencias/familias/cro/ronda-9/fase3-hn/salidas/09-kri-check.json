@@ -1,0 +1,26 @@
+{
+  "n": 9,
+  "agente": "casandra",
+  "comando": "kri-check",
+  "argumento": "",
+  "inicio": "2026-12-03T21:22:26",
+  "estado": "success",
+  "error": false,
+  "segundos": 22,
+  "turnos": 7,
+  "tokens": 357706,
+  "tokens_salida": 2506,
+  "costo_usd": 0.1373976,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-riesgos/9500000005-banco-de-honduras-sintetizado/corridas/2026-10-15-kri-check-1.md",
+      "estado-riesgos/9500000005-banco-de-honduras-sintetizado/corridas/salida-kri-check.md"
+    ],
+    "modificados": [
+      "estado-riesgos/9500000005-banco-de-honduras-sintetizado/corridas.json"
+    ],
+    "borrados": []
+  }
+}

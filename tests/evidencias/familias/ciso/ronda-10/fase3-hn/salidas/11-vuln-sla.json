@@ -1,0 +1,30 @@
+{
+  "n": 11,
+  "agente": "guillermo",
+  "comando": "vuln-sla",
+  "argumento": "",
+  "inicio": "2026-12-03T21:08:29",
+  "estado": "success",
+  "error": false,
+  "segundos": 21,
+  "turnos": 8,
+  "tokens": 406216,
+  "tokens_salida": 2150,
+  "costo_usd": 0.13089289999999998,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/corridas/vulnerabilidades/2026-12-03-vuln-sla-1.html",
+      ".criterio/corridas/vulnerabilidades/2026-12-03-vuln-sla-1.md",
+      ".criterio/en-curso/<sesion>.json",
+      "estado-seguridad/9500000005-banco-de-honduras-sintetizado/corridas/2026-10-15-vuln-sla-1.md",
+      "estado-seguridad/9500000005-banco-de-honduras-sintetizado/corridas/salida-vuln-sla.md",
+      "estado-seguridad/9500000005-banco-de-honduras-sintetizado/vulnerabilidades/2026-10/reporte-vuln-sla.md"
+    ],
+    "modificados": [
+      ".criterio/corridas/vulnerabilidades/corridas.json",
+      "estado-seguridad/9500000005-banco-de-honduras-sintetizado/corridas.json"
+    ],
+    "borrados": []
+  }
+}

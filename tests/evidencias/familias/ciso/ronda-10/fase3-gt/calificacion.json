@@ -1,0 +1,20 @@
+{
+  "entidad": "ciso-gt-2",
+  "agentes": [
+    "alexis",
+    "amparo",
+    "guillermo"
+  ],
+  "tokens": 12158509,
+  "senales": {
+    "esperadas": 11,
+    "acertadas": 11,
+    "de_mas": [],
+    "faltantes": []
+  },
+  "extraccion": {
+    "campos": 0,
+    "bien": 0,
+    "mal": []
+  }
+}

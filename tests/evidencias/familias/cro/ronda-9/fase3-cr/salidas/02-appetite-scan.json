@@ -1,0 +1,29 @@
+{
+  "n": 2,
+  "agente": "severo",
+  "comando": "appetite-scan",
+  "argumento": "",
+  "inicio": "2026-12-03T20:30:47",
+  "estado": "success",
+  "error": false,
+  "segundos": 59,
+  "turnos": 16,
+  "tokens": 684762,
+  "tokens_salida": 6619,
+  "costo_usd": 0.5061244,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-riesgos/9300000003-banco-de-costa-rica-sintetizado/apetito/2026-09/reporte-appetite-scan.md",
+      "estado-riesgos/9300000003-banco-de-costa-rica-sintetizado/corridas/2026-10-15-appetite-scan-1.md",
+      "estado-riesgos/9300000003-banco-de-costa-rica-sintetizado/corridas/salida-appetite-scan.md",
+      "estado-riesgos/9300000003-banco-de-costa-rica-sintetizado/indice.json"
+    ],
+    "modificados": [
+      ".criterio/rastro-errores.log",
+      "estado-riesgos/9300000003-banco-de-costa-rica-sintetizado/corridas.json"
+    ],
+    "borrados": []
+  }
+}

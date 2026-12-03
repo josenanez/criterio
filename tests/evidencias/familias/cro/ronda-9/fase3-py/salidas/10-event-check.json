@@ -1,0 +1,28 @@
+{
+  "n": 10,
+  "agente": "casandra",
+  "comando": "event-check",
+  "argumento": "",
+  "inicio": "2026-12-03T20:58:59",
+  "estado": "success",
+  "error": false,
+  "segundos": 29,
+  "turnos": 12,
+  "tokens": 526794,
+  "tokens_salida": 3413,
+  "costo_usd": 0.1679693,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-riesgos/9400000004-banco-de-paraguay-sintetizado/corridas/2026-10-15-event-check-1.md",
+      "estado-riesgos/9400000004-banco-de-paraguay-sintetizado/corridas/salida-event-check.md",
+      "estado-riesgos/9400000004-banco-de-paraguay-sintetizado/eventos/2026-09/reporte-event-check.md"
+    ],
+    "modificados": [
+      ".criterio/rastro-errores.log",
+      "estado-riesgos/9400000004-banco-de-paraguay-sintetizado/corridas.json"
+    ],
+    "borrados": []
+  }
+}

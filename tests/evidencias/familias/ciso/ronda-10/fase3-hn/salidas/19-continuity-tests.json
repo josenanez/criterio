@@ -1,0 +1,27 @@
+{
+  "n": 19,
+  "agente": "amparo",
+  "comando": "continuity-tests",
+  "argumento": "",
+  "inicio": "2026-12-03T21:13:45",
+  "estado": "success",
+  "error": false,
+  "segundos": 20,
+  "turnos": 7,
+  "tokens": 352601,
+  "tokens_salida": 1989,
+  "costo_usd": 0.1219759,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-seguridad/9500000005-banco-de-honduras-sintetizado/corridas/2026-10-15-continuity-tests-1.md",
+      "estado-seguridad/9500000005-banco-de-honduras-sintetizado/corridas/salida-continuity-tests.md",
+      "estado-seguridad/9500000005-banco-de-honduras-sintetizado/resiliencia/2026-10/reporte-continuity-tests.md"
+    ],
+    "modificados": [
+      "estado-seguridad/9500000005-banco-de-honduras-sintetizado/corridas.json"
+    ],
+    "borrados": []
+  }
+}

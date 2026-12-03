@@ -1,0 +1,31 @@
+{
+  "n": 3,
+  "agente": "alexis",
+  "comando": "soa-status",
+  "argumento": "",
+  "inicio": "2026-12-03T19:53:00",
+  "estado": "success",
+  "error": false,
+  "segundos": 22,
+  "turnos": 7,
+  "tokens": 352903,
+  "tokens_salida": 2447,
+  "costo_usd": 0.26189759999999995,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/corridas/seguridad/2026-12-03-soa-status-1.html",
+      ".criterio/corridas/seguridad/2026-12-03-soa-status-1.md",
+      ".criterio/en-curso/<sesion>.json",
+      "estado-seguridad/9200000002-banco-de-guatemala-sintetizado/corridas/2026-10-15-soa-status-1.md",
+      "estado-seguridad/9200000002-banco-de-guatemala-sintetizado/corridas/salida-soa-status.md",
+      "estado-seguridad/9200000002-banco-de-guatemala-sintetizado/seguridad/2026-10/reporte-soa-status.md",
+      "estado-seguridad/9200000002-banco-de-guatemala-sintetizado/seguridad/2026-10/resultados.json"
+    ],
+    "modificados": [
+      ".criterio/corridas/seguridad/corridas.json",
+      "estado-seguridad/9200000002-banco-de-guatemala-sintetizado/corridas.json"
+    ],
+    "borrados": []
+  }
+}

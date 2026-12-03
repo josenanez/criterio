@@ -1,0 +1,43 @@
+{
+  "n": 1,
+  "agente": "alexis",
+  "comando": "security-setup",
+  "argumento": "seguridad/9400000004-banco-de-paraguay-sintetizado",
+  "inicio": "2026-12-03T20:37:24",
+  "estado": "success",
+  "error": false,
+  "segundos": 87,
+  "turnos": 30,
+  "tokens": 1081115,
+  "tokens_salida": 10189,
+  "costo_usd": 0.7995766,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/corridas/seguridad/2026-12-03-security-setup-1.html",
+      ".criterio/corridas/seguridad/2026-12-03-security-setup-1.md",
+      ".criterio/corridas/seguridad/corridas.json",
+      ".criterio/en-curso/<sesion>.json",
+      ".criterio/seguridad/9400000004/config.json",
+      ".criterio/terminos/aceptacion-criterio-security-2.1.0-2026-10-15.md",
+      ".criterio/terminos/aceptacion-criterio-security-2.1.0-2026-10-15.pdf",
+      ".criterio/terminos/aceptacion-criterio-security-2.1.0-2026-10-15.sha256",
+      ".criterio/terminos/aceptaciones.json",
+      "estado-seguridad/9400000004-banco-de-paraguay-sintetizado/cache/10-controles/A.5.15_control-acceso-q3_2026-09-30.pdf.md",
+      "estado-seguridad/9400000004-banco-de-paraguay-sintetizado/cache/10-controles/A.8.13_respaldos-septiembre_2026-09-30.pdf.md",
+      "estado-seguridad/9400000004-banco-de-paraguay-sintetizado/cache/20-accesos/SYS-PAR-01_revision-accesos_2026-09-10.xlsx.md",
+      "estado-seguridad/9400000004-banco-de-paraguay-sintetizado/cache/20-accesos/SYS-PAR-02_revision-accesos_2026-09-20.xlsx.md",
+      "estado-seguridad/9400000004-banco-de-paraguay-sintetizado/cache/30-terceros/PRV-PAR-01_evaluacion_2026-08-15.pdf.md",
+      "estado-seguridad/9400000004-banco-de-paraguay-sintetizado/cache/30-terceros/PRV-PAR-02_evaluacion_2026-01-10.pdf.md",
+      "estado-seguridad/9400000004-banco-de-paraguay-sintetizado/cache/manifest.json",
+      "estado-seguridad/9400000004-banco-de-paraguay-sintetizado/corridas.json",
+      "estado-seguridad/9400000004-banco-de-paraguay-sintetizado/corridas/2026-10-15-security-setup-1.md",
+      "estado-seguridad/9400000004-banco-de-paraguay-sintetizado/corridas/salida-security-setup.md",
+      "estado-seguridad/9400000004-banco-de-paraguay-sintetizado/seguridad/2026-09/ficha.json",
+      "estado-seguridad/9400000004-banco-de-paraguay-sintetizado/seguridad/2026-09/reporte-control-evidence.md",
+      "estado-seguridad/9400000004-banco-de-paraguay-sintetizado/seguridad/2026-09/resultados.json"
+    ],
+    "modificados": [],
+    "borrados": []
+  }
+}

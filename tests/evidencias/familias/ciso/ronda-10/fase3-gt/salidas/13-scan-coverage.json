@@ -1,0 +1,30 @@
+{
+  "n": 13,
+  "agente": "guillermo",
+  "comando": "scan-coverage",
+  "argumento": "",
+  "inicio": "2026-12-03T19:59:07",
+  "estado": "success",
+  "error": false,
+  "segundos": 23,
+  "turnos": 10,
+  "tokens": 418513,
+  "tokens_salida": 2301,
+  "costo_usd": 0.1539911,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/corridas/vulnerabilidades/2026-12-03-scan-coverage-1.html",
+      ".criterio/corridas/vulnerabilidades/2026-12-03-scan-coverage-1.md",
+      ".criterio/en-curso/<sesion>.json",
+      "estado-seguridad/9200000002-banco-de-guatemala-sintetizado/corridas/2026-10-15-scan-coverage-1.md",
+      "estado-seguridad/9200000002-banco-de-guatemala-sintetizado/corridas/salida-scan-coverage.md",
+      "estado-seguridad/9200000002-banco-de-guatemala-sintetizado/vulnerabilidades/2026-10/reporte-scan-coverage.md"
+    ],
+    "modificados": [
+      ".criterio/corridas/vulnerabilidades/corridas.json",
+      "estado-seguridad/9200000002-banco-de-guatemala-sintetizado/corridas.json"
+    ],
+    "borrados": []
+  }
+}

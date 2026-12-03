@@ -1,0 +1,29 @@
+{
+  "n": 12,
+  "agente": "casandra",
+  "comando": "events-wake",
+  "argumento": "",
+  "inicio": "2026-12-03T20:36:42",
+  "estado": "success",
+  "error": false,
+  "segundos": 39,
+  "turnos": 13,
+  "tokens": 654207,
+  "tokens_salida": 3919,
+  "costo_usd": 0.38869319999999996,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-riesgos/9300000003-banco-de-costa-rica-sintetizado/corridas/2026-10-15-events-scan-2.md",
+      "estado-riesgos/9300000003-banco-de-costa-rica-sintetizado/corridas/2026-10-15-events-wake-1.md",
+      "estado-riesgos/9300000003-banco-de-costa-rica-sintetizado/corridas/salida-events-wake.md"
+    ],
+    "modificados": [
+      ".criterio/rastro-errores.log",
+      "estado-riesgos/9300000003-banco-de-costa-rica-sintetizado/corridas.json",
+      "estado-riesgos/9300000003-banco-de-costa-rica-sintetizado/corridas/salida-events-scan.md"
+    ],
+    "borrados": []
+  }
+}

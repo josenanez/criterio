@@ -1,0 +1,27 @@
+{
+  "n": 8,
+  "agente": "casandra",
+  "comando": "events-scan",
+  "argumento": "",
+  "inicio": "2026-12-03T20:58:03",
+  "estado": "success",
+  "error": false,
+  "segundos": 34,
+  "turnos": 11,
+  "tokens": 535590,
+  "tokens_salida": 3558,
+  "costo_usd": 0.3607004,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-riesgos/9400000004-banco-de-paraguay-sintetizado/corridas/2026-10-15-events-scan-1.md",
+      "estado-riesgos/9400000004-banco-de-paraguay-sintetizado/corridas/salida-events-scan.md",
+      "estado-riesgos/9400000004-banco-de-paraguay-sintetizado/eventos/2026-09/reporte-events-scan.md"
+    ],
+    "modificados": [
+      "estado-riesgos/9400000004-banco-de-paraguay-sintetizado/corridas.json"
+    ],
+    "borrados": []
+  }
+}

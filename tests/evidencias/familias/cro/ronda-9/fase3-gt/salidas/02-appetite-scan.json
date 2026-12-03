@@ -1,0 +1,28 @@
+{
+  "n": 2,
+  "agente": "severo",
+  "comando": "appetite-scan",
+  "argumento": "",
+  "inicio": "2026-12-03T20:06:50",
+  "estado": "success",
+  "error": false,
+  "segundos": 53,
+  "turnos": 15,
+  "tokens": 675391,
+  "tokens_salida": 5769,
+  "costo_usd": 0.5061948000000001,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-riesgos/9200000002-banco-de-guatemala-sintetizado/apetito/2026-09/reporte-appetite-scan.md",
+      "estado-riesgos/9200000002-banco-de-guatemala-sintetizado/corridas/2026-10-15-appetite-scan-1.md",
+      "estado-riesgos/9200000002-banco-de-guatemala-sintetizado/corridas/salida-appetite-scan.md",
+      "estado-riesgos/9200000002-banco-de-guatemala-sintetizado/indice.json"
+    ],
+    "modificados": [
+      "estado-riesgos/9200000002-banco-de-guatemala-sintetizado/corridas.json"
+    ],
+    "borrados": []
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "n": 16,
+  "agente": "amparo",
+  "comando": "resilience-scan",
+  "argumento": "",
+  "inicio": "2026-12-03T20:02:21",
+  "estado": "success",
+  "error": false,
+  "segundos": 52,
+  "turnos": 18,
+  "tokens": 647036,
+  "tokens_salida": 5280,
+  "costo_usd": 0.5221899999999999,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/corridas/resiliencia/2026-12-03-resilience-scan-1.html",
+      ".criterio/corridas/resiliencia/2026-12-03-resilience-scan-1.md",
+      ".criterio/corridas/resiliencia/corridas.json",
+      ".criterio/en-curso/<sesion>.json",
+      "estado-seguridad/9200000002-banco-de-guatemala-sintetizado/corridas/2026-10-15-resilience-scan-1.md",
+      "estado-seguridad/9200000002-banco-de-guatemala-sintetizado/corridas/salida-resilience-scan.md",
+      "estado-seguridad/9200000002-banco-de-guatemala-sintetizado/resiliencia/2026-09/reporte-resilience-scan.md"
+    ],
+    "modificados": [
+      "estado-seguridad/9200000002-banco-de-guatemala-sintetizado/corridas.json"
+    ],
+    "borrados": []
+  }
+}

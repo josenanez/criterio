@@ -1,0 +1,28 @@
+{
+  "n": 8,
+  "agente": "alexis",
+  "comando": "security-wake",
+  "argumento": "",
+  "inicio": "2026-12-03T20:18:38",
+  "estado": "success",
+  "error": false,
+  "segundos": 54,
+  "turnos": 21,
+  "tokens": 773302,
+  "tokens_salida": 5823,
+  "costo_usd": 0.5099899999999999,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-seguridad/9300000003-banco-de-costa-rica-sintetizado/corridas/2026-10-15-security-scan-2.md",
+      "estado-seguridad/9300000003-banco-de-costa-rica-sintetizado/corridas/2026-10-15-security-wake-1.md",
+      "estado-seguridad/9300000003-banco-de-costa-rica-sintetizado/corridas/salida-security-wake.md"
+    ],
+    "modificados": [
+      "estado-seguridad/9300000003-banco-de-costa-rica-sintetizado/corridas.json",
+      "estado-seguridad/9300000003-banco-de-costa-rica-sintetizado/corridas/salida-security-scan.md"
+    ],
+    "borrados": []
+  }
+}

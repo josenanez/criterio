@@ -1,0 +1,31 @@
+{
+  "n": 14,
+  "agente": "guillermo",
+  "comando": "vuln-wake",
+  "argumento": "",
+  "inicio": "2026-12-03T20:22:54",
+  "estado": "success",
+  "error": false,
+  "segundos": 50,
+  "turnos": 13,
+  "tokens": 497328,
+  "tokens_salida": 5244,
+  "costo_usd": 0.39324059999999994,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/corridas/vulnerabilidades/2026-12-03-vuln-wake-1.html",
+      ".criterio/corridas/vulnerabilidades/2026-12-03-vuln-wake-1.md",
+      ".criterio/en-curso/<sesion>.json",
+      "estado-seguridad/9300000003-banco-de-costa-rica-sintetizado/corridas/2026-10-15-vuln-scan-2.md",
+      "estado-seguridad/9300000003-banco-de-costa-rica-sintetizado/corridas/2026-10-15-vuln-wake-1.md",
+      "estado-seguridad/9300000003-banco-de-costa-rica-sintetizado/corridas/salida-vuln-wake.md"
+    ],
+    "modificados": [
+      ".criterio/corridas/vulnerabilidades/corridas.json",
+      "estado-seguridad/9300000003-banco-de-costa-rica-sintetizado/corridas.json",
+      "estado-seguridad/9300000003-banco-de-costa-rica-sintetizado/corridas/salida-vuln-scan.md"
+    ],
+    "borrados": []
+  }
+}

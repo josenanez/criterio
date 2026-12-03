@@ -1,0 +1,28 @@
+{
+  "n": 13,
+  "agente": "guillermo",
+  "comando": "scan-coverage",
+  "argumento": "",
+  "inicio": "2026-12-03T20:22:23",
+  "estado": "success",
+  "error": false,
+  "segundos": 31,
+  "turnos": 9,
+  "tokens": 409773,
+  "tokens_salida": 3572,
+  "costo_usd": 0.1504939,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-seguridad/9300000003-banco-de-costa-rica-sintetizado/corridas/2026-10-15-scan-coverage-1.md",
+      "estado-seguridad/9300000003-banco-de-costa-rica-sintetizado/corridas/2026-10-15-scan-coverage-2.md",
+      "estado-seguridad/9300000003-banco-de-costa-rica-sintetizado/corridas/salida-scan-coverage.md",
+      "estado-seguridad/9300000003-banco-de-costa-rica-sintetizado/vulnerabilidades/2026-10/reporte-scan-coverage.md"
+    ],
+    "modificados": [
+      "estado-seguridad/9300000003-banco-de-costa-rica-sintetizado/corridas.json"
+    ],
+    "borrados": []
+  }
+}

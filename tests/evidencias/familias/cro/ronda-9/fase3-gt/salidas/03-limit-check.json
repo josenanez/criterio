@@ -1,0 +1,26 @@
+{
+  "n": 3,
+  "agente": "severo",
+  "comando": "limit-check",
+  "argumento": "",
+  "inicio": "2026-12-03T20:07:43",
+  "estado": "success",
+  "error": false,
+  "segundos": 32,
+  "turnos": 9,
+  "tokens": 465345,
+  "tokens_salida": 4493,
+  "costo_usd": 0.1824615,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-riesgos/9200000002-banco-de-guatemala-sintetizado/corridas/2026-10-15-limit-check-1.md",
+      "estado-riesgos/9200000002-banco-de-guatemala-sintetizado/corridas/salida-limit-check.md"
+    ],
+    "modificados": [
+      "estado-riesgos/9200000002-banco-de-guatemala-sintetizado/corridas.json"
+    ],
+    "borrados": []
+  }
+}

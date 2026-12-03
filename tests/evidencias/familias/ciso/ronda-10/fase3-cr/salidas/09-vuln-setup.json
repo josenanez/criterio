@@ -1,0 +1,46 @@
+{
+  "n": 9,
+  "agente": "guillermo",
+  "comando": "vuln-setup",
+  "argumento": "seguridad/9300000003-banco-de-costa-rica-sintetizado",
+  "inicio": "2026-12-03T20:19:32",
+  "estado": "success",
+  "error": false,
+  "segundos": 90,
+  "turnos": 28,
+  "tokens": 1092513,
+  "tokens_salida": 9934,
+  "costo_usd": 0.7555997999999999,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/corridas/vulnerabilidades/2026-12-03-vuln-setup-1.html",
+      ".criterio/corridas/vulnerabilidades/2026-12-03-vuln-setup-1.md",
+      ".criterio/corridas/vulnerabilidades/corridas.json",
+      ".criterio/en-curso/<sesion>.json",
+      ".criterio/terminos/aceptacion-criterio-vulnerability-2.1.0-2026-10-15.md",
+      ".criterio/terminos/aceptacion-criterio-vulnerability-2.1.0-2026-10-15.pdf",
+      ".criterio/terminos/aceptacion-criterio-vulnerability-2.1.0-2026-10-15.sha256",
+      ".criterio/vulnerabilidades/9300000003/config.json",
+      "estado-seguridad/9300000003-banco-de-costa-rica-sintetizado/cache/00-referencia/calendario-continuidad_2026-09-30.xlsx.md",
+      "estado-seguridad/9300000003-banco-de-costa-rica-sintetizado/cache/00-referencia/declaracion-aplicabilidad_2026-09-30.xlsx.md",
+      "estado-seguridad/9300000003-banco-de-costa-rica-sintetizado/cache/00-referencia/inventario-activos_2026-09-30.xlsx.md",
+      "estado-seguridad/9300000003-banco-de-costa-rica-sintetizado/cache/00-referencia/matriz-notificaciones_2026-09-30.xlsx.md",
+      "estado-seguridad/9300000003-banco-de-costa-rica-sintetizado/cache/00-referencia/normativa_costa-rica_2026-09-30.pdf.md",
+      "estado-seguridad/9300000003-banco-de-costa-rica-sintetizado/cache/00-referencia/politicas-seguridad_2026-09-30.docx.md",
+      "estado-seguridad/9300000003-banco-de-costa-rica-sintetizado/cache/00-referencia/sistemas_2026-09-30.xlsx.md",
+      "estado-seguridad/9300000003-banco-de-costa-rica-sintetizado/cache/00-referencia/terceros_2026-09-30.xlsx.md",
+      "estado-seguridad/9300000003-banco-de-costa-rica-sintetizado/corridas/2026-10-15-vuln-setup-1.md",
+      "estado-seguridad/9300000003-banco-de-costa-rica-sintetizado/corridas/salida-vuln-setup.md",
+      "estado-seguridad/9300000003-banco-de-costa-rica-sintetizado/vulnerabilidades/2026-09/reporte-vuln-sla.md",
+      "estado-seguridad/9300000003-banco-de-costa-rica-sintetizado/vulnerabilidades/2026-09/resultados.json"
+    ],
+    "modificados": [
+      ".criterio/terminos/aceptaciones.json",
+      "estado-seguridad/9300000003-banco-de-costa-rica-sintetizado/cache/manifest.json",
+      "estado-seguridad/9300000003-banco-de-costa-rica-sintetizado/corridas.json",
+      "seguridad/9300000003-banco-de-costa-rica-sintetizado/_CRITERIO_SEGURIDAD.txt"
+    ],
+    "borrados": []
+  }
+}

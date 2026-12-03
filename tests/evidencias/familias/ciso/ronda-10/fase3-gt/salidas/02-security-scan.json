@@ -1,0 +1,32 @@
+{
+  "n": 2,
+  "agente": "alexis",
+  "comando": "security-scan",
+  "argumento": "",
+  "inicio": "2026-12-03T19:51:51",
+  "estado": "success",
+  "error": false,
+  "segundos": 69,
+  "turnos": 25,
+  "tokens": 605247,
+  "tokens_salida": 8396,
+  "costo_usd": 0.5985078,
+  "modelo": "claude-opus-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/corridas/seguridad/2026-12-03-security-scan-1.html",
+      ".criterio/corridas/seguridad/2026-12-03-security-scan-1.md",
+      ".criterio/corridas/seguridad/corridas.json",
+      ".criterio/en-curso/<sesion>.json",
+      "estado-seguridad/9200000002-banco-de-guatemala-sintetizado/corridas/2026-10-15-security-scan-1.md",
+      "estado-seguridad/9200000002-banco-de-guatemala-sintetizado/corridas/salida-security-scan.md",
+      "estado-seguridad/9200000002-banco-de-guatemala-sintetizado/indice.json",
+      "estado-seguridad/9200000002-banco-de-guatemala-sintetizado/seguridad/2026-09/reporte-security-scan.md"
+    ],
+    "modificados": [
+      "estado-seguridad/9200000002-banco-de-guatemala-sintetizado/cache/manifest.json",
+      "estado-seguridad/9200000002-banco-de-guatemala-sintetizado/corridas.json"
+    ],
+    "borrados": []
+  }
+}

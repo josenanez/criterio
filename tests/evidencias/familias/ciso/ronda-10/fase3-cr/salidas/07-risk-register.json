@@ -1,0 +1,30 @@
+{
+  "n": 7,
+  "agente": "alexis",
+  "comando": "risk-register",
+  "argumento": "",
+  "inicio": "2026-12-03T20:18:15",
+  "estado": "success",
+  "error": false,
+  "segundos": 23,
+  "turnos": 10,
+  "tokens": 409703,
+  "tokens_salida": 2455,
+  "costo_usd": 0.137658,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/corridas/seguridad/2026-12-03-risk-register-1.html",
+      ".criterio/corridas/seguridad/2026-12-03-risk-register-1.md",
+      ".criterio/en-curso/<sesion>.json",
+      "estado-seguridad/9300000003-banco-de-costa-rica-sintetizado/corridas/2026-10-15-risk-register-1.md",
+      "estado-seguridad/9300000003-banco-de-costa-rica-sintetizado/corridas/salida-risk-register.md",
+      "estado-seguridad/9300000003-banco-de-costa-rica-sintetizado/seguridad/2026-10/reporte-risk-register.md"
+    ],
+    "modificados": [
+      ".criterio/corridas/seguridad/corridas.json",
+      "estado-seguridad/9300000003-banco-de-costa-rica-sintetizado/corridas.json"
+    ],
+    "borrados": []
+  }
+}
