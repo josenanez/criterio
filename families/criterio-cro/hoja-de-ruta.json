@@ -364,6 +364,56 @@
   },
   {
    "incremento": 11,
+   "version": "1.8.0",
+   "estado": "liberada",
+   "industrias": [],
+   "paises": [
+    {
+     "codigo": "GT",
+     "nombre": {
+      "es": "Guatemala",
+      "en": "Guatemala"
+     }
+    },
+    {
+     "codigo": "CR",
+     "nombre": {
+      "es": "Costa Rica",
+      "en": "Costa Rica"
+     }
+    },
+    {
+     "codigo": "PY",
+     "nombre": {
+      "es": "Paraguay",
+      "en": "Paraguay"
+     }
+    },
+    {
+     "codigo": "HN",
+     "nombre": {
+      "es": "Honduras",
+      "en": "Honduras"
+     }
+    }
+   ],
+   "es": {
+    "titulo": "Guatemala, Costa Rica, Paraguay y Honduras: el plan atado a su exceso",
+    "entra": [
+     "Cada plan atado al exceso que atiende por su fecha de corte; las columnas del requerimiento: riesgo_id, limite_id, kri_id, fecha_corte y monto_perdida_bruta"
+    ],
+    "prueba": "Los paquetes de la fase 3 de los cuatro países, regenerados: 7 de 7 señales en cada uno contra la clave del analista, ninguna de más, con punto y con coma decimal"
+   },
+   "en": {
+    "titulo": "Guatemala, Costa Rica, Paraguay and Honduras: the plan tied to its breach",
+    "entra": [
+     "Each plan tied to the breach it addresses by its cut-off date; the requirement's columns: riesgo_id, limite_id, kri_id, fecha_corte and monto_perdida_bruta"
+    ],
+    "prueba": "The four countries' regenerated phase-3 packages: 7 of 7 signals in each against the analyst's key, none extra, with point and comma decimals"
+   }
+  },
+  {
+   "incremento": 12,
    "version": null,
    "estado": "siguiente",
    "industrias": [],

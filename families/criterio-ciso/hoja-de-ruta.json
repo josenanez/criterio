@@ -425,6 +425,60 @@
     ],
     "prueba": "Alexis, Guillermo and Amparo on the 4 entities: every seeded signal, none extra, and 141 of 141 fields in each"
    }
+  },
+  {
+   "incremento": 15,
+   "version": "2.2.0",
+   "estado": "liberada",
+   "industrias": [],
+   "paises": [
+    {
+     "codigo": "GT",
+     "nombre": {
+      "es": "Guatemala",
+      "en": "Guatemala"
+     }
+    },
+    {
+     "codigo": "CR",
+     "nombre": {
+      "es": "Costa Rica",
+      "en": "Costa Rica"
+     }
+    },
+    {
+     "codigo": "PY",
+     "nombre": {
+      "es": "Paraguay",
+      "en": "Paraguay"
+     }
+    },
+    {
+     "codigo": "HN",
+     "nombre": {
+      "es": "Honduras",
+      "en": "Honduras"
+     }
+    }
+   ],
+   "es": {
+    "titulo": "Guatemala, Costa Rica, Paraguay y Honduras: las tablas del requerimiento de la fase 3",
+    "entra": [
+     "La revisión de accesos en tabla, con la señal nueva de la revocación o el cambio sin fecha de ejecución",
+     "La lista de activos escaneados como cobertura: el activo que está sin hallazgos salió limpio; y la fila de una exportación prueba que su código se escaneó",
+     "Las columnas del requerimiento: sistema_id, tercero_id, activo_id, en_alcance_escaneo y la severidad del escáner; material de prueba de un banco guatemalteco"
+    ],
+    "prueba": "Los paquetes de la fase 3 de los cuatro países, regenerados: 11 de 11 señales en cada uno contra la clave del analista escrita antes de correr, ninguna de más"
+   },
+   "en": {
+    "titulo": "Guatemala, Costa Rica, Paraguay and Honduras: the phase-3 requirement's tables",
+    "entra": [
+     "The access review as a table, with the new signal for a revocation or change without an execution date",
+     "The list of scanned assets as coverage: an asset in it without findings was scanned clean; and an export row proves its code was scanned",
+     "The requirement's columns: sistema_id, tercero_id, activo_id, en_alcance_escaneo and the scanner's severity; test material for a Guatemalan bank"
+    ],
+    "prueba": "The four countries' regenerated phase-3 packages: 11 of 11 signals in each against the analyst's key written before running, none extra"
+   }
   }
  ]
 }
