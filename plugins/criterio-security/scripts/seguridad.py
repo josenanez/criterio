@@ -433,6 +433,8 @@ def escaneos(docs: Path, cfg: dict, no_proc: list, excl: list) -> list[dict]:
             activos.add(norm(x["activo"]))
             if x.get("id_activo") not in (None, ""):
                 ids[norm(x["id_activo"])] = norm(x["activo"])
+                # El inventario nombra el activo por su código: la fila prueba que ese código se escaneó.
+                activos.add(norm(x["id_activo"]))
             # Un hallazgo que el escáner ya no detecta (Tenable, «fixed», F-08) prueba que el activo se
             # escaneó, y no está abierto.
             if norm(x.get("estado")) in FIJADO:
