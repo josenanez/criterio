@@ -10,10 +10,12 @@ se juzga contra otra cosa: la evidencia de que alguien pidió esto, el criterio 
 se va a saber si quedó bien, y si lo que se decidió construir lo está construyendo
 alguien.
 
-Las once señales las calcula `producto.py`. **Este skill dice qué significan.** Ninguna
+Las catorce señales las calcula `producto.py`. **Este skill dice qué significan.** Ninguna
 de las dos cosas se hace en el otro sitio: el código no opina y este documento no cuenta.
 
-## Las once señales
+## Las catorce señales
+
+Tres de ellas siguen la cadena del AI-Native SDLC Playbook y las explica **intent-record**: `spec_without_intent`, `intent_changed_after_spec` y `build_without_plan`.
 
 | Señal | Qué es | Por qué importa |
 |---|---|---|

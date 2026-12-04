@@ -35,6 +35,7 @@ fallas = []
 # dispare hace fallar la puerta: hay que decidir si se le construye material o si se
 # declara, pero no se puede ignorar.
 SIN_MATERIAL = {
+    "spec_without_intent": "el corpus de Alba no trae una especificación sin intención; la siembra trae la intención cambiada después y la construcción sin plan",
     # Las cinco que el corpus de los tres agentes no contiene. Todas disparan sobre la
     # organización sintética de `organizacion.py`, así que no son señales muertas: es
     # material que al corpus le falta, y el sitio donde está escrito que le falta.

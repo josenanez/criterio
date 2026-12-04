@@ -76,8 +76,9 @@ literales de `criterio-portfolio`, porque son método y no rol.
 
 | Skill | Qué encapsula | De quién es |
 |---|---|---|
+| `intent-record` | La cadena intent.md, spec.md y plan.md de cada requerimiento, del AI-Native SDLC Playbook de Anthropic | Propia de Alba |
 | `requirement-record` | **El contrato de datos de Alba.** Esquema, extracción, citación, los cinco estados y qué exige cada uno | Propia de Alba |
-| `product-health` | Las once señales, los cuatro umbrales, en qué orden se leen y **cuál no es hallazgo** | Propia de Alba |
+| `product-health` | Las catorce señales, los cuatro umbrales, en qué orden se leen y **cuál no es hallazgo** | Propia de Alba |
 | `demand-evidence` | Qué cuenta como evidencia de que alguien pidió algo, qué no cuenta aunque lo parezca, y cómo envejece | Propia de Alba |
 | `discovery-synthesis` | Entrevistas y tickets en temas con la cita. Un tema es un conjunto de citas, no una afirmación | Propia de Alba |
 | `assumption-tracking` | El supuesto escrito de forma que puede resultar falso, y el día en que se vuelve riesgo registrado | Propia de Alba |
@@ -227,7 +228,7 @@ Y hay una costura con el proyecto, porque el objeto cambia de manos:
 | **Qué hace Alba** | Todo | **Solo leer**, para saber si su producto se está construyendo |
 
 Tres scripts, que son lo único que no opina. [`scripts/producto.py`](scripts/producto.py) hace
-la aritmética propia de Alba: las once señales, los cuatro umbrales, la cadencia y el
+la aritmética propia de Alba: las catorce señales, los cuatro umbrales, la cadencia y el
 solapamiento entre dos productos. [`scripts/texto.py`](scripts/texto.py) convierte el documento
 a texto, y [`scripts/portafolio.py`](scripts/portafolio.py) aporta la parte de la ficha de proyecto que Alba
 crea con el acta. **Los dos últimos son copias literales de los de Vera, no importaciones**,

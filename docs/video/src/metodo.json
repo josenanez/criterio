@@ -192,6 +192,11 @@
    [
     "pmo",
     "vera",
+    "benefits-realization"
+   ],
+   [
+    "pmo",
+    "vera",
     "commitment-tracking"
    ],
    [
@@ -298,6 +303,11 @@
     "pmo",
     "alba",
     "governance-artifacts"
+   ],
+   [
+    "pmo",
+    "alba",
+    "intent-record"
    ],
    [
     "pmo",
@@ -911,7 +921,7 @@
    ]
   ],
   "agentes": 27,
-  "skills": 112,
+  "skills": 114,
   "compartidas": 24,
   "roles": 12
  },

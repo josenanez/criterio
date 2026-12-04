@@ -76,8 +76,9 @@ copies from `criterio-portfolio`, because they are method and not role.
 
 | Skill | What it encapsulates | Whose it is |
 |---|---|---|
+| `intent-record` | Each requirement's intent.md, spec.md and plan.md chain, from Anthropic's AI-Native SDLC Playbook | Alba's own |
 | `requirement-record` | **Alba's data contract.** Schema, extraction, citation, the five states and what each one demands | Alba's own |
-| `product-health` | The eleven signals, the four thresholds, in what order they are read and **which one is not a finding** | Alba's own |
+| `product-health` | The fourteen signals, the four thresholds, in what order they are read and **which one is not a finding** | Alba's own |
 | `demand-evidence` | What counts as evidence that somebody asked for something, what does not count even if it looks like it, and how it ages | Alba's own |
 | `discovery-synthesis` | Interviews and tickets into themes with the citation. A theme is a set of quotations, not a claim | Alba's own |
 | `assumption-tracking` | The assumption written so that it can turn out false, and the day it becomes a recorded risk | Alba's own |
@@ -226,7 +227,7 @@ And there is a seam with the project, because the object changes hands:
 | **What Alba does** | Everything | **Read only**, to know whether her product is being built |
 
 Three scripts, which are the only thing that does not opine.
-[`scripts/producto.py`](scripts/producto.py) does Alba's own arithmetic: the eleven signals, the
+[`scripts/producto.py`](scripts/producto.py) does Alba's own arithmetic: the fourteen signals, the
 four thresholds, the cadence and the overlap between two products.
 [`scripts/texto.py`](scripts/texto.py) turns the document into text, and
 [`scripts/portafolio.py`](scripts/portafolio.py) contributes the part of the project record that Alba creates

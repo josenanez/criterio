@@ -85,6 +85,13 @@ el informe y **no** levanta alerta: es viejo, no es falso.
 | `vendor_invoiced_without_delivery` | Hay facturación declarada y **ni un** entregable aceptado | — siempre |
 | `vendor_invoiced_over_accepted` | La facturación supera la suma de los montos de los entregables aceptados | — siempre |
 
+Los beneficios del caso de negocio, con **benefits-realization**:
+
+| Señal | Habla cuando | Clave |
+|---|---|---|
+| `benefit_unmeasured` | La fecha del beneficio pasó y ningún documento lo mide | — siempre |
+| `benefit_below_target` | Lo medido quedó por debajo de la meta del caso de negocio | — siempre |
+
 **El silencio cuando no pasó nada es la característica, no la falla.** Un agente que reporta
 todos los lunes haya o no noticia se ignora en un mes.
 
