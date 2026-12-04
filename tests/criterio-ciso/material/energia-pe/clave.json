@@ -457,6 +457,14 @@
   {
    "signal": "restore_test_overdue",
    "key": "prueba:restauracion_de_la_base_de_clientes"
+  },
+  {
+   "signal": "backup_gap_over_rpo",
+   "key": "respaldo:core"
+  },
+  {
+   "signal": "backup_gap_over_rpo",
+   "key": "respaldo:nomina"
   }
  ]
 }

@@ -1,0 +1,12 @@
+sistema;fecha;hora;resultado
+Core;2026-10-08;01:00;exitoso
+Correo;2026-10-08;02:00;exitoso
+Core;2026-10-09;01:00;exitoso
+Core;2026-10-10;01:00;exitoso
+Correo;2026-10-10;02:00;exitoso
+Core;2026-10-11;01:00;exitoso
+Core;2026-10-12;01:00;exitoso
+Correo;2026-10-12;02:00;exitoso
+Core;2026-10-13;01:00;exitoso
+Core;2026-10-14;01:00;exitoso
+Correo;2026-10-14;02:00;exitoso

@@ -431,6 +431,10 @@
    "key": "cobertura:bas_ws_finanzas_01"
   },
   {
+   "signal": "pentest_closed_without_retest",
+   "key": "retest:pt_02"
+  },
+  {
    "signal": "incident_response_late",
    "key": "contencion:INC-BAS-102"
   },

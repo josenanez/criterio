@@ -157,10 +157,10 @@ estado-seguridad/
 | `30-terceros/` | Las evaluaciones de seguridad de cada tercero: el cuestionario, el informe o la certificación que entregó, con su fecha | Alexis |
 | `40-riesgos/` | El registro de riesgos, con la decisión sobre cada uno, quién aceptó y hasta cuándo, y el documento de cada aceptación | Alexis |
 | `50-escaneos/` | Las exportaciones del escáner de vulnerabilidades, en CSV o Excel, con la fecha del escaneo en el nombre, y el catálogo KEV de CISA tal como se descarga | Guillermo |
-| `60-remediacion/` | El seguimiento de la remediación —cada vulnerabilidad con su estado y su fecha de cierre— y el registro de excepciones con su aprobación y su vencimiento | Guillermo |
+| `60-remediacion/` | El seguimiento de la remediación —cada vulnerabilidad con su estado y su fecha de cierre— y el registro de excepciones con su aprobación y su vencimiento; `pentest` con los hallazgos de las pruebas de penetración y su retest | Guillermo |
 | `70-incidentes/` | El informe de cada incidente, con su línea de tiempo —la detección, la contención y el cierre— y cada notificación que se hizo, con su constancia | Amparo |
 | `80-revisiones/` | La revisión posterior de cada incidente: las lecciones aprendidas y las acciones que salen de ellas | Amparo |
-| `90-continuidad/` | El informe de cada prueba del plan de continuidad, del de recuperación y de cada restauración de un respaldo, con su fecha y su resultado | Amparo |
+| `90-continuidad/` | El informe de cada prueba del plan de continuidad, del de recuperación y de cada restauración de un respaldo, con su fecha y su resultado; `bia` con el RPO de cada sistema y `respaldos` con la bitácora de la herramienta de respaldo | Amparo |
 
 **`estado-seguridad/`** · Lo que escriben Alexis, Guillermo y Amparo: la configuración, la ficha de cada periodo, los informes y los índices. Ninguna persona lo edita, y ningún agente escribe fuera de aquí.
 <!-- /ciso:carpetas -->
@@ -206,8 +206,8 @@ agente se lee sola.**
 | | De qué responde | Lo que nunca hace | Su página | Sus pruebas |
 |---|---|---|---|---|
 | **Alexis** · el gobierno y los controles | La declaración de aplicabilidad contra la evidencia: cada control aplicable con su responsable y la evidencia de que operó en su periodicidad, las revisiones de acceso de cada sistema, las evaluaciones de cada tercero crítico y las aceptaciones de riesgo que pasaron su fecha | No acepta un riesgo, no declara cumplido un control, no califica la madurez de la organización ni la certifica contra la ISO/IEC 27001, y no abre credenciales, llaves ni respaldos | [criterio-security](../../plugins/criterio-security/README.es.md) · 10 comandos, 3 skills | [resultados](../../tests/criterio-security/RESULTADOS.md) |
-| **Guillermo** · las vulnerabilidades | Cada vulnerabilidad de las exportaciones del escáner contra el plazo de su severidad en la política, el catálogo KEV, las excepciones aprobadas, los cierres que ningún escaneo prueba y los activos del inventario que ningún escaneo cubre | No corre un escaneo, no se conecta a un sistema ni a una consola, no aprueba una excepción y no publica en Rostrum las vulnerabilidades abiertas salvo que la configuración lo diga | [criterio-vulnerability](../../plugins/criterio-vulnerability/README.es.md) · 8 comandos, 3 skills | [resultados](../../tests/criterio-vulnerability/RESULTADOS.md) |
-| **Amparo** · la respuesta y la recuperación | Cada incidente contra los plazos de la política y la matriz de notificaciones: la contención de su severidad, cada notificación al supervisor, a la autoridad de datos o a los clientes, y su revisión posterior; y las pruebas de continuidad, de recuperación y de restauración contra su calendario | No notifica a nadie, no declara ni cierra un incidente, no ejecuta un plan de continuidad ni una restauración, y no abre respaldos | [criterio-resilience](../../plugins/criterio-resilience/README.es.md) · 8 comandos, 3 skills | [resultados](../../tests/criterio-resilience/RESULTADOS.md) |
+| **Guillermo** · las vulnerabilidades | Cada vulnerabilidad de las exportaciones del escáner contra el plazo de su severidad en la política, el catálogo KEV, las excepciones aprobadas, los cierres que ningún escaneo prueba y los activos del inventario que ningún escaneo cubre | No corre un escaneo, no se conecta a un sistema ni a una consola, no aprueba una excepción y no publica en Rostrum las vulnerabilidades abiertas salvo que la configuración lo diga | [criterio-vulnerability](../../plugins/criterio-vulnerability/README.es.md) · 9 comandos, 4 skills | [resultados](../../tests/criterio-vulnerability/RESULTADOS.md) |
+| **Amparo** · la respuesta y la recuperación | Cada incidente contra los plazos de la política y la matriz de notificaciones: la contención de su severidad, cada notificación al supervisor, a la autoridad de datos o a los clientes, y su revisión posterior; y las pruebas de continuidad, de recuperación y de restauración contra su calendario | No notifica a nadie, no declara ni cierra un incidente, no ejecuta un plan de continuidad ni una restauración, y no abre respaldos | [criterio-resilience](../../plugins/criterio-resilience/README.es.md) · 9 comandos, 4 skills | [resultados](../../tests/criterio-resilience/RESULTADOS.md) |
 | **Rostrum** · el portal | Publicar lo que escriben los agentes donde el equipo lo vea, y recibir la pregunta de quien no abre una carpeta | **No escribe en el estado ni recalcula nada**, y no decide nada | [criterio-server](../../plugins/criterio-server/README.es.md) · 3 comandos, uno para todas las familias | [resultados](../../tests/criterio-server/RESULTADOS.md) |
 <!-- /ciso:familia-agentes -->
 
@@ -277,7 +277,7 @@ La familia crece por incrementos. Cada uno es una versión con su prueba complet
 
 | Versión | Estado | Qué entra | Prueba |
 |---|---|---|---|
-| 0.1.0 | Liberada | **Alexis, Guillermo y Amparo, construidos, con el motor probado**<br>· Los comandos, sus siete skills y el motor, con las dieciséis señales: los controles, los accesos, los terceros y los riesgos de Alexis; las vulnerabilidades, el catálogo KEV y la cobertura de Guillermo; los incidentes, las notificaciones y las pruebas de Amparo<br>· Cualquier exportación de escáner en CSV o Excel con su mapeo de columnas, la severidad desde el CVSS v4.0 y el catálogo KEV de CISA<br>· Lo que nunca se abre: credenciales, llaves y respaldos, excluidos por omisión<br>· Material de banca, retail, salud y tecnología, con dos entidades de control | El motor contra la clave de todo el material: seis entidades de cuatro industrias, con sus controles |
+| 0.1.0 | Liberada | **Alexis, Guillermo y Amparo, construidos, con el motor probado**<br>· Los comandos, sus nueve skills y el motor, con las dieciséis señales: los controles, los accesos, los terceros y los riesgos de Alexis; las vulnerabilidades, el catálogo KEV y la cobertura de Guillermo; los incidentes, las notificaciones y las pruebas de Amparo<br>· Cualquier exportación de escáner en CSV o Excel con su mapeo de columnas, la severidad desde el CVSS v4.0 y el catálogo KEV de CISA<br>· Lo que nunca se abre: credenciales, llaves y respaldos, excluidos por omisión<br>· Material de banca, retail, salud y tecnología, con dos entidades de control | El motor contra la clave de todo el material: seis entidades de cuatro industrias, con sus controles |
 | 0.2.0 | Liberada | **La ronda de los tres agentes**<br>· La ronda con Alexis, Guillermo y Amparo sobre todo el material, con la clave que no ven<br>· Los defectos que encuentre, con su corrección y su verificación | La ronda completa, con el piso del margen del 95 % en señales y en datos (decisión 0020) |
 | 0.3.0 | Liberada | **Los escáneres de Tenable y de Microsoft Defender, cada uno desde su fuente**<br>· La exportación de hallazgos de Tenable Vulnerability Management, con su estado (F-08), y la de vulnerabilidades por dispositivo de Microsoft Defender, en JSON (F-09), cada una desde su documentación verificada<br>· Cuatro entidades más: energía y seguros, con una de control para cada fabricante | La ronda 2 con los tres agentes, sobre las cuatro entidades nuevas |
 | 1.0.0 | Liberada | **El lanzamiento: la 1.0.0**<br>· La familia se lanza estable, con sus rondas 1 y 2: la semana de su lanzamiento su versión es la 1.0.0 (decisión 0021) | Las rondas 1 y 2 con los tres agentes: 148 señales y 80 datos, con un piso del 97,4 % en las señales y del 95,4 % en los datos |
@@ -293,19 +293,22 @@ La familia crece por incrementos. Cada uno es una versión con su prueba complet
 | 2.1.0 | Liberada | **Más industrias: la construcción, el sector público, la logística y las telecomunicaciones**<br>· Material de prueba de una constructora y una autoridad pública en Panamá, y de un operador logístico y uno de telecomunicaciones en Colombia; sin un supervisor sectorial de incidentes, la matriz notifica al CSIRT nacional | Alexis, Guillermo y Amparo en las 4 entidades: todas las señales sembradas, ninguna de más, y 141 de 141 campos en cada una |
 | 2.2.0 | Liberada | **Guatemala, Costa Rica, Paraguay y Honduras: las tablas del requerimiento de la fase 3**<br>· La revisión de accesos en tabla, con la señal nueva de la revocación o el cambio sin fecha de ejecución<br>· La lista de activos escaneados como cobertura: el activo que está sin hallazgos salió limpio; y la fila de una exportación prueba que su código se escaneó<br>· Las columnas del requerimiento: sistema_id, tercero_id, activo_id, en_alcance_escaneo y la severidad del escáner; material de prueba de un banco guatemalteco | Los paquetes de la fase 3 de los cuatro países, regenerados: 11 de 11 señales en cada uno contra la clave del analista escrita antes de correr, ninguna de más |
 | 2.2.1 | Liberada | **Los paquetes de la fase 3 de cinco países, publicados**<br>· Los paquetes de Argentina, Guatemala, Costa Rica, Paraguay y Honduras como material de prueba, con la configuración y las fichas de cada agente y la clave del analista | 11 de 11 señales en cada uno de los cinco países contra la clave del analista escrita antes de correr, ninguna de más |
+| 2.3.0 | En curso | **Las pruebas de penetración y los respaldos**<br>· Guillermo sigue los hallazgos de las pruebas de penetración contra el plazo de su severidad y cada cierre contra su nueva prueba<br>· Amparo compara la bitácora de respaldos de cada sistema con el RPO de su análisis de impacto<br>· Los comandos pentest-check y backup-check, con sus skills pentest-record y backup-evidence | El motor contra la clave de las 21 entidades: 494 señales levantadas, ninguna sin levantar; falta la ronda con los agentes |
 
 <!-- /hoja de ruta -->
 
-## Los siete skills de la familia
+## Los nueve skills de la familia
 
 <!-- ciso:skills-familia · generado por scripts/familias.py; no se edita a mano -->
-Siete skills distintos entre los tres agentes. **Los que comparten son copias literales, no un módulo importado**: un plugin instalado tiene que correr solo. `scripts/sincronizar.py` las copia y `scripts/sincronizar.py --check` falla si se separan.
+Nueve skills distintos entre los tres agentes. **Los que comparten son copias literales, no un módulo importado**: un plugin instalado tiene que correr solo. `scripts/sincronizar.py` las copia y `scripts/sincronizar.py --check` falla si se separan.
 
 | Skill | Alexis | Guillermo | Amparo |
 |---|:--:|:--:|:--:|
+| `backup-evidence` | · | · | ● |
 | `continuity-record` | · | · | ● |
 | `control-evidence-record` | ● | · | · |
 | `incident-record` | · | · | ● |
+| `pentest-record` | · | ● | · |
 | `scanner-exports` | · | ● | · |
 | `security-intake` | ● | ● | ● |
 | `soa-and-risks` | ● | · | · |
@@ -323,8 +326,8 @@ material, con una clave que no ven: 148 señales y 80 datos, con un piso del 97,
 | Agente | Se instala | Su prueba |
 |---|---|---|
 | **Alexis** · El gobierno y los controles | `criterio-security` · 10 comandos, 3 skills | El motor, probado; una primera ronda con el agente; la completa, pendiente · [resultados](../../tests/criterio-security/RESULTADOS.md) |
-| **Guillermo** · Las vulnerabilidades | `criterio-vulnerability` · 8 comandos, 3 skills | El motor, probado; una primera ronda con el agente; la completa, pendiente · [resultados](../../tests/criterio-vulnerability/RESULTADOS.md) |
-| **Amparo** · La respuesta y la recuperación | `criterio-resilience` · 8 comandos, 3 skills | El motor, probado; una primera ronda con el agente; la completa, pendiente · [resultados](../../tests/criterio-resilience/RESULTADOS.md) |
+| **Guillermo** · Las vulnerabilidades | `criterio-vulnerability` · 9 comandos, 4 skills | El motor, probado; una primera ronda con el agente; la completa, pendiente · [resultados](../../tests/criterio-vulnerability/RESULTADOS.md) |
+| **Amparo** · La respuesta y la recuperación | `criterio-resilience` · 9 comandos, 4 skills | El motor, probado; una primera ronda con el agente; la completa, pendiente · [resultados](../../tests/criterio-resilience/RESULTADOS.md) |
 | **Rostrum** · el portal | `criterio-server` · 3 comandos, para todas las familias | — |
 
 Las pruebas usan material sintético construido sobre información real de empresas, anonimizada antes de procesarse: ningún nombre, identificación, cifra ni dato personal que permita reconocer a una empresa o a una persona se conserva ni se publica. Lo que se publica de cada prueba son sus resultados, sin datos.

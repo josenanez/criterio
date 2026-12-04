@@ -49,6 +49,7 @@ periodo, un proyecto, una ruta—, lo pide el propio comando.
 | La respuesta y la recuperación · La línea de tiempo de cada incidente | `/criterio-resilience:incident-timeline` | Cada incidente contra el plazo de contención de su severidad y su revisión posterior contra los días de la política |
 | La respuesta y la recuperación · Las notificaciones | `/criterio-resilience:notifications` | Cada notificación que pide la matriz, contra la que se hizo: a tiempo, tarde o sin hacer |
 | La respuesta y la recuperación · Las pruebas de continuidad | `/criterio-resilience:continuity-tests` | Cada prueba de continuidad, de recuperación y de restauración contra su calendario |
+| La respuesta y la recuperación · Los respaldos | `/criterio-resilience:backup-check` | Los sistemas que pasaron más tiempo que su punto de recuperación (RPO) sin un respaldo exitoso |
 | Compartir · Compartir hallazgos | `/criterio-resilience:share-findings` | Arma un resumen sin datos de lo que corrió este agente en esta carpeta y pregunta si quieres compartirlo; nada se envía |
 
 ## Los otros agentes de la familia

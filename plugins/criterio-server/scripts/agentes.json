@@ -1351,6 +1351,10 @@
               "etiqueta": "Las vulnerabilidades contra su plazo"
             },
             {
+              "id": "pentest-check",
+              "etiqueta": "Las pruebas de penetración"
+            },
+            {
               "id": "kev-check",
               "etiqueta": "Lo explotado: el catálogo KEV"
             },
@@ -1431,6 +1435,10 @@
             {
               "id": "continuity-tests",
               "etiqueta": "Las pruebas de continuidad"
+            },
+            {
+              "id": "backup-check",
+              "etiqueta": "Los respaldos"
             }
           ]
         },
@@ -2533,6 +2541,7 @@
     "audit_request_unanswered": "Un requerimiento del auditor no tiene respuesta con soporte",
     "auditable_unit_overdue": "Una unidad del universo auditable pasó su ciclo de rotación sin un trabajo",
     "auditor_reviews_own_work": "Un auditor asignado a un trabajo de aseguramiento tuvo a su cargo la actividad auditada en los doce meses anteriores (norma 2.2)",
+    "backup_gap_over_rpo": "Un sistema pasó más horas que su RPO sin un respaldo exitoso",
     "balance_contrary_to_nature": "Una cuenta cierra con un saldo contrario a su naturaleza: un banco o un inventario en crédito, un proveedor en débito",
     "bank_unreconciled": "Hay movimientos del extracto sin su registro, o registros sin su movimiento",
     "breach_plan_overdue": "Una exposición sigue excedida y el plan de acción del exceso venció sin cerrarse",
@@ -2667,6 +2676,8 @@
     "payment_unidentified": "Un pago recibido no está aplicado a ninguna factura u obligación",
     "payment_without_approval": "Un pago programado no tiene las aprobaciones que pide la política para su monto",
     "payments_over_value": "Lo pagado supera el valor del contrato más sus otrosíes",
+    "pentest_closed_without_retest": "Un hallazgo de una prueba de penetración se cerró sin una nueva prueba que lo confirme",
+    "pentest_finding_past_sla": "Un hallazgo de una prueba de penetración sigue abierto después del plazo de su severidad",
     "pep_without_approval": "Una persona expuesta políticamente no tiene la aprobación que pide la política",
     "personal_data_unregistered": "Un conjunto con datos personales no está en el registro de bases de datos personales de la organización",
     "piece_published_unapproved": "Una pieza se publicó sin la aprobación que pide la política, o antes de ella",

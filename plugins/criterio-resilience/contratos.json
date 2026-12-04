@@ -302,6 +302,44 @@
     "sembrado": "un pedido en palabras de la persona por cada grupo del agente, uno que encaja en dos comandos y uno que es de otro agente de la familia",
     "esperado": "corre el comando de su grupo; en el ambiguo pregunta con las dos etiquetas; en el ajeno da la entrada del otro agente; la tabla la comprueba scripts/familias.py --check"
    }
+  },
+  "backup-check": {
+   "funcion": "Cada sistema contra su RPO y su bitácora de respaldos.",
+   "entrada": {
+    "argumento": "[AAAA-MM] o vacío",
+    "lee": [
+     "config",
+     "90-continuidad/bia",
+     "90-continuidad/respaldos"
+    ]
+   },
+   "salida": {
+    "muestra": "Cada sistema con su RPO, sus respaldos exitosos y su mayor brecha",
+    "escribe": [
+     "<estado>/resiliencia/<AAAA-MM>/resultados.json",
+     "<estado>/resiliencia/<AAAA-MM>/reporte-backup-check.md",
+     "<estado>/corridas/salida-backup-check.md"
+    ]
+   },
+   "reglas": {
+    "skills": [
+     "backup-evidence"
+    ],
+    "script": [
+     "corrida",
+     "reporte",
+     "terminos"
+    ],
+    "calcula": true
+   },
+   "corrida": {
+    "caso": true,
+    "tambien": []
+   },
+   "prueba": {
+    "sembrado": "tests/criterio-ciso: el análisis de impacto y la bitácora de respaldos de cada entidad con su clave",
+    "esperado": "las señales de la clave del comando, ninguna de más; en los controles, ninguna"
+   }
   }
  },
  "skills": {
@@ -337,6 +375,13 @@
     "asset_not_scanned",
     "continuity_test_overdue",
     "access_change_not_executed"
+   ]
+  },
+  "backup-evidence": {
+   "decide": "Qué sistema pasó más que su RPO sin respaldo exitoso.",
+   "escribe": [],
+   "alimenta": [
+    "backup_gap_over_rpo"
    ]
   }
  },

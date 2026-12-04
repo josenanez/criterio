@@ -427,6 +427,14 @@
    "key": "cobertura:bco_ws_finanzas_01"
   },
   {
+   "signal": "pentest_finding_past_sla",
+   "key": "pentest:pt_01"
+  },
+  {
+   "signal": "pentest_closed_without_retest",
+   "key": "retest:pt_02"
+  },
+  {
    "signal": "incident_response_late",
    "key": "contencion:INC-BCO-102"
   },
@@ -457,6 +465,10 @@
   {
    "signal": "restore_test_overdue",
    "key": "prueba:restauracion_de_la_base_de_clientes"
+  },
+  {
+   "signal": "backup_gap_over_rpo",
+   "key": "respaldo:core"
   }
  ]
 }

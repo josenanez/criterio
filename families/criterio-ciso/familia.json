@@ -198,6 +198,33 @@
           "continuity_test_overdue",
           "restore_test_overdue"
         ]
+      },
+      {
+        "es": [
+          "Pruebas de penetración",
+          "Hallazgos abiertos después de su plazo y cerrados sin una nueva prueba"
+        ],
+        "en": [
+          "Penetration tests",
+          "Findings open past their deadline and closed with no retest"
+        ],
+        "senales": [
+          "pentest_finding_past_sla",
+          "pentest_closed_without_retest"
+        ]
+      },
+      {
+        "es": [
+          "Respaldos",
+          "Sistemas que pasaron más tiempo que su punto de recuperación sin un respaldo exitoso"
+        ],
+        "en": [
+          "Backups",
+          "Systems that went longer than their recovery point without a successful backup"
+        ],
+        "senales": [
+          "backup_gap_over_rpo"
+        ]
       }
     ]
   },
@@ -551,8 +578,26 @@
           }
         },
         {
-          "id": "kev-check",
+          "id": "pentest-check",
           "n": 3,
+          "es": {
+            "etiqueta": "Las pruebas de penetración",
+            "entrada": "`60-remediacion/pentest`: cada hallazgo con su severidad, informe, estado, cierre y retest; los plazos de `vulnerability.sla_days`",
+            "proceso": "Cada hallazgo abierto contra el plazo de su severidad; cada cierre contra su retest",
+            "reporte": "Los hallazgos con su severidad, su vencimiento y su retest",
+            "entrega": "Ningún hallazgo de una prueba de penetración queda abierto ni se cierra sin confirmarlo"
+          },
+          "en": {
+            "etiqueta": "Penetration tests",
+            "entrada": "`60-remediacion/pentest`: each finding with its severity, report, status, closure and retest; the deadlines in `vulnerability.sla_days`",
+            "proceso": "Every open finding against its severity's deadline; every closure against its retest",
+            "reporte": "Findings with severity, due date and retest",
+            "entrega": "No penetration test finding stays open or closes unconfirmed"
+          }
+        },
+        {
+          "id": "kev-check",
+          "n": 4,
           "es": {
             "etiqueta": "Lo explotado: el catálogo KEV",
             "entrada": "Las exportaciones de `50-escaneos/` y el catálogo KEV de CISA (F-06)",
@@ -576,7 +621,7 @@
         },
         {
           "id": "scan-coverage",
-          "n": 4,
+          "n": 5,
           "es": {
             "etiqueta": "La cobertura de los escaneos",
             "entrada": "El inventario de activos de `00-referencia/`, las exportaciones de `50-escaneos/` y el seguimiento de `60-remediacion/`",
@@ -601,7 +646,7 @@
         },
         {
           "id": "vuln-wake",
-          "n": 5,
+          "n": 6,
           "es": {
             "etiqueta": "Qué toca hoy",
             "entrada": "El estado y los documentos nuevos",
@@ -619,6 +664,7 @@
         },
         {
           "id": "share-findings",
+          "n": 7,
           "es": {
             "etiqueta": "Compartir hallazgos",
             "entrada": "El rastro local de las corridas de este agente, en `.criterio/corridas/`",
@@ -632,8 +678,7 @@
             "proceso": "The code builds a summary with no data —the plugin and its version, each command with how many times it ran and its median duration, each signal by its code with how many times it came up— and always asks whether you want to share it; nothing is sent (decision 0025)",
             "reporte": "The summary as is and, with a yes, the link to the repository's finding template, which the person opens",
             "entrega": "A summary with no data to share, only if you say yes"
-          },
-          "n": 6
+          }
         }
       ],
       "senales": [
@@ -661,6 +706,16 @@
           "id": "asset_not_scanned",
           "es": "Un activo del inventario no aparece en ningún escaneo de la ventana configurada",
           "en": "An inventory asset does not appear in any scan within the configured window"
+        },
+        {
+          "id": "pentest_finding_past_sla",
+          "es": "Un hallazgo de una prueba de penetración sigue abierto después del plazo de su severidad",
+          "en": "A penetration test finding is still open past its severity's deadline"
+        },
+        {
+          "id": "pentest_closed_without_retest",
+          "es": "Un hallazgo de una prueba de penetración se cerró sin una nueva prueba que lo confirme",
+          "en": "A penetration test finding was closed with no retest confirming it"
         }
       ],
       "area": "vulnerabilidades",
@@ -786,8 +841,26 @@
           }
         },
         {
-          "id": "resilience-wake",
+          "id": "backup-check",
           "n": 5,
+          "es": {
+            "etiqueta": "Los respaldos",
+            "entrada": "`90-continuidad/`: el análisis de impacto con el RPO de cada sistema y la bitácora de respaldos",
+            "proceso": "La mayor brecha entre respaldos exitosos de cada sistema, y la del último hasta el corte, contra su RPO",
+            "reporte": "Cada sistema con su RPO, sus respaldos exitosos y su mayor brecha",
+            "entrega": "Ningún sistema pierde más datos de los que su análisis de impacto admite"
+          },
+          "en": {
+            "etiqueta": "Backups",
+            "entrada": "`90-continuidad/`: the business impact analysis with each system's RPO and the backup log",
+            "proceso": "The largest gap between successful backups of each system, and from the last to the cut-off, against its RPO",
+            "reporte": "Each system with its RPO, successful backups and largest gap",
+            "entrega": "No system loses more data than its impact analysis allows"
+          }
+        },
+        {
+          "id": "resilience-wake",
+          "n": 6,
           "es": {
             "etiqueta": "Qué toca hoy",
             "entrada": "El estado y los documentos nuevos",
@@ -805,6 +878,7 @@
         },
         {
           "id": "share-findings",
+          "n": 7,
           "es": {
             "etiqueta": "Compartir hallazgos",
             "entrada": "El rastro local de las corridas de este agente, en `.criterio/corridas/`",
@@ -818,8 +892,7 @@
             "proceso": "The code builds a summary with no data —the plugin and its version, each command with how many times it ran and its median duration, each signal by its code with how many times it came up— and always asks whether you want to share it; nothing is sent (decision 0025)",
             "reporte": "The summary as is and, with a yes, the link to the repository's finding template, which the person opens",
             "entrega": "A summary with no data to share, only if you say yes"
-          },
-          "n": 6
+          }
         }
       ],
       "senales": [
@@ -847,6 +920,11 @@
           "id": "restore_test_overdue",
           "es": "La prueba de restauración de un respaldo crítico pasó su fecha, o no hay ninguna",
           "en": "A critical backup's restore test is past its date, or there is none"
+        },
+        {
+          "id": "backup_gap_over_rpo",
+          "es": "Un sistema pasó más horas que su RPO sin un respaldo exitoso",
+          "en": "A system went longer than its RPO without a successful backup"
         }
       ],
       "area": "resiliencia",
@@ -864,33 +942,41 @@
     }
   ],
   "skills": {
-    "security-intake": {
-      "es": "La estructura recomendada de la carpeta de seguridad, qué va en cada carpeta y qué agente la usa, cómo se nombran la evidencia y las exportaciones, y qué nunca se deja ahí",
-      "en": "The recommended structure of the security folder, what goes in each folder and which agent uses it, how evidence and exports are named, and what is never left there"
+    "backup-evidence": {
+      "es": "Los respaldos de cada sistema contra el RPO de su análisis de impacto",
+      "en": "Each system's backups against its business impact analysis RPO"
+    },
+    "continuity-record": {
+      "es": "El calendario de continuidad y cómo se lleva a la ficha cada prueba —de continuidad, de recuperación, de restauración— con su fecha y su resultado",
+      "en": "The continuity calendar and how each test —continuity, recovery, restore— goes into the record with its date and its result"
     },
     "control-evidence-record": {
       "es": "Cómo se lleva a la ficha la evidencia de un control, una revisión de accesos y la evaluación de un tercero: qué cuenta como evidencia, la fecha que cubre y la cita",
       "en": "How a control's evidence, an access review and a third-party assessment go into the record: what counts as evidence, the date it covers and the citation"
     },
-    "soa-and-risks": {
-      "es": "La declaración de aplicabilidad y el registro de riesgos: sus columnas, qué es un control aplicable e implementado, la periodicidad y qué es una aceptación de riesgo con su fecha de revisión",
-      "en": "The statement of applicability and the risk register: their columns, what an applicable and implemented control is, the frequency, and what a risk acceptance with its review date is"
+    "incident-record": {
+      "es": "Cómo se lleva un incidente a la ficha: su severidad, la detección, la contención y el cierre con su hora, los datos personales y los clientes afectados, cada notificación con su constancia y su revisión posterior",
+      "en": "How an incident goes into the record: its severity, the detection, containment and closure with their time, personal data and affected customers, each notification with its record and its post-incident review"
+    },
+    "pentest-record": {
+      "es": "Los hallazgos de las pruebas de penetración contra su plazo y su retest",
+      "en": "Penetration test findings against their deadline and retest"
     },
     "scanner-exports": {
       "es": "Las exportaciones del escáner y el catálogo KEV: las columnas que se reconocen, el mapeo para las demás, la severidad desde el puntaje CVSS (F-05) y qué es lo abierto",
       "en": "The scanner exports and the KEV catalog: the columns that are recognised, the mapping for the rest, the severity from the CVSS score (F-05) and what counts as open"
     },
+    "security-intake": {
+      "es": "La estructura recomendada de la carpeta de seguridad, qué va en cada carpeta y qué agente la usa, cómo se nombran la evidencia y las exportaciones, y qué nunca se deja ahí",
+      "en": "The recommended structure of the security folder, what goes in each folder and which agent uses it, how evidence and exports are named, and what is never left there"
+    },
+    "soa-and-risks": {
+      "es": "La declaración de aplicabilidad y el registro de riesgos: sus columnas, qué es un control aplicable e implementado, la periodicidad y qué es una aceptación de riesgo con su fecha de revisión",
+      "en": "The statement of applicability and the risk register: their columns, what an applicable and implemented control is, the frequency, and what a risk acceptance with its review date is"
+    },
     "vuln-policy": {
       "es": "Los plazos de corrección de la política, cómo se extraen con su cita, las excepciones con su aprobación y su vencimiento, y por qué los informes de vulnerabilidades no se publican por omisión",
       "en": "The policy's remediation deadlines, how they are extracted with their citation, the exceptions with their approval and expiry, and why vulnerability reports are not published by default"
-    },
-    "incident-record": {
-      "es": "Cómo se lleva un incidente a la ficha: su severidad, la detección, la contención y el cierre con su hora, los datos personales y los clientes afectados, cada notificación con su constancia y su revisión posterior",
-      "en": "How an incident goes into the record: its severity, the detection, containment and closure with their time, personal data and affected customers, each notification with its record and its post-incident review"
-    },
-    "continuity-record": {
-      "es": "El calendario de continuidad y cómo se lleva a la ficha cada prueba —de continuidad, de recuperación, de restauración— con su fecha y su resultado",
-      "en": "The continuity calendar and how each test —continuity, recovery, restore— goes into the record with its date and its result"
     }
   },
   "impresora": {

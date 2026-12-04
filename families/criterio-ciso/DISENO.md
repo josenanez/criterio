@@ -2,7 +2,7 @@
 
 # criterio-ciso · the family design
 
-**Status: stable, launched (version 1.0.0).** The twenty-six commands, the seven skills and the calculation
+**Status: stable, launched (version 1.0.0).** The twenty-eight commands, the nine skills and the calculation
 engine are built on the common core; the engine passes its deterministic test against the banking,
 retail, healthcare and technology material (`tests/criterio-ciso/`), and the first round with the agents,
 on all six entities, raises 100 of 100 signals and none extra. Scope in [ADR 0023](../../docs/decisions/0023-la-familia-ciso.md) (Spanish).
@@ -107,6 +107,8 @@ the engine lists them and every report says which it excluded.
 | `vuln_closed_without_rescan` | A vulnerability is marked closed and no later scan shows it fixed |
 | `vuln_exception_expired` | A remediation exception is past its expiry and the vulnerability is still open |
 | `asset_not_scanned` | An inventory asset does not appear in any scan within the configured window |
+| `pentest_finding_past_sla` | A penetration test finding is still open past its severity's deadline |
+| `pentest_closed_without_retest` | A penetration test finding was closed with no retest confirming it |
 
 **Amparo · Response and recovery**
 
@@ -117,6 +119,7 @@ the engine lists them and every report says which it excluded.
 | `incident_without_review` | A closed incident has no post-incident review within the deadline |
 | `continuity_test_overdue` | The continuity or recovery plan test is past its date, or there is none |
 | `restore_test_overdue` | A critical backup's restore test is past its date, or there is none |
+| `backup_gap_over_rpo` | A system went longer than its RPO without a successful backup |
 <!-- /ciso:senales -->
 
 The remediation, containment and review deadlines, each notification's deadline and the frequency of each
@@ -163,10 +166,11 @@ does not open credentials, keys or backups.
 | 0 | `vuln-setup` | The root folder. Questions: entity and its tax ID, country, the period, the remediation deadline for each severity in the vulnerability management policy in `00-referencia/`, which scanner produces the exports in `50-escaneos/` and, if their columns are not recognised, which column carries the asset, the vulnerability, the severity or the CVSS score and the first detection, how many days without a scan leave an asset uncovered, and whether its reports are published in Rostrum | Inventory of what is there; lists what it excludes; recognises the columns of each scanner export and of the KEV catalog (F-06); the agent extracts each severity's deadline from the policy, with its citation; creates, moves or renames nothing | Configuration saved, with the deadlines and their citation; inventory by folder; each export with its date, its assets and its findings; the missing columns |
 | 1 | `vuln-scan` | The whole `50-escaneos/` and `60-remediacion/` | The code processes each export with its date: what is open is what each asset's latest scan found, with the date it was first detected; the severity is the scanner's or, if it only gives the score, the CVSS scale's (F-05); it crosses the KEV catalog (F-06), the tracker and the exceptions | The scans with their assets and findings; what is open; the KEV catalog used; the new signals; what could not be processed and why |
 | 2 | `vuln-sla` | The exports in `50-escaneos/`, the exceptions in `60-remediacion/` and the deadlines in the configuration | Each open vulnerability against its severity's deadline, counted from its first detection; a current exception suspends it; an expired exception on something still open is a signal | The vulnerabilities past their deadline and the expired exceptions, each with its asset, its severity, its days and its citation |
-| 3 | `kev-check` | The exports in `50-escaneos/` and CISA's KEV catalog (F-06) | Each open vulnerability whose CVE is in the catalog, against the remediation date the catalog gives; says whether its use in ransomware is known | The catalog's vulnerabilities still open past their date, with their asset and their citation |
-| 4 | `scan-coverage` | The asset inventory in `00-referencia/`, the exports in `50-escaneos/` and the tracker in `60-remediacion/` | Each in-scope inventory asset against the latest scan that includes it and the configured window; each vulnerability closed in the tracker against the scans after its closure | The assets with no scan in the window; the closures no later scan proves or that the scan still finds; what was scanned outside the inventory |
-| 5 | `vuln-wake` | The state and the new documents | If a new export, catalog or tracker arrived, or a week has passed, the full review; if there are open signals, their group's report; a question somebody left in Rostrum | What ran and why, or that nothing was due |
-| 6 | `share-findings` | The local trail of this agent's runs, in `.criterio/corridas/` | The code builds a summary with no data —the plugin and its version, each command with how many times it ran and its median duration, each signal by its code with how many times it came up— and always asks whether you want to share it; nothing is sent (decision 0025) | The summary as is and, with a yes, the link to the repository's finding template, which the person opens |
+| 3 | `pentest-check` | `60-remediacion/pentest`: each finding with its severity, report, status, closure and retest; the deadlines in `vulnerability.sla_days` | Every open finding against its severity's deadline; every closure against its retest | Findings with severity, due date and retest |
+| 4 | `kev-check` | The exports in `50-escaneos/` and CISA's KEV catalog (F-06) | Each open vulnerability whose CVE is in the catalog, against the remediation date the catalog gives; says whether its use in ransomware is known | The catalog's vulnerabilities still open past their date, with their asset and their citation |
+| 5 | `scan-coverage` | The asset inventory in `00-referencia/`, the exports in `50-escaneos/` and the tracker in `60-remediacion/` | Each in-scope inventory asset against the latest scan that includes it and the configured window; each vulnerability closed in the tracker against the scans after its closure | The assets with no scan in the window; the closures no later scan proves or that the scan still finds; what was scanned outside the inventory |
+| 6 | `vuln-wake` | The state and the new documents | If a new export, catalog or tracker arrived, or a week has passed, the full review; if there are open signals, their group's report; a question somebody left in Rostrum | What ran and why, or that nothing was due |
+| 7 | `share-findings` | The local trail of this agent's runs, in `.criterio/corridas/` | The code builds a summary with no data —the plugin and its version, each command with how many times it ran and its median duration, each signal by its code with how many times it came up— and always asks whether you want to share it; nothing is sent (decision 0025) | The summary as is and, with a yes, the link to the repository's finding template, which the person opens |
 <!-- /ciso:comandos-guillermo -->
 
 Guillermo's reports are not published in Rostrum unless `vulnerability.publish` says so.
@@ -181,8 +185,9 @@ Guillermo's reports are not published in Rostrum unless `vulnerability.publish` 
 | 2 | `incident-timeline` | The period record and the deadlines in the configuration | Each incident: the hours from detection to containment against its severity's deadline, and its post-incident review against the policy's days from closure | The incidents contained late or not contained, and the closed ones without a review or reviewed late, with their citation |
 | 3 | `notifications` | The notification matrix in `00-referencia/` and the period record | Each incident against every row of the matrix that applies to it —by its severity, personal data or affected customers—: the recorded notification and its time against the deadline from detection. The agent notifies no one | The late notifications and the ones never made, with their recipient, their rule and their citation |
 | 4 | `continuity-tests` | The continuity calendar in `00-referencia/` and the period record | Each test in the calendar —the continuity plan, the recovery plan, each critical backup's restore— against its frequency: the latest in the record, its result and when the next one was due | The tests that are overdue or never done, with restores apart, with their citation |
-| 5 | `resilience-wake` | The state and the new documents | If a new incident, review or test arrived, or a week has passed, the full review; if there are open signals, their group's report; a question somebody left in Rostrum | What ran and why, or that nothing was due |
-| 6 | `share-findings` | The local trail of this agent's runs, in `.criterio/corridas/` | The code builds a summary with no data —the plugin and its version, each command with how many times it ran and its median duration, each signal by its code with how many times it came up— and always asks whether you want to share it; nothing is sent (decision 0025) | The summary as is and, with a yes, the link to the repository's finding template, which the person opens |
+| 5 | `backup-check` | `90-continuidad/`: the business impact analysis with each system's RPO and the backup log | The largest gap between successful backups of each system, and from the last to the cut-off, against its RPO | Each system with its RPO, successful backups and largest gap |
+| 6 | `resilience-wake` | The state and the new documents | If a new incident, review or test arrived, or a week has passed, the full review; if there are open signals, their group's report; a question somebody left in Rostrum | What ran and why, or that nothing was due |
+| 7 | `share-findings` | The local trail of this agent's runs, in `.criterio/corridas/` | The code builds a summary with no data —the plugin and its version, each command with how many times it ran and its median duration, each signal by its code with how many times it came up— and always asks whether you want to share it; nothing is sent (decision 0025) | The summary as is and, with a yes, the link to the repository's finding template, which the person opens |
 <!-- /ciso:comandos-amparo -->
 
 ## The common report format

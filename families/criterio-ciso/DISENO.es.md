@@ -2,7 +2,7 @@
 
 # criterio-ciso · el diseño de la familia
 
-**Estado: estable, lanzada (versión 1.0.0).** Los veintiséis comandos, los siete skills y el motor de cálculo
+**Estado: estable, lanzada (versión 1.0.0).** Los veintiocho comandos, los nueve skills y el motor de cálculo
 se construyen sobre el núcleo común; el motor pasa su prueba determinista contra el material de banca,
 retail, salud y tecnología (`tests/criterio-ciso/`), y la primera ronda con los agentes, sobre las seis
 entidades, levanta 100 de 100 señales y ninguna de más. Alcance en [ADR 0023](../../docs/decisions/0023-la-familia-ciso.md).
@@ -107,6 +107,8 @@ fuera por omisión: el motor los lista y cada reporte dice cuáles excluyó.
 | `vuln_closed_without_rescan` | Una vulnerabilidad figura cerrada y ningún escaneo posterior la da por corregida |
 | `vuln_exception_expired` | Una excepción a la corrección pasó su vencimiento y la vulnerabilidad sigue abierta |
 | `asset_not_scanned` | Un activo del inventario no aparece en ningún escaneo de la ventana configurada |
+| `pentest_finding_past_sla` | Un hallazgo de una prueba de penetración sigue abierto después del plazo de su severidad |
+| `pentest_closed_without_retest` | Un hallazgo de una prueba de penetración se cerró sin una nueva prueba que lo confirme |
 
 **Amparo · La respuesta y la recuperación**
 
@@ -117,6 +119,7 @@ fuera por omisión: el motor los lista y cada reporte dice cuáles excluyó.
 | `incident_without_review` | Un incidente cerrado no tiene su revisión posterior dentro del plazo |
 | `continuity_test_overdue` | La prueba del plan de continuidad o de recuperación pasó su fecha, o no hay ninguna |
 | `restore_test_overdue` | La prueba de restauración de un respaldo crítico pasó su fecha, o no hay ninguna |
+| `backup_gap_over_rpo` | Un sistema pasó más horas que su RPO sin un respaldo exitoso |
 <!-- /ciso:senales -->
 
 Los plazos de corrección, de contención y de revisión, los de cada notificación y la frecuencia de cada
@@ -164,10 +167,11 @@ llaves ni respaldos.
 | 0 | `vuln-setup` | La carpeta raíz. Preguntas: entidad y su identificación fiscal, país, el periodo, los plazos de corrección de cada severidad que da la política de gestión de vulnerabilidades de `00-referencia/`, de qué escáner salen las exportaciones de `50-escaneos/` y, si sus columnas no se reconocen, qué columna trae el activo, la vulnerabilidad, la severidad o el puntaje CVSS y la primera detección, cuántos días sin escaneo dejan un activo sin cobertura y si sus reportes se publican en Rostrum | Inventario de lo que hay; lista lo que excluye; reconoce las columnas de cada exportación del escáner y del catálogo KEV (F-06); el agente extrae de la política los plazos de cada severidad, con su cita; no crea, mueve ni renombra nada | Configuración guardada, con los plazos y su cita; inventario por carpeta; cada exportación con su fecha, sus activos y sus hallazgos; las columnas que faltan |
 | 1 | `vuln-scan` | `50-escaneos/` y `60-remediacion/` completos | El código procesa cada exportación con su fecha: lo abierto es lo que encontró el último escaneo de cada activo, con la fecha de su primera detección; la severidad es la del escáner o, si solo trae el puntaje, la de la escala del CVSS (F-05); cruza el catálogo KEV (F-06), el seguimiento y las excepciones | Los escaneos con sus activos y sus hallazgos; lo abierto; el catálogo KEV que se usó; las señales nuevas; lo que no se pudo procesar y por qué |
 | 2 | `vuln-sla` | Las exportaciones de `50-escaneos/`, las excepciones de `60-remediacion/` y los plazos de la configuración | Cada vulnerabilidad abierta contra el plazo de su severidad, contado desde su primera detección; una excepción vigente la suspende; una excepción vencida sobre algo que sigue abierto es una señal | Las vulnerabilidades fuera de plazo y las excepciones vencidas, cada una con su activo, su severidad, sus días y su cita |
-| 3 | `kev-check` | Las exportaciones de `50-escaneos/` y el catálogo KEV de CISA (F-06) | Cada vulnerabilidad abierta cuyo CVE está en el catálogo, contra la fecha de corrección que trae el catálogo; dice si se conoce su uso en ransomware | Las vulnerabilidades del catálogo que siguen abiertas después de su fecha, con su activo y su cita |
-| 4 | `scan-coverage` | El inventario de activos de `00-referencia/`, las exportaciones de `50-escaneos/` y el seguimiento de `60-remediacion/` | Cada activo del inventario en alcance contra el último escaneo que lo incluye y la ventana configurada; cada vulnerabilidad cerrada en el seguimiento contra los escaneos posteriores a su cierre | Los activos sin escaneo en la ventana; los cierres que ningún escaneo posterior prueba o que el escaneo sigue encontrando; lo escaneado fuera del inventario |
-| 5 | `vuln-wake` | El estado y los documentos nuevos | Si llegó una exportación, un catálogo o un seguimiento nuevo, o pasó una semana, la revisión completa; si hay señales abiertas, el reporte de su grupo; una pregunta que alguien dejó en Rostrum | Qué corrió y por qué, o que no tocaba nada |
-| 6 | `share-findings` | El rastro local de las corridas de este agente, en `.criterio/corridas/` | El código arma un resumen sin datos —el plugin y su versión, cada comando con cuántas veces corrió y su duración mediana, cada señal por su código con cuántas veces salió— y pregunta siempre si se quiere compartir; nada se envía (decisión 0025) | El resumen tal cual y, con un sí, el enlace a la plantilla de hallazgo del repositorio, que abre la persona |
+| 3 | `pentest-check` | `60-remediacion/pentest`: cada hallazgo con su severidad, informe, estado, cierre y retest; los plazos de `vulnerability.sla_days` | Cada hallazgo abierto contra el plazo de su severidad; cada cierre contra su retest | Los hallazgos con su severidad, su vencimiento y su retest |
+| 4 | `kev-check` | Las exportaciones de `50-escaneos/` y el catálogo KEV de CISA (F-06) | Cada vulnerabilidad abierta cuyo CVE está en el catálogo, contra la fecha de corrección que trae el catálogo; dice si se conoce su uso en ransomware | Las vulnerabilidades del catálogo que siguen abiertas después de su fecha, con su activo y su cita |
+| 5 | `scan-coverage` | El inventario de activos de `00-referencia/`, las exportaciones de `50-escaneos/` y el seguimiento de `60-remediacion/` | Cada activo del inventario en alcance contra el último escaneo que lo incluye y la ventana configurada; cada vulnerabilidad cerrada en el seguimiento contra los escaneos posteriores a su cierre | Los activos sin escaneo en la ventana; los cierres que ningún escaneo posterior prueba o que el escaneo sigue encontrando; lo escaneado fuera del inventario |
+| 6 | `vuln-wake` | El estado y los documentos nuevos | Si llegó una exportación, un catálogo o un seguimiento nuevo, o pasó una semana, la revisión completa; si hay señales abiertas, el reporte de su grupo; una pregunta que alguien dejó en Rostrum | Qué corrió y por qué, o que no tocaba nada |
+| 7 | `share-findings` | El rastro local de las corridas de este agente, en `.criterio/corridas/` | El código arma un resumen sin datos —el plugin y su versión, cada comando con cuántas veces corrió y su duración mediana, cada señal por su código con cuántas veces salió— y pregunta siempre si se quiere compartir; nada se envía (decisión 0025) | El resumen tal cual y, con un sí, el enlace a la plantilla de hallazgo del repositorio, que abre la persona |
 <!-- /ciso:comandos-guillermo -->
 
 Los reportes de Guillermo no se publican en Rostrum salvo que `vulnerability.publish` lo diga.
@@ -182,8 +186,9 @@ Los reportes de Guillermo no se publican en Rostrum salvo que `vulnerability.pub
 | 2 | `incident-timeline` | La ficha del periodo y los plazos de la configuración | Cada incidente: las horas de la detección a la contención contra el plazo de su severidad, y su revisión posterior contra los días de la política desde el cierre | Los incidentes contenidos fuera de plazo o sin contener, y los cerrados sin revisión o revisados tarde, con su cita |
 | 3 | `notifications` | La matriz de notificaciones de `00-referencia/` y la ficha del periodo | Cada incidente contra cada fila de la matriz que le aplica —por su severidad, por los datos personales o por los clientes afectados—: la notificación registrada y su hora contra el plazo desde la detección. El agente no notifica a nadie | Las notificaciones tardías y las que no se hicieron, con su destinatario, su norma y su cita |
 | 4 | `continuity-tests` | El calendario de continuidad de `00-referencia/` y la ficha del periodo | Cada prueba del calendario —el plan de continuidad, el de recuperación, la restauración de cada respaldo crítico— contra su frecuencia: la última de la ficha, su resultado y cuándo tocaba la siguiente | Las pruebas vencidas o sin ninguna, separadas las de restauración, con su cita |
-| 5 | `resilience-wake` | El estado y los documentos nuevos | Si llegó un incidente, una revisión o una prueba nueva, o pasó una semana, la revisión completa; si hay señales abiertas, el reporte de su grupo; una pregunta que alguien dejó en Rostrum | Qué corrió y por qué, o que no tocaba nada |
-| 6 | `share-findings` | El rastro local de las corridas de este agente, en `.criterio/corridas/` | El código arma un resumen sin datos —el plugin y su versión, cada comando con cuántas veces corrió y su duración mediana, cada señal por su código con cuántas veces salió— y pregunta siempre si se quiere compartir; nada se envía (decisión 0025) | El resumen tal cual y, con un sí, el enlace a la plantilla de hallazgo del repositorio, que abre la persona |
+| 5 | `backup-check` | `90-continuidad/`: el análisis de impacto con el RPO de cada sistema y la bitácora de respaldos | La mayor brecha entre respaldos exitosos de cada sistema, y la del último hasta el corte, contra su RPO | Cada sistema con su RPO, sus respaldos exitosos y su mayor brecha |
+| 6 | `resilience-wake` | El estado y los documentos nuevos | Si llegó un incidente, una revisión o una prueba nueva, o pasó una semana, la revisión completa; si hay señales abiertas, el reporte de su grupo; una pregunta que alguien dejó en Rostrum | Qué corrió y por qué, o que no tocaba nada |
+| 7 | `share-findings` | El rastro local de las corridas de este agente, en `.criterio/corridas/` | El código arma un resumen sin datos —el plugin y su versión, cada comando con cuántas veces corrió y su duración mediana, cada señal por su código con cuántas veces salió— y pregunta siempre si se quiere compartir; nada se envía (decisión 0025) | El resumen tal cual y, con un sí, el enlace a la plantilla de hallazgo del repositorio, que abre la persona |
 <!-- /ciso:comandos-amparo -->
 
 ## El formato común de los reportes

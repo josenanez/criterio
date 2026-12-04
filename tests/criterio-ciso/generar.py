@@ -224,6 +224,13 @@ CONTROLES = [  # control, nombre como lo escribe la organización, periodicidad,
 RESPONSABLES = ("Jefe de seguridad de la información", "Gerente de tecnología", "Oficial de cumplimiento", "Jefe de infraestructura")
 
 
+# Las pruebas de penetración (pentest-record) y los respaldos contra el RPO (backup-evidence).
+PENTEST = {"banca-co": ["pentest_vencido", "pentest_sin_retest"], "salud-pe": ["pentest_vencido"], "seguros-cl": ["pentest_sin_retest"],
+           "banca-ec": ["pentest_vencido"], "banca-gt": ["pentest_sin_retest"], "telecomunicaciones-co": ["pentest_vencido"]}
+RESPALDOS = {"banca-co": ["brecha_respaldo"], "retail-mx": ["sistema_sin_respaldo"], "tecnologia-cl": ["brecha_respaldo"], "energia-pe": ["brecha_respaldo", "sistema_sin_respaldo"],
+             "banca-pa": ["sistema_sin_respaldo"], "oil-gas-co": ["brecha_respaldo"], "logistica-co": ["sistema_sin_respaldo"]}
+
+
 def alexis(e: dict, docs: Path) -> tuple[dict, list]:
     siembra = e["siembra"]
     esperado, ficha = [], {"evidence": [], "access_reviews": [], "third_party_assessments": [], "reviewed": [], "questions": []}
@@ -462,6 +469,19 @@ def guillermo(e: dict, docs: Path) -> tuple[dict, list]:
               f"- Crítica: {sla['critica']} días calendario.\n- Alta: {sla['alta']} días calendario.\n- Media: {sla['media']} días calendario.\n- Baja: {sla['baja']} días calendario.\n\n"
               "La severidad es la que asigna el escáner. Una excepción al plazo la aprueba el jefe de seguridad de la información o el gerente de tecnología, por escrito y con fecha de vencimiento.\n\n"
               "## 5. Escaneo\n\nTodo activo del inventario en alcance se escanea al menos una vez al mes.\n")
+    if e["pais"] != "BR":
+        sp = PENTEST.get(e["carpeta"], [])
+        pen = [["hallazgo", "prueba", "severidad", "informe", "estado", "cierre", "retest", "responsable"],
+               ["PT-01", "Prueba externa 2026", "alta", "2026-09-25", "abierto", "", "", "Jefe de infraestructura"],
+               ["PT-02", "Prueba externa 2026", "media", "2026-08-20", "cerrado", "2026-09-15", "2026-10-01", "Jefe de infraestructura"],
+               ["PT-03", "Prueba externa 2026", "baja", "2026-09-25", "abierto", "", "", "Jefe de infraestructura"]]
+        if "pentest_vencido" in sp:
+            pen[1][3] = "2026-08-01"
+            esperado.append(("pentest_finding_past_sla", "pentest:pt_01"))
+        if "pentest_sin_retest" in sp:
+            pen[2][6] = ""
+            esperado.append(("pentest_closed_without_retest", "retest:pt_02"))
+        csv_(docs / "60-remediacion" / "pentest.csv", pen)
     return {"questions": []}, esperado
 
 
@@ -576,6 +596,21 @@ def amparo(e: dict, docs: Path) -> tuple[dict, list]:
         nom = documento(docs / "90-continuidad" / f"prueba_{slug(t)}_{f}.pdf",
                         f"# Informe de prueba · {t}\n\nFecha de ejecución de la prueba: {f}\n\nResultado: {res}.\n\nObjetivos de tiempo de recuperación verificados en la prueba.\n")
         ficha["tests"].append({"test": t, "date": f, "result": res, "source": f"90-continuidad/{nom}"})
+    if e["pais"] != "BR":
+        sr = RESPALDOS.get(e["carpeta"], [])
+        bia = [["sistema", "rpo_horas", "rto_horas"], ["Core", 24, 4], ["Correo", 48, 24]]
+        log = [["sistema", "fecha", "hora", "resultado"]]
+        for d in range(8, 15):
+            log.append(["Core", f"2026-10-{d:02d}", "01:00", "fallido" if ("brecha_respaldo" in sr and d in (11, 12)) else "exitoso"])
+            if d % 2 == 0:
+                log.append(["Correo", f"2026-10-{d:02d}", "02:00", "exitoso"])
+        if "brecha_respaldo" in sr:
+            esperado.append(("backup_gap_over_rpo", "respaldo:core"))
+        if "sistema_sin_respaldo" in sr:
+            bia.append(["Nómina", 24, 8])
+            esperado.append(("backup_gap_over_rpo", "respaldo:nomina"))
+        csv_(docs / "90-continuidad" / "bia.csv", bia)
+        csv_(docs / "90-continuidad" / "respaldos.csv", log)
     return ficha, esperado
 
 

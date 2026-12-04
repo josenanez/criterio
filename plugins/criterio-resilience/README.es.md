@@ -36,7 +36,7 @@ Tú respondes por la respuesta a incidentes y por la continuidad. Ella llega con
 **Lo que puede responder que hoy cuesta una reconstrucción a mano:** qué incidente se contuvo fuera de plazo, qué notificación al supervisor se hizo tarde o no se hizo, qué incidente cerrado no tiene su revisión, y qué respaldo crítico lleva meses sin una prueba de restauración.
 
 <!-- ciso:comandos · generado por scripts/familias.py; no se edita a mano -->
-### Los ocho comandos
+### Los nueve comandos
 
 > Se escriben con el prefijo del plugin: `/criterio-resilience:` y autocompletar hace el resto. Es la única forma que resuelve en una sesión de Claude Code.
 
@@ -48,6 +48,7 @@ Tú respondes por la respuesta a incidentes y por la continuidad. Ella llega con
 | `/criterio-resilience:incident-timeline` | Cada incidente contra el plazo de su severidad y su revisión |
 | `/criterio-resilience:notifications` | Cada notificación que pide la matriz, a tiempo, tarde o sin hacer |
 | `/criterio-resilience:continuity-tests` | Cada prueba contra su calendario |
+| `/criterio-resilience:backup-check` | Ningún sistema pierde más datos de los que su análisis de impacto admite |
 | `/criterio-resilience:resilience-wake` | Lo que tocaba hoy, corrido |
 | `/criterio-resilience:share-findings` | Un resumen sin datos para compartir, solo si dices que sí |
 <!-- /ciso:comandos -->
@@ -55,12 +56,13 @@ Tú respondes por la respuesta a incidentes y por la continuidad. Ella llega con
 `resilience-setup` va primero porque los demás lo necesitan, y `resilience-wake` es el que se le pone a un reloj. Entre los dos, los cuatro que preparan el trabajo: qué cambió, la línea de tiempo, las notificaciones y las pruebas.
 
 <!-- ciso:skills · generado por scripts/familias.py; no se edita a mano -->
-### Los tres skills
+### Los cuatro skills
 
 Se cargan solos cuando el tema aparece. Son el conocimiento que los comandos comparten, y se consultan como un manual.
 
 | Skill | Qué encapsula | De quién es |
 |---|---|---|
+| `backup-evidence` | Los respaldos de cada sistema contra el RPO de su análisis de impacto | Propio |
 | `continuity-record` | El calendario de continuidad y cómo se lleva a la ficha cada prueba —de continuidad, de recuperación, de restauración— con su fecha y su resultado | Propio |
 | `incident-record` | Cómo se lleva un incidente a la ficha: su severidad, la detección, la contención y el cierre con su hora, los datos personales y los clientes afectados, cada notificación con su constancia y su revisión posterior | Propio |
 | `security-intake` | La estructura recomendada de la carpeta de seguridad, qué va en cada carpeta y qué agente la usa, cómo se nombran la evidencia y las exportaciones, y qué nunca se deja ahí | Copia de Alexis · también en Guillermo |

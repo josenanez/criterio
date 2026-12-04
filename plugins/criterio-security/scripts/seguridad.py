@@ -1,4 +1,13 @@
 #!/usr/bin/env python3
+# ─────────────────────────────────────────────────────────────────────────────
+# COPIA. No se edita aquí.
+#
+# La fuente es plugins/criterio-security/scripts/seguridad.py. Este archivo lo escribe
+# scripts/sincronizar.py, y tests/coherencia.py falla si las dos versiones se
+# separan. Se copia en vez de importarse porque un plugin instalado tiene que
+# correr solo: un import a la ruta del otro plugin funciona en el repositorio y
+# falla en el equipo de quien lo instaló.
+# ─────────────────────────────────────────────────────────────────────────────
 # -*- coding: utf-8 -*-
 """El motor de la familia CISO: lo que calcula el código para Alexis, Guillermo y Amparo.
 
@@ -480,6 +489,7 @@ SEVERIDAD = {
     "vuln_closed_without_rescan": 2, "access_review_overdue": 2, "access_change_not_executed": 1, "third_party_assessment_overdue": 2,
     "continuity_test_overdue": 2, "control_evidence_stale": 3, "soa_control_unassigned": 3, "asset_not_scanned": 3,
     "incident_without_review": 3,
+    "backup_gap_over_rpo": 1, "pentest_finding_past_sla": 1, "pentest_closed_without_retest": 2,
 }
 N.SEVERIDAD.update(SEVERIDAD)
 
@@ -809,6 +819,91 @@ ALIAS_EXCEPCIONES = {"vulnerabilidad": ALIAS_ESCANER["vulnerabilidad"], "activo"
 CERRADA = ("cerrada", "cerrado", "closed", "resuelta", "resuelto", "remediada", "remediado", "fixed", "corregida", "corregido")
 
 
+def pentest(cfg: dict, hoy: dt.date) -> dict:
+    """Los hallazgos de las pruebas de penetración, en `60-remediacion/pentest.*`: hallazgo, prueba,
+    severidad, informe (la fecha del informe), estado, cierre y retest (la fecha de la nueva prueba
+    que confirmó el cierre). Cada hallazgo abierto contra el plazo de su severidad, el mismo de
+    `vulnerability.sla_days`, y cada cierre contra su retest."""
+    docs = cfg["_docs"]
+    out = {"hallazgos": [], "alertas": [], "no_procesado": []}
+    f = N.buscar(docs / "60-remediacion", "pentest")
+    if not f:
+        return out
+    t = N.Tabla(f[0], ["hallazgo", "severidad", "informe"], ["prueba", "estado", "cierre", "retest", "responsable"], (cfg.get("columns") or {}).get("pentest"))
+    if t.faltan:
+        out["no_procesado"].append({"archivo": rel(t.ruta, docs), "motivo": f"faltan las columnas {', '.join(t.faltan)}"})
+        return out
+    sla = plazos(cfg, "vulnerability", "sla_days")
+    for x in t.filas:
+        sev = SEV_SINONIMOS.get(norm(x["severidad"]))
+        inf, cie, ret = fecha(x["informe"]), fecha(x.get("cierre")), fecha(x.get("retest"))
+        cerrado = norm(x.get("estado") or "").startswith(("cerrad", "closed", "remediad", "corregid", "fechad", "resolvid")) or bool(cie)
+        d = sla.get(sev)
+        tope = inf + dt.timedelta(days=int(d)) if inf and d is not None else None
+        out["hallazgos"].append({"hallazgo": x["hallazgo"], "prueba": x.get("prueba"), "severidad": sev or x["severidad"], "informe": iso(inf),
+                                 "estado": x.get("estado") or ("cerrado" if cerrado else "abierto"), "vence": iso(tope), "retest": iso(ret)})
+        cita = t.cita(x, docs)
+        if not cerrado and tope and tope < hoy:
+            out["alertas"].append(alerta("pentest_finding_past_sla", f"{x['hallazgo']} ({sev or x['severidad']}" + (f", {x['prueba']}" if x.get("prueba") else "")
+                                         + f"): reportado el {iso(inf)}, sigue abierto y el plazo de la política venció el {iso(tope)}",
+                                         cita, responsable=x.get("responsable") or None, dias=(hoy - tope).days, clave=f"pentest:{norm(x['hallazgo'])}"))
+        if cerrado and not ret:
+            out["alertas"].append(alerta("pentest_closed_without_retest", f"{x['hallazgo']}: está cerrado y ninguna nueva prueba confirma el cierre",
+                                         cita, responsable=x.get("responsable") or None, clave=f"retest:{norm(x['hallazgo'])}"))
+    return out
+
+
+def respaldos(cfg: dict, hoy: dt.date) -> dict:
+    """Los respaldos contra el punto de recuperación de cada sistema. En `90-continuidad/`: `bia.*`
+    (sistema, rpo_horas; rto_horas) —el análisis de impacto— y `respaldos.*` (sistema, fecha, hora,
+    resultado) —la bitácora de la herramienta de respaldo—. Entre dos respaldos exitosos de un
+    sistema no puede pasar más que su RPO, ni entre el último y el corte del periodo."""
+    docs = cfg["_docs"]
+    out = {"sistemas": [], "alertas": [], "no_procesado": []}
+    fb, fr = N.buscar(docs / "90-continuidad", "bia"), N.buscar(docs / "90-continuidad", "respaldos")
+    if not fb or not fr:
+        return out
+    tb = N.Tabla(fb[0], ["sistema", "rpo_horas"], ["rto_horas"], (cfg.get("columns") or {}).get("bia"))
+    tr = N.Tabla(fr[0], ["sistema", "fecha", "resultado"], ["hora"], (cfg.get("columns") or {}).get("backups"))
+    for x in (tb, tr):
+        if x.faltan:
+            out["no_procesado"].append({"archivo": rel(x.ruta, docs), "motivo": f"faltan las columnas {', '.join(x.faltan)}"})
+    if tb.faltan or tr.faltan:
+        return out
+    exitos: dict[str, list] = {}
+    for x in tr.filas:
+        if norm(x["resultado"]).startswith(("exit", "ok", "success", "complet", "sucesso", "conclu")):
+            d = fecha(x["fecha"])
+            if d:
+                h = str(x.get("hora") or "00:00")
+                m = re.match(r"(\d{1,2}):(\d{2})", h)
+                cuando = dt.datetime(d.year, d.month, d.day, int(m.group(1)) if m else 0, int(m.group(2)) if m else 0)
+                exitos.setdefault(norm(x["sistema"]), []).append((cuando, x))
+    corte = dt.datetime(hoy.year, hoy.month, hoy.day)
+    for x in tb.filas:
+        s, rpo = norm(x["sistema"]), numero(x["rpo_horas"])
+        if rpo is None:
+            continue
+        hs = sorted(exitos.get(s, []), key=lambda z: z[0])
+        peor, donde = 0.0, None
+        for (a1, _x1), (a2, x2) in zip(hs, hs[1:]):
+            g = (a2 - a1).total_seconds() / 3600
+            if g > peor:
+                peor, donde = g, (a1, a2, x2)
+        if hs:
+            g = (corte - hs[-1][0]).total_seconds() / 3600
+            if g > peor:
+                peor, donde = g, (hs[-1][0], corte, hs[-1][1])
+        out["sistemas"].append({"sistema": x["sistema"], "rpo_horas": rpo, "respaldos_exitosos": len(hs), "mayor_brecha_horas": round(peor, 1) if hs else None})
+        if not hs:
+            out["alertas"].append(alerta("backup_gap_over_rpo", f"{x['sistema']}: el análisis de impacto le da un RPO de {rpo:g} horas y la bitácora no trae ningún respaldo exitoso",
+                                         tb.cita(x, docs), clave=f"respaldo:{s}"))
+        elif peor > rpo:
+            out["alertas"].append(alerta("backup_gap_over_rpo", f"{x['sistema']}: pasaron {peor:.1f} horas sin respaldo exitoso (del {donde[0]:%Y-%m-%d %H:%M} al {donde[1]:%Y-%m-%d %H:%M}) "
+                                         f"y su RPO es de {rpo:g} horas", [tb.cita(x, docs), tr.cita(donde[2], docs)], clave=f"respaldo:{s}"))
+    return out
+
+
 def guillermo(cfg: dict, periodo: str, hoy: dt.date) -> dict:
     _pais(cfg)
     docs = cfg["_docs"]
@@ -956,7 +1051,11 @@ def guillermo(cfg: dict, periodo: str, hoy: dt.date) -> dict:
     fuera = sorted({x["activo"] for e in scans for x in e["filas"] if x["a"] not in inventariados}) if inv else []
 
     fuentes = ["F-05"] + (["F-06"] if kev else []) + sorted({e["fuente"] for e in scans if e["fuente"]})
+    pt_ = pentest(cfg, hoy)
+    al += pt_.pop("alertas")
+    no_proc += pt_.pop("no_procesado")
     partes = {
+        "pentest-check": dict(pt_, plazos={s: sla.get(s) for s in SEVERIDADES}),
         "vuln-scan": {"escaneos": [{"archivo": e["archivo"], "fecha": iso(e["fecha"]), "activos": len(e["activos"]), "formato": e["formato"], "fuente": e["fuente"],
                                     "hallazgos": sum(1 for x in e["filas"] if x["sev"] not in (None, "ninguna"))} for e in scans],
                       "kev": {"archivo": kev_archivo, "entradas": len(kev)}, "abiertas": len(abiertas), "excluidos": excl,
@@ -1251,7 +1350,11 @@ def amparo(cfg: dict, periodo: str, hoy: dt.date) -> dict:
               "responsable": x.get("responsable") or None, "dias": (hoy - vence).days if ultima else None, "clave": f"prueba:{k}"}
         al.append(alerta("restore_test_overdue", detalle, **kw) if restaura else alerta("continuity_test_overdue", detalle, **kw))
 
+    rs_ = respaldos(cfg, hoy)
+    al += rs_.pop("alertas")
+    no_proc += rs_.pop("no_procesado")
     partes = {
+        "backup-check": rs_,
         "resilience-scan": {"incidentes": len(incs), "revisiones": sum(len(v) for v in revisiones.values()), "pruebas": len(ficha.get("tests") or []),
                             "excluidos": excl, "fuentes": ["F-04"]},
         "incident-timeline": {"incidentes": linea, "plazos": {s: cont.get(s) for s in SEVERIDADES}, "revision_dias": rev_sev or rev_dias, "revision_habiles": rev_habiles, "fuentes": ["F-04"]},
@@ -1284,6 +1387,8 @@ SENALES_DE = {
     "incident-timeline": {"incident_response_late", "incident_without_review"},
     "notifications": {"incident_notification_late"},
     "continuity-tests": {"continuity_test_overdue", "restore_test_overdue"},
+    "pentest-check": {"pentest_finding_past_sla", "pentest_closed_without_retest"},
+    "backup-check": {"backup_gap_over_rpo"},
 }
 
 
@@ -1298,6 +1403,18 @@ def _si(b) -> str:
 
 def _cuerpo(r: dict, comando: str, p: dict | None) -> list[str]:
     l: list[str] = []
+    if comando == "pentest-check" and p:
+        if p["hallazgos"]:
+            l += ["| Hallazgo | Prueba | Severidad | Informe | Estado | Vence | Retest |", "|---|---|---|---|---|---|---|"]
+            l += [f"| {x['hallazgo']} | {x['prueba'] or '—'} | {x['severidad']} | {x['informe'] or '—'} | {x['estado']} | {x['vence'] or '—'} | {x['retest'] or '—'} |" for x in p["hallazgos"]]
+            return l + [""]
+        return l + ["No hay hallazgos de pruebas de penetración en `60-remediacion/`.", ""]
+    if comando == "backup-check" and p:
+        if p["sistemas"]:
+            l += ["| Sistema | RPO (horas) | Respaldos exitosos | Mayor brecha (horas) |", "|---|---|---|---|"]
+            l += [f"| {x['sistema']} | {x['rpo_horas']:g} | {x['respaldos_exitosos']} | {x['mayor_brecha_horas'] if x['mayor_brecha_horas'] is not None else '—'} |" for x in p["sistemas"]]
+            return l + [""]
+        return l + ["No están el análisis de impacto y la bitácora de respaldos en `90-continuidad/`.", ""]
     if not p:
         return l
     excl = p.get("excluidos") or []
@@ -1734,6 +1851,24 @@ def selftest() -> int:
         a = alexis(cfg, "2026-10", hoy)
         ok("la revisión de accesos en tabla: la revocación sin fecha de ejecución es una señal, la ejecutada no",
            [x["key"] for x in a["alertas"] if x["signal"] == "access_change_not_executed"], ["revocacion:sys_01:usr_2"])
+    # Guillermo · las pruebas de penetración; Amparo · los respaldos contra el RPO.
+    import tempfile as _tfs
+    with _tfs.TemporaryDirectory() as ts_:
+        ds = Path(ts_)
+        (ds / "60-remediacion").mkdir()
+        (ds / "60-remediacion" / "pentest.csv").write_text("hallazgo;prueba;severidad;informe;estado;cierre;retest\nPT-1;Externa 2026;crítica;2026-09-01;abierto;;\n"
+                                                         "PT-2;Externa 2026;media;2026-09-01;abierto;;\nPT-3;Externa 2026;alta;2026-08-01;cerrado;2026-08-20;\n"
+                                                         "PT-4;Externa 2026;alta;2026-08-01;cerrado;2026-08-20;2026-09-10\n", encoding="utf-8")
+        rp_ = pentest({"_docs": ds, "vulnerability": {"sla_days": {"critica": 15, "alta": 30, "media": 90}}}, dt.date(2026, 10, 1))
+        ok("pentest: el crítico vencido y el cerrado sin retest", sorted((a["signal"], a["key"]) for a in rp_["alertas"]),
+           [("pentest_closed_without_retest", "retest:pt_3"), ("pentest_finding_past_sla", "pentest:pt_1")])
+        (ds / "90-continuidad").mkdir()
+        (ds / "90-continuidad" / "bia.csv").write_text("sistema;rpo_horas;rto_horas\nCore;24;4\nCorreo;48;24\nNómina;24;8\n", encoding="utf-8")
+        (ds / "90-continuidad" / "respaldos.csv").write_text("sistema;fecha;hora;resultado\nCore;2026-09-28;01:00;exitoso\nCore;2026-09-29;01:00;fallido\nCore;2026-09-30;01:00;exitoso\n"
+                                                           "Correo;2026-09-29;02:00;exitoso\nCorreo;2026-09-30;02:00;exitoso\n", encoding="utf-8")
+        rr_ = respaldos({"_docs": ds}, dt.date(2026, 9, 30))
+        ok("respaldos: el core pasó 48 horas sin respaldo con RPO de 24, y la nómina no tiene ninguno", sorted(a["key"] for a in rr_["alertas"]),
+           ["respaldo:core", "respaldo:nomina"])
     print(f"\n{'OK' if not fallas else str(len(fallas)) + ' FALLAS'}")
     return 1 if fallas else 0
 

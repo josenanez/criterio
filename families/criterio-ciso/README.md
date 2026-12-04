@@ -154,10 +154,10 @@ estado-seguridad/
 | `30-terceros/` | Each third party's security assessments: the questionnaire, report or attestation it delivered, with its date | Alexis |
 | `40-riesgos/` | The risk register, with the decision on each risk, who accepted it and until when, and each acceptance's document | Alexis |
 | `50-escaneos/` | The vulnerability scanner's exports, in CSV or Excel, with the scan date in the name, and CISA's KEV catalog as downloaded | Guillermo |
-| `60-remediacion/` | The remediation tracker —each vulnerability with its status and closing date— and the exceptions register with its approval and expiry | Guillermo |
+| `60-remediacion/` | The remediation tracker —each vulnerability with its status and closing date— and the exceptions register with its approval and expiry; `pentest` with penetration test findings and their retest | Guillermo |
 | `70-incidentes/` | Each incident's report, with its timeline —detection, containment and closure— and every notification made, with its record | Amparo |
 | `80-revisiones/` | Each incident's post-incident review: the lessons learned and the actions that come out of them | Amparo |
-| `90-continuidad/` | The report of each test of the continuity plan, of the recovery plan and of each backup restore, with its date and its result | Amparo |
+| `90-continuidad/` | The report of each test of the continuity plan, of the recovery plan and of each backup restore, with its date and its result; `bia` with each system's RPO and `respaldos` with the backup tool's log | Amparo |
 
 **`estado-seguridad/`** · What Alexis, Guillermo and Amparo write: the configuration, each period's record, the reports and the indexes. No person edits it, and no agent writes anywhere else.
 <!-- /ciso:carpetas -->
@@ -203,8 +203,8 @@ agent page stands on its own.**
 | | What it answers for | What it never does | Its page | Its tests |
 |---|---|---|---|---|
 | **Alexis** · governance and controls | The statement of applicability against the evidence: every applicable control with its owner and the evidence that it operated within its frequency, each system's access reviews, each critical third party's assessments and the risk acceptances past their date | It does not accept a risk, does not declare a control met, does not rate the organisation's maturity or certify it against ISO/IEC 27001, and does not open credentials, keys or backups | [criterio-security](../../plugins/criterio-security/README.md) · 10 commands, 3 skills | [results](../../tests/criterio-security/RESULTADOS.md) |
-| **Guillermo** · vulnerabilities | Every vulnerability in the scanner exports against its severity's deadline in the policy, the KEV catalog, the approved exceptions, the closures no scan proves and the inventory assets no scan covers | It does not run a scan, does not connect to a system or a console, does not approve an exception and does not publish open vulnerabilities in Rostrum unless the configuration says so | [criterio-vulnerability](../../plugins/criterio-vulnerability/README.md) · 8 commands, 3 skills | [results](../../tests/criterio-vulnerability/RESULTADOS.md) |
-| **Amparo** · response and recovery | Every incident against the policy's deadlines and the notification matrix: its severity's containment, each notification to the supervisor, the data authority or the customers, and its post-incident review; and the continuity, recovery and restore tests against their calendar | It notifies no one, does not declare or close an incident, does not run a continuity plan or a restore, and does not open backups | [criterio-resilience](../../plugins/criterio-resilience/README.md) · 8 commands, 3 skills | [results](../../tests/criterio-resilience/RESULTADOS.md) |
+| **Guillermo** · vulnerabilities | Every vulnerability in the scanner exports against its severity's deadline in the policy, the KEV catalog, the approved exceptions, the closures no scan proves and the inventory assets no scan covers | It does not run a scan, does not connect to a system or a console, does not approve an exception and does not publish open vulnerabilities in Rostrum unless the configuration says so | [criterio-vulnerability](../../plugins/criterio-vulnerability/README.md) · 9 commands, 4 skills | [results](../../tests/criterio-vulnerability/RESULTADOS.md) |
+| **Amparo** · response and recovery | Every incident against the policy's deadlines and the notification matrix: its severity's containment, each notification to the supervisor, the data authority or the customers, and its post-incident review; and the continuity, recovery and restore tests against their calendar | It notifies no one, does not declare or close an incident, does not run a continuity plan or a restore, and does not open backups | [criterio-resilience](../../plugins/criterio-resilience/README.md) · 9 commands, 4 skills | [results](../../tests/criterio-resilience/RESULTADOS.md) |
 | **Rostrum** · the portal | Publishing what the agents write where the team will see it, and taking the question from whoever will not open a folder | **Never writes the state or recalculates anything**, and decides nothing | [criterio-server](../../plugins/criterio-server/README.md) · 3 commands, one for every family | [results](../../tests/criterio-server/RESULTADOS.md) |
 <!-- /ciso:familia-agentes -->
 
@@ -273,7 +273,7 @@ The family grows in increments. Each one is a version with its full test and its
 
 | Version | Status | What goes in | Test |
 |---|---|---|---|
-| 0.1.0 | Released | **Alexis, Guillermo and Amparo, built, with the engine tested**<br>· The commands, their seven skills and the engine, with the sixteen signals: Alexis's controls, access, third parties and risks; Guillermo's vulnerabilities, KEV catalog and coverage; Amparo's incidents, notifications and tests<br>· Any scanner export in CSV or Excel with its column mapping, severity from CVSS v4.0 and CISA's KEV catalog<br>· What is never opened: credentials, keys and backups, excluded by default<br>· Banking, retail, healthcare and technology material, with two control entities | The engine against the key of all the material: six entities from four industries, with their controls |
+| 0.1.0 | Released | **Alexis, Guillermo and Amparo, built, with the engine tested**<br>· The commands, their nine skills and the engine, with the sixteen signals: Alexis's controls, access, third parties and risks; Guillermo's vulnerabilities, KEV catalog and coverage; Amparo's incidents, notifications and tests<br>· Any scanner export in CSV or Excel with its column mapping, severity from CVSS v4.0 and CISA's KEV catalog<br>· What is never opened: credentials, keys and backups, excluded by default<br>· Banking, retail, healthcare and technology material, with two control entities | The engine against the key of all the material: six entities from four industries, with their controls |
 | 0.2.0 | Released | **The round of the three agents**<br>· The round with Alexis, Guillermo and Amparo on all the material, with the key they never see<br>· The defects it finds, with their fix and their verification | The full round, with the 95% confidence floor on signals and data (decision 0020) |
 | 0.3.0 | Released | **The Tenable and Microsoft Defender scanners, each from its source**<br>· The Tenable Vulnerability Management findings export, with its state (F-08), and the Microsoft Defender per-device vulnerabilities export, in JSON (F-09), each from its verified documentation<br>· Four more entities: energy and insurance, with a control entity for each vendor | Round 2 with the three agents, on the four new entities |
 | 1.0.0 | Released | **The launch: 1.0.0**<br>· The family launches stable, with its rounds 1 and 2: in its launch week its version is 1.0.0 (decision 0021) | Rounds 1 and 2 with the three agents: 148 signals and 80 data items, with a floor of 97.4 % in the signals and 95.4 % in the data |
@@ -289,19 +289,22 @@ The family grows in increments. Each one is a version with its full test and its
 | 2.1.0 | Released | **More industries: construction, the public sector, logistics and telecommunications**<br>· Test material for a construction company and a public authority in Panama, and a logistics operator and a telecommunications operator in Colombia; without a sector incident supervisor, the matrix notifies the national CSIRT | Alexis, Guillermo and Amparo on the 4 entities: every seeded signal, none extra, and 141 of 141 fields in each |
 | 2.2.0 | Released | **Guatemala, Costa Rica, Paraguay and Honduras: the phase-3 requirement's tables**<br>· The access review as a table, with the new signal for a revocation or change without an execution date<br>· The list of scanned assets as coverage: an asset in it without findings was scanned clean; and an export row proves its code was scanned<br>· The requirement's columns: sistema_id, tercero_id, activo_id, en_alcance_escaneo and the scanner's severity; test material for a Guatemalan bank | The four countries' regenerated phase-3 packages: 11 of 11 signals in each against the analyst's key written before running, none extra |
 | 2.2.1 | Released | **Five countries' phase-3 packages, published**<br>· The packages of Argentina, Guatemala, Costa Rica, Paraguay and Honduras as test material, with each agent's configuration and records and the analyst's key | 11 of 11 signals in each of the five countries against the analyst's key written before running, none extra |
+| 2.3.0 | In progress | **Penetration tests and backups**<br>· Guillermo follows penetration test findings against their severity's deadline and every closure against its retest<br>· Amparo compares each system's backup log with the RPO in its business impact analysis<br>· The pentest-check and backup-check commands, with their skills pentest-record and backup-evidence | The engine against the key for the 21 entities: 494 signals raised, none missed; the round with the agents is pending |
 
 <!-- /hoja de ruta -->
 
-## The family's seven skills
+## The family's nine skills
 
 <!-- ciso:skills-familia · generado por scripts/familias.py; no se edita a mano -->
-Seven distinct skills across the three agents. **The ones they share are literal copies, not an imported module**: an installed plugin has to run on its own. `scripts/sincronizar.py` copies them and `scripts/sincronizar.py --check` fails if they drift.
+Nine distinct skills across the three agents. **The ones they share are literal copies, not an imported module**: an installed plugin has to run on its own. `scripts/sincronizar.py` copies them and `scripts/sincronizar.py --check` fails if they drift.
 
 | Skill | Alexis | Guillermo | Amparo |
 |---|:--:|:--:|:--:|
+| `backup-evidence` | · | · | ● |
 | `continuity-record` | · | · | ● |
 | `control-evidence-record` | ● | · | · |
 | `incident-record` | · | · | ● |
+| `pentest-record` | · | ● | · |
 | `scanner-exports` | · | ● | · |
 | `security-intake` | ● | ● | ● |
 | `soa-and-risks` | ● | · | · |
@@ -319,8 +322,8 @@ signals and 95.4 % in the data. Laboratory or stable is said by the evidence (de
 | Agent | Installs as | Its test |
 |---|---|---|
 | **Alexis** · Governance and controls | `criterio-security` · 10 commands, 3 skills | The engine, tested; a first round with the agent; the full one, pending · [results](../../tests/criterio-security/RESULTADOS.md) |
-| **Guillermo** · Vulnerabilities | `criterio-vulnerability` · 8 commands, 3 skills | The engine, tested; a first round with the agent; the full one, pending · [results](../../tests/criterio-vulnerability/RESULTADOS.md) |
-| **Amparo** · Response and recovery | `criterio-resilience` · 8 commands, 3 skills | The engine, tested; a first round with the agent; the full one, pending · [results](../../tests/criterio-resilience/RESULTADOS.md) |
+| **Guillermo** · Vulnerabilities | `criterio-vulnerability` · 9 commands, 4 skills | The engine, tested; a first round with the agent; the full one, pending · [results](../../tests/criterio-vulnerability/RESULTADOS.md) |
+| **Amparo** · Response and recovery | `criterio-resilience` · 9 commands, 4 skills | The engine, tested; a first round with the agent; the full one, pending · [results](../../tests/criterio-resilience/RESULTADOS.md) |
 | **Rostrum** · the portal | `criterio-server` · 3 commands, for every family | — |
 
 Tests use synthetic material built on real company information, anonymised before processing: no name, identifier, figure or personal data that could identify a company or a person is kept or published. What is published from each test is its results, without data.

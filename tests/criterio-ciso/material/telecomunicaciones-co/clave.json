@@ -427,6 +427,10 @@
    "key": "cobertura:ofp_ws_finanzas_01"
   },
   {
+   "signal": "pentest_finding_past_sla",
+   "key": "pentest:pt_01"
+  },
+  {
    "signal": "incident_response_late",
    "key": "contencion:INC-OFP-102"
   },

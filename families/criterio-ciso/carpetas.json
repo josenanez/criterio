@@ -102,12 +102,13 @@
           "agentes": [
             "guillermo"
           ],
-          "es": "El seguimiento de la remediación —cada vulnerabilidad con su estado y su fecha de cierre— y el registro de excepciones con su aprobación y su vencimiento",
-          "en": "The remediation tracker —each vulnerability with its status and closing date— and the exceptions register with its approval and expiry",
+          "es": "El seguimiento de la remediación —cada vulnerabilidad con su estado y su fecha de cierre— y el registro de excepciones con su aprobación y su vencimiento; `pentest` con los hallazgos de las pruebas de penetración y su retest",
+          "en": "The remediation tracker —each vulnerability with its status and closing date— and the exceptions register with its approval and expiry; `pentest` with penetration test findings and their retest",
           "patrones": [
             "^seguimiento",
             "^remediacion",
-            "^excepciones"
+            "^excepciones",
+            "^pentest"
           ]
         },
         {
@@ -139,11 +140,13 @@
           "agentes": [
             "amparo"
           ],
-          "es": "El informe de cada prueba del plan de continuidad, del de recuperación y de cada restauración de un respaldo, con su fecha y su resultado",
-          "en": "The report of each test of the continuity plan, of the recovery plan and of each backup restore, with its date and its result",
+          "es": "El informe de cada prueba del plan de continuidad, del de recuperación y de cada restauración de un respaldo, con su fecha y su resultado; `bia` con el RPO de cada sistema y `respaldos` con la bitácora de la herramienta de respaldo",
+          "en": "The report of each test of the continuity plan, of the recovery plan and of each backup restore, with its date and its result; `bia` with each system's RPO and `respaldos` with the backup tool's log",
           "patrones": [
             "^prueba",
-            "^test"
+            "^test",
+            "^bia",
+            "^respaldos"
           ]
         }
       ]

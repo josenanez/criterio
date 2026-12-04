@@ -65,7 +65,8 @@
           "patrones": [
             "^seguimiento",
             "^remediacion",
-            "^excepciones"
+            "^excepciones",
+            "^pentest"
           ]
         },
         {
@@ -86,7 +87,9 @@
           "carpeta": "90-continuidad",
           "patrones": [
             "^prueba",
-            "^test"
+            "^test",
+            "^bia",
+            "^respaldos"
           ]
         }
       ]

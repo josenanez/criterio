@@ -419,6 +419,10 @@
    "key": "sla:seg_ad_01:CVE-2099-12006"
   },
   {
+   "signal": "pentest_closed_without_retest",
+   "key": "retest:pt_02"
+  },
+  {
    "signal": "incident_response_late",
    "key": "contencion:INC-SEG-102"
   },
