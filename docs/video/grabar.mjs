@@ -10,10 +10,11 @@
 //   docs/video/youtube/criterio-youtube-{es,en}.mp4               el de Criterio completo (src/criterio.jsx), igual
 //   docs/video/linkedin/criterio-hoja-es.mp4    la hoja para la dirección animada (src/hoja.jsx), 1080×1350 (no se versiona)
 //   docs/video/linkedin/criterio-equipos-{es,en}.mp4   «Nuestros equipos de agentes» (src/equipos.jsx), 1080×1350 (no se versiona)
+//   docs/video/linkedin/criterio-metodo-{es,en}.mp4    «Un agente no es un prompt» (src/metodo.jsx), 1080×1350 (no se versiona)
 //
 // Uso (desde docs/video):  npm ci && PORTAL=<carpeta del portal> npm run grabar
 // FAMILIAS=cfo,clo graba solo esas (y `criterio`, el video de Criterio y la hoja); PIEZAS=youtube (o video,
-// gif, criterio, hoja, equipos) solo esas piezas; IDIOMAS=es solo ese. El video de Criterio cita las descargas: las lee de
+// gif, criterio, hoja, equipos, mapa, metodo) solo esas piezas; IDIOMAS=es solo ese. El video de Criterio cita las descargas: las lee de
 // la rama `descargas` del repositorio, o del CSV que diga DESCARGAS, con scripts/descargas.py.
 // Pide ffmpeg en el PATH. El navegador es el de Playwright (npx playwright install chromium);
 // CHROMIUM apunta a otro ejecutable si se quiere.
@@ -88,6 +89,8 @@ const TOMAS = [
     : { familia: 'criterio', idioma, tipo: 'equipos', pagina: 'equipos.html', ancho: 1080, alto: 1350, carpeta: 'linkedin', nombre: 'criterio-equipos' })),
   // Dónde se probó: el mapa, las industrias y las familias, con una línea por cada entidad de las rondas.
   ...IDIOMAS.map((idioma) => ({ familia: 'criterio', idioma, tipo: 'mapa', pagina: 'mapa.html', ancho: 1080, alto: 1350, carpeta: 'linkedin', nombre: 'criterio-mapa' })),
+  // «Un agente no es un prompt»: el método en diez capas, con la CTO de ejemplo (src/metodo.jsx), para LinkedIn.
+  ...IDIOMAS.map((idioma) => ({ familia: 'criterio', idioma, tipo: 'metodo', pagina: 'metodo.html', ancho: 1080, alto: 1350, carpeta: 'linkedin', nombre: 'criterio-metodo' })),
   // El mismo mapa en horizontal, para YouTube y la página de agentes: PIEZAS=mapa-ancho.
   ...IDIOMAS.map((idioma) => ({ familia: 'criterio', idioma, tipo: 'mapa-ancho', pagina: 'mapa.html', query: '&formato=16x9', ancho: 1920, alto: 1080, nombre: 'criterio-mapa-youtube' })),
 ].filter((t) => FAMILIAS.includes(t.familia) && PIEZAS.includes(t.tipo));
@@ -327,13 +330,13 @@ const navegador = await chromium.launch(process.env.CHROMIUM ? { executablePath:
 try {
   for (const toma of TOMAS) {
     if (process.env.TRANSCRIBIR) {
-      if (toma.tipo === 'youtube' || toma.tipo === 'criterio' || toma.tipo === 'equipos' || toma.tipo === 'mapa-ancho') {
+      if (['youtube', 'criterio', 'equipos', 'mapa-ancho', 'metodo'].includes(toma.tipo)) {
         const r = await transcribir(navegador, url, toma);
         console.log(`${path.relative(RAIZ, r.salida)}  ${r.lineas} líneas`);
       }
       continue;
     }
-    if (['youtube', 'criterio', 'hoja', 'equipos', 'mapa', 'mapa-ancho'].includes(toma.tipo)) {
+    if (['youtube', 'criterio', 'hoja', 'equipos', 'mapa', 'mapa-ancho', 'metodo'].includes(toma.tipo)) {
       const r = await youtube(navegador, url, toma);
       console.log(`${path.relative(RAIZ, r.salida)}  ${r.cuadros} cuadros, ${r.segundos} s, ${Math.round(fs.statSync(r.salida).size / 1024)} KB`);
       continue;

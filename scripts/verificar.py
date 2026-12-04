@@ -81,6 +81,8 @@ PUERTAS = [
      "Que lo que cuesta cada comando en las pruebas salga de la evidencia publicada"),
     ("código", [sys.executable, str(RAIZ / "docs/img/robots_datos.py"), "--check"],
      "Que el trazo de cada robot que publican el portal y los README salga de robots.py"),
+    ("código", [sys.executable, str(RAIZ / "docs/video/metodo_datos.py"), "--check"],
+     "Que los datos del video del método salgan del registro, las skills, los defectos y el consumo"),
     ("código", [sys.executable, str(RAIZ / "plugins/criterio-server/scripts/mapa.py"), "--selftest"],
      "El mapa: cada agente por la carpeta de su configuración, y nada que no se haya confirmado"),
     ("código", [sys.executable, str(RAIZ / "plugins/criterio-server/scripts/robots.py"), "--selftest"],
