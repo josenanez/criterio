@@ -175,6 +175,32 @@
           "vendor_breach_without_credit",
           "cloud_over_budget"
         ]
+      },
+      {
+        "es": [
+          "Incidentes repetidos",
+          "Servicios con incidentes que se repiten y ningún problema que busque su causa"
+        ],
+        "en": [
+          "Recurring incidents",
+          "Services with repeated incidents and no problem looking for their cause"
+        ],
+        "senales": [
+          "recurring_incidents_without_problem"
+        ]
+      },
+      {
+        "es": [
+          "Planes de salida",
+          "Proveedores críticos sin plan de salida o con un plan sin probar"
+        ],
+        "en": [
+          "Exit plans",
+          "Critical vendors with no exit plan or an untested one"
+        ],
+        "senales": [
+          "vendor_without_exit_plan"
+        ]
       }
     ]
   },
@@ -297,8 +323,26 @@
           }
         },
         {
-          "id": "service-check",
+          "id": "problem-check",
           "n": 4,
+          "es": {
+            "etiqueta": "Los incidentes que se repiten",
+            "entrada": "Las exportaciones de incidentes y problemas de `20-servicio/`; `recurrence_count` en la metodología",
+            "proceso": "Agrupa los incidentes del periodo por servicio y cuenta cuántos están ligados a un problema",
+            "reporte": "Cada servicio con sus incidentes del periodo y los ligados a un problema",
+            "entrega": "Ningún servicio acumula incidentes sin que alguien busque su causa"
+          },
+          "en": {
+            "etiqueta": "Recurring incidents",
+            "entrada": "The incident and problem exports in `20-servicio/`; `recurrence_count` in the methodology",
+            "proceso": "Groups the period's incidents by service and counts how many are linked to a problem",
+            "reporte": "Each service with its incidents and those linked to a problem",
+            "entrega": "No service piles up incidents without someone looking for the cause"
+          }
+        },
+        {
+          "id": "service-check",
+          "n": 5,
           "es": {
             "etiqueta": "Cada servicio contra su nivel",
             "entrada": "El catálogo de servicios de `00-politica/` y la disponibilidad del periodo de `20-servicio/`",
@@ -316,7 +360,7 @@
         },
         {
           "id": "changes-wake",
-          "n": 5,
+          "n": 6,
           "es": {
             "etiqueta": "Qué toca hoy",
             "entrada": "La configuración y el registro de corridas",
@@ -334,7 +378,7 @@
         },
         {
           "id": "share-findings",
-          "n": 6,
+          "n": 7,
           "es": {
             "etiqueta": "Compartir hallazgos",
             "entrada": "El rastro de las corridas de este agente en esta carpeta",
@@ -381,6 +425,11 @@
           "id": "service_below_level",
           "es": "La disponibilidad de un servicio en el periodo quedó por debajo del nivel acordado en el catálogo",
           "en": "A service's availability in the period fell below the level agreed in the catalogue"
+        },
+        {
+          "id": "recurring_incidents_without_problem",
+          "es": "Un servicio tiene incidentes repetidos en el periodo y ninguno ligado a un problema",
+          "en": "A service has repeated incidents in the period and none linked to a problem"
         }
       ]
     },
@@ -504,8 +553,26 @@
           }
         },
         {
-          "id": "cloud-check",
+          "id": "exit-check",
           "n": 5,
+          "es": {
+            "etiqueta": "Los planes de salida",
+            "entrada": "`40-proveedores/planes-salida`: cada proveedor con su servicio, si es crítico, su plan y su última prueba; `exit_test_months` en la metodología",
+            "proceso": "Cada proveedor crítico contra su plan y la fecha de su última prueba",
+            "reporte": "Los proveedores con su plan de salida y su prueba",
+            "entrega": "Ningún proveedor crítico sin una salida probada"
+          },
+          "en": {
+            "etiqueta": "Exit plans",
+            "entrada": "`40-proveedores/planes-salida`: each vendor with its service, criticality, plan and last test; `exit_test_months` in the methodology",
+            "proceso": "Every critical vendor against its plan and the date of its last test",
+            "reporte": "Vendors with their exit plan and its test",
+            "entrega": "No critical vendor without a tested exit"
+          }
+        },
+        {
+          "id": "cloud-check",
+          "n": 6,
           "es": {
             "etiqueta": "La nube contra su presupuesto",
             "entrada": "La factura y el presupuesto de `50-nube/`",
@@ -523,7 +590,7 @@
         },
         {
           "id": "assets-wake",
-          "n": 6,
+          "n": 7,
           "es": {
             "etiqueta": "Qué toca hoy",
             "entrada": "La configuración y el registro de corridas",
@@ -541,7 +608,7 @@
         },
         {
           "id": "share-findings",
-          "n": 7,
+          "n": 8,
           "es": {
             "etiqueta": "Compartir hallazgos",
             "entrada": "El rastro de las corridas de este agente en esta carpeta",
@@ -588,11 +655,28 @@
           "id": "cloud_over_budget",
           "es": "La factura de la nube de una cuenta supera su presupuesto más la tolerancia de la política",
           "en": "A cloud account's bill exceeds its budget plus the policy's tolerance"
+        },
+        {
+          "id": "vendor_without_exit_plan",
+          "es": "Un proveedor crítico no tiene plan de salida, o no lo ha probado en el plazo",
+          "en": "A critical vendor has no exit plan, or has not tested it within the deadline"
         }
       ]
     }
   ],
   "skills": {
+    "change-record": {
+      "es": "Cómo se lleva a la ficha cada aprobación de un cambio y cada revisión posterior que quedó en un acta, con la cita",
+      "en": "How each change approval and each post-implementation review recorded in the minutes go into the record, with their citation"
+    },
+    "exit-plan": {
+      "es": "Los proveedores críticos contra su plan de salida y su prueba",
+      "en": "Critical vendors against their exit plan and its test"
+    },
+    "problem-record": {
+      "es": "Los incidentes repetidos de un servicio contra el problema que busca su causa",
+      "en": "A service's repeated incidents against the problem that looks for their cause"
+    },
     "technology-intake": {
       "es": "La estructura recomendada de la carpeta de tecnología, qué va en cada carpeta y qué agente la usa",
       "en": "The recommended structure of the technology folder, what goes in each folder and which agent uses it"
@@ -600,10 +684,6 @@
     "technology-policy": {
       "es": "La política de cambios y de niveles de servicio en la configuración: los plazos, los umbrales y lo que nunca se decide",
       "en": "The change and service level policy in the configuration: the deadlines, the thresholds and what is never decided"
-    },
-    "change-record": {
-      "es": "Cómo se lleva a la ficha cada aprobación de un cambio y cada revisión posterior que quedó en un acta, con la cita",
-      "en": "How each change approval and each post-implementation review recorded in the minutes go into the record, with their citation"
     },
     "vendor-record": {
       "es": "Cómo se lleva a la ficha cada excepción aprobada sobre un activo y cada nivel de servicio de un contrato con su crédito, con la cita",

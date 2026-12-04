@@ -7,18 +7,21 @@
     "failed_change_without_review": "Un cambio fallido o revertido no tiene su revisión posterior",
     "major_incident_without_problem": "Un incidente mayor no tiene un registro de problema con su causa en el plazo de la política",
     "service_below_level": "La disponibilidad de un servicio en el periodo quedó por debajo del nivel acordado en el catálogo",
+    "recurring_incidents_without_problem": "Un servicio tiene incidentes repetidos en el periodo y ninguno ligado a un problema",
     "asset_without_owner": "Un activo del inventario no tiene dueño",
     "asset_out_of_support": "Un activo en producción pasó la fecha de fin de soporte de su fabricante sin una excepción aprobada vigente",
     "license_shortfall": "Las licencias en uso de un software superan las compradas",
     "license_unused": "Las licencias pagadas sin uso de un software superan el umbral de la política",
     "vendor_breach_without_credit": "Un proveedor quedó por debajo de su nivel de servicio y su factura del periodo no trae el crédito que pacta el contrato",
-    "cloud_over_budget": "La factura de la nube de una cuenta supera su presupuesto más la tolerancia de la política"
+    "cloud_over_budget": "La factura de la nube de una cuenta supera su presupuesto más la tolerancia de la política",
+    "vendor_without_exit_plan": "Un proveedor crítico no tiene plan de salida, o no lo ha probado en el plazo"
   },
   "comandos": {
     "changes-setup": "Instalación",
     "changes-scan": "Qué cambió en los cambios",
     "change-check": "Cada cambio con su aprobación",
     "incident-check": "Cada incidente mayor con su causa",
+    "problem-check": "Los incidentes que se repiten",
     "service-check": "Cada servicio contra su nivel",
     "changes-wake": "Qué toca hoy",
     "share-findings": "Compartir hallazgos",
@@ -27,6 +30,7 @@
     "asset-check": "Cada activo con su dueño y su soporte",
     "license-check": "Cada licencia contra su uso",
     "vendor-check": "Cada proveedor contra su nivel",
+    "exit-check": "Los planes de salida",
     "cloud-check": "La nube contra su presupuesto",
     "assets-wake": "Qué toca hoy"
   }

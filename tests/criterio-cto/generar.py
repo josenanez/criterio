@@ -198,6 +198,12 @@ def _porc(x: float) -> str:
     return f"{x:g}".replace(".", ",")
 
 
+# Los incidentes que se repiten (problem-record) y los planes de salida (exit-plan).
+REPETIDOS = {"banca-co", "tecnologia-cl", "banca-pa", "telecomunicaciones-mx", "energia-co"}
+SALIDAS = {"banca-co": "sin_plan", "retail-mx": "sin_probar", "banca-pa": "sin_plan", "retail-pe": "sin_probar", "publica-co": "sin_plan", "salud-pa": "sin_probar"}
+RECURRENCIA, PRUEBA_SALIDA = 4, 12
+
+
 def construir(e: dict) -> dict:
     """La carpeta de una entidad y su clave."""
     s = e["siembra"]
@@ -328,6 +334,10 @@ def construir(e: dict) -> dict:
         if i == 2:
             pro.append([f"PRB-6{i}0", iid, "", "2026-10-14"])
         esp("major_incident_without_problem", f"problema:{iid}")
+    if e["carpeta"] in REPETIDOS:
+        # Cuatro incidentes menores del mismo servicio en el mes, ninguno con su problema.
+        inc += [[f"INC-7{k}0", "P3", "No", "S-04", f"2026-10-{5 + 6 * k:02d}"] for k in range(RECURRENCIA)]
+        esp("recurring_incidents_without_problem", "recurrente:s_04")
     _xlsx(inc, docs / "20-servicio" / "incidentes_2026-10.xlsx")
     _xlsx(pro, docs / "20-servicio" / "problemas.xlsx")
     disp = [["Servicio", "Periodo", "Disponibilidad"], ["S-01", PERIODO, 99.95], ["S-02", PERIODO, 99.5], ["S-03", PERIODO, 99.2]]   # S-02, exactamente su nivel
@@ -420,9 +430,22 @@ def construir(e: dict) -> dict:
     _xlsx(nube, docs / "50-nube" / L("factura_de_la_nube_2026-10.xlsx"))
     _xlsx(pres, docs / "50-nube" / L("presupuesto_de_la_nube_2026.xlsx"))
 
+    if e["pais"] != "BR":
+        sal = [["proveedor", "servicio", "critico", "plan", "probado"], ["Nube Andina", "Infraestructura del core", "sí", "planes/PS-01.pdf", "2026-05-20"],
+               ["Procesador Regional", "Procesamiento de pagos", "sí", "planes/PS-02.pdf", "2026-02-10"], ["Mesa de Ayuda Externa", "Soporte de primer nivel", "no", "", ""]]
+        if SALIDAS.get(e["carpeta"]) == "sin_plan":
+            sal[2][3], sal[2][4] = "", ""
+            esp("vendor_without_exit_plan", "salida:procesador_regional")
+        if SALIDAS.get(e["carpeta"]) == "sin_probar":
+            sal[1][4] = "2025-03-15"
+            esp("vendor_without_exit_plan", "salida:nube_andina")
+        ruta = docs / "40-proveedores" / "planes-salida.csv"
+        ruta.parent.mkdir(parents=True, exist_ok=True)
+        ruta.write_text("\n".join(";".join(str(c) for c in f) for f in sal) + "\n", encoding="utf-8")
+
     def cfg(rol: str) -> dict:
-        met = ({"emergency_review_days": METODO["emergency_review_days"], "problem_days": METODO["problem_days"]} if rol == "cambios"
-               else {"unused_license_pct": METODO["unused_license_pct"], "cloud_tolerance_pct": METODO["cloud_tolerance_pct"]})
+        met = ({"emergency_review_days": METODO["emergency_review_days"], "problem_days": METODO["problem_days"], "recurrence_count": RECURRENCIA} if rol == "cambios"
+               else {"unused_license_pct": METODO["unused_license_pct"], "cloud_tolerance_pct": METODO["cloud_tolerance_pct"], "exit_test_months": PRUEBA_SALIDA})
         return {"version": "0.1", "role": rol, "entity": {"id": e["id"], "name": e["nombre"], "country": e["pais"], "currency": e["moneda"]},
                 "paths": {"documents": f"tecnologia/{nombre_carpeta}", "state": f"estado-tecnologia/{nombre_carpeta}"}, "period": PERIODO,
                 "publish_rostrum": True, "methodology": met, "columns": {}, "report": {"language": "es"}, "execution": {"workers": 1}}

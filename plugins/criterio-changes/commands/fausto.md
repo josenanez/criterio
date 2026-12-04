@@ -48,6 +48,7 @@ periodo, un proyecto, una ruta—, lo pide el propio comando.
 | Los cambios y el servicio · Qué cambió en los cambios | `/criterio-changes:changes-scan` | Procesa lo que cambió en los cambios, lleva cada aprobación y cada revisión de las actas a la ficha del periodo y dice qué señales nuevas aparecieron |
 | Los cambios y el servicio · Cada cambio con su aprobación | `/criterio-changes:change-check` | Cada cambio en producción con su aprobación y su revisión, y cada despliegue con su cambio: lo que llegó a producción sin el sí del comité |
 | Los cambios y el servicio · Cada incidente mayor con su causa | `/criterio-changes:incident-check` | Cada incidente mayor con su problema y su causa: la falla grande que todavía no tiene su porqué |
+| Los cambios y el servicio · Los incidentes que se repiten | `/criterio-changes:problem-check` | Los servicios con incidentes repetidos en el periodo y ningún problema abierto para buscar su causa |
 | Los cambios y el servicio · Cada servicio contra su nivel | `/criterio-changes:service-check` | Cada servicio del catálogo contra el nivel que se acordó con el negocio: el que no lo cumplió |
 | Compartir · Compartir hallazgos | `/criterio-changes:share-findings` | Arma un resumen sin datos de lo que corrió este agente en esta carpeta y pregunta si quieres compartirlo; nada se envía |
 

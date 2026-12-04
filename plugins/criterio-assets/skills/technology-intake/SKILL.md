@@ -64,7 +64,7 @@ estado-tecnologia/
 | `10-cambios/` | La exportación de cambios de la herramienta de gestión del servicio, el registro de despliegues en producción y las actas del comité de cambios | Fausto |
 | `20-servicio/` | Las exportaciones de incidentes y de problemas, y la disponibilidad de cada servicio en el periodo | Fausto |
 | `30-activos/` | El inventario de activos con su dueño, su ambiente y su fin de soporte; las licencias compradas y su uso, y las actas del comité de arquitectura con sus excepciones | Domingo |
-| `40-proveedores/` | Los contratos de nivel de servicio de cada proveedor, el cumplimiento que reporta y sus facturas | Domingo |
+| `40-proveedores/` | Los contratos de nivel de servicio de cada proveedor, el cumplimiento que reporta y sus facturas; `planes-salida` con el plan de salida de cada proveedor crítico y su última prueba | Domingo |
 | `50-nube/` | La factura de la nube por cuenta y el presupuesto de cada cuenta | Domingo |
 
 **`estado-tecnologia/`** · Lo que escriben Fausto y Domingo: la configuración, la ficha de cada periodo, los informes y los índices. Ninguna persona lo edita, y ningún agente escribe fuera de aquí.

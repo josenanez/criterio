@@ -40,6 +40,7 @@ salen de [`familia.json`](familia.json), [`carpetas.json`](carpetas.json) y [`fu
 | `failed_change_without_review` | Un cambio fallido o revertido no tiene su revisión posterior |
 | `major_incident_without_problem` | Un incidente mayor no tiene un registro de problema con su causa en el plazo de la política |
 | `service_below_level` | La disponibilidad de un servicio en el periodo quedó por debajo del nivel acordado en el catálogo |
+| `recurring_incidents_without_problem` | Un servicio tiene incidentes repetidos en el periodo y ninguno ligado a un problema |
 
 **Domingo · Los activos y los proveedores**
 
@@ -51,6 +52,7 @@ salen de [`familia.json`](familia.json), [`carpetas.json`](carpetas.json) y [`fu
 | `license_unused` | Las licencias pagadas sin uso de un software superan el umbral de la política |
 | `vendor_breach_without_credit` | Un proveedor quedó por debajo de su nivel de servicio y su factura del periodo no trae el crédito que pacta el contrato |
 | `cloud_over_budget` | La factura de la nube de una cuenta supera su presupuesto más la tolerancia de la política |
+| `vendor_without_exit_plan` | Un proveedor crítico no tiene plan de salida, o no lo ha probado en el plazo |
 <!-- /cto:senales -->
 
 ## Los comandos de Fausto, en orden de importancia
@@ -62,9 +64,10 @@ salen de [`familia.json`](familia.json), [`carpetas.json`](carpetas.json) y [`fu
 | 1 | `changes-scan` | Las actas del comité de cambios de `10-cambios/`, las tablas de `10-cambios/` y `20-servicio/`, y la ficha del periodo | Lleva a la ficha cada aprobación de un cambio —su autoridad y su fecha— y cada revisión posterior que quedó en un acta, con la cita; recalcula las señales | Lo que entró a la ficha; los documentos que todavía no están en ella; las señales nuevas; lo que no se pudo procesar y por qué |
 | 2 | `change-check` | La exportación de cambios y el registro de despliegues de `10-cambios/`, y la ficha —las aprobaciones y las revisiones— | Cada cambio normal implementado contra su aprobación; cada cambio de emergencia y cada cambio fallido o revertido contra su revisión en el plazo de la política; cada despliegue en producción contra el cambio que lo autoriza | Los cambios sin aprobación o aprobados después, los de emergencia y los fallidos sin revisión, y los despliegues sin cambio, con los días |
 | 3 | `incident-check` | Los incidentes y los problemas de `20-servicio/` | Cada incidente mayor del periodo contra el registro de problema que lo cita y su causa, en el plazo de la política | Los incidentes mayores sin problema o con el problema sin causa, con los días |
-| 4 | `service-check` | El catálogo de servicios de `00-politica/` y la disponibilidad del periodo de `20-servicio/` | La disponibilidad de cada servicio en el periodo contra el nivel acordado en el catálogo | Los servicios por debajo de su nivel, con la diferencia |
-| 5 | `changes-wake` | La configuración y el registro de corridas | Decide si toca procesar los cambios —documentos nuevos o la revisión semanal— o un reporte con señales abiertas, y lo corre; si no toca nada, se calla | Lo que corrió y por qué, o nada |
-| 6 | `share-findings` | El rastro de las corridas de este agente en esta carpeta | Arma un resumen sin datos —qué comandos corrieron, cuántas señales, qué no se pudo procesar— y pregunta si se comparte; nada se envía solo | El resumen y la pregunta |
+| 4 | `problem-check` | Las exportaciones de incidentes y problemas de `20-servicio/`; `recurrence_count` en la metodología | Agrupa los incidentes del periodo por servicio y cuenta cuántos están ligados a un problema | Cada servicio con sus incidentes del periodo y los ligados a un problema |
+| 5 | `service-check` | El catálogo de servicios de `00-politica/` y la disponibilidad del periodo de `20-servicio/` | La disponibilidad de cada servicio en el periodo contra el nivel acordado en el catálogo | Los servicios por debajo de su nivel, con la diferencia |
+| 6 | `changes-wake` | La configuración y el registro de corridas | Decide si toca procesar los cambios —documentos nuevos o la revisión semanal— o un reporte con señales abiertas, y lo corre; si no toca nada, se calla | Lo que corrió y por qué, o nada |
+| 7 | `share-findings` | El rastro de las corridas de este agente en esta carpeta | Arma un resumen sin datos —qué comandos corrieron, cuántas señales, qué no se pudo procesar— y pregunta si se comparte; nada se envía solo | El resumen y la pregunta |
 <!-- /cto:comandos-fausto -->
 
 ## Los comandos de Domingo, en orden de importancia
@@ -77,9 +80,10 @@ salen de [`familia.json`](familia.json), [`carpetas.json`](carpetas.json) y [`fu
 | 2 | `asset-check` | El inventario de activos de `30-activos/` y la ficha —las excepciones aprobadas— | Cada activo contra su dueño, y cada activo en producción contra la fecha de fin de soporte de su fabricante y la excepción que lo cubre | Los activos sin dueño y los que pasaron su fin de soporte sin excepción, con los días |
 | 3 | `license-check` | Las licencias de `30-activos/` | Las licencias compradas de cada software contra las que están en uso, y las que sobran contra el umbral de la política | El software con menos licencias que uso y el que tiene licencias pagadas sin uso por encima del umbral, con la diferencia |
 | 4 | `vendor-check` | La ficha —los niveles de servicio de cada contrato—, y el cumplimiento y las facturas de `40-proveedores/` | El cumplimiento de cada proveedor en el periodo contra el nivel de su contrato; el incumplimiento, contra el crédito en su factura | Los proveedores que incumplieron sin el crédito en la factura, con el nivel, lo medido y el valor |
-| 5 | `cloud-check` | La factura y el presupuesto de `50-nube/` | La factura de la nube del periodo, por cuenta, contra su presupuesto y la tolerancia de la política | Las cuentas de la nube por encima de su presupuesto, con la diferencia |
-| 6 | `assets-wake` | La configuración y el registro de corridas | Decide si toca procesar los activos —documentos nuevos o la revisión semanal— o un reporte con señales abiertas, y lo corre; si no toca nada, se calla | Lo que corrió y por qué, o nada |
-| 7 | `share-findings` | El rastro de las corridas de este agente en esta carpeta | Arma un resumen sin datos —qué comandos corrieron, cuántas señales, qué no se pudo procesar— y pregunta si se comparte; nada se envía solo | El resumen y la pregunta |
+| 5 | `exit-check` | `40-proveedores/planes-salida`: cada proveedor con su servicio, si es crítico, su plan y su última prueba; `exit_test_months` en la metodología | Cada proveedor crítico contra su plan y la fecha de su última prueba | Los proveedores con su plan de salida y su prueba |
+| 6 | `cloud-check` | La factura y el presupuesto de `50-nube/` | La factura de la nube del periodo, por cuenta, contra su presupuesto y la tolerancia de la política | Las cuentas de la nube por encima de su presupuesto, con la diferencia |
+| 7 | `assets-wake` | La configuración y el registro de corridas | Decide si toca procesar los activos —documentos nuevos o la revisión semanal— o un reporte con señales abiertas, y lo corre; si no toca nada, se calla | Lo que corrió y por qué, o nada |
+| 8 | `share-findings` | El rastro de las corridas de este agente en esta carpeta | Arma un resumen sin datos —qué comandos corrieron, cuántas señales, qué no se pudo procesar— y pregunta si se comparte; nada se envía solo | El resumen y la pregunta |
 <!-- /cto:comandos-domingo -->
 
 ## Cifras de terceros

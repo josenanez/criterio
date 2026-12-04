@@ -2376,6 +2376,10 @@
               "etiqueta": "Cada incidente mayor con su causa"
             },
             {
+              "id": "problem-check",
+              "etiqueta": "Los incidentes que se repiten"
+            },
+            {
               "id": "service-check",
               "etiqueta": "Cada servicio contra su nivel"
             }
@@ -2452,6 +2456,10 @@
             {
               "id": "vendor-check",
               "etiqueta": "Cada proveedor contra su nivel"
+            },
+            {
+              "id": "exit-check",
+              "etiqueta": "Los planes de salida"
             },
             {
               "id": "cloud-check",
@@ -2687,6 +2695,7 @@
     "reconciliation_stale": "La conciliación de una cuenta no se actualizó en el periodo",
     "reconciling_item_aged": "Una partida conciliatoria lleva más días de los configurados",
     "recorded_without_einvoice": "Un registro que la necesita no tiene factura electrónica que lo soporte",
+    "recurring_incidents_without_problem": "Un servicio tiene incidentes repetidos en el periodo y ninguno ligado a un problema",
     "reference_contradicts_cv": "Una referencia contradice la hoja de vida",
     "reference_without_consent": "Se consultó una referencia sin la autorización del candidato",
     "reform_not_registered": "Una decisión que se inscribe no está inscrita en el plazo",
@@ -2737,6 +2746,7 @@
     "vacancy_without_approval": "Una vacante se abrió sin las aprobaciones que pide la política de selección",
     "variance_over_threshold": "Lo ejecutado al corte se aparta del presupuesto más del porcentaje configurado",
     "vendor_breach_without_credit": "Un proveedor quedó por debajo de su nivel de servicio y su factura del periodo no trae el crédito que pacta el contrato",
+    "vendor_without_exit_plan": "Un proveedor crítico no tiene plan de salida, o no lo ha probado en el plazo",
     "vuln_closed_without_rescan": "Una vulnerabilidad figura cerrada y ningún escaneo posterior la da por corregida",
     "vuln_exception_expired": "Una excepción a la corrección pasó su vencimiento y la vulnerabilidad sigue abierta",
     "vuln_past_sla": "Una vulnerabilidad sigue abierta después del plazo de su severidad en la política, sin una excepción vigente",

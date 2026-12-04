@@ -49,6 +49,7 @@ periodo, un proyecto, una ruta—, lo pide el propio comando.
 | Los activos y los proveedores · Cada activo con su dueño y su soporte | `/criterio-assets:asset-check` | Cada activo con su dueño, y cada activo en producción con el soporte de su fabricante o su excepción: lo que corre sin quién responda o sin quién lo soporte |
 | Los activos y los proveedores · Cada licencia contra su uso | `/criterio-assets:license-check` | Cada software con sus licencias contra las que están en uso: lo que se usa sin licencia y lo que se paga sin usar |
 | Los activos y los proveedores · Cada proveedor contra su nivel | `/criterio-assets:vendor-check` | Cada proveedor contra el nivel de servicio de su contrato, y el incumplimiento contra el crédito en su factura: lo que se pagó completo sin cumplir |
+| Los activos y los proveedores · Los planes de salida | `/criterio-assets:exit-check` | Los proveedores críticos sin plan de salida o con un plan que no se ha probado en el plazo de la política |
 | Los activos y los proveedores · La nube contra su presupuesto | `/criterio-assets:cloud-check` | La factura de la nube de cada cuenta contra su presupuesto: la cuenta que se pasó |
 | Compartir · Compartir hallazgos | `/criterio-assets:share-findings` | Arma un resumen sin datos de lo que corrió este agente en esta carpeta y pregunta si quieres compartirlo; nada se envía |
 

@@ -36,7 +36,7 @@ You are responsible for what reaches production. He comes with each change next 
 **What it can answer:** which change reached production without approval or before it, which emergency or failed change has no review, which deployment matches no change, which major incident has no cause and which service fell below its level.
 
 <!-- cto:comandos · generado por scripts/familias.py; no se edita a mano -->
-### The eight commands
+### The nine commands
 
 > They are typed with the plugin prefix: `/criterio-changes:` and autocomplete does the rest. It is the only form that resolves in a Claude Code session.
 
@@ -47,6 +47,7 @@ You are responsible for what reaches production. He comes with each change next 
 | `/criterio-changes:changes-scan` | The period's record up to date |
 | `/criterio-changes:change-check` | What reached production without the board's yes |
 | `/criterio-changes:incident-check` | Which big failure still has no reason |
+| `/criterio-changes:problem-check` | No service piles up incidents without someone looking for the cause |
 | `/criterio-changes:service-check` | Which service did not deliver what the business was promised |
 | `/criterio-changes:changes-wake` | The changes up to date without anyone having to remember |
 | `/criterio-changes:share-findings` | A summary with no data, only if the answer is yes |
@@ -55,13 +56,14 @@ You are responsible for what reaches production. He comes with each change next 
 `changes-setup` goes first because the others need it, and `changes-wake` is the one you put on a clock.
 
 <!-- cto:skills · generado por scripts/familias.py; no se edita a mano -->
-### The three skills
+### The four skills
 
 They load on their own when the subject comes up. They are the knowledge the commands share, and they are consulted like a manual.
 
 | Skill | What it encapsulates | Whose it is |
 |---|---|---|
 | `change-record` | How each change approval and each post-implementation review recorded in the minutes go into the record, with their citation | Own |
+| `problem-record` | A service's repeated incidents against the problem that looks for their cause | Own |
 | `technology-intake` | The recommended structure of the technology folder, what goes in each folder and which agent uses it | Own · also in Domingo |
 | `technology-policy` | The change and service level policy in the configuration: the deadlines, the thresholds and what is never decided | Own · also in Domingo |
 <!-- /cto:skills -->

@@ -36,7 +36,7 @@ You are responsible for the technology assets and what is paid to vendors. He co
 **What it can answer:** which asset has no owner, which production asset is past its end of support with no exception, which software is used without a licence and which is paid for and unused, which vendor breached with no credit on its invoice and which cloud account overspent its budget.
 
 <!-- cto:comandos · generado por scripts/familias.py; no se edita a mano -->
-### The nine commands
+### The ten commands
 
 > They are typed with the plugin prefix: `/criterio-assets:` and autocomplete does the rest. It is the only form that resolves in a Claude Code session.
 
@@ -48,6 +48,7 @@ You are responsible for the technology assets and what is paid to vendors. He co
 | `/criterio-assets:asset-check` | What runs in production with no one to answer for it or support it |
 | `/criterio-assets:license-check` | What is used without a licence and what is paid for and not used |
 | `/criterio-assets:vendor-check` | Which breach was paid in full |
+| `/criterio-assets:exit-check` | No critical vendor without a tested exit |
 | `/criterio-assets:cloud-check` | Which cloud account overspent |
 | `/criterio-assets:assets-wake` | The assets up to date without anyone having to remember |
 | `/criterio-assets:share-findings` | A summary with no data, only if the answer is yes |
@@ -56,12 +57,13 @@ You are responsible for the technology assets and what is paid to vendors. He co
 `assets-setup` goes first because the others need it, and `assets-wake` is the one you put on a clock.
 
 <!-- cto:skills · generado por scripts/familias.py; no se edita a mano -->
-### The three skills
+### The four skills
 
 They load on their own when the subject comes up. They are the knowledge the commands share, and they are consulted like a manual.
 
 | Skill | What it encapsulates | Whose it is |
 |---|---|---|
+| `exit-plan` | Critical vendors against their exit plan and its test | Own |
 | `technology-intake` | The recommended structure of the technology folder, what goes in each folder and which agent uses it | Copy of Fausto's |
 | `technology-policy` | The change and service level policy in the configuration: the deadlines, the thresholds and what is never decided | Copy of Fausto's |
 | `vendor-record` | How each approved exception for an asset and each contract service level with its credit go into the record, with their citation | Own |

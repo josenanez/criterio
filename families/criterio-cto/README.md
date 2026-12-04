@@ -58,7 +58,7 @@ estado-tecnologia/
 | `10-cambios/` | The change export from the service management tool, the production deployment log and the change board minutes | Fausto |
 | `20-servicio/` | The incident and problem exports, and each service's availability in the period | Fausto |
 | `30-activos/` | The asset inventory with its owner, environment and end of support; the purchased licences and their use, and the architecture board minutes with their exceptions | Domingo |
-| `40-proveedores/` | Each vendor's service level contracts, the compliance it reports and its invoices | Domingo |
+| `40-proveedores/` | Each vendor's service level contracts, the compliance it reports and its invoices; `planes-salida` with each critical vendor's exit plan and its last test | Domingo |
 | `50-nube/` | The cloud bill by account and each account's budget | Domingo |
 
 **`estado-tecnologia/`** · What Fausto and Domingo write: the configuration, each period's record, the reports and the indexes. No person edits it, and no agent writes anywhere else.
@@ -89,8 +89,8 @@ Then you ask each agent in your own words, without knowing each command's name:
 <!-- cto:familia-agentes · generado por scripts/familias.py; no se edita a mano -->
 | | What it answers for | What it never does | Its page | Its tests |
 |---|---|---|---|---|
-| **Fausto** · changes and service | Each production change against its approval and review, each deployment against its change, each major incident against its problem and each service against its agreed level: a change not approved or approved afterwards, an emergency change with no review, a deployment with no change, a failed change with no review, a major incident with no cause and a service below its level | It does not approve a change, decide an architecture, rate an incident or connect to a service management tool or a server | [criterio-changes](../../plugins/criterio-changes/README.md) · 8 commands, 3 skills | [results](../../tests/criterio-changes/RESULTADOS.md) |
-| **Domingo** · assets and vendors | The asset inventory against its owners and the manufacturer's support, the licences against their use, each vendor against its service level and the cloud against its budget: an asset with no owner, one past its end of support with no approved exception, a licence shortfall and a surplus, a vendor breach with no credit on the invoice and a cloud bill above its budget | It does not choose a vendor, decide to renew or retire an asset, interpret a contract or connect to the cloud, an inventory tool or a server | [criterio-assets](../../plugins/criterio-assets/README.md) · 9 commands, 3 skills | [results](../../tests/criterio-assets/RESULTADOS.md) |
+| **Fausto** · changes and service | Each production change against its approval and review, each deployment against its change, each major incident against its problem and each service against its agreed level: a change not approved or approved afterwards, an emergency change with no review, a deployment with no change, a failed change with no review, a major incident with no cause and a service below its level | It does not approve a change, decide an architecture, rate an incident or connect to a service management tool or a server | [criterio-changes](../../plugins/criterio-changes/README.md) · 9 commands, 4 skills | [results](../../tests/criterio-changes/RESULTADOS.md) |
+| **Domingo** · assets and vendors | The asset inventory against its owners and the manufacturer's support, the licences against their use, each vendor against its service level and the cloud against its budget: an asset with no owner, one past its end of support with no approved exception, a licence shortfall and a surplus, a vendor breach with no credit on the invoice and a cloud bill above its budget | It does not choose a vendor, decide to renew or retire an asset, interpret a contract or connect to the cloud, an inventory tool or a server | [criterio-assets](../../plugins/criterio-assets/README.md) · 10 commands, 4 skills | [results](../../tests/criterio-assets/RESULTADOS.md) |
 | **Rostrum** · the portal | Publishing what the agents write where the team will see it, and taking the question from whoever will not open a folder | **Never writes the state or recalculates anything**, and decides nothing | [criterio-server](../../plugins/criterio-server/README.md) · 3 commands, one for every family | [results](../../tests/criterio-server/RESULTADOS.md) |
 <!-- /cto:familia-agentes -->
 
@@ -134,11 +134,13 @@ many counts the same as one too few.** What is planted and what the material doe
 ## The family's skills
 
 <!-- cto:skills-familia · generado por scripts/familias.py; no se edita a mano -->
-Four distinct skills across the two agents. **The ones they share are literal copies, not an imported module**: an installed plugin has to run on its own. `scripts/sincronizar.py` copies them and `scripts/sincronizar.py --check` fails if they drift.
+Six distinct skills across the two agents. **The ones they share are literal copies, not an imported module**: an installed plugin has to run on its own. `scripts/sincronizar.py` copies them and `scripts/sincronizar.py --check` fails if they drift.
 
 | Skill | Fausto | Domingo |
 |---|:--:|:--:|
 | `change-record` | ● | · |
+| `exit-plan` | · | ● |
+| `problem-record` | ● | · |
 | `technology-intake` | ● | ● |
 | `technology-policy` | ● | ● |
 | `vendor-record` | · | ● |
@@ -149,8 +151,8 @@ Four distinct skills across the two agents. **The ones they share are literal co
 <!-- cto:estado · generado por scripts/familias.py; no se edita a mano -->
 | Agent | Installs as | Its test |
 |---|---|---|
-| **Fausto** · Changes and service | `criterio-changes` · 8 commands, 3 skills | The engine, tested; with the agent, every entitie in the material, up to round 8 · [results](../../tests/criterio-changes/RESULTADOS.md) |
-| **Domingo** · Assets and vendors | `criterio-assets` · 9 commands, 3 skills | The engine, tested; with the agent, every entitie in the material, up to round 8 · [results](../../tests/criterio-assets/RESULTADOS.md) |
+| **Fausto** · Changes and service | `criterio-changes` · 9 commands, 4 skills | The engine, tested; with the agent, every entitie in the material, up to round 8 · [results](../../tests/criterio-changes/RESULTADOS.md) |
+| **Domingo** · Assets and vendors | `criterio-assets` · 10 commands, 4 skills | The engine, tested; with the agent, every entitie in the material, up to round 8 · [results](../../tests/criterio-assets/RESULTADOS.md) |
 | **Rostrum** · the portal | `criterio-server` · 3 commands, for every family | — |
 
 Tests use synthetic material built on real company information, anonymised before processing: no name, identifier, figure or personal data that could identify a company or a person is kept or published. What is published from each test is its results, without data.

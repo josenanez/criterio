@@ -58,7 +58,7 @@ estado-tecnologia/
 | `10-cambios/` | La exportación de cambios de la herramienta de gestión del servicio, el registro de despliegues en producción y las actas del comité de cambios | Fausto |
 | `20-servicio/` | Las exportaciones de incidentes y de problemas, y la disponibilidad de cada servicio en el periodo | Fausto |
 | `30-activos/` | El inventario de activos con su dueño, su ambiente y su fin de soporte; las licencias compradas y su uso, y las actas del comité de arquitectura con sus excepciones | Domingo |
-| `40-proveedores/` | Los contratos de nivel de servicio de cada proveedor, el cumplimiento que reporta y sus facturas | Domingo |
+| `40-proveedores/` | Los contratos de nivel de servicio de cada proveedor, el cumplimiento que reporta y sus facturas; `planes-salida` con el plan de salida de cada proveedor crítico y su última prueba | Domingo |
 | `50-nube/` | La factura de la nube por cuenta y el presupuesto de cada cuenta | Domingo |
 
 **`estado-tecnologia/`** · Lo que escriben Fausto y Domingo: la configuración, la ficha de cada periodo, los informes y los índices. Ninguna persona lo edita, y ningún agente escribe fuera de aquí.
@@ -89,8 +89,8 @@ Después, a cada agente se le pide en tus palabras, sin saber cómo se llama cad
 <!-- cto:familia-agentes · generado por scripts/familias.py; no se edita a mano -->
 | | De qué responde | Lo que nunca hace | Su página | Sus pruebas |
 |---|---|---|---|---|
-| **Fausto** · los cambios y el servicio | Cada cambio en producción contra su aprobación y su revisión, cada despliegue contra su cambio, cada incidente mayor contra su problema y cada servicio contra el nivel acordado: el cambio sin aprobar o aprobado después, el de emergencia sin su revisión, el despliegue sin cambio, el cambio fallido sin revisión, el incidente mayor sin causa y el servicio por debajo de su nivel | No aprueba un cambio, no decide una arquitectura, no califica un incidente y no se conecta a una herramienta de gestión del servicio ni a un servidor | [criterio-changes](../../plugins/criterio-changes/README.es.md) · 8 comandos, 3 skills | [resultados](../../tests/criterio-changes/RESULTADOS.md) |
-| **Domingo** · los activos y los proveedores | El inventario de activos contra sus dueños y el soporte del fabricante, las licencias contra su uso, cada proveedor contra su nivel de servicio y la nube contra su presupuesto: el activo sin dueño, el que pasó su fin de soporte sin una excepción aprobada, la licencia que falta y la que sobra, el incumplimiento de un proveedor sin su crédito en la factura y la factura de la nube por encima de su presupuesto | No elige un proveedor, no decide renovar o retirar un activo, no interpreta un contrato y no se conecta a la nube, a una herramienta de inventario ni a un servidor | [criterio-assets](../../plugins/criterio-assets/README.es.md) · 9 comandos, 3 skills | [resultados](../../tests/criterio-assets/RESULTADOS.md) |
+| **Fausto** · los cambios y el servicio | Cada cambio en producción contra su aprobación y su revisión, cada despliegue contra su cambio, cada incidente mayor contra su problema y cada servicio contra el nivel acordado: el cambio sin aprobar o aprobado después, el de emergencia sin su revisión, el despliegue sin cambio, el cambio fallido sin revisión, el incidente mayor sin causa y el servicio por debajo de su nivel | No aprueba un cambio, no decide una arquitectura, no califica un incidente y no se conecta a una herramienta de gestión del servicio ni a un servidor | [criterio-changes](../../plugins/criterio-changes/README.es.md) · 9 comandos, 4 skills | [resultados](../../tests/criterio-changes/RESULTADOS.md) |
+| **Domingo** · los activos y los proveedores | El inventario de activos contra sus dueños y el soporte del fabricante, las licencias contra su uso, cada proveedor contra su nivel de servicio y la nube contra su presupuesto: el activo sin dueño, el que pasó su fin de soporte sin una excepción aprobada, la licencia que falta y la que sobra, el incumplimiento de un proveedor sin su crédito en la factura y la factura de la nube por encima de su presupuesto | No elige un proveedor, no decide renovar o retirar un activo, no interpreta un contrato y no se conecta a la nube, a una herramienta de inventario ni a un servidor | [criterio-assets](../../plugins/criterio-assets/README.es.md) · 10 comandos, 4 skills | [resultados](../../tests/criterio-assets/RESULTADOS.md) |
 | **Rostrum** · el portal | Publicar lo que escriben los agentes donde el equipo lo vea, y recibir la pregunta de quien no abre una carpeta | **No escribe en el estado ni recalcula nada**, y no decide nada | [criterio-server](../../plugins/criterio-server/README.es.md) · 3 comandos, uno para todas las familias | [resultados](../../tests/criterio-server/RESULTADOS.md) |
 <!-- /cto:familia-agentes -->
 
@@ -134,11 +134,13 @@ de más cuenta igual que una de menos.** Qué se siembra y qué no prueba el mat
 ## Los skills de la familia
 
 <!-- cto:skills-familia · generado por scripts/familias.py; no se edita a mano -->
-Cuatro skills distintos entre los dos agentes. **Los que comparten son copias literales, no un módulo importado**: un plugin instalado tiene que correr solo. `scripts/sincronizar.py` las copia y `scripts/sincronizar.py --check` falla si se separan.
+Seis skills distintos entre los dos agentes. **Los que comparten son copias literales, no un módulo importado**: un plugin instalado tiene que correr solo. `scripts/sincronizar.py` las copia y `scripts/sincronizar.py --check` falla si se separan.
 
 | Skill | Fausto | Domingo |
 |---|:--:|:--:|
 | `change-record` | ● | · |
+| `exit-plan` | · | ● |
+| `problem-record` | ● | · |
 | `technology-intake` | ● | ● |
 | `technology-policy` | ● | ● |
 | `vendor-record` | · | ● |
@@ -149,8 +151,8 @@ Cuatro skills distintos entre los dos agentes. **Los que comparten son copias li
 <!-- cto:estado · generado por scripts/familias.py; no se edita a mano -->
 | Agente | Se instala | Su prueba |
 |---|---|---|
-| **Fausto** · Los cambios y el servicio | `criterio-changes` · 8 comandos, 3 skills | El motor, probado; con el agente, todas las entidades del material, hasta la ronda 8 · [resultados](../../tests/criterio-changes/RESULTADOS.md) |
-| **Domingo** · Los activos y los proveedores | `criterio-assets` · 9 comandos, 3 skills | El motor, probado; con el agente, todas las entidades del material, hasta la ronda 8 · [resultados](../../tests/criterio-assets/RESULTADOS.md) |
+| **Fausto** · Los cambios y el servicio | `criterio-changes` · 9 comandos, 4 skills | El motor, probado; con el agente, todas las entidades del material, hasta la ronda 8 · [resultados](../../tests/criterio-changes/RESULTADOS.md) |
+| **Domingo** · Los activos y los proveedores | `criterio-assets` · 10 comandos, 4 skills | El motor, probado; con el agente, todas las entidades del material, hasta la ronda 8 · [resultados](../../tests/criterio-assets/RESULTADOS.md) |
 | **Rostrum** · el portal | `criterio-server` · 3 comandos, para todas las familias | — |
 
 Las pruebas usan material sintético construido sobre información real de empresas, anonimizada antes de procesarse: ningún nombre, identificación, cifra ni dato personal que permita reconocer a una empresa o a una persona se conserva ni se publica. Lo que se publica de cada prueba son sus resultados, sin datos.

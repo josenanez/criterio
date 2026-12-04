@@ -235,6 +235,7 @@ SEVERIDAD = {
     "emergency_change_without_review": 2, "failed_change_without_review": 2, "major_incident_without_problem": 2, "service_below_level": 2,
     "vendor_breach_without_credit": 2, "cloud_over_budget": 2,
     "asset_without_owner": 3, "license_unused": 3,
+    "recurring_incidents_without_problem": 2, "vendor_without_exit_plan": 2,
 }
 N.SEVERIDAD.update(SEVERIDAD)
 PARAMETROS = {
@@ -435,6 +436,22 @@ def fausto(cfg: dict, periodo: str, hoy: dt.date) -> dict:
                              [cita] + ([pro.cita(ps[0], docs)] if ps else []), dias=(hoy - res).days - int(dias_pro), clave=f"problema:{iid}"))
     if mayores and pro is None and not any(x["motivo"].startswith("problemas") for x in no_proc):
         no_proc.append({"archivo": "20-servicio", "motivo": "no está la exportación de problemas: sin ella no se sabe si un incidente mayor tiene su causa"})
+    # 5b · Los incidentes que se repiten en un mismo servicio sin un problema que busque su causa
+    # (problem-record): desde `recurrence_count` incidentes del periodo, ninguno ligado a un problema.
+    repite = numero(met.get("recurrence_count"))
+    recurrentes = []
+    if repite and inc is not None:
+        por_servicio: dict[str, list] = {}
+        for x in inc.filas:
+            if x.get("servicio"):
+                por_servicio.setdefault(norm(x["servicio"]), []).append(x)
+        for s_, xs in sorted(por_servicio.items()):
+            ligados = [x for x in xs if por_incidente.get(norm(x["incidente"]))]
+            recurrentes.append({"servicio": xs[0]["servicio"], "incidentes": len(xs), "con_problema": len(ligados)})
+            if len(xs) >= repite and not ligados:
+                al.append(alerta("recurring_incidents_without_problem", f"{xs[0]['servicio']}: {len(xs)} incidentes en {periodo} ({', '.join(x['incidente'] for x in xs[:6])}"
+                                 f"{'…' if len(xs) > 6 else ''}) y ninguno ligado a un problema; la política pide uno desde {int(repite)}",
+                                 [inc.cita(x, docs) for x in xs], clave=f"recurrente:{s_}"))
     # 6 · Cada servicio contra su nivel acordado.
     niveles = {norm(x["servicio"]): x for x in (cat.filas if cat else [])}
     servicios = []
@@ -455,6 +472,7 @@ def fausto(cfg: dict, periodo: str, hoy: dt.date) -> dict:
                          "aprobaciones": len(aprob), "revisiones": len(revis), "fuentes": ["F-01"]},
         "change-check": {"cambios": cambios, "despliegues": despliegues, "dias_revision": dias_rev, "fuentes": ["F-01"]},
         "incident-check": {"incidentes": mayores, "dias_problema": dias_pro, "fuentes": ["F-01"]},
+        "problem-check": {"servicios": recurrentes, "umbral": repite, "fuentes": ["F-01"]},
         "service-check": {"servicios": servicios, "fuentes": ["F-01"]},
     }
     return {"agente": "fausto", "entidad": cfg.get("entity"), "periodo": periodo, "corte": iso(hoy), "hoy": iso(hoy), "partes": partes,
@@ -462,6 +480,36 @@ def fausto(cfg: dict, periodo: str, hoy: dt.date) -> dict:
 
 
 # ================================================================ Domingo · los activos y los proveedores
+
+def salidas(cfg: dict, hoy: dt.date) -> dict:
+    """Los proveedores críticos con su plan de salida, en `40-proveedores/planes-salida.*`:
+    proveedor, servicio, critico, plan (el documento) y probado (la fecha de la última prueba). Un
+    proveedor crítico sin plan, o con un plan sin probar en `exit_test_months`, es una señal."""
+    docs = cfg["_docs"]
+    out = {"proveedores": [], "alertas": [], "no_procesado": []}
+    f = N.buscar(docs / "40-proveedores", "planes-salida")
+    if not f:
+        return out
+    t = N.Tabla(f[0], ["proveedor", "critico"], ["servicio", "plan", "probado"], (cfg.get("columns") or {}).get("exit_plans"))
+    if t.faltan:
+        out["no_procesado"].append({"archivo": rel(t.ruta, docs), "motivo": f"faltan las columnas {', '.join(t.faltan)}"})
+        return out
+    meses = numero(metodologia(cfg).get("exit_test_months"))
+    for x in t.filas:
+        critico = _si(x.get("critico"))
+        pr = fecha(x.get("probado"))
+        out["proveedores"].append({"proveedor": x["proveedor"], "servicio": x.get("servicio"), "critico": critico, "plan": x.get("plan") or None, "probado": iso(pr)})
+        if not critico:
+            continue
+        if not (x.get("plan") or "").strip():
+            out["alertas"].append(alerta("vendor_without_exit_plan", f"{x['proveedor']}" + (f" · {x['servicio']}" if x.get("servicio") else "") + ": es crítico y no tiene plan de salida",
+                                         t.cita(x, docs), clave=f"salida:{norm(x['proveedor'])}"))
+        elif meses and (not pr or (hoy - pr).days > meses * 30.44):
+            out["alertas"].append(alerta("vendor_without_exit_plan", f"{x['proveedor']}" + (f" · {x['servicio']}" if x.get("servicio") else "") + ": su plan de salida "
+                                         + (f"se probó el {iso(pr)}" if pr else "nunca se ha probado") + f" y la política pide probarlo cada {int(meses)} meses",
+                                         t.cita(x, docs), clave=f"salida:{norm(x['proveedor'])}"))
+    return out
+
 
 def domingo(cfg: dict, periodo: str, hoy: dt.date) -> dict:
     N._PAIS[0] = N.pais_de(cfg)
@@ -579,6 +627,10 @@ def domingo(cfg: dict, periodo: str, hoy: dt.date) -> dict:
         "vendor-check": {"proveedores": proveedores, "fuentes": marco},
         "cloud-check": {"cuentas": nube, "tolerancia": tol, "fuentes": ["F-02"]},
     }
+    sal = salidas(cfg, hoy)
+    al += sal.pop("alertas")
+    no_proc += sal.pop("no_procesado")
+    partes["exit-check"] = dict(sal, fuentes=marco)
     vence = sorted(({"fecha": a["fin_soporte"], "que": f"{a['activo']} · fin de soporte", "caso": a["activo"], "estado": "pendiente", "comando": "asset-check"}
                     for a in activos if a["fin_soporte"] and 0 <= (fecha(a["fin_soporte"]) - hoy).days <= 30), key=lambda v: (v["fecha"], v["que"]))
     return {"agente": "domingo", "entidad": cfg.get("entity"), "periodo": periodo, "corte": iso(hoy), "hoy": iso(hoy), "partes": partes,
@@ -590,6 +642,8 @@ def domingo(cfg: dict, periodo: str, hoy: dt.date) -> dict:
 SENALES_DE = {
     "change-check": {"change_without_approval", "emergency_change_without_review", "failed_change_without_review", "deployment_without_change"},
     "incident-check": {"major_incident_without_problem"},
+    "problem-check": {"recurring_incidents_without_problem"},
+    "exit-check": {"vendor_without_exit_plan"},
     "service-check": {"service_below_level"},
     "asset-check": {"asset_without_owner", "asset_out_of_support"},
     "license-check": {"license_shortfall", "license_unused"},
@@ -611,6 +665,16 @@ def _cuerpo(r: dict, comando: str, p: dict | None) -> list[str]:
     l: list[str] = []
     if not p:
         return l
+    if comando == "problem-check":
+        if not p.get("umbral"):
+            return l + ["La metodología no dice desde cuántos incidentes de un servicio se abre un problema (`recurrence_count`): no se compara.", ""]
+        l += ["| Servicio | Incidentes del periodo | Ligados a un problema |", "|---|---|---|"]
+        l += [f"| {x['servicio']} | {x['incidentes']} | {x['con_problema']} |" for x in sorted(p["servicios"], key=lambda x: -x["incidentes"])]
+        return l + [""]
+    if comando == "exit-check":
+        l += ["| Proveedor | Servicio | Crítico | Plan de salida | Probado |", "|---|---|---|---|---|"]
+        l += [f"| {x['proveedor']} | {x['servicio'] or '—'} | {'sí' if x['critico'] else 'no'} | {x['plan'] or '—'} | {x['probado'] or '—'} |" for x in p["proveedores"]]
+        return l + [""]
     if comando == "changes-scan":
         l += [f"**Cambios en la exportación:** {p['cambios']} · **Despliegues en producción:** {p['despliegues']} · **Incidentes mayores:** {p['incidentes_mayores']} · "
               f"**Servicios medidos:** {p['servicios']} · **Aprobaciones y revisiones en la ficha:** {p['aprobaciones']} y {p['revisiones']}.", ""]
@@ -787,6 +851,16 @@ def selftest() -> int:
         ok("el reporte sigue el orden común", [x for x in md.splitlines() if x.startswith("## ")],
            ["## Lo que hay que atender", "## El resultado", "## Lo que no se pudo procesar", "## Las preguntas que hizo", "## Fuentes"])
         ok("la configuración de Domingo pide sus umbrales", sum("methodology." in x for x in revisar_config(dict(cfg, methodology={}), "domingo")), 2)
+    # Fausto · los incidentes que se repiten; Domingo · los planes de salida.
+    import tempfile as _tfx
+    with _tfx.TemporaryDirectory() as tx_:
+        dx = Path(tx_)
+        (dx / "40-proveedores").mkdir()
+        (dx / "40-proveedores" / "planes-salida.csv").write_text("proveedor;servicio;critico;plan;probado\nNube Uno;Core;sí;PS-01.pdf;2026-06-01\n"
+                                                              "Switch Dos;Tarjetas;sí;;\nCorreo Tres;Correo;no;;\nCentro Cuatro;Datos;sí;PS-04.pdf;2024-02-01\n", encoding="utf-8")
+        rs = salidas({"_docs": dx, "methodology": {"exit_test_months": 12}}, dt.date(2026, 11, 30))
+        ok("planes de salida: el crítico sin plan y el que no se prueba hace más de un año",
+           sorted(a["key"] for a in rs["alertas"]), ["salida:centro_cuatro", "salida:switch_dos"])
     print(f"\n{'Todo bien' if not fallas else str(len(fallas)) + ' fallas'}.")
     return 1 if fallas else 0
 

@@ -78,15 +78,16 @@
           "agentes": [
             "domingo"
           ],
-          "es": "Los contratos de nivel de servicio de cada proveedor, el cumplimiento que reporta y sus facturas",
-          "en": "Each vendor's service level contracts, the compliance it reports and its invoices",
+          "es": "Los contratos de nivel de servicio de cada proveedor, el cumplimiento que reporta y sus facturas; `planes-salida` con el plan de salida de cada proveedor crítico y su última prueba",
+          "en": "Each vendor's service level contracts, the compliance it reports and its invoices; `planes-salida` with each critical vendor's exit plan and its last test",
           "patrones": [
             "^contrato",
             "^contract",
             "^cumplimiento",
             "^sla",
             "^facturas",
-            "^invoices"
+            "^invoices",
+            "^planes"
           ]
         },
         {

@@ -36,7 +36,7 @@ Tú respondes por los activos de tecnología y por lo que se les paga a los prov
 **Lo que puede responder:** qué activo no tiene dueño, qué activo en producción pasó su fin de soporte sin excepción, qué software se usa sin licencia y cuál se paga sin usarse, qué proveedor incumplió sin el crédito en su factura y qué cuenta de la nube se pasó de su presupuesto.
 
 <!-- cto:comandos · generado por scripts/familias.py; no se edita a mano -->
-### Los nueve comandos
+### Los diez comandos
 
 > Se escriben con el prefijo del plugin: `/criterio-assets:` y autocompletar hace el resto. Es la única forma que resuelve en una sesión de Claude Code.
 
@@ -48,6 +48,7 @@ Tú respondes por los activos de tecnología y por lo que se les paga a los prov
 | `/criterio-assets:asset-check` | Qué corre en producción sin quién responda o sin quién lo soporte |
 | `/criterio-assets:license-check` | Qué se usa sin licencia y qué se paga sin usar |
 | `/criterio-assets:vendor-check` | Qué incumplimiento se pagó completo |
+| `/criterio-assets:exit-check` | Ningún proveedor crítico sin una salida probada |
 | `/criterio-assets:cloud-check` | Qué cuenta de la nube se pasó |
 | `/criterio-assets:assets-wake` | Los activos al día sin que nadie se acuerde |
 | `/criterio-assets:share-findings` | Un resumen sin datos, solo si se dice que sí |
@@ -56,12 +57,13 @@ Tú respondes por los activos de tecnología y por lo que se les paga a los prov
 `assets-setup` va primero porque los demás lo necesitan, y `assets-wake` es el que se le pone a un reloj.
 
 <!-- cto:skills · generado por scripts/familias.py; no se edita a mano -->
-### Los tres skills
+### Los cuatro skills
 
 Se cargan solos cuando el tema aparece. Son el conocimiento que los comandos comparten, y se consultan como un manual.
 
 | Skill | Qué encapsula | De quién es |
 |---|---|---|
+| `exit-plan` | Los proveedores críticos contra su plan de salida y su prueba | Propio |
 | `technology-intake` | La estructura recomendada de la carpeta de tecnología, qué va en cada carpeta y qué agente la usa | Copia de Fausto |
 | `technology-policy` | La política de cambios y de niveles de servicio en la configuración: los plazos, los umbrales y lo que nunca se decide | Copia de Fausto |
 | `vendor-record` | Cómo se lleva a la ficha cada excepción aprobada sobre un activo y cada nivel de servicio de un contrato con su crédito, con la cita | Propio |

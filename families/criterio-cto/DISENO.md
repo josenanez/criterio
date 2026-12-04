@@ -40,6 +40,7 @@ here: they come from [`familia.json`](familia.json), [`carpetas.json`](carpetas.
 | `failed_change_without_review` | A failed or rolled-back change has no post-implementation review |
 | `major_incident_without_problem` | A major incident has no problem record with its cause within the policy's deadline |
 | `service_below_level` | A service's availability in the period fell below the level agreed in the catalogue |
+| `recurring_incidents_without_problem` | A service has repeated incidents in the period and none linked to a problem |
 
 **Domingo · Assets and vendors**
 
@@ -51,6 +52,7 @@ here: they come from [`familia.json`](familia.json), [`carpetas.json`](carpetas.
 | `license_unused` | A software's unused paid licences exceed the policy's threshold |
 | `vendor_breach_without_credit` | A vendor fell below its service level and its invoice for the period does not carry the credit the contract sets |
 | `cloud_over_budget` | A cloud account's bill exceeds its budget plus the policy's tolerance |
+| `vendor_without_exit_plan` | A critical vendor has no exit plan, or has not tested it within the deadline |
 <!-- /cto:senales -->
 
 ## Fausto's commands, in order of importance
@@ -62,9 +64,10 @@ here: they come from [`familia.json`](familia.json), [`carpetas.json`](carpetas.
 | 1 | `changes-scan` | The change board minutes in `10-cambios/`, the tables in `10-cambios/` and `20-servicio/`, and the period's record | Brings into the record each change approval —its authority and date— and each post-implementation review recorded in the minutes, with its citation; recalculates the signals | What went into the record; the documents not yet in it; the new signals; what could not be processed and why |
 | 2 | `change-check` | The change export and the deployment log in `10-cambios/`, and the record —the approvals and reviews— | Each normal change implemented against its approval; each emergency change and each failed or rolled-back change against its review within the policy's deadline; each production deployment against the change that authorises it | The changes with no approval or approved afterwards, the emergency and failed ones with no review, and the deployments with no change, with the days |
 | 3 | `incident-check` | The incidents and problems in `20-servicio/` | Each major incident in the period against the problem record that cites it and its cause, within the policy's deadline | The major incidents with no problem or with a problem with no cause, with the days |
-| 4 | `service-check` | The service catalogue in `00-politica/` and the period's availability in `20-servicio/` | Each service's availability in the period against the level agreed in the catalogue | The services below their level, with the difference |
-| 5 | `changes-wake` | The configuration and the run log | Decides whether the changes need processing —new documents or the weekly review— or a report with open signals, and runs it; if nothing is due, it stays quiet | What ran and why, or nothing |
-| 6 | `share-findings` | The trail of this agent's runs in this folder | Builds a summary with no data —which commands ran, how many signals, what could not be processed— and asks whether to share it; nothing is sent on its own | The summary and the question |
+| 4 | `problem-check` | The incident and problem exports in `20-servicio/`; `recurrence_count` in the methodology | Groups the period's incidents by service and counts how many are linked to a problem | Each service with its incidents and those linked to a problem |
+| 5 | `service-check` | The service catalogue in `00-politica/` and the period's availability in `20-servicio/` | Each service's availability in the period against the level agreed in the catalogue | The services below their level, with the difference |
+| 6 | `changes-wake` | The configuration and the run log | Decides whether the changes need processing —new documents or the weekly review— or a report with open signals, and runs it; if nothing is due, it stays quiet | What ran and why, or nothing |
+| 7 | `share-findings` | The trail of this agent's runs in this folder | Builds a summary with no data —which commands ran, how many signals, what could not be processed— and asks whether to share it; nothing is sent on its own | The summary and the question |
 <!-- /cto:comandos-fausto -->
 
 ## Domingo's commands, in order of importance
@@ -77,9 +80,10 @@ here: they come from [`familia.json`](familia.json), [`carpetas.json`](carpetas.
 | 2 | `asset-check` | The asset inventory in `30-activos/` and the record —the approved exceptions— | Each asset against its owner, and each production asset against its manufacturer's end-of-support date and the exception that covers it | The assets with no owner and those past their end of support with no exception, with the days |
 | 3 | `license-check` | The licences in `30-activos/` | Each software's purchased licences against those in use, and the surplus against the policy's threshold | The software with fewer licences than use and the software with unused paid licences above the threshold, with the difference |
 | 4 | `vendor-check` | The record —each contract's service levels—, and the compliance and invoices in `40-proveedores/` | Each vendor's compliance in the period against its contract level; the breach, against the credit on its invoice | The vendors that breached with no credit on the invoice, with the level, the measured value and the amount |
-| 5 | `cloud-check` | The bill and budget in `50-nube/` | The period's cloud bill, by account, against its budget and the policy's tolerance | The cloud accounts above their budget, with the difference |
-| 6 | `assets-wake` | The configuration and the run log | Decides whether the assets need processing —new documents or the weekly review— or a report with open signals, and runs it; if nothing is due, it stays quiet | What ran and why, or nothing |
-| 7 | `share-findings` | The trail of this agent's runs in this folder | Builds a summary with no data —which commands ran, how many signals, what could not be processed— and asks whether to share it; nothing is sent on its own | The summary and the question |
+| 5 | `exit-check` | `40-proveedores/planes-salida`: each vendor with its service, criticality, plan and last test; `exit_test_months` in the methodology | Every critical vendor against its plan and the date of its last test | Vendors with their exit plan and its test |
+| 6 | `cloud-check` | The bill and budget in `50-nube/` | The period's cloud bill, by account, against its budget and the policy's tolerance | The cloud accounts above their budget, with the difference |
+| 7 | `assets-wake` | The configuration and the run log | Decides whether the assets need processing —new documents or the weekly review— or a report with open signals, and runs it; if nothing is due, it stays quiet | What ran and why, or nothing |
+| 8 | `share-findings` | The trail of this agent's runs in this folder | Builds a summary with no data —which commands ran, how many signals, what could not be processed— and asks whether to share it; nothing is sent on its own | The summary and the question |
 <!-- /cto:comandos-domingo -->
 
 ## Third-party figures

@@ -23,7 +23,8 @@
       "publish_rostrum": true,
       "methodology": {
         "emergency_review_days": 5,
-        "problem_days": 10
+        "problem_days": 10,
+        "recurrence_count": 4
       },
       "columns": {},
       "report": {
@@ -50,7 +51,8 @@
       "publish_rostrum": true,
       "methodology": {
         "unused_license_pct": 15,
-        "cloud_tolerance_pct": 5
+        "cloud_tolerance_pct": 5,
+        "exit_test_months": 12
       },
       "columns": {},
       "report": {
@@ -248,6 +250,10 @@
     {
       "signal": "major_incident_without_problem",
       "key": "problema:INC-620"
+    },
+    {
+      "signal": "recurring_incidents_without_problem",
+      "key": "recurrente:s_04"
     },
     {
       "signal": "service_below_level",

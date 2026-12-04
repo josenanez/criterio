@@ -36,7 +36,7 @@ Tú respondes por lo que llega a producción. Él llega con cada cambio al lado 
 **Lo que puede responder:** qué cambio llegó a producción sin aprobación o antes de ella, qué cambio de emergencia o fallido no tiene su revisión, qué despliegue no corresponde a ningún cambio, qué incidente mayor no tiene su causa y qué servicio quedó por debajo de su nivel.
 
 <!-- cto:comandos · generado por scripts/familias.py; no se edita a mano -->
-### Los ocho comandos
+### Los nueve comandos
 
 > Se escriben con el prefijo del plugin: `/criterio-changes:` y autocompletar hace el resto. Es la única forma que resuelve en una sesión de Claude Code.
 
@@ -47,6 +47,7 @@ Tú respondes por lo que llega a producción. Él llega con cada cambio al lado 
 | `/criterio-changes:changes-scan` | La ficha del periodo al día |
 | `/criterio-changes:change-check` | Qué llegó a producción sin el sí del comité |
 | `/criterio-changes:incident-check` | Qué falla grande no tiene todavía su porqué |
+| `/criterio-changes:problem-check` | Ningún servicio acumula incidentes sin que alguien busque su causa |
 | `/criterio-changes:service-check` | Qué servicio no cumplió lo que se le prometió al negocio |
 | `/criterio-changes:changes-wake` | Los cambios al día sin que nadie se acuerde |
 | `/criterio-changes:share-findings` | Un resumen sin datos, solo si se dice que sí |
@@ -55,13 +56,14 @@ Tú respondes por lo que llega a producción. Él llega con cada cambio al lado 
 `changes-setup` va primero porque los demás lo necesitan, y `changes-wake` es el que se le pone a un reloj.
 
 <!-- cto:skills · generado por scripts/familias.py; no se edita a mano -->
-### Los tres skills
+### Los cuatro skills
 
 Se cargan solos cuando el tema aparece. Son el conocimiento que los comandos comparten, y se consultan como un manual.
 
 | Skill | Qué encapsula | De quién es |
 |---|---|---|
 | `change-record` | Cómo se lleva a la ficha cada aprobación de un cambio y cada revisión posterior que quedó en un acta, con la cita | Propio |
+| `problem-record` | Los incidentes repetidos de un servicio contra el problema que busca su causa | Propio |
 | `technology-intake` | La estructura recomendada de la carpeta de tecnología, qué va en cada carpeta y qué agente la usa | Propio · también en Domingo |
 | `technology-policy` | La política de cambios y de niveles de servicio en la configuración: los plazos, los umbrales y lo que nunca se decide | Propio · también en Domingo |
 <!-- /cto:skills -->

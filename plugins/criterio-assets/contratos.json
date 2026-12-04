@@ -321,6 +321,43 @@
         "sembrado": "tests/criterio-cto: el inventario, las licencias, las actas, los contratos, el cumplimiento, las facturas y la nube de cada entidad con su clave",
         "esperado": "las señales de la clave del comando, ninguna de más; en los controles, ninguna"
       }
+    },
+    "exit-check": {
+      "funcion": "Cada proveedor crítico contra su plan de salida y su prueba.",
+      "entrada": {
+        "argumento": "[AAAA-MM] o vacío",
+        "lee": [
+          "config",
+          "40-proveedores/planes-salida"
+        ]
+      },
+      "salida": {
+        "muestra": "Cada proveedor con su servicio, si es crítico, su plan y su última prueba",
+        "escribe": [
+          "<estado>/activos/<AAAA-MM>/resultados.json",
+          "<estado>/activos/<AAAA-MM>/reporte-exit-check.md",
+          "<estado>/corridas/salida-exit-check.md"
+        ]
+      },
+      "reglas": {
+        "skills": [
+          "exit-plan"
+        ],
+        "script": [
+          "corrida",
+          "reporte",
+          "terminos"
+        ],
+        "calcula": true
+      },
+      "corrida": {
+        "caso": true,
+        "tambien": []
+      },
+      "prueba": {
+        "sembrado": "tests/criterio-cto: los planes de salida de cada entidad con su clave",
+        "esperado": "las señales de la clave del comando, ninguna de más; en los controles, ninguna"
+      }
     }
   },
   "skills": {
@@ -332,6 +369,13 @@
       "alimenta": [
         "asset_out_of_support",
         "vendor_breach_without_credit"
+      ]
+    },
+    "exit-plan": {
+      "decide": "Qué proveedor crítico no tiene plan de salida o no lo ha probado.",
+      "escribe": [],
+      "alimenta": [
+        "vendor_without_exit_plan"
       ]
     }
   }
