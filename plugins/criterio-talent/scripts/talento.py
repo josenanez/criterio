@@ -8,6 +8,15 @@
 # correr solo: un import a la ruta del otro plugin funciona en el repositorio y
 # falla en el equipo de quien lo instaló.
 # ─────────────────────────────────────────────────────────────────────────────
+# ─────────────────────────────────────────────────────────────────────────────
+# COPIA. No se edita aquí.
+#
+# La fuente es plugins/criterio-roles/scripts/talento.py. Este archivo lo escribe
+# scripts/sincronizar.py, y tests/coherencia.py falla si las dos versiones se
+# separan. Se copia en vez de importarse porque un plugin instalado tiene que
+# correr solo: un import a la ruta del otro plugin funciona en el repositorio y
+# falla en el equipo de quien lo instaló.
+# ─────────────────────────────────────────────────────────────────────────────
 # -*- coding: utf-8 -*-
 """El motor de la familia CHRO: lo que calcula el código para Norma y Cándido.
 
@@ -436,6 +445,9 @@ SEVERIDAD = {
     "vacancy_filled_late": 3, "vacancy_without_approval": 2,
     "essential_skill_missing": 3, "requirement_without_task": 3, "profiles_overlap": 3, "profile_review_overdue": 3,
     "requirement_not_evidenced": 3, "protected_data_received": 3,
+    "interview_protected_question": 1, "reference_without_consent": 1, "credential_not_found": 1,
+    "interview_without_guide": 2, "interview_requirement_missing": 2, "assessment_inconsistent": 2, "decision_without_record": 2,
+    "reference_contradicts_cv": 2, "credential_not_verified": 2, "vacancy_single_channel": 3, "interview_off_guide": 3, "candidate_not_answered": 3,
 }
 N.SEVERIDAD.update(SEVERIDAD)
 
@@ -802,6 +814,134 @@ def _nmes(m: tuple[int, int] | None) -> str:
     return f"{m[0]}-{m[1]:02d}" if m else "—"
 
 
+def evaluacion(cfg: dict, hoy: dt.date, vac: dict, ats: dict, perfil: dict, no_proc: list) -> tuple[dict, list]:
+    """La evaluación de los candidatos, igual para todos (selection-check), en `60-evaluacion/`:
+    la guía de entrevista de cada vacante, definida antes, y lo que se registró en cada entrevista; las
+    pruebas con su umbral; las verificaciones de títulos en los registros públicos; las referencias
+    laborales con su autorización; la decisión de cada vacante y la respuesta a cada candidato.
+    Ninguna fila da un puntaje ni ordena candidatos: el motor compara cada proceso contra sí mismo."""
+    docs = cfg["_docs"]
+    cols = cfg.get("columns") or {}
+    sel = cfg.get("selection") or {}
+    al: list[dict] = []
+    prohibidos = patrones_prohibidos(cfg)
+    out = {"guias": 0, "entrevistas": 0, "pruebas": 0, "verificaciones": 0, "referencias": 0, "decisiones": 0, "por_vacante": []}
+    # Los canales donde se publicó cada vacante (sourcing-channels).
+    minimo = numero((sel.get("vacancy") or {}).get("min_channels"))
+    tp = leer_tabla(docs, "60-evaluacion", ("publicaciones", "canales"), ["vacante", "canal"], ["fecha"], {}, cols.get("postings"), no_proc, "las publicaciones")
+    canales: dict[str, set] = {}
+    for x in tp.filas if tp else []:
+        canales.setdefault(x["vacante"], set()).add(norm(x["canal"]))
+    if tp and minimo:
+        for vid, v in sorted(vac.items()):
+            n = len(canales.get(vid, set()))
+            if n < minimo:
+                al.append(alerta("vacancy_single_channel", f"{vid}: se publicó en {n} canal{'' if n == 1 else 'es'} y la política pide {int(minimo)}",
+                                 {"archivo": rel(tp.ruta, docs)}, clave=f"canales:{norm(vid)}"))
+    # La guía de entrevista y las entrevistas (structured-interview).
+    tg = leer_tabla(docs, "60-evaluacion", ("guia",), ["vacante", "requisito", "pregunta"], ["evidencia_esperada"], {}, cols.get("interview_guide"), no_proc, "la guía de entrevista")
+    te = leer_tabla(docs, "60-evaluacion", ("entrevistas",), ["candidato", "vacante", "pregunta"], ["requisito", "evidencia", "fecha", "entrevistador"], {}, cols.get("interviews"), no_proc, "las entrevistas")
+    guia: dict[str, dict] = {}
+    for x in tg.filas if tg else []:
+        guia.setdefault(x["vacante"], {})[norm(x["pregunta"])] = x
+        for pr in prohibido(x["pregunta"], prohibidos):
+            al.append(alerta("interview_protected_question", f"{x['vacante']}: la guía pregunta por {pr['nombre']} («{x['pregunta']}»); {pr['fuente']}",
+                             tg.cita(x, docs), clave=f"guia:{norm(x['vacante'])}:{pr['categoria']}"))
+    out["guias"] = len(guia)
+    por_cand: dict[tuple, list] = {}
+    for x in te.filas if te else []:
+        por_cand.setdefault((x["candidato"], x["vacante"]), []).append(x)
+    out["entrevistas"] = len(por_cand)
+    sin_guia = set()
+    for (cid, vid), xs in sorted(por_cand.items()):
+        g = guia.get(vid)
+        if not g:
+            if vid not in sin_guia:
+                sin_guia.add(vid)
+                al.append(alerta("interview_without_guide", f"{vid}: hay entrevistas registradas y ninguna guía con las preguntas definidas antes",
+                                 te.cita(xs[0], docs), clave=f"singuia:{norm(vid)}"))
+            continue
+        fuera = [x for x in xs if norm(x["pregunta"]) not in g]
+        for x in fuera:
+            for pr in prohibido(x["pregunta"], prohibidos):
+                al.append(alerta("interview_protected_question", f"{cid}: en la entrevista de {vid} se preguntó por {pr['nombre']} («{x['pregunta']}»); {pr['fuente']}",
+                                 te.cita(x, docs), clave=f"entrevista:{cid}:{pr['categoria']}"))
+        if [x for x in fuera if not prohibido(x["pregunta"], prohibidos)]:
+            al.append(alerta("interview_off_guide", f"{cid}: la entrevista de {vid} tiene {len(fuera)} pregunta{'' if len(fuera) == 1 else 's'} fuera de la guía",
+                             [te.cita(x, docs) for x in fuera], clave=f"fueraguia:{cid}:{norm(vid)}"))
+        respondidas = {norm(x["pregunta"]) for x in xs if (x.get("evidencia") or "").strip()}
+        reqs = {}
+        for q, x in g.items():
+            reqs.setdefault(x["requisito"], []).append(q)
+        esenciales = {r.get("id") for r in ((perfil.get((vac.get(vid) or {}).get("perfil")) or {}).get("requirements") or []) if r.get("essential")}
+        for req, qs in sorted(reqs.items()):
+            if (not esenciales or req in esenciales) and not (set(qs) & respondidas):
+                al.append(alerta("interview_requirement_missing", f"{cid}: la entrevista de {vid} no registra evidencia para el requisito {req}",
+                                 te.cita(xs[0], docs), clave=f"entrevistareq:{cid}:{norm(req)}"))
+    # Las pruebas (assessment-record): la misma prueba y el mismo umbral para todos los de una vacante.
+    tq = leer_tabla(docs, "60-evaluacion", ("pruebas",), ["candidato", "vacante", "prueba"], ["resultado", "umbral", "fecha"], {}, cols.get("assessments"), no_proc, "las pruebas")
+    pruebas: dict[str, list] = {}
+    for x in tq.filas if tq else []:
+        pruebas.setdefault(x["vacante"], []).append(x)
+    out["pruebas"] = sum(len(v) for v in pruebas.values())
+    for vid, xs in sorted(pruebas.items()):
+        tipos = {norm(x["prueba"]) for x in xs}
+        umbrales = {numero(x.get("umbral")) for x in xs if numero(x.get("umbral")) is not None}
+        if len(tipos) > 1 or len(umbrales) > 1:
+            al.append(alerta("assessment_inconsistent", f"{vid}: los candidatos no presentaron la misma prueba con el mismo umbral "
+                             f"({len(tipos)} prueba{'' if len(tipos) == 1 else 's'}, {len(umbrales)} umbral{'' if len(umbrales) == 1 else 'es'})",
+                             [tq.cita(x, docs) for x in xs], clave=f"prueba:{norm(vid)}"))
+    # Las verificaciones en los registros públicos (credential-verification).
+    tv = leer_tabla(docs, "60-evaluacion", ("verificaciones",), ["candidato", "titulo", "resultado"], ["registro", "fecha"], {}, cols.get("verifications"), no_proc, "las verificaciones")
+    verificados = set()
+    for x in tv.filas if tv else []:
+        verificados.add(x["candidato"])
+        r = norm(x["resultado"])
+        if not (r.startswith("verificad") or r.startswith("valid") or r.startswith("encontrad") or r in ("si", "ok", "found", "verified")):
+            al.append(alerta("credential_not_found", f"{x['candidato']}: «{x['titulo']}» en {x.get('registro') or 'el registro'}: {x['resultado']}",
+                             tv.cita(x, docs), clave=f"titulo:{x['candidato']}:{norm(x['titulo'])}"))
+    finalistas = {cid for cid, a in ats.items() if norm(a.get("estado")).startswith(("finalista", "oferta", "finalist", "offer") + CONTRATADO)}
+    if tv is not None:
+        for cid in sorted(finalistas - verificados):
+            al.append(alerta("credential_not_verified", f"{cid}: llegó a {ats[cid]['estado']} sin ningún título verificado en un registro público",
+                             ats[cid]["cita"], clave=f"sinverificar:{cid}"))
+    out["verificaciones"] = len(tv.filas) if tv else 0
+    # Las referencias laborales (reference-check).
+    tr_ = leer_tabla(docs, "60-evaluacion", ("referencias",), ["candidato", "referente"], ["autorizada", "fecha", "contradice", "empresa"], {}, cols.get("references"), no_proc, "las referencias")
+    for x in tr_.filas if tr_ else []:
+        if norm(x.get("autorizada") or "") not in ("si", "s", "yes", "true", "1", "autorizada", "x"):
+            al.append(alerta("reference_without_consent", f"{x['candidato']}: se consultó la referencia de {x['referente']} sin la autorización del candidato registrada",
+                             tr_.cita(x, docs), clave=f"referencia:{x['candidato']}:{norm(x['referente'])}"))
+        if norm(x.get("contradice") or "") in ("si", "s", "yes", "true", "1", "x"):
+            al.append(alerta("reference_contradicts_cv", f"{x['candidato']}: la referencia de {x['referente']} contradice la hoja de vida",
+                             tr_.cita(x, docs), clave=f"contradice:{x['candidato']}:{norm(x['referente'])}"))
+    out["referencias"] = len(tr_.filas) if tr_ else 0
+    # La decisión y la respuesta a cada candidato (selection-decision).
+    td = leer_tabla(docs, "60-evaluacion", ("decisiones",), ["vacante", "decide"], ["candidato", "fecha", "evidencia"], {}, cols.get("decisions"), no_proc, "las decisiones")
+    decididas = {x["vacante"]: x for x in (td.filas if td else []) if (x.get("decide") or "").strip()}
+    out["decisiones"] = len(decididas)
+    respuesta = numero(sel.get("answer_days"))
+    if td is not None:
+        for vid, v in sorted(vac.items()):
+            ci = fecha(v.get("cierre"))
+            if not ci:
+                continue
+            if vid not in decididas:
+                al.append(alerta("decision_without_record", f"{vid}: se cerró el {iso(ci)} y no hay registro de quién decidió ni con qué evidencia",
+                                 {"archivo": rel(td.ruta, docs)}, clave=f"decision:{norm(vid)}"))
+            if respuesta is not None and (hoy - ci).days > respuesta:
+                for cid, a in sorted(ats.items()):
+                    est = norm(a.get("estado"))
+                    if a.get("vacante") == vid and not est.startswith(TERMINADO + CONTRATADO):
+                        al.append(alerta("candidate_not_answered", f"{cid}: la vacante {vid} se cerró el {iso(ci)} y su postulación sigue en «{a.get('estado')}»",
+                                         a["cita"], dias=(hoy - ci).days - int(respuesta), clave=f"respuesta:{cid}"))
+    for vid in sorted(set(guia) | {v for _c, v in por_cand} | set(pruebas)):
+        out["por_vacante"].append({"vacante": vid, "preguntas_en_la_guia": len(guia.get(vid, {})),
+                                   "entrevistados": len({c for c, v in por_cand if v == vid}), "pruebas": len(pruebas.get(vid, [])),
+                                   "canales": len(canales.get(vid, set())), "decision": bool(decididas.get(vid))})
+    return out, al
+
+
 def candido(cfg: dict, periodo: str, hoy: dt.date) -> dict:
     _pais(cfg)
     docs = cfg["_docs"]
@@ -990,7 +1130,10 @@ def candido(cfg: dict, periodo: str, hoy: dt.date) -> dict:
     for vid in sorted(sin_perfil):
         no_proc.append({"archivo": "20-vacantes", "motivo": f"la vacante {vid} no tiene un perfil procesado por Norma: sus candidatos no se contrastan requisito por requisito"})
 
+    ev, al_ev = evaluacion(cfg, hoy, vac, ats, perfil, no_proc)
+    al += al_ev
     partes = {
+        "selection-check": ev,
         "talent-scan": {"candidatos": len(candidatos), "vacantes": len(vacantes), "perfiles": len(perfiles), "perfiles_de": de_periodo},
         "cv-check": {"candidatos": candidatos},
         "candidate-fit": {"candidatos": candidatos, "perfiles": {k: {"titulo": v.get("title")} for k, v in perfil.items()}},
@@ -1096,6 +1239,9 @@ SENALES_DE = {
     "candidate-fit": {"requirement_not_evidenced"},
     "privacy-check": {"protected_data_received", "consent_missing", "retention_exceeded"},
     "vacancy-status": {"vacancy_past_target", "vacancy_filled_late", "vacancy_without_approval"},
+    "selection-check": {"vacancy_single_channel", "interview_without_guide", "interview_off_guide", "interview_requirement_missing",
+                        "interview_protected_question", "assessment_inconsistent", "credential_not_found", "credential_not_verified",
+                        "reference_without_consent", "reference_contradicts_cv", "decision_without_record", "candidate_not_answered"},
 }
 
 
@@ -1111,6 +1257,15 @@ def _si(b) -> str:
 def _cuerpo(r: dict, comando: str, p: dict | None) -> list[str]:
     l: list[str] = []
     if not p:
+        return l
+    if comando == "selection-check":
+        l += [f"**Guías de entrevista:** {p['guias']} · **Entrevistas:** {p['entrevistas']} · **Pruebas:** {p['pruebas']} · **Verificaciones:** {p['verificaciones']} · "
+              f"**Referencias:** {p['referencias']} · **Decisiones registradas:** {p['decisiones']}", ""]
+        if p["por_vacante"]:
+            l += ["| Vacante | Preguntas en la guía | Entrevistados | Pruebas | Canales | Decisión registrada |", "|---|---|---|---|---|---|"]
+            l += [f"| {x['vacante']} | {x['preguntas_en_la_guia']} | {x['entrevistados']} | {x['pruebas']} | {x['canales']} | {_si(x['decision'])} |" for x in p["por_vacante"]]
+            l.append("")
+        l += ["Sin puntaje y sin orden: cada proceso se compara contra sus propias reglas, igual para todos los candidatos. La decisión es de la persona.", ""]
         return l
     if comando == "roles-scan":
         l += [f"**Perfiles en la ficha:** {p['perfiles']} · **Estándar:** {(p['estandar'] or '—').upper()}, {p['ocupaciones']} ocupaciones.", ""]
@@ -1493,6 +1648,38 @@ def selftest() -> int:
            [a["key"] for a in candido(cfg2, "2026-09", dt.date(2026, 10, 15))["alertas"] if a["signal"] == "vacancy_filled_late"], [])
         ok("Brasil · «Pendente / Ausente» no es una autorización",
            [a for a in (_fila for _fila in [norm("Pendente / Ausente")]) if a in NEGADA], ["pendente_ausente"])
+    # La evaluación igual para todos (selection-check).
+    with tempfile.TemporaryDirectory() as t5:
+        d5 = Path(t5)
+        ev_ = d5 / "60-evaluacion"
+        ev_.mkdir(parents=True)
+
+        def w(nombre, filas):
+            (ev_ / nombre).write_text("\n".join(";".join(str(c) for c in f) for f in filas) + "\n", encoding="utf-8")
+        w("publicaciones.csv", [["vacante", "canal"], ["V-1", "bolsa pública"], ["V-1", "ATS"], ["V-2", "ATS"]])
+        w("guia-entrevista.csv", [["vacante", "requisito", "pregunta"], ["V-1", "R1", "Cuente un proyecto de datos que lideró"],
+          ["V-1", "R2", "Cómo prioriza un backlog"], ["V-2", "R1", "¿Qué religión practica?"]])
+        w("entrevistas.csv", [["candidato", "vacante", "pregunta", "requisito", "evidencia"], ["C-1", "V-1", "Cuente un proyecto de datos que lideró", "R1", "Migración del core"],
+          ["C-1", "V-1", "Cómo prioriza un backlog", "R2", "Por valor y riesgo"], ["C-2", "V-1", "Cuente un proyecto de datos que lideró", "R1", "Tablero de cartera"],
+          ["C-2", "V-1", "¿Está afiliado a algún partido político?", "", ""], ["C-3", "V-3", "Hábleme de usted", "", "x"]])
+        w("pruebas.csv", [["candidato", "vacante", "prueba", "umbral"], ["C-1", "V-1", "SQL", "70"], ["C-2", "V-1", "SQL", "60"]])
+        w("verificaciones.csv", [["candidato", "titulo", "registro", "resultado"], ["C-1", "Ingeniería de sistemas", "SNIES", "verificado"],
+          ["C-2", "Maestría en analítica", "SNIES", "no encontrado"]])
+        w("referencias.csv", [["candidato", "referente", "autorizada", "contradice"], ["C-1", "Ana Gil", "sí", "no"], ["C-2", "Luis Paz", "no", "sí"]])
+        w("decisiones.csv", [["vacante", "decide", "candidato"], ["V-1", "Sofía León", "C-1"]])
+        cfg5 = {"_docs": d5, "entity": {"country": "CO"}, "selection": {"vacancy": {"min_channels": 2}, "answer_days": 15}}
+        vac5 = {"V-1": {"perfil": "", "cierre": "2026-09-10"}, "V-2": {"perfil": "", "cierre": "2026-09-01"}}
+        ats5 = {"C-1": {"vacante": "V-1", "estado": "contratado", "cita": {"archivo": "50-ats"}}, "C-2": {"vacante": "V-1", "estado": "en proceso", "cita": {"archivo": "50-ats"}},
+                "C-4": {"vacante": "V-2", "estado": "finalista", "cita": {"archivo": "50-ats"}}}
+        ev5, al5 = evaluacion(cfg5, dt.date(2026, 10, 15), vac5, ats5, {}, [])
+        ok("selection-check: canales, guía, preguntas protegidas, requisito sin evidencia, prueba distinta, títulos, referencias, decisión y respuesta",
+           sorted((a["signal"], a["key"]) for a in al5),
+           [("assessment_inconsistent", "prueba:v_1"), ("candidate_not_answered", "respuesta:C-2"), ("candidate_not_answered", "respuesta:C-4"),
+            ("credential_not_found", "titulo:C-2:maestria_en_analitica"), ("credential_not_verified", "sinverificar:C-4"), ("decision_without_record", "decision:v_2"),
+            ("interview_protected_question", "entrevista:C-2:opiniones_politicas"), ("interview_protected_question", "guia:v_2:religion"),
+            ("interview_requirement_missing", "entrevistareq:C-2:r2"), ("interview_without_guide", "singuia:v_3"), ("reference_contradicts_cv", "contradice:C-2:luis_paz"),
+            ("reference_without_consent", "referencia:C-2:luis_paz"), ("vacancy_single_channel", "canales:v_2")])
+        ok("selection-check: una pregunta protegida no cuenta además como fuera de guía", [a["key"] for a in al5 if a["signal"] == "interview_off_guide"], [])
     print(f"\n{'todo en orden' if not fallas else str(len(fallas)) + ' fallas'}")
     return 1 if fallas else 0
 

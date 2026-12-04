@@ -62,11 +62,13 @@
    },
    "selection": {
     "vacancy": {
-     "target_days": 60
+     "target_days": 60,
+     "min_channels": 2
     },
     "data": {
      "retention_days": 90
     },
+    "answer_days": 3650,
     "publish": false
    }
   }
@@ -736,6 +738,14 @@
   {
    "signal": "employment_dates_differ",
    "key": "fechas:CAN-310:K2"
+  },
+  {
+   "signal": "vacancy_single_channel",
+   "key": "canales:vac_21"
+  },
+  {
+   "signal": "interview_protected_question",
+   "key": "guia:vac_24:religion"
   }
  ]
 }

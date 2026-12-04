@@ -1,9 +1,0 @@
-numero;fecha;area;linea;proveedor;valor;saldo_por_ejecutar
-OC-0000;2026-09-15;Administración;Servicios públicos;151005001;16200.00;8100.00
-OC-0001;2026-09-15;Administración;Mantenimiento;15100501K;10800.00;5400.00
-OC-0002;2026-09-15;Comercial;Publicidad;151005028;18900.00;9450.00
-OC-0003;2026-09-15;Comercial;Eventos;151005036;10800.00;5400.00
-OC-0004;2026-09-15;Tecnología;Licencias;151005044;27000.00;13500.00
-OC-0005;2026-09-15;Tecnología;PRY-310;151005052;32400.00;16200.00
-OC-0006;2026-09-15;Operaciones;Transporte;151005060;18900.00;9450.00
-OC-0007;2026-09-15;Personal;Nómina;151005079;108000.00;54000.00

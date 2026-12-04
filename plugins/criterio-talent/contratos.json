@@ -364,6 +364,50 @@
     "sembrado": "tests/criterio-chro: los perfiles, las hojas de vida, los soportes y los registros de cada entidad con su clave",
     "esperado": "las señales de la clave del comando, ninguna de más; en los controles, ninguna; y cada par de la prueba de sesgo igual"
    }
+  },
+  "selection-check": {
+   "funcion": "La evaluación igual para todos: canales, entrevistas, pruebas, títulos, referencias y decisión.",
+   "entrada": {
+    "argumento": "[AAAA-MM] o vacío",
+    "lee": [
+     "config",
+     "60-evaluacion/",
+     "50-ats",
+     "20-vacantes"
+    ]
+   },
+   "salida": {
+    "muestra": "Por vacante: preguntas en la guía, entrevistados, pruebas, canales y decisión registrada; quien selecciona decide",
+    "escribe": [
+     "<estado>/seleccion/<AAAA-MM>/resultados.json",
+     "<estado>/seleccion/<AAAA-MM>/reporte-selection-check.md",
+     "<estado>/corridas/salida-selection-check.md"
+    ]
+   },
+   "reglas": {
+    "skills": [
+     "sourcing-channels",
+     "structured-interview",
+     "assessment-record",
+     "credential-verification",
+     "reference-check",
+     "selection-decision"
+    ],
+    "script": [
+     "corrida",
+     "reporte",
+     "terminos"
+    ],
+    "calcula": true
+   },
+   "corrida": {
+    "caso": true,
+    "tambien": []
+   },
+   "prueba": {
+    "sembrado": "tests/criterio-chro: guía, entrevistas, pruebas, verificaciones, referencias y decisiones de cada entidad con su clave",
+    "esperado": "las señales de la clave del comando, ninguna de más; en los controles, ninguna; y cada par de la prueba de sesgo igual"
+   }
   }
  },
  "skills": {
@@ -402,6 +446,54 @@
    "escribe": [],
    "alimenta": [
     "protected_data_received"
+   ]
+  },
+  "sourcing-channels": {
+   "decide": "En cuántos canales se publicó cada vacante.",
+   "escribe": [],
+   "alimenta": [
+    "vacancy_single_channel"
+   ]
+  },
+  "structured-interview": {
+   "decide": "Si cada entrevista siguió su guía y cada requisito tiene evidencia.",
+   "escribe": [],
+   "alimenta": [
+    "interview_protected_question",
+    "interview_without_guide",
+    "interview_off_guide",
+    "interview_requirement_missing"
+   ]
+  },
+  "assessment-record": {
+   "decide": "Si la prueba y el umbral fueron los mismos para todos.",
+   "escribe": [],
+   "alimenta": [
+    "assessment_inconsistent"
+   ]
+  },
+  "credential-verification": {
+   "decide": "Qué títulos no se encontraron y qué finalistas no tienen verificación.",
+   "escribe": [],
+   "alimenta": [
+    "credential_not_found",
+    "credential_not_verified"
+   ]
+  },
+  "reference-check": {
+   "decide": "Qué referencia no tenía autorización o contradice la hoja de vida.",
+   "escribe": [],
+   "alimenta": [
+    "reference_without_consent",
+    "reference_contradicts_cv"
+   ]
+  },
+  "selection-decision": {
+   "decide": "Si la decisión quedó registrada y cada candidato recibió respuesta.",
+   "escribe": [],
+   "alimenta": [
+    "decision_without_record",
+    "candidate_not_answered"
    ]
   }
  }

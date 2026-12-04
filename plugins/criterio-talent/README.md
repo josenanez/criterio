@@ -36,7 +36,7 @@ You answer for selection. He comes with every CV against its supporting document
 **What it can answer:** which degree has no diploma, which job does not match its certificate, which required certification expired, which essential requirement has no evidence, which candidate did not authorise the processing of their data, whose data is kept longer than the policy says and which vacancy is past its deadline.
 
 <!-- chro:comandos · generado por scripts/familias.py; no se edita a mano -->
-### The ten commands
+### The eleven commands
 
 > They are typed with the plugin prefix: `/criterio-talent:` and autocomplete does the rest. It is the only form that resolves in a Claude Code session.
 
@@ -48,6 +48,7 @@ You answer for selection. He comes with every CV against its supporting document
 | `/criterio-talent:talent-search` | The search the recruiter runs |
 | `/criterio-talent:cv-check` | Every claim in the CV against its support |
 | `/criterio-talent:candidate-fit` | Each candidate against the profile, requirement by requirement |
+| `/criterio-talent:selection-check` | A selection process that treated everyone the same and can show it |
 | `/criterio-talent:privacy-check` | Each candidate's authorisation and retention |
 | `/criterio-talent:vacancy-status` | Each vacancy against its time to fill |
 | `/criterio-talent:talent-wake` | What is due today in selection |
@@ -57,14 +58,20 @@ You answer for selection. He comes with every CV against its supporting document
 `talent-setup` comes first because the others need it, and `talent-wake` is the one you put on a clock. Between them, the ones that prepare the work: what changed, the search for a vacancy, CVs against their supporting documents, each candidate against the profile, candidate data and vacancies.
 
 <!-- chro:skills · generado por scripts/familias.py; no se edita a mano -->
-### The three skills
+### The nine skills
 
 They load on their own when the subject comes up. They are the knowledge the commands share, and they are consulted like a manual.
 
 | Skill | What it encapsulates | Whose it is |
 |---|---|---|
+| `assessment-record` | The same test and threshold for every candidate of a vacancy | Own |
+| `credential-verification` | Degrees and licences against the public registry check | Own |
 | `cv-record` | How a CV goes into the record: every degree, certification and job with its supporting document and dates, the evidence for each requirement, and what arrived that must not be processed, without copying its value | Own |
+| `reference-check` | Each reference with the candidate's consent and what contradicts the CV | Own |
+| `selection-decision` | Who decided and on what evidence, and the response to each candidate | Own |
 | `selection-policy` | The selection policy: the time to fill, how long data is kept, the authorisation register, the vacancy register and the ATS export with its columns | Own |
+| `sourcing-channels` | Each vacancy's channels against the policy's minimum | Own |
+| `structured-interview` | The interview guide defined beforehand and every interview against it, with no questions on protected data | Own |
 | `talent-intake` | The recommended structure of the talent folder, what goes in each folder and which agent uses it, how profiles, candidate folders and exports are named, and what is never asked for or processed | Copy of Norma's |
 <!-- /chro:skills -->
 

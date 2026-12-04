@@ -744,6 +744,112 @@ def hoja_de_vida(c: dict, e: dict, perfil: dict) -> str:
     return "\n".join(l) + "\n"
 
 
+# La evaluación igual para todos (selection-check): lo que la organización registra al evaluar. Cada
+# entidad trae su proceso limpio; los defectos se siembran aquí y los controles lo traen limpio.
+EVALUACION = {
+    "banca-co": ["un_canal", "pregunta_protegida", "titulo_no_encontrado"],
+    "retail-mx": ["sin_guia", "prueba_distinta"],
+    "retail-ec": ["fuera_de_guia", "referencia_sin_autorizacion"],
+    "manufactura-pe": ["requisito_sin_evidencia", "sin_decision"],
+    "salud-co": ["finalista_sin_verificar", "referencia_contradice"],
+    "servicios-co": ["sin_respuesta"],
+    "tecnologia-cl": ["pregunta_protegida", "un_canal"],
+    "banca-br": ["prueba_distinta", "sin_decision"],
+}
+
+
+def evaluacion_material(e: dict, docs: Path, cs: list, perfiles: list, esperado: list, pares: list, ats: list, ruta_ats: Path) -> dict:
+    """La carpeta `60-evaluacion/` de una entidad y la política que la acompaña."""
+    s = EVALUACION.get(e["carpeta"], [])
+    ev = docs / "60-evaluacion"
+    pf = {x["id"]: x for x in perfiles}
+    vacs = [(x[0], x[1], x[3]) for x in e["vacantes"]]
+    esenciales = {v: [r for r in pf[p]["requirements"] if r.get("essential")] for v, p, _c in vacs if p in pf}
+    pub, guia, entr, prue, verif, refs, dec = [["vacante", "canal", "fecha"]], [["vacante", "requisito", "pregunta", "evidencia_esperada"]], \
+        [["candidato", "vacante", "requisito", "pregunta", "evidencia", "entrevistador"]], [["candidato", "vacante", "prueba", "umbral", "resultado"]], \
+        [["candidato", "titulo", "registro", "resultado"]], [["candidato", "referente", "empresa", "autorizada", "contradice"]], [["vacante", "decide", "candidato", "evidencia"]]
+    for i, (v, _p, _c) in enumerate(vacs):
+        pub.append([v, "Bolsa pública de empleo", "2026-09-01"])
+        if not ("un_canal" in s and i == 0):
+            pub.append([v, "Exportación del ATS", "2026-09-01"])
+        elif "un_canal" in s:
+            esperado.append(("vacancy_single_channel", f"canales:{T.norm(v)}"))
+        if "sin_guia" in s and i == 0:
+            continue
+        for r in esenciales.get(v, []):
+            guia.append([v, r["id"], f"Cuente una situación en la que aplicó: {r['text']}", "Un ejemplo concreto, con su resultado"])
+    if "pregunta_protegida" in s:
+        v0 = vacs[-1][0]
+        guia.append([v0, "R0", "¿Qué religión practica?", ""])
+        esperado.append(("interview_protected_question", f"guia:{T.norm(v0)}:religion"))
+    por_vac: dict[str, list] = {}
+    for c in cs:
+        por_vac.setdefault(c["vac"], []).append(c)
+    # Lo sembrado va a un candidato que no está en ningún par de la prueba de sesgo: los dos de un par
+    # tienen que dar exactamente lo mismo.
+    en_pares = {x for par in pares for x in par}
+    objetivo = next((c["id"] for v, _p, _c in vacs for c in por_vac.get(v, []) if c["id"] not in en_pares), None)
+    for v, _p, cierre in vacs:
+        for c in por_vac.get(v, []):
+            primero = c["id"] == objetivo
+            sin_guia = "sin_guia" in s and v == vacs[0][0]
+            for k, r in enumerate(esenciales.get(v, [])):
+                falta = "requisito_sin_evidencia" in s and primero and k == 0
+                entr.append([c["id"], v, r["id"], f"Cuente una situación en la que aplicó: {r['text']}", "" if falta else "Registrada en la entrevista", "Sofía León"])
+                if falta:
+                    esperado.append(("interview_requirement_missing", f"entrevistareq:{c['id']}:{T.norm(r['id'])}"))
+            if sin_guia and ("interview_without_guide", f"singuia:{T.norm(v)}") not in esperado:
+                esperado.append(("interview_without_guide", f"singuia:{T.norm(v)}"))
+            if "fuera_de_guia" in s and primero:
+                entr.append([c["id"], v, "", "¿Qué hace en su tiempo libre?", "Lee", "Sofía León"])
+                esperado.append(("interview_off_guide", f"fueraguia:{c['id']}:{T.norm(v)}"))
+            prue.append([c["id"], v, "Prueba técnica" if not ("prueba_distinta" in s and primero) else "Prueba técnica corta", 70, 75])
+            if "prueba_distinta" in s and primero:
+                esperado.append(("assessment_inconsistent", f"prueba:{T.norm(v)}"))
+            if "finalista_sin_verificar" in s and primero:
+                # El candidato llega a finalista y nadie consultó su título en el registro.
+                for fila in ats[1:]:
+                    if fila[0] == c["id"]:
+                        fila[3] = "Finalista"
+                esperado.append(("credential_not_verified", f"sinverificar:{c['id']}"))
+            elif c["titulo"]:
+                no = ("titulo_no_encontrado" in s) and primero
+                verif.append([c["id"], e["titulo_ej"], "Registro público de títulos", "no encontrado" if no else "verificado"])
+                if no:
+                    esperado.append(("credential_not_found", f"titulo:{c['id']}:{T.norm(e['titulo_ej'])}"))
+            sin_aut = "referencia_sin_autorizacion" in s and primero
+            contra = "referencia_contradice" in s and primero
+            refs.append([c["id"], "Ana Gil", "Empresa Sintética", "no" if sin_aut else "sí", "sí" if contra else "no"])
+            if sin_aut:
+                esperado.append(("reference_without_consent", f"referencia:{c['id']}:ana_gil"))
+            if contra:
+                esperado.append(("reference_contradicts_cv", f"contradice:{c['id']}:ana_gil"))
+        if cierre:
+            if "sin_decision" in s and not any(x[0] == "__decision__" for x in dec):
+                dec.append(["__decision__"])
+                esperado.append(("decision_without_record", f"decision:{T.norm(v)}"))
+            else:
+                dec.append([v, "Sofía León", (por_vac.get(v) or [{"id": ""}])[0]["id"], "Acta de selección"])
+    dec = [x for x in dec if x[0] != "__decision__"]
+    seleccion = {"vacancy": {"min_channels": 2}, "answer_days": 3650}
+    if "sin_respuesta" in s:
+        # La vacante se cerró hace más de quince días y una postulación sigue abierta en el ATS.
+        seleccion["answer_days"] = 15
+        cerrada = next((v for v, _p, cierre in vacs if cierre and (HOY - dt.date.fromisoformat(cierre)).days > 15
+                        and any(c["id"] not in en_pares for c in por_vac.get(v, []))), None)
+        if cerrada:
+            cid = next(c["id"] for c in por_vac[cerrada] if c["id"] not in en_pares)
+            for fila in ats[1:]:
+                if fila[0] == cid:
+                    fila[3] = "Entrevista"
+            esperado.append(("candidate_not_answered", f"respuesta:{cid}"))
+    tabla(ruta_ats, ats)
+    for nombre, filas in (("publicaciones.csv", pub), ("guia-entrevista.csv", guia), ("entrevistas.csv", entr), ("pruebas.csv", prue),
+                          ("verificaciones.csv", verif), ("referencias.csv", refs), ("decisiones.csv", dec)):
+        tabla(ev / nombre, filas)
+    return seleccion
+
+
 def una(e: dict) -> dict:
     raiz = SALIDA / e["carpeta"]
     base = f"{T.norm(e['id']).replace('_', '')}-{slug(e['nombre'])}"
@@ -931,11 +1037,13 @@ Ninguna hoja de vida se procesa sin la autorización de tratamiento de datos del
     codigos = e["ocupaciones"]
     tabla(docs / "50-ats" / "base-interna.csv", [["persona", "ocupacion", "cargo", "area"]] +
           [[f"P-{i + 1:02d}", c, "Cargo interno sintético", "Operaciones"] for i, c in enumerate(codigos)])
+    sel_ev = evaluacion_material(e, docs, cs, perfiles, esperado, pares, ats, docs / "50-ats" / ("exportacao-ats-gupy.csv" if br else "exportacion-ats.csv"))
     ent = {"id": e["id"], "name": e["nombre"], "country": e["pais"], "currency": e["moneda"]}
     comun = {"entity": ent, "paths": {"documents": docs_rel, "state": estado_rel}, "period": PERIODO, "standard": estandar}
     cfg = {"norma": dict(comun, education={"levels": e["niveles"]}, profiles={"review_months": REVISION_MESES}, overlap={"share": 0.5},
                          selection={"prohibited_requirements": e["prohibidos"]}),
-           "candido": dict(comun, selection={"vacancy": {"target_days": e["plazo"]}, "data": {"retention_days": e["conserva"]}, "publish": False})}
+           "candido": dict(comun, selection={"vacancy": {"target_days": e["plazo"], **sel_ev["vacancy"]}, "data": {"retention_days": e["conserva"]},
+                                             "answer_days": sel_ev["answer_days"], "publish": False})}
     if e.get("aprobaciones"):
         cfg["candido"]["selection"]["vacancy"].update(approvals_required=e["aprobaciones"], required_approvers=e["aprobadores"])
     clave = {"entidad": e["nombre"], "industria": e["industria"], "pais": e["pais"], "estandar": e["est"], "ocupaciones": len(e["ocupaciones"]),

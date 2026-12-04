@@ -63,11 +63,13 @@
    },
    "selection": {
     "vacancy": {
-     "target_days": 30
+     "target_days": 30,
+     "min_channels": 2
     },
     "data": {
      "retention_days": 120
     },
+    "answer_days": 3650,
     "publish": false
    }
   }

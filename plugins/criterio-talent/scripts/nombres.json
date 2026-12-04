@@ -17,7 +17,19 @@
     "retention_exceeded": "Los datos de un candidato pasaron el tiempo de conservación de la política y siguen en la carpeta",
     "vacancy_past_target": "Una vacante sigue abierta después del plazo de cobertura de la política",
     "vacancy_filled_late": "Una vacante se cubrió en el periodo después del plazo de cobertura de la política",
-    "vacancy_without_approval": "Una vacante se abrió sin las aprobaciones que pide la política de selección"
+    "vacancy_without_approval": "Una vacante se abrió sin las aprobaciones que pide la política de selección",
+    "vacancy_single_channel": "Una vacante se publicó en menos canales de los que pide la política",
+    "interview_without_guide": "Una vacante tiene entrevistas y ninguna guía con las preguntas definidas antes",
+    "interview_off_guide": "A un candidato se le hicieron preguntas que no están en la guía",
+    "interview_requirement_missing": "La entrevista de un candidato no registra evidencia para un requisito esencial",
+    "interview_protected_question": "Una pregunta de la guía o de una entrevista toca un dato protegido por la ley o prohibido por la política",
+    "assessment_inconsistent": "Los candidatos de una vacante no presentaron la misma prueba con el mismo umbral",
+    "credential_not_found": "Un título o una tarjeta profesional no aparece, o está vencida, en el registro público",
+    "credential_not_verified": "Un finalista llegó a la oferta sin ningún título verificado",
+    "reference_without_consent": "Se consultó una referencia sin la autorización del candidato",
+    "reference_contradicts_cv": "Una referencia contradice la hoja de vida",
+    "decision_without_record": "Una vacante se cerró sin registro de quién decidió ni con qué evidencia",
+    "candidate_not_answered": "Un candidato de una vacante cerrada no recibió respuesta en el plazo de la política"
   },
   "comandos": {
     "roles-setup": "Instalación",
@@ -33,6 +45,7 @@
     "talent-search": "La búsqueda de una vacante",
     "cv-check": "Las hojas de vida contra sus soportes",
     "candidate-fit": "Cada candidato contra el perfil",
+    "selection-check": "La evaluación, igual para todos",
     "privacy-check": "La autorización y la conservación de los datos",
     "vacancy-status": "Las vacantes contra su plazo",
     "talent-wake": "Qué toca hoy"

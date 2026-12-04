@@ -58,7 +58,8 @@ talento/
     ├── 20-vacantes/
     ├── 30-candidatos/
     ├── 40-autorizaciones/
-    └── 50-ats/
+    ├── 50-ats/
+    └── 60-evaluacion/
 estado-talento/
 ```
 
@@ -72,6 +73,7 @@ estado-talento/
 | `30-candidatos/` | One folder per vacancy and, inside it, one per candidate with their identifier: the CV and its supporting documents —diplomas, degree certificates, certifications and employment certificates— | Cándido |
 | `40-autorizaciones/` | The register of candidates' data-processing authorisations, with their date | Cándido |
 | `50-ats/` | The export of the applicant tracking system (ATS) —each candidate with their vacancy, application and stage— and the internal talent base | Cándido |
+| `60-evaluacion/` | What the organisation records while assessing: where each vacancy was posted, the interview guide and what was recorded for each candidate, tests, credential checks, references and decisions | Cándido |
 
 **`estado-talento/`** · What Norma and Cándido write: the configuration, each period's record, the reports and the indexes. No person edits it, and no agent writes anywhere else.
 <!-- /chro:carpetas -->
@@ -101,7 +103,7 @@ and `/criterio-talent:candido` ([decision 0027](../../docs/decisions/0027-cada-a
 | | What it answers for | What it never does | Its page | Its tests |
 |---|---|---|---|---|
 | **Norma** · job profiles | Every job profile against the occupation in its standard —DANE's CUOC or O*NET—: the skills and knowledge it leaves out, the requirements with no task, what the country's law and the policy do not allow asking for, the level of education against the skill level, the profiles that overlap and the ones past their review | It does not approve a profile, set a salary or a position, assess a person or copy the text of a paid standard | [criterio-roles](../../plugins/criterio-roles/README.md) · 9 commands, 3 skills | [results](../../tests/criterio-roles/RESULTADOS.md) |
-| **Cándido** · selection | Every CV against its supporting documents and every candidate against the profile, requirement by requirement and with its citation; the authorisation and retention of their data; every vacancy against its deadline, and the search the recruiter runs | It does not reject, discard, score or rank candidates by a number; it does not use anyone's photograph, age, sex, origin or health; it does not go into networks or look for people beyond what the organisation provides | [criterio-talent](../../plugins/criterio-talent/README.md) · 10 commands, 3 skills | [results](../../tests/criterio-talent/RESULTADOS.md) |
+| **Cándido** · selection | Every CV against its supporting documents and every candidate against the profile, requirement by requirement and with its citation; the authorisation and retention of their data; every vacancy against its deadline, and the search the recruiter runs | It does not reject, discard, score or rank candidates by a number; it does not use anyone's photograph, age, sex, origin or health; it does not go into networks or look for people beyond what the organisation provides | [criterio-talent](../../plugins/criterio-talent/README.md) · 11 commands, 9 skills | [results](../../tests/criterio-talent/RESULTADOS.md) |
 | **Rostrum** · the portal | Publishing what the agents write where the team will see it, and taking the question from whoever will not open a folder | **Never writes the state or recalculates anything**, and decides nothing | [criterio-server](../../plugins/criterio-server/README.md) · 3 commands, one for every family | [results](../../tests/criterio-server/RESULTADOS.md) |
 <!-- /chro:familia-agentes -->
 
@@ -146,14 +148,20 @@ blocks the version. What is planted and what the material does not test, in [`EV
 ## The family's skills
 
 <!-- chro:skills-familia · generado por scripts/familias.py; no se edita a mano -->
-Five distinct skills across the two agents. **The ones they share are literal copies, not an imported module**: an installed plugin has to run on its own. `scripts/sincronizar.py` copies them and `scripts/sincronizar.py --check` fails if they drift.
+Eleven distinct skills across the two agents. **The ones they share are literal copies, not an imported module**: an installed plugin has to run on its own. `scripts/sincronizar.py` copies them and `scripts/sincronizar.py --check` fails if they drift.
 
 | Skill | Norma | Cándido |
 |---|:--:|:--:|
+| `assessment-record` | · | ● |
+| `credential-verification` | · | ● |
 | `cv-record` | · | ● |
 | `occupation-standard` | ● | · |
 | `profile-record` | ● | · |
+| `reference-check` | · | ● |
+| `selection-decision` | · | ● |
 | `selection-policy` | · | ● |
+| `sourcing-channels` | · | ● |
+| `structured-interview` | · | ● |
 | `talent-intake` | ● | ● |
 <!-- /chro:skills-familia -->
 
@@ -163,7 +171,7 @@ Five distinct skills across the two agents. **The ones they share are literal co
 | Agent | Installs as | Its test |
 |---|---|---|
 | **Norma** · Job profiles | `criterio-roles` · 9 commands, 3 skills | The engine, tested; with the agent, every entitie in the material, up to round 11 · [results](../../tests/criterio-roles/RESULTADOS.md) |
-| **Cándido** · Selection | `criterio-talent` · 10 commands, 3 skills | The engine, tested; with the agent, every entitie in the material, up to round 11 · [results](../../tests/criterio-talent/RESULTADOS.md) |
+| **Cándido** · Selection | `criterio-talent` · 11 commands, 9 skills | The engine, tested; with the agent, every entitie in the material, up to round 11 · [results](../../tests/criterio-talent/RESULTADOS.md) |
 | **Rostrum** · the portal | `criterio-server` · 3 commands, for every family | — |
 
 Tests use synthetic material built on real company information, anonymised before processing: no name, identifier, figure or personal data that could identify a company or a person is kept or published. What is published from each test is its results, without data.

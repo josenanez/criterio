@@ -36,7 +36,7 @@ Tú respondes por la selección. Él llega con cada hoja de vida contra sus sopo
 **Lo que puede responder:** qué título no tiene diploma, qué empleo no coincide con su certificado, qué certificación exigida venció, qué requisito esencial no tiene evidencia, qué candidato no autorizó el tratamiento de sus datos, de quién se conservan los datos más de lo que dice la política y qué vacante pasó su plazo.
 
 <!-- chro:comandos · generado por scripts/familias.py; no se edita a mano -->
-### Los diez comandos
+### Los once comandos
 
 > Se escriben con el prefijo del plugin: `/criterio-talent:` y autocompletar hace el resto. Es la única forma que resuelve en una sesión de Claude Code.
 
@@ -48,6 +48,7 @@ Tú respondes por la selección. Él llega con cada hoja de vida contra sus sopo
 | `/criterio-talent:talent-search` | La búsqueda que corre quien recluta |
 | `/criterio-talent:cv-check` | Cada afirmación de la hoja de vida contra su soporte |
 | `/criterio-talent:candidate-fit` | Cada candidato contra el perfil, requisito por requisito |
+| `/criterio-talent:selection-check` | Un proceso de selección que trató igual a todos y lo puede mostrar |
 | `/criterio-talent:privacy-check` | La autorización y la conservación de cada candidato |
 | `/criterio-talent:vacancy-status` | Cada vacante contra su plazo de cobertura |
 | `/criterio-talent:talent-wake` | Lo que toca hoy en la selección |
@@ -57,14 +58,20 @@ Tú respondes por la selección. Él llega con cada hoja de vida contra sus sopo
 `talent-setup` va primero porque los demás lo necesitan, y `talent-wake` es el que se le pone a un reloj. Entre los dos, los que preparan el trabajo: qué cambió, la búsqueda de una vacante, las hojas de vida contra sus soportes, cada candidato contra el perfil, los datos de los candidatos y las vacantes.
 
 <!-- chro:skills · generado por scripts/familias.py; no se edita a mano -->
-### Los tres skills
+### Los nueve skills
 
 Se cargan solos cuando el tema aparece. Son el conocimiento que los comandos comparten, y se consultan como un manual.
 
 | Skill | Qué encapsula | De quién es |
 |---|---|---|
+| `assessment-record` | La misma prueba y el mismo umbral para todos los candidatos de una vacante | Propio |
+| `credential-verification` | Los títulos y tarjetas contra la consulta en el registro público | Propio |
 | `cv-record` | Cómo se lleva una hoja de vida a la ficha: cada título, certificación y empleo con su soporte y sus fechas, la evidencia de cada requisito y lo que llegó y no se debe tratar, sin copiar su valor | Propio |
+| `reference-check` | Cada referencia con la autorización del candidato y lo que contradice la hoja de vida | Propio |
+| `selection-decision` | Quién decidió y con qué evidencia, y la respuesta a cada candidato | Propio |
 | `selection-policy` | La política de selección: el plazo de cobertura, los días de conservación de los datos, el registro de autorizaciones, el de vacantes y la exportación del ATS con sus columnas | Propio |
+| `sourcing-channels` | Los canales de cada vacante contra el mínimo de la política | Propio |
+| `structured-interview` | La guía de entrevista definida antes y cada entrevista contra ella, sin preguntas sobre datos protegidos | Propio |
 | `talent-intake` | La estructura recomendada de la carpeta de talento, qué va en cada carpeta y qué agente la usa, cómo se nombran los perfiles, las carpetas de los candidatos y las exportaciones, y qué nunca se pide ni se trata | Copia de Norma |
 <!-- /chro:skills -->
 

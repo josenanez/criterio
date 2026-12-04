@@ -640,12 +640,42 @@
    [
     "chro",
     "candido",
+    "assessment-record"
+   ],
+   [
+    "chro",
+    "candido",
+    "credential-verification"
+   ],
+   [
+    "chro",
+    "candido",
     "cv-record"
    ],
    [
     "chro",
     "candido",
+    "reference-check"
+   ],
+   [
+    "chro",
+    "candido",
+    "selection-decision"
+   ],
+   [
+    "chro",
+    "candido",
     "selection-policy"
+   ],
+   [
+    "chro",
+    "candido",
+    "sourcing-channels"
+   ],
+   [
+    "chro",
+    "candido",
+    "structured-interview"
    ],
    [
     "chro",
@@ -819,7 +849,7 @@
    ]
   ],
   "agentes": 27,
-  "skills": 94,
+  "skills": 100,
   "compartidas": 24,
   "roles": 12
  },

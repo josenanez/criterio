@@ -108,6 +108,23 @@
             "^base_interna",
             "^base_de_talento"
           ]
+        },
+        {
+          "carpeta": "60-evaluacion",
+          "agentes": [
+            "candido"
+          ],
+          "es": "Lo que registra la organización al evaluar: dónde publicó cada vacante, la guía de entrevista y lo que se registró de cada candidato, las pruebas, las verificaciones de títulos, las referencias y las decisiones",
+          "en": "What the organisation records while assessing: where each vacancy was posted, the interview guide and what was recorded for each candidate, tests, credential checks, references and decisions",
+          "patrones": [
+            "^publicaciones",
+            "^guia",
+            "^entrevistas",
+            "^pruebas",
+            "^verificaciones",
+            "^referencias",
+            "^decisiones"
+          ]
         }
       ]
     }

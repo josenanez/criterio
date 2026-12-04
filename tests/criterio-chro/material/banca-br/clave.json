@@ -65,6 +65,7 @@
    "selection": {
     "vacancy": {
      "target_days": 45,
+     "min_channels": 2,
      "approvals_required": 2,
      "required_approvers": [
       "APV-TA-01"
@@ -73,6 +74,7 @@
     "data": {
      "retention_days": 180
     },
+    "answer_days": 3650,
     "publish": false
    }
   }
@@ -1014,6 +1016,14 @@
   {
    "signal": "claim_without_support",
    "key": "soporte:CAN-C11:K3"
+  },
+  {
+   "signal": "assessment_inconsistent",
+   "key": "prueba:vac_01"
+  },
+  {
+   "signal": "decision_without_record",
+   "key": "decision:vac_03"
   }
  ]
 }

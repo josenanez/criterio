@@ -72,6 +72,18 @@
             "^base_interna",
             "^base_de_talento"
           ]
+        },
+        {
+          "carpeta": "60-evaluacion",
+          "patrones": [
+            "^publicaciones",
+            "^guia",
+            "^entrevistas",
+            "^pruebas",
+            "^verificaciones",
+            "^referencias",
+            "^decisiones"
+          ]
         }
       ]
     }

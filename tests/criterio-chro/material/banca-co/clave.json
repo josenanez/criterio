@@ -66,11 +66,13 @@
    },
    "selection": {
     "vacancy": {
-     "target_days": 45
+     "target_days": 45,
+     "min_channels": 2
     },
     "data": {
      "retention_days": 180
     },
+    "answer_days": 3650,
     "publish": false
    }
   }
@@ -1096,6 +1098,18 @@
   {
    "signal": "claim_without_support",
    "key": "soporte:CAN-111:K3"
+  },
+  {
+   "signal": "vacancy_single_channel",
+   "key": "canales:vac_01"
+  },
+  {
+   "signal": "interview_protected_question",
+   "key": "guia:vac_04:religion"
+  },
+  {
+   "signal": "credential_not_found",
+   "key": "titulo:CAN-101:contador_publico"
   }
  ]
 }

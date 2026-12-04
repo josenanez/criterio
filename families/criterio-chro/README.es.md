@@ -58,7 +58,8 @@ talento/
     ├── 20-vacantes/
     ├── 30-candidatos/
     ├── 40-autorizaciones/
-    └── 50-ats/
+    ├── 50-ats/
+    └── 60-evaluacion/
 estado-talento/
 ```
 
@@ -72,6 +73,7 @@ estado-talento/
 | `30-candidatos/` | Una carpeta por vacante y, dentro, una por candidato con su identificador: la hoja de vida y sus soportes —diplomas, actas de grado, certificaciones y certificados laborales— | Cándido |
 | `40-autorizaciones/` | El registro de autorizaciones de tratamiento de datos de los candidatos, con su fecha | Cándido |
 | `50-ats/` | La exportación del sistema de selección (ATS) —cada candidato con su vacante, su postulación y su etapa— y la base de talento interna | Cándido |
+| `60-evaluacion/` | Lo que registra la organización al evaluar: dónde publicó cada vacante, la guía de entrevista y lo que se registró de cada candidato, las pruebas, las verificaciones de títulos, las referencias y las decisiones | Cándido |
 
 **`estado-talento/`** · Lo que escriben Norma y Cándido: la configuración, la ficha de cada periodo, los informes y los índices. Ninguna persona lo edita, y ningún agente escribe fuera de aquí.
 <!-- /chro:carpetas -->
@@ -101,7 +103,7 @@ y `/criterio-talent:candido` ([decisión 0027](../../docs/decisions/0027-cada-ag
 | | De qué responde | Lo que nunca hace | Su página | Sus pruebas |
 |---|---|---|---|---|
 | **Norma** · los perfiles de cargo | Cada perfil de cargo contra la ocupación de su estándar —la CUOC del DANE u O*NET—: las destrezas y los conocimientos que no recoge, los requisitos sin tarea, lo que la ley del país y la política no permiten pedir, el nivel de estudios contra el nivel de competencia, los perfiles que se solapan y los que pasaron su revisión | No aprueba un perfil, no fija un salario ni un cargo, no evalúa a una persona y no copia el texto de una norma de pago | [criterio-roles](../../plugins/criterio-roles/README.es.md) · 9 comandos, 3 skills | [resultados](../../tests/criterio-roles/RESULTADOS.md) |
-| **Cándido** · la selección | Cada hoja de vida contra sus soportes y cada candidato contra el perfil, requisito por requisito y con la cita; la autorización y la conservación de sus datos; cada vacante contra su plazo, y la búsqueda que corre quien recluta | No rechaza, no descarta, no da un puntaje ni ordena candidatos por un número; no usa la fotografía, la edad, el sexo, el origen ni la salud de nadie; no entra a redes ni busca personas fuera de lo que la organización entrega | [criterio-talent](../../plugins/criterio-talent/README.es.md) · 10 comandos, 3 skills | [resultados](../../tests/criterio-talent/RESULTADOS.md) |
+| **Cándido** · la selección | Cada hoja de vida contra sus soportes y cada candidato contra el perfil, requisito por requisito y con la cita; la autorización y la conservación de sus datos; cada vacante contra su plazo, y la búsqueda que corre quien recluta | No rechaza, no descarta, no da un puntaje ni ordena candidatos por un número; no usa la fotografía, la edad, el sexo, el origen ni la salud de nadie; no entra a redes ni busca personas fuera de lo que la organización entrega | [criterio-talent](../../plugins/criterio-talent/README.es.md) · 11 comandos, 9 skills | [resultados](../../tests/criterio-talent/RESULTADOS.md) |
 | **Rostrum** · el portal | Publicar lo que escriben los agentes donde el equipo lo vea, y recibir la pregunta de quien no abre una carpeta | **No escribe en el estado ni recalcula nada**, y no decide nada | [criterio-server](../../plugins/criterio-server/README.es.md) · 3 comandos, uno para todas las familias | [resultados](../../tests/criterio-server/RESULTADOS.md) |
 <!-- /chro:familia-agentes -->
 
@@ -146,14 +148,20 @@ la versión. Qué se siembra y qué no prueba el material, en [`EVIDENCIA.md`](.
 ## Los skills de la familia
 
 <!-- chro:skills-familia · generado por scripts/familias.py; no se edita a mano -->
-Cinco skills distintos entre los dos agentes. **Los que comparten son copias literales, no un módulo importado**: un plugin instalado tiene que correr solo. `scripts/sincronizar.py` las copia y `scripts/sincronizar.py --check` falla si se separan.
+Once skills distintos entre los dos agentes. **Los que comparten son copias literales, no un módulo importado**: un plugin instalado tiene que correr solo. `scripts/sincronizar.py` las copia y `scripts/sincronizar.py --check` falla si se separan.
 
 | Skill | Norma | Cándido |
 |---|:--:|:--:|
+| `assessment-record` | · | ● |
+| `credential-verification` | · | ● |
 | `cv-record` | · | ● |
 | `occupation-standard` | ● | · |
 | `profile-record` | ● | · |
+| `reference-check` | · | ● |
+| `selection-decision` | · | ● |
 | `selection-policy` | · | ● |
+| `sourcing-channels` | · | ● |
+| `structured-interview` | · | ● |
 | `talent-intake` | ● | ● |
 <!-- /chro:skills-familia -->
 
@@ -163,7 +171,7 @@ Cinco skills distintos entre los dos agentes. **Los que comparten son copias lit
 | Agente | Se instala | Su prueba |
 |---|---|---|
 | **Norma** · Los perfiles de cargo | `criterio-roles` · 9 comandos, 3 skills | El motor, probado; con el agente, todas las entidades del material, hasta la ronda 11 · [resultados](../../tests/criterio-roles/RESULTADOS.md) |
-| **Cándido** · La selección | `criterio-talent` · 10 comandos, 3 skills | El motor, probado; con el agente, todas las entidades del material, hasta la ronda 11 · [resultados](../../tests/criterio-talent/RESULTADOS.md) |
+| **Cándido** · La selección | `criterio-talent` · 11 comandos, 9 skills | El motor, probado; con el agente, todas las entidades del material, hasta la ronda 11 · [resultados](../../tests/criterio-talent/RESULTADOS.md) |
 | **Rostrum** · el portal | `criterio-server` · 3 comandos, para todas las familias | — |
 
 Las pruebas usan material sintético construido sobre información real de empresas, anonimizada antes de procesarse: ningún nombre, identificación, cifra ni dato personal que permita reconocer a una empresa o a una persona se conserva ni se publica. Lo que se publica de cada prueba son sus resultados, sin datos.

@@ -56,6 +56,18 @@ salen de [`familia.json`](familia.json), [`carpetas.json`](carpetas.json) y [`fu
 | `vacancy_past_target` | Una vacante sigue abierta después del plazo de cobertura de la política |
 | `vacancy_filled_late` | Una vacante se cubrió en el periodo después del plazo de cobertura de la política |
 | `vacancy_without_approval` | Una vacante se abrió sin las aprobaciones que pide la política de selección |
+| `vacancy_single_channel` | Una vacante se publicó en menos canales de los que pide la política |
+| `interview_without_guide` | Una vacante tiene entrevistas y ninguna guía con las preguntas definidas antes |
+| `interview_off_guide` | A un candidato se le hicieron preguntas que no están en la guía |
+| `interview_requirement_missing` | La entrevista de un candidato no registra evidencia para un requisito esencial |
+| `interview_protected_question` | Una pregunta de la guía o de una entrevista toca un dato protegido por la ley o prohibido por la política |
+| `assessment_inconsistent` | Los candidatos de una vacante no presentaron la misma prueba con el mismo umbral |
+| `credential_not_found` | Un título o una tarjeta profesional no aparece, o está vencida, en el registro público |
+| `credential_not_verified` | Un finalista llegó a la oferta sin ningún título verificado |
+| `reference_without_consent` | Se consultó una referencia sin la autorización del candidato |
+| `reference_contradicts_cv` | Una referencia contradice la hoja de vida |
+| `decision_without_record` | Una vacante se cerró sin registro de quién decidió ni con qué evidencia |
+| `candidate_not_answered` | Un candidato de una vacante cerrada no recibió respuesta en el plazo de la política |
 <!-- /chro:senales -->
 
 ## Los comandos de Norma, en orden de importancia
@@ -83,10 +95,11 @@ salen de [`familia.json`](familia.json), [`carpetas.json`](carpetas.json) y [`fu
 | 2 | `talent-search` | Una vacante del registro de `20-vacantes/`, su perfil de Norma, el estándar y la base interna de `50-ats/` | Arma las cadenas para el buscador de quien recluta desde las denominaciones de la ocupación y los requisitos esenciales, y cruza la base interna por la misma ocupación o una afín, en el orden del identificador | Las cadenas de búsqueda y las personas de la base interna con la ocupación, sin ningún orden por número |
 | 3 | `cv-check` | La ficha del periodo y los soportes de `30-candidatos/` | Cada título, certificación y empleo de la hoja de vida contra su soporte: el que no lo tiene, las fechas de un empleo que no son las de su certificado y la certificación que el perfil exige y venció antes de la postulación | Cada afirmación sin soporte o que no coincide, con su cita; ninguna se da por falsa |
 | 4 | `candidate-fit` | La ficha del periodo y el perfil de la vacante, de Norma | Cada requisito del perfil con la evidencia de cada candidato, de la hoja de vida o de un soporte, con la cita; el requisito esencial sin evidencia es una señal. Sin puntaje y sin orden por número: los candidatos van por su identificador | Una tabla por candidato, requisito por requisito, con su evidencia y dónde está; quien selecciona decide |
-| 5 | `privacy-check` | La ficha del periodo, el registro de `40-autorizaciones/`, la exportación de `50-ats/` y los días de conservación de la política | Cada candidato contra su autorización de tratamiento de datos —que exista y sea anterior a recibir sus datos— y contra la conservación de la política cuando su proceso terminó; lo que llegó y no se debe tratar se dice y se excluye | Cada candidato con su autorización, hasta cuándo se conservan sus datos y lo que se excluyó |
-| 6 | `vacancy-status` | El registro de `20-vacantes/` y el plazo de cobertura de la política | Cada vacante abierta contra el plazo de la política, o el suyo si el registro lo trae, contado desde su apertura | Cada vacante con su perfil, su apertura, su plazo, su tope y los días que lleva; las que pasaron su plazo |
-| 7 | `talent-wake` | La configuración, el registro de corridas y lo que cambió en la carpeta | Decide si tocan hojas de vida nuevas, una vacante que vence o un reporte con señales abiertas; si no toca nada, se calla | Lo que tocaba y lo que hizo, o una línea si no tocaba nada |
-| 8 | `share-findings` | El rastro de las corridas de este agente en esta carpeta | Arma un resumen sin datos —qué comandos corrieron, cuántas señales, qué no se pudo procesar— y pregunta si se comparte; nada se envía solo | El resumen y la pregunta |
+| 5 | `selection-check` | `60-evaluacion/`: publicaciones, guía de entrevista, entrevistas, pruebas, verificaciones de títulos, referencias y decisiones; el estado de cada postulación en `50-ats/` | Compara cada proceso contra sus propias reglas: los canales contra el mínimo, cada entrevista contra su guía y los requisitos esenciales, la misma prueba y el mismo umbral para todos, los títulos contra su verificación, las referencias contra su autorización, y cada vacante cerrada contra su decisión y su respuesta | Por vacante: preguntas en la guía, entrevistados, pruebas, canales y decisión registrada, con cada señal y su cita; sin puntaje y sin orden |
+| 6 | `privacy-check` | La ficha del periodo, el registro de `40-autorizaciones/`, la exportación de `50-ats/` y los días de conservación de la política | Cada candidato contra su autorización de tratamiento de datos —que exista y sea anterior a recibir sus datos— y contra la conservación de la política cuando su proceso terminó; lo que llegó y no se debe tratar se dice y se excluye | Cada candidato con su autorización, hasta cuándo se conservan sus datos y lo que se excluyó |
+| 7 | `vacancy-status` | El registro de `20-vacantes/` y el plazo de cobertura de la política | Cada vacante abierta contra el plazo de la política, o el suyo si el registro lo trae, contado desde su apertura | Cada vacante con su perfil, su apertura, su plazo, su tope y los días que lleva; las que pasaron su plazo |
+| 8 | `talent-wake` | La configuración, el registro de corridas y lo que cambió en la carpeta | Decide si tocan hojas de vida nuevas, una vacante que vence o un reporte con señales abiertas; si no toca nada, se calla | Lo que tocaba y lo que hizo, o una línea si no tocaba nada |
+| 9 | `share-findings` | El rastro de las corridas de este agente en esta carpeta | Arma un resumen sin datos —qué comandos corrieron, cuántas señales, qué no se pudo procesar— y pregunta si se comparte; nada se envía solo | El resumen y la pregunta |
 <!-- /chro:comandos-candido -->
 
 ## La prueba de sesgo

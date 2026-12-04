@@ -63,11 +63,13 @@
    },
    "selection": {
     "vacancy": {
-     "target_days": 30
+     "target_days": 30,
+     "min_channels": 2
     },
     "data": {
      "retention_days": 120
     },
+    "answer_days": 3650,
     "publish": false
    }
   }
@@ -735,6 +737,14 @@
   {
    "signal": "employment_dates_differ",
    "key": "fechas:CAN-810:K2"
+  },
+  {
+   "signal": "interview_requirement_missing",
+   "key": "entrevistareq:CAN-801:r1"
+  },
+  {
+   "signal": "decision_without_record",
+   "key": "decision:vac_83"
   }
  ]
 }

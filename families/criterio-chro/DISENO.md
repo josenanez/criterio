@@ -56,6 +56,18 @@ here: they come from [`familia.json`](familia.json), [`carpetas.json`](carpetas.
 | `vacancy_past_target` | A vacancy is still open after the policy's time to fill |
 | `vacancy_filled_late` | A vacancy was filled in the period after the policy's time to fill |
 | `vacancy_without_approval` | A vacancy was opened without the approvals the selection policy requires |
+| `vacancy_single_channel` | A vacancy was posted on fewer channels than the policy requires |
+| `interview_without_guide` | A vacancy has interviews and no guide with questions defined beforehand |
+| `interview_off_guide` | A candidate was asked questions that are not in the guide |
+| `interview_requirement_missing` | A candidate's interview records no evidence for an essential requirement |
+| `interview_protected_question` | A guide or interview question touches data protected by law or prohibited by policy |
+| `assessment_inconsistent` | A vacancy's candidates did not take the same test with the same threshold |
+| `credential_not_found` | A degree or professional licence is not found, or is expired, in the public registry |
+| `credential_not_verified` | A finalist reached the offer with no verified credential |
+| `reference_without_consent` | A reference was checked without the candidate's consent |
+| `reference_contradicts_cv` | A reference contradicts the CV |
+| `decision_without_record` | A vacancy closed with no record of who decided or on what evidence |
+| `candidate_not_answered` | A candidate of a closed vacancy got no response within the policy's deadline |
 <!-- /chro:senales -->
 
 ## Norma's commands, in order of importance
@@ -83,10 +95,11 @@ here: they come from [`familia.json`](familia.json), [`carpetas.json`](carpetas.
 | 2 | `talent-search` | A vacancy in the register in `20-vacantes/`, its profile from Norma, the standard and the internal base in `50-ats/` | Builds the strings for the recruiter's search engine from the occupation's job titles and the essential requirements, and matches the internal base on the same or a related occupation, in identifier order | The search strings and the people in the internal base with the occupation, in no numerical order |
 | 3 | `cv-check` | The period's record and the supporting documents in `30-candidatos/` | Every degree, certification and job in the CV against its supporting document: the one without it, the dates of a job that are not those on its certificate and the certification the profile requires that expired before the application | Every claim with no support or that does not match, with its citation; none is called false |
 | 4 | `candidate-fit` | The period's record and the vacancy's profile, from Norma | Each requirement in the profile with each candidate's evidence, from the CV or a supporting document, with its citation; an essential requirement with no evidence is a signal. No score and no numerical order: candidates go by their identifier | One table per candidate, requirement by requirement, with its evidence and where it is; the person selecting decides |
-| 5 | `privacy-check` | The period's record, the register in `40-autorizaciones/`, the export in `50-ats/` and the policy's retention days | Each candidate against their data-processing authorisation —that it exists and predates receiving their data— and against the policy's retention once their process ended; what arrived and must not be processed is stated and excluded | Each candidate with their authorisation, how long their data is kept and what was excluded |
-| 6 | `vacancy-status` | The register in `20-vacantes/` and the policy's time to fill | Each open vacancy against the policy's deadline, or its own if the register has one, counted from its opening | Each vacancy with its profile, opening, deadline, limit and days open; those past their deadline |
-| 7 | `talent-wake` | The configuration, the run log and what changed in the folder | Decides whether new CVs, a vacancy falling due or a report with open signals are due; if nothing is due, it stays quiet | What was due and what it did, or one line if nothing was due |
-| 8 | `share-findings` | The trail of this agent's runs in this folder | Builds a summary with no data —which commands ran, how many signals, what could not be processed— and asks whether to share it; nothing is sent on its own | The summary and the question |
+| 5 | `selection-check` | `60-evaluacion/`: postings, interview guide, interviews, tests, credential checks, references and decisions; each application's stage in `50-ats/` | Checks every process against its own rules: channels against the minimum, every interview against its guide and essential requirements, the same test and threshold for everyone, credentials against their verification, references against consent, and every closed vacancy against its decision and response | Per vacancy: guide questions, interviewees, tests, channels and recorded decision, with each signal and its citation; no score and no ranking |
+| 6 | `privacy-check` | The period's record, the register in `40-autorizaciones/`, the export in `50-ats/` and the policy's retention days | Each candidate against their data-processing authorisation —that it exists and predates receiving their data— and against the policy's retention once their process ended; what arrived and must not be processed is stated and excluded | Each candidate with their authorisation, how long their data is kept and what was excluded |
+| 7 | `vacancy-status` | The register in `20-vacantes/` and the policy's time to fill | Each open vacancy against the policy's deadline, or its own if the register has one, counted from its opening | Each vacancy with its profile, opening, deadline, limit and days open; those past their deadline |
+| 8 | `talent-wake` | The configuration, the run log and what changed in the folder | Decides whether new CVs, a vacancy falling due or a report with open signals are due; if nothing is due, it stays quiet | What was due and what it did, or one line if nothing was due |
+| 9 | `share-findings` | The trail of this agent's runs in this folder | Builds a summary with no data —which commands ran, how many signals, what could not be processed— and asks whether to share it; nothing is sent on its own | The summary and the question |
 <!-- /chro:comandos-candido -->
 
 ## The bias test
