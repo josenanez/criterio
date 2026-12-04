@@ -1,518 +1,541 @@
 {
- "nota": "Fuente única de la hoja de ruta de la familia CRO: la escriben scripts/hoja.py en el README de la familia y, en josenanez.com, scripts/criterio-hoja-de-ruta.mjs del portal. Un incremento lleva versión cuando entra en una; «liberada» solo si esa versión está en registro/versiones.json. El apetito, los límites, los umbrales y los plazos son los del marco de la organización.",
- "incrementos": [
-  {
-   "incremento": 1,
-   "version": "0.1.0",
-   "estado": "liberada",
-   "industrias": [],
-   "paises": [
+  "nota": "Fuente única de la hoja de ruta de la familia CRO: la escriben scripts/hoja.py en el README de la familia y, en josenanez.com, scripts/criterio-hoja-de-ruta.mjs del portal. Un incremento lleva versión cuando entra en una; «liberada» solo si esa versión está en registro/versiones.json. El apetito, los límites, los umbrales y los plazos son los del marco de la organización.",
+  "incrementos": [
     {
-     "codigo": "CO",
-     "nombre": {
-      "es": "Colombia",
-      "en": "Colombia"
-     }
+      "incremento": 1,
+      "version": "0.1.0",
+      "estado": "liberada",
+      "industrias": [],
+      "paises": [
+        {
+          "codigo": "CO",
+          "nombre": {
+            "es": "Colombia",
+            "en": "Colombia"
+          }
+        },
+        {
+          "codigo": "PE",
+          "nombre": {
+            "es": "Perú",
+            "en": "Peru"
+          }
+        },
+        {
+          "codigo": "BR",
+          "nombre": {
+            "es": "Brasil",
+            "en": "Brazil"
+          }
+        }
+      ],
+      "es": {
+        "titulo": "Severo y Casandra, construidos, con el motor probado",
+        "entra": [
+          "Los comandos, sus cuatro skills y el motor, con las doce señales: cada exposición contra su límite, el marco y la cobertura de la matriz, de Severo; cada indicador clave contra su umbral y cada evento de pérdida contra su registro, de Casandra",
+          "ISO 31000 (F-01) y la regulación de Colombia (F-10), el Perú (F-11) y Brasil (F-12)",
+          "Material de banca, seguros y una cooperativa en Colombia, el Perú y Brasil, con dos entidades de control"
+        ],
+        "prueba": "El motor contra la clave de todo el material, sin una alarma en los controles"
+      },
+      "en": {
+        "titulo": "Severo and Casandra, built, with the engine tested",
+        "entra": [
+          "The commands, their four skills and the engine, with the twelve signals: Severo's each exposure against its limit, the framework and the register's coverage; Casandra's each key indicator against its threshold and each loss event against its record",
+          "ISO 31000 (F-01) and the regulation of Colombia (F-10), Peru (F-11) and Brazil (F-12)",
+          "Banking, insurance and cooperative material in Colombia, Peru and Brazil, with two control entities"
+        ],
+        "prueba": "The engine against the key of all the material, with no alarm on the controls"
+      }
     },
     {
-     "codigo": "PE",
-     "nombre": {
-      "es": "Perú",
-      "en": "Peru"
-     }
+      "incremento": 2,
+      "version": "0.2.0",
+      "estado": "liberada",
+      "industrias": [],
+      "paises": [
+        {
+          "codigo": "CO",
+          "nombre": {
+            "es": "Colombia",
+            "en": "Colombia"
+          }
+        },
+        {
+          "codigo": "PE",
+          "nombre": {
+            "es": "Perú",
+            "en": "Peru"
+          }
+        },
+        {
+          "codigo": "BR",
+          "nombre": {
+            "es": "Brasil",
+            "en": "Brazil"
+          }
+        }
+      ],
+      "es": {
+        "titulo": "La ronda con los dos agentes",
+        "entra": [
+          "Las rondas con Severo y Casandra sobre todo el material, con una clave que no ven"
+        ],
+        "prueba": "Cada agente contra la clave, con el piso de Wilson de la decisión 0020"
+      },
+      "en": {
+        "titulo": "The round with the two agents",
+        "entra": [
+          "The rounds with Severo and Casandra on all the material, with a key they never see"
+        ],
+        "prueba": "Each agent against the key, with the Wilson floor of decision 0020"
+      }
     },
     {
-     "codigo": "BR",
-     "nombre": {
-      "es": "Brasil",
-      "en": "Brazil"
-     }
+      "incremento": 3,
+      "version": "1.0.0",
+      "estado": "liberada",
+      "industrias": [],
+      "paises": [
+        {
+          "codigo": "CO",
+          "nombre": {
+            "es": "Colombia",
+            "en": "Colombia"
+          }
+        },
+        {
+          "codigo": "PE",
+          "nombre": {
+            "es": "Perú",
+            "en": "Peru"
+          }
+        },
+        {
+          "codigo": "BR",
+          "nombre": {
+            "es": "Brasil",
+            "en": "Brazil"
+          }
+        }
+      ],
+      "es": {
+        "titulo": "Estable, y el lanzamiento",
+        "entra": [
+          "La ronda 2 con los dos agentes sobre material ampliado: cada defecto sembrado más de una vez",
+          "La extracción, calificada registro por registro",
+          "El lanzamiento: estable con la ronda 2, abre su 1.0.0 (decisión 0021)"
+        ],
+        "prueba": "La ronda 2 en Colombia, Perú y Brasil: 80 de 80 señales, 91 de 91 datos y ningún control con una señal"
+      },
+      "en": {
+        "titulo": "Stable, and the launch",
+        "entra": [
+          "Round 2 with both agents on expanded material: each seeded defect more than once",
+          "Extraction graded record by record",
+          "The launch: stable with round 2, it opens its 1.0.0 (decision 0021)"
+        ],
+        "prueba": "Round 2 in Colombia, Peru and Brazil: 80 of 80 signals, 91 of 91 data items and no control with a signal"
+      }
+    },
+    {
+      "incremento": 4,
+      "version": "1.1.0",
+      "estado": "liberada",
+      "industrias": [],
+      "paises": [
+        {
+          "codigo": "MX",
+          "nombre": {
+            "es": "México",
+            "en": "Mexico"
+          }
+        }
+      ],
+      "es": {
+        "titulo": "México",
+        "entra": [
+          "Una entidad de la banca en México, con todas las señales sembradas, corrida por Severo y Casandra"
+        ],
+        "prueba": "La ronda 3 en México: 23 de 23 señales y 17 de 17 datos"
+      },
+      "en": {
+        "titulo": "Mexico",
+        "entra": [
+          "An entity in banking in Mexico, with every signal seeded, run by Severo and Casandra"
+        ],
+        "prueba": "Round 3 in Mexico: 23 of 23 signals and 17 of 17 data items"
+      }
+    },
+    {
+      "incremento": 5,
+      "version": "1.2.0",
+      "estado": "liberada",
+      "industrias": [],
+      "paises": [
+        {
+          "codigo": "EC",
+          "nombre": {
+            "es": "Ecuador",
+            "en": "Ecuador"
+          }
+        }
+      ],
+      "es": {
+        "titulo": "Ecuador",
+        "entra": [
+          "Una entidad de la banca en Ecuador, con todas las señales sembradas, corrida por Severo y Casandra"
+        ],
+        "prueba": "La ronda 4 en Ecuador: 23 de 23 señales y 17 de 17 datos"
+      },
+      "en": {
+        "titulo": "Ecuador",
+        "entra": [
+          "An entity in banking in Ecuador, with every signal seeded, run by Severo and Casandra"
+        ],
+        "prueba": "Round 4 in Ecuador: 23 of 23 signals and 17 of 17 data items"
+      }
+    },
+    {
+      "incremento": 6,
+      "version": "1.3.0",
+      "estado": "liberada",
+      "industrias": [],
+      "paises": [
+        {
+          "codigo": "CL",
+          "nombre": {
+            "es": "Chile",
+            "en": "Chile"
+          }
+        },
+        {
+          "codigo": "PA",
+          "nombre": {
+            "es": "Panamá",
+            "en": "Panama"
+          }
+        }
+      ],
+      "es": {
+        "titulo": "Chile y Panamá",
+        "entra": [
+          "Una entidad de los seguros en Chile, con todas las señales sembradas, corrida por Severo y Casandra",
+          "Una entidad de la banca en Panamá, con todas las señales sembradas, corrida por Severo y Casandra"
+        ],
+        "prueba": "La ronda 5 en Chile y Panamá: 46 de 46 señales y 34 de 34 datos"
+      },
+      "en": {
+        "titulo": "Chile and Panama",
+        "entra": [
+          "An insurance entity in Chile, with every signal seeded, run by Severo and Casandra",
+          "A banking entity in Panama, with every signal seeded, run by Severo and Casandra"
+        ],
+        "prueba": "Round 5 in Chile and Panama: 46 of 46 signals and 34 of 34 data items"
+      }
+    },
+    {
+      "incremento": 7,
+      "version": "1.4.0",
+      "estado": "liberada",
+      "industrias": [],
+      "paises": [
+        {
+          "codigo": "CL",
+          "nombre": {
+            "es": "Chile",
+            "en": "Chile"
+          }
+        }
+      ],
+      "es": {
+        "titulo": "La energía",
+        "entra": [
+          "Una entidad de la energía en Chile, con todas las señales sembradas, corrida por Severo y Casandra"
+        ],
+        "prueba": "La ronda 6 en Chile: 23 de 23 señales y 17 de 17 datos"
+      },
+      "en": {
+        "titulo": "Energy",
+        "entra": [
+          "An energy entity in Chile, with every signal seeded, run by Severo and Casandra"
+        ],
+        "prueba": "Round 6 in Chile: 23 of 23 signals and 17 of 17 data items"
+      }
+    },
+    {
+      "incremento": 8,
+      "version": "1.5.0",
+      "estado": "liberada",
+      "industrias": [],
+      "paises": [
+        {
+          "codigo": "CO",
+          "nombre": {
+            "es": "Colombia",
+            "en": "Colombia"
+          }
+        }
+      ],
+      "es": {
+        "titulo": "La exportación de una herramienta GRC",
+        "entra": [
+          "La matriz de riesgos, los límites del marco, la exposición de dos cortes, los planes de acción, el tablero de indicadores clave y la base de eventos de una herramienta GRC, leídos sin preguntar desde los encabezados de una exportación real, con sus filas de título",
+          "Severo levanta el exceso cuyo plan de acción venció sin cerrarse (breach_plan_overdue), vence la revisión de un límite desde la fecha de la última y cuenta la cobertura que la matriz nombra",
+          "Casandra cuenta el plazo de registro en días hábiles con los feriados del país, y la repetición en días, en el mismo proceso, por la misma causa y la misma categoría de Basilea, como lo pide la política",
+          "Un solo tablero de indicadores sirve de umbrales, valores y acciones; «sin acción requerida» no cuenta como acción, y un umbral de alerta igual al límite no es una franja de alerta"
+        ],
+        "prueba": "Severo y Casandra sobre la exportación de una entidad financiera en Colombia: la posición en divisas excedida sin plan, el plan de las vulnerabilidades vencido, el límite sin revisar, el riesgo de los modelos de IA sin límite ni indicador, el indicador sin acción, los dos eventos registrados tarde y el fraude repetido por la misma causa; lo mismo que el analista escribió antes de correr; la prueba de José con exportaciones reales sintetizadas (2026-12-03)"
+      },
+      "en": {
+        "titulo": "A GRC tool's export",
+        "entra": [
+          "The risk register, the framework's limits, the exposure at two cut-offs, the action plans, the key risk indicator dashboard and the loss event base of a GRC tool, read without asking from the headers of a real export, with its title rows",
+          "Severo raises the breach whose action plan is past its date without closing (breach_plan_overdue), dates a limit's review from its last one and counts the coverage the register names",
+          "Casandra counts the registration deadline in business days with the country's holidays, and repetition in days, in the same process, for the same cause and the same Basel category, as the policy requires",
+          "A single indicator dashboard serves as thresholds, values and actions; «no action required» is not an action, and an alert threshold equal to the limit is not an alert band"
+        ],
+        "prueba": "Severo and Casandra on a financial entity's export in Colombia: the foreign currency position breached with no plan, the vulnerabilities plan overdue, the limit not reviewed, the AI models risk with no limit or indicator, the indicator with no action, the two events registered late and the fraud repeated for the same cause; the same the analyst wrote before running; José's test with synthesised real exports (2026-12-03)"
+      }
+    },
+    {
+      "incremento": 9,
+      "version": "1.6.0",
+      "estado": "liberada",
+      "industrias": [],
+      "paises": [
+        {
+          "codigo": "CO",
+          "nombre": {
+            "es": "Colombia",
+            "en": "Colombia"
+          }
+        }
+      ],
+      "es": {
+        "titulo": "Más industrias: petróleo y gas, y minería",
+        "entra": [
+          "Material de prueba de petróleo y gas en Colombia y minería en Colombia, con sus documentos, sus cifras y sus situaciones",
+          "La política de riesgos con el vocabulario de una petrolera y de una minera"
+        ],
+        "prueba": "Severo y Casandra en las 2 entidades: 24 de 24 señales en cada una, ninguna de más"
+      },
+      "en": {
+        "titulo": "More industries: oil and gas and mining",
+        "entra": [
+          "Test material for oil and gas in Colombia and mining in Colombia, with their documents, figures and situations",
+          "The risk policy in an oil company's and a mining company's vocabulary"
+        ],
+        "prueba": "Severo and Casandra on the 2 entities: 24 of 24 signals in each, none extra"
+      }
+    },
+    {
+      "incremento": 10,
+      "version": "1.7.0",
+      "estado": "liberada",
+      "industrias": [],
+      "paises": [
+        {
+          "codigo": "AR",
+          "nombre": {
+            "es": "Argentina",
+            "en": "Argentina"
+          }
+        }
+      ],
+      "es": {
+        "titulo": "Los trimestres y la moneda de una exportación GRC",
+        "entra": [
+          "Los indicadores y la exposición por trimestre («2026-Q3» es septiembre); un indicador no falta en un periodo que no ha cerrado",
+          "La moneda en el encabezado («Monto pérdida (ARS)») y el tipo de evento de Basilea",
+          "Los límites y los indicadores en un solo catálogo, y la exposición con sus planes: una fila sin plan no es un plan"
+        ],
+        "prueba": "Severo y Casandra sobre las exportaciones sintetizadas de un banco de Argentina (RSA Archer): 8 de 8 señales, ninguna de más, lo mismo que la clave de la entidad; la prueba de José, fase 3"
+      },
+      "en": {
+        "titulo": "A GRC export's quarters and currency",
+        "entra": [
+          "Indicators and exposure by quarter («2026-Q3» is September); an indicator is not missing for a period that has not closed",
+          "The currency in a header («Monto pérdida (ARS)») and the Basel event type",
+          "Limits and indicators in one catalog, and the exposure with its plans: a row with no plan is not a plan"
+        ],
+        "prueba": "Severo and Casandra on an Argentine bank's synthesised exports (RSA Archer): 8 of 8 signals, none extra, the same as the entity's key; José's test, phase 3"
+      }
+    },
+    {
+      "incremento": 11,
+      "version": "1.8.0",
+      "estado": "liberada",
+      "industrias": [],
+      "paises": [
+        {
+          "codigo": "GT",
+          "nombre": {
+            "es": "Guatemala",
+            "en": "Guatemala"
+          }
+        },
+        {
+          "codigo": "CR",
+          "nombre": {
+            "es": "Costa Rica",
+            "en": "Costa Rica"
+          }
+        },
+        {
+          "codigo": "PY",
+          "nombre": {
+            "es": "Paraguay",
+            "en": "Paraguay"
+          }
+        },
+        {
+          "codigo": "HN",
+          "nombre": {
+            "es": "Honduras",
+            "en": "Honduras"
+          }
+        }
+      ],
+      "es": {
+        "titulo": "Guatemala, Costa Rica, Paraguay y Honduras: el plan atado a su exceso",
+        "entra": [
+          "Cada plan atado al exceso que atiende por su fecha de corte; las columnas del requerimiento: riesgo_id, limite_id, kri_id, fecha_corte y monto_perdida_bruta"
+        ],
+        "prueba": "Los paquetes de la fase 3 de los cuatro países, regenerados: 7 de 7 señales en cada uno contra la clave del analista, ninguna de más, con punto y con coma decimal"
+      },
+      "en": {
+        "titulo": "Guatemala, Costa Rica, Paraguay and Honduras: the plan tied to its breach",
+        "entra": [
+          "Each plan tied to the breach it addresses by its cut-off date; the requirement's columns: riesgo_id, limite_id, kri_id, fecha_corte and monto_perdida_bruta"
+        ],
+        "prueba": "The four countries' regenerated phase-3 packages: 7 of 7 signals in each against the analyst's key, none extra, with point and comma decimals"
+      }
+    },
+    {
+      "incremento": 12,
+      "version": "1.8.1",
+      "estado": "liberada",
+      "industrias": [],
+      "paises": [
+        {
+          "codigo": "AR",
+          "nombre": {
+            "es": "Argentina",
+            "en": "Argentina"
+          }
+        },
+        {
+          "codigo": "GT",
+          "nombre": {
+            "es": "Guatemala",
+            "en": "Guatemala"
+          }
+        },
+        {
+          "codigo": "CR",
+          "nombre": {
+            "es": "Costa Rica",
+            "en": "Costa Rica"
+          }
+        },
+        {
+          "codigo": "PY",
+          "nombre": {
+            "es": "Paraguay",
+            "en": "Paraguay"
+          }
+        },
+        {
+          "codigo": "HN",
+          "nombre": {
+            "es": "Honduras",
+            "en": "Honduras"
+          }
+        }
+      ],
+      "es": {
+        "titulo": "Los paquetes de la fase 3 de cinco países, publicados",
+        "entra": [
+          "Los paquetes de Argentina, Guatemala, Costa Rica, Paraguay y Honduras como material de prueba, con la configuración y las fichas de cada agente y la clave del analista"
+        ],
+        "prueba": "7 de 7 señales en cada uno de los cinco países contra la clave del analista escrita antes de correr, ninguna de más"
+      },
+      "en": {
+        "titulo": "Five countries' phase-3 packages, published",
+        "entra": [
+          "The packages of Argentina, Guatemala, Costa Rica, Paraguay and Honduras as test material, with each agent's configuration and records and the analyst's key"
+        ],
+        "prueba": "7 of 7 signals in each of the five countries against the analyst's key written before running, none extra"
+      }
+    },
+    {
+      "incremento": 13,
+      "version": "1.9.0",
+      "estado": "en curso",
+      "industrias": [],
+      "paises": [],
+      "es": {
+        "titulo": "El inventario de modelos, incluidos los de IA",
+        "entra": [
+          "Severo revisa el inventario de modelos —de crédito, de fraude, de IA generativa—: cada modelo en producción con su dueño, su validación dentro del plazo que la política da a su riesgo y una validación independiente de quien lo desarrolló",
+          "El comando model-check, con su skill model-inventory"
+        ],
+        "prueba": "El motor contra la clave de las entidades: 289 señales levantadas, ninguna sin levantar; falta la ronda con el agente"
+      },
+      "en": {
+        "titulo": "The model inventory, AI included",
+        "entra": [
+          "Severo reviews the model inventory —credit, fraud, generative AI—: every production model with its owner, its validation within the deadline the policy sets for its risk, and validation independent of its developer",
+          "The model-check command, with its model-inventory skill"
+        ],
+        "prueba": "The engine against the key for the entities: 289 signals raised, none missed; the round with the agent is pending"
+      }
+    },
+    {
+      "incremento": 14,
+      "version": null,
+      "estado": "siguiente",
+      "industrias": [],
+      "paises": [
+        {
+          "codigo": "CO",
+          "nombre": {
+            "es": "Colombia",
+            "en": "Colombia"
+          }
+        },
+        {
+          "codigo": "PE",
+          "nombre": {
+            "es": "Perú",
+            "en": "Peru"
+          }
+        },
+        {
+          "codigo": "BR",
+          "nombre": {
+            "es": "Brasil",
+            "en": "Brazil"
+          }
+        }
+      ],
+      "es": {
+        "titulo": "COSO y las exportaciones de los sistemas de riesgo",
+        "entra": [
+          "COSO ERM 2017 y el Capítulo XXXI de la Superintendencia Financiera, verificados en su texto",
+          "Las exportaciones de otras herramientas de gestión de riesgos, como Archer o SAP GRC, con los encabezados de una exportación real"
+        ],
+        "prueba": "Cada exportación procesada contra su clave"
+      },
+      "en": {
+        "titulo": "COSO and the risk systems' exports",
+        "entra": [
+          "COSO ERM 2017 and the Financial Superintendency's Chapter XXXI, verified in their text",
+          "The exports of other risk management tools, such as Archer or SAP GRC, with the headers of a real export"
+        ],
+        "prueba": "Each export processed against its key"
+      }
     }
-   ],
-   "es": {
-    "titulo": "Severo y Casandra, construidos, con el motor probado",
-    "entra": [
-     "Los comandos, sus cuatro skills y el motor, con las doce señales: cada exposición contra su límite, el marco y la cobertura de la matriz, de Severo; cada indicador clave contra su umbral y cada evento de pérdida contra su registro, de Casandra",
-     "ISO 31000 (F-01) y la regulación de Colombia (F-10), el Perú (F-11) y Brasil (F-12)",
-     "Material de banca, seguros y una cooperativa en Colombia, el Perú y Brasil, con dos entidades de control"
-    ],
-    "prueba": "El motor contra la clave de todo el material, sin una alarma en los controles"
-   },
-   "en": {
-    "titulo": "Severo and Casandra, built, with the engine tested",
-    "entra": [
-     "The commands, their four skills and the engine, with the twelve signals: Severo's each exposure against its limit, the framework and the register's coverage; Casandra's each key indicator against its threshold and each loss event against its record",
-     "ISO 31000 (F-01) and the regulation of Colombia (F-10), Peru (F-11) and Brazil (F-12)",
-     "Banking, insurance and cooperative material in Colombia, Peru and Brazil, with two control entities"
-    ],
-    "prueba": "The engine against the key of all the material, with no alarm on the controls"
-   }
-  },
-  {
-   "incremento": 2,
-   "version": "0.2.0",
-   "estado": "liberada",
-   "industrias": [],
-   "paises": [
-    {
-     "codigo": "CO",
-     "nombre": {
-      "es": "Colombia",
-      "en": "Colombia"
-     }
-    },
-    {
-     "codigo": "PE",
-     "nombre": {
-      "es": "Perú",
-      "en": "Peru"
-     }
-    },
-    {
-     "codigo": "BR",
-     "nombre": {
-      "es": "Brasil",
-      "en": "Brazil"
-     }
-    }
-   ],
-   "es": {
-    "titulo": "La ronda con los dos agentes",
-    "entra": [
-     "Las rondas con Severo y Casandra sobre todo el material, con una clave que no ven"
-    ],
-    "prueba": "Cada agente contra la clave, con el piso de Wilson de la decisión 0020"
-   },
-   "en": {
-    "titulo": "The round with the two agents",
-    "entra": [
-     "The rounds with Severo and Casandra on all the material, with a key they never see"
-    ],
-    "prueba": "Each agent against the key, with the Wilson floor of decision 0020"
-   }
-  },
-  {
-   "incremento": 3,
-   "version": "1.0.0",
-   "estado": "liberada",
-   "industrias": [],
-   "paises": [
-    {
-     "codigo": "CO",
-     "nombre": {
-      "es": "Colombia",
-      "en": "Colombia"
-     }
-    },
-    {
-     "codigo": "PE",
-     "nombre": {
-      "es": "Perú",
-      "en": "Peru"
-     }
-    },
-    {
-     "codigo": "BR",
-     "nombre": {
-      "es": "Brasil",
-      "en": "Brazil"
-     }
-    }
-   ],
-   "es": {
-    "titulo": "Estable, y el lanzamiento",
-    "entra": [
-     "La ronda 2 con los dos agentes sobre material ampliado: cada defecto sembrado más de una vez",
-     "La extracción, calificada registro por registro",
-     "El lanzamiento: estable con la ronda 2, abre su 1.0.0 (decisión 0021)"
-    ],
-    "prueba": "La ronda 2 en Colombia, Perú y Brasil: 80 de 80 señales, 91 de 91 datos y ningún control con una señal"
-   },
-   "en": {
-    "titulo": "Stable, and the launch",
-    "entra": [
-     "Round 2 with both agents on expanded material: each seeded defect more than once",
-     "Extraction graded record by record",
-     "The launch: stable with round 2, it opens its 1.0.0 (decision 0021)"
-    ],
-    "prueba": "Round 2 in Colombia, Peru and Brazil: 80 of 80 signals, 91 of 91 data items and no control with a signal"
-   }
-  },
-  {
-   "incremento": 4,
-   "version": "1.1.0",
-   "estado": "liberada",
-   "industrias": [],
-   "paises": [
-    {
-     "codigo": "MX",
-     "nombre": {
-      "es": "México",
-      "en": "Mexico"
-     }
-    }
-   ],
-   "es": {
-    "titulo": "México",
-    "entra": [
-     "Una entidad de la banca en México, con todas las señales sembradas, corrida por Severo y Casandra"
-    ],
-    "prueba": "La ronda 3 en México: 23 de 23 señales y 17 de 17 datos"
-   },
-   "en": {
-    "titulo": "Mexico",
-    "entra": [
-     "An entity in banking in Mexico, with every signal seeded, run by Severo and Casandra"
-    ],
-    "prueba": "Round 3 in Mexico: 23 of 23 signals and 17 of 17 data items"
-   }
-  },
-  {
-   "incremento": 5,
-   "version": "1.2.0",
-   "estado": "liberada",
-   "industrias": [],
-   "paises": [
-    {
-     "codigo": "EC",
-     "nombre": {
-      "es": "Ecuador",
-      "en": "Ecuador"
-     }
-    }
-   ],
-   "es": {
-    "titulo": "Ecuador",
-    "entra": [
-     "Una entidad de la banca en Ecuador, con todas las señales sembradas, corrida por Severo y Casandra"
-    ],
-    "prueba": "La ronda 4 en Ecuador: 23 de 23 señales y 17 de 17 datos"
-   },
-   "en": {
-    "titulo": "Ecuador",
-    "entra": [
-     "An entity in banking in Ecuador, with every signal seeded, run by Severo and Casandra"
-    ],
-    "prueba": "Round 4 in Ecuador: 23 of 23 signals and 17 of 17 data items"
-   }
-  },
-  {
-   "incremento": 6,
-   "version": "1.3.0",
-   "estado": "liberada",
-   "industrias": [],
-   "paises": [
-    {
-     "codigo": "CL",
-     "nombre": {
-      "es": "Chile",
-      "en": "Chile"
-     }
-    },
-    {
-     "codigo": "PA",
-     "nombre": {
-      "es": "Panamá",
-      "en": "Panama"
-     }
-    }
-   ],
-   "es": {
-    "titulo": "Chile y Panamá",
-    "entra": [
-     "Una entidad de los seguros en Chile, con todas las señales sembradas, corrida por Severo y Casandra",
-     "Una entidad de la banca en Panamá, con todas las señales sembradas, corrida por Severo y Casandra"
-    ],
-    "prueba": "La ronda 5 en Chile y Panamá: 46 de 46 señales y 34 de 34 datos"
-   },
-   "en": {
-    "titulo": "Chile and Panama",
-    "entra": [
-     "An insurance entity in Chile, with every signal seeded, run by Severo and Casandra",
-     "A banking entity in Panama, with every signal seeded, run by Severo and Casandra"
-    ],
-    "prueba": "Round 5 in Chile and Panama: 46 of 46 signals and 34 of 34 data items"
-   }
-  },
-  {
-   "incremento": 7,
-   "version": "1.4.0",
-   "estado": "liberada",
-   "industrias": [],
-   "paises": [
-    {
-     "codigo": "CL",
-     "nombre": {
-      "es": "Chile",
-      "en": "Chile"
-     }
-    }
-   ],
-   "es": {
-    "titulo": "La energía",
-    "entra": [
-     "Una entidad de la energía en Chile, con todas las señales sembradas, corrida por Severo y Casandra"
-    ],
-    "prueba": "La ronda 6 en Chile: 23 de 23 señales y 17 de 17 datos"
-   },
-   "en": {
-    "titulo": "Energy",
-    "entra": [
-     "An energy entity in Chile, with every signal seeded, run by Severo and Casandra"
-    ],
-    "prueba": "Round 6 in Chile: 23 of 23 signals and 17 of 17 data items"
-   }
-  },
-  {
-   "incremento": 8,
-   "version": "1.5.0",
-   "estado": "liberada",
-   "industrias": [],
-   "paises": [
-    {
-     "codigo": "CO",
-     "nombre": {
-      "es": "Colombia",
-      "en": "Colombia"
-     }
-    }
-   ],
-   "es": {
-    "titulo": "La exportación de una herramienta GRC",
-    "entra": [
-     "La matriz de riesgos, los límites del marco, la exposición de dos cortes, los planes de acción, el tablero de indicadores clave y la base de eventos de una herramienta GRC, leídos sin preguntar desde los encabezados de una exportación real, con sus filas de título",
-     "Severo levanta el exceso cuyo plan de acción venció sin cerrarse (breach_plan_overdue), vence la revisión de un límite desde la fecha de la última y cuenta la cobertura que la matriz nombra",
-     "Casandra cuenta el plazo de registro en días hábiles con los feriados del país, y la repetición en días, en el mismo proceso, por la misma causa y la misma categoría de Basilea, como lo pide la política",
-     "Un solo tablero de indicadores sirve de umbrales, valores y acciones; «sin acción requerida» no cuenta como acción, y un umbral de alerta igual al límite no es una franja de alerta"
-    ],
-    "prueba": "Severo y Casandra sobre la exportación de una entidad financiera en Colombia: la posición en divisas excedida sin plan, el plan de las vulnerabilidades vencido, el límite sin revisar, el riesgo de los modelos de IA sin límite ni indicador, el indicador sin acción, los dos eventos registrados tarde y el fraude repetido por la misma causa; lo mismo que el analista escribió antes de correr; la prueba de José con exportaciones reales sintetizadas (2026-12-03)"
-   },
-   "en": {
-    "titulo": "A GRC tool's export",
-    "entra": [
-     "The risk register, the framework's limits, the exposure at two cut-offs, the action plans, the key risk indicator dashboard and the loss event base of a GRC tool, read without asking from the headers of a real export, with its title rows",
-     "Severo raises the breach whose action plan is past its date without closing (breach_plan_overdue), dates a limit's review from its last one and counts the coverage the register names",
-     "Casandra counts the registration deadline in business days with the country's holidays, and repetition in days, in the same process, for the same cause and the same Basel category, as the policy requires",
-     "A single indicator dashboard serves as thresholds, values and actions; «no action required» is not an action, and an alert threshold equal to the limit is not an alert band"
-    ],
-    "prueba": "Severo and Casandra on a financial entity's export in Colombia: the foreign currency position breached with no plan, the vulnerabilities plan overdue, the limit not reviewed, the AI models risk with no limit or indicator, the indicator with no action, the two events registered late and the fraud repeated for the same cause; the same the analyst wrote before running; José's test with synthesised real exports (2026-12-03)"
-   }
-  },
-  {
-   "incremento": 9,
-   "version": "1.6.0",
-   "estado": "liberada",
-   "industrias": [],
-   "paises": [
-    {
-     "codigo": "CO",
-     "nombre": {
-      "es": "Colombia",
-      "en": "Colombia"
-     }
-    }
-   ],
-   "es": {
-    "titulo": "Más industrias: petróleo y gas, y minería",
-    "entra": [
-     "Material de prueba de petróleo y gas en Colombia y minería en Colombia, con sus documentos, sus cifras y sus situaciones",
-     "La política de riesgos con el vocabulario de una petrolera y de una minera"
-    ],
-    "prueba": "Severo y Casandra en las 2 entidades: 24 de 24 señales en cada una, ninguna de más"
-   },
-   "en": {
-    "titulo": "More industries: oil and gas and mining",
-    "entra": [
-     "Test material for oil and gas in Colombia and mining in Colombia, with their documents, figures and situations",
-     "The risk policy in an oil company's and a mining company's vocabulary"
-    ],
-    "prueba": "Severo and Casandra on the 2 entities: 24 of 24 signals in each, none extra"
-   }
-  },
-  {
-   "incremento": 10,
-   "version": "1.7.0",
-   "estado": "liberada",
-   "industrias": [],
-   "paises": [
-    {
-     "codigo": "AR",
-     "nombre": {
-      "es": "Argentina",
-      "en": "Argentina"
-     }
-    }
-   ],
-   "es": {
-    "titulo": "Los trimestres y la moneda de una exportación GRC",
-    "entra": [
-     "Los indicadores y la exposición por trimestre («2026-Q3» es septiembre); un indicador no falta en un periodo que no ha cerrado",
-     "La moneda en el encabezado («Monto pérdida (ARS)») y el tipo de evento de Basilea",
-     "Los límites y los indicadores en un solo catálogo, y la exposición con sus planes: una fila sin plan no es un plan"
-    ],
-    "prueba": "Severo y Casandra sobre las exportaciones sintetizadas de un banco de Argentina (RSA Archer): 8 de 8 señales, ninguna de más, lo mismo que la clave de la entidad; la prueba de José, fase 3"
-   },
-   "en": {
-    "titulo": "A GRC export's quarters and currency",
-    "entra": [
-     "Indicators and exposure by quarter («2026-Q3» is September); an indicator is not missing for a period that has not closed",
-     "The currency in a header («Monto pérdida (ARS)») and the Basel event type",
-     "Limits and indicators in one catalog, and the exposure with its plans: a row with no plan is not a plan"
-    ],
-    "prueba": "Severo and Casandra on an Argentine bank's synthesised exports (RSA Archer): 8 of 8 signals, none extra, the same as the entity's key; José's test, phase 3"
-   }
-  },
-  {
-   "incremento": 11,
-   "version": "1.8.0",
-   "estado": "liberada",
-   "industrias": [],
-   "paises": [
-    {
-     "codigo": "GT",
-     "nombre": {
-      "es": "Guatemala",
-      "en": "Guatemala"
-     }
-    },
-    {
-     "codigo": "CR",
-     "nombre": {
-      "es": "Costa Rica",
-      "en": "Costa Rica"
-     }
-    },
-    {
-     "codigo": "PY",
-     "nombre": {
-      "es": "Paraguay",
-      "en": "Paraguay"
-     }
-    },
-    {
-     "codigo": "HN",
-     "nombre": {
-      "es": "Honduras",
-      "en": "Honduras"
-     }
-    }
-   ],
-   "es": {
-    "titulo": "Guatemala, Costa Rica, Paraguay y Honduras: el plan atado a su exceso",
-    "entra": [
-     "Cada plan atado al exceso que atiende por su fecha de corte; las columnas del requerimiento: riesgo_id, limite_id, kri_id, fecha_corte y monto_perdida_bruta"
-    ],
-    "prueba": "Los paquetes de la fase 3 de los cuatro países, regenerados: 7 de 7 señales en cada uno contra la clave del analista, ninguna de más, con punto y con coma decimal"
-   },
-   "en": {
-    "titulo": "Guatemala, Costa Rica, Paraguay and Honduras: the plan tied to its breach",
-    "entra": [
-     "Each plan tied to the breach it addresses by its cut-off date; the requirement's columns: riesgo_id, limite_id, kri_id, fecha_corte and monto_perdida_bruta"
-    ],
-    "prueba": "The four countries' regenerated phase-3 packages: 7 of 7 signals in each against the analyst's key, none extra, with point and comma decimals"
-   }
-  },
-  {
-   "incremento": 12,
-   "version": "1.8.1",
-   "estado": "liberada",
-   "industrias": [],
-   "paises": [
-    {
-     "codigo": "AR",
-     "nombre": {
-      "es": "Argentina",
-      "en": "Argentina"
-     }
-    },
-    {
-     "codigo": "GT",
-     "nombre": {
-      "es": "Guatemala",
-      "en": "Guatemala"
-     }
-    },
-    {
-     "codigo": "CR",
-     "nombre": {
-      "es": "Costa Rica",
-      "en": "Costa Rica"
-     }
-    },
-    {
-     "codigo": "PY",
-     "nombre": {
-      "es": "Paraguay",
-      "en": "Paraguay"
-     }
-    },
-    {
-     "codigo": "HN",
-     "nombre": {
-      "es": "Honduras",
-      "en": "Honduras"
-     }
-    }
-   ],
-   "es": {
-    "titulo": "Los paquetes de la fase 3 de cinco países, publicados",
-    "entra": [
-     "Los paquetes de Argentina, Guatemala, Costa Rica, Paraguay y Honduras como material de prueba, con la configuración y las fichas de cada agente y la clave del analista"
-    ],
-    "prueba": "7 de 7 señales en cada uno de los cinco países contra la clave del analista escrita antes de correr, ninguna de más"
-   },
-   "en": {
-    "titulo": "Five countries' phase-3 packages, published",
-    "entra": [
-     "The packages of Argentina, Guatemala, Costa Rica, Paraguay and Honduras as test material, with each agent's configuration and records and the analyst's key"
-    ],
-    "prueba": "7 of 7 signals in each of the five countries against the analyst's key written before running, none extra"
-   }
-  },
-  {
-   "incremento": 13,
-   "version": null,
-   "estado": "siguiente",
-   "industrias": [],
-   "paises": [
-    {
-     "codigo": "CO",
-     "nombre": {
-      "es": "Colombia",
-      "en": "Colombia"
-     }
-    },
-    {
-     "codigo": "PE",
-     "nombre": {
-      "es": "Perú",
-      "en": "Peru"
-     }
-    },
-    {
-     "codigo": "BR",
-     "nombre": {
-      "es": "Brasil",
-      "en": "Brazil"
-     }
-    }
-   ],
-   "es": {
-    "titulo": "COSO y las exportaciones de los sistemas de riesgo",
-    "entra": [
-     "COSO ERM 2017 y el Capítulo XXXI de la Superintendencia Financiera, verificados en su texto",
-     "Las exportaciones de otras herramientas de gestión de riesgos, como Archer o SAP GRC, con los encabezados de una exportación real"
-    ],
-    "prueba": "Cada exportación procesada contra su clave"
-   },
-   "en": {
-    "titulo": "COSO and the risk systems' exports",
-    "entra": [
-     "COSO ERM 2017 and the Financial Superintendency's Chapter XXXI, verified in their text",
-     "The exports of other risk management tools, such as Archer or SAP GRC, with the headers of a real export"
-    ],
-    "prueba": "Each export processed against its key"
-   }
-  }
- ]
+  ]
 }

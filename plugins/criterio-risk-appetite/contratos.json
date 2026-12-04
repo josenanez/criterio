@@ -284,6 +284,43 @@
         "sembrado": "un rastro con el nombre, la identificación y una cifra de una entidad en el argumento, la nota y una llave de señal",
         "esperado": "compartir.py --selftest: el resumen cuenta comandos y señales y no lleva ninguno de esos valores"
       }
+    },
+    "model-check": {
+      "funcion": "Cada modelo en producción contra su dueño, su plazo de validación y la independencia de quien lo validó.",
+      "entrada": {
+        "argumento": "[AAAA-MM] o vacío",
+        "lee": [
+          "config",
+          "50-modelos/"
+        ]
+      },
+      "salida": {
+        "muestra": "El inventario de modelos con su riesgo, su dueño, su última validación y su vencimiento",
+        "escribe": [
+          "<estado>/apetito/<AAAA-MM>/resultados.json",
+          "<estado>/apetito/<AAAA-MM>/reporte-model-check.md",
+          "<estado>/corridas/salida-model-check.md"
+        ]
+      },
+      "reglas": {
+        "skills": [
+          "model-inventory"
+        ],
+        "script": [
+          "corrida",
+          "reporte",
+          "terminos"
+        ],
+        "calcula": true
+      },
+      "corrida": {
+        "caso": true,
+        "tambien": []
+      },
+      "prueba": {
+        "sembrado": "tests/criterio-cro: el inventario de modelos de cada entidad con su clave",
+        "esperado": "las señales de la clave del comando, ninguna de más; en los controles, ninguna"
+      }
     }
   },
   "skills": {
@@ -320,6 +357,15 @@
         "appetite_statement_outdated",
         "limit_breached_without_plan",
         "breach_plan_overdue"
+      ]
+    },
+    "model-inventory": {
+      "decide": "Qué modelo en producción no tiene validación vigente, dueño o validación independiente.",
+      "escribe": [],
+      "alimenta": [
+        "model_validation_overdue",
+        "model_without_owner",
+        "model_validation_not_independent"
       ]
     }
   }

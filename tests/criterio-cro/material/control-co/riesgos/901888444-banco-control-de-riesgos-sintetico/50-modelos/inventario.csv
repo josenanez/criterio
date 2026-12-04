@@ -1,0 +1,5 @@
+modelo;tipo;uso;dueno;desarrollador;riesgo;en_produccion;ultima_validacion;validador
+Scoring de originación;crédito;Aprobación de solicitudes;Riesgo de crédito;Analítica;alto;sí;2026-03-10;Validación independiente
+Detección de fraude transaccional;fraude;Alertas en línea;Prevención del fraude;Analítica;alto;sí;2026-05-20;Validación independiente
+Asistente de servicio al cliente;IA generativa;Respuestas en canales digitales;Canales digitales;Proveedor externo;medio;sí;2025-08-15;Riesgo de modelo
+Piloto de cobranza conversacional;IA generativa;Prueba con 200 clientes;Cobranza;Analítica;bajo;no;;

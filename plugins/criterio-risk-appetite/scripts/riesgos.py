@@ -258,6 +258,7 @@ SEVERIDAD = {
     "appetite_statement_outdated": 2, "exposure_report_late": 2, "limit_without_owner": 2, "loss_event_repeated": 2,
     "loss_event_registered_late": 2, "loss_event_risk_unmapped": 2, "kri_not_reported": 2,
     "limit_review_overdue": 3, "loss_event_incomplete": 3,
+    "model_validation_overdue": 1, "model_validation_not_independent": 2, "model_without_owner": 2,
 }
 N.SEVERIDAD.update(SEVERIDAD)
 PARAMETROS = {
@@ -360,6 +361,56 @@ def _num(v: float | None) -> str:
 
 
 # ================================================================ Severo · el apetito
+
+def _meses(d: dt.date, m: int) -> dt.date:
+    k = d.month - 1 + m
+    a_, k = d.year + k // 12, k % 12 + 1
+    import calendar
+    return dt.date(a_, k, min(d.day, calendar.monthrange(a_, k)[1]))
+
+
+def modelos(cfg: dict, hoy: dt.date) -> dict:
+    """El inventario de modelos, incluidos los de IA, en `50-modelos/inventario.*`: modelo, tipo, uso,
+    dueno, desarrollador, riesgo, en_produccion, ultima_validacion y validador. Cada cuántos meses se
+    valida un modelo según su riesgo lo fija la organización en `models.validation_months`; el código
+    compara la última validación con ese plazo, pide un dueño y que quien valida no sea quien desarrolló."""
+    docs = cfg["_docs"]
+    out = {"modelos": [], "alertas": [], "no_procesado": []}
+    f = N.buscar(docs / "50-modelos", "inventario")
+    if not f:
+        return out
+    t = N.Tabla(f[0], ["modelo", "riesgo"], ["tipo", "uso", "dueno", "desarrollador", "en_produccion", "ultima_validacion", "validador"], (cfg.get("columns") or {}).get("models"))
+    if t.faltan:
+        out["no_procesado"].append({"archivo": rel(t.ruta, docs), "motivo": f"faltan las columnas {', '.join(t.faltan)}"})
+        return out
+    plazos = {norm(k): numero(v) for k, v in ((cfg.get("models") or {}).get("validation_months") or {}).items() if numero(v)}
+    if not plazos:
+        out["no_procesado"].append({"archivo": "50-modelos/", "motivo": "la configuración no trae cada cuántos meses se valida un modelo por su riesgo (models.validation_months): las validaciones no se comparan"})
+    for x in t.filas:
+        cita = t.cita(x, docs)
+        nombre = x["modelo"]
+        clave = norm(nombre)
+        prod = norm(x.get("en_produccion") or "si") in ("si", "s", "yes", "true", "x", "1", "produccion")
+        uv = fecha(x.get("ultima_validacion"))
+        m = plazos.get(norm(x["riesgo"]))
+        tope = _meses(uv, int(m)) if uv and m else None
+        out["modelos"].append({"modelo": nombre, "tipo": x.get("tipo"), "riesgo": x.get("riesgo"), "dueno": x.get("dueno"), "en_produccion": prod,
+                               "ultima_validacion": iso(uv), "vence": iso(tope), "validador": x.get("validador")})
+        if not prod:
+            continue
+        if m and not uv:
+            out["alertas"].append(alerta("model_validation_overdue", f"{nombre} ({x.get('tipo') or 'modelo'}, riesgo {x['riesgo']}): está en producción y nunca se ha validado",
+                                         cita, responsable=x.get("dueno") or None, clave=f"modelo:{clave}:validacion"))
+        elif tope and tope < hoy:
+            out["alertas"].append(alerta("model_validation_overdue", f"{nombre} ({x.get('tipo') or 'modelo'}, riesgo {x['riesgo']}): la última validación es del {iso(uv)} y la política la pide cada {int(m)} meses",
+                                         cita, responsable=x.get("dueno") or None, dias=(hoy - tope).days, clave=f"modelo:{clave}:validacion"))
+        if not (x.get("dueno") or "").strip():
+            out["alertas"].append(alerta("model_without_owner", f"{nombre}: está en producción y no tiene dueño en el inventario", cita, clave=f"modelo:{clave}:dueno"))
+        if (x.get("validador") or "").strip() and norm(x.get("validador")) == norm(x.get("desarrollador") or ""):
+            out["alertas"].append(alerta("model_validation_not_independent", f"{nombre}: lo validó {x['validador']}, que también lo desarrolló",
+                                         cita, responsable=x.get("dueno") or None, clave=f"modelo:{clave}:independencia"))
+    return out
+
 
 def severo(cfg: dict, periodo: str, hoy: dt.date) -> dict:
     N._PAIS[0] = N.pais_de(cfg)
@@ -498,7 +549,11 @@ def severo(cfg: dict, periodo: str, hoy: dt.date) -> dict:
                                  dias=(hoy - vence_decl).days, clave="declaracion:"))
     excedidos = [x for x in limites if x["excedido"]]
     marco = ["F-01"] + ([REGULADOR[_pais(cfg)]] if _pais(cfg) in REGULADOR else [])
+    mod = modelos(cfg, hoy)
+    al += mod.pop("alertas")
+    no_proc += mod.pop("no_procesado")
     partes = {
+        "model-check": mod,
         "appetite-scan": {"limites": len(limites), "excedidos": len(excedidos), "reportados": sum(1 for x in limites if x["exposicion"] is not None),
                           "riesgos_altos": len(cobertura), "aprobaciones": len(aprob), "fuentes": ["F-01"]},
         "limit-check": {"limites": limites, "plazo": iso(plazo), "dias": dias_reporte, "fuentes": marco},
@@ -682,6 +737,7 @@ SENALES_DE = {
     "limit-check": {"limit_breached_without_plan", "breach_plan_overdue", "exposure_report_late"},
     "framework-check": {"limit_without_owner", "limit_review_overdue", "appetite_statement_outdated"},
     "coverage-check": {"risk_without_limit"},
+    "model-check": {"model_validation_overdue", "model_without_owner", "model_validation_not_independent"},
     "kri-check": {"kri_alert_without_action", "kri_not_reported"},
     "event-check": {"loss_event_incomplete", "loss_event_registered_late"},
     "pattern-check": {"loss_event_repeated", "loss_event_risk_unmapped"},
@@ -709,6 +765,14 @@ def _sn(b) -> str:
 def _cuerpo(r: dict, comando: str, p: dict | None) -> list[str]:
     l: list[str] = []
     if not p:
+        return l
+    if comando == "model-check":
+        if p["modelos"]:
+            l += ["| Modelo | Tipo | Riesgo | Dueño | En producción | Última validación | Vence | Validador |", "|---|---|---|---|---|---|---|---|"]
+            l += [f"| {x['modelo']} | {x['tipo'] or '—'} | {x['riesgo']} | {x['dueno'] or '—'} | {'sí' if x['en_produccion'] else 'no'} | {x['ultima_validacion'] or '—'} | {x['vence'] or '—'} | {x['validador'] or '—'} |" for x in p["modelos"]]
+            l += ["", "El riesgo de cada modelo y su validación son de la organización: el código compara fechas y nombres.", ""]
+        else:
+            l += ["No hay inventario de modelos en `50-modelos/`.", ""]
         return l
     if comando == "appetite-scan":
         l += [f"**Límites en el marco:** {p['limites']} · **Con exposición reportada:** {p['reportados']} · **Excedidos:** {p['excedidos']} · "
@@ -975,6 +1039,21 @@ def selftest() -> int:
            [("kri_alert_without_action", "alerta:KRI-02"), ("kri_alert_without_action", "alerta:KRI-05"),
             ("loss_event_registered_late", "tarde:EV-1"), ("loss_event_repeated", "repetido:canales:fraude_externo:relleno_de_credenciales")])
         ok("exportación GRC: los días hábiles tarde, sin el feriado", [a["age_days"] for a in r["alertas"] if a["signal"] == "loss_event_registered_late"], [6])
+    # Severo · el inventario de modelos.
+    import tempfile as _tfm
+    with _tfm.TemporaryDirectory() as tm_:
+        dm = Path(tm_) / "50-modelos"
+        dm.mkdir()
+        (dm / "inventario.csv").write_text("modelo;tipo;riesgo;dueno;desarrollador;en_produccion;ultima_validacion;validador\n"
+                                           "Scoring de originación;crédito;alto;Riesgo de crédito;Analítica;sí;2025-05-01;Validación independiente\n"
+                                           "Asistente de servicio;IA generativa;medio;;Canales digitales;sí;;\n"
+                                           "Alertas de fraude;fraude;alto;Fraude;Analítica;sí;2026-06-01;Analítica\n"
+                                           "Piloto de cobranza;IA generativa;bajo;Cobranza;Analítica;no;;\n", encoding="utf-8")
+        rm_ = modelos({"_docs": Path(tm_), "models": {"validation_months": {"alto": 12, "medio": 24, "bajo": 36}}}, dt.date(2026, 12, 1))
+        ok("modelos: la validación vencida, el que nunca se validó, el que no tiene dueño y la validación de quien lo desarrolló; el piloto no cuenta",
+           sorted((a["signal"], a["key"]) for a in rm_["alertas"]),
+           [("model_validation_not_independent", "modelo:alertas_de_fraude:independencia"), ("model_validation_overdue", "modelo:asistente_de_servicio:validacion"),
+            ("model_validation_overdue", "modelo:scoring_de_originacion:validacion"), ("model_without_owner", "modelo:asistente_de_servicio:dueno")])
     print(f"\n{'Todo bien' if not fallas else str(len(fallas)) + ' fallas'}.")
     return 1 if fallas else 0
 

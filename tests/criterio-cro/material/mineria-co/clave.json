@@ -33,6 +33,13 @@
       },
       "execution": {
         "workers": 1
+      },
+      "models": {
+        "validation_months": {
+          "alto": 12,
+          "medio": 24,
+          "bajo": 36
+        }
       }
     },
     "casandra": {

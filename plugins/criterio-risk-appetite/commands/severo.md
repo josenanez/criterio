@@ -49,6 +49,7 @@ periodo, un proyecto, una ruta—, lo pide el propio comando.
 | El apetito por riesgo · Cada exposición contra su límite | `/criterio-risk-appetite:limit-check` | Cada exposición contra su límite y su plan: los límites excedidos sin plan de acción ni aprobación, y los reportes fuera del plazo del marco |
 | El apetito por riesgo · El marco y la declaración | `/criterio-risk-appetite:framework-check` | El marco y la declaración: los límites sin dueño o con la revisión vencida, y la declaración de apetito que la junta no revisó en el plazo del marco |
 | El apetito por riesgo · Cada riesgo alto con su límite | `/criterio-risk-appetite:coverage-check` | Cada riesgo alto o crítico de la matriz con su límite o su indicador clave: los que no tienen con qué medirse |
+| El apetito por riesgo · El inventario de modelos | `/criterio-risk-appetite:model-check` | El inventario de modelos, incluidos los de IA: los que están en producción sin validar o con la validación vencida, sin dueño o validados por quien los desarrolló |
 | Compartir · Compartir hallazgos | `/criterio-risk-appetite:share-findings` | Arma un resumen sin datos de lo que corrió este agente en esta carpeta y pregunta si quieres compartirlo; nada se envía |
 
 ## Los otros agentes de la familia

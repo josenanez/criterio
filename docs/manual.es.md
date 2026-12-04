@@ -1,6 +1,6 @@
 # Manual de los comandos de Criterio
 
-Los 148 comandos de las familias PMO, CFO, CLO, CCO, CISO y EA y de Rostrum. Primero la PMO, en el orden en que la usa: Alba define el producto, Samuel ejecuta un proyecto y Vera consolida el portafolio; después la CFO —Clara cierra los libros, Tomás lleva el presupuesto y Áurea la tesorería—, la CLO —Fidel lleva los contratos y Constanza el cumplimiento—, la CCO —Augusto el pronóstico y Valeria de la venta a la factura—, la CISO —Alexis el gobierno y los controles, Guillermo las vulnerabilidades y Amparo la respuesta y la recuperación— y la EA —Ofelia prepara la oficina del ejecutivo—; y al final Rostrum, que publica lo de todas. Cada comando se escribe con el prefijo de su plugin; el autocompletado hace el resto.
+Los 150 comandos de las familias PMO, CFO, CLO, CCO, CISO y EA y de Rostrum. Primero la PMO, en el orden en que la usa: Alba define el producto, Samuel ejecuta un proyecto y Vera consolida el portafolio; después la CFO —Clara cierra los libros, Tomás lleva el presupuesto y Áurea la tesorería—, la CLO —Fidel lleva los contratos y Constanza el cumplimiento—, la CCO —Augusto el pronóstico y Valeria de la venta a la factura—, la CISO —Alexis el gobierno y los controles, Guillermo las vulnerabilidades y Amparo la respuesta y la recuperación— y la EA —Ofelia prepara la oficina del ejecutivo—; y al final Rostrum, que publica lo de todas. Cada comando se escribe con el prefijo de su plugin; el autocompletado hace el resto.
 
 Este manual se genera con `scripts/manual.py` desde la tabla del README de cada plugin y su `contratos.json`, el mismo contrato que las pruebas comparan contra cada corrida. No se edita a mano.
 
@@ -1095,6 +1095,34 @@ Este manual se genera con `scripts/manual.py` desde la tabla del README de cada 
 **Escribe.** `<estado>/contratos/resultados.json`; `<estado>/contratos/reporte-contract-execution.md`; `<estado>/corridas/salida-contract-execution.md`
 
 **Skills.** **payments-guarantees**
+
+### `/criterio-legal:litigation-watch`
+
+**Qué hace.** Ningún término de un proceso se pasa sin que alguien lo vea
+
+**Argumento.** `vacío`
+
+**Procesa.** config; `60-procesos/`
+
+**Muestra.** Los procesos activos por la cercanía de su próxima actuación
+
+**Escribe.** `<estado>/contratos/resultados.json`; `<estado>/contratos/reporte-litigation-watch.md`; `<estado>/corridas/salida-litigation-watch.md`
+
+**Skills.** **litigation-record**
+
+### `/criterio-legal:board-minutes`
+
+**Qué hace.** Las decisiones de los órganos sociales con su quórum y su inscripción al día
+
+**Argumento.** `vacío`
+
+**Procesa.** config; `70-societario/`
+
+**Muestra.** Las actas con su quórum, su asistencia y su inscripción
+
+**Escribe.** `<estado>/contratos/resultados.json`; `<estado>/contratos/reporte-board-minutes.md`; `<estado>/corridas/salida-board-minutes.md`
+
+**Skills.** **corporate-books**
 
 ### `/criterio-legal:legal-wake`
 

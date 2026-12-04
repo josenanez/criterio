@@ -60,6 +60,12 @@
             "^minutes",
             "^ata"
           ]
+        },
+        {
+          "carpeta": "50-modelos",
+          "patrones": [
+            "^inventario"
+          ]
         }
       ]
     }

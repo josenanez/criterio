@@ -350,6 +350,40 @@ def _monto(x: float, lengua: str) -> str:
     return f"{x:,.0f}".replace(",", ".")
 
 
+# El inventario de modelos, incluidos los de IA (model-inventory).
+MODELOS = {"banca-co": ["validacion_vencida", "no_independiente"], "seguros-pe": ["sin_duenio"], "banca-mx": ["nunca_validado"],
+           "banca-ec": ["validacion_vencida"], "seguros-cl": ["no_independiente", "sin_duenio"], "banca-pa": ["nunca_validado", "validacion_vencida"],
+           "energia-cl": ["sin_duenio"]}
+PLAZOS_MODELOS = {"alto": 12, "medio": 24, "bajo": 36}
+
+
+def modelos_material(e: dict, docs: Path, esp) -> bool:
+    if e["pais"] == "BR":
+        return False
+    s = MODELOS.get(e["carpeta"], [])
+    inv = [["modelo", "tipo", "uso", "dueno", "desarrollador", "riesgo", "en_produccion", "ultima_validacion", "validador"],
+           ["Scoring de originación", "crédito", "Aprobación de solicitudes", "Riesgo de crédito", "Analítica", "alto", "sí", "2026-03-10", "Validación independiente"],
+           ["Detección de fraude transaccional", "fraude", "Alertas en línea", "Prevención del fraude", "Analítica", "alto", "sí", "2026-05-20", "Validación independiente"],
+           ["Asistente de servicio al cliente", "IA generativa", "Respuestas en canales digitales", "Canales digitales", "Proveedor externo", "medio", "sí", "2025-08-15", "Riesgo de modelo"],
+           ["Piloto de cobranza conversacional", "IA generativa", "Prueba con 200 clientes", "Cobranza", "Analítica", "bajo", "no", "", ""]]
+    if "validacion_vencida" in s:
+        inv[1][7] = "2025-06-30"
+        esp("model_validation_overdue", "modelo:scoring_de_originacion:validacion")
+    if "nunca_validado" in s:
+        inv[3][7], inv[3][8] = "", ""
+        esp("model_validation_overdue", "modelo:asistente_de_servicio_al_cliente:validacion")
+    if "no_independiente" in s:
+        inv[2][8] = "Analítica"
+        esp("model_validation_not_independent", "modelo:deteccion_de_fraude_transaccional:independencia")
+    if "sin_duenio" in s:
+        inv[3][3] = ""
+        esp("model_without_owner", "modelo:asistente_de_servicio_al_cliente:dueno")
+    ruta = docs / "50-modelos" / "inventario.csv"
+    ruta.parent.mkdir(parents=True, exist_ok=True)
+    ruta.write_text("\n".join(";".join(str(c) for c in f) for f in inv) + "\n", encoding="utf-8")
+    return True
+
+
 def construir(e: dict) -> dict:
     """La carpeta de una entidad y su clave."""
     s, t, pt = e["siembra"], T[e.get("textos", e["lengua"])], e["lengua"] == "pt"
@@ -563,10 +597,13 @@ def construir(e: dict) -> dict:
         texto = texto.replace(a, b)
     _pdf(texto, docs / acta)
 
+    con_modelos = modelos_material(e, docs, esp)
+
     def cfg(rol: str) -> dict:
         return {"version": "0.1", "role": rol, "entity": {"id": e["id"], "name": e["nombre"], "country": e["pais"], "currency": e["moneda"]},
                 "paths": {"documents": f"riesgos/{nombre_carpeta}", "state": f"estado-riesgos/{nombre_carpeta}"}, "period": PERIODO, "publish_rostrum": True,
-                "methodology": dict(METODO), "columns": {}, "report": {"language": "es"}, "execution": {"workers": 1}}
+                "methodology": dict(METODO), "columns": {}, "report": {"language": "es"}, "execution": {"workers": 1},
+                **({"models": {"validation_months": PLAZOS_MODELOS}} if con_modelos and rol == "apetito" else {})}
 
     accion = ("Bloqueio preventivo dos BIN comprometidos" if pt else "Bloqueo preventivo de los BIN comprometidos")
     clave = {"entidad": e["nombre"], "industria": e["industria"], "pais": e["pais"], "hoy": HOY.isoformat(), "periodo": PERIODO, "siembra": bool(s),

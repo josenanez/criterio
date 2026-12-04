@@ -177,6 +177,21 @@
           "loss_event_repeated",
           "loss_event_risk_unmapped"
         ]
+      },
+      {
+        "es": [
+          "Modelos",
+          "Modelos en producción, incluidos los de IA, sin validación vigente, sin dueño o validados por quien los desarrolló"
+        ],
+        "en": [
+          "Models",
+          "Production models, AI included, with no current validation, no owner or validated by their developer"
+        ],
+        "senales": [
+          "model_validation_overdue",
+          "model_without_owner",
+          "model_validation_not_independent"
+        ]
       }
     ]
   },
@@ -317,8 +332,26 @@
           }
         },
         {
-          "id": "appetite-wake",
+          "id": "model-check",
           "n": 5,
+          "es": {
+            "etiqueta": "El inventario de modelos",
+            "entrada": "`50-modelos/`: cada modelo con su tipo, uso, dueño, desarrollador, riesgo, si está en producción, su última validación y quién la hizo; los plazos por riesgo en `models.validation_months`",
+            "proceso": "Cada modelo en producción contra el plazo de validación de su riesgo, su dueño y la independencia de quien lo validó",
+            "reporte": "El inventario con el riesgo, el dueño, la última validación y su vencimiento",
+            "entrega": "Ningún modelo, tampoco uno de IA, opera sin dueño ni validación vigente"
+          },
+          "en": {
+            "etiqueta": "Model inventory",
+            "entrada": "`50-modelos/`: each model with its type, use, owner, developer, risk, whether it is in production, last validation and who did it; the deadlines by risk in `models.validation_months`",
+            "proceso": "Every production model against its risk's validation deadline, its owner and the independence of its validator",
+            "reporte": "The inventory with risk, owner, last validation and its due date",
+            "entrega": "No model, AI included, runs without an owner or a current validation"
+          }
+        },
+        {
+          "id": "appetite-wake",
+          "n": 6,
           "es": {
             "etiqueta": "Qué toca hoy",
             "entrada": "La configuración y el registro de corridas",
@@ -336,7 +369,7 @@
         },
         {
           "id": "share-findings",
-          "n": 6,
+          "n": 7,
           "es": {
             "etiqueta": "Compartir hallazgos",
             "entrada": "El rastro de las corridas de este agente en esta carpeta",
@@ -388,6 +421,21 @@
           "id": "appetite_statement_outdated",
           "es": "La declaración de apetito no tiene la revisión de la junta en el plazo que fija el marco",
           "en": "The appetite statement has not had the board's review within the period the framework sets"
+        },
+        {
+          "id": "model_validation_overdue",
+          "es": "Un modelo en producción no se ha validado, o su última validación pasó el plazo de su riesgo",
+          "en": "A production model was never validated, or its last validation is past its risk's deadline"
+        },
+        {
+          "id": "model_without_owner",
+          "es": "Un modelo en producción no tiene dueño",
+          "en": "A production model has no owner"
+        },
+        {
+          "id": "model_validation_not_independent",
+          "es": "Un modelo lo validó quien lo desarrolló",
+          "en": "A model was validated by whoever developed it"
         }
       ]
     },
@@ -582,14 +630,6 @@
     }
   ],
   "skills": {
-    "risk-intake": {
-      "es": "La estructura recomendada de la carpeta de riesgos, qué va en cada carpeta y qué agente la usa",
-      "en": "The recommended structure of the risk folder, what goes in each folder and which agent uses it"
-    },
-    "risk-policy": {
-      "es": "Los plazos del marco de apetito en la configuración, y lo que nunca se decide",
-      "en": "The appetite framework's deadlines in the configuration, and what is never decided"
-    },
     "appetite-record": {
       "es": "Cómo se lleva a la ficha la revisión de la declaración de apetito por la junta y cada exceso que aprobó el comité, con la cita",
       "en": "How the board's review of the appetite statement and each breach the committee approved go into the record, with their citation"
@@ -597,6 +637,18 @@
     "kri-record": {
       "es": "Cómo se lleva a la ficha cada acción sobre un indicador clave que quedó en un acta, con la cita",
       "en": "How each action on a key indicator agreed in the minutes goes into the record, with its citation"
+    },
+    "model-inventory": {
+      "es": "El inventario de modelos, incluidos los de IA, contra su dueño, su plazo de validación y la independencia de quien valida",
+      "en": "The model inventory, AI included, against its owner, validation deadline and validator independence"
+    },
+    "risk-intake": {
+      "es": "La estructura recomendada de la carpeta de riesgos, qué va en cada carpeta y qué agente la usa",
+      "en": "The recommended structure of the risk folder, what goes in each folder and which agent uses it"
+    },
+    "risk-policy": {
+      "es": "Los plazos del marco de apetito en la configuración, y lo que nunca se decide",
+      "en": "The appetite framework's deadlines in the configuration, and what is never decided"
     }
   },
   "impresora": {

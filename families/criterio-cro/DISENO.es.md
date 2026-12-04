@@ -40,6 +40,9 @@ salen de [`familia.json`](familia.json), [`carpetas.json`](carpetas.json) y [`fu
 | `exposure_report_late` | Un área reportó su exposición después del plazo que fija el marco |
 | `risk_without_limit` | Un riesgo calificado alto o crítico en la matriz no tiene límite ni indicador clave |
 | `appetite_statement_outdated` | La declaración de apetito no tiene la revisión de la junta en el plazo que fija el marco |
+| `model_validation_overdue` | Un modelo en producción no se ha validado, o su última validación pasó el plazo de su riesgo |
+| `model_without_owner` | Un modelo en producción no tiene dueño |
+| `model_validation_not_independent` | Un modelo lo validó quien lo desarrolló |
 
 **Casandra · Los indicadores y los eventos**
 
@@ -63,8 +66,9 @@ salen de [`familia.json`](familia.json), [`carpetas.json`](carpetas.json) y [`fu
 | 2 | `limit-check` | Los límites de `00-marco/`, la exposición del periodo y los planes de acción de `10-exposicion/`, y los excesos aprobados de la ficha | Cada exposición reportada contra su límite máximo o mínimo; el exceso, contra su plan de acción o su aprobación; cada reporte, contra el plazo del marco | Los límites excedidos sin plan ni aprobación y los reportes fuera de plazo, con la diferencia y los días |
 | 3 | `framework-check` | Los límites de `00-marco/` y la ficha —la declaración de apetito con su última revisión por la junta— | Cada límite contra su dueño y su fecha de revisión, y la declaración contra el plazo en que la junta la revisa | Los límites sin dueño o con la revisión vencida, y la declaración vencida, con los días |
 | 4 | `coverage-check` | La matriz de riesgos, los límites y los indicadores de `00-marco/` | Cada riesgo calificado alto o crítico en la matriz contra los límites y los indicadores clave que lo miden | Los riesgos altos sin límite ni indicador, con su fila |
-| 5 | `appetite-wake` | La configuración y el registro de corridas | Decide si toca procesar el apetito —documentos nuevos o la revisión semanal— o un reporte con señales abiertas, y lo corre; si no toca nada, se calla | Lo que corrió y por qué, o nada |
-| 6 | `share-findings` | El rastro de las corridas de este agente en esta carpeta | Arma un resumen sin datos —qué comandos corrieron, cuántas señales, qué no se pudo procesar— y pregunta si se comparte; nada se envía solo | El resumen y la pregunta |
+| 5 | `model-check` | `50-modelos/`: cada modelo con su tipo, uso, dueño, desarrollador, riesgo, si está en producción, su última validación y quién la hizo; los plazos por riesgo en `models.validation_months` | Cada modelo en producción contra el plazo de validación de su riesgo, su dueño y la independencia de quien lo validó | El inventario con el riesgo, el dueño, la última validación y su vencimiento |
+| 6 | `appetite-wake` | La configuración y el registro de corridas | Decide si toca procesar el apetito —documentos nuevos o la revisión semanal— o un reporte con señales abiertas, y lo corre; si no toca nada, se calla | Lo que corrió y por qué, o nada |
+| 7 | `share-findings` | El rastro de las corridas de este agente en esta carpeta | Arma un resumen sin datos —qué comandos corrieron, cuántas señales, qué no se pudo procesar— y pregunta si se comparte; nada se envía solo | El resumen y la pregunta |
 <!-- /cro:comandos-severo -->
 
 ## Los comandos de Casandra, en orden de importancia

@@ -36,7 +36,7 @@ You are responsible for the organisation's risk appetite. He comes with each exp
 **What it can answer:** which exposure exceeds its limit with no plan or approval, which area reported late, which limit has no owner or is past its review, which high risk has no limit or indicator and whether the board reviewed the appetite statement on time.
 
 <!-- cro:comandos · generado por scripts/familias.py; no se edita a mano -->
-### The eight commands
+### The nine commands
 
 > They are typed with the plugin prefix: `/criterio-risk-appetite:` and autocomplete does the rest. It is the only form that resolves in a Claude Code session.
 
@@ -48,6 +48,7 @@ You are responsible for the organisation's risk appetite. He comes with each exp
 | `/criterio-risk-appetite:limit-check` | Which limit is breached without anyone having dealt with it |
 | `/criterio-risk-appetite:framework-check` | Which part of the framework has no owner or no review |
 | `/criterio-risk-appetite:coverage-check` | Which high risk has nothing to be measured against |
+| `/criterio-risk-appetite:model-check` | No model, AI included, runs without an owner or a current validation |
 | `/criterio-risk-appetite:appetite-wake` | The limits up to date without anyone having to remember |
 | `/criterio-risk-appetite:share-findings` | A summary with no data, only if the answer is yes |
 <!-- /cro:comandos -->
@@ -55,13 +56,14 @@ You are responsible for the organisation's risk appetite. He comes with each exp
 `appetite-setup` goes first because the others need it, and `appetite-wake` is the one you put on a clock.
 
 <!-- cro:skills · generado por scripts/familias.py; no se edita a mano -->
-### The three skills
+### The four skills
 
 They load on their own when the subject comes up. They are the knowledge the commands share, and they are consulted like a manual.
 
 | Skill | What it encapsulates | Whose it is |
 |---|---|---|
 | `appetite-record` | How the board's review of the appetite statement and each breach the committee approved go into the record, with their citation | Own |
+| `model-inventory` | The model inventory, AI included, against its owner, validation deadline and validator independence | Own |
 | `risk-intake` | The recommended structure of the risk folder, what goes in each folder and which agent uses it | Own · also in Casandra |
 | `risk-policy` | The appetite framework's deadlines in the configuration, and what is never decided | Own · also in Casandra |
 <!-- /cro:skills -->

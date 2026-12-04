@@ -33,6 +33,13 @@
       },
       "execution": {
         "workers": 1
+      },
+      "models": {
+        "validation_months": {
+          "alto": 12,
+          "medio": 24,
+          "bajo": 36
+        }
       }
     },
     "casandra": {
@@ -190,6 +197,10 @@
     {
       "signal": "loss_event_risk_unmapped",
       "key": "sin_riesgo:EV-42"
+    },
+    {
+      "signal": "model_validation_overdue",
+      "key": "modelo:scoring_de_originacion:validacion"
     },
     {
       "signal": "risk_without_limit",

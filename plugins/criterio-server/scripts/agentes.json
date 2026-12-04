@@ -2078,6 +2078,10 @@
             {
               "id": "coverage-check",
               "etiqueta": "Cada riesgo alto con su límite"
+            },
+            {
+              "id": "model-check",
+              "etiqueta": "El inventario de modelos"
             }
           ]
         },
@@ -2642,6 +2646,9 @@
     "meeting_without_material": "A los días configurados de una sesión de un órgano, su material no está en la carpeta",
     "meeting_without_minutes": "Pasados los días configurados de una sesión, su acta firmada no está",
     "minutes_without_quorum": "Un órgano social decidió con menos asistencia que el quórum de los estatutos",
+    "model_validation_not_independent": "Un modelo lo validó quien lo desarrolló",
+    "model_validation_overdue": "Un modelo en producción no se ha validado, o su última validación pasó el plazo de su riesgo",
+    "model_without_owner": "Un modelo en producción no tiene dueño",
     "notice_deadline_near": "La fecha límite del preaviso de no renovación de un contrato con renovación automática cae dentro de los días configurados",
     "obligation_without_owner": "Una obligación de la matriz no tiene responsable",
     "obligation_without_source": "Una obligación de la matriz no cita la norma, el contrato o la política de la que sale",

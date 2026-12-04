@@ -485,7 +485,17 @@
    [
     "clo",
     "fidel",
+    "corporate-books"
+   ],
+   [
+    "clo",
+    "fidel",
     "legal-intake"
+   ],
+   [
+    "clo",
+    "fidel",
+    "litigation-record"
    ],
    [
     "clo",
@@ -763,9 +773,19 @@
     "figure-record"
    ],
    [
+    "cdo",
+    "ariadna",
+    "regulatory-report-record"
+   ],
+   [
     "cro",
     "severo",
     "appetite-record"
+   ],
+   [
+    "cro",
+    "severo",
+    "model-inventory"
    ],
    [
     "cro",
@@ -854,7 +874,7 @@
    ]
   ],
   "agentes": 27,
-  "skills": 101,
+  "skills": 105,
   "compartidas": 24,
   "roles": 12
  },

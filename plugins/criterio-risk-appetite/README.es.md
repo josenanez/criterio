@@ -36,7 +36,7 @@ Tú respondes por el apetito por riesgo de la organización. Él llega con cada 
 **Lo que puede responder:** qué exposición supera su límite sin plan ni aprobación, qué área reportó tarde, qué límite no tiene dueño o pasó su revisión, qué riesgo alto no tiene límite ni indicador y si la junta revisó la declaración de apetito a tiempo.
 
 <!-- cro:comandos · generado por scripts/familias.py; no se edita a mano -->
-### Los ocho comandos
+### Los nueve comandos
 
 > Se escriben con el prefijo del plugin: `/criterio-risk-appetite:` y autocompletar hace el resto. Es la única forma que resuelve en una sesión de Claude Code.
 
@@ -48,6 +48,7 @@ Tú respondes por el apetito por riesgo de la organización. Él llega con cada 
 | `/criterio-risk-appetite:limit-check` | Qué límite está excedido sin que nadie lo haya tratado |
 | `/criterio-risk-appetite:framework-check` | Qué parte del marco se quedó sin dueño o sin revisión |
 | `/criterio-risk-appetite:coverage-check` | Qué riesgo alto no tiene con qué medirse |
+| `/criterio-risk-appetite:model-check` | Ningún modelo, tampoco uno de IA, opera sin dueño ni validación vigente |
 | `/criterio-risk-appetite:appetite-wake` | El apetito al día sin que nadie se acuerde |
 | `/criterio-risk-appetite:share-findings` | Un resumen sin datos, solo si se dice que sí |
 <!-- /cro:comandos -->
@@ -55,13 +56,14 @@ Tú respondes por el apetito por riesgo de la organización. Él llega con cada 
 `appetite-setup` va primero porque los demás lo necesitan, y `appetite-wake` es el que se le pone a un reloj.
 
 <!-- cro:skills · generado por scripts/familias.py; no se edita a mano -->
-### Los tres skills
+### Los cuatro skills
 
 Se cargan solos cuando el tema aparece. Son el conocimiento que los comandos comparten, y se consultan como un manual.
 
 | Skill | Qué encapsula | De quién es |
 |---|---|---|
 | `appetite-record` | Cómo se lleva a la ficha la revisión de la declaración de apetito por la junta y cada exceso que aprobó el comité, con la cita | Propio |
+| `model-inventory` | El inventario de modelos, incluidos los de IA, contra su dueño, su plazo de validación y la independencia de quien valida | Propio |
 | `risk-intake` | La estructura recomendada de la carpeta de riesgos, qué va en cada carpeta y qué agente la usa | Propio · también en Casandra |
 | `risk-policy` | Los plazos del marco de apetito en la configuración, y lo que nunca se decide | Propio · también en Casandra |
 <!-- /cro:skills -->

@@ -40,6 +40,9 @@ here: they come from [`familia.json`](familia.json), [`carpetas.json`](carpetas.
 | `exposure_report_late` | An area reported its exposure after the deadline the framework sets |
 | `risk_without_limit` | A risk rated high or critical in the register has no limit or key indicator |
 | `appetite_statement_outdated` | The appetite statement has not had the board's review within the period the framework sets |
+| `model_validation_overdue` | A production model was never validated, or its last validation is past its risk's deadline |
+| `model_without_owner` | A production model has no owner |
+| `model_validation_not_independent` | A model was validated by whoever developed it |
 
 **Casandra · Indicators and events**
 
@@ -63,8 +66,9 @@ here: they come from [`familia.json`](familia.json), [`carpetas.json`](carpetas.
 | 2 | `limit-check` | The limits in `00-marco/`, the period's exposure and the action plans in `10-exposicion/`, and the approved breaches in the record | Each reported exposure against its maximum or minimum limit; the breach, against its action plan or its approval; each report, against the framework's deadline | The limits breached with no plan or approval and the late reports, with the difference and the days |
 | 3 | `framework-check` | The limits in `00-marco/` and the record —the appetite statement with its last board review— | Each limit against its owner and its review date, and the statement against the period in which the board reviews it | The limits with no owner or past their review, and the overdue statement, with the days |
 | 4 | `coverage-check` | The risk register, the limits and the indicators in `00-marco/` | Each risk rated high or critical in the register against the limits and key indicators that measure it | The high risks with no limit or indicator, with their row |
-| 5 | `appetite-wake` | The configuration and the run log | Decides whether the limits need processing —new documents or the weekly review— or a report with open signals, and runs it; if nothing is due, it stays quiet | What ran and why, or nothing |
-| 6 | `share-findings` | The trail of this agent's runs in this folder | Builds a summary with no data —which commands ran, how many signals, what could not be processed— and asks whether to share it; nothing is sent on its own | The summary and the question |
+| 5 | `model-check` | `50-modelos/`: each model with its type, use, owner, developer, risk, whether it is in production, last validation and who did it; the deadlines by risk in `models.validation_months` | Every production model against its risk's validation deadline, its owner and the independence of its validator | The inventory with risk, owner, last validation and its due date |
+| 6 | `appetite-wake` | The configuration and the run log | Decides whether the limits need processing —new documents or the weekly review— or a report with open signals, and runs it; if nothing is due, it stays quiet | What ran and why, or nothing |
+| 7 | `share-findings` | The trail of this agent's runs in this folder | Builds a summary with no data —which commands ran, how many signals, what could not be processed— and asks whether to share it; nothing is sent on its own | The summary and the question |
 <!-- /cro:comandos-severo -->
 
 ## Casandra's commands, in order of importance
