@@ -49,6 +49,7 @@ periodo, un proyecto, una ruta—, lo pide el propio comando.
 | Tesorería · La posición de caja | `/criterio-treasury:cash-position` | La caja de cada cuenta contra su mínimo y su proyección, la consolidada y la exposición en otras monedas contra su límite |
 | Tesorería · Los pagos y quién los aprueba | `/criterio-treasury:payment-check` | Cada pago programado contra los aprobadores que pide la política para su monto y contra la matriz de firmas |
 | Tesorería · La deuda y sus covenants | `/criterio-treasury:debt-watch` | La deuda y las inversiones contra su vencimiento, y cada covenant calculado desde el balance del periodo que cierra Clara |
+| Tesorería · Recaudo y cartera | `/criterio-treasury:collections-check` | El recaudo aplicado, la cartera contra la política de crédito y la gestión de cobranza contra sus promesas y los límites de contacto |
 | Compartir · Compartir hallazgos | `/criterio-treasury:share-findings` | Arma un resumen sin datos de lo que corrió este agente en esta carpeta y pregunta si quieres compartirlo; nada se envía |
 
 ## Los otros agentes de la familia

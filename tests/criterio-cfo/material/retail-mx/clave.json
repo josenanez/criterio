@@ -16,7 +16,8 @@
     "covenant_riesgo",
     "firmante_sin_facultad",
     "neto_distinto",
-    "venta_sin_liquidar"
+    "venta_sin_liquidar",
+    "promesa_rota"
   ],
   "config": {
     "clara": {
@@ -187,6 +188,10 @@
     {
       "signal": "maturity_near",
       "key": "vence:credito_de_tesoreria"
+    },
+    {
+      "signal": "promise_broken",
+      "key": "promesa:17001:2026-09-20"
     },
     {
       "signal": "recorded_without_einvoice",

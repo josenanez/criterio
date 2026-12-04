@@ -18,7 +18,9 @@
     "covenant_riesgo",
     "lote_sin_contabilizar",
     "lote_doble",
-    "puente_vieja"
+    "puente_vieja",
+    "pago_sin_aplicar",
+    "promesa_rota"
   ],
   "config": {
     "clara": {
@@ -210,12 +212,20 @@
       "key": "saldo:5305"
     },
     {
+      "signal": "payment_unidentified",
+      "key": "pago:R05"
+    },
+    {
       "signal": "payment_without_approval",
       "key": "pago:P-4"
     },
     {
       "signal": "project_budget_mismatch",
       "key": "pry:PRY-310"
+    },
+    {
+      "signal": "promise_broken",
+      "key": "promesa:11001:2026-09-20"
     },
     {
       "signal": "reconciling_item_aged",

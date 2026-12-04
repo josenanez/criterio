@@ -2,7 +2,7 @@
 
 # criterio-cfo · el diseño de la familia
 
-**Estado: construida y probada sobre material sintético.** Los treinta comandos, los dieciséis skills y el motor de cálculo
+**Estado: construida y probada sobre material sintético.** Los 31 comandos, los diecinueve skills y el motor de cálculo
 están construidos; el motor pasa su prueba determinista contra el material de cuatro industrias y
 dos entidades de control (`tests/criterio-cfo/`), y los agentes pasaron la ronda completa sobre las seis entidades ([las rondas](../../tests/evidencias/familias/cfo/RONDAS.md)).
 Alcance en [ADR 0006](../../docs/decisions/0006-scope-cfo.md); cómo se reparte el trabajo entre el
@@ -127,6 +127,14 @@ Dónde va cada documento, en la [estructura de carpetas recomendada](README.es.m
 | `signatory_without_authority` | Quien aprueba un pago no tiene la facultad según la matriz de firmas, o no está en ella |
 | `covenant_at_risk` | Un indicador de un contrato de deuda, calculado desde el balance que cierra Clara, cruza su límite o queda a menos del margen de él |
 | `maturity_near` | Una obligación de deuda o una inversión vence dentro de los días configurados |
+| `payment_unidentified` | Un pago recibido no está aplicado a ninguna factura u obligación |
+| `payment_double_applied` | Un pago está aplicado por más de lo que vale |
+| `payment_misapplied` | Un pago de un tercero está aplicado a la cuenta de otro |
+| `customer_over_limit` | Un cliente debe más que su cupo aprobado |
+| `overdue_without_action` | Una factura vencida pasó los días de mora de la política sin gestión de cobro |
+| `promise_broken` | Una promesa de pago venció y lo pagado no la cubre |
+| `contact_outside_hours` | Una gestión de cobro se hizo fuera del horario de la política |
+| `contact_too_frequent` | Un deudor recibió más gestiones en una semana de las que permite la política |
 <!-- /cfo:senales -->
 
 Los umbrales son configuración de cada organización, con un valor por defecto declarado; ninguno
@@ -245,8 +253,9 @@ supuesto escrito, y la decisión del comité la toma una persona.
 | 2 | `cash-position` | Los extractos del periodo, el flujo proyectado y la política | El último saldo de cada cuenta contra su mínimo y su proyección; la caja consolidada; la posición en otras monedas convertida con la tasa de la política | Por cuenta: saldo, mínimo, proyectado y desviación; la caja consolidada; la exposición por moneda contra su límite |
 | 3 | `payment-check` | El programa de pagos, la política y la matriz de firmas | Cada pago contra las aprobaciones que pide la política para su monto y contra la facultad de cada quien lo aprobó | Por pago: valor, quién aprobó y cuántas aprobaciones pide; los que no las tienen y quién firmó sin facultad |
 | 4 | `debt-watch` | El registro de la deuda, los covenants y el balance del periodo que cierra Clara | Los días que le faltan a cada obligación e inversión; cada covenant calculado desde el balance, contra su límite | Los covenants con su valor, su límite y su estado; las obligaciones por vencimiento |
-| 5 | `treasury-wake` | La configuración y las tablas | Decide qué toca: los pagos de los próximos cinco días, las obligaciones que entran en su ventana de vencimiento y una revisión semanal | Lo que corrió y lo que encontró; si no toca nada, se calla |
-| 6 | `share-findings` | El rastro local de las corridas de este agente, en `.criterio/corridas/` | El código arma un resumen sin datos —el plugin y su versión, cada comando con cuántas veces corrió y su duración mediana, cada señal por su código con cuántas veces salió— y pregunta siempre si se quiere compartir; nada se envía (decisión 0025) | El resumen tal cual y, con un sí, el enlace a la plantilla de hallazgo del repositorio, que abre la persona |
+| 5 | `collections-check` | `60-tesoreria/recaudo/` del periodo: recaudos, aplicación, cartera y gestiones; cupos, días de mora y límites de contacto en la política | Cada pago contra su aplicación; la cartera por edades contra el cupo y los días de mora; cada gestión contra su promesa, el horario y la frecuencia de la política | Recaudo recibido y aplicado, cartera por tramos de mora y gestiones, con los pagos sin aplicar o mal aplicados, los clientes sobre el cupo, la mora sin gestión, las promesas incumplidas y los contactos fuera de la política |
+| 6 | `treasury-wake` | La configuración y las tablas | Decide qué toca: los pagos de los próximos cinco días, las obligaciones que entran en su ventana de vencimiento y una revisión semanal | Lo que corrió y lo que encontró; si no toca nada, se calla |
+| 7 | `share-findings` | El rastro local de las corridas de este agente, en `.criterio/corridas/` | El código arma un resumen sin datos —el plugin y su versión, cada comando con cuántas veces corrió y su duración mediana, cada señal por su código con cuántas veces salió— y pregunta siempre si se quiere compartir; nada se envía (decisión 0025) | El resumen tal cual y, con un sí, el enlace a la plantilla de hallazgo del repositorio, que abre la persona |
 <!-- /cfo:comandos-aurea -->
 
 ## Lo que se reusa de la familia PMO

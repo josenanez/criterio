@@ -40,7 +40,15 @@
     "payment_without_approval": "Un pago programado no tiene las aprobaciones que pide la política para su monto",
     "signatory_without_authority": "Quien aprueba un pago no tiene la facultad según la matriz de firmas, o no está en ella",
     "covenant_at_risk": "Un indicador de un contrato de deuda, calculado desde el balance que cierra Clara, cruza su límite o queda a menos del margen de él",
-    "maturity_near": "Una obligación de deuda o una inversión vence dentro de los días configurados"
+    "maturity_near": "Una obligación de deuda o una inversión vence dentro de los días configurados",
+    "payment_unidentified": "Un pago recibido no está aplicado a ninguna factura u obligación",
+    "payment_double_applied": "Un pago está aplicado por más de lo que vale",
+    "payment_misapplied": "Un pago de un tercero está aplicado a la cuenta de otro",
+    "customer_over_limit": "Un cliente debe más que su cupo aprobado",
+    "overdue_without_action": "Una factura vencida pasó los días de mora de la política sin gestión de cobro",
+    "promise_broken": "Una promesa de pago venció y lo pagado no la cubre",
+    "contact_outside_hours": "Una gestión de cobro se hizo fuera del horario de la política",
+    "contact_too_frequent": "Un deudor recibió más gestiones en una semana de las que permite la política"
   },
   "comandos": {
     "finance-setup": "Instalación",
@@ -67,6 +75,7 @@
     "cash-position": "La posición de caja",
     "payment-check": "Los pagos y quién los aprueba",
     "debt-watch": "La deuda y sus covenants",
+    "collections-check": "Recaudo y cartera",
     "treasury-wake": "Qué toca hoy"
   }
 }

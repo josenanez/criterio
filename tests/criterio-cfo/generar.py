@@ -639,6 +639,67 @@ OPERACIONES = {
     "retail-br": ["venta_sin_liquidar", "puente_vieja"],
 }
 INTERFACES = {"banca": ["ach", "cajeros"], "cooperativas": ["corresponsales"]}
+RECAUDO = {
+    "banca": ["pago_sin_aplicar", "promesa_rota"],
+    "cooperativas": ["aplicado_de_mas", "mora_sin_gestion"],
+    "retail": ["sobre_cupo", "fuera_de_horario"],
+    "mineria": ["a_otro_tercero"],
+    "banca-pe": ["demasiados_contactos"],
+    "retail-cl": ["pago_sin_aplicar"],
+    "banca-mx": ["mora_sin_gestion", "sobre_cupo"],
+    "retail-mx": ["promesa_rota"],
+    "mineria-br": ["aplicado_de_mas", "fuera_de_horario"],
+}
+
+
+def recaudo(e: dict, docs: Path, esperado: list) -> list:
+    """El recaudo, la cartera y la gestión de cobranza de una entidad, sobre la política que ya
+    escribió la tesorería; las entidades de control lo traen limpio."""
+    s = RECAUDO.get(e["carpeta"], [])
+    esc = e["escala"]
+    r = docs / PERIODO / "60-tesoreria" / "recaudo"
+    t1, t2, t3 = (f"{e['semilla']:02d}00{k}" for k in (1, 2, 3))
+    v = [r2(x * esc / 100) for x in (120, 85, 60, 40, 30)]
+    recaudos = [["2026-09-05", "R-01", t1, v[0]], ["2026-09-12", "R-02", t2, v[1]], ["2026-09-18", "R-03", t3, v[2]], ["2026-09-25", "R-04", t1, v[3]]]
+    aplic = [["R-01", "F-11", t1, v[0]], ["R-02", "F-12", t2, v[1]], ["R-03", "F-13", t3, v[2]], ["R-04", "F-14", t1, v[3]]]
+    cartera = [["F-21", t1, "2026-09-20", v[1]], ["F-22", t2, "2026-08-15", v[2]], ["F-23", t3, "2026-10-15", v[3]]]
+    gestiones = [["2026-08-20", "10:00", t2, "teléfono", "promesa", "2026-09-12", v[1]], ["2026-09-21", "11:30", t1, "correo", "recordatorio", "", ""]]
+    cupo = {t1: r2(v[1] * 3), t2: r2(v[2] * 3), t3: r2(v[3] * 3)}
+    if "pago_sin_aplicar" in s:
+        recaudos.append(["2026-09-27", "R-05", t3, v[4]])
+        esperado.append(("payment_unidentified", "pago:R05"))
+    if "aplicado_de_mas" in s:
+        aplic.append(["R-01", "F-15", t1, v[0]])
+        esperado.append(("payment_double_applied", "pago:R01"))
+    if "a_otro_tercero" in s:
+        aplic[2][2] = t1
+        esperado.append(("payment_misapplied", "pago:R03:tercero"))
+    if "sobre_cupo" in s:
+        cupo[t1] = r2(v[1] / 2)
+        esperado.append(("customer_over_limit", f"cupo:{F.ident(t1)}"))
+    if "mora_sin_gestion" in s:
+        cartera.append(["F-24", t3, "2026-07-31", v[4]])
+        esperado.append(("overdue_without_action", "mora:F24"))
+    if "promesa_rota" in s:
+        gestiones.append(["2026-09-10", "9:15", t1, "teléfono", "promesa", "2026-09-20", r2(v[0] * 2)])
+        esperado.append(("promise_broken", f"promesa:{F.ident(t1)}:2026-09-20"))
+    if "fuera_de_horario" in s:
+        gestiones.append(["2026-09-08", "20:15", t2, "teléfono", "sin respuesta", "", ""])
+        esperado.append(("contact_outside_hours", f"hora:{F.ident(t2)}:2026-09-08:20:15"))
+    if "demasiados_contactos" in s:
+        gestiones += [[f"2026-09-{d}", "10:00", t2, "teléfono", "sin respuesta", "", ""] for d in (14, 15, 16)]
+        esperado.append(("contact_too_frequent", f"semana:{F.ident(t2)}:2026-38"))
+    csv_(r / "recaudos.csv", [["fecha", "referencia", "tercero", "valor"]] + recaudos)
+    csv_(r / "aplicacion.csv", [["referencia", "documento", "tercero", "valor"]] + aplic)
+    csv_(r / "cartera.csv", [["documento", "tercero", "vencimiento", "valor"]] + cartera)
+    csv_(r / "gestiones.csv", [["fecha", "hora", "tercero", "canal", "resultado", "promesa_fecha", "promesa_valor"]] + gestiones)
+    pol = docs / "00-referencia" / "politica-tesoreria.csv"
+    with open(pol, encoding="utf-8") as fh:
+        filas = list(csv.reader(fh, delimiter=";"))
+    filas += [["cupo", t, c] for t, c in cupo.items()]
+    filas += [["dias_mora_gestion", "", 30], ["cobranza_hora_inicio", "", 7], ["cobranza_hora_fin", "", 19], ["cobranza_contactos_semana", "", 2]]
+    csv_(pol, filas)
+    return s
 
 
 def operaciones(e: dict, docs: Path, esperado: list) -> list:
@@ -1244,7 +1305,7 @@ def generar(e: dict) -> dict:
         esperado.append(("project_budget_mismatch", "pry:PRY-310"))
 
     cfg_tesoreria, siembra_t = tesoreria(e, docs, esperado)
-    siembra_o = operaciones(e, docs, esperado)
+    siembra_o = operaciones(e, docs, esperado) + recaudo(e, docs, esperado)
     entidad = {"id": e["id"], "name": e["nombre"], "country": pais, "currency": e["moneda"], "approver": "Sofía León"}
     rutas = {"documents": f"finanzas/{ent_dir}", "state": f"estado-finanzas/{ent_dir}"}
     config = {

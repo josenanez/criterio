@@ -5,3 +5,10 @@ aprovadores;0;1
 aprovadores;100000;2
 taxa;USD;5.40
 limite_exposicao;USD;405000.00
+cupo;29001;12750.00
+cupo;29002;9000.00
+cupo;29003;6000.00
+dias_mora_gestion;;30
+cobranza_hora_inicio;;7
+cobranza_hora_fin;;19
+cobranza_contactos_semana;;2

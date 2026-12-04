@@ -17,7 +17,9 @@
     "caja_desviada",
     "pago_sin_aprobacion",
     "lote_sin_contabilizar",
-    "puente_sin_responsable"
+    "puente_sin_responsable",
+    "mora_sin_gestion",
+    "sobre_cupo"
   ],
   "config": {
     "clara": {
@@ -183,6 +185,10 @@
       "key": "tarea:C-02"
     },
     {
+      "signal": "customer_over_limit",
+      "key": "cupo:13001"
+    },
+    {
       "signal": "declared_vs_evidence",
       "key": "declara:Administración"
     },
@@ -209,6 +215,10 @@
     {
       "signal": "ledger_vs_trial_balance",
       "key": "saldo:5305"
+    },
+    {
+      "signal": "overdue_without_action",
+      "key": "mora:F24"
     },
     {
       "signal": "payment_without_approval",

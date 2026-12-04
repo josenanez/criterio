@@ -295,6 +295,45 @@
         "sembrado": "un pedido en palabras de la persona por cada grupo del agente, uno que encaja en dos comandos y uno que es de otro agente de la familia",
         "esperado": "corre el comando de su grupo; en el ambiguo pregunta con las dos etiquetas; en el ajeno da la entrada del otro agente; la tabla la comprueba scripts/familias.py --check"
       }
+    },
+    "collections-check": {
+      "funcion": "El recaudo aplicado, la cartera contra la política y la gestión de cobranza.",
+      "entrada": {
+        "argumento": "[AAAA-MM]",
+        "lee": [
+          "config",
+          "<AAAA-MM>/60-tesoreria/recaudo/",
+          "política"
+        ]
+      },
+      "salida": {
+        "muestra": "recaudo, cartera por tramos y gestión",
+        "escribe": [
+          "<estado>/tesoreria/<AAAA-MM>/resultados.json",
+          "<estado>/tesoreria/<AAAA-MM>/reporte-<comando>.md"
+        ]
+      },
+      "reglas": {
+        "skills": [
+          "collection-record",
+          "receivables-aging",
+          "collection-management"
+        ],
+        "script": [
+          "corrida",
+          "reporte",
+          "terminos"
+        ],
+        "calcula": true
+      },
+      "corrida": {
+        "caso": true,
+        "tambien": []
+      },
+      "prueba": {
+        "sembrado": "pago sin aplicar, pago aplicado de más, pago a otro tercero, cliente sobre el cupo, mora sin gestión, promesa incumplida, contacto fuera de horario, demasiados contactos",
+        "esperado": "las señales de collections-check de la clave; ninguna en el control"
+      }
     }
   },
   "skills": {
@@ -314,6 +353,32 @@
         "maturity_near",
         "payment_without_approval",
         "signatory_without_authority"
+      ]
+    },
+    "collection-record": {
+      "decide": "Cómo se cruza cada pago recibido con su aplicación.",
+      "escribe": [],
+      "alimenta": [
+        "payment_unidentified",
+        "payment_double_applied",
+        "payment_misapplied"
+      ]
+    },
+    "receivables-aging": {
+      "decide": "La cartera por edades contra el cupo y los días de mora de la política.",
+      "escribe": [],
+      "alimenta": [
+        "customer_over_limit",
+        "overdue_without_action"
+      ]
+    },
+    "collection-management": {
+      "decide": "Cada gestión contra su promesa y los límites de contacto de la política.",
+      "escribe": [],
+      "alimenta": [
+        "promise_broken",
+        "contact_outside_hours",
+        "contact_too_frequent"
       ]
     }
   },

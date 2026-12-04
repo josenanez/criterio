@@ -16,7 +16,8 @@
     "pago_sin_aprobacion",
     "vencimiento_cercano",
     "comision_sobre_tarifa",
-    "puente_vieja"
+    "puente_vieja",
+    "pago_sin_aplicar"
   ],
   "config": {
     "clara": {
@@ -201,6 +202,10 @@
     {
       "signal": "maturity_near",
       "key": "vence:credito_de_tesoreria"
+    },
+    {
+      "signal": "payment_unidentified",
+      "key": "pago:R05"
     },
     {
       "signal": "payment_without_approval",

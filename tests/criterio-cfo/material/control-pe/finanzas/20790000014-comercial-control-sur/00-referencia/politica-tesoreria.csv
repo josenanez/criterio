@@ -3,3 +3,10 @@ caja_minima;andino-7901;10758.00
 caja_minima;pacifico-7902;42000.00
 aprobadores;0;1
 aprobadores;60000;2
+cupo;79001;7650.00
+cupo;79002;5400.00
+cupo;79003;3600.00
+dias_mora_gestion;;30
+cobranza_hora_inicio;;7
+cobranza_hora_fin;;19
+cobranza_contactos_semana;;2

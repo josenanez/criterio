@@ -1,0 +1,3 @@
+data;hora;cnpj;canal;resultado;promesa_fecha;promesa_valor
+2026-08-20;10:00;29002;teléfono;promesa;2026-09-12;4250.00
+2026-09-21;11:30;29001;correo;recordatorio;;

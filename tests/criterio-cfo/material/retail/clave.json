@@ -16,7 +16,9 @@
     "vencimiento_cercano",
     "venta_sin_liquidar",
     "neto_distinto",
-    "comision_sobre_tarifa"
+    "comision_sobre_tarifa",
+    "sobre_cupo",
+    "fuera_de_horario"
   ],
   "config": {
     "clara": {
@@ -161,6 +163,14 @@
     {
       "signal": "bank_unreconciled",
       "key": "andino-3701:2026-09/20-bancos/andino-3701/auxiliar-libros.csv:17"
+    },
+    {
+      "signal": "contact_outside_hours",
+      "key": "hora:37002:2026-09-08:20:15"
+    },
+    {
+      "signal": "customer_over_limit",
+      "key": "cupo:37001"
     },
     {
       "signal": "declared_close_vs_evidence",

@@ -34,7 +34,7 @@ single occupation (11-3031.01), which is why Áurea lives in the CFO family and 
 ## What it does
 
 <!-- cfo:comandos · generado por scripts/familias.py; no se edita a mano -->
-### The eight commands
+### The nine commands
 
 > They are typed with the plugin prefix: `/criterio-treasury:` and autocomplete does the rest. It is the only form that resolves in a Claude Code session.
 
@@ -46,18 +46,22 @@ single occupation (11-3031.01), which is why Áurea lives in the CFO family and 
 | `/criterio-treasury:cash-position` | Each account's cash against its minimum and projection, and the currency exposure |
 | `/criterio-treasury:payment-check` | Each scheduled payment against who may approve it |
 | `/criterio-treasury:debt-watch` | Debt against its maturity and what its contract requires |
+| `/criterio-treasury:collections-check` | Collections applied, receivables against the policy and collection activity against its limits |
 | `/criterio-treasury:treasury-wake` | What treasury needs today; silent when nothing does |
 | `/criterio-treasury:share-findings` | A summary with no data to share, only if you say yes |
 <!-- /cfo:comandos -->
 
 <!-- cfo:skills · generado por scripts/familias.py; no se edita a mano -->
-### The two skills
+### The five skills
 
 They load on their own when the subject comes up. They are the knowledge the commands share, and they are consulted like a manual.
 
 | Skill | What it encapsulates | Whose it is |
 |---|---|---|
+| `collection-management` | Collection activity: promises against payments and contacts against the policy's hours and frequency | Own |
+| `collection-record` | Every payment received against the invoice or obligation it was applied to | Own |
 | `finance-intake` | Which documents the family processes, where each one goes, what the engine processes directly and what the agent extracts to the record | Copy of Clara's · also in Tomás |
+| `receivables-aging` | Receivables by age against each customer's limit and the overdue days that call for action | Own |
 | `treasury-control` | Treasury against its policy: cash against its minimum and projection, payments against their approvers and the signing-authority matrix, currency exposure and covenants calculated from the trial balance | Own |
 <!-- /cfo:skills -->
 

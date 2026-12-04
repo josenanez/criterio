@@ -1,6 +1,6 @@
 # Manual de los comandos de Criterio
 
-Los 146 comandos de las familias PMO, CFO, CLO, CCO, CISO y EA y de Rostrum. Primero la PMO, en el orden en que la usa: Alba define el producto, Samuel ejecuta un proyecto y Vera consolida el portafolio; después la CFO —Clara cierra los libros, Tomás lleva el presupuesto y Áurea la tesorería—, la CLO —Fidel lleva los contratos y Constanza el cumplimiento—, la CCO —Augusto el pronóstico y Valeria de la venta a la factura—, la CISO —Alexis el gobierno y los controles, Guillermo las vulnerabilidades y Amparo la respuesta y la recuperación— y la EA —Ofelia prepara la oficina del ejecutivo—; y al final Rostrum, que publica lo de todas. Cada comando se escribe con el prefijo de su plugin; el autocompletado hace el resto.
+Los 147 comandos de las familias PMO, CFO, CLO, CCO, CISO y EA y de Rostrum. Primero la PMO, en el orden en que la usa: Alba define el producto, Samuel ejecuta un proyecto y Vera consolida el portafolio; después la CFO —Clara cierra los libros, Tomás lleva el presupuesto y Áurea la tesorería—, la CLO —Fidel lleva los contratos y Constanza el cumplimiento—, la CCO —Augusto el pronóstico y Valeria de la venta a la factura—, la CISO —Alexis el gobierno y los controles, Guillermo las vulnerabilidades y Amparo la respuesta y la recuperación— y la EA —Ofelia prepara la oficina del ejecutivo—; y al final Rostrum, que publica lo de todas. Cada comando se escribe con el prefijo de su plugin; el autocompletado hace el resto.
 
 Este manual se genera con `scripts/manual.py` desde la tabla del README de cada plugin y su `contratos.json`, el mismo contrato que las pruebas comparan contra cada corrida. No se edita a mano.
 
@@ -959,6 +959,20 @@ Este manual se genera con `scripts/manual.py` desde la tabla del README de cada 
 **Escribe.** `<estado>/tesoreria/<AAAA-MM>/resultados.json`; `<estado>/tesoreria/<AAAA-MM>/reporte-<comando>.md`
 
 **Skills.** **treasury-control**
+
+### `/criterio-treasury:collections-check`
+
+**Qué hace.** El recaudo aplicado, la cartera contra la política y la cobranza contra sus límites
+
+**Argumento.** `[AAAA-MM]`
+
+**Procesa.** config; `<AAAA-MM>/60-tesoreria/recaudo/`; política
+
+**Muestra.** recaudo, cartera por tramos y gestión
+
+**Escribe.** `<estado>/tesoreria/<AAAA-MM>/resultados.json`; `<estado>/tesoreria/<AAAA-MM>/reporte-<comando>.md`
+
+**Skills.** **collection-record**, **receivables-aging**, **collection-management**
 
 ### `/criterio-treasury:treasury-wake`
 

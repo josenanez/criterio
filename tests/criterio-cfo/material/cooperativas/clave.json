@@ -18,7 +18,9 @@
     "firmante_sin_facultad",
     "vencimiento_cercano",
     "lote_otro_valor",
-    "puente_sin_responsable"
+    "puente_sin_responsable",
+    "aplicado_de_mas",
+    "mora_sin_gestion"
   ],
   "config": {
     "clara": {
@@ -205,6 +207,14 @@
     {
       "signal": "maturity_near",
       "key": "vence:credito_de_tesoreria"
+    },
+    {
+      "signal": "overdue_without_action",
+      "key": "mora:F24"
+    },
+    {
+      "signal": "payment_double_applied",
+      "key": "pago:R01"
     },
     {
       "signal": "reconciliation_stale",

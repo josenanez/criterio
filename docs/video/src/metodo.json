@@ -450,7 +450,22 @@
    [
     "cfo",
     "aurea",
+    "collection-management"
+   ],
+   [
+    "cfo",
+    "aurea",
+    "collection-record"
+   ],
+   [
+    "cfo",
+    "aurea",
     "finance-intake"
+   ],
+   [
+    "cfo",
+    "aurea",
+    "receivables-aging"
    ],
    [
     "cfo",
@@ -804,7 +819,7 @@
    ]
   ],
   "agentes": 27,
-  "skills": 91,
+  "skills": 94,
   "compartidas": 24,
   "roles": 12
  },

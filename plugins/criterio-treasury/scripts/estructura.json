@@ -64,7 +64,11 @@
           "carpeta": "60-tesoreria",
           "patrones": [
             "^programa",
-            "^flujo"
+            "^flujo",
+            "^recaudos",
+            "^aplicacion",
+            "^cartera",
+            "^gestiones"
           ]
         },
         {

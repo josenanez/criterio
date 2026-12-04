@@ -104,11 +104,15 @@
           "agentes": [
             "aurea"
           ],
-          "es": "El programa de pagos con quién aprobó cada uno y el flujo de caja proyectado al cierre del periodo",
-          "en": "The payment schedule with who approved each payment, and the cash flow projected to period end",
+          "es": "El programa de pagos con quién aprobó cada uno y el flujo de caja proyectado al cierre del periodo; `recaudo/` con los pagos recibidos, su aplicación, la cartera al corte y las gestiones de cobro",
+          "en": "The payment schedule with who approved each payment, and the cash flow projected to period end; `recaudo/` with payments received, their application, receivables at cut-off and collection actions",
           "patrones": [
             "^programa",
-            "^flujo"
+            "^flujo",
+            "^recaudos",
+            "^aplicacion",
+            "^cartera",
+            "^gestiones"
           ]
         },
         {

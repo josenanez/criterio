@@ -193,11 +193,11 @@
       {
         "es": [
           "Tesorería",
-          "Pagos sin las aprobaciones que pide su monto o aprobados sin facultad, caja bajo el mínimo y covenants en riesgo"
+          "Pagos sin las aprobaciones que pide su monto o aprobados sin facultad, caja bajo el mínimo y covenants en riesgo; el recaudo sin aplicar o mal aplicado, la cartera sobre el cupo o sin gestión y la cobranza fuera de su política"
         ],
         "en": [
           "Treasury",
-          "Payments without the approvals their amount requires or approved without authority, cash below the minimum and covenants at risk"
+          "Payments without the approvals their amount requires or approved without authority, cash below the minimum and covenants at risk; unapplied or misapplied collections, receivables over the limit or with no action, and collection activity outside its policy"
         ],
         "senales": [
           "cash_below_minimum",
@@ -206,7 +206,15 @@
           "payment_without_approval",
           "signatory_without_authority",
           "covenant_at_risk",
-          "maturity_near"
+          "maturity_near",
+          "payment_unidentified",
+          "payment_double_applied",
+          "payment_misapplied",
+          "customer_over_limit",
+          "overdue_without_action",
+          "promise_broken",
+          "contact_outside_hours",
+          "contact_too_frequent"
         ]
       },
       {
@@ -976,8 +984,26 @@
           }
         },
         {
-          "id": "treasury-wake",
+          "id": "collections-check",
           "n": 5,
+          "es": {
+            "etiqueta": "Recaudo y cartera",
+            "entrada": "`60-tesoreria/recaudo/` del periodo: recaudos, aplicación, cartera y gestiones; cupos, días de mora y límites de contacto en la política",
+            "proceso": "Cada pago contra su aplicación; la cartera por edades contra el cupo y los días de mora; cada gestión contra su promesa, el horario y la frecuencia de la política",
+            "reporte": "Recaudo recibido y aplicado, cartera por tramos de mora y gestiones, con los pagos sin aplicar o mal aplicados, los clientes sobre el cupo, la mora sin gestión, las promesas incumplidas y los contactos fuera de la política",
+            "entrega": "El recaudo aplicado, la cartera contra la política y la cobranza contra sus límites"
+          },
+          "en": {
+            "etiqueta": "Collections and receivables",
+            "entrada": "The period's `60-tesoreria/recaudo/`: collections, application, receivables and collection actions; credit limits, overdue days and contact limits in the policy",
+            "proceso": "Every payment against its application; receivables by age against the limit and overdue days; every action against its promise and the policy's hours and frequency",
+            "reporte": "Collections received and applied, receivables by overdue band and actions, with unapplied or misapplied payments, customers over their limit, overdue with no action, broken promises and contacts outside the policy",
+            "entrega": "Collections applied, receivables against the policy and collection activity against its limits"
+          }
+        },
+        {
+          "id": "treasury-wake",
+          "n": 6,
           "es": {
             "etiqueta": "Qué toca hoy",
             "entrada": "La configuración y las tablas",
@@ -995,6 +1021,7 @@
         },
         {
           "id": "share-findings",
+          "n": 7,
           "es": {
             "etiqueta": "Compartir hallazgos",
             "entrada": "El rastro local de las corridas de este agente, en `.criterio/corridas/`",
@@ -1008,8 +1035,7 @@
             "proceso": "The code builds a summary with no data —the plugin and its version, each command with how many times it ran and its median duration, each signal by its code with how many times it came up— and always asks whether you want to share it; nothing is sent (decision 0025)",
             "reporte": "The summary as is and, with a yes, the link to the repository's finding template, which the person opens",
             "entrega": "A summary with no data to share, only if you say yes"
-          },
-          "n": 6
+          }
         }
       ],
       "senales": [
@@ -1047,6 +1073,46 @@
           "id": "maturity_near",
           "es": "Una obligación de deuda o una inversión vence dentro de los días configurados",
           "en": "A debt obligation or an investment matures within the configured days"
+        },
+        {
+          "id": "payment_unidentified",
+          "es": "Un pago recibido no está aplicado a ninguna factura u obligación",
+          "en": "A payment received is not applied to any invoice or obligation"
+        },
+        {
+          "id": "payment_double_applied",
+          "es": "Un pago está aplicado por más de lo que vale",
+          "en": "A payment is applied for more than its amount"
+        },
+        {
+          "id": "payment_misapplied",
+          "es": "Un pago de un tercero está aplicado a la cuenta de otro",
+          "en": "One party's payment is applied to another party's account"
+        },
+        {
+          "id": "customer_over_limit",
+          "es": "Un cliente debe más que su cupo aprobado",
+          "en": "A customer owes more than its approved credit limit"
+        },
+        {
+          "id": "overdue_without_action",
+          "es": "Una factura vencida pasó los días de mora de la política sin gestión de cobro",
+          "en": "An overdue invoice passed the policy's overdue days with no collection action"
+        },
+        {
+          "id": "promise_broken",
+          "es": "Una promesa de pago venció y lo pagado no la cubre",
+          "en": "A promise to pay fell due and what was paid does not cover it"
+        },
+        {
+          "id": "contact_outside_hours",
+          "es": "Una gestión de cobro se hizo fuera del horario de la política",
+          "en": "A collection contact was made outside the policy's hours"
+        },
+        {
+          "id": "contact_too_frequent",
+          "es": "Un deudor recibió más gestiones en una semana de las que permite la política",
+          "en": "A debtor received more contacts in a week than the policy allows"
         }
       ],
       "area": "tesoreria",
@@ -1200,6 +1266,14 @@
       "es": "La ficha del cierre: lo que el agente extrae de los documentos escritos —el estado declarado, los requerimientos que llegaron por correo o en Word— con su cita",
       "en": "The close record: what the agent extracts from written documents —the declared status, the requests that arrived by email or in Word— with its citation"
     },
+    "collection-management": {
+      "es": "La gestión de cobranza: promesas contra pagos y contactos contra el horario y la frecuencia de la política",
+      "en": "Collection activity: promises against payments and contacts against the policy's hours and frequency"
+    },
+    "collection-record": {
+      "es": "Cada pago recibido contra la factura u obligación a la que se aplicó",
+      "en": "Every payment received against the invoice or obligation it was applied to"
+    },
     "committee-pack": {
       "es": "El material del comité de presupuesto como paquete de decisiones: qué entra, cómo se presenta cada punto con su cifra y su cita, y los compromisos del comité anterior",
       "en": "The budget committee material as a decision pack: what goes in, how each point is presented with its figure and citation, and the previous committee's commitments"
@@ -1223,6 +1297,10 @@
     "operational-reconciliation": {
       "es": "Las interfaces del core contra contabilidad, lote por lote: sin contabilizar, dos veces, por otro valor o sin origen",
       "en": "Core interfaces against the books, batch by batch: not posted, posted twice, another amount or no origin"
+    },
+    "receivables-aging": {
+      "es": "La cartera por edades contra el cupo de cada cliente y los días de mora que piden gestión",
+      "en": "Receivables by age against each customer's limit and the overdue days that call for action"
     },
     "reconciliation": {
       "es": "Cómo concilia el motor: el extracto contra el auxiliar de libros en tres pasadas, la clasificación de cada partida abierta, su antigüedad, y el mayor contra el auxiliar de cada cuenta",

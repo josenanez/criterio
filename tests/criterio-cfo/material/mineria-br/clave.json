@@ -14,7 +14,9 @@
     "version_distinta",
     "covenant_riesgo",
     "caja_bajo_minimo",
-    "firmante_sin_facultad"
+    "firmante_sin_facultad",
+    "aplicado_de_mas",
+    "fuera_de_horario"
   ],
   "config": {
     "clara": {
@@ -186,6 +188,10 @@
       "key": "caja:bandeirante-3101"
     },
     {
+      "signal": "contact_outside_hours",
+      "key": "hora:31002:2026-09-08:20:15"
+    },
+    {
       "signal": "covenant_at_risk",
       "key": "covenant:capital_de_giro:liquidez_corrente"
     },
@@ -196,6 +202,10 @@
     {
       "signal": "forecast_stale",
       "key": "stale:Operações:Transporte"
+    },
+    {
+      "signal": "payment_double_applied",
+      "key": "pago:R01"
     },
     {
       "signal": "recorded_without_einvoice",

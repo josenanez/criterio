@@ -18,7 +18,8 @@
     "covenant_riesgo",
     "pago_sin_aprobacion",
     "caja_desviada",
-    "puente_vieja"
+    "puente_vieja",
+    "a_otro_tercero"
   ],
   "config": {
     "clara": {
@@ -208,6 +209,10 @@
     {
       "signal": "einvoice_not_recorded",
       "key": "xml:2026-09/30-facturacion/recibidas/fr-002-001-000000290.xml"
+    },
+    {
+      "signal": "payment_misapplied",
+      "key": "pago:R03:tercero"
     },
     {
       "signal": "payment_without_approval",

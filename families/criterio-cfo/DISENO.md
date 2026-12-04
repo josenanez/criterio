@@ -2,7 +2,7 @@
 
 # criterio-cfo · the family design
 
-**Status: built and tested on synthetic material.** The thirty commands, the sixteen skills and the calculation
+**Status: built and tested on synthetic material.** The thirty-one commands, the nineteen skills and the calculation
 engine are built; the engine passes its deterministic test against the material of four industries
 and two control entities (`tests/criterio-cfo/`), and the agents passed the full round on the six entities ([the rounds](../../tests/evidencias/familias/cfo/RONDAS.md)).
 Scope in [ADR 0006](../../docs/decisions/0006-scope-cfo.md); how the work is split between the
@@ -128,6 +128,14 @@ rule 2). Where each document goes, in the [recommended folder structure](README.
 | `signatory_without_authority` | Whoever approves a payment lacks the authority in the signing-authority matrix, or is not in it |
 | `covenant_at_risk` | A debt-contract ratio, calculated from the trial balance Clara closes, crosses its limit or comes within the margin of it |
 | `maturity_near` | A debt obligation or an investment matures within the configured days |
+| `payment_unidentified` | A payment received is not applied to any invoice or obligation |
+| `payment_double_applied` | A payment is applied for more than its amount |
+| `payment_misapplied` | One party's payment is applied to another party's account |
+| `customer_over_limit` | A customer owes more than its approved credit limit |
+| `overdue_without_action` | An overdue invoice passed the policy's overdue days with no collection action |
+| `promise_broken` | A promise to pay fell due and what was paid does not cover it |
+| `contact_outside_hours` | A collection contact was made outside the policy's hours |
+| `contact_too_frequent` | A debtor received more contacts in a week than the policy allows |
 <!-- /cfo:senales -->
 
 Thresholds are each organisation's configuration, with a declared default value; none of them is a
@@ -245,8 +253,9 @@ written assumption, and the committee's decision is made by a person.
 | 2 | `cash-position` | The period's statements, the projection and the policy | The last balance of each account against its minimum and its projection; consolidated cash; the position in other currencies converted at the policy's rate | By account: balance, minimum, projected and deviation; consolidated cash; exposure by currency against its limit |
 | 3 | `payment-check` | The payment schedule, the policy and the signing-authority matrix | Each payment against the approvals the policy requires for its amount and against the authority of each approver | By payment: amount, who approved and how many approvals it requires; those without them and who signed without authority |
 | 4 | `debt-watch` | The debt register, the covenants and the trial balance of the period Clara closes | The days left on each obligation and investment; each covenant calculated from the trial balance, against its limit | The covenants with their value, limit and status; the obligations by maturity |
-| 5 | `treasury-wake` | The configuration and the tables | Decides what is due: payments in the next five days, obligations entering their maturity window and a weekly review | What ran and what it found; if nothing is due, it stays silent |
-| 6 | `share-findings` | The local trail of this agent's runs, in `.criterio/corridas/` | The code builds a summary with no data —the plugin and its version, each command with how many times it ran and its median duration, each signal by its code with how many times it came up— and always asks whether you want to share it; nothing is sent (decision 0025) | The summary as is and, with a yes, the link to the repository's finding template, which the person opens |
+| 5 | `collections-check` | The period's `60-tesoreria/recaudo/`: collections, application, receivables and collection actions; credit limits, overdue days and contact limits in the policy | Every payment against its application; receivables by age against the limit and overdue days; every action against its promise and the policy's hours and frequency | Collections received and applied, receivables by overdue band and actions, with unapplied or misapplied payments, customers over their limit, overdue with no action, broken promises and contacts outside the policy |
+| 6 | `treasury-wake` | The configuration and the tables | Decides what is due: payments in the next five days, obligations entering their maturity window and a weekly review | What ran and what it found; if nothing is due, it stays silent |
+| 7 | `share-findings` | The local trail of this agent's runs, in `.criterio/corridas/` | The code builds a summary with no data —the plugin and its version, each command with how many times it ran and its median duration, each signal by its code with how many times it came up— and always asks whether you want to share it; nothing is sent (decision 0025) | The summary as is and, with a yes, the link to the repository's finding template, which the person opens |
 <!-- /cfo:comandos-aurea -->
 
 ## What is reused from the PMO family

@@ -466,24 +466,26 @@
       "industrias": [],
       "paises": [],
       "es": {
-        "titulo": "La conciliación operativa: interfaces del core, cuentas puente y adquirentes",
+        "titulo": "La conciliación operativa y el recaudo: interfaces del core, cuentas puente, adquirentes y cartera",
         "entra": [
           "Clara concilia cada interfaz del core contra lo contabilizado, lote por lote: ACH, canje, cajeros, corresponsales o el switch de tarjetas",
           "Las cuentas puente y por aplicar, con la antigüedad de cada partida y el responsable de cada cuenta",
           "Las ventas con tarjeta y por pasarela contra la liquidación del adquirente y su tarifa pactada",
-          "Los comandos ops-reconcile y acquirer-check, con sus skills operational-reconciliation, suspense-accounts y acquirer-settlement"
+          "Áurea cruza cada pago recibido con su aplicación, la cartera por edades con el cupo y los días de mora de la política, y cada gestión de cobro con su promesa y los límites de contacto que fija la organización",
+          "Los comandos ops-reconcile, acquirer-check y collections-check, con sus skills operational-reconciliation, suspense-accounts, acquirer-settlement, collection-record, receivables-aging y collection-management"
         ],
-        "prueba": "El motor contra la clave de las 43 entidades: 417 señales levantadas, ninguna de más y ninguna en los controles; falta la ronda con el agente"
+        "prueba": "El motor contra la clave de las 43 entidades: 431 señales levantadas, ninguna de más y ninguna en los controles; falta la ronda con los agentes"
       },
       "en": {
-        "titulo": "Operational reconciliation: core interfaces, suspense accounts and acquirers",
+        "titulo": "Operational reconciliation and collections: core interfaces, suspense accounts, acquirers and receivables",
         "entra": [
           "Clara reconciles every core interface against what was posted, batch by batch: ACH, clearing, ATMs, banking agents or the card switch",
           "Suspense and unapplied accounts, with every item's age and every account's owner",
           "Card and gateway sales against the acquirer's settlement and its agreed rate",
-          "The ops-reconcile and acquirer-check commands, with their skills operational-reconciliation, suspense-accounts and acquirer-settlement"
+          "Áurea matches every payment received with its application, receivables by age with the policy's limit and overdue days, and every collection action with its promise and the contact limits the organisation sets",
+          "The ops-reconcile, acquirer-check and collections-check commands, with their skills operational-reconciliation, suspense-accounts, acquirer-settlement, collection-record, receivables-aging and collection-management"
         ],
-        "prueba": "The engine against the key for all 43 entities: 417 signals raised, none extra and none in the controls; the round with the agent is pending"
+        "prueba": "The engine against the key for all 43 entities: 431 signals raised, none extra and none in the controls; the round with the agents is pending"
       }
     }
   ]

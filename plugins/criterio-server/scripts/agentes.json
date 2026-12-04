@@ -759,6 +759,10 @@
             {
               "id": "debt-watch",
               "etiqueta": "La deuda y sus covenants"
+            },
+            {
+              "id": "collections-check",
+              "etiqueta": "Recaudo y cartera"
             }
           ]
         },
@@ -2524,6 +2528,8 @@
     "compliance_obligation_overdue": "Una obligación de la matriz pasó su fecha límite sin evidencia",
     "consent_missing": "No hay autorización de tratamiento de datos del candidato, o es posterior a recibir sus datos",
     "contact_base_without_consent": "Una base de contactos usada en una campaña no tiene autorización para mercadeo",
+    "contact_outside_hours": "Una gestión de cobro se hizo fuera del horario de la política",
+    "contact_too_frequent": "Un deudor recibió más gestiones en una semana de las que permite la política",
     "continuity_test_overdue": "La prueba del plan de continuidad o de recuperación pasó su fecha, o no hay ninguna",
     "contract_expired_active": "El registro reporta vigente un contrato cuya fecha de terminación ya pasó",
     "contract_expiring": "Un contrato vence dentro de los días configurados y no tiene una decisión registrada de renovar o terminar",
@@ -2535,6 +2541,7 @@
     "counterparty_certificate_stale": "El certificado de la contraparte tenía más días de los configurados cuando se firmó",
     "covenant_at_risk": "Un indicador de un contrato de deuda, calculado desde el balance que cierra Clara, cruza su límite o queda a menos del margen de él",
     "critical_data_without_rule": "Un dato marcado como crítico no tiene ninguna regla de calidad",
+    "customer_over_limit": "Un cliente debe más que su cupo aprobado",
     "cutoff_mismatch": "La cifra del informe es la de la fuente en un corte distinto al que el informe declara",
     "dataset_without_classification": "Un conjunto no tiene su clasificación de confidencialidad",
     "dataset_without_owner": "Un conjunto de datos del catálogo no tiene un dueño de negocio",
@@ -2602,7 +2609,11 @@
     "notice_deadline_near": "La fecha límite del preaviso de no renovación de un contrato con renovación automática cae dentro de los días configurados",
     "obligation_without_owner": "Una obligación de la matriz no tiene responsable",
     "obligation_without_source": "Una obligación de la matriz no cita la norma, el contrato o la política de la que sale",
+    "overdue_without_action": "Una factura vencida pasó los días de mora de la política sin gestión de cobro",
     "payment_after_termination": "Hay pagos con fecha posterior a la terminación del contrato",
+    "payment_double_applied": "Un pago está aplicado por más de lo que vale",
+    "payment_misapplied": "Un pago de un tercero está aplicado a la cuenta de otro",
+    "payment_unidentified": "Un pago recibido no está aplicado a ninguna factura u obligación",
     "payment_without_approval": "Un pago programado no tiene las aprobaciones que pide la política para su monto",
     "payments_over_value": "Lo pagado supera el valor del contrato más sus otrosíes",
     "personal_data_unregistered": "Un conjunto con datos personales no está en el registro de bases de datos personales de la organización",
@@ -2619,6 +2630,7 @@
     "profile_without_occupation": "Un perfil no tiene un código de ocupación que lo ate a un estándar, o su código no está en el estándar",
     "profiles_overlap": "Dos perfiles comparten la ocupación y la mayor parte de sus requisitos",
     "project_budget_mismatch": "El presupuesto de un proyecto en su ficha no es el que tiene asignado el área",
+    "promise_broken": "Una promesa de pago venció y lo pagado no la cubre",
     "promotion_terms_missing": "Una promoción no publica su vigencia o sus condiciones de modo y lugar",
     "protected_data_received": "Llegó un dato que no se debe tratar —fotografía, edad, documento de identidad, salud—, y se excluye del análisis",
     "public_contract_not_published": "Un contrato de una entidad pública no se publicó en el sistema nacional dentro del plazo de la ley de su país",

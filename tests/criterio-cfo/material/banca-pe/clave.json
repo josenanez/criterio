@@ -16,7 +16,8 @@
     "firmante_sin_facultad",
     "vencimiento_cercano",
     "lote_doble",
-    "lote_sin_origen"
+    "lote_sin_origen",
+    "demasiados_contactos"
   ],
   "config": {
     "clara": {
@@ -172,6 +173,10 @@
     {
       "signal": "close_task_done_without_evidence",
       "key": "tarea:C-02"
+    },
+    {
+      "signal": "contact_too_frequent",
+      "key": "semana:71002:2026-38"
     },
     {
       "signal": "declared_close_vs_evidence",

@@ -62,7 +62,7 @@ estado-finanzas/
 | `30-facturacion/` | `emitidas/` y `recibidas/`, con el XML de la DIAN (F-01), del SRI (F-04), de la SUNAT (F-13), del SII (F-16) o del SAT (F-19) | Clara |
 | `40-soportes/` | La evidencia de cada tarea del checklist —actas, correos, conciliaciones firmadas—, con el id de la tarea al inicio del nombre | Clara |
 | `50-auditoria/` | `requerimientos/` y `respuestas/` del auditor | Clara |
-| `60-tesoreria/` | El programa de pagos con quién aprobó cada uno y el flujo de caja proyectado al cierre del periodo | Áurea |
+| `60-tesoreria/` | El programa de pagos con quién aprobó cada uno y el flujo de caja proyectado al cierre del periodo; `recaudo/` con los pagos recibidos, su aplicación, la cartera al corte y las gestiones de cobro | Áurea |
 | `70-operaciones/` | `interfaces/<interfaz>/` con el archivo del core y lo contabilizado, por lote (ACH, canje, cajeros, corresponsales, tarjetas); `adquirentes/<adquirente>/` con las ventas y la liquidación | Clara |
 
 **`presupuesto-<AAAA>/`** · Un año presupuestal

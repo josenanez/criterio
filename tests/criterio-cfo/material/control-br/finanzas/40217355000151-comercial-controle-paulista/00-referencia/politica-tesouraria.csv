@@ -3,3 +3,10 @@ caixa_minimo;bandeirante-4301;37663.42
 caixa_minimo;litoral-4302;56000.00
 aprovadores;0;1
 aprovadores;80000;2
+cupo;43001;10200.00
+cupo;43002;7200.00
+cupo;43003;4800.00
+dias_mora_gestion;;30
+cobranza_hora_inicio;;7
+cobranza_hora_fin;;19
+cobranza_contactos_semana;;2

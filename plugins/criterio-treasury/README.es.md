@@ -34,7 +34,7 @@ una misma ocupación (11-3031.01), y por eso Áurea vive en la familia CFO y no 
 ## Qué hace
 
 <!-- cfo:comandos · generado por scripts/familias.py; no se edita a mano -->
-### Los ocho comandos
+### Los nueve comandos
 
 > Se escriben con el prefijo del plugin: `/criterio-treasury:` y autocompletar hace el resto. Es la única forma que resuelve en una sesión de Claude Code.
 
@@ -46,18 +46,22 @@ una misma ocupación (11-3031.01), y por eso Áurea vive en la familia CFO y no 
 | `/criterio-treasury:cash-position` | La caja de cada cuenta contra su mínimo y su proyección, y la exposición cambiaria |
 | `/criterio-treasury:payment-check` | Cada pago programado contra quién puede aprobarlo |
 | `/criterio-treasury:debt-watch` | La deuda contra su vencimiento y lo que exige su contrato |
+| `/criterio-treasury:collections-check` | El recaudo aplicado, la cartera contra la política y la cobranza contra sus límites |
 | `/criterio-treasury:treasury-wake` | Lo que toca hoy en la tesorería; si no toca nada, se calla |
 | `/criterio-treasury:share-findings` | Un resumen sin datos para compartir, solo si dices que sí |
 <!-- /cfo:comandos -->
 
 <!-- cfo:skills · generado por scripts/familias.py; no se edita a mano -->
-### Los dos skills
+### Los cinco skills
 
 Se cargan solos cuando el tema aparece. Son el conocimiento que los comandos comparten, y se consultan como un manual.
 
 | Skill | Qué encapsula | De quién es |
 |---|---|---|
+| `collection-management` | La gestión de cobranza: promesas contra pagos y contactos contra el horario y la frecuencia de la política | Propio |
+| `collection-record` | Cada pago recibido contra la factura u obligación a la que se aplicó | Propio |
 | `finance-intake` | Qué documentos procesa la familia, dónde va cada uno, qué procesa el motor directamente y qué extrae el agente a la ficha | Copia de Clara · también en Tomás |
+| `receivables-aging` | La cartera por edades contra el cupo de cada cliente y los días de mora que piden gestión | Propio |
 | `treasury-control` | La tesorería contra su política: la caja contra su mínimo y su proyección, los pagos contra sus aprobadores y la matriz de firmas, la exposición cambiaria y los covenants calculados desde el balance | Propio |
 <!-- /cfo:skills -->
 

@@ -834,6 +834,8 @@ SEVERIDAD = {
     "interface_unposted": 1, "interface_double_posted": 1, "interface_difference": 2,
     "suspense_item_aged": 2, "suspense_without_owner": 3,
     "settlement_short": 2, "fee_over_rate": 2, "sale_unsettled": 2,
+    "payment_unidentified": 2, "payment_double_applied": 1, "payment_misapplied": 2, "customer_over_limit": 2,
+    "overdue_without_action": 2, "promise_broken": 3, "contact_outside_hours": 2, "contact_too_frequent": 2,
 }
 N.SEVERIDAD.update(SEVERIDAD)
 
@@ -2241,6 +2243,10 @@ def politica(cfg: dict) -> dict:
             out["cita"][f"exposicion:{ref.upper()}"] = cita
         elif c == "tasa":
             out["tasa"][ref.upper()] = v
+        elif c == "cupo":
+            out.setdefault("cupo", {})[ident(ref)] = (v, cita)
+        elif c in ("dias_mora_gestion", "cobranza_hora_inicio", "cobranza_hora_fin", "cobranza_contactos_semana"):
+            out.setdefault("cobranza", {})[c] = (v, cita)
     out["aprobadores"].sort(key=lambda x: x[0])
     return out
 
@@ -2420,12 +2426,160 @@ def deuda(cfg: dict, periodo: str, hoy: dt.date) -> dict:
     return out
 
 
+# ================================================================ Áurea · el recaudo y la cartera
+
+def _hora(v) -> float | None:
+    """La hora de una gestión, en horas decimales: «14:30», «2:30 p. m.», «1430»."""
+    s = N.canon(str(v or "")).replace(".", "").replace(" ", "")
+    m = re.match(r"(\d{1,2}):?(\d{2})?(am|pm)?", s)
+    if not m:
+        return None
+    h, mi = int(m.group(1)), int(m.group(2) or 0)
+    if m.group(3) == "pm" and h < 12:
+        h += 12
+    if m.group(3) == "am" and h == 12:
+        h = 0
+    return h + mi / 60 if h < 24 and mi < 60 else None
+
+
+def recaudo(cfg: dict, periodo: str, hoy: dt.date, pol: dict) -> dict:
+    """El recaudo aplicado, la cartera contra la política de crédito y la gestión de cobranza.
+
+    En `<AAAA-MM>/60-tesoreria/recaudo/`: `recaudos.*` (fecha, referencia, tercero, valor, canal) —cada
+    pago recibido—, `aplicacion.*` (referencia, documento, tercero, valor) —a qué factura u obligación
+    se aplicó—, `cartera.*` (documento, tercero, vencimiento, valor) —lo que se debe al corte— y
+    `gestiones.*` (fecha, hora, tercero, canal, resultado, promesa_fecha, promesa_valor). El cupo de
+    cada cliente, los días de mora que piden gestión y los límites de contacto salen de la política
+    de tesorería: los fija la organización con la ley de su país, no el código."""
+    docs = cfg["_docs"]
+    carpeta = docs / periodo / "60-tesoreria" / "recaudo"
+    tol = tolerancias(cfg)[0]
+    corte = fin_de_mes(periodo)
+    cols = cfg.get("columns") or {}
+    cob = pol.get("cobranza") or {}
+    out = {"periodo": periodo, "recaudo": None, "cartera": None, "gestion": None, "alertas": [], "no_procesado": []}
+    if not carpeta.is_dir():
+        return out
+    rc, ap, ca, ge = (buscar(carpeta, x) for x in ("recaudos", "aplicacion", "cartera", "gestiones"))
+    pagos_por_tercero: dict[str, list] = {}
+    if rc:
+        tr_ = Tabla(rc[0], ["referencia", "valor"], ["fecha", "tercero", "canal"], cols.get("collections"))
+        ta = Tabla(ap[0], ["referencia", "valor"], ["documento", "tercero"], cols.get("collections_applied")) if ap else None
+        for t in (tr_, ta):
+            if t is not None and t.faltan:
+                out["no_procesado"].append({"archivo": rel(t.ruta, docs), "motivo": f"faltan las columnas {', '.join(t.faltan)}"})
+        if not tr_.faltan:
+            apl: dict[str, list] = {}
+            if ta is not None and not ta.faltan:
+                for y in ta.filas:
+                    apl.setdefault(ident(y["referencia"]), []).append(y)
+            elif ta is None:
+                out["no_procesado"].append({"archivo": rel(carpeta, docs) + "/", "motivo": "no está la aplicación del recaudo: los pagos no se pueden cruzar con lo que pagan"})
+            recibido = aplicado = 0.0
+            sin = dobles = otro = 0
+            for x in tr_.filas:
+                v = numero(x["valor"]) or 0.0
+                recibido += v
+                ref = ident(x["referencia"])
+                quien = ident(x.get("tercero") or "")
+                if quien:
+                    pagos_por_tercero.setdefault(quien, []).append((fecha(x.get("fecha")), v))
+                if ta is None or ta.faltan:
+                    continue
+                ys = apl.get(ref) or []
+                va = sum(numero(y["valor"]) or 0.0 for y in ys)
+                aplicado += va
+                if not ys:
+                    sin += 1
+                    out["alertas"].append(alerta("payment_unidentified", f"el pago {x['referencia']} del {iso(fecha(x.get('fecha')))} por {mon(v)} no está aplicado a ninguna factura",
+                                                 tr_.cita(x, docs), v, clave=f"pago:{ref}"))
+                elif va > v + tol:
+                    dobles += 1
+                    out["alertas"].append(alerta("payment_double_applied", f"el pago {x['referencia']} por {mon(v)} está aplicado por {mon(va)}",
+                                                 [tr_.cita(x, docs)] + [ta.cita(y, docs) for y in ys], va - v, clave=f"pago:{ref}"))
+                if ys and quien and any(ident(y.get("tercero") or "") not in ("", quien) for y in ys):
+                    otro += 1
+                    out["alertas"].append(alerta("payment_misapplied", f"el pago {x['referencia']} es de {x.get('tercero')} y está aplicado a la cuenta de otro tercero",
+                                                 [tr_.cita(x, docs)] + [ta.cita(y, docs) for y in ys if ident(y.get("tercero") or "") not in ("", quien)], v, clave=f"pago:{ref}:tercero"))
+            out["recaudo"] = {"pagos": len(tr_.filas), "recibido": redondo(recibido), "aplicado": redondo(aplicado),
+                              "sin_aplicar": sin, "aplicados_de_mas": dobles, "a_otro_tercero": otro, "cita": {"archivo": rel(tr_.ruta, docs)}}
+    gestiones = []
+    if ge:
+        tg = Tabla(ge[0], ["fecha", "tercero"], ["hora", "canal", "resultado", "promesa_fecha", "promesa_valor"], cols.get("collection_actions"))
+        if tg.faltan:
+            out["no_procesado"].append({"archivo": rel(tg.ruta, docs), "motivo": f"faltan las columnas {', '.join(tg.faltan)}"})
+        else:
+            gestiones = [(x, fecha(x["fecha"]), ident(x["tercero"]), tg) for x in tg.filas]
+    if ca:
+        tc = Tabla(ca[0], ["documento", "tercero", "valor"], ["vencimiento", "fecha"], cols.get("receivables"))
+        if tc.faltan:
+            out["no_procesado"].append({"archivo": rel(tc.ruta, docs), "motivo": f"faltan las columnas {', '.join(tc.faltan)}"})
+        else:
+            dias_gestion = cob.get("dias_mora_gestion")
+            por_tercero: dict[str, list] = {}
+            tramos = {k: 0.0 for k in ("al día", "1-30", "31-60", "61-90", "más de 90")}
+            for x in tc.filas:
+                v = numero(x["valor"]) or 0.0
+                ven = fecha(x.get("vencimiento"))
+                mora = (corte - ven).days if ven else None
+                tramo = "al día" if mora is None or mora <= 0 else "1-30" if mora <= 30 else "31-60" if mora <= 60 else "61-90" if mora <= 90 else "más de 90"
+                tramos[tramo] += v
+                quien = ident(x["tercero"])
+                por_tercero.setdefault(quien, []).append((x, v, mora))
+                if dias_gestion and mora is not None and mora > dias_gestion[0]:
+                    g = [d for _x, d, q, _t in gestiones if q == quien and d and ven and d >= ven]
+                    if not g:
+                        out["alertas"].append(alerta("overdue_without_action", f"la factura {x['documento']} de {x['tercero']} lleva {mora} días vencida por {mon(v)} y no tiene gestión de cobro registrada",
+                                                     [tc.cita(x, docs), dias_gestion[1]], v, dias=mora, clave=f"mora:{ident(x['documento'])}"))
+            for quien, xs in sorted(por_tercero.items()):
+                cupo = (pol.get("cupo") or {}).get(quien)
+                saldo = sum(v for _x, v, _m in xs)
+                if cupo and saldo > cupo[0] + tol:
+                    out["alertas"].append(alerta("customer_over_limit", f"{xs[0][0]['tercero']} debe {mon(saldo)} y su cupo es {mon(cupo[0])}",
+                                                 [tc.cita(xs[0][0], docs), cupo[1]], saldo - cupo[0], clave=f"cupo:{quien}"))
+            if not pol.get("cupo"):
+                out["no_procesado"].append({"archivo": "00-referencia/", "motivo": "la política no trae cupos por cliente: la cartera no se compara con el cupo"})
+            out["cartera"] = {"documentos": len(tc.filas), "clientes": len(por_tercero), "total": redondo(sum(tramos.values())),
+                              "por_tramo": {k: redondo(v) for k, v in tramos.items()}, "cita": {"archivo": rel(tc.ruta, docs)}}
+    if gestiones:
+        ini, fin = cob.get("cobranza_hora_inicio"), cob.get("cobranza_hora_fin")
+        maximo = cob.get("cobranza_contactos_semana")
+        fuera = frec = rotas = 0
+        semanas: dict[tuple, list] = {}
+        for x, d, quien, tg in gestiones:
+            h = _hora(x.get("hora"))
+            if ini and fin and h is not None and (h < ini[0] or h >= fin[0] or (d and d.weekday() == 6)):
+                fuera += 1
+                out["alertas"].append(alerta("contact_outside_hours", f"la gestión a {x['tercero']} del {iso(d)} a las {x.get('hora')} está fuera del horario de la política ({ini[0]:g} a {fin[0]:g} h)",
+                                             [tg.cita(x, docs), ini[1]], clave=f"hora:{quien}:{iso(d)}:{x.get('hora')}"))
+            if d:
+                semanas.setdefault((quien, d.isocalendar()[0], d.isocalendar()[1]), []).append((x, tg))
+            pf, pv = fecha(x.get("promesa_fecha")), numero(x.get("promesa_valor"))
+            if pf and pv and pf < hoy:
+                pagado = sum(v for f_, v in pagos_por_tercero.get(quien, []) if f_ and d and d <= f_ <= pf)
+                if pagado + tol < pv:
+                    rotas += 1
+                    out["alertas"].append(alerta("promise_broken", f"{x['tercero']} prometió pagar {mon(pv)} el {iso(pf)} y pagó {mon(pagado)}",
+                                                 tg.cita(x, docs), pv - pagado, dias=(hoy - pf).days, clave=f"promesa:{quien}:{iso(pf)}"))
+        if maximo:
+            for (quien, anio, sem), xs in sorted(semanas.items()):
+                if len(xs) > maximo[0]:
+                    frec += 1
+                    out["alertas"].append(alerta("contact_too_frequent", f"{xs[0][0]['tercero']} recibió {len(xs)} gestiones en la semana {sem} de {anio} y la política permite {maximo[0]:g}",
+                                                 [t.cita(x, docs) for x, t in xs] + [maximo[1]], clave=f"semana:{quien}:{anio}-{sem:02d}"))
+        if not (ini and fin) and not maximo:
+            out["no_procesado"].append({"archivo": "00-referencia/", "motivo": "la política no trae horario ni límite de contactos de cobranza: las gestiones no se comparan con ellos"})
+        out["gestion"] = {"gestiones": len(gestiones), "fuera_de_horario": fuera, "semanas_sobre_el_limite": frec, "promesas_incumplidas": rotas}
+    return out
+
+
 def aurea(cfg: dict, periodo: str, hoy: dt.date) -> dict:
     _PAIS[0] = N.pais_de(cfg)
     estado = cfg["_estado"] / "tesoreria" / periodo
     ficha = leer_json(estado / "ficha.json", {}) or {}
     pol = politica(cfg)
-    partes = {"cash-position": caja(cfg, periodo, pol), "payment-check": pagos(cfg, periodo, pol), "debt-watch": deuda(cfg, periodo, hoy)}
+    partes = {"cash-position": caja(cfg, periodo, pol), "payment-check": pagos(cfg, periodo, pol), "debt-watch": deuda(cfg, periodo, hoy),
+              "collections-check": recaudo(cfg, periodo, hoy, pol)}
     no_proc = [x for p in partes.values() for x in p.pop("no_procesado")]
     if not pol["caja_minima"] and not pol["aprobadores"]:
         no_proc.append({"archivo": "00-referencia/", "motivo": "no está la política de tesorería: sin ella no hay mínimo de caja ni aprobadores por monto"})
@@ -2458,6 +2612,8 @@ SENALES_DE = {
     "cash-position": {"cash_below_minimum", "cash_vs_forecast", "fx_exposure_over_limit"},
     "payment-check": {"payment_without_approval", "signatory_without_authority"},
     "debt-watch": {"covenant_at_risk", "maturity_near"},
+    "collections-check": {"payment_unidentified", "payment_double_applied", "payment_misapplied", "customer_over_limit",
+                          "overdue_without_action", "promise_broken", "contact_outside_hours", "contact_too_frequent"},
 }
 
 
@@ -2506,6 +2662,19 @@ def _cuerpo(r: dict, comando: str, p: dict | None) -> list[str]:
             l.append("")
         if not p.get("interfaces") and not p.get("cuentas_puente"):
             l += ["No hay interfaces en `70-operaciones/interfaces/` ni cuentas puente en `accounts.suspense` de la configuración.", ""]
+    elif comando == "collections-check" and p:
+        if p.get("recaudo"):
+            x = p["recaudo"]
+            l += [f"**Recaudo:** {x['pagos']} pagos por {_m(x['recibido'])} · aplicado {_m(x['aplicado'])} · sin aplicar {x['sin_aplicar']} · aplicados de más {x['aplicados_de_mas']} · a otro tercero {x['a_otro_tercero']}", ""]
+        if p.get("cartera"):
+            x = p["cartera"]
+            l += [f"**Cartera:** {x['documentos']} documentos de {x['clientes']} clientes por {_m(x['total'])}", "",
+                  "| Al día | 1–30 | 31–60 | 61–90 | Más de 90 |", "|---|---|---|---|---|", "| " + " | ".join(_m(x["por_tramo"][k]) for k in ("al día", "1-30", "31-60", "61-90", "más de 90")) + " |", ""]
+        if p.get("gestion"):
+            x = p["gestion"]
+            l += [f"**Gestión de cobranza:** {x['gestiones']} gestiones · fuera de horario {x['fuera_de_horario']} · semanas sobre el límite {x['semanas_sobre_el_limite']} · promesas incumplidas {x['promesas_incumplidas']}", ""]
+        if not (p.get("recaudo") or p.get("cartera") or p.get("gestion")):
+            l += ["No hay recaudo, cartera ni gestiones en `60-tesoreria/recaudo/`.", ""]
     elif comando == "acquirer-check" and p:
         if p.get("adquirentes"):
             l += ["| Adquirente | Vendido | Neto liquidado | Comisión | Tarifa pactada | Sin liquidar | Neto distinto | Sobre la tarifa |", "|---|---|---|---|---|---|---|---|"]
@@ -3493,6 +3662,29 @@ def selftest() -> int:
            sorted((a["signal"], a["key"]) for a in rq["alertas"]), [("fee_over_rate", "redpagos:V2:tarifa"), ("settlement_short", "redpagos:V2")])
         rq = adquirentes({"_docs": d3, "thresholds": {"amount_tolerance": 0.01}}, "2026-09", dt.date(2026, 10, 10))
         ok("adquirentes: diez días después, la venta sin liquidar", [a["key"] for a in rq["alertas"] if a["signal"] == "sale_unsettled"], ["redpagos:V3"])
+
+    # Áurea · el recaudo, la cartera y la gestión de cobranza.
+    with _tf2.TemporaryDirectory() as t4:
+        d4 = Path(t4) / "docs"
+        rr = d4 / "2026-09" / "60-tesoreria" / "recaudo"
+        _csv(rr / "recaudos.csv", [["fecha", "referencia", "tercero", "valor"], ["2026-09-10", "R-1", "800", "100"], ["2026-09-12", "R-2", "801", "50"],
+             ["2026-09-15", "R-3", "802", "70"], ["2026-09-20", "R-4", "803", "40"]])
+        _csv(rr / "aplicacion.csv", [["referencia", "documento", "tercero", "valor"], ["R-1", "F-1", "800", "100"], ["R-2", "F-2", "801", "50"],
+             ["R-2", "F-3", "801", "50"], ["R-3", "F-4", "899", "70"]])
+        _csv(rr / "cartera.csv", [["documento", "tercero", "vencimiento", "valor"], ["F-10", "800", "2026-07-01", "300"], ["F-11", "801", "2026-09-20", "20"],
+             ["F-12", "803", "2026-06-01", "90"]])
+        _csv(rr / "gestiones.csv", [["fecha", "hora", "tercero", "canal", "resultado", "promesa_fecha", "promesa_valor"],
+             ["2026-09-01", "10:00", "803", "teléfono", "promesa", "2026-09-15", "60"], ["2026-09-02", "21:30", "803", "teléfono", "sin respuesta", "", ""],
+             ["2026-09-03", "9:00", "803", "teléfono", "sin respuesta", "", ""], ["2026-09-04", "9:00", "803", "teléfono", "sin respuesta", "", ""]])
+        _csv(d4 / "00-referencia" / "politica-tesoreria.csv", [["concepto", "referencia", "valor"], ["cupo", "800", "250"], ["dias_mora_gestion", "", "30"],
+             ["cobranza_hora_inicio", "", "7"], ["cobranza_hora_fin", "", "19"], ["cobranza_contactos_semana", "", "2"]])
+        cfg4 = {"_docs": d4, "thresholds": {"amount_tolerance": 0.01}}
+        rk = recaudo(cfg4, "2026-09", dt.date(2026, 10, 1), politica(cfg4))
+        ok("recaudo: sin aplicar, aplicado de más, a otro tercero, sobre el cupo, mora sin gestión, promesa rota, fuera de horario y demasiados contactos",
+           sorted((a["signal"], a["key"]) for a in rk["alertas"]),
+           [("contact_outside_hours", "hora:803:2026-09-02:21:30"), ("contact_too_frequent", "semana:803:2026-36"), ("customer_over_limit", "cupo:800"),
+            ("overdue_without_action", "mora:F10"), ("payment_double_applied", "pago:R2"), ("payment_misapplied", "pago:R3:tercero"),
+            ("payment_unidentified", "pago:R4"), ("promise_broken", "promesa:803:2026-09-15")])
 
     print(f"\n{'OK' if not fallas else str(len(fallas)) + ' FALLAS'}")
     return 1 if fallas else 0

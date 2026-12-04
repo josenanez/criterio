@@ -5,3 +5,10 @@ aprobadores;0;1
 aprobadores;80000;2
 tasa;USD;3.75
 limite_exposicion;USD;225000.00
+cupo;71001;10200.00
+cupo;71002;7200.00
+cupo;71003;4800.00
+dias_mora_gestion;;30
+cobranza_hora_inicio;;7
+cobranza_hora_fin;;19
+cobranza_contactos_semana;;2
