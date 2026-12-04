@@ -1,0 +1,40 @@
+/* «Cómo se construye un agente, archivo por archivo»: las seis etapas y el archivo de cada capacidad. */
+.cc-paso { }
+.cc-etapas span { font-size: 15px; letter-spacing: .1em; }
+.cc-titulo { margin-top: 16px; font: 500 58px/1.05 var(--font-inter-tight); letter-spacing: -.04em; color: #fff; }
+.cc-expl { margin-top: 16px; font: 400 28px/1.36 var(--font-inter-tight); color: #c9c6bd; }
+.cc-panel { margin-top: 30px; }
+.cc-panel + .cc-panel { margin-top: 16px; }
+.cc-panel .pr-codigo { font-size: 24px; line-height: 1.5; padding: 18px 24px 22px; }
+.cc-panel .pr-codigo .hl { margin: 0 -24px; padding: 0 24px; }
+.cc-panel .pr-ruta { font-size: 20px; padding: 13px 20px; }
+.cc-regla { margin-top: 26px; border-left: 4px solid var(--oro-claro); padding-left: 22px; font: 500 30px/1.28 var(--font-inter-tight); letter-spacing: -.015em; color: var(--oro-claro); }
+
+.cc-h1 { font: 500 96px/1.0 var(--font-inter-tight); letter-spacing: -.05em; color: #fff; margin: 0 0 40px; }
+.cc-h1 span { color: var(--oro-claro); }
+.cc-barra { margin-top: 30px; }
+.cc-barra .pc-et { margin-bottom: 12px; }
+.cc-barra > div { display: flex; gap: 6px; }
+.cc-barra i { display: block; height: 64px; border-radius: 6px; background: #2b2b28; position: relative; overflow: hidden; min-width: 0; }
+.cc-barra i.oro { background: var(--oro-claro); }
+.cc-barra i span { position: absolute; left: 10px; top: 22px; font: 600 13px/1 var(--font-inter); letter-spacing: .04em; text-transform: uppercase; color: #8a867e; white-space: nowrap; }
+.cc-barra i.oro span { color: #111; }
+
+.cc-cadena { margin-top: 44px; display: grid; gap: 4px; }
+.cc-cadena div { display: grid; grid-template-columns: 200px 1fr 60px; align-items: center; border: 1.5px solid #3a3a36; border-radius: 10px; padding: 18px 26px; }
+.cc-cadena small { font: 600 18px/1 var(--font-inter); letter-spacing: .12em; text-transform: uppercase; color: #8a867e; }
+.cc-cadena b { font: 500 34px/1 ui-monospace, SFMono-Regular, Menlo, monospace; color: #fff; }
+.cc-cadena b.oro, .cc-cadena em.oro { color: var(--oro-claro); }
+.cc-cadena em { font: 400 34px/1 var(--font-inter); font-style: normal; color: #6b675f; text-align: right; }
+
+.cc-tiers { margin-top: 18px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.cc-tiers div { border: 1.5px solid #3a3a36; border-radius: 10px; padding: 14px 16px; }
+.cc-tiers div.oro { border-color: var(--oro-claro); background: rgba(213, 168, 75, .1); }
+.cc-tiers b { display: block; font: 600 22px/1.1 var(--font-inter-tight); color: #fff; }
+.cc-tiers div.oro b { color: var(--oro-claro); }
+.cc-tiers span { display: block; margin-top: 6px; font: 400 19px/1.25 var(--font-inter); color: #c9c6bd; }
+
+.cc-resumen { margin-top: 36px; display: grid; grid-template-columns: 1fr 1fr; gap: 0 40px; }
+.cc-resumen div { display: flex; justify-content: space-between; align-items: baseline; border-top: 1px solid #2b2b28; padding: 18px 0; }
+.cc-resumen b { font: 500 26px/1 ui-monospace, SFMono-Regular, Menlo, monospace; color: #fff; }
+.cc-resumen span { font: 500 24px/1 var(--font-inter-tight); color: var(--oro-claro); }

@@ -15,7 +15,7 @@
 //
 // Uso (desde docs/video):  npm ci && PORTAL=<carpeta del portal> npm run grabar
 // FAMILIAS=cfo,clo graba solo esas (y `criterio`, el video de Criterio y la hoja); PIEZAS=youtube (o video,
-// gif, criterio, hoja, equipos, mapa, metodo, cto, practicas) solo esas piezas; IDIOMAS=es solo ese. El video de Criterio cita las descargas: las lee de
+// gif, criterio, hoja, equipos, mapa, metodo, cto, practicas, ciclo) solo esas piezas; IDIOMAS=es solo ese. El video de Criterio cita las descargas: las lee de
 // la rama `descargas` del repositorio, o del CSV que diga DESCARGAS, con scripts/descargas.py.
 // Pide ffmpeg en el PATH. El navegador es el de Playwright (npx playwright install chromium);
 // CHROMIUM apunta a otro ejecutable si se quiere.
@@ -92,6 +92,8 @@ const TOMAS = [
   ...IDIOMAS.map((idioma) => ({ familia: 'criterio', idioma, tipo: 'mapa', pagina: 'mapa.html', ancho: 1080, alto: 1350, carpeta: 'linkedin', nombre: 'criterio-mapa' })),
   // «Un agente no es un prompt»: cómo se diseña, se construye, se prueba y se despliega un agente (src/metodo.jsx).
   ...IDIOMAS.map((idioma) => ({ familia: 'criterio', idioma, tipo: 'metodo', pagina: 'metodo.html', ancho: 1080, alto: 1350, carpeta: 'linkedin', nombre: 'criterio-metodo' })),
+  // «Cómo se construye un agente, archivo por archivo»: The AI-Native SDLC Playbook de Anthropic, las seis etapas y el archivo de cada capacidad (src/ciclo.jsx).
+  ...IDIOMAS.map((idioma) => ({ familia: 'criterio', idioma, tipo: 'ciclo', pagina: 'ciclo.html', ancho: 1080, alto: 1350, carpeta: 'linkedin', nombre: 'agente-archivo-por-archivo' })),
   // «Cómo se construye un agente en 2026»: las prácticas del informe de Anthropic, educativo, con la firma al final (src/practicas.jsx).
   ...IDIOMAS.map((idioma) => ({ familia: 'criterio', idioma, tipo: 'practicas', pagina: 'practicas.html', ancho: 1080, alto: 1350, carpeta: 'linkedin', nombre: 'agentes-2026' })),
   // «La CTO, con su equipo de agentes»: el resumen de negocio de la CTO, en diez capas (src/cto.jsx).
@@ -335,13 +337,13 @@ const navegador = await chromium.launch(process.env.CHROMIUM ? { executablePath:
 try {
   for (const toma of TOMAS) {
     if (process.env.TRANSCRIBIR) {
-      if (['youtube', 'criterio', 'equipos', 'mapa-ancho', 'metodo', 'cto', 'practicas'].includes(toma.tipo)) {
+      if (['youtube', 'criterio', 'equipos', 'mapa-ancho', 'metodo', 'cto', 'practicas', 'ciclo'].includes(toma.tipo)) {
         const r = await transcribir(navegador, url, toma);
         console.log(`${path.relative(RAIZ, r.salida)}  ${r.lineas} líneas`);
       }
       continue;
     }
-    if (['youtube', 'criterio', 'hoja', 'equipos', 'mapa', 'mapa-ancho', 'metodo', 'cto', 'practicas'].includes(toma.tipo)) {
+    if (['youtube', 'criterio', 'hoja', 'equipos', 'mapa', 'mapa-ancho', 'metodo', 'cto', 'practicas', 'ciclo'].includes(toma.tipo)) {
       const r = await youtube(navegador, url, toma);
       console.log(`${path.relative(RAIZ, r.salida)}  ${r.cuadros} cuadros, ${r.segundos} s, ${Math.round(fs.statSync(r.salida).size / 1024)} KB`);
       continue;
