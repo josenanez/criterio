@@ -1,7 +1,7 @@
 {
   "nota": "Fuente única de los agentes, los comandos y las señales de la familia CMO: scripts/familias.py genera desde aquí las tablas de los README, el diseño, las fuentes, la estructura de carpetas y los comandos de cada agente; el portal los publica con scripts/criterio-familias.mjs.",
   "sigla": "cmo",
- "lanzamiento": "2026-11-23",
+  "lanzamiento": "2026-11-23",
   "orden": 110,
   "categoria": "marketing",
   "adr": "0036-la-familia-cmo.md",
@@ -175,6 +175,20 @@
         "senales": [
           "result_differs_from_platform"
         ]
+      },
+      {
+        "es": [
+          "Precios publicados",
+          "Tasas, costos y tarifas publicados que no son los vigentes"
+        ],
+        "en": [
+          "Published prices",
+          "Rates, costs and fees published that are not the ones in force"
+        ],
+        "senales": [
+          "published_price_differs",
+          "published_price_without_rate"
+        ]
       }
     ]
   },
@@ -297,8 +311,26 @@
           }
         },
         {
-          "id": "approval-check",
+          "id": "price-check",
           "n": 4,
+          "es": {
+            "etiqueta": "Los precios publicados",
+            "entrada": "El tarifario de `00-politica/` y los precios publicados de `10-piezas/`",
+            "proceso": "Cada precio publicado contra el valor vigente en el tarifario el día de la publicación",
+            "reporte": "Cada pieza con el precio publicado y el vigente",
+            "entrega": "Lo que se le dice al cliente sobre el precio es lo que se le cobra"
+          },
+          "en": {
+            "etiqueta": "Published prices",
+            "entrada": "The rate sheet in `00-politica/` and the published prices in `10-piezas/`",
+            "proceso": "Every published price against the value in force on the publication date",
+            "reporte": "Each piece with the published and the current price",
+            "entrega": "What customers are told about price is what they are charged"
+          }
+        },
+        {
+          "id": "approval-check",
+          "n": 5,
           "es": {
             "etiqueta": "La aprobación y la autorización",
             "entrada": "El registro de piezas de `10-piezas/`, el registro de bases de `40-bases/` y el plan de `50-campanas/`",
@@ -316,7 +348,7 @@
         },
         {
           "id": "claims-wake",
-          "n": 5,
+          "n": 6,
           "es": {
             "etiqueta": "Qué toca hoy",
             "entrada": "La configuración y el registro de corridas",
@@ -334,7 +366,7 @@
         },
         {
           "id": "share-findings",
-          "n": 6,
+          "n": 7,
           "es": {
             "etiqueta": "Compartir hallazgos",
             "entrada": "El rastro de las corridas de este agente en esta carpeta",
@@ -381,6 +413,16 @@
           "id": "contact_base_without_consent",
           "es": "Una base de contactos usada en una campaña no tiene autorización para mercadeo",
           "en": "A contact base used in a campaign has no marketing consent"
+        },
+        {
+          "id": "published_price_differs",
+          "es": "Una pieza publica una tasa, costo o tarifa distinta de la vigente en el tarifario",
+          "en": "A piece publishes a rate, cost or fee different from the one in force"
+        },
+        {
+          "id": "published_price_without_rate",
+          "es": "Una pieza publica un concepto que el tarifario no trae vigente",
+          "en": "A piece publishes an item the rate sheet does not have in force"
         }
       ]
     },
@@ -570,6 +612,10 @@
     }
   ],
   "skills": {
+    "claim-record": {
+      "es": "Cómo se lleva a la ficha cada afirmación de una pieza con su soporte y cada promoción con sus condiciones, con la cita",
+      "en": "How each claim in a piece with its substantiation and each promotion with its terms go into the record, with their citation"
+    },
     "marketing-intake": {
       "es": "La estructura recomendada de la carpeta de mercadeo, qué va en cada carpeta y qué agente la usa",
       "en": "The recommended structure of the marketing folder, what goes in each folder and which agent uses it"
@@ -578,9 +624,9 @@
       "es": "La política de publicidad en la configuración: las tolerancias, quién aprueba y lo que nunca se decide",
       "en": "The advertising policy in the configuration: the tolerances, who approves and what is never decided"
     },
-    "claim-record": {
-      "es": "Cómo se lleva a la ficha cada afirmación de una pieza con su soporte y cada promoción con sus condiciones, con la cita",
-      "en": "How each claim in a piece with its substantiation and each promotion with its terms go into the record, with their citation"
+    "pricing-disclosure": {
+      "es": "Las tasas, costos y tarifas publicados contra el tarifario vigente",
+      "en": "Published rates, costs and fees against the rate sheet in force"
     },
     "result-record": {
       "es": "Cómo se lleva a la ficha cada resultado del informe de mercadeo: su campaña, su indicador, su valor y su corte, con la cita",

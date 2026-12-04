@@ -15,7 +15,9 @@
             "^matriz_descuentos",
             "^plan_comisiones",
             "^cuentas",
-            "^lista_precios"
+            "^lista_precios",
+            "^lista_precios",
+            "^lista-precios"
           ]
         },
         {
@@ -52,6 +54,12 @@
           "carpeta": "50-comisiones",
           "patrones": [
             "^liquidacion"
+          ]
+        },
+        {
+          "carpeta": "60-facturacion",
+          "patrones": [
+            "^lineas"
           ]
         }
       ]

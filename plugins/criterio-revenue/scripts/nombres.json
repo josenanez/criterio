@@ -9,7 +9,9 @@
     "discount_outside_policy": "Un descuento supera el tope de su nivel y no tiene la aprobación que pide la matriz, o ningún nivel lo cubre",
     "won_without_contract": "Una oportunidad ganada no tiene su contrato firmado en la ficha de Fidel",
     "signed_without_invoice": "Un contrato firmado no tiene su factura en la ficha de Clara dentro del plazo de facturación",
-    "commission_differs_from_plan": "La comisión liquidada no es la que da el plan sobre lo cerrado y facturado"
+    "commission_differs_from_plan": "La comisión liquidada no es la que da el plan sobre lo cerrado y facturado",
+    "invoice_price_differs_from_list": "Una línea facturada tiene un precio distinto del de la lista vigente menos su descuento",
+    "invoice_product_not_in_list": "Una línea facturada tiene un producto que no está en la lista vigente"
   },
   "comandos": {
     "sales-setup": "Instalación",
@@ -22,6 +24,7 @@
     "revenue-setup": "Instalación",
     "deal-scan": "Qué cambió en lo vendido",
     "discount-check": "Los descuentos contra su política",
+    "price-list-check": "El precio contra la lista",
     "won-to-invoice": "De lo ganado a la factura",
     "commission-check": "Las comisiones contra el plan",
     "revenue-wake": "Qué toca hoy"

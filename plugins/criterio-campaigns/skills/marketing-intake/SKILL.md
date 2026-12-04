@@ -53,8 +53,8 @@ estado-mercadeo/
 
 | Carpeta | Qué va | Agente |
 |---|---|---|
-| `00-politica/` | La política de publicidad y de aprobación de piezas, con sus tolerancias | Lucía, Próspero |
-| `10-piezas/` | Cada pieza aprobada con su texto y el registro de piezas: su canal, su fecha de publicación, su aprobación y si es pagada a un influenciador | Lucía |
+| `00-politica/` | La política de publicidad y de aprobación de piezas, con sus tolerancias; `tarifario` con las tasas, costos y tarifas vigentes | Lucía, Próspero |
+| `10-piezas/` | Cada pieza aprobada con su texto y el registro de piezas: su canal, su fecha de publicación, su aprobación y si es pagada a un influenciador; `precios-publicados` con lo que publica cada pieza | Lucía |
 | `20-soportes/` | Los soportes de cada afirmación: estudios, mediciones, certificados y comparativos | Lucía |
 | `30-promociones/` | Las bases de cada promoción, con su vigencia y sus condiciones de modo y lugar | Lucía |
 | `40-bases/` | El registro de bases de contactos: cada base con sus registros, su autorización para mercadeo y su fecha. Nunca los datos de una persona | Lucía |

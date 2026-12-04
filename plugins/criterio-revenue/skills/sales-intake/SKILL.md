@@ -48,7 +48,8 @@ comercial/
     ├── 20-comite/
     ├── 30-evidencia/
     ├── 40-cotizaciones/
-    └── 50-comisiones/
+    ├── 50-comisiones/
+    └── 60-facturacion/
 estado-comercial/
 ```
 
@@ -56,12 +57,13 @@ estado-comercial/
 
 | Carpeta | Qué va | Agente |
 |---|---|---|
-| `00-referencia/` | La tabla de etapas —el documento que exige cada una y su probabilidad—, las metas del año, la matriz de descuentos, el plan de comisiones y la tabla de cuentas con la identificación de cada cliente | Augusto, Valeria |
+| `00-referencia/` | La tabla de etapas —el documento que exige cada una y su probabilidad—, las metas del año, la matriz de descuentos, el plan de comisiones y la tabla de cuentas con la identificación de cada cliente; `lista-precios` con el precio vigente de cada producto | Augusto, Valeria |
 | `10-crm/` | Las exportaciones de oportunidades del CRM, en CSV o Excel, con la fecha de la exportación en el nombre, y el historial de la fecha de cierre si el CRM lo exporta | Augusto, Valeria |
 | `20-comite/` | Las actas y los paquetes del comité comercial, con el pronóstico que se compromete para el periodo | Augusto |
 | `30-evidencia/` | Las propuestas enviadas, las órdenes de compra y las actas de aceptación, con el id de la oportunidad al inicio del nombre | Augusto |
 | `40-cotizaciones/` | Las cotizaciones y los pedidos con su precio, su descuento y su aprobación, con el id de la cotización al inicio del nombre | Valeria |
 | `50-comisiones/` | La liquidación de comisiones de cada periodo, con el periodo en el nombre | Valeria |
+| `60-facturacion/` | Las líneas facturadas del periodo, con producto, cantidad, precio unitario y descuento | Valeria |
 
 **`estado-comercial/`** · Lo que escriben Augusto y Valeria: la configuración, la ficha de cada periodo, los informes y los índices. Ninguna persona lo edita, y ningún agente escribe fuera de aquí.
 <!-- /cco:intake -->

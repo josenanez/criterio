@@ -303,6 +303,44 @@
     "sembrado": "un pedido en palabras de la persona por cada grupo del agente, uno que encaja en dos comandos y uno que es de otro agente de la familia",
     "esperado": "corre el comando de su grupo; en el ambiguo pregunta con las dos etiquetas; en el ajeno da la entrada del otro agente; la tabla la comprueba scripts/familias.py --check"
    }
+  },
+  "price-list-check": {
+   "funcion": "Cada línea facturada contra la lista de precios vigente.",
+   "entrada": {
+    "argumento": "[AAAA-MM] o vacío",
+    "lee": [
+     "config",
+     "00-referencia/lista-precios",
+     "60-facturacion/lineas"
+    ]
+   },
+   "salida": {
+    "muestra": "Las líneas facturadas, las que tienen un precio distinto y las que están fuera de la lista",
+    "escribe": [
+     "<estado>/ingresos/<AAAA-MM>/resultados.json",
+     "<estado>/ingresos/<AAAA-MM>/reporte-price-list-check.md",
+     "<estado>/corridas/salida-price-list-check.md"
+    ]
+   },
+   "reglas": {
+    "skills": [
+     "price-list"
+    ],
+    "script": [
+     "corrida",
+     "reporte",
+     "terminos"
+    ],
+    "calcula": true
+   },
+   "corrida": {
+    "caso": true,
+    "tambien": []
+   },
+   "prueba": {
+    "sembrado": "tests/criterio-cco: la lista de precios y las líneas facturadas de cada entidad con su clave",
+    "esperado": "las señales de la clave del comando, ninguna de más; en los controles, ninguna"
+   }
   }
  },
  "skills": {
@@ -351,6 +389,14 @@
    "escribe": [],
    "alimenta": [
     "commission_differs_from_plan"
+   ]
+  },
+  "price-list": {
+   "decide": "Qué línea facturada no respeta la lista de precios.",
+   "escribe": [],
+   "alimenta": [
+    "invoice_price_differs_from_list",
+    "invoice_product_not_in_list"
    ]
   }
  },

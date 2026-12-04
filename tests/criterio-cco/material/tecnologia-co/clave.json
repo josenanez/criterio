@@ -267,6 +267,10 @@
       "key": "descuento:COT-1205"
     },
     {
+      "signal": "invoice_product_not_in_list",
+      "key": "lista:FV904:capacitacion_a_la_medida"
+    },
+    {
       "signal": "signed_without_invoice",
       "key": "factura:CTR-1205"
     },

@@ -55,8 +55,8 @@ estado-mercadeo/
 
 | Folder | What goes in | Agent |
 |---|---|---|
-| `00-politica/` | The advertising and piece approval policy, with its tolerances | Lucía, Próspero |
-| `10-piezas/` | Each approved piece with its text and the piece register: its channel, publication date, approval and whether it is paid to an influencer | Lucía |
+| `00-politica/` | The advertising and piece approval policy, with its tolerances; `tarifario` with the rates, costs and fees in force | Lucía, Próspero |
+| `10-piezas/` | Each approved piece with its text and the piece register: its channel, publication date, approval and whether it is paid to an influencer; `precios-publicados` with what each piece publishes | Lucía |
 | `20-soportes/` | The substantiation for each claim: studies, measurements, certificates and comparisons | Lucía |
 | `30-promociones/` | Each promotion's terms, with its dates and its terms of how and where | Lucía |
 | `40-bases/` | The contact base register: each base with its records, its marketing consent and its date. Never a person's data | Lucía |
@@ -90,7 +90,7 @@ Then you ask each agent in your own words, without knowing each command's name:
 <!-- cmo:familia-agentes · generado por scripts/familias.py; no se edita a mano -->
 | | What it answers for | What it never does | Its page | Its tests |
 |---|---|---|---|---|
-| **Lucía** · what is advertised | Each approved piece against its substantiation, each promotion against its published terms and each contact base against its consent: a claim with no substantiation, a comparison with no source, a promotion with no dates or terms, a piece paid to an influencer not identified as advertising, a piece published without legal's approval and a base used without marketing consent | It does not approve a piece, judge the creative, say whether a claim is true, process a person's data or connect to a platform | [criterio-claims](../../plugins/criterio-claims/README.md) · 8 commands, 3 skills | [results](../../tests/criterio-claims/RESULTADOS.md) |
+| **Lucía** · what is advertised | Each approved piece against its substantiation, each promotion against its published terms and each contact base against its consent: a claim with no substantiation, a comparison with no source, a promotion with no dates or terms, a piece paid to an influencer not identified as advertising, a piece published without legal's approval and a base used without marketing consent | It does not approve a piece, judge the creative, say whether a claim is true, process a person's data or connect to a platform | [criterio-claims](../../plugins/criterio-claims/README.md) · 9 commands, 4 skills | [results](../../tests/criterio-claims/RESULTADOS.md) |
 | **Próspero** · what is invested | Each campaign's budget against the media invoiced and against its measured result: a campaign over budget, a media invoice with no campaign or order, a campaign with no goal or indicator, a reported result that does not match the platform and media invoiced after the end date | It does not approve a budget, judge a campaign, decide which figure is right or connect to an ad or analytics platform | [criterio-campaigns](../../plugins/criterio-campaigns/README.md) · 8 commands, 3 skills | [results](../../tests/criterio-campaigns/RESULTADOS.md) |
 | **Rostrum** · the portal | Publishing what the agents write where the team will see it, and taking the question from whoever will not open a folder | **Never writes the state or recalculates anything**, and decides nothing | [criterio-server](../../plugins/criterio-server/README.md) · 3 commands, one for every family | [results](../../tests/criterio-server/RESULTADOS.md) |
 <!-- /cmo:familia-agentes -->
@@ -135,13 +135,14 @@ many counts the same as one too few.** What is planted and what the material doe
 ## The family's skills
 
 <!-- cmo:skills-familia · generado por scripts/familias.py; no se edita a mano -->
-Four distinct skills across the two agents. **The ones they share are literal copies, not an imported module**: an installed plugin has to run on its own. `scripts/sincronizar.py` copies them and `scripts/sincronizar.py --check` fails if they drift.
+Five distinct skills across the two agents. **The ones they share are literal copies, not an imported module**: an installed plugin has to run on its own. `scripts/sincronizar.py` copies them and `scripts/sincronizar.py --check` fails if they drift.
 
 | Skill | Lucía | Próspero |
 |---|:--:|:--:|
 | `claim-record` | ● | · |
 | `marketing-intake` | ● | ● |
 | `marketing-policy` | ● | ● |
+| `pricing-disclosure` | ● | · |
 | `result-record` | · | ● |
 <!-- /cmo:skills-familia -->
 
@@ -150,7 +151,7 @@ Four distinct skills across the two agents. **The ones they share are literal co
 <!-- cmo:estado · generado por scripts/familias.py; no se edita a mano -->
 | Agent | Installs as | Its test |
 |---|---|---|
-| **Lucía** · What is advertised | `criterio-claims` · 8 commands, 3 skills | The engine, tested; with the agent, every entitie in the material, up to round 7 · [results](../../tests/criterio-claims/RESULTADOS.md) |
+| **Lucía** · What is advertised | `criterio-claims` · 9 commands, 4 skills | The engine, tested; with the agent, every entitie in the material, up to round 7 · [results](../../tests/criterio-claims/RESULTADOS.md) |
 | **Próspero** · What is invested | `criterio-campaigns` · 8 commands, 3 skills | The engine, tested; with the agent, every entitie in the material, up to round 7 · [results](../../tests/criterio-campaigns/RESULTADOS.md) |
 | **Rostrum** · the portal | `criterio-server` · 3 commands, for every family | — |
 

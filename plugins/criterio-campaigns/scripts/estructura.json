@@ -12,7 +12,8 @@
           "patrones": [
             "^politica",
             "^policy",
-            "^manual"
+            "^manual",
+            "^tarifario"
           ]
         },
         {
@@ -20,7 +21,9 @@
           "patrones": [
             "^pieza",
             "^registro_de_piezas",
-            "^piece"
+            "^piece",
+            "^precios_publicados",
+            "^precios-publicados"
           ]
         },
         {

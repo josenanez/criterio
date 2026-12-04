@@ -8,6 +8,15 @@
 # correr solo: un import a la ruta del otro plugin funciona en el repositorio y
 # falla en el equipo de quien lo instaló.
 # ─────────────────────────────────────────────────────────────────────────────
+# ─────────────────────────────────────────────────────────────────────────────
+# COPIA. No se edita aquí.
+#
+# La fuente es plugins/criterio-sales/scripts/ventas.py. Este archivo lo escribe
+# scripts/sincronizar.py, y tests/coherencia.py falla si las dos versiones se
+# separan. Se copia en vez de importarse porque un plugin instalado tiene que
+# correr solo: un import a la ruta del otro plugin funciona en el repositorio y
+# falla en el equipo de quien lo instaló.
+# ─────────────────────────────────────────────────────────────────────────────
 # -*- coding: utf-8 -*-
 """El motor de la familia CCO: lo que calcula el código para Augusto y para Valeria.
 
@@ -541,6 +550,7 @@ SEVERIDAD = {
     "forecast_unsupported": 1, "won_without_contract": 1, "commission_differs_from_plan": 1,
     "signed_without_invoice": 1, "discount_outside_policy": 2, "stage_without_evidence": 2,
     "target_vs_closed": 2, "close_date_slipped": 3, "stalled_opportunity": 3,
+    "invoice_price_differs_from_list": 2, "invoice_product_not_in_list": 3,
 }
 N.SEVERIDAD.update(SEVERIDAD)
 
@@ -778,6 +788,49 @@ def _firmado(c: dict) -> dt.date | None:
     return fecha(c.get("signed_on")) or fecha(c.get("start"))
 
 
+def precios_facturados(cfg: dict, periodo: str) -> dict:
+    """Cada línea facturada contra la lista de precios vigente. `00-referencia/lista-precios.*` (producto,
+    precio, vigente_desde) y `60-facturacion/lineas.*` (factura, fecha, cliente, producto, cantidad,
+    precio_unitario, descuento_pct): el precio unitario tiene que ser el de la lista vigente en la fecha de
+    la factura menos su descuento. Que el descuento esté dentro de la política lo dice discount-check."""
+    docs = cfg["_docs"]
+    out = {"lineas": 0, "distintas": 0, "sin_lista": 0, "alertas": [], "no_procesado": []}
+    fl, fi = buscar(docs / "00-referencia", "lista-precios"), buscar(docs / "60-facturacion", "lineas")
+    if not fl or not fi:
+        return out
+    tl = Tabla(fl[0], ["producto", "precio"], ["vigente_desde"], (cfg.get("columns") or {}).get("price_list"))
+    ti = Tabla(fi[0], ["factura", "producto", "precio_unitario"], ["fecha", "cliente", "cantidad", "descuento_pct"], (cfg.get("columns") or {}).get("invoice_lines"))
+    for x in (tl, ti):
+        if x.faltan:
+            out["no_procesado"].append({"archivo": rel(x.ruta, docs), "motivo": f"faltan las columnas {', '.join(x.faltan)}"})
+    if tl.faltan or ti.faltan:
+        return out
+    tol = umbral(cfg, "amount_tolerance") if "amount_tolerance" in DEFECTOS["thresholds"] else 0.01
+    lista: dict[str, list] = {}
+    for x in tl.filas:
+        lista.setdefault(norm(x["producto"]), []).append((fecha(x.get("vigente_desde")) or dt.date.min, numero(x["precio"]), x))
+    for x in ti.filas:
+        out["lineas"] += 1
+        d = fecha(x.get("fecha")) or fin_de_mes(periodo)
+        vig = sorted((v for v in lista.get(norm(x["producto"]), []) if v[0] <= d), key=lambda v: v[0])
+        pu = numero(x["precio_unitario"])
+        if not vig:
+            out["sin_lista"] += 1
+            out["alertas"].append(alerta("invoice_product_not_in_list", f"factura {x['factura']}: {x['producto']} no está en la lista de precios vigente el {iso(d)}",
+                                         ti.cita(x, docs), clave=f"lista:{ident(x['factura'])}:{norm(x['producto'])}"))
+            continue
+        lp = vig[-1][1]
+        desc = numero(x.get("descuento_pct")) or 0.0
+        esperado = lp * (1 - desc / 100) if lp is not None else None
+        if pu is not None and esperado is not None and abs(pu - esperado) > max(tol or 0.01, 0.01):
+            out["distintas"] += 1
+            cant = numero(x.get("cantidad")) or 1
+            out["alertas"].append(alerta("invoice_price_differs_from_list", f"factura {x['factura']}: {x['producto']} a {mon(pu)} y la lista dice {mon(lp)}"
+                                         + (f" menos {desc:g} % de descuento, {mon(esperado)}" if desc else ""),
+                                         [ti.cita(x, docs), tl.cita(vig[-1][2], docs)], (pu - esperado) * cant, clave=f"precio:{ident(x['factura'])}:{norm(x['producto'])}"))
+    return out
+
+
 def valeria(cfg: dict, periodo: str, hoy: dt.date) -> dict:
     _PAIS[0] = N.pais_de(cfg)
     docs, estado = cfg["_docs"], cfg["_estado"]
@@ -939,7 +992,11 @@ def valeria(cfg: dict, periodo: str, hoy: dt.date) -> dict:
                 al.append(alerta("commission_differs_from_plan", f"{periodo} · {b['responsable']}: el plan da {mon(b['esperado'])} sobre lo ganado y facturado ({', '.join(b['oportunidades'])}) y la liquidación no lo trae",
                                  {"archivo": rel(lf[0], docs)}, -b["esperado"], clave=f"comision:{periodo}:{r}"))
     publicar = bool(rv.get("publish_commissions"))
+    pf_ = precios_facturados(cfg, periodo)
+    al += pf_.pop("alertas")
+    no_proc += pf_.pop("no_procesado")
     partes = {
+        "price-list-check": pf_,
         "deal-scan": {"cotizaciones": len(cotizaciones), "exportacion": em["cortes"][-1]["archivo"] if em["cortes"] else None},
         "discount-check": {"cotizaciones": cotizaciones, "niveles": [{k: v for k, v in n.items() if k != "cita"} for n in niveles]},
         "won-to-invoice": {"ganadas": ganadas, "contratos": contratos, "plazo": plazo},
@@ -962,6 +1019,7 @@ SENALES_DE = {
     "discount-check": {"discount_outside_policy"},
     "won-to-invoice": {"won_without_contract", "signed_without_invoice"},
     "commission-check": {"commission_differs_from_plan"},
+    "price-list-check": {"invoice_price_differs_from_list", "invoice_product_not_in_list"},
 }
 
 
@@ -974,6 +1032,9 @@ def _cuerpo(r: dict, comando: str, p: dict | None) -> list[str]:
     l: list[str] = []
     if not p:
         return l
+    if comando == "price-list-check":
+        return l + [f"**Líneas facturadas:** {p['lineas']} · **con un precio distinto de la lista:** {p['distintas']} · **con un producto fuera de la lista:** {p['sin_lista']}", "",
+                    "El descuento se compara contra la política en discount-check; aquí se compara el precio contra la lista y el descuento de la línea.", ""]
     if comando == "pipeline-scan":
         l += ["| Exportación | Fecha | Formato | Oportunidades |", "|---|---|---|---|"]
         l += [f"| `{x['archivo']}` | {x['fecha']} | {x['formato']} | {x['oportunidades']} |" for x in p["exportaciones"]]
@@ -1211,6 +1272,16 @@ def selftest() -> int:
         c = leer_json(est / "corridas.json", [])[-1]
         ok("la corrida queda en el formato común, con sus hallazgos por caso",
            (reg["id"], c["que"], c["hallazgos"], sorted(c["por_caso"])), ("2026-10-20-won-to-invoice-1", "won-to-invoice", 4, ["2026-10", "COT-101", "CTR-109", "OPP-101"]))
+    import tempfile as _tfv
+    with _tfv.TemporaryDirectory() as tv_:
+        dv = Path(tv_)
+        _csv(dv / "00-referencia" / "lista-precios.csv", [["producto", "precio", "vigente_desde"], ["Licencia anual", "1000", "2026-01-01"], ["Soporte", "200", "2026-01-01"]])
+        _csv(dv / "60-facturacion" / "lineas.csv", [["factura", "fecha", "producto", "cantidad", "precio_unitario", "descuento_pct"],
+             ["F-1", "2026-09-10", "Licencia anual", "2", "900", "10"], ["F-2", "2026-09-12", "Licencia anual", "1", "850", "5"], ["F-3", "2026-09-15", "Implementación", "1", "500", ""]])
+        rv_ = precios_facturados({"_docs": dv}, "2026-09")
+        ok("precios facturados: la línea por debajo de la lista con su descuento y el producto que no está en la lista",
+           sorted((a["signal"], a["key"]) for a in rv_["alertas"]),
+           [("invoice_price_differs_from_list", "precio:F2:licencia_anual"), ("invoice_product_not_in_list", "lista:F3:implementacion")])
     print(f"\n{'OK' if not fallas else str(len(fallas)) + ' FALLAS'}")
     return 1 if fallas else 0
 

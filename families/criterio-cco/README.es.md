@@ -140,7 +140,8 @@ comercial/
     ├── 20-comite/
     ├── 30-evidencia/
     ├── 40-cotizaciones/
-    └── 50-comisiones/
+    ├── 50-comisiones/
+    └── 60-facturacion/
 estado-comercial/
 ```
 
@@ -148,12 +149,13 @@ estado-comercial/
 
 | Carpeta | Qué va | Agente |
 |---|---|---|
-| `00-referencia/` | La tabla de etapas —el documento que exige cada una y su probabilidad—, las metas del año, la matriz de descuentos, el plan de comisiones y la tabla de cuentas con la identificación de cada cliente | Augusto, Valeria |
+| `00-referencia/` | La tabla de etapas —el documento que exige cada una y su probabilidad—, las metas del año, la matriz de descuentos, el plan de comisiones y la tabla de cuentas con la identificación de cada cliente; `lista-precios` con el precio vigente de cada producto | Augusto, Valeria |
 | `10-crm/` | Las exportaciones de oportunidades del CRM, en CSV o Excel, con la fecha de la exportación en el nombre, y el historial de la fecha de cierre si el CRM lo exporta | Augusto, Valeria |
 | `20-comite/` | Las actas y los paquetes del comité comercial, con el pronóstico que se compromete para el periodo | Augusto |
 | `30-evidencia/` | Las propuestas enviadas, las órdenes de compra y las actas de aceptación, con el id de la oportunidad al inicio del nombre | Augusto |
 | `40-cotizaciones/` | Las cotizaciones y los pedidos con su precio, su descuento y su aprobación, con el id de la cotización al inicio del nombre | Valeria |
 | `50-comisiones/` | La liquidación de comisiones de cada periodo, con el periodo en el nombre | Valeria |
+| `60-facturacion/` | Las líneas facturadas del periodo, con producto, cantidad, precio unitario y descuento | Valeria |
 
 **`estado-comercial/`** · Lo que escriben Augusto y Valeria: la configuración, la ficha de cada periodo, los informes y los índices. Ninguna persona lo edita, y ningún agente escribe fuera de aquí.
 <!-- /cco:carpetas -->
@@ -198,7 +200,7 @@ de agente se lee sola.**
 | | De qué responde | Lo que nunca hace | Su página | Sus pruebas |
 |---|---|---|---|---|
 | **Augusto** · el pronóstico | El embudo contra su evidencia y el pronóstico contra lo que lo sostiene: cada oportunidad contra el documento que exige su etapa, las detenidas, los cierres que se corren, lo comprometido contra lo ponderado con evidencia y la meta contra lo cerrado | No escribe en el CRM, no contacta a un cliente, no fija ni cambia una meta y no califica a las personas del equipo: dice qué oportunidad no tiene evidencia, no quién vende mejor | [criterio-sales](../../plugins/criterio-sales/README.es.md) · 8 comandos, 4 skills | [resultados](../../tests/criterio-sales/RESULTADOS.md) |
-| **Valeria** · de la venta a la factura | El precio y el descuento contra su política, y lo ganado contra lo firmado y lo facturado: cada descuento contra el nivel que lo aprueba, cada venta ganada contra su contrato en las fichas de Fidel, cada contrato firmado contra su factura en las de Clara, y cada comisión contra el plan | No escribe en el CRM, no aprueba un descuento ni una excepción de precio y no liquida ni corrige una comisión: dice dónde la liquidación no es la del plan | [criterio-revenue](../../plugins/criterio-revenue/README.es.md) · 8 comandos, 6 skills | [resultados](../../tests/criterio-revenue/RESULTADOS.md) |
+| **Valeria** · de la venta a la factura | El precio y el descuento contra su política, y lo ganado contra lo firmado y lo facturado: cada descuento contra el nivel que lo aprueba, cada venta ganada contra su contrato en las fichas de Fidel, cada contrato firmado contra su factura en las de Clara, y cada comisión contra el plan | No escribe en el CRM, no aprueba un descuento ni una excepción de precio y no liquida ni corrige una comisión: dice dónde la liquidación no es la del plan | [criterio-revenue](../../plugins/criterio-revenue/README.es.md) · 9 comandos, 7 skills | [resultados](../../tests/criterio-revenue/RESULTADOS.md) |
 | **Rostrum** · el portal | Publicar lo que escriben los agentes donde el equipo lo vea, y recibir la pregunta de quien no abre una carpeta | **No escribe en el estado ni recalcula nada**, y no decide nada | [criterio-server](../../plugins/criterio-server/README.es.md) · 3 comandos, uno para todas las familias | [resultados](../../tests/criterio-server/RESULTADOS.md) |
 <!-- /cco:familia-agentes -->
 
@@ -277,13 +279,14 @@ La familia crece por incrementos. Cada uno es una versión con su prueba complet
 | 1.5.0 | Liberada | **Panamá**<br>· Una entidad del retail en Panamá, con todas las señales sembradas, corrida por Augusto y Valeria | La ronda 4 en Panamá: 18 de 18 señales y 5 de 5 datos |
 | 1.6.0 | Liberada | **Brasil, en portugués**<br>· Una entidad de la tecnología en Brasil, en portugués —las tablas de referencia, las etapas del CRM, las propuestas, los pedidos de compra y las cotizaciones—, con todas las señales sembradas, corrida por Augusto y Valeria | La ronda 5 en Brasil, en portugués: 23 de 23 señales y 5 de 5 datos |
 | 1.7.0 | Liberada | **Más industrias: logística y telecomunicaciones**<br>· Material de prueba de logística en Panamá y telecomunicaciones en Ecuador, con sus documentos, sus cifras y sus situaciones | Augusto y Valeria en las 2 entidades: 18 de 18 señales en cada una, ninguna de más |
+| 1.8.0 | En curso | **El precio contra la lista**<br>· Valeria compara cada línea facturada con la lista de precios vigente en la fecha de la factura, con el descuento de la línea<br>· El comando price-list-check, con su skill price-list | El motor contra la clave de las entidades: 282 señales levantadas, ninguna de más y ninguna sin levantar; falta la ronda con el agente |
 
 <!-- /hoja de ruta -->
 
-## Los ocho skills de la familia
+## Los nueve skills de la familia
 
 <!-- cco:skills-familia · generado por scripts/familias.py; no se edita a mano -->
-Ocho skills distintos entre los dos agentes. **Los que comparten son copias literales, no un módulo importado**: un plugin instalado tiene que correr solo. `scripts/sincronizar.py` las copia y `scripts/sincronizar.py --check` falla si se separan.
+Nueve skills distintos entre los dos agentes. **Los que comparten son copias literales, no un módulo importado**: un plugin instalado tiene que correr solo. `scripts/sincronizar.py` las copia y `scripts/sincronizar.py --check` falla si se separan.
 
 | Skill | Augusto | Valeria |
 |---|:--:|:--:|
@@ -293,6 +296,7 @@ Ocho skills distintos entre los dos agentes. **Los que comparten son copias lite
 | `discount-policy` | · | ● |
 | `forecast-backing` | ● | · |
 | `pipeline-record` | ● | · |
+| `price-list` | · | ● |
 | `sales-intake` | ● | ● |
 | `won-to-cash` | · | ● |
 <!-- /cco:skills-familia -->
@@ -308,7 +312,7 @@ Laboratorio o estable lo dice la evidencia (decisión 0020).
 | Agente | Se instala | Su prueba |
 |---|---|---|
 | **Augusto** · El pronóstico | `criterio-sales` · 8 comandos, 4 skills | El motor, probado; con el agente, todas las entidades del material, hasta la ronda 7 · [resultados](../../tests/criterio-sales/RESULTADOS.md) |
-| **Valeria** · De la venta a la factura | `criterio-revenue` · 8 comandos, 6 skills | El motor, probado; con la agente, todas las entidades del material, hasta la ronda 7 · [resultados](../../tests/criterio-revenue/RESULTADOS.md) |
+| **Valeria** · De la venta a la factura | `criterio-revenue` · 9 comandos, 7 skills | El motor, probado; con la agente, todas las entidades del material, hasta la ronda 7 · [resultados](../../tests/criterio-revenue/RESULTADOS.md) |
 | **Rostrum** · el portal | `criterio-server` · 3 comandos, para todas las familias | — |
 
 Las pruebas usan material sintético construido sobre información real de empresas, anonimizada antes de procesarse: ningún nombre, identificación, cifra ni dato personal que permita reconocer a una empresa o a una persona se conserva ni se publica. Lo que se publica de cada prueba son sus resultados, sin datos.

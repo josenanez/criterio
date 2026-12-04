@@ -1,0 +1,4 @@
+factura;fecha;cliente;producto;cantidad;precio_unitario;descuento_pct
+FV-901;2026-10-03;Cliente Uno;Licencia anual;3;1080;10
+FV-902;2026-10-09;Cliente Dos;Soporte mensual;12;120;0
+FV-903;2026-10-17;Cliente Tres;Implementación;1;4750;5

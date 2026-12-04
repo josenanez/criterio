@@ -163,6 +163,20 @@
           "signed_without_invoice",
           "commission_differs_from_plan"
         ]
+      },
+      {
+        "es": [
+          "Precio contra lista",
+          "Líneas facturadas con un precio distinto de la lista o fuera de ella"
+        ],
+        "en": [
+          "Price against list",
+          "Invoice lines priced differently from the list or outside it"
+        ],
+        "senales": [
+          "invoice_price_differs_from_list",
+          "invoice_product_not_in_list"
+        ]
       }
     ]
   },
@@ -459,8 +473,26 @@
           }
         },
         {
-          "id": "won-to-invoice",
+          "id": "price-list-check",
           "n": 3,
+          "es": {
+            "etiqueta": "El precio contra la lista",
+            "entrada": "La lista de precios de `00-referencia/` y las líneas facturadas de `60-facturacion/`",
+            "proceso": "Cada línea contra el precio de la lista vigente en la fecha de la factura menos su descuento",
+            "reporte": "Las líneas facturadas, las que tienen un precio distinto y las que están fuera de la lista",
+            "entrega": "Lo que se factura es lo que dice la lista"
+          },
+          "en": {
+            "etiqueta": "Price against list",
+            "entrada": "The price list in `00-referencia/` and the invoice lines in `60-facturacion/`",
+            "proceso": "Every line against the list price in force on the invoice date less its discount",
+            "reporte": "Invoice lines, those priced differently and those outside the list",
+            "entrega": "What is invoiced is what the list says"
+          }
+        },
+        {
+          "id": "won-to-invoice",
+          "n": 4,
           "es": {
             "etiqueta": "De lo ganado a la factura",
             "entrada": "La última exportación de `10-crm/`, la tabla de cuentas de `00-referencia/`, las fichas de los contratos de Fidel y las de la facturación de Clara",
@@ -478,7 +510,7 @@
         },
         {
           "id": "commission-check",
-          "n": 4,
+          "n": 5,
           "es": {
             "etiqueta": "Las comisiones contra el plan",
             "entrada": "El plan de comisiones de `00-referencia/`, la liquidación del periodo de `50-comisiones/`, la última exportación de `10-crm/` y las fichas de la facturación de Clara",
@@ -502,7 +534,7 @@
         },
         {
           "id": "revenue-wake",
-          "n": 5,
+          "n": 6,
           "es": {
             "etiqueta": "Qué toca hoy",
             "entrada": "La configuración y la ficha",
@@ -520,6 +552,7 @@
         },
         {
           "id": "share-findings",
+          "n": 7,
           "es": {
             "etiqueta": "Compartir hallazgos",
             "entrada": "El rastro local de las corridas de este agente, en `.criterio/corridas/`",
@@ -533,8 +566,7 @@
             "proceso": "The code builds a summary with no data —the plugin and its version, each command with how many times it ran and its median duration, each signal by its code with how many times it came up— and always asks whether you want to share it; nothing is sent (decision 0025)",
             "reporte": "The summary as is and, with a yes, the link to the repository's finding template, which the person opens",
             "entrega": "A summary with no data to share, only if you say yes"
-          },
-          "n": 6
+          }
         }
       ],
       "senales": [
@@ -557,6 +589,16 @@
           "id": "commission_differs_from_plan",
           "es": "La comisión liquidada no es la que da el plan sobre lo cerrado y facturado",
           "en": "The settled commission is not the one the plan gives on what was closed and invoiced"
+        },
+        {
+          "id": "invoice_price_differs_from_list",
+          "es": "Una línea facturada tiene un precio distinto del de la lista vigente menos su descuento",
+          "en": "An invoice line has a price different from the list price less its discount"
+        },
+        {
+          "id": "invoice_product_not_in_list",
+          "es": "Una línea facturada tiene un producto que no está en la lista vigente",
+          "en": "An invoice line has a product not in the current price list"
         }
       ],
       "area": "ingresos",
@@ -573,21 +615,13 @@
     }
   ],
   "skills": {
-    "sales-intake": {
-      "es": "La estructura recomendada de la carpeta comercial, qué va en cada carpeta y qué agente la usa, y cómo se nombran las exportaciones y la evidencia",
-      "en": "The recommended structure of the sales folder, what goes in each folder and which agent uses it, and how exports and evidence are named"
+    "commission-plan": {
+      "es": "Cómo se calcula la comisión que da el plan sobre lo ganado y facturado, y por qué no se publica en Rostrum por omisión",
+      "en": "How the commission the plan gives on what was won and invoiced is calculated, and why it is not published in Rostrum by default"
     },
     "crm-exports": {
       "es": "Cómo se procesa cada exportación del CRM: Salesforce por sus nombres de campo o sus etiquetas, HubSpot por sus propiedades, Dynamics 365 y Zoho por sus columnas, y cualquier CSV o Excel con su mapeo de columnas; la tabla de etapas y el historial de la fecha de cierre",
       "en": "How each CRM export is processed: Salesforce by its field names or labels, HubSpot by its properties, Dynamics 365 and Zoho by their columns, and any CSV or Excel with its column mapping; the stage table and the close-date history"
-    },
-    "pipeline-record": {
-      "es": "La ficha del periodo de Augusto: cada documento de evidencia con su oportunidad, su tipo, su monto y su fecha, y el pronóstico comprometido del acta del comité, cada dato con su cita",
-      "en": "Augusto's period record: every evidence document with its opportunity, type, amount and date, and the committed forecast from the committee minutes, every data point with its citation"
-    },
-    "forecast-backing": {
-      "es": "El pronóstico ponderado por etapa con y sin evidencia, la meta prorrateada por los días del periodo y por qué nunca se compara a las personas",
-      "en": "The stage-weighted forecast with and without evidence, the target prorated by the days in the period, and why people are never compared"
     },
     "deal-record": {
       "es": "La ficha del periodo de Valeria: cada cotización o pedido con su oportunidad, su precio de lista, su descuento y su aprobación, cada dato con su cita",
@@ -597,13 +631,25 @@
       "es": "Cómo se lee la matriz de descuentos: el nivel que cubre cada descuento, la aprobación que pide y por qué un cargo superior también la da",
       "en": "How the discount matrix is read: the level that covers each discount, the approval it asks for and why a higher role also gives it"
     },
+    "forecast-backing": {
+      "es": "El pronóstico ponderado por etapa con y sin evidencia, la meta prorrateada por los días del periodo y por qué nunca se compara a las personas",
+      "en": "The stage-weighted forecast with and without evidence, the target prorated by the days in the period, and why people are never compared"
+    },
+    "pipeline-record": {
+      "es": "La ficha del periodo de Augusto: cada documento de evidencia con su oportunidad, su tipo, su monto y su fecha, y el pronóstico comprometido del acta del comité, cada dato con su cita",
+      "en": "Augusto's period record: every evidence document with its opportunity, type, amount and date, and the committed forecast from the committee minutes, every data point with its citation"
+    },
+    "price-list": {
+      "es": "Cada línea facturada contra la lista de precios vigente",
+      "en": "Every invoice line against the current price list"
+    },
+    "sales-intake": {
+      "es": "La estructura recomendada de la carpeta comercial, qué va en cada carpeta y qué agente la usa, y cómo se nombran las exportaciones y la evidencia",
+      "en": "The recommended structure of the sales folder, what goes in each folder and which agent uses it, and how exports and evidence are named"
+    },
     "won-to-cash": {
       "es": "El cruce de lo ganado con los contratos de Fidel y las facturas de Clara por la identificación de la cuenta, sin volver a procesar sus documentos",
       "en": "Crossing what was won with Fidel's contracts and Clara's invoices by the account's tax id, without processing their documents again"
-    },
-    "commission-plan": {
-      "es": "Cómo se calcula la comisión que da el plan sobre lo ganado y facturado, y por qué no se publica en Rostrum por omisión",
-      "en": "How the commission the plan gives on what was won and invoiced is calculated, and why it is not published in Rostrum by default"
     }
   },
   "impresora": {

@@ -36,7 +36,7 @@ You are responsible for what the brand advertises. She comes with each approved 
 **What it can answer:** which claim has no substantiation, which comparison does not cite its source, which promotion does not publish its dates or terms, which paid piece is not identified as advertising, which piece went out without approval and which contact base was used without consent.
 
 <!-- cmo:comandos · generado por scripts/familias.py; no se edita a mano -->
-### The eight commands
+### The nine commands
 
 > They are typed with the plugin prefix: `/criterio-claims:` and autocomplete does the rest. It is the only form that resolves in a Claude Code session.
 
@@ -47,6 +47,7 @@ You are responsible for what the brand advertises. She comes with each approved 
 | `/criterio-claims:claims-scan` | The period's record up to date |
 | `/criterio-claims:claim-check` | What was advertised with nothing to back it |
 | `/criterio-claims:promo-check` | Which promotion does not say when or how |
+| `/criterio-claims:price-check` | What customers are told about price is what they are charged |
 | `/criterio-claims:approval-check` | What went out without the yes the policy requires |
 | `/criterio-claims:claims-wake` | The pieces up to date without anyone having to remember |
 | `/criterio-claims:share-findings` | A summary with no data, only if the answer is yes |
@@ -55,7 +56,7 @@ You are responsible for what the brand advertises. She comes with each approved 
 `claims-setup` goes first because the others need it, and `claims-wake` is the one you put on a clock.
 
 <!-- cmo:skills · generado por scripts/familias.py; no se edita a mano -->
-### The three skills
+### The four skills
 
 They load on their own when the subject comes up. They are the knowledge the commands share, and they are consulted like a manual.
 
@@ -64,6 +65,7 @@ They load on their own when the subject comes up. They are the knowledge the com
 | `claim-record` | How each claim in a piece with its substantiation and each promotion with its terms go into the record, with their citation | Own |
 | `marketing-intake` | The recommended structure of the marketing folder, what goes in each folder and which agent uses it | Own · also in Próspero |
 | `marketing-policy` | The advertising policy in the configuration: the tolerances, who approves and what is never decided | Own · also in Próspero |
+| `pricing-disclosure` | Published rates, costs and fees against the rate sheet in force | Own |
 <!-- /cmo:skills -->
 
 ## What it costs today

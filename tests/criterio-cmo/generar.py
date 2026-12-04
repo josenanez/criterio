@@ -279,6 +279,30 @@ def _miles(x: float) -> str:
     return f"{x:,.0f}".replace(",", ".")
 
 
+# Los precios publicados contra el tarifario (pricing-disclosure).
+PRECIOS = {"retail-co": ["precio_viejo"], "banca-pe": ["precio_viejo", "sin_tarifa"], "consumo-mx": ["sin_tarifa"], "seguros-cl": ["precio_viejo"],
+           "banca-ec": ["sin_tarifa"], "telecomunicaciones-co": ["precio_viejo"]}
+
+
+def precios_material(e: dict, docs: Path, esp) -> None:
+    if e["pais"] == "BR":
+        return
+    s = PRECIOS.get(e["carpeta"], [])
+    tarifario = [["producto", "concepto", "valor", "vigente_desde"], ["Producto estrella", "Precio de lista", 129900, "2026-01-01"],
+                 ["Producto estrella", "Precio de lista", 119900, "2026-09-01"], ["Producto estrella", "Costo de envío", 9900, "2026-01-01"]]
+    pub = [["pieza", "producto", "concepto", "valor_publicado", "publicado", "canal"], ["PZ-P1", "Producto estrella", "Precio de lista", 119900, "2026-10-05", "web"],
+           ["PZ-P2", "Producto estrella", "Costo de envío", 9900, "2026-10-05", "web"]]
+    if "precio_viejo" in s:
+        pub.append(["PZ-P3", "Producto estrella", "Precio de lista", 129900, "2026-10-12", "redes sociales"])
+        esp("published_price_differs", "precio:pz_p3:precio_de_lista")
+    if "sin_tarifa" in s:
+        pub.append(["PZ-P4", "Producto estrella", "Garantía extendida", 15000, "2026-10-12", "web"])
+        esp("published_price_without_rate", "tarifa:pz_p4:garantia_extendida")
+    for ruta, filas in ((docs / "00-politica" / "tarifario.csv", tarifario), (docs / "10-piezas" / "precios-publicados.csv", pub)):
+        ruta.parent.mkdir(parents=True, exist_ok=True)
+        ruta.write_text("\n".join(";".join(str(c) for c in f) for f in filas) + "\n", encoding="utf-8")
+
+
 def construir(e: dict) -> dict:
     """La carpeta de una entidad y su clave."""
     s = e["siembra"]
@@ -503,6 +527,8 @@ def construir(e: dict) -> dict:
            f"# Relatório de resultados de marketing · outubro de 2026\n\n{e['nombre']}. Resultados com corte em 31 de outubro de 2026.\n\n"
            "| Campanha | Indicador | Resultado |\n|---|---|---|\n")
          + "\n".join(f"| {c} | {i} | {_miles(v)} |" for c, i, v in reportados) + "\n", docs / inf)
+
+    precios_material(e, docs, esp)
 
     def cfg(rol: str) -> dict:
         return {"version": "0.1", "role": rol, "entity": {"id": e["id"], "name": e["nombre"], "country": e["pais"], "currency": e["moneda"]},

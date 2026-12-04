@@ -257,6 +257,14 @@
       "key": "descuento:COT-1405"
     },
     {
+      "signal": "invoice_price_differs_from_list",
+      "key": "precio:FV902:soporte_mensual"
+    },
+    {
+      "signal": "invoice_product_not_in_list",
+      "key": "lista:FV904:capacitacion_a_la_medida"
+    },
+    {
       "signal": "signed_without_invoice",
       "key": "factura:CTR-1405"
     },

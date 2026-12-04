@@ -18,12 +18,13 @@
             "lucia",
             "prospero"
           ],
-          "es": "La política de publicidad y de aprobación de piezas, con sus tolerancias",
-          "en": "The advertising and piece approval policy, with its tolerances",
+          "es": "La política de publicidad y de aprobación de piezas, con sus tolerancias; `tarifario` con las tasas, costos y tarifas vigentes",
+          "en": "The advertising and piece approval policy, with its tolerances; `tarifario` with the rates, costs and fees in force",
           "patrones": [
             "^politica",
             "^policy",
-            "^manual"
+            "^manual",
+            "^tarifario"
           ]
         },
         {
@@ -31,12 +32,14 @@
           "agentes": [
             "lucia"
           ],
-          "es": "Cada pieza aprobada con su texto y el registro de piezas: su canal, su fecha de publicación, su aprobación y si es pagada a un influenciador",
-          "en": "Each approved piece with its text and the piece register: its channel, publication date, approval and whether it is paid to an influencer",
+          "es": "Cada pieza aprobada con su texto y el registro de piezas: su canal, su fecha de publicación, su aprobación y si es pagada a un influenciador; `precios-publicados` con lo que publica cada pieza",
+          "en": "Each approved piece with its text and the piece register: its channel, publication date, approval and whether it is paid to an influencer; `precios-publicados` with what each piece publishes",
           "patrones": [
             "^pieza",
             "^registro_de_piezas",
-            "^piece"
+            "^piece",
+            "^precios_publicados",
+            "^precios-publicados"
           ]
         },
         {

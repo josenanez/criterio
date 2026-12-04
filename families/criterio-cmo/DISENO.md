@@ -40,6 +40,8 @@ here: they come from [`familia.json`](familia.json), [`carpetas.json`](carpetas.
 | `sponsored_content_unidentified` | A piece paid to an influencer is not identified as advertising |
 | `piece_published_unapproved` | A piece was published without the approval the policy requires, or before it |
 | `contact_base_without_consent` | A contact base used in a campaign has no marketing consent |
+| `published_price_differs` | A piece publishes a rate, cost or fee different from the one in force |
+| `published_price_without_rate` | A piece publishes an item the rate sheet does not have in force |
 
 **Próspero · What is invested**
 
@@ -61,9 +63,10 @@ here: they come from [`familia.json`](familia.json), [`carpetas.json`](carpetas.
 | 1 | `claims-scan` | The pieces in `10-piezas/`, the substantiation in `20-soportes/`, the terms in `30-promociones/` and the period's record | Brings into the record each claim in each piece with its substantiation, and each promotion with its dates and terms, with its citation; recalculates the signals | What went into the record; the documents not yet in it; the new signals; what could not be processed and why |
 | 2 | `claim-check` | The record —each piece's claims— and the substantiation folder in `20-soportes/` | Each claim against the substantiation in the folder, and each comparison against the source and date the piece cites | The claims with no substantiation and the comparisons with no source, with the piece |
 | 3 | `promo-check` | The record —each promotion with its dates and terms— and the terms in `30-promociones/` | Each promotion against its start, its end and its terms of how and where, as its published terms state them | The promotions missing their dates or terms, with their published terms |
-| 4 | `approval-check` | The piece register in `10-piezas/`, the base register in `40-bases/` and the plan in `50-campanas/` | Each published piece against its approval; each piece paid to an influencer against its identification as advertising; each base a campaign uses against its marketing consent | The pieces published without approval or before it, the paid ones not identified and the bases used without consent |
-| 5 | `claims-wake` | The configuration and the run log | Decides whether the pieces need processing —new documents or the weekly review— or a report with open signals, and runs it; if nothing is due, it stays quiet | What ran and why, or nothing |
-| 6 | `share-findings` | The trail of this agent's runs in this folder | Builds a summary with no data —which commands ran, how many signals, what could not be processed— and asks whether to share it; nothing is sent on its own | The summary and the question |
+| 4 | `price-check` | The rate sheet in `00-politica/` and the published prices in `10-piezas/` | Every published price against the value in force on the publication date | Each piece with the published and the current price |
+| 5 | `approval-check` | The piece register in `10-piezas/`, the base register in `40-bases/` and the plan in `50-campanas/` | Each published piece against its approval; each piece paid to an influencer against its identification as advertising; each base a campaign uses against its marketing consent | The pieces published without approval or before it, the paid ones not identified and the bases used without consent |
+| 6 | `claims-wake` | The configuration and the run log | Decides whether the pieces need processing —new documents or the weekly review— or a report with open signals, and runs it; if nothing is due, it stays quiet | What ran and why, or nothing |
+| 7 | `share-findings` | The trail of this agent's runs in this folder | Builds a summary with no data —which commands ran, how many signals, what could not be processed— and asks whether to share it; nothing is sent on its own | The summary and the question |
 <!-- /cmo:comandos-lucia -->
 
 ## Próspero's commands, in order of importance

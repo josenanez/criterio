@@ -36,7 +36,7 @@ Tú respondes por lo que la marca anuncia. Ella llega con cada pieza aprobada al
 **Lo que puede responder:** qué afirmación no tiene soporte, qué comparativa no cita su fuente, qué promoción no publica su vigencia o sus condiciones, qué pieza pagada no se identifica como publicidad, qué pieza salió sin aprobación y qué base de contactos se usó sin autorización.
 
 <!-- cmo:comandos · generado por scripts/familias.py; no se edita a mano -->
-### Los ocho comandos
+### Los nueve comandos
 
 > Se escriben con el prefijo del plugin: `/criterio-claims:` y autocompletar hace el resto. Es la única forma que resuelve en una sesión de Claude Code.
 
@@ -47,6 +47,7 @@ Tú respondes por lo que la marca anuncia. Ella llega con cada pieza aprobada al
 | `/criterio-claims:claims-scan` | La ficha del periodo al día |
 | `/criterio-claims:claim-check` | Qué se anunció sin con qué sostenerlo |
 | `/criterio-claims:promo-check` | Qué promoción no dice cuándo ni cómo |
+| `/criterio-claims:price-check` | Lo que se le dice al cliente sobre el precio es lo que se le cobra |
 | `/criterio-claims:approval-check` | Qué salió sin el sí que pide la política |
 | `/criterio-claims:claims-wake` | Las piezas al día sin que nadie se acuerde |
 | `/criterio-claims:share-findings` | Un resumen sin datos, solo si se dice que sí |
@@ -55,7 +56,7 @@ Tú respondes por lo que la marca anuncia. Ella llega con cada pieza aprobada al
 `claims-setup` va primero porque los demás lo necesitan, y `claims-wake` es el que se le pone a un reloj.
 
 <!-- cmo:skills · generado por scripts/familias.py; no se edita a mano -->
-### Los tres skills
+### Los cuatro skills
 
 Se cargan solos cuando el tema aparece. Son el conocimiento que los comandos comparten, y se consultan como un manual.
 
@@ -64,6 +65,7 @@ Se cargan solos cuando el tema aparece. Son el conocimiento que los comandos com
 | `claim-record` | Cómo se lleva a la ficha cada afirmación de una pieza con su soporte y cada promoción con sus condiciones, con la cita | Propio |
 | `marketing-intake` | La estructura recomendada de la carpeta de mercadeo, qué va en cada carpeta y qué agente la usa | Propio · también en Próspero |
 | `marketing-policy` | La política de publicidad en la configuración: las tolerancias, quién aprueba y lo que nunca se decide | Propio · también en Próspero |
+| `pricing-disclosure` | Las tasas, costos y tarifas publicados contra el tarifario vigente | Propio |
 <!-- /cmo:skills -->
 
 ## Lo que cuesta hoy

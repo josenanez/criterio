@@ -1164,6 +1164,10 @@
               "etiqueta": "Los descuentos contra su política"
             },
             {
+              "id": "price-list-check",
+              "etiqueta": "El precio contra la lista"
+            },
+            {
               "id": "won-to-invoice",
               "etiqueta": "De lo ganado a la factura"
             },
@@ -2236,6 +2240,10 @@
               "etiqueta": "Cada promoción con sus condiciones"
             },
             {
+              "id": "price-check",
+              "etiqueta": "Los precios publicados"
+            },
+            {
               "id": "approval-check",
               "etiqueta": "La aprobación y la autorización"
             }
@@ -2635,6 +2643,8 @@
     "interview_requirement_missing": "La entrevista de un candidato no registra evidencia para un requisito esencial",
     "interview_without_guide": "Una vacante tiene entrevistas y ninguna guía con las preguntas definidas antes",
     "invoice_outside_authorization": "Una factura recibida cae fuera de su autorización: en Honduras, fuera de su rango autorizado o emitida después de su fecha límite, y no sustenta el crédito fiscal del ISV; en Paraguay, emitida antes de la vigencia de su timbrado, y SIFEN la rechaza",
+    "invoice_price_differs_from_list": "Una línea facturada tiene un precio distinto del de la lista vigente menos su descuento",
+    "invoice_product_not_in_list": "Una línea facturada tiene un producto que no está en la lista vigente",
     "kev_past_due": "Una vulnerabilidad del catálogo KEV sigue abierta después de su fecha de corrección",
     "kri_alert_without_action": "Un indicador clave está en su umbral de alerta o de límite y no tiene acción registrada",
     "kri_not_reported": "Un indicador clave no tiene valor en el periodo",
@@ -2700,6 +2710,8 @@
     "public_guarantee_below_law": "La garantía de cumplimiento de un contrato público es menor que el mínimo de la ley de su país",
     "public_guarantee_late": "La garantía de cumplimiento de un contrato público se entregó después del plazo de la ley de su país",
     "public_guarantee_over_cap": "La garantía exigida en un contrato público supera el tope de la ley de su país",
+    "published_price_differs": "Una pieza publica una tasa, costo o tarifa distinta de la vigente en el tarifario",
+    "published_price_without_rate": "Una pieza publica un concepto que el tarifario no trae vigente",
     "quality_rule_below_threshold": "El resultado de una regla de calidad en el periodo está bajo su umbral",
     "quality_rule_not_run": "Una regla de calidad sobre un dato crítico no tiene resultado en el periodo",
     "rating_inconsistent": "La prioridad de un hallazgo no es la que da la metodología para su impacto y su probabilidad (norma 14.3)",

@@ -326,6 +326,10 @@
       "key": "promocion:bases_promocion_regreso_a_clases"
     },
     {
+      "signal": "published_price_differs",
+      "key": "precio:pz_p3:precio_de_lista"
+    },
+    {
       "signal": "result_differs_from_platform",
       "key": "resultado:C-01:ventas_atribuidas"
     },

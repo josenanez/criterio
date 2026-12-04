@@ -40,6 +40,8 @@ salen de [`familia.json`](familia.json), [`carpetas.json`](carpetas.json) y [`fu
 | `sponsored_content_unidentified` | Una pieza pagada a un influenciador no se identifica como publicidad |
 | `piece_published_unapproved` | Una pieza se publicó sin la aprobación que pide la política, o antes de ella |
 | `contact_base_without_consent` | Una base de contactos usada en una campaña no tiene autorización para mercadeo |
+| `published_price_differs` | Una pieza publica una tasa, costo o tarifa distinta de la vigente en el tarifario |
+| `published_price_without_rate` | Una pieza publica un concepto que el tarifario no trae vigente |
 
 **Próspero · Lo que se invierte**
 
@@ -61,9 +63,10 @@ salen de [`familia.json`](familia.json), [`carpetas.json`](carpetas.json) y [`fu
 | 1 | `claims-scan` | Las piezas de `10-piezas/`, los soportes de `20-soportes/`, las bases de `30-promociones/` y la ficha del periodo | Lleva a la ficha cada afirmación de cada pieza con su soporte, y cada promoción con su vigencia y sus condiciones, con la cita; recalcula las señales | Lo que entró a la ficha; los documentos que todavía no están en ella; las señales nuevas; lo que no se pudo procesar y por qué |
 | 2 | `claim-check` | La ficha —las afirmaciones de cada pieza— y la carpeta de soportes de `20-soportes/` | Cada afirmación contra el soporte que está en la carpeta, y cada comparativa contra la fuente y la fecha que la pieza cita | Las afirmaciones sin soporte y las comparativas sin fuente, con la pieza |
 | 3 | `promo-check` | La ficha —cada promoción con su vigencia y sus condiciones— y las bases de `30-promociones/` | Cada promoción contra su inicio, su fin y sus condiciones de modo y lugar, tal como las publican sus bases | Las promociones a las que les falta la vigencia o las condiciones, con sus bases |
-| 4 | `approval-check` | El registro de piezas de `10-piezas/`, el registro de bases de `40-bases/` y el plan de `50-campanas/` | Cada pieza publicada contra su aprobación; cada pieza pagada a un influenciador contra su identificación como publicidad; cada base que usa una campaña contra su autorización para mercadeo | Las piezas publicadas sin aprobación o antes de ella, las pagadas sin identificar y las bases usadas sin autorización |
-| 5 | `claims-wake` | La configuración y el registro de corridas | Decide si toca procesar las piezas —documentos nuevos o la revisión semanal— o un reporte con señales abiertas, y lo corre; si no toca nada, se calla | Lo que corrió y por qué, o nada |
-| 6 | `share-findings` | El rastro de las corridas de este agente en esta carpeta | Arma un resumen sin datos —qué comandos corrieron, cuántas señales, qué no se pudo procesar— y pregunta si se comparte; nada se envía solo | El resumen y la pregunta |
+| 4 | `price-check` | El tarifario de `00-politica/` y los precios publicados de `10-piezas/` | Cada precio publicado contra el valor vigente en el tarifario el día de la publicación | Cada pieza con el precio publicado y el vigente |
+| 5 | `approval-check` | El registro de piezas de `10-piezas/`, el registro de bases de `40-bases/` y el plan de `50-campanas/` | Cada pieza publicada contra su aprobación; cada pieza pagada a un influenciador contra su identificación como publicidad; cada base que usa una campaña contra su autorización para mercadeo | Las piezas publicadas sin aprobación o antes de ella, las pagadas sin identificar y las bases usadas sin autorización |
+| 6 | `claims-wake` | La configuración y el registro de corridas | Decide si toca procesar las piezas —documentos nuevos o la revisión semanal— o un reporte con señales abiertas, y lo corre; si no toca nada, se calla | Lo que corrió y por qué, o nada |
+| 7 | `share-findings` | El rastro de las corridas de este agente en esta carpeta | Arma un resumen sin datos —qué comandos corrieron, cuántas señales, qué no se pudo procesar— y pregunta si se comparte; nada se envía solo | El resumen y la pregunta |
 <!-- /cmo:comandos-lucia -->
 
 ## Los comandos de Próspero, en orden de importancia

@@ -1,354 +1,377 @@
 {
- "nota": "Fuente única de la hoja de ruta de la familia CMO: la escriben scripts/hoja.py en el README de la familia y, en josenanez.com, scripts/criterio-hoja-de-ruta.mjs del portal. Un incremento lleva versión cuando entra en una; «liberada» solo si esa versión está en registro/versiones.json. Las tolerancias, las metas y quién aprueba son los de la política de la organización.",
- "incrementos": [
-  {
-   "incremento": 1,
-   "version": "0.1.0",
-   "estado": "liberada",
-   "industrias": [],
-   "paises": [
+  "nota": "Fuente única de la hoja de ruta de la familia CMO: la escriben scripts/hoja.py en el README de la familia y, en josenanez.com, scripts/criterio-hoja-de-ruta.mjs del portal. Un incremento lleva versión cuando entra en una; «liberada» solo si esa versión está en registro/versiones.json. Las tolerancias, las metas y quién aprueba son los de la política de la organización.",
+  "incrementos": [
     {
-     "codigo": "CO",
-     "nombre": {
-      "es": "Colombia",
-      "en": "Colombia"
-     }
+      "incremento": 1,
+      "version": "0.1.0",
+      "estado": "liberada",
+      "industrias": [],
+      "paises": [
+        {
+          "codigo": "CO",
+          "nombre": {
+            "es": "Colombia",
+            "en": "Colombia"
+          }
+        },
+        {
+          "codigo": "PE",
+          "nombre": {
+            "es": "Perú",
+            "en": "Peru"
+          }
+        },
+        {
+          "codigo": "MX",
+          "nombre": {
+            "es": "México",
+            "en": "Mexico"
+          }
+        }
+      ],
+      "es": {
+        "titulo": "Lucía y Próspero, construidos, con el motor probado",
+        "entra": [
+          "Los comandos, sus cuatro skills y el motor, con las once señales: cada afirmación contra su soporte, cada promoción contra sus condiciones y cada pieza y cada base contra su aprobación, de Lucía; cada campaña contra su presupuesto, su factura, su meta y su resultado en la plataforma, de Próspero",
+          "El Código ICC (F-01), los estándares del MRC (F-02) y el Estatuto del Consumidor de Colombia (F-10)",
+          "Material de retail en Colombia, banca en el Perú y consumo masivo en México, con dos entidades de control"
+        ],
+        "prueba": "El motor contra la clave de todo el material, sin una alarma en los controles"
+      },
+      "en": {
+        "titulo": "Lucía and Próspero, built, with the engine tested",
+        "entra": [
+          "The commands, their four skills and the engine, with the eleven signals: Lucía's each claim against its substantiation, each promotion against its terms and each piece and base against its approval; Próspero's each campaign against its budget, invoice, goal and platform result",
+          "The ICC Code (F-01), the MRC standards (F-02) and Colombia's Consumer Statute (F-10)",
+          "Retail material in Colombia, banking in Peru and consumer goods in Mexico, with two control entities"
+        ],
+        "prueba": "The engine against the key of all the material, with no alarm on the controls"
+      }
     },
     {
-     "codigo": "PE",
-     "nombre": {
-      "es": "Perú",
-      "en": "Peru"
-     }
+      "incremento": 2,
+      "version": "0.2.0",
+      "estado": "liberada",
+      "industrias": [],
+      "paises": [
+        {
+          "codigo": "CO",
+          "nombre": {
+            "es": "Colombia",
+            "en": "Colombia"
+          }
+        },
+        {
+          "codigo": "PE",
+          "nombre": {
+            "es": "Perú",
+            "en": "Peru"
+          }
+        },
+        {
+          "codigo": "MX",
+          "nombre": {
+            "es": "México",
+            "en": "Mexico"
+          }
+        }
+      ],
+      "es": {
+        "titulo": "La ronda con los dos agentes",
+        "entra": [
+          "Las rondas con Lucía y Próspero sobre todo el material, con una clave que no ven"
+        ],
+        "prueba": "Cada agente contra la clave, con el piso de Wilson de la decisión 0020"
+      },
+      "en": {
+        "titulo": "The round with the two agents",
+        "entra": [
+          "The rounds with Lucía and Próspero on all the material, with a key they never see"
+        ],
+        "prueba": "Each agent against the key, with the Wilson floor of decision 0020"
+      }
     },
     {
-     "codigo": "MX",
-     "nombre": {
-      "es": "México",
-      "en": "Mexico"
-     }
-    }
-   ],
-   "es": {
-    "titulo": "Lucía y Próspero, construidos, con el motor probado",
-    "entra": [
-     "Los comandos, sus cuatro skills y el motor, con las once señales: cada afirmación contra su soporte, cada promoción contra sus condiciones y cada pieza y cada base contra su aprobación, de Lucía; cada campaña contra su presupuesto, su factura, su meta y su resultado en la plataforma, de Próspero",
-     "El Código ICC (F-01), los estándares del MRC (F-02) y el Estatuto del Consumidor de Colombia (F-10)",
-     "Material de retail en Colombia, banca en el Perú y consumo masivo en México, con dos entidades de control"
-    ],
-    "prueba": "El motor contra la clave de todo el material, sin una alarma en los controles"
-   },
-   "en": {
-    "titulo": "Lucía and Próspero, built, with the engine tested",
-    "entra": [
-     "The commands, their four skills and the engine, with the eleven signals: Lucía's each claim against its substantiation, each promotion against its terms and each piece and base against its approval; Próspero's each campaign against its budget, invoice, goal and platform result",
-     "The ICC Code (F-01), the MRC standards (F-02) and Colombia's Consumer Statute (F-10)",
-     "Retail material in Colombia, banking in Peru and consumer goods in Mexico, with two control entities"
-    ],
-    "prueba": "The engine against the key of all the material, with no alarm on the controls"
-   }
-  },
-  {
-   "incremento": 2,
-   "version": "0.2.0",
-   "estado": "liberada",
-   "industrias": [],
-   "paises": [
-    {
-     "codigo": "CO",
-     "nombre": {
-      "es": "Colombia",
-      "en": "Colombia"
-     }
+      "incremento": 3,
+      "version": "1.0.0",
+      "estado": "liberada",
+      "industrias": [],
+      "paises": [
+        {
+          "codigo": "CO",
+          "nombre": {
+            "es": "Colombia",
+            "en": "Colombia"
+          }
+        },
+        {
+          "codigo": "PE",
+          "nombre": {
+            "es": "Perú",
+            "en": "Peru"
+          }
+        },
+        {
+          "codigo": "MX",
+          "nombre": {
+            "es": "México",
+            "en": "Mexico"
+          }
+        }
+      ],
+      "es": {
+        "titulo": "Estable, y el lanzamiento",
+        "entra": [
+          "La ronda 2 con los dos agentes sobre material ampliado: cada defecto sembrado más de una vez",
+          "La extracción, calificada registro por registro",
+          "El lanzamiento: estable con la ronda 2, abre su 1.0.0 (decisión 0021)"
+        ],
+        "prueba": "La ronda 2 en Colombia, Perú y México: 88 de 88 señales, 380 de 380 datos y ningún control con una señal"
+      },
+      "en": {
+        "titulo": "Stable, and the launch",
+        "entra": [
+          "Round 2 with both agents on expanded material: each seeded defect more than once",
+          "Extraction graded record by record",
+          "The launch: stable with round 2, it opens its 1.0.0 (decision 0021)"
+        ],
+        "prueba": "Round 2 in Colombia, Peru and Mexico: 88 of 88 signals, 380 of 380 data items and no control with a signal"
+      }
     },
     {
-     "codigo": "PE",
-     "nombre": {
-      "es": "Perú",
-      "en": "Peru"
-     }
+      "incremento": 4,
+      "version": "1.1.0",
+      "estado": "liberada",
+      "industrias": [],
+      "paises": [
+        {
+          "codigo": "CL",
+          "nombre": {
+            "es": "Chile",
+            "en": "Chile"
+          }
+        }
+      ],
+      "es": {
+        "titulo": "Chile",
+        "entra": [
+          "Una entidad de los seguros en Chile, con todas las señales sembradas, corrida por Lucía y Próspero"
+        ],
+        "prueba": "La ronda 3 en Chile: 22 de 22 señales y 76 de 76 datos"
+      },
+      "en": {
+        "titulo": "Chile",
+        "entra": [
+          "An entity in insurance in Chile, with every signal seeded, run by Lucía and Próspero"
+        ],
+        "prueba": "Round 3 in Chile: 22 of 22 signals and 76 of 76 data items"
+      }
     },
     {
-     "codigo": "MX",
-     "nombre": {
-      "es": "México",
-      "en": "Mexico"
-     }
-    }
-   ],
-   "es": {
-    "titulo": "La ronda con los dos agentes",
-    "entra": [
-     "Las rondas con Lucía y Próspero sobre todo el material, con una clave que no ven"
-    ],
-    "prueba": "Cada agente contra la clave, con el piso de Wilson de la decisión 0020"
-   },
-   "en": {
-    "titulo": "The round with the two agents",
-    "entra": [
-     "The rounds with Lucía and Próspero on all the material, with a key they never see"
-    ],
-    "prueba": "Each agent against the key, with the Wilson floor of decision 0020"
-   }
-  },
-  {
-   "incremento": 3,
-   "version": "1.0.0",
-   "estado": "liberada",
-   "industrias": [],
-   "paises": [
-    {
-     "codigo": "CO",
-     "nombre": {
-      "es": "Colombia",
-      "en": "Colombia"
-     }
+      "incremento": 5,
+      "version": "1.2.0",
+      "estado": "liberada",
+      "industrias": [],
+      "paises": [
+        {
+          "codigo": "PA",
+          "nombre": {
+            "es": "Panamá",
+            "en": "Panama"
+          }
+        }
+      ],
+      "es": {
+        "titulo": "Panamá",
+        "entra": [
+          "Una entidad del retail en Panamá, con todas las señales sembradas, corrida por Lucía y Próspero"
+        ],
+        "prueba": "La ronda 4 en Panamá: 22 de 22 señales y 76 de 76 datos"
+      },
+      "en": {
+        "titulo": "Panama",
+        "entra": [
+          "An entity in retail in Panama, with every signal seeded, run by Lucía and Próspero"
+        ],
+        "prueba": "Round 4 in Panama: 22 of 22 signals and 76 of 76 data items"
+      }
     },
     {
-     "codigo": "PE",
-     "nombre": {
-      "es": "Perú",
-      "en": "Peru"
-     }
+      "incremento": 6,
+      "version": "1.3.0",
+      "estado": "liberada",
+      "industrias": [],
+      "paises": [
+        {
+          "codigo": "BR",
+          "nombre": {
+            "es": "Brasil",
+            "en": "Brazil"
+          }
+        }
+      ],
+      "es": {
+        "titulo": "Brasil, en portugués",
+        "entra": [
+          "Una entidad del retail en Brasil, en portugués —el registro de piezas, el plano de marketing, las notas fiscais de mídia, las piezas y los regulamentos—, con todas las señales sembradas, corrida por Lucía y Próspero"
+        ],
+        "prueba": "La ronda 5 en Brasil, en portugués: 22 de 22 señales y 76 de 76 datos"
+      },
+      "en": {
+        "titulo": "Brazil, in Portuguese",
+        "entra": [
+          "A retail entity in Brazil, in Portuguese —piece register, marketing plan, media invoices, pieces and promotion rules—, with every signal seeded, run by Lucía and Próspero"
+        ],
+        "prueba": "Round 5 in Brazil, in Portuguese: 22 of 22 signals and 76 of 76 data items"
+      }
     },
     {
-     "codigo": "MX",
-     "nombre": {
-      "es": "México",
-      "en": "Mexico"
-     }
-    }
-   ],
-   "es": {
-    "titulo": "Estable, y el lanzamiento",
-    "entra": [
-     "La ronda 2 con los dos agentes sobre material ampliado: cada defecto sembrado más de una vez",
-     "La extracción, calificada registro por registro",
-     "El lanzamiento: estable con la ronda 2, abre su 1.0.0 (decisión 0021)"
-    ],
-    "prueba": "La ronda 2 en Colombia, Perú y México: 88 de 88 señales, 380 de 380 datos y ningún control con una señal"
-   },
-   "en": {
-    "titulo": "Stable, and the launch",
-    "entra": [
-     "Round 2 with both agents on expanded material: each seeded defect more than once",
-     "Extraction graded record by record",
-     "The launch: stable with round 2, it opens its 1.0.0 (decision 0021)"
-    ],
-    "prueba": "Round 2 in Colombia, Peru and Mexico: 88 of 88 signals, 380 of 380 data items and no control with a signal"
-   }
-  },
-  {
-   "incremento": 4,
-   "version": "1.1.0",
-   "estado": "liberada",
-   "industrias": [],
-   "paises": [
-    {
-     "codigo": "CL",
-     "nombre": {
-      "es": "Chile",
-      "en": "Chile"
-     }
-    }
-   ],
-   "es": {
-    "titulo": "Chile",
-    "entra": [
-     "Una entidad de los seguros en Chile, con todas las señales sembradas, corrida por Lucía y Próspero"
-    ],
-    "prueba": "La ronda 3 en Chile: 22 de 22 señales y 76 de 76 datos"
-   },
-   "en": {
-    "titulo": "Chile",
-    "entra": [
-     "An entity in insurance in Chile, with every signal seeded, run by Lucía and Próspero"
-    ],
-    "prueba": "Round 3 in Chile: 22 of 22 signals and 76 of 76 data items"
-   }
-  },
-  {
-   "incremento": 5,
-   "version": "1.2.0",
-   "estado": "liberada",
-   "industrias": [],
-   "paises": [
-    {
-     "codigo": "PA",
-     "nombre": {
-      "es": "Panamá",
-      "en": "Panama"
-     }
-    }
-   ],
-   "es": {
-    "titulo": "Panamá",
-    "entra": [
-     "Una entidad del retail en Panamá, con todas las señales sembradas, corrida por Lucía y Próspero"
-    ],
-    "prueba": "La ronda 4 en Panamá: 22 de 22 señales y 76 de 76 datos"
-   },
-   "en": {
-    "titulo": "Panama",
-    "entra": [
-     "An entity in retail in Panama, with every signal seeded, run by Lucía and Próspero"
-    ],
-    "prueba": "Round 4 in Panama: 22 of 22 signals and 76 of 76 data items"
-   }
-  },
-  {
-   "incremento": 6,
-   "version": "1.3.0",
-   "estado": "liberada",
-   "industrias": [],
-   "paises": [
-    {
-     "codigo": "BR",
-     "nombre": {
-      "es": "Brasil",
-      "en": "Brazil"
-     }
-    }
-   ],
-   "es": {
-    "titulo": "Brasil, en portugués",
-    "entra": [
-     "Una entidad del retail en Brasil, en portugués —el registro de piezas, el plano de marketing, las notas fiscais de mídia, las piezas y los regulamentos—, con todas las señales sembradas, corrida por Lucía y Próspero"
-    ],
-    "prueba": "La ronda 5 en Brasil, en portugués: 22 de 22 señales y 76 de 76 datos"
-   },
-   "en": {
-    "titulo": "Brazil, in Portuguese",
-    "entra": [
-     "A retail entity in Brazil, in Portuguese —piece register, marketing plan, media invoices, pieces and promotion rules—, with every signal seeded, run by Lucía and Próspero"
-    ],
-    "prueba": "Round 5 in Brazil, in Portuguese: 22 of 22 signals and 76 of 76 data items"
-   }
-  },
-  {
-   "incremento": 7,
-   "version": "1.4.0",
-   "estado": "liberada",
-   "industrias": [],
-   "paises": [
-    {
-     "codigo": "EC",
-     "nombre": {
-      "es": "Ecuador",
-      "en": "Ecuador"
-     }
-    }
-   ],
-   "es": {
-    "titulo": "Ecuador",
-    "entra": [
-     "Una entidad de la banca en Ecuador, con todas las señales sembradas, corrida por Lucía y Próspero"
-    ],
-    "prueba": "La ronda 6 en Ecuador: 22 de 22 señales y 76 de 76 datos"
-   },
-   "en": {
-    "titulo": "Ecuador",
-    "entra": [
-     "A banking entity in Ecuador, with every signal seeded, run by Lucía and Próspero"
-    ],
-    "prueba": "Round 6 in Ecuador: 22 of 22 signals and 76 of 76 data items"
-   }
-  },
-  {
-   "incremento": 8,
-   "version": "1.5.0",
-   "estado": "liberada",
-   "industrias": [],
-   "paises": [
-    {
-     "codigo": "CO",
-     "nombre": {
-      "es": "Colombia",
-      "en": "Colombia"
-     }
+      "incremento": 7,
+      "version": "1.4.0",
+      "estado": "liberada",
+      "industrias": [],
+      "paises": [
+        {
+          "codigo": "EC",
+          "nombre": {
+            "es": "Ecuador",
+            "en": "Ecuador"
+          }
+        }
+      ],
+      "es": {
+        "titulo": "Ecuador",
+        "entra": [
+          "Una entidad de la banca en Ecuador, con todas las señales sembradas, corrida por Lucía y Próspero"
+        ],
+        "prueba": "La ronda 6 en Ecuador: 22 de 22 señales y 76 de 76 datos"
+      },
+      "en": {
+        "titulo": "Ecuador",
+        "entra": [
+          "A banking entity in Ecuador, with every signal seeded, run by Lucía and Próspero"
+        ],
+        "prueba": "Round 6 in Ecuador: 22 of 22 signals and 76 of 76 data items"
+      }
     },
     {
-     "codigo": "PE",
-     "nombre": {
-      "es": "Perú",
-      "en": "Peru"
-     }
+      "incremento": 8,
+      "version": "1.5.0",
+      "estado": "liberada",
+      "industrias": [],
+      "paises": [
+        {
+          "codigo": "CO",
+          "nombre": {
+            "es": "Colombia",
+            "en": "Colombia"
+          }
+        },
+        {
+          "codigo": "PE",
+          "nombre": {
+            "es": "Perú",
+            "en": "Peru"
+          }
+        },
+        {
+          "codigo": "MX",
+          "nombre": {
+            "es": "México",
+            "en": "Mexico"
+          }
+        }
+      ],
+      "es": {
+        "titulo": "Google Ads, Meta y LinkedIn",
+        "entra": [
+          "Las exportaciones de rendimiento de Google Ads, Meta y LinkedIn Campaign Manager, las órdenes de compra de la pauta y las audiencias cargadas, desde exportaciones reales",
+          "El gasto de la plataforma contra el presupuesto aprobado y contra lo facturado; una audiencia cargada se revisa contra su autorización aunque ninguna campaña la nombre"
+        ],
+        "prueba": "Lucía y Próspero: las tres plataformas por encima de su orden de compra, lo facturado distinto de lo que registra cada una y 1 audiencia sin consentimiento; exacto contra la clave del analista; la prueba de José con exportaciones reales sintetizadas (2026-12-01)"
+      },
+      "en": {
+        "titulo": "Google Ads, Meta and LinkedIn",
+        "entra": [
+          "Google Ads, Meta and LinkedIn Campaign Manager performance exports, media purchase orders and uploaded audiences, from real exports",
+          "Platform spend against the approved budget and against what was invoiced; an uploaded audience is checked for consent even if no campaign names it"
+        ],
+        "prueba": "Lucía and Próspero: all three platforms over their purchase order, invoiced amounts that differ from each platform and 1 audience without consent; exactly the analyst's key; José's test with synthesised real exports (2026-12-01)"
+      }
     },
     {
-     "codigo": "MX",
-     "nombre": {
-      "es": "México",
-      "en": "Mexico"
-     }
-    }
-   ],
-   "es": {
-    "titulo": "Google Ads, Meta y LinkedIn",
-    "entra": [
-     "Las exportaciones de rendimiento de Google Ads, Meta y LinkedIn Campaign Manager, las órdenes de compra de la pauta y las audiencias cargadas, desde exportaciones reales",
-     "El gasto de la plataforma contra el presupuesto aprobado y contra lo facturado; una audiencia cargada se revisa contra su autorización aunque ninguna campaña la nombre"
-    ],
-    "prueba": "Lucía y Próspero: las tres plataformas por encima de su orden de compra, lo facturado distinto de lo que registra cada una y 1 audiencia sin consentimiento; exacto contra la clave del analista; la prueba de José con exportaciones reales sintetizadas (2026-12-01)"
-   },
-   "en": {
-    "titulo": "Google Ads, Meta and LinkedIn",
-    "entra": [
-     "Google Ads, Meta and LinkedIn Campaign Manager performance exports, media purchase orders and uploaded audiences, from real exports",
-     "Platform spend against the approved budget and against what was invoiced; an uploaded audience is checked for consent even if no campaign names it"
-    ],
-    "prueba": "Lucía and Próspero: all three platforms over their purchase order, invoiced amounts that differ from each platform and 1 audience without consent; exactly the analyst's key; José's test with synthesised real exports (2026-12-01)"
-   }
-  },
-  {
-   "incremento": 9,
-   "version": "1.6.0",
-   "estado": "liberada",
-   "industrias": [],
-   "paises": [
+      "incremento": 9,
+      "version": "1.6.0",
+      "estado": "liberada",
+      "industrias": [],
+      "paises": [
+        {
+          "codigo": "CO",
+          "nombre": {
+            "es": "Colombia",
+            "en": "Colombia"
+          }
+        }
+      ],
+      "es": {
+        "titulo": "Más industrias: telecomunicaciones",
+        "entra": [
+          "Material de prueba de telecomunicaciones en Colombia, con sus documentos, sus cifras y sus situaciones",
+          "El vocabulario de un operador en las tablas, los documentos y los nombres de archivo"
+        ],
+        "prueba": "Lucía y Próspero: 22 de 22 señales, ninguna de más"
+      },
+      "en": {
+        "titulo": "More industries: telecommunications",
+        "entra": [
+          "Test material for telecommunications in Colombia, with their documents, figures and situations",
+          "An operator's vocabulary in tables, documents and file names"
+        ],
+        "prueba": "Lucía and Próspero: 22 of 22 signals, none extra"
+      }
+    },
     {
-     "codigo": "CO",
-     "nombre": {
-      "es": "Colombia",
-      "en": "Colombia"
-     }
+      "incremento": 10,
+      "version": "1.7.0",
+      "estado": "en curso",
+      "industrias": [],
+      "paises": [],
+      "es": {
+        "titulo": "Los precios publicados",
+        "entra": [
+          "Lucía compara cada tasa, costo o tarifa que publica una pieza con el tarifario vigente el día de la publicación",
+          "El comando price-check, con su skill pricing-disclosure"
+        ],
+        "prueba": "El motor contra la clave de las entidades: 205 señales levantadas, ninguna sin levantar; falta la ronda con el agente"
+      },
+      "en": {
+        "titulo": "Published prices",
+        "entra": [
+          "Lucía compares every rate, cost or fee a piece publishes with the rate sheet in force on the publication date",
+          "The price-check command, with its pricing-disclosure skill"
+        ],
+        "prueba": "The engine against the key for the entities: 205 signals raised, none missed; the round with the agent is pending"
+      }
+    },
+    {
+      "incremento": 11,
+      "version": null,
+      "estado": "siguiente",
+      "industrias": [],
+      "es": {
+        "titulo": "La ley de cada país",
+        "entra": [
+          "La Ley 2300 de 2023, lo que pide la Ley 1581 para el mercadeo, y la ley de publicidad de México, el Perú y Brasil, verificadas"
+        ],
+        "prueba": "Su material y su ronda"
+      },
+      "en": {
+        "titulo": "Each country's law",
+        "entra": [
+          "Law 2300 of 2023, what Law 1581 requires for marketing, and the advertising law of Mexico, Peru and Brazil, verified"
+        ],
+        "prueba": "Their material and their round"
+      }
     }
-   ],
-   "es": {
-    "titulo": "Más industrias: telecomunicaciones",
-    "entra": [
-     "Material de prueba de telecomunicaciones en Colombia, con sus documentos, sus cifras y sus situaciones",
-     "El vocabulario de un operador en las tablas, los documentos y los nombres de archivo"
-    ],
-    "prueba": "Lucía y Próspero: 22 de 22 señales, ninguna de más"
-   },
-   "en": {
-    "titulo": "More industries: telecommunications",
-    "entra": [
-     "Test material for telecommunications in Colombia, with their documents, figures and situations",
-     "An operator's vocabulary in tables, documents and file names"
-    ],
-    "prueba": "Lucía and Próspero: 22 of 22 signals, none extra"
-   }
-  },
-  {
-   "incremento": 10,
-   "version": null,
-   "estado": "siguiente",
-   "industrias": [],
-   "es": {
-    "titulo": "La ley de cada país",
-    "entra": [
-     "La Ley 2300 de 2023, lo que pide la Ley 1581 para el mercadeo, y la ley de publicidad de México, el Perú y Brasil, verificadas"
-    ],
-    "prueba": "Su material y su ronda"
-   },
-   "en": {
-    "titulo": "Each country's law",
-    "entra": [
-     "Law 2300 of 2023, what Law 1581 requires for marketing, and the advertising law of Mexico, Peru and Brazil, verified"
-    ],
-    "prueba": "Their material and their round"
-   }
-  }
- ]
+  ]
 }

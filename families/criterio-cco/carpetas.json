@@ -18,15 +18,17 @@
             "augusto",
             "valeria"
           ],
-          "es": "La tabla de etapas —el documento que exige cada una y su probabilidad—, las metas del año, la matriz de descuentos, el plan de comisiones y la tabla de cuentas con la identificación de cada cliente",
-          "en": "The stage table —the document each stage requires and its probability—, the year's targets, the discount matrix, the commission plan and the accounts table with each customer's tax id",
+          "es": "La tabla de etapas —el documento que exige cada una y su probabilidad—, las metas del año, la matriz de descuentos, el plan de comisiones y la tabla de cuentas con la identificación de cada cliente; `lista-precios` con el precio vigente de cada producto",
+          "en": "The stage table —the document each stage requires and its probability—, the year's targets, the discount matrix, the commission plan and the accounts table with each customer's tax id; `lista-precios` with each product's current price",
           "patrones": [
             "^etapas",
             "^metas",
             "^matriz_descuentos",
             "^plan_comisiones",
             "^cuentas",
-            "^lista_precios"
+            "^lista_precios",
+            "^lista_precios",
+            "^lista-precios"
           ]
         },
         {
@@ -89,6 +91,17 @@
           "en": "Each period's commission settlement, with the period in the name",
           "patrones": [
             "^liquidacion"
+          ]
+        },
+        {
+          "carpeta": "60-facturacion",
+          "agentes": [
+            "valeria"
+          ],
+          "es": "Las líneas facturadas del periodo, con producto, cantidad, precio unitario y descuento",
+          "en": "The period's invoice lines, with product, quantity, unit price and discount",
+          "patrones": [
+            "^lineas"
           ]
         }
       ]

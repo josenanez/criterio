@@ -588,6 +588,30 @@ def mon(x: float, e: dict) -> str:
     return SIMBOLO.get(e["pais"], "$") + " " + (t.replace(",", ".") if N.PAISES[e["pais"]]["decimal"] == "," else t)
 
 
+# El precio facturado contra la lista (price-list).
+LISTA = {"retail-co": ["precio_distinto"], "tecnologia-co": ["fuera_de_lista"], "manufactura-mx": ["precio_distinto", "fuera_de_lista"],
+         "retail-ec": ["precio_distinto"], "servicios-pe": ["fuera_de_lista"], "tecnologia-cl": ["precio_distinto"], "logistica-pa": ["precio_distinto"]}
+
+
+def lista_material(e: dict, docs: Path, esperado: list) -> None:
+    if e.get("lengua") == "pt":
+        return
+    s = LISTA.get(e["carpeta"], [])
+    lista = [["producto", "precio", "vigente_desde"], ["Licencia anual", 1200, "2026-01-01"], ["Soporte mensual", 150, "2026-01-01"], ["Implementación", 5000, "2026-01-01"]]
+    lineas = [["factura", "fecha", "cliente", "producto", "cantidad", "precio_unitario", "descuento_pct"],
+              ["FV-901", "2026-10-03", "Cliente Uno", "Licencia anual", 3, 1080, 10], ["FV-902", "2026-10-09", "Cliente Dos", "Soporte mensual", 12, 150, 0],
+              ["FV-903", "2026-10-17", "Cliente Tres", "Implementación", 1, 4750, 5]]
+    if "precio_distinto" in s:
+        lineas[2][5] = 120
+        esperado.append(("invoice_price_differs_from_list", "precio:FV902:soporte_mensual"))
+    if "fuera_de_lista" in s:
+        lineas.append(["FV-904", "2026-10-24", "Cliente Uno", "Capacitación a la medida", 1, 2000, 0])
+        esperado.append(("invoice_product_not_in_list", "lista:FV904:capacitacion_a_la_medida"))
+    for ruta, filas in ((docs / "00-referencia" / "lista-precios.csv", lista), (docs / "60-facturacion" / "lineas.csv", lineas)):
+        ruta.parent.mkdir(parents=True, exist_ok=True)
+        ruta.write_text("\n".join(";".join(str(c) for c in f) for f in filas) + "\n", encoding="utf-8")
+
+
 def una(e: dict) -> dict:
     PT[0] = e.get("lengua") == "pt"
     e = con_lote(e)
@@ -733,6 +757,7 @@ todas las negociaciones abiertas, es de {mon(esc['comite']['mejor'], e)}; no se 
                     for f in esc["facturas"] if f["periodo"] == per]
         N.escribir_json(fin / per / "resultados.json", {"agente": "clara", "periodo": per,
                                                         "partes": {"einvoice-check": {"periodo": per, "emitidas": emitidas}}})
+    lista_material(e, docs, esc["esperado"])
     ent = {"id": e["id"], "name": e["nombre"], "country": e["pais"], "currency": e["moneda"]}
     paths = {"documents": f"comercial/{nombre_dir}", "state": f"estado-comercial/{nombre_dir}"}
     fmt = next((x for x in ("salesforce", "hubspot", "dynamics", "zoho") if e["crm"].startswith(x)), "generico")

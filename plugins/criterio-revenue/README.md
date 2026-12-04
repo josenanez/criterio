@@ -15,7 +15,7 @@ against the plan.
 
 [Español](README.es.md) · `criterio-revenue` · Apache 2.0 · One instance per entity
 
-**Status: stable, launched.** The eight commands, the six skills and the
+**Status: stable, launched.** The nine commands, the seven skills and the
 calculation engine, tested against synthetic material from Colombia, Mexico, Ecuador, Peru and Chile
 —with Salesforce, HubSpot, Dynamics 365, Zoho and any CRM with its mapping— with a key the agent never
 sees and one control entity per country. It passed its two rounds with the agents: across all of them,
@@ -47,7 +47,7 @@ asks for, which won sale has no signed contract, which signed contract was not i
 settled commission is not the one the plan gives.
 
 <!-- cco:comandos · generado por scripts/familias.py; no se edita a mano -->
-### The eight commands
+### The nine commands
 
 > They are typed with the plugin prefix: `/criterio-revenue:` and autocomplete does the rest. It is the only form that resolves in a Claude Code session.
 
@@ -57,6 +57,7 @@ settled commission is not the one the plan gives.
 | `/criterio-revenue:valeria` | Whatever you need, in your own words: Valeria picks the command that does it and runs it |
 | `/criterio-revenue:deal-scan` | The period record up to date, with the new quotes and the new signals |
 | `/criterio-revenue:discount-check` | Every discount against its policy and its approval |
+| `/criterio-revenue:price-list-check` | What is invoiced is what the list says |
 | `/criterio-revenue:won-to-invoice` | From won to signed to invoiced: what was left along the way |
 | `/criterio-revenue:commission-check` | Every settled commission against the one the plan gives |
 | `/criterio-revenue:revenue-wake` | What is due today from sale to invoice; if nothing is due, it stays quiet |
@@ -68,7 +69,7 @@ Between them, the four that prepare the work: what changed in what was sold, dis
 what was won through to the invoice and commissions against the plan.
 
 <!-- cco:skills · generado por scripts/familias.py; no se edita a mano -->
-### The six skills
+### The seven skills
 
 They load on their own when the subject comes up. They are the knowledge the commands share, and they are consulted like a manual.
 
@@ -78,6 +79,7 @@ They load on their own when the subject comes up. They are the knowledge the com
 | `crm-exports` | How each CRM export is processed: Salesforce by its field names or labels, HubSpot by its properties, Dynamics 365 and Zoho by their columns, and any CSV or Excel with its column mapping; the stage table and the close-date history | Copy of Augusto's |
 | `deal-record` | Valeria's period record: every quote or order with its opportunity, list price, discount and approval, every data point with its citation | Own |
 | `discount-policy` | How the discount matrix is read: the level that covers each discount, the approval it asks for and why a higher role also gives it | Own |
+| `price-list` | Every invoice line against the current price list | Own |
 | `sales-intake` | The recommended structure of the sales folder, what goes in each folder and which agent uses it, and how exports and evidence are named | Copy of Augusto's |
 | `won-to-cash` | Crossing what was won with Fidel's contracts and Clara's invoices by the account's tax id, without processing their documents again | Own |
 <!-- /cco:skills -->

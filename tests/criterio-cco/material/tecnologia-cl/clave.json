@@ -285,6 +285,10 @@
       "key": "descuento:COT-2405"
     },
     {
+      "signal": "invoice_price_differs_from_list",
+      "key": "precio:FV902:soporte_mensual"
+    },
+    {
       "signal": "signed_without_invoice",
       "key": "factura:CTR-2405"
     },

@@ -48,6 +48,7 @@ periodo, un proyecto, una ruta—, lo pide el propio comando.
 | Lo que se anuncia · Qué cambió en las piezas | `/criterio-claims:claims-scan` | Procesa lo que cambió en las piezas, lleva cada afirmación con su soporte y cada promoción con sus condiciones a la ficha del periodo y dice qué señales nuevas aparecieron |
 | Lo que se anuncia · Cada afirmación con su soporte | `/criterio-claims:claim-check` | Cada afirmación de una pieza con su soporte, y cada comparativa con su fuente: lo que se anunció sin con qué sostenerlo |
 | Lo que se anuncia · Cada promoción con sus condiciones | `/criterio-claims:promo-check` | Cada promoción con su vigencia y sus condiciones de modo y lugar: las que no dicen cuándo ni cómo |
+| Lo que se anuncia · Los precios publicados | `/criterio-claims:price-check` | Las tasas, costos y tarifas publicados que no son los vigentes en el tarifario el día de la publicación |
 | Lo que se anuncia · La aprobación y la autorización | `/criterio-claims:approval-check` | Cada pieza con su aprobación y su identificación como publicidad, y cada base de contactos con su autorización: lo que salió sin el sí de la política |
 | Compartir · Compartir hallazgos | `/criterio-claims:share-findings` | Arma un resumen sin datos de lo que corrió este agente en esta carpeta y pregunta si quieres compartirlo; nada se envía |
 

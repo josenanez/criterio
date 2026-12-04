@@ -185,6 +185,7 @@ SEVERIDAD = {
     "comparative_claim_without_source": 2, "promotion_terms_missing": 2, "sponsored_content_unidentified": 2,
     "media_invoice_unmatched": 2, "result_differs_from_platform": 2, "campaign_ran_past_end": 2,
     "campaign_without_goal": 3,
+    "published_price_differs": 1, "published_price_without_rate": 2,
 }
 N.SEVERIDAD.update(SEVERIDAD)
 PARAMETROS = {
@@ -278,6 +279,42 @@ def _iguales(a: float, b: float, tol_pct: float) -> bool:
 
 # ================================================================ Lucía · lo que se anuncia
 
+def precios_publicados(cfg: dict, hoy: dt.date) -> dict:
+    """Las tasas, costos y tarifas que se publican contra el tarifario vigente. En `00-politica/tarifario.*`
+    (producto, concepto, valor, vigente_desde) y en `10-piezas/precios-publicados.*` (pieza, producto,
+    concepto, valor_publicado, publicado, canal): lo publicado tiene que ser lo vigente el día en que se
+    publicó."""
+    docs = cfg["_docs"]
+    out = {"precios": [], "alertas": [], "no_procesado": []}
+    ft, fp = N.buscar(docs / "00-politica", "tarifario"), N.buscar(docs / "10-piezas", "precios-publicados")
+    if not ft or not fp:
+        return out
+    tt = N.Tabla(ft[0], ["producto", "concepto", "valor"], ["vigente_desde"], (cfg.get("columns") or {}).get("rates"))
+    tp = N.Tabla(fp[0], ["pieza", "producto", "concepto", "valor_publicado"], ["publicado", "canal"], (cfg.get("columns") or {}).get("published_prices"))
+    for x in (tt, tp):
+        if x.faltan:
+            out["no_procesado"].append({"archivo": rel(x.ruta, docs), "motivo": f"faltan las columnas {', '.join(x.faltan)}"})
+    if tt.faltan or tp.faltan:
+        return out
+    tarifas: dict[tuple, list] = {}
+    for x in tt.filas:
+        tarifas.setdefault((norm(x["producto"]), norm(x["concepto"])), []).append((fecha(x.get("vigente_desde")) or dt.date.min, numero(x["valor"]), x))
+    for x in tp.filas:
+        k = (norm(x["producto"]), norm(x["concepto"]))
+        pub = fecha(x.get("publicado")) or hoy
+        vp = numero(x["valor_publicado"])
+        vig = sorted((v for v in tarifas.get(k, []) if v[0] <= pub), key=lambda v: v[0])
+        actual = vig[-1] if vig else None
+        out["precios"].append({"pieza": x["pieza"], "producto": x["producto"], "concepto": x["concepto"], "publicado": vp, "vigente": actual[1] if actual else None, "fecha": iso(pub)})
+        if not actual:
+            out["alertas"].append(alerta("published_price_without_rate", f"{x['pieza']}: publica {x['concepto']} de {x['producto']} y el tarifario no lo trae vigente el {iso(pub)}",
+                                         tp.cita(x, docs), clave=f"tarifa:{norm(x['pieza'])}:{k[1]}"))
+        elif vp is not None and actual[1] is not None and abs(vp - actual[1]) > 1e-9:
+            out["alertas"].append(alerta("published_price_differs", f"{x['pieza']}: publica {x['concepto']} de {x['producto']} en {vp:g} y el tarifario vigente el {iso(pub)} dice {actual[1]:g}",
+                                         [tp.cita(x, docs), tt.cita(actual[2], docs)], clave=f"precio:{norm(x['pieza'])}:{k[1]}"))
+    return out
+
+
 def lucia(cfg: dict, periodo: str, hoy: dt.date) -> dict:
     N._PAIS[0] = N.pais_de(cfg)
     docs = cfg["_docs"]
@@ -356,7 +393,11 @@ def lucia(cfg: dict, periodo: str, hoy: dt.date) -> dict:
                              + ("el registro de bases no le da autorización para mercadeo" if r else "no está en el registro de bases de contactos"),
                              [cita] + ([bas.cita(r, docs)] if r else []), clave=f"base:{nombre}"))
     marco = ["F-01"] + ([LEY[_pais(cfg)]] if _pais(cfg) in LEY else [])
+    pp_ = precios_publicados(cfg, hoy)
+    al += pp_.pop("alertas")
+    no_proc += pp_.pop("no_procesado")
     partes = {
+        "price-check": pp_,
         "claims-scan": {"piezas": len(lista_pz), "afirmaciones": len(lista_af), "promociones": len(lista_pr), "bases": len(lista_bs), "fuentes": marco},
         "claim-check": {"afirmaciones": lista_af, "fuentes": marco},
         "promo-check": {"promociones": lista_pr, "fuentes": marco},
@@ -540,6 +581,7 @@ SENALES_DE = {
     "claim-check": {"claim_without_substantiation", "comparative_claim_without_source"},
     "promo-check": {"promotion_terms_missing"},
     "approval-check": {"piece_published_unapproved", "sponsored_content_unidentified", "contact_base_without_consent"},
+    "price-check": {"published_price_differs", "published_price_without_rate"},
     "budget-check": {"campaign_over_budget", "campaign_without_goal", "campaign_ran_past_end"},
     "invoice-check": {"media_invoice_unmatched"},
     "result-check": {"result_differs_from_platform"},
@@ -559,6 +601,12 @@ def _cuerpo(r: dict, comando: str, p: dict | None) -> list[str]:
     l: list[str] = []
     if not p:
         return l
+    if comando == "price-check":
+        if p["precios"]:
+            l += ["| Pieza | Producto | Concepto | Publicado | Vigente | Fecha |", "|---|---|---|---|---|---|"]
+            l += [f"| {x['pieza']} | {x['producto']} | {x['concepto']} | {x['publicado']} | {x['vigente'] if x['vigente'] is not None else '—'} | {x['fecha']} |" for x in p["precios"]]
+            return l + [""]
+        return l + ["No están el tarifario y los precios publicados.", ""]
     if comando == "claims-scan":
         l += [f"**Piezas en el registro:** {p['piezas']} · **Afirmaciones en la ficha:** {p['afirmaciones']} · **Promociones:** {p['promociones']} · "
               f"**Bases de contactos en uso:** {p['bases']}.", ""]
@@ -736,6 +784,16 @@ def selftest() -> int:
         ok("el reporte sigue el orden común", [x for x in md.splitlines() if x.startswith("## ")],
            ["## Lo que hay que atender", "## El resultado", "## Lo que no se pudo procesar", "## Las preguntas que hizo", "## Fuentes"])
         ok("la configuración de Próspero pide las tolerancias", sum("methodology." in x for x in revisar_config(dict(cfg, methodology={}), "prospero")), 2)
+    import tempfile as _tfl
+    with _tfl.TemporaryDirectory() as tl_:
+        dl = Path(tl_)
+        (dl / "00-politica").mkdir()
+        (dl / "10-piezas").mkdir()
+        (dl / "00-politica" / "tarifario.csv").write_text("producto;concepto;valor;vigente_desde\nTarjeta Clásica;Tasa efectiva anual;28.5;2026-01-01\nTarjeta Clásica;Tasa efectiva anual;27.9;2026-09-01\nTarjeta Clásica;Cuota de manejo;19900;2026-01-01\n", encoding="utf-8")
+        (dl / "10-piezas" / "precios-publicados.csv").write_text("pieza;producto;concepto;valor_publicado;publicado\nP-1;Tarjeta Clásica;Tasa efectiva anual;28.5;2026-09-15\nP-2;Tarjeta Clásica;Cuota de manejo;19900;2026-09-15\nP-3;Tarjeta Clásica;Seguro;5000;2026-09-15\n", encoding="utf-8")
+        rl = precios_publicados({"_docs": dl}, dt.date(2026, 10, 1))
+        ok("precios publicados: la tasa vieja y el concepto que no está en el tarifario", sorted(a["key"] for a in rl["alertas"]),
+           ["precio:p_1:tasa_efectiva_anual", "tarifa:p_3:seguro"])
     print(f"\n{'Todo bien' if not fallas else str(len(fallas)) + ' fallas'}.")
     return 1 if fallas else 0
 

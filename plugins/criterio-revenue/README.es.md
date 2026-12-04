@@ -15,7 +15,7 @@ plan.
 
 [English](README.md) · `criterio-revenue` · Apache 2.0 · Una instancia por entidad
 
-**Estado: estable, lanzada.** Los ocho comandos, los seis skills y el motor de
+**Estado: estable, lanzada.** Los nueve comandos, los siete skills y el motor de
 cálculo, probados contra material sintético de Colombia, México, Ecuador, Perú y Chile —con las
 exportaciones de Salesforce, HubSpot, Dynamics 365, Zoho y cualquier CRM con su mapeo— con una clave
 que el agente no ve y una entidad de control por país. Pasó sus dos rondas con los agentes: con todas
@@ -49,7 +49,7 @@ que pide su nivel, qué venta ganada no tiene contrato firmado, qué contrato fi
 su plazo y qué comisión liquidada no es la que da el plan.
 
 <!-- cco:comandos · generado por scripts/familias.py; no se edita a mano -->
-### Los ocho comandos
+### Los nueve comandos
 
 > Se escriben con el prefijo del plugin: `/criterio-revenue:` y autocompletar hace el resto. Es la única forma que resuelve en una sesión de Claude Code.
 
@@ -59,6 +59,7 @@ su plazo y qué comisión liquidada no es la que da el plan.
 | `/criterio-revenue:valeria` | Lo que necesites, en tus palabras: Valeria elige el comando que lo resuelve y lo corre |
 | `/criterio-revenue:deal-scan` | La ficha del periodo al día, con las cotizaciones nuevas y las señales nuevas |
 | `/criterio-revenue:discount-check` | Cada descuento contra su política y su aprobación |
+| `/criterio-revenue:price-list-check` | Lo que se factura es lo que dice la lista |
 | `/criterio-revenue:won-to-invoice` | De lo ganado a lo firmado y a lo facturado: lo que se quedó en el camino |
 | `/criterio-revenue:commission-check` | Cada comisión liquidada contra la que da el plan |
 | `/criterio-revenue:revenue-wake` | Lo que toca hoy de la venta a la factura; si no toca nada, se calla |
@@ -70,7 +71,7 @@ reloj. Entre los dos, los cuatro que preparan el trabajo: qué cambió en lo ven
 contra su política, lo ganado hasta la factura y las comisiones contra el plan.
 
 <!-- cco:skills · generado por scripts/familias.py; no se edita a mano -->
-### Los seis skills
+### Los siete skills
 
 Se cargan solos cuando el tema aparece. Son el conocimiento que los comandos comparten, y se consultan como un manual.
 
@@ -80,6 +81,7 @@ Se cargan solos cuando el tema aparece. Son el conocimiento que los comandos com
 | `crm-exports` | Cómo se procesa cada exportación del CRM: Salesforce por sus nombres de campo o sus etiquetas, HubSpot por sus propiedades, Dynamics 365 y Zoho por sus columnas, y cualquier CSV o Excel con su mapeo de columnas; la tabla de etapas y el historial de la fecha de cierre | Copia de Augusto |
 | `deal-record` | La ficha del periodo de Valeria: cada cotización o pedido con su oportunidad, su precio de lista, su descuento y su aprobación, cada dato con su cita | Propio |
 | `discount-policy` | Cómo se lee la matriz de descuentos: el nivel que cubre cada descuento, la aprobación que pide y por qué un cargo superior también la da | Propio |
+| `price-list` | Cada línea facturada contra la lista de precios vigente | Propio |
 | `sales-intake` | La estructura recomendada de la carpeta comercial, qué va en cada carpeta y qué agente la usa, y cómo se nombran las exportaciones y la evidencia | Copia de Augusto |
 | `won-to-cash` | El cruce de lo ganado con los contratos de Fidel y las facturas de Clara por la identificación de la cuenta, sin volver a procesar sus documentos | Propio |
 <!-- /cco:skills -->
