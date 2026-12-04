@@ -607,6 +607,10 @@
       "key": "pagos:CTR-202"
     },
     {
+      "signal": "reform_not_registered",
+      "key": "acta:AS202602:inscripcion"
+    },
+    {
       "signal": "register_mismatch",
       "key": "carpeta:CTR-207"
     },

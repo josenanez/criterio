@@ -1,0 +1,5 @@
+radicado,despacho,tipo,etapa,calificacion,provision,pretension,proxima_actuacion,fecha_proxima,responsable
+2024-00311,Juzgado Civil 3,ordinario,pruebas,probable,2000000.0,3000000.0,Audiencia de pruebas,2026-11-25,Ana Gil
+2025-00087,Juzgado Laboral 1,laboral,alegatos,posible,,1000000.0,Alegatos de conclusión,2026-12-15,Luis Paz
+2025-00412,Superintendencia,administrativo,descargos,remota,,500000.0,Respuesta al pliego,2027-01-20,Ana Gil
+2023-00950,Juzgado Civil 8,ejecutivo,archivado,probable,,1500000.0,—,2026-01-15,Luis Paz

@@ -14,7 +14,7 @@ facultad y lo pagado contra lo pactado.
 
 [English](README.md) · `criterio-legal` · Apache 2.0 · Una instancia por entidad
 
-**Estado: los nueve comandos construidos**, los cinco skills y el motor de cálculo, probado
+**Estado: los once comandos construidos**, los siete skills y el motor de cálculo, probado
 contra material sintético de cuatro industrias con una clave que el agente no ve y una entidad
 de control por país. **La extracción del agente pasó la [ronda completa](../../tests/evidencias/familias/clo/RONDAS.md)** sobre las seis entidades; nada se ha corrido aún sobre los documentos de una organización. Nada se anuncia como terminado hasta que pasen los
 [criterios de aceptación](ACCEPTANCE.md).
@@ -47,7 +47,7 @@ vigente cuando ya terminó, quién firmó por encima de su facultad, qué garant
 póliza y qué se pagó por encima del valor con sus otrosíes.
 
 <!-- clo:comandos · generado por scripts/familias.py; no se edita a mano -->
-### Los nueve comandos
+### Los once comandos
 
 > Se escriben con el prefijo del plugin: `/criterio-legal:` y autocompletar hace el resto. Es la única forma que resuelve en una sesión de Claude Code.
 
@@ -60,6 +60,8 @@ póliza y qué se pagó por encima del valor con sus otrosíes.
 | `/criterio-legal:obligations-calendar` | Vencimientos, preavisos y obligaciones, con lo que venció sin evidencia |
 | `/criterio-legal:authority-check` | Quién firmó cada contrato y con qué facultad |
 | `/criterio-legal:contract-execution` | Lo pagado contra lo pactado, y las garantías contra lo exigido |
+| `/criterio-legal:litigation-watch` | Ningún término de un proceso se pasa sin que alguien lo vea |
+| `/criterio-legal:board-minutes` | Las decisiones de los órganos sociales con su quórum y su inscripción al día |
 | `/criterio-legal:legal-wake` | Lo que toca hoy en los contratos; si no toca nada, se calla |
 | `/criterio-legal:share-findings` | Un resumen sin datos para compartir, solo si dices que sí |
 <!-- /clo:comandos -->
@@ -69,7 +71,7 @@ reloj. Entre los dos, los cinco que preparan el trabajo: qué cambió, el regist
 las firmas y la ejecución.
 
 <!-- clo:skills · generado por scripts/familias.py; no se edita a mano -->
-### Los cinco skills
+### Los siete skills
 
 Se cargan solos cuando el tema aparece. Son el conocimiento que los comandos comparten, y se consultan como un manual.
 
@@ -77,7 +79,9 @@ Se cargan solos cuando el tema aparece. Son el conocimiento que los comandos com
 |---|---|---|
 | `contract-calendar` | El calendario de los contratos: la terminación con sus otrosíes, la fecha límite del preaviso de no renovación, la prórroga automática y cada obligación con fecha contra su evidencia | Propio |
 | `contract-record` | La ficha de un contrato: partes, valor, fechas, renovación, preaviso, firmantes, otrosíes, garantías, certificado de la contraparte y obligaciones, cada dato con su cita | Propio |
+| `corporate-books` | Las actas contra el quórum de los estatutos y la inscripción de las reformas | Propio |
 | `legal-intake` | Qué documentos procesa la familia, dónde va cada uno, qué tablas procesa el motor directamente y qué extrae el agente a la ficha | Propio · también en Constanza |
+| `litigation-record` | Los procesos contra su próxima actuación, su provisión y su responsable | Propio |
 | `payments-guarantees` | Lo pagado por cada contrato contra su valor y sus otrosíes, los pagos después de la terminación, y las garantías exigidas contra las pólizas aportadas y su vigencia | Propio |
 | `signing-authority` | Quién firmó contra la matriz de atribuciones —tipo, monto y vigencia de la facultad, otrosíes incluidos—, el documento sin la firma de las dos partes y el certificado de la contraparte vencido al firmar | Propio |
 <!-- /clo:skills -->

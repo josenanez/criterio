@@ -529,6 +529,10 @@
       "key": "garantia:CTR-703:calidad"
     },
     {
+      "signal": "litigation_without_provision",
+      "key": "proceso:202500087:provision"
+    },
+    {
       "signal": "notice_deadline_near",
       "key": "preaviso:CTR-704"
     },

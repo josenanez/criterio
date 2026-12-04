@@ -498,6 +498,14 @@
       "key": "oblig:OB-10"
     },
     {
+      "signal": "litigation_deadline_missed",
+      "key": "proceso:202400311:vencida"
+    },
+    {
+      "signal": "minutes_without_quorum",
+      "key": "acta:JD202609:quorum"
+    },
+    {
       "signal": "obligation_without_source",
       "key": "fuente:OB-13"
     },

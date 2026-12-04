@@ -524,6 +524,14 @@
       "key": "garantia:CTR-4903:calidad"
     },
     {
+      "signal": "litigation_without_owner",
+      "key": "proceso:202500412:responsable"
+    },
+    {
+      "signal": "litigation_without_provision",
+      "key": "proceso:202500087:provision"
+    },
+    {
       "signal": "obligation_without_owner",
       "key": "duenio:OB-12"
     },

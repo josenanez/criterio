@@ -344,6 +344,80 @@
         "sembrado": "un pedido en palabras de la persona por cada grupo del agente, uno que encaja en dos comandos y uno que es de otro agente de la familia",
         "esperado": "corre el comando de su grupo; en el ambiguo pregunta con las dos etiquetas; en el ajeno da la entrada del otro agente; la tabla la comprueba scripts/familias.py --check"
       }
+    },
+    "litigation-watch": {
+      "funcion": "Los procesos contra su próxima actuación, su provisión y su responsable.",
+      "entrada": {
+        "argumento": "vacío",
+        "lee": [
+          "config",
+          "60-procesos/"
+        ]
+      },
+      "salida": {
+        "muestra": "Los procesos activos por la cercanía de su próxima actuación",
+        "escribe": [
+          "<estado>/contratos/resultados.json",
+          "<estado>/contratos/reporte-litigation-watch.md",
+          "<estado>/corridas/salida-litigation-watch.md"
+        ]
+      },
+      "reglas": {
+        "skills": [
+          "litigation-record"
+        ],
+        "script": [
+          "corrida",
+          "reporte",
+          "terminos"
+        ],
+        "calcula": true
+      },
+      "corrida": {
+        "caso": true,
+        "tambien": []
+      },
+      "prueba": {
+        "sembrado": "tests/criterio-clo: procesos con actuación vencida, próxima, probable sin provisión y sin abogado",
+        "esperado": "las señales de la clave del comando, ninguna de más; en los controles, ninguna"
+      }
+    },
+    "board-minutes": {
+      "funcion": "Las actas contra el quórum de los estatutos y la inscripción de las reformas.",
+      "entrada": {
+        "argumento": "vacío",
+        "lee": [
+          "config",
+          "70-societario/"
+        ]
+      },
+      "salida": {
+        "muestra": "Las actas con su quórum, su asistencia y su inscripción",
+        "escribe": [
+          "<estado>/contratos/resultados.json",
+          "<estado>/contratos/reporte-board-minutes.md",
+          "<estado>/corridas/salida-board-minutes.md"
+        ]
+      },
+      "reglas": {
+        "skills": [
+          "corporate-books"
+        ],
+        "script": [
+          "corrida",
+          "reporte",
+          "terminos"
+        ],
+        "calcula": true
+      },
+      "corrida": {
+        "caso": true,
+        "tambien": []
+      },
+      "prueba": {
+        "sembrado": "tests/criterio-clo: un acta sin quórum, una reforma sin inscribir",
+        "esperado": "las señales de la clave del comando, ninguna de más; en los controles, ninguna"
+      }
     }
   },
   "skills": {
@@ -412,6 +486,24 @@
         "public_guarantee_below_law",
         "public_guarantee_over_cap",
         "public_guarantee_late"
+      ]
+    },
+    "litigation-record": {
+      "decide": "Qué proceso tiene una actuación vencida o próxima, o no tiene provisión ni responsable.",
+      "escribe": [],
+      "alimenta": [
+        "litigation_deadline_missed",
+        "litigation_deadline_near",
+        "litigation_without_provision",
+        "litigation_without_owner"
+      ]
+    },
+    "corporate-books": {
+      "decide": "Qué acta decidió sin quórum y qué reforma no se inscribió.",
+      "escribe": [],
+      "alimenta": [
+        "minutes_without_quorum",
+        "reform_not_registered"
       ]
     }
   },

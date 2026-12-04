@@ -510,6 +510,10 @@
       "key": "garantia:CTR-403:calidad"
     },
     {
+      "signal": "minutes_without_quorum",
+      "key": "acta:JD202609:quorum"
+    },
+    {
       "signal": "regulatory_change_unassessed",
       "key": "norma:N-2026-05"
     },

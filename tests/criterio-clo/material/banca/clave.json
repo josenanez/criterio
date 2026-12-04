@@ -533,6 +533,14 @@
       "key": "actualizacion:800001040"
     },
     {
+      "signal": "litigation_deadline_missed",
+      "key": "proceso:202400311:vencida"
+    },
+    {
+      "signal": "litigation_without_provision",
+      "key": "proceso:202500087:provision"
+    },
+    {
       "signal": "notice_deadline_near",
       "key": "preaviso:CTR-104"
     },

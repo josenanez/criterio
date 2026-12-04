@@ -145,6 +145,8 @@ legal/
     ├── 30-normativa/
     ├── 40-canal/
     ├── 50-diligencia/
+    ├── 60-procesos/
+    ├── 70-societario/
     ├── contratos/<código>/
     │   ├── 10-contrato/
     │   ├── 20-garantias/
@@ -166,6 +168,8 @@ estado-legal/
 | `30-normativa/` | The regulatory register, the bulletins and the impact assessment of every new rule | Constanza |
 | `40-canal/` | The whistleblowing channel case log, with received and answered dates | Constanza |
 | `50-diligencia/` | Due diligence: third parties with their risk, last update and sanctions screening, and unusual-transaction alerts | Constanza |
+| `60-procesos/` | The register of court and administrative cases, or the export of the case-management software | Fidel |
+| `70-societario/` | The board and shareholders' minutes book, with the bylaws' quorum and the registration of each reform | Fidel |
 
 **`contratos/<código>/`** · One contract, with its code at the start of the folder name
 
@@ -230,7 +234,7 @@ lives. **Each agent page stands on its own** — somebody can install one withou
 <!-- clo:familia-agentes · generado por scripts/familias.py; no se edita a mano -->
 | | What it answers for | What it never does | Its page | Its tests |
 |---|---|---|---|---|
-| **Fidel** · contracts | What was signed and on what terms: the contract register against its documents, expiries and renewal notices, obligations with their evidence, who signed with what authority, and what was paid against what was agreed and its guarantees | It does not interpret clauses, does not rule on a contract's validity and does not decide to renew or terminate | [criterio-legal](../../plugins/criterio-legal/README.md) · 9 commands, 5 skills | [results](../../tests/criterio-legal/RESULTADOS.md) |
+| **Fidel** · contracts | What was signed and on what terms: the contract register against its documents, expiries and renewal notices, obligations with their evidence, who signed with what authority, and what was paid against what was agreed and its guarantees | It does not interpret clauses, does not rule on a contract's validity and does not decide to renew or terminate | [criterio-legal](../../plugins/criterio-legal/README.md) · 11 commands, 7 skills | [results](../../tests/criterio-legal/RESULTADOS.md) |
 | **Constanza** · compliance | The organisation's obligations matrix against its evidence, policy reviews, new rules with their assessment, the whistleblowing channel with its deadlines, and the compliance obligations that contracts carry | It does not define obligations, does not say what a regulation requires and does not process who reported | [criterio-compliance](../../plugins/criterio-compliance/README.md) · 10 commands, 7 skills | [results](../../tests/criterio-compliance/RESULTADOS.md) |
 | **Rostrum** · the portal | Publishing what the agents write where the team will see it, and taking the question from whoever will not open a folder | **Never writes the state or recalculates anything**, and decides nothing | [criterio-server](../../plugins/criterio-server/README.md) · 3 commands, one for every family | [results](../../tests/criterio-server/RESULTADOS.md) |
 <!-- /clo:familia-agentes -->
@@ -409,14 +413,14 @@ The family grows in increments. Each one is a version with its full test and its
 | 1.7.0 | Released | **Paraguay's public entity**<br>· The performance guarantee of its public procurement law, between 5% and 10% of the contract, from its verified source (F-15, Law 7021/2022, art. 71)<br>· A public test entity, with the guarantee seeded below the minimum and over the cap: the engine raises each signal, none extra<br>· The clock by the short path: if nothing is due, the engine records the run in a single call (decision 0032)<br>· The reports that present what the engine already calculated run on a smaller model<br>· Rostrum says how many tokens each agent uses, command by command: this organisation's, only with a yes, and the tests' | Round 14 with Fidel and Constanza on Paraguay's public entity: 3 of 3 signals and 156 of 156 data points, with its defect fixed and verified; and round 15 with both agents and all their commands on Paraguayan retail: 10 of 10 signals and 132 of 132 data points, and with nothing due each one's clock drops from about 300 thousand to 97 thousand tokens |
 | 1.9.0 | Released | **Guatemala's public entity**<br>· The performance guarantee of its state procurement law, 10% of the contract and with no cap, from its verified source (F-16, Government Agreement 122-2016, art. 55)<br>· A public test entity, with the guarantee seeded below the minimum: the engine raises each signal, none extra<br>· The deadline to deliver the guarantee and to publish the contract on GUATECOMPRAS, once the day-counting rule and the law with its Decree 9-2015 amendments are among the verified sources | Round 16 with Fidel and Constanza on Guatemala's public entity: 2 of 2 signals, none extra, and 156 of 156 data points |
 | 2.0.0 | Released | **More industries: oil and gas, healthcare and construction**<br>· Test material for oil and gas in Argentina, healthcare in Costa Rica and construction in Honduras, with their documents, figures and situations | Constanza and Fidel on the 3 entities: 10 of 10 signals in each, none extra |
-| 2.1.0 | In progress | **Due diligence**<br>· Constanza reviews the due diligence of customers, suppliers and employees: each third party's update by risk, sanctions screening, approval of politically exposed persons and alerts with no action, against the deadlines the organisation sets under its country's rules<br>· The due-diligence command, with its aml-due-diligence skill | The engine against the key for all 51 entities: 316 signals raised, none extra and none missed; the round with the agent is pending |
+| 2.1.0 | In progress | **Due diligence, litigation and corporate books**<br>· Constanza reviews the due diligence of customers, suppliers and employees: each third party's update by risk, sanctions screening, approval of politically exposed persons and alerts with no action, against the deadlines the organisation sets under its country's rules<br>· Fidel watches court and administrative cases —each one's next step, the rating against the provision, and its lawyer— and board and shareholders' minutes against the bylaws' quorum and the registration of reforms<br>· The due-diligence, litigation-watch and board-minutes commands, with their skills aml-due-diligence, litigation-record and corporate-books | The engine against the key for all 51 entities: 332 signals raised, none extra and none missed; the round with the agents is pending |
 
 <!-- /hoja de ruta -->
 
-## The family's eleven skills
+## The family's thirteen skills
 
 <!-- clo:skills-familia · generado por scripts/familias.py; no se edita a mano -->
-Eleven distinct skills across the two agents. **The ones they share are literal copies, not an imported module**: an installed plugin has to run on its own. `scripts/sincronizar.py` copies them and `scripts/sincronizar.py --check` fails if they drift.
+Thirteen distinct skills across the two agents. **The ones they share are literal copies, not an imported module**: an installed plugin has to run on its own. `scripts/sincronizar.py` copies them and `scripts/sincronizar.py --check` fails if they drift.
 
 | Skill | Fidel | Constanza |
 |---|:--:|:--:|
@@ -424,7 +428,9 @@ Eleven distinct skills across the two agents. **The ones they share are literal 
 | `compliance-record` | · | ● |
 | `contract-calendar` | ● | · |
 | `contract-record` | ● | · |
+| `corporate-books` | ● | · |
 | `legal-intake` | ● | ● |
+| `litigation-record` | ● | · |
 | `obligations-matrix` | · | ● |
 | `payments-guarantees` | ● | · |
 | `policy-control` | · | ● |
@@ -442,7 +448,7 @@ documentation.**
 <!-- clo:estado · generado por scripts/familias.py; no se edita a mano -->
 | Agent | Installs as | Its test |
 |---|---|---|
-| **Fidel** · Contracts | `criterio-legal` · 9 commands, 5 skills | The engine, tested; with the agent, every entitie in the material, up to round 17 · [results](../../tests/criterio-legal/RESULTADOS.md) |
+| **Fidel** · Contracts | `criterio-legal` · 11 commands, 7 skills | The engine, tested; with the agent, every entitie in the material, up to round 17 · [results](../../tests/criterio-legal/RESULTADOS.md) |
 | **Constanza** · Compliance | `criterio-compliance` · 10 commands, 7 skills | The engine, tested; with the agent, every entitie in the material, up to round 17 · [results](../../tests/criterio-compliance/RESULTADOS.md) |
 | **Rostrum** · the portal | `criterio-server` · 3 commands, for every family | — |
 

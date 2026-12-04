@@ -14,7 +14,7 @@ signed with what authority and what was paid against what was agreed.
 
 [Español](README.es.md) · `criterio-legal` · Apache 2.0 · One instance per entity
 
-**Status: the nine commands are built**, along with the five skills and the calculation engine,
+**Status: the eleven commands are built**, along with the seven skills and the calculation engine,
 tested against synthetic material from four industries with a key the agent never sees and one
 control entity per country. **The agent's extraction passed the [full round](../../tests/evidencias/familias/clo/RONDAS.md)** on the six entities; nothing has been run yet on an organisation's documents. Nothing is announced as finished until the
 [acceptance criteria](ACCEPTANCE.md) pass.
@@ -48,7 +48,7 @@ register reports as in force when it has already ended, who signed beyond their 
 required guarantee has no policy and what was paid above the value with its amendments.
 
 <!-- clo:comandos · generado por scripts/familias.py; no se edita a mano -->
-### The nine commands
+### The eleven commands
 
 > They are typed with the plugin prefix: `/criterio-legal:` and autocomplete does the rest. It is the only form that resolves in a Claude Code session.
 
@@ -61,6 +61,8 @@ required guarantee has no policy and what was paid above the value with its amen
 | `/criterio-legal:obligations-calendar` | Expiries, notices and obligations, with what is overdue without evidence |
 | `/criterio-legal:authority-check` | Who signed each contract and with what authority |
 | `/criterio-legal:contract-execution` | Payments against the agreed value, and guarantees against what was required |
+| `/criterio-legal:litigation-watch` | No case deadline passes without someone seeing it |
+| `/criterio-legal:board-minutes` | Corporate decisions with their quorum and registration up to date |
 | `/criterio-legal:legal-wake` | What the contracts need today; silent when nothing does |
 | `/criterio-legal:share-findings` | A summary with no data to share, only if you say yes |
 <!-- /clo:comandos -->
@@ -70,7 +72,7 @@ clock. Between them, the five that prepare the work: what changed, the register,
 the signatures and the execution.
 
 <!-- clo:skills · generado por scripts/familias.py; no se edita a mano -->
-### The five skills
+### The seven skills
 
 They load on their own when the subject comes up. They are the knowledge the commands share, and they are consulted like a manual.
 
@@ -78,7 +80,9 @@ They load on their own when the subject comes up. They are the knowledge the com
 |---|---|---|
 | `contract-calendar` | The contract calendar: termination with its amendments, the deadline for the notice of non-renewal, automatic extension and each dated obligation against its evidence | Own |
 | `contract-record` | A contract's record: parties, value, dates, renewal, notice period, signatories, amendments, guarantees, counterparty certificate and obligations, each item with its citation | Own |
+| `corporate-books` | Minutes against the bylaws' quorum and the registration of reforms | Own |
 | `legal-intake` | Which documents the family processes, where each one goes, which tables the engine processes directly and what the agent extracts to the record | Own · also in Constanza |
+| `litigation-record` | Cases against their next step, provision and owner | Own |
 | `payments-guarantees` | What was paid on each contract against its value and amendments, payments after termination, and the guarantees required against the policies provided and their term | Own |
 | `signing-authority` | Who signed against the signing-authority matrix —type, amount and term of the authority, amendments included—, the document without both parties' signatures and the counterparty certificate expired at signing | Own |
 <!-- /clo:skills -->

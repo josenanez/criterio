@@ -48,6 +48,18 @@
             "^terceros",
             "^alertas"
           ]
+        },
+        {
+          "carpeta": "60-procesos",
+          "patrones": [
+            "^procesos"
+          ]
+        },
+        {
+          "carpeta": "70-societario",
+          "patrones": [
+            "^actas"
+          ]
         }
       ]
     },

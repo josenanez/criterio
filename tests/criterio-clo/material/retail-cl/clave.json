@@ -510,6 +510,10 @@
       "key": "garantia:CTR-1001:cumplimiento"
     },
     {
+      "signal": "litigation_deadline_near",
+      "key": "proceso:202500087:proxima"
+    },
+    {
       "signal": "obligation_without_source",
       "key": "fuente:OB-13"
     },

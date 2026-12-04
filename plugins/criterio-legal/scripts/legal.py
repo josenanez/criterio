@@ -87,6 +87,8 @@ DEFECTOS = {
         "case_response_days": 15,         # plazo de respuesta de un caso del canal
         "norm_assessment_days": 30,       # días para evaluar el impacto de una norma registrada
         "renewal_months": 12,             # cuánto se prorroga un contrato con renovación automática si la ficha no lo dice
+        "litigation_warning_days": 15,    # una actuación de un proceso dentro de estos días se señala
+        "registration_days": 30,          # días para inscribir una reforma en el registro mercantil
     },
     "holidays": [],
     "report": {"language": "es"},
@@ -102,6 +104,8 @@ SEVERIDAD = {
     "compliance_evidence_stale": 3, "obligation_without_owner": 3, "obligation_without_source": 3, "policy_review_overdue": 3,
     "public_contract_not_published": 1, "public_guarantee_below_law": 1, "public_guarantee_over_cap": 2, "public_guarantee_late": 2,
     "screening_overdue": 1, "pep_without_approval": 1, "aml_alert_unattended": 1, "kyc_update_overdue": 2,
+    "litigation_deadline_missed": 1, "litigation_without_provision": 1, "minutes_without_quorum": 1,
+    "litigation_deadline_near": 2, "reform_not_registered": 2, "litigation_without_owner": 3,
 }
 N.SEVERIDAD.update(SEVERIDAD)
 VENTANA = {"mensual": 1, "bimestral": 2, "trimestral": 3, "semestral": 6, "anual": 12}
@@ -405,6 +409,10 @@ def fidel(cfg: dict, hoy: dt.date) -> dict:
         "authority-check": {"firmas": firmas},
         "contract-execution": {"contratos": ejecucion},
     }
+    for comando, parte in (("litigation-watch", procesos(cfg, hoy)), ("board-minutes", actas(cfg, hoy))):
+        al += parte.pop("alertas")
+        no_proc += parte.pop("no_procesado")
+        partes[comando] = parte
     if publicos:
         partes["public-contracts"] = {"contratos": publicos}
     # Lo que vence, para Rostrum (ADR 0010): del calendario, entre 30 días atrás y 90 adelante, sin
@@ -415,6 +423,84 @@ def fidel(cfg: dict, hoy: dt.date) -> dict:
     vence = sorted((v for v in vence if v["estado"] == "pendiente"), key=lambda v: (v["fecha"], v["caso"], v["que"]))
     return {"agente": "fidel", "entidad": cfg.get("entity"), "corte": iso(hoy), "hoy": iso(hoy), "partes": partes,
             "alertas": ordenar(al), "no_procesado": no_proc, "record_issues": problemas, "preguntas": [], "vence": vence}
+
+
+# ================================================================ Fidel · los procesos y los libros societarios
+
+def procesos(cfg: dict, hoy: dt.date) -> dict:
+    """Los procesos judiciales y administrativos, en `60-procesos/procesos.*`: radicado, despacho,
+    tipo, etapa, pretension, calificacion (probable, posible, remota, como la clasifica el abogado),
+    provision, proxima_actuacion, fecha_proxima y responsable. La calificación y la provisión son de
+    la organización; el código compara la fecha de la próxima actuación con el día y lo calificado con
+    lo provisionado según `litigation.provision_for` (por defecto, los probables)."""
+    docs = cfg["_docs"]
+    out = {"procesos": [], "alertas": [], "no_procesado": []}
+    f = buscar(docs / "60-procesos", "procesos")
+    if not f:
+        return out
+    t = Tabla(f[0], ["radicado", "fecha_proxima"], ["despacho", "tipo", "etapa", "pretension", "calificacion", "provision", "proxima_actuacion", "responsable"],
+              (cfg.get("columns") or {}).get("litigation"))
+    if t.faltan:
+        out["no_procesado"].append({"archivo": rel(t.ruta, docs), "motivo": f"faltan las columnas {', '.join(t.faltan)}"})
+        return out
+    aviso = umbral(cfg, "litigation_warning_days")
+    provisionar = {N.canon(x) for x in ((cfg.get("litigation") or {}).get("provision_for") or ["probable"])}
+    for x in t.filas:
+        rad = str(x["radicado"]).strip()
+        fp = fecha(x.get("fecha_proxima"))
+        dias = (fp - hoy).days if fp else None
+        cal = N.canon(x.get("calificacion") or "")
+        prov = numero(x.get("provision"))
+        cita = t.cita(x, docs)
+        if N.canon(x.get("etapa") or "") in ("terminado", "archivado", "terminada", "cerrado", "fallo_ejecutoriado"):
+            continue
+        out["procesos"].append({"radicado": rad, "despacho": x.get("despacho"), "tipo": x.get("tipo"), "etapa": x.get("etapa"),
+                                "pretension": numero(x.get("pretension")), "calificacion": x.get("calificacion"), "provision": prov,
+                                "proxima": x.get("proxima_actuacion"), "fecha_proxima": iso(fp), "dias": dias, "responsable": x.get("responsable")})
+        if dias is not None and dias < 0:
+            out["alertas"].append(alerta("litigation_deadline_missed", f"proceso {rad}: la actuación «{x.get('proxima_actuacion') or 'próxima'}» era el {iso(fp)} y el registro no se actualizó",
+                                         cita, numero(x.get("pretension")), responsable=x.get("responsable") or None, dias=-dias, clave=f"proceso:{N.ident(rad)}:vencida"))
+        elif dias is not None and dias <= aviso:
+            out["alertas"].append(alerta("litigation_deadline_near", f"proceso {rad}: «{x.get('proxima_actuacion') or 'próxima actuación'}» el {iso(fp)}, en {dias} días",
+                                         cita, numero(x.get("pretension")), responsable=x.get("responsable") or None, dias=dias, clave=f"proceso:{N.ident(rad)}:proxima"))
+        if cal in provisionar and not prov:
+            out["alertas"].append(alerta("litigation_without_provision", f"proceso {rad}: calificado {x.get('calificacion')} y sin provisión registrada",
+                                         cita, numero(x.get("pretension")), responsable=x.get("responsable") or None, clave=f"proceso:{N.ident(rad)}:provision"))
+        if not (x.get("responsable") or "").strip():
+            out["alertas"].append(alerta("litigation_without_owner", f"proceso {rad}: no tiene abogado responsable en el registro", cita, clave=f"proceso:{N.ident(rad)}:responsable"))
+    return out
+
+
+def actas(cfg: dict, hoy: dt.date) -> dict:
+    """Las actas de junta y asamblea, en `70-societario/actas.*`: acta, organo, fecha, quorum_requerido
+    y asistencia (en porcentaje), decision, requiere_inscripcion e inscrita. El quórum lo exigen los
+    estatutos; el código compara lo que el acta dice con lo que pide, y si una reforma que se inscribe
+    no se inscribió en `registration_days`."""
+    docs = cfg["_docs"]
+    out = {"actas": [], "alertas": [], "no_procesado": []}
+    f = buscar(docs / "70-societario", "actas")
+    if not f:
+        return out
+    t = Tabla(f[0], ["acta", "fecha"], ["organo", "quorum_requerido", "asistencia", "decision", "requiere_inscripcion", "inscrita"], (cfg.get("columns") or {}).get("minutes"))
+    if t.faltan:
+        out["no_procesado"].append({"archivo": rel(t.ruta, docs), "motivo": f"faltan las columnas {', '.join(t.faltan)}"})
+        return out
+    plazo = umbral(cfg, "registration_days")
+    for x in t.filas:
+        d = fecha(x["fecha"])
+        req, asis = numero(x.get("quorum_requerido")), numero(x.get("asistencia"))
+        ins = fecha(x.get("inscrita"))
+        inscribe = N.canon(x.get("requiere_inscripcion") or "") in SI
+        cita = t.cita(x, docs)
+        out["actas"].append({"acta": x["acta"], "organo": x.get("organo"), "fecha": iso(d), "quorum_requerido": req, "asistencia": asis,
+                             "decision": x.get("decision"), "inscribe": inscribe, "inscrita": iso(ins)})
+        if req is not None and asis is not None and asis < req:
+            out["alertas"].append(alerta("minutes_without_quorum", f"acta {x['acta']} ({x.get('organo') or 'órgano'}, {iso(d)}): asistió el {asis:g} % y los estatutos piden {req:g} %; decidió «{x.get('decision') or '—'}»",
+                                         cita, clave=f"acta:{N.ident(x['acta'])}:quorum"))
+        if inscribe and not ins and d and (hoy - d).days > plazo:
+            out["alertas"].append(alerta("reform_not_registered", f"acta {x['acta']} del {iso(d)}: «{x.get('decision') or 'la reforma'}» se inscribe y no está inscrita después de {(hoy - d).days} días",
+                                         cita, dias=(hoy - d).days - plazo, clave=f"acta:{N.ident(x['acta'])}:inscripcion"))
+    return out
 
 
 # ================================================================ Constanza · el cumplimiento
@@ -790,6 +876,8 @@ SENALES_DE = {
     "regulatory-watch": {"regulatory_change_unassessed", "applicable_norm_not_in_matrix"},
     "reports-cases": {"report_case_overdue"},
     "due-diligence": {"kyc_update_overdue", "screening_overdue", "pep_without_approval", "aml_alert_unattended"},
+    "litigation-watch": {"litigation_deadline_missed", "litigation_deadline_near", "litigation_without_provision", "litigation_without_owner"},
+    "board-minutes": {"minutes_without_quorum", "reform_not_registered"},
 }
 
 
@@ -835,6 +923,21 @@ def _cuerpo(r: dict, comando: str, p: dict | None) -> list[str]:
         l += ["| Id | Norma | Registrada | Aplica | Evaluada |", "|---|---|---|---|---|"]
         l += [f"| {x['id']} | {x['norma']} | {x['registrada'] or '—'} | {x.get('aplica') or 'por evaluar'} | {'sí' if x['evaluada'] else 'no'} |" for x in p["normas"]]
         l += ["", "Sin opinión sobre el alcance de ninguna norma: si aplica y qué exige lo decide la organización.", ""]
+    elif comando == "litigation-watch":
+        if p["procesos"]:
+            l += ["| Radicado | Despacho | Etapa | Calificación | Pretensión | Provisión | Próxima actuación | Fecha | Días | Responsable |", "|---|---|---|---|---|---|---|---|---|---|"]
+            l += [f"| {x['radicado']} | {x['despacho'] or '—'} | {x['etapa'] or '—'} | {x['calificacion'] or '—'} | {_m(x['pretension'])} | {_m(x['provision'])} | {x['proxima'] or '—'} | {x['fecha_proxima'] or '—'} | {x['dias'] if x['dias'] is not None else '—'} | {x['responsable'] or '—'} |"
+                  for x in sorted(p["procesos"], key=lambda x: (x["dias"] if x["dias"] is not None else 9999))]
+            l += ["", "Sin opinión jurídica: la calificación y la provisión son de quien lleva el proceso.", ""]
+        else:
+            l += ["No hay procesos activos en `60-procesos/`.", ""]
+    elif comando == "board-minutes":
+        if p["actas"]:
+            l += ["| Acta | Órgano | Fecha | Quórum pedido | Asistencia | Decisión | Se inscribe | Inscrita |", "|---|---|---|---|---|---|---|---|"]
+            l += [f"| {x['acta']} | {x['organo'] or '—'} | {x['fecha'] or '—'} | {_m(x['quorum_requerido'])} | {_m(x['asistencia'])} | {x['decision'] or '—'} | {'sí' if x['inscribe'] else 'no'} | {x['inscrita'] or '—'} |" for x in p["actas"]]
+            l.append("")
+        else:
+            l += ["No hay actas en `70-societario/`.", ""]
     elif comando == "due-diligence":
         l += [f"**Terceros:** {p['terceros']}" + (" (" + ", ".join(f"{k}: {v}" for k, v in sorted(p["por_riesgo"].items())) + ")" if p["por_riesgo"] else "")
               + f" · **Personas expuestas políticamente:** {p['pep']} · **Alertas abiertas:** {p['alertas_abiertas']}", "",
@@ -1036,6 +1139,25 @@ def selftest() -> int:
         ok("la petición abierta se ve", [p["id"] for p in N.peticiones_abiertas(est)], ["p1"])
         N.responder_peticion(est, "p1", hoy)
         ok("y respondida ya no", N.peticiones_abiertas(est), [])
+    # Fidel · los procesos y las actas.
+    import tempfile as _tfp
+    with _tfp.TemporaryDirectory() as tp_:
+        dp = Path(tp_)
+        _csv(dp / "60-procesos" / "procesos.csv", [["radicado", "despacho", "etapa", "calificacion", "provision", "pretension", "proxima_actuacion", "fecha_proxima", "responsable"],
+             ["2025-001", "Juzgado 1", "pruebas", "probable", "", "100", "Audiencia", "2026-11-20", "Ana Gil"],
+             ["2025-002", "Juzgado 2", "alegatos", "posible", "", "50", "Alegatos", "2026-12-10", ""],
+             ["2025-003", "Juzgado 3", "archivado", "probable", "", "50", "—", "2026-01-01", "Ana Gil"],
+             ["2025-004", "Juzgado 4", "pruebas", "probable", "30", "80", "Peritaje", "2027-03-01", "Luis Paz"]])
+        _csv(dp / "70-societario" / "actas.csv", [["acta", "organo", "fecha", "quorum_requerido", "asistencia", "decision", "requiere_inscripcion", "inscrita"],
+             ["A-10", "Asamblea", "2026-09-01", "51", "45", "Reforma de estatutos", "sí", ""], ["A-11", "Junta", "2026-10-15", "60", "80", "Nombramiento", "sí", "2026-10-20"]])
+        cfgp = {"_docs": dp}
+        rp_, ra_ = procesos(cfgp, dt.date(2026, 12, 1)), actas(cfgp, dt.date(2026, 12, 1))
+        ok("procesos: la actuación vencida, la próxima, el probable sin provisión y el que no tiene abogado; el archivado no cuenta",
+           sorted((a["signal"], a["key"]) for a in rp_["alertas"]),
+           [("litigation_deadline_missed", "proceso:2025001:vencida"), ("litigation_deadline_near", "proceso:2025002:proxima"),
+            ("litigation_without_owner", "proceso:2025002:responsable"), ("litigation_without_provision", "proceso:2025001:provision")])
+        ok("actas: la que decidió sin quórum y la reforma sin inscribir", sorted((a["signal"], a["key"]) for a in ra_["alertas"]),
+           [("minutes_without_quorum", "acta:A10:quorum"), ("reform_not_registered", "acta:A10:inscripcion")])
     # Constanza · la debida diligencia.
     import tempfile as _tfd
     with _tfd.TemporaryDirectory() as td:

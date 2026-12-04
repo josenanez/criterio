@@ -1096,6 +1096,51 @@ def diligencia_material(e: dict, docs: Path, esperado: list) -> bool:
     return True
 
 
+# Los procesos y los libros societarios (litigation-record, corporate-books).
+PROCESOS = {
+    "banca": ["actuacion_vencida", "sin_provision"], "retail": ["actuacion_proxima", "sin_abogado"], "mineria": ["acta_sin_quorum"],
+    "cooperativas": ["reforma_sin_inscribir"], "banca-pe": ["sin_provision"], "retail-mx": ["actuacion_vencida", "acta_sin_quorum"],
+    "banca-ar": ["reforma_sin_inscribir"], "retail-cl": ["actuacion_proxima"], "salud-cr": ["sin_abogado", "sin_provision"],
+    "construccion-hn": ["actuacion_vencida"], "oil-gas-ar": ["acta_sin_quorum", "reforma_sin_inscribir"],
+}
+
+
+def procesos_material(e: dict, docs: Path, esperado: list) -> None:
+    if e["pais"] == "BR" or (e["carpeta"] not in PROCESOS and not e["carpeta"].startswith("control-")):
+        return
+    s = PROCESOS.get(e["carpeta"], [])
+    u = e.get("u") or 1_000_000
+    procesos = [["radicado", "despacho", "tipo", "etapa", "calificacion", "provision", "pretension", "proxima_actuacion", "fecha_proxima", "responsable"],
+                ["2024-00311", "Juzgado Civil 3", "ordinario", "pruebas", "probable", round(0.4 * u, 2), round(0.6 * u, 2), "Audiencia de pruebas", "2026-11-25", "Ana Gil"],
+                ["2025-00087", "Juzgado Laboral 1", "laboral", "alegatos", "posible", "", round(0.2 * u, 2), "Alegatos de conclusión", "2026-12-15", "Luis Paz"],
+                ["2025-00412", "Superintendencia", "administrativo", "descargos", "remota", "", round(0.1 * u, 2), "Respuesta al pliego", "2027-01-20", "Ana Gil"],
+                ["2023-00950", "Juzgado Civil 8", "ejecutivo", "archivado", "probable", "", round(0.3 * u, 2), "—", "2026-01-15", "Luis Paz"]]
+    if "actuacion_vencida" in s:
+        procesos[1][8] = "2026-09-28"
+        esperado.append(("litigation_deadline_missed", "proceso:202400311:vencida"))
+    if "actuacion_proxima" in s:
+        procesos[2][8] = "2026-10-14"
+        esperado.append(("litigation_deadline_near", "proceso:202500087:proxima"))
+    if "sin_provision" in s:
+        procesos[2][4] = "probable"
+        esperado.append(("litigation_without_provision", "proceso:202500087:provision"))
+    if "sin_abogado" in s:
+        procesos[3][9] = ""
+        esperado.append(("litigation_without_owner", "proceso:202500412:responsable"))
+    csv_(docs / "60-procesos" / "procesos.csv", procesos)
+    actas = [["acta", "organo", "fecha", "quorum_requerido", "asistencia", "decision", "requiere_inscripcion", "inscrita"],
+             ["AS-2026-01", "Asamblea de accionistas", "2026-03-20", 51, 78, "Aprobación de estados financieros", "no", ""],
+             ["JD-2026-07", "Junta directiva", "2026-07-15", 60, 80, "Nombramiento del representante legal suplente", "sí", "2026-07-29"],
+             ["JD-2026-09", "Junta directiva", "2026-09-10", 60, 100, "Aprobación del presupuesto de tecnología", "no", ""]]
+    if "acta_sin_quorum" in s:
+        actas[3][4] = 40
+        esperado.append(("minutes_without_quorum", "acta:JD202609:quorum"))
+    if "reforma_sin_inscribir" in s:
+        actas.append(["AS-2026-02", "Asamblea de accionistas", "2026-08-05", 70, 85, "Reforma de estatutos: cambio del objeto social", "sí", ""])
+        esperado.append(("reform_not_registered", "acta:AS202602:inscripcion"))
+    csv_(docs / "70-societario" / "actas.csv", actas)
+
+
 def generar(e: dict) -> dict:
     LANG[0] = "pt" if e["pais"] == "BR" else "es"
     sesion = SALIDA / e["carpeta"]
@@ -1224,6 +1269,7 @@ El umbral desde el cual se exige la garantía de cumplimiento es hoy de {umbral_
 {e['nombre']} é uma empresa pública: contrata sob a lei de licitações e contratos e divulga seus contratos no {SISTEMA[e['pais']]}.
 """))
     con_diligencia = diligencia_material(e, docs, esperado)
+    procesos_material(e, docs, esperado)
     clave = {"entidad": e["nombre"], "industria": e["industria"], "pais": e["pais"], "hoy": iso(HOY), "periodo": PERIODO,
              "siembra": {"fidel": e["fidel"], "constanza": e["constanza"]},
              "config": {"fidel": dict({"entity": entidad, "paths": rutas}, **({"public_procurement": publica} if publica else {})),

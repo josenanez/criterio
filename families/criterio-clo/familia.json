@@ -242,6 +242,24 @@
           "pep_without_approval",
           "aml_alert_unattended"
         ]
+      },
+      {
+        "es": [
+          "Procesos y actas",
+          "Actuaciones de procesos vencidas o próximas, procesos sin provisión o sin abogado, actas sin quórum y reformas sin inscribir"
+        ],
+        "en": [
+          "Litigation and minutes",
+          "Case steps past due or near, cases with no provision or owner, minutes without quorum and unregistered reforms"
+        ],
+        "senales": [
+          "litigation_deadline_missed",
+          "litigation_deadline_near",
+          "litigation_without_provision",
+          "litigation_without_owner",
+          "minutes_without_quorum",
+          "reform_not_registered"
+        ]
       }
     ]
   },
@@ -386,8 +404,44 @@
           }
         },
         {
-          "id": "legal-wake",
+          "id": "litigation-watch",
           "n": 6,
+          "es": {
+            "etiqueta": "Los procesos",
+            "entrada": "`60-procesos/`: cada proceso con su radicado, despacho, etapa, calificación, provisión, próxima actuación y responsable",
+            "proceso": "La fecha de la próxima actuación contra el día; lo calificado contra lo que la política provisiona; el responsable",
+            "reporte": "Los procesos activos por la cercanía de su próxima actuación, con su calificación y su provisión; sin opinión jurídica",
+            "entrega": "Ningún término de un proceso se pasa sin que alguien lo vea"
+          },
+          "en": {
+            "etiqueta": "Litigation",
+            "entrada": "`60-procesos/`: each case with its docket number, court, stage, rating, provision, next step and owner",
+            "proceso": "The next step's date against today; the rating against what the policy provisions; the owner",
+            "reporte": "Active cases by how close their next step is, with rating and provision; no legal opinion",
+            "entrega": "No case deadline passes without someone seeing it"
+          }
+        },
+        {
+          "id": "board-minutes",
+          "n": 7,
+          "es": {
+            "etiqueta": "Los libros societarios",
+            "entrada": "`70-societario/`: cada acta con su órgano, fecha, quórum que piden los estatutos, asistencia, decisión e inscripción",
+            "proceso": "La asistencia contra el quórum de los estatutos; la reforma que se inscribe contra su inscripción y el plazo",
+            "reporte": "Las actas con su quórum, su asistencia, su decisión y su inscripción",
+            "entrega": "Las decisiones de los órganos sociales con su quórum y su inscripción al día"
+          },
+          "en": {
+            "etiqueta": "Corporate books",
+            "entrada": "`70-societario/`: each set of minutes with its body, date, quorum required by the bylaws, attendance, decision and registration",
+            "proceso": "Attendance against the bylaws' quorum; a filing reform against its registration and the deadline",
+            "reporte": "Minutes with their quorum, attendance, decision and registration",
+            "entrega": "Corporate decisions with their quorum and registration up to date"
+          }
+        },
+        {
+          "id": "legal-wake",
+          "n": 8,
           "es": {
             "etiqueta": "Qué toca hoy",
             "entrada": "La configuración y las fichas",
@@ -405,6 +459,7 @@
         },
         {
           "id": "share-findings",
+          "n": 9,
           "es": {
             "etiqueta": "Compartir hallazgos",
             "entrada": "El rastro local de las corridas de este agente, en `.criterio/corridas/`",
@@ -418,8 +473,7 @@
             "proceso": "The code builds a summary with no data —the plugin and its version, each command with how many times it ran and its median duration, each signal by its code with how many times it came up— and always asks whether you want to share it; nothing is sent (decision 0025)",
             "reporte": "The summary as is and, with a yes, the link to the repository's finding template, which the person opens",
             "entrega": "A summary with no data to share, only if you say yes"
-          },
-          "n": 7
+          }
         }
       ],
       "senales": [
@@ -512,6 +566,36 @@
           "id": "public_guarantee_late",
           "es": "La garantía de cumplimiento de un contrato público se entregó después del plazo de la ley de su país",
           "en": "A public contract's performance guarantee was delivered after its country's legal deadline"
+        },
+        {
+          "id": "litigation_deadline_missed",
+          "es": "La próxima actuación de un proceso pasó y el registro no se actualizó",
+          "en": "A case's next step has passed and the register was not updated"
+        },
+        {
+          "id": "litigation_deadline_near",
+          "es": "La próxima actuación de un proceso vence dentro de los días configurados",
+          "en": "A case's next step falls within the configured days"
+        },
+        {
+          "id": "litigation_without_provision",
+          "es": "Un proceso calificado como lo que la política provisiona no tiene provisión",
+          "en": "A case rated as what the policy provisions has no provision"
+        },
+        {
+          "id": "litigation_without_owner",
+          "es": "Un proceso no tiene abogado responsable",
+          "en": "A case has no responsible lawyer"
+        },
+        {
+          "id": "minutes_without_quorum",
+          "es": "Un órgano social decidió con menos asistencia que el quórum de los estatutos",
+          "en": "A corporate body decided with less attendance than the bylaws' quorum"
+        },
+        {
+          "id": "reform_not_registered",
+          "es": "Una decisión que se inscribe no está inscrita en el plazo",
+          "en": "A decision that must be filed was not registered within the deadline"
         }
       ],
       "area": "legal",
@@ -918,9 +1002,17 @@
       "es": "La ficha de un contrato: partes, valor, fechas, renovación, preaviso, firmantes, otrosíes, garantías, certificado de la contraparte y obligaciones, cada dato con su cita",
       "en": "A contract's record: parties, value, dates, renewal, notice period, signatories, amendments, guarantees, counterparty certificate and obligations, each item with its citation"
     },
+    "corporate-books": {
+      "es": "Las actas contra el quórum de los estatutos y la inscripción de las reformas",
+      "en": "Minutes against the bylaws' quorum and the registration of reforms"
+    },
     "legal-intake": {
       "es": "Qué documentos procesa la familia, dónde va cada uno, qué tablas procesa el motor directamente y qué extrae el agente a la ficha",
       "en": "Which documents the family processes, where each one goes, which tables the engine processes directly and what the agent extracts to the record"
+    },
+    "litigation-record": {
+      "es": "Los procesos contra su próxima actuación, su provisión y su responsable",
+      "en": "Cases against their next step, provision and owner"
     },
     "obligations-matrix": {
       "es": "El modelo de la matriz de obligaciones —id, fuente, responsable, periodicidad, fecha límite, evidencia esperada y criticidad— y cuándo una obligación está cumplida, vencida o sin evidencia",

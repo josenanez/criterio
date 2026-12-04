@@ -541,6 +541,10 @@
       "key": "pep:30702500431"
     },
     {
+      "signal": "reform_not_registered",
+      "key": "acta:AS202602:inscripcion"
+    },
+    {
       "signal": "register_differs_from_contract",
       "key": "difiere:CTR-2502"
     },

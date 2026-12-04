@@ -449,20 +449,22 @@
       "industrias": [],
       "paises": [],
       "es": {
-        "titulo": "La debida diligencia",
+        "titulo": "La debida diligencia, los procesos y los libros societarios",
         "entra": [
           "Constanza revisa la debida diligencia de clientes, proveedores y empleados: la actualización de cada tercero según su riesgo, la consulta en listas restrictivas, la aprobación de las personas expuestas políticamente y las alertas sin gestión, contra los plazos que fija la organización con la norma de su país",
-          "El comando due-diligence, con su skill aml-due-diligence"
+          "Fidel vigila los procesos judiciales y administrativos —la próxima actuación de cada uno, lo calificado contra lo provisionado y su abogado— y las actas de junta y asamblea contra el quórum de los estatutos y la inscripción de las reformas",
+          "Los comandos due-diligence, litigation-watch y board-minutes, con sus skills aml-due-diligence, litigation-record y corporate-books"
         ],
-        "prueba": "El motor contra la clave de las 51 entidades: 316 señales levantadas, ninguna de más y ninguna sin levantar; falta la ronda con el agente"
+        "prueba": "El motor contra la clave de las 51 entidades: 332 señales levantadas, ninguna de más y ninguna sin levantar; falta la ronda con los agentes"
       },
       "en": {
-        "titulo": "Due diligence",
+        "titulo": "Due diligence, litigation and corporate books",
         "entra": [
           "Constanza reviews the due diligence of customers, suppliers and employees: each third party's update by risk, sanctions screening, approval of politically exposed persons and alerts with no action, against the deadlines the organisation sets under its country's rules",
-          "The due-diligence command, with its aml-due-diligence skill"
+          "Fidel watches court and administrative cases —each one's next step, the rating against the provision, and its lawyer— and board and shareholders' minutes against the bylaws' quorum and the registration of reforms",
+          "The due-diligence, litigation-watch and board-minutes commands, with their skills aml-due-diligence, litigation-record and corporate-books"
         ],
-        "prueba": "The engine against the key for all 51 entities: 316 signals raised, none extra and none missed; the round with the agent is pending"
+        "prueba": "The engine against the key for all 51 entities: 332 signals raised, none extra and none missed; the round with the agents is pending"
       }
     }
   ]

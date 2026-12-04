@@ -515,6 +515,10 @@
       "key": "garantia:CTR-5001:cumplimiento"
     },
     {
+      "signal": "litigation_deadline_missed",
+      "key": "proceso:202400311:vencida"
+    },
+    {
       "signal": "obligation_without_owner",
       "key": "duenio:OB-12"
     },

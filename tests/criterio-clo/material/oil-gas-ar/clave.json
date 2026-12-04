@@ -520,12 +520,20 @@
       "key": "garantia:CTR-5103:calidad"
     },
     {
+      "signal": "minutes_without_quorum",
+      "key": "acta:JD202609:quorum"
+    },
+    {
       "signal": "notice_deadline_near",
       "key": "preaviso:CTR-5104"
     },
     {
       "signal": "obligation_without_owner",
       "key": "duenio:OB-12"
+    },
+    {
+      "signal": "reform_not_registered",
+      "key": "acta:AS202602:inscripcion"
     },
     {
       "signal": "register_differs_from_contract",

@@ -50,6 +50,8 @@ periodo, un proyecto, una ruta—, lo pide el propio comando.
 | Contratos · Vencimientos, preavisos y obligaciones | `/criterio-legal:obligations-calendar` | Los vencimientos, los preavisos de renovación y las obligaciones de cada contrato, con lo que venció sin evidencia |
 | Contratos · Firmas y facultades | `/criterio-legal:authority-check` | Quién firmó cada contrato y con qué facultad según la matriz de atribuciones, qué no tiene la firma de las dos partes y qué certificado estaba vencido |
 | Contratos · Pagos y garantías | `/criterio-legal:contract-execution` | Lo pagado contra el valor pactado y sus otrosíes, los pagos después de la terminación y cada garantía contra la vigencia que exige el contrato |
+| Contratos · Los procesos | `/criterio-legal:litigation-watch` | Los procesos judiciales y administrativos: las actuaciones vencidas o próximas, los calificados sin provisión y los que no tienen abogado |
+| Contratos · Los libros societarios | `/criterio-legal:board-minutes` | Las actas de junta y asamblea: las decisiones tomadas sin el quórum de los estatutos y las reformas sin inscribir |
 | Compartir · Compartir hallazgos | `/criterio-legal:share-findings` | Arma un resumen sin datos de lo que corrió este agente en esta carpeta y pregunta si quieres compartirlo; nada se envía |
 
 ## Los otros agentes de la familia

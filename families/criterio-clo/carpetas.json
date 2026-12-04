@@ -84,6 +84,28 @@
             "^terceros",
             "^alertas"
           ]
+        },
+        {
+          "carpeta": "60-procesos",
+          "agentes": [
+            "fidel"
+          ],
+          "es": "El registro de procesos judiciales y administrativos, o la exportación del software de procesos",
+          "en": "The register of court and administrative cases, or the export of the case-management software",
+          "patrones": [
+            "^procesos"
+          ]
+        },
+        {
+          "carpeta": "70-societario",
+          "agentes": [
+            "fidel"
+          ],
+          "es": "El libro de actas de junta y asamblea, con el quórum de los estatutos y la inscripción de cada reforma",
+          "en": "The board and shareholders' minutes book, with the bylaws' quorum and the registration of each reform",
+          "patrones": [
+            "^actas"
+          ]
         }
       ]
     },

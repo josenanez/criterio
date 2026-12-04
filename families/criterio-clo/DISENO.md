@@ -2,7 +2,7 @@
 
 # criterio-clo · the family design
 
-**Status: built and tested on synthetic material.** The nineteen commands, the eleven skills and the calculation engine are
+**Status: built and tested on synthetic material.** The twenty-one commands, the thirteen skills and the calculation engine are
 built; the engine passes its deterministic test against the material of four industries and two
 control entities (`tests/criterio-clo/`), and the agents passed the full round on the six entities ([the rounds](../../tests/evidencias/familias/clo/RONDAS.md)). Scope in
 [ADR 0009](../../docs/decisions/0009-scope-clo.md).
@@ -106,6 +106,12 @@ citation.
 | `public_guarantee_below_law` | A public contract's performance guarantee is below its country's legal minimum |
 | `public_guarantee_over_cap` | The guarantee required in a public contract exceeds its country's legal cap |
 | `public_guarantee_late` | A public contract's performance guarantee was delivered after its country's legal deadline |
+| `litigation_deadline_missed` | A case's next step has passed and the register was not updated |
+| `litigation_deadline_near` | A case's next step falls within the configured days |
+| `litigation_without_provision` | A case rated as what the policy provisions has no provision |
+| `litigation_without_owner` | A case has no responsible lawyer |
+| `minutes_without_quorum` | A corporate body decided with less attendance than the bylaws' quorum |
+| `reform_not_registered` | A decision that must be filed was not registered within the deadline |
 
 **Constanza · Compliance**
 
@@ -159,8 +165,10 @@ not declare the compliance status.
 | 3 | `obligations-calendar` | The records and each contract's `40-ejecucion/` | End date, deadline for the non-renewal notice (end date minus the notice days) and every dated obligation against its evidence in `40-ejecucion/`, with its id at the start of the name | The calendar for the coming days: expiries, notice periods and obligations; what is overdue without evidence and the notice periods that passed without a decision |
 | 4 | `authority-check` | The records, `00-referencia/matriz-atribuciones` and `30-contraparte/` | Each of the entity's signatories against their authority on the signing date, by type and amount, amendments included; documents without both parties' signatures; the counterparty's certificate against the configured age on the signing date | Per contract: who signed, their authority and the amount; those without both parties' signatures; expired certificates; no opinion on the contract's validity |
 | 5 | `contract-execution` | `10-registro/pagos`, the records and `20-garantias/` | What was paid against the value plus amendments; payments after the end date; the guarantees required against those provided, and their validity against what the contract requires | Per contract: value, paid, balance and last payment; each required guarantee with the one provided and its validity |
-| 6 | `legal-wake` | The configuration and the records | Decides what is due: the expiries and notice periods entering the window, new documents and a weekly review | What ran and what it found; if nothing is due, it stays silent |
-| 7 | `share-findings` | The local trail of this agent's runs, in `.criterio/corridas/` | The code builds a summary with no data —the plugin and its version, each command with how many times it ran and its median duration, each signal by its code with how many times it came up— and always asks whether you want to share it; nothing is sent (decision 0025) | The summary as is and, with a yes, the link to the repository's finding template, which the person opens |
+| 6 | `litigation-watch` | `60-procesos/`: each case with its docket number, court, stage, rating, provision, next step and owner | The next step's date against today; the rating against what the policy provisions; the owner | Active cases by how close their next step is, with rating and provision; no legal opinion |
+| 7 | `board-minutes` | `70-societario/`: each set of minutes with its body, date, quorum required by the bylaws, attendance, decision and registration | Attendance against the bylaws' quorum; a filing reform against its registration and the deadline | Minutes with their quorum, attendance, decision and registration |
+| 8 | `legal-wake` | The configuration and the records | Decides what is due: the expiries and notice periods entering the window, new documents and a weekly review | What ran and what it found; if nothing is due, it stays silent |
+| 9 | `share-findings` | The local trail of this agent's runs, in `.criterio/corridas/` | The code builds a summary with no data —the plugin and its version, each command with how many times it ran and its median duration, each signal by its code with how many times it came up— and always asks whether you want to share it; nothing is sent (decision 0025) | The summary as is and, with a yes, the link to the repository's finding template, which the person opens |
 <!-- /clo:comandos-fidel -->
 
 ## Constanza's commands, in order of importance

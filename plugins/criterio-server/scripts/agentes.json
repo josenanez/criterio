@@ -841,6 +841,14 @@
             {
               "id": "contract-execution",
               "etiqueta": "Pagos y garantías"
+            },
+            {
+              "id": "litigation-watch",
+              "etiqueta": "Los procesos"
+            },
+            {
+              "id": "board-minutes",
+              "etiqueta": "Los libros societarios"
             }
           ]
         },
@@ -2613,6 +2621,10 @@
     "limit_review_overdue": "Un límite pasó su fecha de revisión",
     "limit_without_owner": "Un límite del marco no tiene dueño",
     "lineage_broken": "Un paso del linaje de una cifra no tiene su sistema de origen",
+    "litigation_deadline_missed": "La próxima actuación de un proceso pasó y el registro no se actualizó",
+    "litigation_deadline_near": "La próxima actuación de un proceso vence dentro de los días configurados",
+    "litigation_without_owner": "Un proceso no tiene abogado responsable",
+    "litigation_without_provision": "Un proceso calificado como lo que la política provisiona no tiene provisión",
     "loss_event_incomplete": "Un evento de pérdida no tiene causa, monto o proceso",
     "loss_event_registered_late": "Un evento se registró después del plazo de la política desde que se descubrió",
     "loss_event_repeated": "El mismo tipo de evento se repite en el mismo proceso dentro de la ventana de la política",
@@ -2625,6 +2637,7 @@
     "meeting_while_away": "Una reunión presencial en la ciudad del ejecutivo cae mientras el itinerario lo tiene de viaje en otra",
     "meeting_without_material": "A los días configurados de una sesión de un órgano, su material no está en la carpeta",
     "meeting_without_minutes": "Pasados los días configurados de una sesión, su acta firmada no está",
+    "minutes_without_quorum": "Un órgano social decidió con menos asistencia que el quórum de los estatutos",
     "notice_deadline_near": "La fecha límite del preaviso de no renovación de un contrato con renovación automática cae dentro de los días configurados",
     "obligation_without_owner": "Una obligación de la matriz no tiene responsable",
     "obligation_without_source": "Una obligación de la matriz no cita la norma, el contrato o la política de la que sale",
@@ -2665,6 +2678,7 @@
     "recorded_without_einvoice": "Un registro que la necesita no tiene factura electrónica que lo soporte",
     "reference_contradicts_cv": "Una referencia contradice la hoja de vida",
     "reference_without_consent": "Se consultó una referencia sin la autorización del candidato",
+    "reform_not_registered": "Una decisión que se inscribe no está inscrita en el plazo",
     "register_differs_from_contract": "El valor o las fechas del registro no son los del documento",
     "register_mismatch": "Un contrato de la carpeta no está en el registro, o una fila del registro no tiene su documento",
     "regulatory_change_unassessed": "Una norma registrada lleva más días de los configurados sin evaluación de impacto",
