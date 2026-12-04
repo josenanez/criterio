@@ -1,0 +1,12 @@
+concepto;referencia;valor
+caja_minima;andino-9701;54940.00
+caja_minima;pacifico-9702;140000.00
+aprobadores;0;1
+aprobadores;200000;2
+cupo;97001;25500.00
+cupo;97002;18000.00
+cupo;97003;12000.00
+dias_mora_gestion;;30
+cobranza_hora_inicio;;7
+cobranza_hora_fin;;19
+cobranza_contactos_semana;;2

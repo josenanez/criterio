@@ -500,6 +500,11 @@
    [
     "clo",
     "constanza",
+    "aml-due-diligence"
+   ],
+   [
+    "clo",
+    "constanza",
     "compliance-record"
    ],
    [
@@ -849,7 +854,7 @@
    ]
   ],
   "agentes": 27,
-  "skills": 100,
+  "skills": 101,
   "compartidas": 24,
   "roles": 12
  },

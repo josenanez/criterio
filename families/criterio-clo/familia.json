@@ -226,6 +226,22 @@
           "policy_review_overdue",
           "report_case_overdue"
         ]
+      },
+      {
+        "es": [
+          "Debida diligencia",
+          "Terceros sin actualizar o sin consulta en listas, personas expuestas políticamente sin aprobación y alertas sin gestión"
+        ],
+        "en": [
+          "Due diligence",
+          "Third parties not updated or not screened, politically exposed persons without approval and alerts with no action"
+        ],
+        "senales": [
+          "kyc_update_overdue",
+          "screening_overdue",
+          "pep_without_approval",
+          "aml_alert_unattended"
+        ]
       }
     ]
   },
@@ -637,8 +653,26 @@
           }
         },
         {
-          "id": "compliance-wake",
+          "id": "due-diligence",
           "n": 6,
+          "es": {
+            "etiqueta": "La debida diligencia",
+            "entrada": "`50-diligencia/`: los terceros con su riesgo, su actualización, su consulta en listas y si son personas expuestas políticamente; las alertas; los plazos en `due_diligence` de la configuración",
+            "proceso": "Cada tercero contra el plazo de actualización de su riesgo y el de consulta en listas; cada persona expuesta políticamente contra su aprobación; cada alerta abierta contra su plazo de gestión",
+            "reporte": "Los terceros por riesgo, las personas expuestas políticamente y las alertas abiertas, con cada señal y su cita; sin calificar a nadie",
+            "entrega": "El conocimiento de los terceros al día, o lo que falta para estarlo"
+          },
+          "en": {
+            "etiqueta": "Due diligence",
+            "entrada": "`50-diligencia/`: third parties with their risk, last update, sanctions screening and whether they are politically exposed; alerts; the deadlines in the configuration's `due_diligence`",
+            "proceso": "Every third party against its risk's update deadline and the screening deadline; every politically exposed person against its approval; every open alert against its handling deadline",
+            "reporte": "Third parties by risk, politically exposed persons and open alerts, with each signal and its citation; no one is rated",
+            "entrega": "Third-party knowledge up to date, or what is missing to get there"
+          }
+        },
+        {
+          "id": "compliance-wake",
+          "n": 7,
           "es": {
             "etiqueta": "Qué toca hoy",
             "entrada": "La configuración y la ficha",
@@ -656,6 +690,7 @@
         },
         {
           "id": "share-findings",
+          "n": 8,
           "es": {
             "etiqueta": "Compartir hallazgos",
             "entrada": "El rastro local de las corridas de este agente, en `.criterio/corridas/`",
@@ -669,8 +704,7 @@
             "proceso": "The code builds a summary with no data —the plugin and its version, each command with how many times it ran and its median duration, each signal by its code with how many times it came up— and always asks whether you want to share it; nothing is sent (decision 0025)",
             "reporte": "The summary as is and, with a yes, the link to the repository's finding template, which the person opens",
             "entrega": "A summary with no data to share, only if you say yes"
-          },
-          "n": 7
+          }
         }
       ],
       "senales": [
@@ -728,6 +762,26 @@
           "id": "contract_obligation_not_in_matrix",
           "es": "Una obligación de cumplimiento de un contrato no está en la matriz",
           "en": "A contract's compliance obligation is not in the matrix"
+        },
+        {
+          "id": "kyc_update_overdue",
+          "es": "Un tercero no se actualizó en el plazo que la política da a su riesgo",
+          "en": "A third party was not updated within the deadline the policy sets for its risk"
+        },
+        {
+          "id": "screening_overdue",
+          "es": "Un tercero no tiene consulta en listas restrictivas, o la última pasó el plazo",
+          "en": "A third party has no sanctions screening, or the last one is past the deadline"
+        },
+        {
+          "id": "pep_without_approval",
+          "es": "Una persona expuesta políticamente no tiene la aprobación que pide la política",
+          "en": "A politically exposed person lacks the approval the policy requires"
+        },
+        {
+          "id": "aml_alert_unattended",
+          "es": "Una alerta de operación inusual lleva más días abierta que el plazo, sin gestión",
+          "en": "An unusual-transaction alert has been open longer than the deadline with no action"
         }
       ],
       "area": "cumplimiento",
@@ -848,6 +902,10 @@
     "en": "One per entity"
   },
   "skills": {
+    "aml-due-diligence": {
+      "es": "La debida diligencia de los terceros contra los plazos que fija la organización con la norma de su país",
+      "en": "Third-party due diligence against the deadlines the organisation sets under its country's rules"
+    },
     "compliance-record": {
       "es": "La ficha del periodo: lo que solo dicen los documentos escritos de cumplimiento —el estado que declara el informe, las normas nuevas de un boletín o un correo—, cada dato con su cita",
       "en": "The period record: what only the written compliance documents say —the status the report declares, new regulations from a bulletin or an email—, each item with its citation"

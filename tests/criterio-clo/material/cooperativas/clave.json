@@ -46,6 +46,15 @@
       "period": "2026-09",
       "compliance": {
         "contract_records": "estado-legal/1790012345001-cooperativa-sierra-alta/contratos"
+      },
+      "due_diligence": {
+        "update_months": {
+          "alto": 12,
+          "medio": 24,
+          "bajo": 36
+        },
+        "screening_days": 90,
+        "alert_days": 30
       }
     }
   },
@@ -570,6 +579,10 @@
   },
   "esperado": [
     {
+      "signal": "aml_alert_unattended",
+      "key": "alerta:AL04"
+    },
+    {
       "signal": "applicable_norm_not_in_matrix",
       "key": "aplica:N-2026-04"
     },
@@ -604,6 +617,10 @@
     {
       "signal": "report_case_overdue",
       "key": "caso:C-003"
+    },
+    {
+      "signal": "screening_overdue",
+      "key": "listas:800002040"
     }
   ]
 }

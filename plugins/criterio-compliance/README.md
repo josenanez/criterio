@@ -14,7 +14,7 @@ is declared met without it and what is overdue.
 
 [Español](README.es.md) · `criterio-compliance` · Apache 2.0 · One instance per entity
 
-**Status: the nine commands are built**, along with the six skills and the calculation engine,
+**Status: the ten commands are built**, along with the seven skills and the calculation engine,
 tested against synthetic material from four industries with a key the agent never sees and one
 control entity per country. **The agent's extraction passed the [full round](../../tests/evidencias/familias/clo/RONDAS.md)** on the six entities; nothing has been run yet on an organisation's documents. Nothing is announced as finished until the
 [acceptance criteria](ACCEPTANCE.md) pass.
@@ -47,7 +47,7 @@ policy passed its review date, which new regulation has gone days without assess
 channel case passed its response deadline.
 
 <!-- clo:comandos · generado por scripts/familias.py; no se edita a mano -->
-### The nine commands
+### The ten commands
 
 > They are typed with the plugin prefix: `/criterio-compliance:` and autocomplete does the rest. It is the only form that resolves in a Claude Code session.
 
@@ -60,6 +60,7 @@ channel case passed its response deadline.
 | `/criterio-compliance:policy-review` | Every policy with its next review, and the overdue ones |
 | `/criterio-compliance:regulatory-watch` | New rules with their assessment, and the applicable ones without an obligation |
 | `/criterio-compliance:reports-cases` | Whistleblowing cases against their deadline |
+| `/criterio-compliance:due-diligence` | Third-party knowledge up to date, or what is missing to get there |
 | `/criterio-compliance:compliance-wake` | What compliance needs today; silent when nothing does |
 | `/criterio-compliance:share-findings` | A summary with no data to share, only if you say yes |
 <!-- /clo:comandos -->
@@ -69,12 +70,13 @@ on a clock. Between them, the five that prepare the work: what changed, the peri
 policies, the new regulations and the whistleblowing channel.
 
 <!-- clo:skills · generado por scripts/familias.py; no se edita a mano -->
-### The six skills
+### The seven skills
 
 They load on their own when the subject comes up. They are the knowledge the commands share, and they are consulted like a manual.
 
 | Skill | What it encapsulates | Whose it is |
 |---|---|---|
+| `aml-due-diligence` | Third-party due diligence against the deadlines the organisation sets under its country's rules | Own |
 | `compliance-record` | The period record: what only the written compliance documents say —the status the report declares, new regulations from a bulletin or an email—, each item with its citation | Own |
 | `legal-intake` | Which documents the family processes, where each one goes, which tables the engine processes directly and what the agent extracts to the record | Copy of Fidel's |
 | `obligations-matrix` | The obligations matrix model —id, source, owner, frequency, deadline, expected evidence and criticality— and when an obligation is met, overdue or without evidence | Own |

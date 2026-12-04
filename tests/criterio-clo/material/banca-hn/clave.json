@@ -47,6 +47,15 @@
       "period": "2026-09",
       "compliance": {
         "contract_records": "estado-legal/08010004578120-banco-de-occidente-sintetico/contratos"
+      },
+      "due_diligence": {
+        "update_months": {
+          "alto": 12,
+          "medio": 24,
+          "bajo": 36
+        },
+        "screening_days": 90,
+        "alert_days": 30
       }
     }
   },
@@ -523,12 +532,20 @@
       "key": "pagos:CTR-4002"
     },
     {
+      "signal": "pep_without_approval",
+      "key": "pep:8010000400043"
+    },
+    {
       "signal": "regulatory_change_unassessed",
       "key": "norma:N-2026-05"
     },
     {
       "signal": "renewal_notice_missed",
       "key": "preaviso:CTR-4001"
+    },
+    {
+      "signal": "screening_overdue",
+      "key": "listas:8010000400042"
     },
     {
       "signal": "signed_without_authority",

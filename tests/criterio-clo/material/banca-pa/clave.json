@@ -47,6 +47,15 @@
       "period": "2026-09",
       "compliance": {
         "contract_records": "estado-legal/155731001-2-2016-banco-istmeno/contratos"
+      },
+      "due_diligence": {
+        "update_months": {
+          "alto": 12,
+          "medio": 24,
+          "bajo": 36
+        },
+        "screening_days": 90,
+        "alert_days": 30
       }
     }
   },
@@ -529,6 +538,10 @@
     {
       "signal": "report_case_overdue",
       "key": "caso:C-003"
+    },
+    {
+      "signal": "screening_overdue",
+      "key": "listas:15529004022010"
     },
     {
       "signal": "unsigned_contract",

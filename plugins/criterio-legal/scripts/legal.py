@@ -1,4 +1,13 @@
 #!/usr/bin/env python3
+# ─────────────────────────────────────────────────────────────────────────────
+# COPIA. No se edita aquí.
+#
+# La fuente es plugins/criterio-legal/scripts/legal.py. Este archivo lo escribe
+# scripts/sincronizar.py, y tests/coherencia.py falla si las dos versiones se
+# separan. Se copia en vez de importarse porque un plugin instalado tiene que
+# correr solo: un import a la ruta del otro plugin funciona en el repositorio y
+# falla en el equipo de quien lo instaló.
+# ─────────────────────────────────────────────────────────────────────────────
 # -*- coding: utf-8 -*-
 """El motor de la familia CLO: lo que calcula el código para Fidel y para Constanza.
 
@@ -92,6 +101,7 @@ SEVERIDAD = {
     "contract_obligation_not_in_matrix": 2, "register_differs_from_contract": 3, "counterparty_certificate_stale": 3,
     "compliance_evidence_stale": 3, "obligation_without_owner": 3, "obligation_without_source": 3, "policy_review_overdue": 3,
     "public_contract_not_published": 1, "public_guarantee_below_law": 1, "public_guarantee_over_cap": 2, "public_guarantee_late": 2,
+    "screening_overdue": 1, "pep_without_approval": 1, "aml_alert_unattended": 1, "kyc_update_overdue": 2,
 }
 N.SEVERIDAD.update(SEVERIDAD)
 VENTANA = {"mensual": 1, "bimestral": 2, "trimestral": 3, "semestral": 6, "anual": 12}
@@ -433,6 +443,71 @@ def _periodos_hasta(periodo: str, meses: int) -> list[str]:
     return out
 
 
+# ================================================================ Constanza · la debida diligencia
+
+def diligencia(cfg: dict, hoy: dt.date) -> dict:
+    """La debida diligencia de clientes, proveedores y empleados (SARLAFT y sus equivalentes), en
+    `50-diligencia/`: `terceros.*` (tercero, nombre, tipo, riesgo, actualizacion, consulta_listas, pep,
+    aprobado_pep) y `alertas.*` (id, tercero, fecha, estado, gestion). Los plazos los fija la
+    organización en `due_diligence` de la configuración, con la norma de su país: cada cuántos meses
+    se actualiza un tercero según su riesgo, cada cuántos días se consulta en las listas restrictivas
+    y en cuántos días se gestiona una alerta. Sin ellos no se compara, y se dice."""
+    docs = cfg["_docs"]
+    cols = cfg.get("columns") or {}
+    dd = cfg.get("due_diligence") or {}
+    meses = {N.canon(k): numero(v) for k, v in (dd.get("update_months") or {}).items() if numero(v)}
+    dias_listas, dias_alerta = numero(dd.get("screening_days")), numero(dd.get("alert_days"))
+    out = {"terceros": 0, "por_riesgo": {}, "pep": 0, "alertas_abiertas": 0, "alertas": [], "no_procesado": []}
+    carpeta = docs / "50-diligencia"
+    if not carpeta.is_dir():
+        return out
+    if not (meses or dias_listas or dias_alerta):
+        out["no_procesado"].append({"archivo": "50-diligencia/", "motivo": "la configuración no trae los plazos de la debida diligencia (due_diligence): no se comparan"})
+    ft = buscar(carpeta, "terceros")
+    if ft:
+        t = Tabla(ft[0], ["tercero", "riesgo"], ["nombre", "tipo", "actualizacion", "consulta_listas", "pep", "aprobado_pep"], cols.get("due_diligence"))
+        if t.faltan:
+            out["no_procesado"].append({"archivo": rel(t.ruta, docs), "motivo": f"faltan las columnas {', '.join(t.faltan)}"})
+        else:
+            for x in t.filas:
+                out["terceros"] += 1
+                r = N.canon(x["riesgo"])
+                out["por_riesgo"][r] = out["por_riesgo"].get(r, 0) + 1
+                quien = x.get("nombre") or x["tercero"]
+                act, lis = fecha(x.get("actualizacion")), fecha(x.get("consulta_listas"))
+                m = meses.get(r)
+                if m:
+                    tope = sumar_meses(act, int(m)) if act else None
+                    if not act or tope < hoy:
+                        out["alertas"].append(alerta("kyc_update_overdue", f"{quien} ({x['tercero']}), riesgo {x['riesgo']}: "
+                                                     + (f"la última actualización es del {iso(act)} y la política la pide cada {int(m)} meses" if act else "no tiene fecha de actualización"),
+                                                     t.cita(x, docs), dias=(hoy - tope).days if tope else None, clave=f"actualizacion:{N.ident(x['tercero'])}"))
+                if dias_listas and (not lis or (hoy - lis).days > dias_listas):
+                    out["alertas"].append(alerta("screening_overdue", f"{quien} ({x['tercero']}): "
+                                                 + (f"la última consulta en listas restrictivas es del {iso(lis)}, hace {(hoy - lis).days} días" if lis else "no tiene consulta en listas restrictivas"),
+                                                 t.cita(x, docs), dias=(hoy - lis).days if lis else None, clave=f"listas:{N.ident(x['tercero'])}"))
+                if N.canon(x.get("pep") or "") in SI:
+                    out["pep"] += 1
+                    if not (x.get("aprobado_pep") or "").strip():
+                        out["alertas"].append(alerta("pep_without_approval", f"{quien} ({x['tercero']}) es una persona expuesta políticamente y no tiene la aprobación que pide la política",
+                                                     t.cita(x, docs), clave=f"pep:{N.ident(x['tercero'])}"))
+    fa = buscar(carpeta, "alertas")
+    if fa:
+        t = Tabla(fa[0], ["id", "fecha"], ["tercero", "estado", "gestion"], cols.get("aml_alerts"))
+        if t.faltan:
+            out["no_procesado"].append({"archivo": rel(t.ruta, docs), "motivo": f"faltan las columnas {', '.join(t.faltan)}"})
+        else:
+            for x in t.filas:
+                if N.canon(x.get("estado") or "") in ("cerrada", "cerrado", "closed", "descartada", "reportada", "reportado", "fechada", "encerrada"):
+                    continue
+                out["alertas_abiertas"] += 1
+                d = fecha(x["fecha"])
+                if dias_alerta and d and (hoy - d).days > dias_alerta and not (x.get("gestion") or "").strip():
+                    out["alertas"].append(alerta("aml_alert_unattended", f"la alerta {x['id']}{' de ' + x['tercero'] if x.get('tercero') else ''} lleva {(hoy - d).days} días abierta sin gestión; la política da {int(dias_alerta)}",
+                                                 t.cita(x, docs), dias=(hoy - d).days - int(dias_alerta), clave=f"alerta:{N.ident(x['id'])}"))
+    return out
+
+
 def constanza(cfg: dict, periodo: str, hoy: dt.date) -> dict:
     _PAIS[0] = N.pais_de(cfg)
     docs, estado = cfg["_docs"], cfg["_estado"]
@@ -582,6 +657,10 @@ def constanza(cfg: dict, periodo: str, hoy: dt.date) -> dict:
     if N.canon(dec.get("status")) in ("cumplido", "cumplida", "en_cumplimiento", "compliant", "sin_novedades") and al:
         al.append(alerta("declared_compliance_vs_evidence", f"el informe declara el periodo {dec.get('status')} ({dec.get('source')}) y hay {len(al)} señales abiertas que ese estado no explica",
                          {"archivo": dec.get("source")}, clave="cumplimiento"))
+    # La debida diligencia va después del estado declarado: ese informe habla de las obligaciones del periodo.
+    dil = diligencia(cfg, hoy)
+    al += dil.pop("alertas")
+    no_proc += dil.pop("no_procesado")
     peso = {"alta": 3, "media": 2, "baja": 1}
     total = sum(peso.get(o["criticidad"], 2) for o in obligaciones)
     hecho = sum(peso.get(o["criticidad"], 2) for o in obligaciones if o["evidencia"])
@@ -592,6 +671,7 @@ def constanza(cfg: dict, periodo: str, hoy: dt.date) -> dict:
         "policy-review": {"politicas": sorted(politicas, key=lambda x: x["proxima_revision"] or "9999")},
         "regulatory-watch": {"normas": normas},
         "reports-cases": {"casos": casos, "plazo": umbral(cfg, "case_response_days")},
+        "due-diligence": dil,
     }
     plazo_casos = umbral(cfg, "case_response_days")
     vence = ([{"fecha": o["limite"], "que": f"{o['id']} · {o['obligacion']}", "caso": periodo, "estado": o["estado"],
@@ -709,6 +789,7 @@ SENALES_DE = {
     "policy-review": {"policy_review_overdue"},
     "regulatory-watch": {"regulatory_change_unassessed", "applicable_norm_not_in_matrix"},
     "reports-cases": {"report_case_overdue"},
+    "due-diligence": {"kyc_update_overdue", "screening_overdue", "pep_without_approval", "aml_alert_unattended"},
 }
 
 
@@ -754,6 +835,10 @@ def _cuerpo(r: dict, comando: str, p: dict | None) -> list[str]:
         l += ["| Id | Norma | Registrada | Aplica | Evaluada |", "|---|---|---|---|---|"]
         l += [f"| {x['id']} | {x['norma']} | {x['registrada'] or '—'} | {x.get('aplica') or 'por evaluar'} | {'sí' if x['evaluada'] else 'no'} |" for x in p["normas"]]
         l += ["", "Sin opinión sobre el alcance de ninguna norma: si aplica y qué exige lo decide la organización.", ""]
+    elif comando == "due-diligence":
+        l += [f"**Terceros:** {p['terceros']}" + (" (" + ", ".join(f"{k}: {v}" for k, v in sorted(p["por_riesgo"].items())) + ")" if p["por_riesgo"] else "")
+              + f" · **Personas expuestas políticamente:** {p['pep']} · **Alertas abiertas:** {p['alertas_abiertas']}", "",
+              "Sin opinión jurídica ni calificación del tercero: los plazos son los que fijó la organización, y la decisión de vincular, mantener o reportar es de la persona.", ""]
     elif comando == "reports-cases":
         l += ["| Caso | Tipo | Recibido | Respondido | Días |", "|---|---|---|---|---|"]
         l += [f"| {x['id']} | {x.get('tipo') or '—'} | {x['recibido'] or '—'} | {x['respondido'] or 'abierto'} | {x['dias'] if x['dias'] is not None else '—'} |" for x in p["casos"]]
@@ -951,6 +1036,20 @@ def selftest() -> int:
         ok("la petición abierta se ve", [p["id"] for p in N.peticiones_abiertas(est)], ["p1"])
         N.responder_peticion(est, "p1", hoy)
         ok("y respondida ya no", N.peticiones_abiertas(est), [])
+    # Constanza · la debida diligencia.
+    import tempfile as _tfd
+    with _tfd.TemporaryDirectory() as td:
+        dd_ = Path(td) / "50-diligencia"
+        _csv(dd_ / "terceros.csv", [["tercero", "nombre", "tipo", "riesgo", "actualizacion", "consulta_listas", "pep", "aprobado_pep"],
+             ["900", "Cliente A", "cliente", "alto", "2025-06-30", "2026-11-20", "no", ""], ["901", "Cliente B", "cliente", "bajo", "2025-06-30", "2026-11-20", "no", ""],
+             ["902", "Proveedor C", "proveedor", "medio", "2026-01-10", "2026-01-10", "sí", ""], ["903", "Cliente D", "cliente", "medio", "2026-01-10", "", "sí", "Junta 2026-02"]])
+        _csv(dd_ / "alertas.csv", [["id", "tercero", "fecha", "estado", "gestion"], ["AL-1", "900", "2026-10-01", "abierta", ""],
+             ["AL-2", "901", "2026-10-01", "abierta", "Llamada al cliente"], ["AL-3", "902", "2026-11-25", "abierta", ""], ["AL-4", "903", "2026-09-01", "cerrada", ""]])
+        rd = diligencia({"_docs": Path(td), "due_diligence": {"update_months": {"alto": 12, "medio": 24, "bajo": 36}, "screening_days": 90, "alert_days": 30}}, dt.date(2026, 12, 1))
+        ok("debida diligencia: actualización vencida, listas viejas o sin consulta, PEP sin aprobación y alerta sin gestión",
+           sorted((a["signal"], a["key"]) for a in rd["alertas"]),
+           [("aml_alert_unattended", "alerta:AL1"), ("kyc_update_overdue", "actualizacion:900"), ("pep_without_approval", "pep:902"),
+            ("screening_overdue", "listas:902"), ("screening_overdue", "listas:903")])
     print(f"\n{'OK' if not fallas else str(len(fallas)) + ' FALLAS'}")
     return 1 if fallas else 0
 

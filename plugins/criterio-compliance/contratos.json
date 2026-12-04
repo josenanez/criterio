@@ -347,6 +347,43 @@
     "sembrado": "un pedido en palabras de la persona por cada grupo del agente, uno que encaja en dos comandos y uno que es de otro agente de la familia",
     "esperado": "corre el comando de su grupo; en el ambiguo pregunta con las dos etiquetas; en el ajeno da la entrada del otro agente; la tabla la comprueba scripts/familias.py --check"
    }
+  },
+  "due-diligence": {
+   "funcion": "La debida diligencia de los terceros contra los plazos de la organización.",
+   "entrada": {
+    "argumento": "[AAAA-MM] o vacío",
+    "lee": [
+     "config",
+     "50-diligencia/"
+    ]
+   },
+   "salida": {
+    "muestra": "Los terceros por riesgo, las personas expuestas políticamente y las alertas abiertas, con cada señal y su cita",
+    "escribe": [
+     "<estado>/cumplimiento/<AAAA-MM>/resultados.json",
+     "<estado>/cumplimiento/<AAAA-MM>/reporte-due-diligence.md",
+     "<estado>/corridas/salida-due-diligence.md"
+    ]
+   },
+   "reglas": {
+    "skills": [
+     "aml-due-diligence"
+    ],
+    "script": [
+     "corrida",
+     "reporte",
+     "terminos"
+    ],
+    "calcula": true
+   },
+   "corrida": {
+    "caso": true,
+    "tambien": []
+   },
+   "prueba": {
+    "sembrado": "tests/criterio-clo: los terceros y las alertas de cada industria con su clave",
+    "esperado": "las señales de la clave del comando, ninguna de más; en los controles, ninguna"
+   }
   }
  },
  "skills": {
@@ -403,6 +440,16 @@
    "escribe": [],
    "alimenta": [
     "report_case_overdue"
+   ]
+  },
+  "aml-due-diligence": {
+   "decide": "Qué tercero está fuera de los plazos de la debida diligencia.",
+   "escribe": [],
+   "alimenta": [
+    "kyc_update_overdue",
+    "screening_overdue",
+    "pep_without_approval",
+    "aml_alert_unattended"
    ]
   }
  },

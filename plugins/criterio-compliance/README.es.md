@@ -14,7 +14,7 @@ con evidencia, lo que se declara cumplido sin ella y lo que venció.
 
 [English](README.md) · `criterio-compliance` · Apache 2.0 · Una instancia por entidad
 
-**Estado: los nueve comandos construidos**, los seis skills y el motor de cálculo, probado contra
+**Estado: los diez comandos construidos**, los siete skills y el motor de cálculo, probado contra
 material sintético de cuatro industrias con una clave que el agente no ve y una entidad de
 control por país. **La extracción del agente pasó la [ronda completa](../../tests/evidencias/familias/clo/RONDAS.md)** sobre las seis entidades; nada se ha corrido aún sobre los documentos de una organización. Nada se anuncia como terminado hasta que pasen los
 [criterios de aceptación](ACCEPTANCE.md).
@@ -47,7 +47,7 @@ pasó su fecha de revisión, qué norma nueva lleva días sin evaluar y qué cas
 plazo de respuesta.
 
 <!-- clo:comandos · generado por scripts/familias.py; no se edita a mano -->
-### Los nueve comandos
+### Los diez comandos
 
 > Se escriben con el prefijo del plugin: `/criterio-compliance:` y autocompletar hace el resto. Es la única forma que resuelve en una sesión de Claude Code.
 
@@ -60,6 +60,7 @@ plazo de respuesta.
 | `/criterio-compliance:policy-review` | Cada política con su próxima revisión, y las vencidas |
 | `/criterio-compliance:regulatory-watch` | Las normas nuevas con su evaluación, y las que aplican sin obligación |
 | `/criterio-compliance:reports-cases` | Los casos del canal de denuncias contra su plazo |
+| `/criterio-compliance:due-diligence` | El conocimiento de los terceros al día, o lo que falta para estarlo |
 | `/criterio-compliance:compliance-wake` | Lo que toca hoy en el cumplimiento; si no toca nada, se calla |
 | `/criterio-compliance:share-findings` | Un resumen sin datos para compartir, solo si dices que sí |
 <!-- /clo:comandos -->
@@ -69,12 +70,13 @@ pone a un reloj. Entre los dos, los cinco que preparan el trabajo: qué cambió,
 periodo, las políticas, las normas nuevas y el canal de denuncias.
 
 <!-- clo:skills · generado por scripts/familias.py; no se edita a mano -->
-### Los seis skills
+### Los siete skills
 
 Se cargan solos cuando el tema aparece. Son el conocimiento que los comandos comparten, y se consultan como un manual.
 
 | Skill | Qué encapsula | De quién es |
 |---|---|---|
+| `aml-due-diligence` | La debida diligencia de los terceros contra los plazos que fija la organización con la norma de su país | Propio |
 | `compliance-record` | La ficha del periodo: lo que solo dicen los documentos escritos de cumplimiento —el estado que declara el informe, las normas nuevas de un boletín o un correo—, cada dato con su cita | Propio |
 | `legal-intake` | Qué documentos procesa la familia, dónde va cada uno, qué tablas procesa el motor directamente y qué extrae el agente a la ficha | Copia de Fidel |
 | `obligations-matrix` | El modelo de la matriz de obligaciones —id, fuente, responsable, periodicidad, fecha límite, evidencia esperada y criticidad— y cuándo una obligación está cumplida, vencida o sin evidencia | Propio |

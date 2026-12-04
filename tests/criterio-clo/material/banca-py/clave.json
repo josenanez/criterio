@@ -47,6 +47,15 @@
       "period": "2026-09",
       "compliance": {
         "contract_records": "estado-legal/88457812-7-banco-del-tebicuary-sintetico/contratos"
+      },
+      "due_diligence": {
+        "update_months": {
+          "alto": 12,
+          "medio": 24,
+          "bajo": 36
+        },
+        "screening_days": 90,
+        "alert_days": 30
       }
     }
   },
@@ -534,6 +543,10 @@
     {
       "signal": "regulatory_change_unassessed",
       "key": "norma:N-2026-05"
+    },
+    {
+      "signal": "screening_overdue",
+      "key": "listas:884400409"
     },
     {
       "signal": "signed_without_authority",

@@ -919,6 +919,10 @@
             {
               "id": "reports-cases",
               "etiqueta": "Canal de denuncias"
+            },
+            {
+              "id": "due-diligence",
+              "etiqueta": "La debida diligencia"
             }
           ]
         },
@@ -2495,6 +2499,7 @@
     "action_plan_overdue": "Un plan de acción pasó su fecha sin la evidencia de su implementación ni la explicación documentada del atraso (norma 15.2)",
     "agreement_without_date": "Un acuerdo del acta no tiene fecha",
     "agreement_without_owner": "Un acuerdo del acta no tiene responsable",
+    "aml_alert_unattended": "Una alerta de operación inusual lleva más días abierta que el plazo, sin gestión",
     "appetite_statement_outdated": "La declaración de apetito no tiene la revisión de la junta en el plazo que fija el marco",
     "applicable_norm_not_in_matrix": "Una norma que aplica no tiene ninguna obligación en la matriz",
     "assessment_inconsistent": "Los candidatos de una vacante no presentaron la misma prueba con el mismo umbral",
@@ -2600,6 +2605,7 @@
     "kev_past_due": "Una vulnerabilidad del catálogo KEV sigue abierta después de su fecha de corrección",
     "kri_alert_without_action": "Un indicador clave está en su umbral de alerta o de límite y no tiene acción registrada",
     "kri_not_reported": "Un indicador clave no tiene valor en el periodo",
+    "kyc_update_overdue": "Un tercero no se actualizó en el plazo que la política da a su riesgo",
     "ledger_vs_trial_balance": "El saldo de una cuenta en el mayor no es el del balance de comprobación",
     "license_shortfall": "Las licencias en uso de un software superan las compradas",
     "license_unused": "Las licencias pagadas sin uso de un software superan el umbral de la política",
@@ -2629,6 +2635,7 @@
     "payment_unidentified": "Un pago recibido no está aplicado a ninguna factura u obligación",
     "payment_without_approval": "Un pago programado no tiene las aprobaciones que pide la política para su monto",
     "payments_over_value": "Lo pagado supera el valor del contrato más sus otrosíes",
+    "pep_without_approval": "Una persona expuesta políticamente no tiene la aprobación que pide la política",
     "personal_data_unregistered": "Un conjunto con datos personales no está en el registro de bases de datos personales de la organización",
     "piece_published_unapproved": "Una pieza se publicó sin la aprobación que pide la política, o antes de ella",
     "plan_area_not_considered": "El plan no considera el gobierno de TI, el riesgo de fraude o los programas de cumplimiento y ética, ni dice por qué (norma 9.4)",
@@ -2675,6 +2682,7 @@
     "risk_assessment_outdated": "La evaluación de riesgos que sostiene el plan tiene más de un año (norma 9.4)",
     "risk_without_limit": "Un riesgo calificado alto o crítico en la matriz no tiene límite ni indicador clave",
     "sale_unsettled": "Una venta con tarjeta o por pasarela no tiene liquidación después del plazo",
+    "screening_overdue": "Un tercero no tiene consulta en listas restrictivas, o la última pasó el plazo",
     "service_below_level": "La disponibilidad de un servicio en el periodo quedó por debajo del nivel acordado en el catálogo",
     "settlement_short": "El neto liquidado no es el bruto menos comisión, retención y contracargo",
     "signatory_without_authority": "Quien aprueba un pago no tiene la facultad según la matriz de firmas, o no está en ella",

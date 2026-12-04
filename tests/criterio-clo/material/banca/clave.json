@@ -47,6 +47,15 @@
       "period": "2026-09",
       "compliance": {
         "contract_records": "estado-legal/900123456-banco-andino/contratos"
+      },
+      "due_diligence": {
+        "update_months": {
+          "alto": 12,
+          "medio": 24,
+          "bajo": 36
+        },
+        "screening_days": 90,
+        "alert_days": 30
       }
     }
   },
@@ -520,12 +529,20 @@
       "key": "garantia:CTR-103:calidad"
     },
     {
+      "signal": "kyc_update_overdue",
+      "key": "actualizacion:800001040"
+    },
+    {
       "signal": "notice_deadline_near",
       "key": "preaviso:CTR-104"
     },
     {
       "signal": "obligation_without_owner",
       "key": "duenio:OB-12"
+    },
+    {
+      "signal": "pep_without_approval",
+      "key": "pep:800001043"
     },
     {
       "signal": "register_differs_from_contract",

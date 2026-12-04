@@ -2,7 +2,7 @@
 
 # criterio-clo · the family design
 
-**Status: built and tested on synthetic material.** The eighteen commands, the ten skills and the calculation engine are
+**Status: built and tested on synthetic material.** The nineteen commands, the eleven skills and the calculation engine are
 built; the engine passes its deterministic test against the material of four industries and two
 control entities (`tests/criterio-clo/`), and the agents passed the full round on the six entities ([the rounds](../../tests/evidencias/familias/clo/RONDAS.md)). Scope in
 [ADR 0009](../../docs/decisions/0009-scope-clo.md).
@@ -122,6 +122,10 @@ citation.
 | `applicable_norm_not_in_matrix` | An applicable rule has no obligation in the matrix |
 | `report_case_overdue` | A whistleblowing case is past the configured response time |
 | `contract_obligation_not_in_matrix` | A contract's compliance obligation is not in the matrix |
+| `kyc_update_overdue` | A third party was not updated within the deadline the policy sets for its risk |
+| `screening_overdue` | A third party has no sanctions screening, or the last one is past the deadline |
+| `pep_without_approval` | A politically exposed person lacks the approval the policy requires |
+| `aml_alert_unattended` | An unusual-transaction alert has been open longer than the deadline with no action |
 <!-- /clo:senales -->
 
 The notice days, the maximum age of the certificate, the channel's deadline and the days to assess a
@@ -170,8 +174,9 @@ not declare the compliance status.
 | 3 | `policy-review` | `20-politicas/indice-politicas` | Each policy against its review date and its owner | Policies with an overdue review or no owner, and those coming up for review |
 | 4 | `regulatory-watch` | `30-normativa/registro-normativo` and the new regulations in the record | Each registered regulation against its impact assessment within the configured days; those that apply without an obligation in the matrix | Regulations not yet assessed and those that apply without an obligation in the matrix; no opinion on the scope of any regulation |
 | 5 | `reports-cases` | `40-canal/casos` | Each case against the configured response deadline | Open cases by age and those past their deadline; no data about who reported |
-| 6 | `compliance-wake` | The configuration and the record | Decides what is due: obligations falling due within the window, new documents and a weekly review | What ran and what it found; if nothing is due, it stays silent |
-| 7 | `share-findings` | The local trail of this agent's runs, in `.criterio/corridas/` | The code builds a summary with no data —the plugin and its version, each command with how many times it ran and its median duration, each signal by its code with how many times it came up— and always asks whether you want to share it; nothing is sent (decision 0025) | The summary as is and, with a yes, the link to the repository's finding template, which the person opens |
+| 6 | `due-diligence` | `50-diligencia/`: third parties with their risk, last update, sanctions screening and whether they are politically exposed; alerts; the deadlines in the configuration's `due_diligence` | Every third party against its risk's update deadline and the screening deadline; every politically exposed person against its approval; every open alert against its handling deadline | Third parties by risk, politically exposed persons and open alerts, with each signal and its citation; no one is rated |
+| 7 | `compliance-wake` | The configuration and the record | Decides what is due: obligations falling due within the window, new documents and a weekly review | What ran and what it found; if nothing is due, it stays silent |
+| 8 | `share-findings` | The local trail of this agent's runs, in `.criterio/corridas/` | The code builds a summary with no data —the plugin and its version, each command with how many times it ran and its median duration, each signal by its code with how many times it came up— and always asks whether you want to share it; nothing is sent (decision 0025) | The summary as is and, with a yes, the link to the repository's finding template, which the person opens |
 <!-- /clo:comandos-constanza -->
 
 ## The common report format

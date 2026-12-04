@@ -46,6 +46,7 @@ legal/
     ├── 20-politicas/
     ├── 30-normativa/
     ├── 40-canal/
+    ├── 50-diligencia/
     ├── contratos/<código>/
     │   ├── 10-contrato/
     │   ├── 20-garantias/
@@ -66,6 +67,7 @@ estado-legal/
 | `20-politicas/` | El índice de políticas con su versión y su próxima revisión, y cada política | Constanza |
 | `30-normativa/` | El registro normativo, los boletines y las evaluaciones de impacto de cada norma nueva | Constanza |
 | `40-canal/` | El registro de casos del canal de denuncias, con su fecha de recepción y de respuesta | Constanza |
+| `50-diligencia/` | La debida diligencia: los terceros con su riesgo, su última actualización y su consulta en listas restrictivas, y las alertas de operaciones inusuales | Constanza |
 
 **`contratos/<código>/`** · Un contrato, con su código al inicio del nombre de la carpeta
 

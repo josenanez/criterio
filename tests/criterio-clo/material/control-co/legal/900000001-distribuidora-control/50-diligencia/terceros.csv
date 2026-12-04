@@ -1,0 +1,5 @@
+tercero,nombre,tipo,riesgo,actualizacion,consulta_listas,pep,aprobado_pep
+800005040,Cliente Corporativo Uno,cliente,alto,2026-03-15,2026-09-20,no,
+800005041,Proveedor de Servicios Dos,proveedor,medio,2025-11-02,2026-08-30,no,
+800005042,Cliente Persona Tres,cliente,bajo,2024-05-10,2026-09-01,sí,"Comité de cumplimiento, 2024-05-12"
+800005043,Proveedor Cuatro,proveedor,medio,2026-01-20,2026-09-28,no,

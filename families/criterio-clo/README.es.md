@@ -146,6 +146,7 @@ legal/
     ├── 20-politicas/
     ├── 30-normativa/
     ├── 40-canal/
+    ├── 50-diligencia/
     ├── contratos/<código>/
     │   ├── 10-contrato/
     │   ├── 20-garantias/
@@ -166,6 +167,7 @@ estado-legal/
 | `20-politicas/` | El índice de políticas con su versión y su próxima revisión, y cada política | Constanza |
 | `30-normativa/` | El registro normativo, los boletines y las evaluaciones de impacto de cada norma nueva | Constanza |
 | `40-canal/` | El registro de casos del canal de denuncias, con su fecha de recepción y de respuesta | Constanza |
+| `50-diligencia/` | La debida diligencia: los terceros con su riesgo, su última actualización y su consulta en listas restrictivas, y las alertas de operaciones inusuales | Constanza |
 
 **`contratos/<código>/`** · Un contrato, con su código al inicio del nombre de la carpeta
 
@@ -231,7 +233,7 @@ página de agente se lee sola** — alguien puede instalar uno sin el otro.
 | | De qué responde | Lo que nunca hace | Su página | Sus pruebas |
 |---|---|---|---|---|
 | **Fidel** · contratos | Lo firmado y en qué términos: el registro de contratos contra sus documentos, los vencimientos y los preavisos de renovación, las obligaciones con su evidencia, quién firmó con qué facultad y lo pagado contra lo pactado y sus garantías | No interpreta cláusulas, no califica la validez de un contrato y no decide renovar ni terminar | [criterio-legal](../../plugins/criterio-legal/README.es.md) · 9 comandos, 5 skills | [resultados](../../tests/criterio-legal/RESULTADOS.md) |
-| **Constanza** · cumplimiento | La matriz de obligaciones de la organización contra su evidencia, la revisión de las políticas, las normas nuevas con su evaluación, el canal de denuncias con sus plazos y las obligaciones de cumplimiento que traen los contratos | No define obligaciones, no dice qué exige una norma y no procesa quién denunció | [criterio-compliance](../../plugins/criterio-compliance/README.es.md) · 9 comandos, 6 skills | [resultados](../../tests/criterio-compliance/RESULTADOS.md) |
+| **Constanza** · cumplimiento | La matriz de obligaciones de la organización contra su evidencia, la revisión de las políticas, las normas nuevas con su evaluación, el canal de denuncias con sus plazos y las obligaciones de cumplimiento que traen los contratos | No define obligaciones, no dice qué exige una norma y no procesa quién denunció | [criterio-compliance](../../plugins/criterio-compliance/README.es.md) · 10 comandos, 7 skills | [resultados](../../tests/criterio-compliance/RESULTADOS.md) |
 | **Rostrum** · el portal | Publicar lo que escriben los agentes donde el equipo lo vea, y recibir la pregunta de quien no abre una carpeta | **No escribe en el estado ni recalcula nada**, y no decide nada | [criterio-server](../../plugins/criterio-server/README.es.md) · 3 comandos, uno para todas las familias | [resultados](../../tests/criterio-server/RESULTADOS.md) |
 <!-- /clo:familia-agentes -->
 
@@ -409,16 +411,18 @@ La familia crece por incrementos. Cada uno es una versión con su prueba complet
 | 1.7.0 | Liberada | **La entidad pública de Paraguay**<br>· La garantía de cumplimiento de su ley de contrataciones públicas, entre el 5 % y el 10 % del contrato, desde su fuente verificada (F-15, Ley 7021/2022, art. 71)<br>· Una entidad pública de prueba, con la garantía bajo el mínimo y sobre el tope sembradas: el motor levanta cada señal, ninguna de más<br>· El reloj por el camino corto: si no toca nada, el motor deja la corrida registrada en una sola llamada (decisión 0032)<br>· Los reportes que presentan lo que el motor ya calculó corren con un modelo más pequeño<br>· Rostrum dice cuántos tokens usa cada agente, comando por comando: los de esta organización, solo con un sí, y los de las pruebas | La ronda 14 con Fidel y Constanza sobre la entidad pública de Paraguay: 3 de 3 señales y 156 de 156 datos, con su defecto corregido y verificado; y la ronda 15 con los dos agentes y todos sus comandos sobre retail de Paraguay: 10 de 10 señales y 132 de 132 datos, y sin pendientes el reloj de cada uno baja de unos 300 mil a 97 mil tokens |
 | 1.9.0 | Liberada | **La entidad pública de Guatemala**<br>· La garantía de cumplimiento de su ley de contrataciones del Estado, el 10 % del contrato y sin tope, desde su fuente verificada (F-16, AG 122-2016, art. 55)<br>· Una entidad pública de prueba, con la garantía bajo el mínimo sembrada: el motor levanta cada señal, ninguna de más<br>· El plazo de entrega de la garantía y el de publicación del contrato en GUATECOMPRAS, cuando estén entre las fuentes verificadas la regla de cómputo de los días y la ley con sus reformas del Decreto 9-2015 | La ronda 16 con Fidel y Constanza sobre la entidad pública de Guatemala: 2 de 2 señales, ninguna de más, y 156 de 156 datos |
 | 2.0.0 | Liberada | **Más industrias: petróleo y gas, salud y construcción**<br>· Material de prueba de petróleo y gas en Argentina, salud en Costa Rica y construcción en Honduras, con sus documentos, sus cifras y sus situaciones | Constanza y Fidel en las 3 entidades: 10 de 10 señales en cada una, ninguna de más |
+| 2.1.0 | En curso | **La debida diligencia**<br>· Constanza revisa la debida diligencia de clientes, proveedores y empleados: la actualización de cada tercero según su riesgo, la consulta en listas restrictivas, la aprobación de las personas expuestas políticamente y las alertas sin gestión, contra los plazos que fija la organización con la norma de su país<br>· El comando due-diligence, con su skill aml-due-diligence | El motor contra la clave de las 51 entidades: 316 señales levantadas, ninguna de más y ninguna sin levantar; falta la ronda con el agente |
 
 <!-- /hoja de ruta -->
 
-## Los diez skills de la familia
+## Los once skills de la familia
 
 <!-- clo:skills-familia · generado por scripts/familias.py; no se edita a mano -->
-Diez skills distintos entre los dos agentes. **Los que comparten son copias literales, no un módulo importado**: un plugin instalado tiene que correr solo. `scripts/sincronizar.py` las copia y `scripts/sincronizar.py --check` falla si se separan.
+Once skills distintos entre los dos agentes. **Los que comparten son copias literales, no un módulo importado**: un plugin instalado tiene que correr solo. `scripts/sincronizar.py` las copia y `scripts/sincronizar.py --check` falla si se separan.
 
 | Skill | Fidel | Constanza |
 |---|:--:|:--:|
+| `aml-due-diligence` | · | ● |
 | `compliance-record` | · | ● |
 | `contract-calendar` | ● | · |
 | `contract-record` | ● | · |
@@ -441,7 +445,7 @@ sobre la documentación de una organización real.**
 | Agente | Se instala | Su prueba |
 |---|---|---|
 | **Fidel** · Contratos | `criterio-legal` · 9 comandos, 5 skills | El motor, probado; con el agente, todas las entidades del material, hasta la ronda 17 · [resultados](../../tests/criterio-legal/RESULTADOS.md) |
-| **Constanza** · Cumplimiento | `criterio-compliance` · 9 comandos, 6 skills | El motor, probado; con el agente, todas las entidades del material, hasta la ronda 17 · [resultados](../../tests/criterio-compliance/RESULTADOS.md) |
+| **Constanza** · Cumplimiento | `criterio-compliance` · 10 comandos, 7 skills | El motor, probado; con el agente, todas las entidades del material, hasta la ronda 17 · [resultados](../../tests/criterio-compliance/RESULTADOS.md) |
 | **Rostrum** · el portal | `criterio-server` · 3 comandos, para todas las familias | — |
 
 Las pruebas usan material sintético construido sobre información real de empresas, anonimizada antes de procesarse: ningún nombre, identificación, cifra ni dato personal que permita reconocer a una empresa o a una persona se conserva ni se publica. Lo que se publica de cada prueba son sus resultados, sin datos.

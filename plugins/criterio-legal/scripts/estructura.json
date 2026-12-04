@@ -41,6 +41,13 @@
             "^casos",
             "^canal"
           ]
+        },
+        {
+          "carpeta": "50-diligencia",
+          "patrones": [
+            "^terceros",
+            "^alertas"
+          ]
         }
       ]
     },

@@ -35,6 +35,15 @@
       "period": "2026-09",
       "compliance": {
         "contract_records": "estado-legal/76097001-8-comercial-control-andes/contratos"
+      },
+      "due_diligence": {
+        "update_months": {
+          "alto": 12,
+          "medio": 24,
+          "bajo": 36
+        },
+        "screening_days": 90,
+        "alert_days": 30
       }
     }
   },

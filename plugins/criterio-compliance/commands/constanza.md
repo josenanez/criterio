@@ -50,6 +50,7 @@ periodo, un proyecto, una ruta—, lo pide el propio comando.
 | Cumplimiento · Políticas por revisar | `/criterio-compliance:policy-review` | Cada política con su próxima revisión y su responsable, y las que tienen la revisión vencida |
 | Cumplimiento · Normas nuevas | `/criterio-compliance:regulatory-watch` | Las normas nuevas con su evaluación de impacto, y las que aplican sin obligación en la matriz |
 | Cumplimiento · Canal de denuncias | `/criterio-compliance:reports-cases` | Los casos del canal de denuncias contra el plazo de respuesta configurado, sin datos de quién denunció |
+| Cumplimiento · La debida diligencia | `/criterio-compliance:due-diligence` | La debida diligencia de los terceros: la actualización según su riesgo, la consulta en listas restrictivas, la aprobación de las personas expuestas políticamente y las alertas sin gestión |
 | Compartir · Compartir hallazgos | `/criterio-compliance:share-findings` | Arma un resumen sin datos de lo que corrió este agente en esta carpeta y pregunta si quieres compartirlo; nada se envía |
 
 ## Los otros agentes de la familia

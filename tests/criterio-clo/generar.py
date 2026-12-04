@@ -1053,6 +1053,49 @@ Recebido em 2026-08-25.
 
 # ================================================================ una entidad
 
+# La debida diligencia (aml-due-diligence): los terceros y las alertas de la banca, las cooperativas y
+# los controles de cada país. Los plazos van en la configuración, como los fija la organización.
+DILIGENCIA = {
+    "banca": ["actualizacion_vencida", "pep_sin_aprobacion"], "cooperativas": ["listas_vencidas", "alerta_sin_gestion"],
+    "banca-pe": ["sin_consulta"], "banca-mx": ["alerta_sin_gestion", "actualizacion_vencida"], "banca-ar": ["pep_sin_aprobacion"],
+    "banca-pa": ["listas_vencidas"], "banca-gt": ["actualizacion_vencida"], "banca-cr": ["alerta_sin_gestion"],
+    "banca-hn": ["sin_consulta", "pep_sin_aprobacion"], "banca-py": ["listas_vencidas"],
+}
+PLAZOS_DILIGENCIA = {"update_months": {"alto": 12, "medio": 24, "bajo": 36}, "screening_days": 90, "alert_days": 30}
+
+
+def diligencia_material(e: dict, docs: Path, esperado: list) -> bool:
+    if e["carpeta"] not in DILIGENCIA and not e["carpeta"].startswith("control-") or e["pais"] == "BR":
+        return False
+    s = DILIGENCIA.get(e["carpeta"], [])
+    ids = [id_contraparte(e, 40 + i) for i in range(4)]
+    terceros = [["tercero", "nombre", "tipo", "riesgo", "actualizacion", "consulta_listas", "pep", "aprobado_pep"],
+                [ids[0], "Cliente Corporativo Uno", "cliente", "alto", "2026-03-15", "2026-09-20", "no", ""],
+                [ids[1], "Proveedor de Servicios Dos", "proveedor", "medio", "2025-11-02", "2026-08-30", "no", ""],
+                [ids[2], "Cliente Persona Tres", "cliente", "bajo", "2024-05-10", "2026-09-01", "sí", "Comité de cumplimiento, 2024-05-12"],
+                [ids[3], "Proveedor Cuatro", "proveedor", "medio", "2026-01-20", "2026-09-28", "no", ""]]
+    alertas = [["id", "tercero", "fecha", "estado", "gestion"], ["AL-01", ids[0], "2026-09-25", "abierta", ""],
+               ["AL-02", ids[1], "2026-07-10", "abierta", "Solicitud de soportes al cliente"], ["AL-03", ids[3], "2026-06-01", "cerrada", "Descartada por el oficial"]]
+    if "actualizacion_vencida" in s:
+        terceros[1][4] = "2024-06-30"
+        esperado.append(("kyc_update_overdue", f"actualizacion:{L.N.ident(ids[0])}"))
+    if "pep_sin_aprobacion" in s:
+        terceros[4][6] = "sí"
+        esperado.append(("pep_without_approval", f"pep:{L.N.ident(ids[3])}"))
+    if "listas_vencidas" in s:
+        terceros[1][5] = "2026-04-30"
+        esperado.append(("screening_overdue", f"listas:{L.N.ident(ids[0])}"))
+    if "sin_consulta" in s:
+        terceros[3][5] = ""
+        esperado.append(("screening_overdue", f"listas:{L.N.ident(ids[2])}"))
+    if "alerta_sin_gestion" in s:
+        alertas.append(["AL-04", ids[0], "2026-08-01", "abierta", ""])
+        esperado.append(("aml_alert_unattended", "alerta:AL04"))
+    csv_(docs / "50-diligencia" / "terceros.csv", terceros)
+    csv_(docs / "50-diligencia" / "alertas.csv", alertas)
+    return True
+
+
 def generar(e: dict) -> dict:
     LANG[0] = "pt" if e["pais"] == "BR" else "es"
     sesion = SALIDA / e["carpeta"]
@@ -1180,11 +1223,13 @@ El umbral desde el cual se exige la garantía de cumplimiento es hoy de {umbral_
 
 {e['nombre']} é uma empresa pública: contrata sob a lei de licitações e contratos e divulga seus contratos no {SISTEMA[e['pais']]}.
 """))
+    con_diligencia = diligencia_material(e, docs, esperado)
     clave = {"entidad": e["nombre"], "industria": e["industria"], "pais": e["pais"], "hoy": iso(HOY), "periodo": PERIODO,
              "siembra": {"fidel": e["fidel"], "constanza": e["constanza"]},
              "config": {"fidel": dict({"entity": entidad, "paths": rutas}, **({"public_procurement": publica} if publica else {})),
                         "constanza": {"entity": entidad, "paths": rutas, "period": PERIODO,
-                                      "compliance": {"contract_records": f"estado-legal/{ent_dir}/contratos"}}},
+                                      "compliance": {"contract_records": f"estado-legal/{ent_dir}/contratos"},
+                                      **({"due_diligence": PLAZOS_DILIGENCIA} if con_diligencia else {})}},
              "extraccion": {"contratos": {x["ficha"]["code"]: {k: v for k, v in x["ficha"].items() if not k.startswith("_")} for x in cs},
                             "cumplimiento": ext},
              "esperado": sorted(({"signal": a, "key": b} for a, b in set(esperado)), key=lambda z: (z["signal"], z["key"]))}

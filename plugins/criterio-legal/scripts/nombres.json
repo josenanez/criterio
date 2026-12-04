@@ -29,7 +29,11 @@
     "regulatory_change_unassessed": "Una norma registrada lleva más días de los configurados sin evaluación de impacto",
     "applicable_norm_not_in_matrix": "Una norma que aplica no tiene ninguna obligación en la matriz",
     "report_case_overdue": "Un caso del canal de denuncias pasó el plazo de respuesta configurado",
-    "contract_obligation_not_in_matrix": "Una obligación de cumplimiento de un contrato no está en la matriz"
+    "contract_obligation_not_in_matrix": "Una obligación de cumplimiento de un contrato no está en la matriz",
+    "kyc_update_overdue": "Un tercero no se actualizó en el plazo que la política da a su riesgo",
+    "screening_overdue": "Un tercero no tiene consulta en listas restrictivas, o la última pasó el plazo",
+    "pep_without_approval": "Una persona expuesta políticamente no tiene la aprobación que pide la política",
+    "aml_alert_unattended": "Una alerta de operación inusual lleva más días abierta que el plazo, sin gestión"
   },
   "comandos": {
     "legal-setup": "Instalación",
@@ -46,6 +50,7 @@
     "policy-review": "Políticas por revisar",
     "regulatory-watch": "Normas nuevas",
     "reports-cases": "Canal de denuncias",
+    "due-diligence": "La debida diligencia",
     "compliance-wake": "Qué toca hoy"
   }
 }

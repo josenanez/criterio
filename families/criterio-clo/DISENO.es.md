@@ -2,7 +2,7 @@
 
 # criterio-clo · el diseño de la familia
 
-**Estado: construida y probada sobre material sintético.** Los dieciocho comandos, los diez skills y el motor de cálculo están
+**Estado: construida y probada sobre material sintético.** Los diecinueve comandos, los once skills y el motor de cálculo están
 construidos; el motor pasa su prueba determinista contra el material de cuatro industrias y dos
 entidades de control (`tests/criterio-clo/`), y los agentes pasaron la ronda completa sobre las seis entidades ([las rondas](../../tests/evidencias/familias/clo/RONDAS.md)).
 Alcance en [ADR 0009](../../docs/decisions/0009-scope-clo.md).
@@ -119,6 +119,10 @@ declara el informe de cumplimiento y las normas nuevas de un boletín. Cada dato
 | `applicable_norm_not_in_matrix` | Una norma que aplica no tiene ninguna obligación en la matriz |
 | `report_case_overdue` | Un caso del canal de denuncias pasó el plazo de respuesta configurado |
 | `contract_obligation_not_in_matrix` | Una obligación de cumplimiento de un contrato no está en la matriz |
+| `kyc_update_overdue` | Un tercero no se actualizó en el plazo que la política da a su riesgo |
+| `screening_overdue` | Un tercero no tiene consulta en listas restrictivas, o la última pasó el plazo |
+| `pep_without_approval` | Una persona expuesta políticamente no tiene la aprobación que pide la política |
+| `aml_alert_unattended` | Una alerta de operación inusual lleva más días abierta que el plazo, sin gestión |
 <!-- /clo:senales -->
 
 Los días de aviso, la antigüedad máxima del certificado, el plazo del canal y los días para
@@ -166,8 +170,9 @@ denuncias ni procesa datos de quién denunció; no declara el estado del cumplim
 | 3 | `policy-review` | `20-politicas/indice-politicas` | Cada política contra su fecha de revisión y su responsable | Las políticas con la revisión vencida o sin responsable, y las próximas a revisar |
 | 4 | `regulatory-watch` | `30-normativa/registro-normativo` y las normas nuevas de la ficha | Cada norma registrada contra su evaluación de impacto en los días configurados; las que aplican sin una obligación en la matriz | Las normas sin evaluar y las que aplican sin obligación en la matriz; sin opinión sobre el alcance de ninguna norma |
 | 5 | `reports-cases` | `40-canal/casos` | Cada caso contra el plazo de respuesta configurado | Los casos abiertos por antigüedad y los que pasaron su plazo; sin datos de quién denunció |
-| 6 | `compliance-wake` | La configuración y la ficha | Decide qué toca: las obligaciones que vencen en la ventana, los documentos nuevos y una revisión semanal | Lo que corrió y lo que encontró; si no toca nada, se calla |
-| 7 | `share-findings` | El rastro local de las corridas de este agente, en `.criterio/corridas/` | El código arma un resumen sin datos —el plugin y su versión, cada comando con cuántas veces corrió y su duración mediana, cada señal por su código con cuántas veces salió— y pregunta siempre si se quiere compartir; nada se envía (decisión 0025) | El resumen tal cual y, con un sí, el enlace a la plantilla de hallazgo del repositorio, que abre la persona |
+| 6 | `due-diligence` | `50-diligencia/`: los terceros con su riesgo, su actualización, su consulta en listas y si son personas expuestas políticamente; las alertas; los plazos en `due_diligence` de la configuración | Cada tercero contra el plazo de actualización de su riesgo y el de consulta en listas; cada persona expuesta políticamente contra su aprobación; cada alerta abierta contra su plazo de gestión | Los terceros por riesgo, las personas expuestas políticamente y las alertas abiertas, con cada señal y su cita; sin calificar a nadie |
+| 7 | `compliance-wake` | La configuración y la ficha | Decide qué toca: las obligaciones que vencen en la ventana, los documentos nuevos y una revisión semanal | Lo que corrió y lo que encontró; si no toca nada, se calla |
+| 8 | `share-findings` | El rastro local de las corridas de este agente, en `.criterio/corridas/` | El código arma un resumen sin datos —el plugin y su versión, cada comando con cuántas veces corrió y su duración mediana, cada señal por su código con cuántas veces salió— y pregunta siempre si se quiere compartir; nada se envía (decisión 0025) | El resumen tal cual y, con un sí, el enlace a la plantilla de hallazgo del repositorio, que abre la persona |
 <!-- /clo:comandos-constanza -->
 
 ## El formato común de los reportes
