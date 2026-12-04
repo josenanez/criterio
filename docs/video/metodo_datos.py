@@ -33,6 +33,55 @@ def leer(p: Path):
     return json.loads(p.read_text(encoding="utf-8"))
 
 
+def recorte(ruta: str, desde: str, n: int) -> list[str]:
+    """Las n líneas de un archivo del repositorio desde la que contiene `desde`, sin la sangría común."""
+    lineas = (RAIZ / ruta).read_text(encoding="utf-8").splitlines()
+    i = next(k for k, x in enumerate(lineas) if desde in x)
+    trozo = lineas[i:i + n]
+    sangria = min(len(x) - len(x.lstrip()) for x in trozo if x.strip())
+    return [x[sangria:] for x in trozo]
+
+
+def proceso() -> dict:
+    """Lo que se ve en pantalla de cada paso: recortes de los archivos reales del ejemplo."""
+    fam = leer(RAIZ / "families" / f"criterio-{EJEMPLO}" / "familia.json")
+    a = fam["agentes"][0]
+    fuente = leer(RAIZ / "families" / f"criterio-{EJEMPLO}" / "fuentes.json")["secciones"][0]["fuentes"][0]
+    decision = next((RAIZ / "docs" / "decisions").glob("0037-*.md"))
+    skill = next((RAIZ / "plugins" / a["plugin"] / "skills").glob("*-intake/SKILL.md"))
+    sk = skill.read_text(encoding="utf-8").splitlines()
+    contratos = leer(RAIZ / "plugins" / a["plugin"] / "contratos.json")["comandos"]
+    barrido = next(k for k in contratos if k.endswith("-scan"))
+    material = sorted(p.parent for p in (RAIZ / "tests" / f"criterio-{EJEMPLO}" / "material").glob("*/clave.json"))
+    clave = leer(material[0] / "clave.json")
+    verif = (RAIZ / "scripts" / "verificar.py").read_text(encoding="utf-8")
+    puertas = verif[verif.index("PUERTAS = ["):].split("\n]")[0].count('\n    ("')
+    ultima = leer(RAIZ / "registro" / "versiones.json")["versiones"][-1]
+    motor = next(p for p in (RAIZ / "plugins" / a["plugin"] / "scripts").glob("*.py")
+                 if '"change_without_approval"' in p.read_text(encoding="utf-8") and "alerta(" in p.read_text(encoding="utf-8"))
+    return {
+        "decision": {"ruta": str(decision.relative_to(RAIZ)), "titulo": decision.read_text(encoding="utf-8").splitlines()[0].lstrip("# "),
+                     "secciones": [x for x in decision.read_text(encoding="utf-8").splitlines() if x.startswith("## ")][:4]},
+        "familia": {"ruta": f"families/criterio-{EJEMPLO}/familia.json", "agente": a["id"], "nombre": a["nombre"], "rol": a["rol"],
+                    "nunca": a["nunca"], "senal": {"id": a["senales"][0]["id"], "es": a["senales"][0]["es"], "en": a["senales"][0]["en"]}},
+        "fuente": {"ruta": f"families/criterio-{EJEMPLO}/fuentes.json", "id": fuente["id"], "fuente": fuente["fuente"],
+                   "consultada": fuente["consultada"], "estado": fuente["estado"]},
+        "skill": {"ruta": str(skill.relative_to(RAIZ)), "lineas": [x for x in sk[:3] if x != "---"][:2]},
+        "motor": {"ruta": str(motor.relative_to(RAIZ)),
+                  "lineas": recorte(str(motor.relative_to(RAIZ)), "if not emerg and not estd and (not apr or apr > impl):", 4)},
+        "contrato": {"ruta": f"plugins/{a['plugin']}/contratos.json", "comando": barrido,
+                     "argumento": contratos[barrido]["entrada"]["argumento"], "escribe": contratos[barrido]["salida"]["escribe"]},
+        "rastro": {"ruta": f"plugins/{a['plugin']}/scripts/rastro.py",
+                   "lineas": recorte(f"plugins/{a['plugin']}/scripts/rastro.py", "<fecha>-<comando>-<n>.md", 3)},
+        "material": {"ruta": f"tests/criterio-{EJEMPLO}/material", "entidades": [p.name for p in material],
+                     "clave": clave["entidad"], "esperado": clave["esperado"][:3]},
+        "ronda": {"ruta": "tests/ronda_familia.py", "lineas": recorte("tests/ronda_familia.py", "ronda_familia.py armar", 4)},
+        "puertas": {"ruta": "scripts/verificar.py", "total": puertas},
+        "liberar": {"ruta": "registro/versiones.json", "version": ultima["version"], "fecha": ultima["fecha"],
+                    "huella": (ultima.get("sha256") or "")[:16]},
+    }
+
+
 def datos() -> dict:
     versiones = leer(RAIZ / "registro" / "versiones.json")["versiones"]
     # El piso del ejemplo cada vez que sumó rondas, y los días de su primera versión a la última.
@@ -69,6 +118,7 @@ def datos() -> dict:
     sin = [v["indicador"]["sin_pendientes"]["tokens"] for v in cons.values()
            if (v.get("indicador") or {}).get("sin_pendientes")]
     return {
+        "proceso": proceso(),
         "nota": "Generado por docs/video/metodo_datos.py desde el repositorio; no se edita a mano.",
         "ejemplo": {"sigla": EJEMPLO, "pisos": pisos, "dias": dias,
                     "skills": {a: v["skills"] for a, v in agentes.items() if v["rol"] == EJEMPLO}},

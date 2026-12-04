@@ -1,4 +1,131 @@
 {
+ "proceso": {
+  "decision": {
+   "ruta": "docs/decisions/0037-la-familia-cto.md",
+   "titulo": "0037 · La familia CTO: la tecnología, con dos agentes sobre los cambios y el servicio, y sobre los activos y los proveedores",
+   "secciones": [
+    "## Contexto",
+    "## Decisión",
+    "## Lo que queda abierto"
+   ]
+  },
+  "familia": {
+   "ruta": "families/criterio-cto/familia.json",
+   "agente": "fausto",
+   "nombre": "Fausto",
+   "rol": {
+    "es": "Los cambios y el servicio",
+    "en": "Changes and service"
+   },
+   "nunca": {
+    "es": "No aprueba un cambio, no decide una arquitectura, no califica un incidente y no se conecta a una herramienta de gestión del servicio ni a un servidor",
+    "en": "It does not approve a change, decide an architecture, rate an incident or connect to a service management tool or a server"
+   },
+   "senal": {
+    "id": "change_without_approval",
+    "es": "Un cambio normal se implementó sin la aprobación de su autoridad de cambio, o antes de ella",
+    "en": "A normal change was implemented without its change authority's approval, or before it"
+   }
+  },
+  "fuente": {
+   "ruta": "families/criterio-cto/fuentes.json",
+   "id": "F-01",
+   "fuente": "ISO/IEC 20000-1 · Tecnología de la información — Gestión del servicio — Parte 1: requisitos del sistema de gestión del servicio",
+   "consultada": "2026-11-26",
+   "estado": "verificada"
+  },
+  "skill": {
+   "ruta": "plugins/criterio-changes/skills/technology-intake/SKILL.md",
+   "lineas": [
+    "name: technology-intake",
+    "description: \"Qué documentos procesa la familia CTO, dónde va cada uno, qué tablas procesa el motor directamente y qué extrae el agente a la ficha. Úsalo al recorrer la carpeta de tecnología de una entidad, al recibir un catálogo de servicios, una exportación de cambios, un registro de despliegues, un acta del comité de cambios o de arquitectura, una exportación de incidentes o de problemas, un inventario, unas licencias, un contrato o unas facturas de un proveedor, o la factura de la nube, al explicar dónde va un archivo o cuando una tabla no trae las columnas esperadas. Technology office document intake, folder structure.\""
+   ]
+  },
+  "motor": {
+   "ruta": "plugins/criterio-changes/scripts/tecnologia.py",
+   "lineas": [
+    "if not emerg and not estd and (not apr or apr > impl):",
+    "    al.append(alerta(\"change_without_approval\", f\"{nom}: se implementó el {iso(impl)} \"",
+    "                     + (f\"y el comité lo aprobó el {iso(apr)}, después\" if apr else \"sin una aprobación en las actas del comité de cambios\"),",
+    "                     cita, dias=(apr - impl).days if apr else None, clave=f\"aprobacion:{cid}\"))"
+   ]
+  },
+  "contrato": {
+   "ruta": "plugins/criterio-changes/contratos.json",
+   "comando": "changes-scan",
+   "argumento": "[AAAA-MM] o vacío",
+   "escribe": [
+    "<estado>/cambios/<AAAA-MM>/resultados.json",
+    "<estado>/cambios/<AAAA-MM>/reporte-changes-scan.md",
+    "<estado>/corridas/salida-changes-scan.md"
+   ]
+  },
+  "rastro": {
+   "ruta": "plugins/criterio-changes/scripts/rastro.py",
+   "lineas": [
+    "<fecha>-<comando>-<n>.md      el registro: comando, caso, horas, duración, salida",
+    "<fecha>-<comando>-<n>.html    la misma corrida como página, abrible sin servidor",
+    "corridas.json                 el índice que Rostrum lee para armar el árbol"
+   ]
+  },
+  "material": {
+   "ruta": "tests/criterio-cto/material",
+   "entidades": [
+    "banca-br",
+    "banca-co",
+    "banca-pa",
+    "construccion-co",
+    "control-co",
+    "control-mx",
+    "energia-co",
+    "logistica-co",
+    "oil-gas-br",
+    "oil-gas-mx",
+    "publica-co",
+    "retail-mx",
+    "retail-pe",
+    "salud-pa",
+    "servicios-pa",
+    "tecnologia-cl",
+    "tecnologia-ec",
+    "telecomunicaciones-mx"
+   ],
+   "clave": "Banco Bandeirante Sintético",
+   "esperado": [
+    {
+     "signal": "asset_out_of_support",
+     "key": "soporte:A-310"
+    },
+    {
+     "signal": "asset_out_of_support",
+     "key": "soporte:A-320"
+    },
+    {
+     "signal": "asset_without_owner",
+     "key": "dueno:A-210"
+    }
+   ]
+  },
+  "ronda": {
+   "ruta": "tests/ronda_familia.py",
+   "lineas": [
+    "python3 tests/ronda_familia.py armar <carpeta> --familia cfo --entidad banca",
+    "python3 tests/ronda_familia.py correr <carpeta> --tope 5000000 [--solo 1 2]",
+    "python3 tests/ronda_familia.py calificar <carpeta>",
+    "python3 tests/ronda_familia.py publicar <carpeta> --ronda 1 --nombre banca"
+   ]
+  },
+  "puertas": {
+   "ruta": "scripts/verificar.py",
+   "total": 105
+  },
+  "liberar": {
+   "ruta": "registro/versiones.json",
+   "version": "5.7.0",
+   "fecha": "2026-12-03",
+   "huella": "30844e02020bfea1"
+  }
+ },
  "nota": "Generado por docs/video/metodo_datos.py desde el repositorio; no se edita a mano.",
  "ejemplo": {
   "sigla": "cto",
