@@ -170,10 +170,12 @@
   "skills": {
    "fausto": [
     "change-record",
+    "problem-record",
     "technology-intake",
     "technology-policy"
    ],
    "domingo": [
+    "exit-plan",
     "technology-intake",
     "technology-policy",
     "vendor-record"
@@ -585,6 +587,11 @@
    [
     "cco",
     "valeria",
+    "price-list"
+   ],
+   [
+    "cco",
+    "valeria",
     "sales-intake"
    ],
    [
@@ -610,6 +617,11 @@
    [
     "ciso",
     "guillermo",
+    "pentest-record"
+   ],
+   [
+    "ciso",
+    "guillermo",
     "scanner-exports"
    ],
    [
@@ -621,6 +633,11 @@
     "ciso",
     "guillermo",
     "vuln-policy"
+   ],
+   [
+    "ciso",
+    "amparo",
+    "backup-evidence"
    ],
    [
     "ciso",
@@ -721,6 +738,11 @@
     "cae",
     "justo",
     "audit-methodology"
+   ],
+   [
+    "cae",
+    "justo",
+    "audit-sampling"
    ],
    [
     "cae",
@@ -829,6 +851,11 @@
    ],
    [
     "cmo",
+    "lucia",
+    "pricing-disclosure"
+   ],
+   [
+    "cmo",
     "prospero",
     "marketing-intake"
    ],
@@ -850,12 +877,22 @@
    [
     "cto",
     "fausto",
+    "problem-record"
+   ],
+   [
+    "cto",
+    "fausto",
     "technology-intake"
    ],
    [
     "cto",
     "fausto",
     "technology-policy"
+   ],
+   [
+    "cto",
+    "domingo",
+    "exit-plan"
    ],
    [
     "cto",
@@ -874,7 +911,7 @@
    ]
   ],
   "agentes": 27,
-  "skills": 105,
+  "skills": 112,
   "compartidas": 24,
   "roles": 12
  },

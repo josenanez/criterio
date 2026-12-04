@@ -1,6 +1,6 @@
 # Manual de los comandos de Criterio
 
-Los 150 comandos de las familias PMO, CFO, CLO, CCO, CISO y EA y de Rostrum. Primero la PMO, en el orden en que la usa: Alba define el producto, Samuel ejecuta un proyecto y Vera consolida el portafolio; después la CFO —Clara cierra los libros, Tomás lleva el presupuesto y Áurea la tesorería—, la CLO —Fidel lleva los contratos y Constanza el cumplimiento—, la CCO —Augusto el pronóstico y Valeria de la venta a la factura—, la CISO —Alexis el gobierno y los controles, Guillermo las vulnerabilidades y Amparo la respuesta y la recuperación— y la EA —Ofelia prepara la oficina del ejecutivo—; y al final Rostrum, que publica lo de todas. Cada comando se escribe con el prefijo de su plugin; el autocompletado hace el resto.
+Los 153 comandos de las familias PMO, CFO, CLO, CCO, CISO y EA y de Rostrum. Primero la PMO, en el orden en que la usa: Alba define el producto, Samuel ejecuta un proyecto y Vera consolida el portafolio; después la CFO —Clara cierra los libros, Tomás lleva el presupuesto y Áurea la tesorería—, la CLO —Fidel lleva los contratos y Constanza el cumplimiento—, la CCO —Augusto el pronóstico y Valeria de la venta a la factura—, la CISO —Alexis el gobierno y los controles, Guillermo las vulnerabilidades y Amparo la respuesta y la recuperación— y la EA —Ofelia prepara la oficina del ejecutivo—; y al final Rostrum, que publica lo de todas. Cada comando se escribe con el prefijo de su plugin; el autocompletado hace el resto.
 
 Este manual se genera con `scripts/manual.py` desde la tabla del README de cada plugin y su `contratos.json`, el mismo contrato que las pruebas comparan contra cada corrida. No se edita a mano.
 
@@ -1448,6 +1448,20 @@ Este manual se genera con `scripts/manual.py` desde la tabla del README de cada 
 
 **Skills.** **discount-policy**
 
+### `/criterio-revenue:price-list-check`
+
+**Qué hace.** Lo que se factura es lo que dice la lista
+
+**Argumento.** `[AAAA-MM] o vacío`
+
+**Procesa.** config; `00-referencia/lista-precios`; `60-facturacion/lineas`
+
+**Muestra.** Las líneas facturadas, las que tienen un precio distinto y las que están fuera de la lista
+
+**Escribe.** `<estado>/ingresos/<AAAA-MM>/resultados.json`; `<estado>/ingresos/<AAAA-MM>/reporte-price-list-check.md`; `<estado>/corridas/salida-price-list-check.md`
+
+**Skills.** **price-list**
+
 ### `/criterio-revenue:won-to-invoice`
 
 **Qué hace.** De lo ganado a lo firmado y a lo facturado: lo que se quedó en el camino
@@ -1690,6 +1704,20 @@ Este manual se genera con `scripts/manual.py` desde la tabla del README de cada 
 
 **Skills.** **vuln-policy**
 
+### `/criterio-vulnerability:pentest-check`
+
+**Qué hace.** Ningún hallazgo de una prueba de penetración queda abierto ni se cierra sin confirmarlo
+
+**Argumento.** `[AAAA-MM] o vacío`
+
+**Procesa.** config; `60-remediacion/pentest`
+
+**Muestra.** Cada hallazgo con su severidad, su informe, su estado, su vencimiento y su retest
+
+**Escribe.** `<estado>/vulnerabilidades/<AAAA-MM>/resultados.json`; `<estado>/vulnerabilidades/<AAAA-MM>/reporte-pentest-check.md`; `<estado>/corridas/salida-pentest-check.md`
+
+**Skills.** **pentest-record**
+
 ### `/criterio-vulnerability:kev-check`
 
 **Qué hace.** Cada vulnerabilidad explotada que sigue abierta
@@ -1823,6 +1851,20 @@ Este manual se genera con `scripts/manual.py` desde la tabla del README de cada 
 **Escribe.** `<estado>/resiliencia/<AAAA-MM>/resultados.json`; `<estado>/resiliencia/<AAAA-MM>/reporte-continuity-tests.md`; `<estado>/corridas/salida-continuity-tests.md`
 
 **Skills.** **continuity-record**
+
+### `/criterio-resilience:backup-check`
+
+**Qué hace.** Ningún sistema pierde más datos de los que su análisis de impacto admite
+
+**Argumento.** `[AAAA-MM] o vacío`
+
+**Procesa.** config; `90-continuidad/bia`; `90-continuidad/respaldos`
+
+**Muestra.** Cada sistema con su RPO, sus respaldos exitosos y su mayor brecha
+
+**Escribe.** `<estado>/resiliencia/<AAAA-MM>/resultados.json`; `<estado>/resiliencia/<AAAA-MM>/reporte-backup-check.md`; `<estado>/corridas/salida-backup-check.md`
+
+**Skills.** **backup-evidence**
 
 ### `/criterio-resilience:resilience-wake`
 
