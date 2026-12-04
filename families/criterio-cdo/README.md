@@ -57,7 +57,8 @@ datos/
     ├── 00-referencia/
     ├── 10-catalogo/
     ├── 20-informes/
-    └── 30-calidad/
+    ├── 30-calidad/
+    └── 40-reportes/
 estado-datos/
 ```
 
@@ -69,6 +70,7 @@ estado-datos/
 | `10-catalogo/` | The data catalog export —each dataset with its owner, classification, type and oldest record— and the organisation's register of personal databases | Custodia |
 | `20-informes/` | The management, board and supervisory reports, with their figures and cut-off date | Custodia, Ariadna |
 | `30-calidad/` | The lineage export of each figure, the source figures by cut-off, the quality rules with their threshold, their results by period and the list of critical data | Ariadna |
+| `40-reportes/` | Supervisory reports: the calendar with each deadline and transmission, and reported figures with their book value | Ariadna |
 
 **`estado-datos/`** · What Custodia and Ariadna write: the configuration, each period's record, the reports and the indexes. No person edits it, and no agent writes anywhere else.
 <!-- /cdo:carpetas -->
@@ -99,7 +101,7 @@ Afterwards, each agent is asked in your own words, without knowing what each com
 | | What it answers for | What it never does | Its page | Its tests |
 |---|---|---|---|---|
 | **Custodia** · data governance | The data catalog against its owners, classification, retention and policies: a dataset with no owner or no classification, a policy past its review, data kept longer than the policy says, a report term missing from the glossary and a database with personal data missing from the organisation's register | It does not connect to a database or a system, does not process personal data —only its metadata—, does not assign an owner, decide a classification or delete anything | [criterio-data-governance](../../plugins/criterio-data-governance/README.md) · 8 commands, 3 skills | [results](../../tests/criterio-data-governance/RESULTADOS.md) |
-| **Ariadna** · quality and lineage | Each figure in a management report against its source, cut-off and lineage, and each quality rule against its threshold: a figure with no source, one that does not match its source at the same cut-off, one taken from another cut-off, a broken lineage, a rule below its threshold, one that did not run and a critical data element with no rule | It does not connect to a database or a system, does not process personal data, does not correct a figure and does not decide which of two figures is right | [criterio-data-quality](../../plugins/criterio-data-quality/README.md) · 8 commands, 3 skills | [results](../../tests/criterio-data-quality/RESULTADOS.md) |
+| **Ariadna** · quality and lineage | Each figure in a management report against its source, cut-off and lineage, and each quality rule against its threshold: a figure with no source, one that does not match its source at the same cut-off, one taken from another cut-off, a broken lineage, a rule below its threshold, one that did not run and a critical data element with no rule | It does not connect to a database or a system, does not process personal data, does not correct a figure and does not decide which of two figures is right | [criterio-data-quality](../../plugins/criterio-data-quality/README.md) · 9 commands, 4 skills | [results](../../tests/criterio-data-quality/RESULTADOS.md) |
 | **Rostrum** · the portal | Publishing what the agents write where the team will see it, and taking the question from whoever will not open a folder | **Never writes the state or recalculates anything**, and decides nothing | [criterio-server](../../plugins/criterio-server/README.md) · 3 commands, one for every family | [results](../../tests/criterio-server/RESULTADOS.md) |
 <!-- /cdo:familia-agentes -->
 
@@ -143,7 +145,7 @@ the same as a missing one.** What is planted and what the material does not test
 ## The family's skills
 
 <!-- cdo:skills-familia · generado por scripts/familias.py; no se edita a mano -->
-Four distinct skills across the two agents. **The ones they share are literal copies, not an imported module**: an installed plugin has to run on its own. `scripts/sincronizar.py` copies them and `scripts/sincronizar.py --check` fails if they drift.
+Five distinct skills across the two agents. **The ones they share are literal copies, not an imported module**: an installed plugin has to run on its own. `scripts/sincronizar.py` copies them and `scripts/sincronizar.py --check` fails if they drift.
 
 | Skill | Custodia | Ariadna |
 |---|:--:|:--:|
@@ -151,6 +153,7 @@ Four distinct skills across the two agents. **The ones they share are literal co
 | `data-policy` | ● | ● |
 | `figure-record` | · | ● |
 | `governance-record` | ● | · |
+| `regulatory-report-record` | · | ● |
 <!-- /cdo:skills-familia -->
 
 ## Status
@@ -159,7 +162,7 @@ Four distinct skills across the two agents. **The ones they share are literal co
 | Agent | Installs as | Its test |
 |---|---|---|
 | **Custodia** · Data governance | `criterio-data-governance` · 8 commands, 3 skills | The engine, tested; with the agent, every entitie in the material, up to round 10 · [results](../../tests/criterio-data-governance/RESULTADOS.md) |
-| **Ariadna** · Quality and lineage | `criterio-data-quality` · 8 commands, 3 skills | The engine, tested; with the agent, every entitie in the material, up to round 10 · [results](../../tests/criterio-data-quality/RESULTADOS.md) |
+| **Ariadna** · Quality and lineage | `criterio-data-quality` · 9 commands, 4 skills | The engine, tested; with the agent, every entitie in the material, up to round 10 · [results](../../tests/criterio-data-quality/RESULTADOS.md) |
 | **Rostrum** · the portal | `criterio-server` · 3 commands, for every family | — |
 
 Tests use synthetic material built on real company information, anonymised before processing: no name, identifier, figure or personal data that could identify a company or a person is kept or published. What is published from each test is its results, without data.

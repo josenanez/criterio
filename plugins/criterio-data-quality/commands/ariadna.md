@@ -49,6 +49,7 @@ periodo, un proyecto, una ruta—, lo pide el propio comando.
 | La calidad y el linaje · Cada cifra contra su fuente | `/criterio-data-quality:figure-check` | Cada cifra de los informes contra la de su fuente al mismo corte: las que no tienen fuente, las que no coinciden y las que salen de otro corte |
 | La calidad y el linaje · El linaje de cada cifra | `/criterio-data-quality:lineage-check` | El linaje de cada cifra, paso a paso: dónde se corta porque un paso no tiene su sistema de origen |
 | La calidad y el linaje · Las reglas de calidad | `/criterio-data-quality:rule-check` | Cada regla de calidad contra su umbral y su corrida del periodo, y cada dato crítico contra las reglas que lo miden |
+| La calidad y el linaje · Los reportes a los supervisores | `/criterio-data-quality:regulatory-reports` | Los reportes a los supervisores: los transmitidos tarde, los que están por vencer y las cifras reportadas que no coinciden con la contabilidad |
 | Compartir · Compartir hallazgos | `/criterio-data-quality:share-findings` | Arma un resumen sin datos de lo que corrió este agente en esta carpeta y pregunta si quieres compartirlo; nada se envía |
 
 ## Los otros agentes de la familia

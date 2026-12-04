@@ -48,7 +48,8 @@ datos/
     ├── 00-referencia/
     ├── 10-catalogo/
     ├── 20-informes/
-    └── 30-calidad/
+    ├── 30-calidad/
+    └── 40-reportes/
 estado-datos/
 ```
 
@@ -60,6 +61,7 @@ estado-datos/
 | `10-catalogo/` | La exportación del catálogo de datos —cada conjunto con su dueño, su clasificación, su tipo y su registro más antiguo— y el registro de bases de datos personales de la organización | Custodia |
 | `20-informes/` | Los informes de dirección, de junta y al supervisor, con sus cifras y su fecha de corte | Custodia, Ariadna |
 | `30-calidad/` | La exportación del linaje de cada cifra, las cifras de la fuente por corte, las reglas de calidad con su umbral, sus resultados por periodo y la lista de datos críticos | Ariadna |
+| `40-reportes/` | Los reportes a los supervisores: el calendario con su fecha límite y su transmisión, y las cifras reportadas con su valor contable | Ariadna |
 
 **`estado-datos/`** · Lo que escriben Custodia y Ariadna: la configuración, la ficha de cada periodo, los informes y los índices. Ninguna persona lo edita, y ningún agente escribe fuera de aquí.
 <!-- /cdo:intake -->

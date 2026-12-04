@@ -181,6 +181,21 @@
           "quality_rule_not_run",
           "critical_data_without_rule"
         ]
+      },
+      {
+        "es": [
+          "Reportes regulatorios",
+          "Reportes al supervisor tarde o por vencer y cifras reportadas que no coinciden con la contabilidad"
+        ],
+        "en": [
+          "Regulatory reporting",
+          "Supervisory reports late or due and reported figures that do not match the books"
+        ],
+        "senales": [
+          "regulatory_report_late",
+          "regulatory_report_due",
+          "regulatory_figure_differs"
+        ]
       }
     ]
   },
@@ -532,8 +547,26 @@
           }
         },
         {
-          "id": "lineage-wake",
+          "id": "regulatory-reports",
           "n": 5,
+          "es": {
+            "etiqueta": "Los reportes a los supervisores",
+            "entrada": "`40-reportes/`: el calendario de reportes con su fecha límite y su transmisión, y las cifras reportadas con su valor contable",
+            "proceso": "Cada reporte contra su fecha límite; cada cifra reportada contra la de la contabilidad, con la tolerancia de la metodología",
+            "reporte": "El calendario con lo transmitido y lo pendiente, y las cifras reportadas que no coinciden con la contabilidad",
+            "entrega": "Ningún reporte al supervisor sale tarde ni con una cifra que los libros no sostienen"
+          },
+          "en": {
+            "etiqueta": "Supervisory reports",
+            "entrada": "`40-reportes/`: the reporting calendar with each deadline and transmission, and reported figures with their book value",
+            "proceso": "Every report against its deadline; every reported figure against the books, with the methodology's tolerance",
+            "reporte": "The calendar with what was sent and what is pending, and reported figures that do not match the books",
+            "entrega": "No supervisory report goes out late or with a figure the books do not support"
+          }
+        },
+        {
+          "id": "lineage-wake",
+          "n": 6,
           "es": {
             "etiqueta": "Qué toca hoy",
             "entrada": "La configuración y el registro de corridas",
@@ -551,7 +584,7 @@
         },
         {
           "id": "share-findings",
-          "n": 6,
+          "n": 7,
           "es": {
             "etiqueta": "Compartir hallazgos",
             "entrada": "El rastro de las corridas de este agente en esta carpeta",
@@ -603,6 +636,21 @@
           "id": "critical_data_without_rule",
           "es": "Un dato marcado como crítico no tiene ninguna regla de calidad",
           "en": "A data element marked critical has no quality rule"
+        },
+        {
+          "id": "regulatory_report_late",
+          "es": "Un reporte al supervisor se transmitió después de su fecha límite, o venció sin transmitir",
+          "en": "A supervisory report was sent after its deadline, or is past due and not sent"
+        },
+        {
+          "id": "regulatory_report_due",
+          "es": "Un reporte al supervisor sin transmitir vence dentro de los días configurados",
+          "en": "An unsent supervisory report falls due within the configured days"
+        },
+        {
+          "id": "regulatory_figure_differs",
+          "es": "Una cifra reportada al supervisor difiere de la contabilidad más que la tolerancia",
+          "en": "A figure reported to the supervisor differs from the books by more than the tolerance"
         }
       ]
     }
@@ -616,13 +664,17 @@
       "es": "La política de datos en la configuración: la tolerancia entre una cifra y su fuente, y lo que nunca se procesa",
       "en": "The data policy in the configuration: the tolerance between a figure and its source, and what is never processed"
     },
+    "figure-record": {
+      "es": "Cómo se lleva a la ficha cada cifra de un informe de dirección: su indicador, su valor y su corte, con la cita",
+      "en": "How each figure in a management report goes into the record: its indicator, value and cut-off, with its citation"
+    },
     "governance-record": {
       "es": "Cómo se lleva a la ficha cada política con su fecha de revisión, cada plazo de conservación y cada término de los informes, con la cita",
       "en": "How each policy with its review date, each retention period and each term in the reports goes into the record, with its citation"
     },
-    "figure-record": {
-      "es": "Cómo se lleva a la ficha cada cifra de un informe de dirección: su indicador, su valor y su corte, con la cita",
-      "en": "How each figure in a management report goes into the record: its indicator, value and cut-off, with its citation"
+    "regulatory-report-record": {
+      "es": "Los reportes a los supervisores contra su fecha límite y sus cifras contra la contabilidad",
+      "en": "Supervisory reports against their deadline and their figures against the books"
     }
   },
   "impresora": {

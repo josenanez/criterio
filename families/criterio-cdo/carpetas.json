@@ -74,6 +74,18 @@
             "^quality",
             "^critical"
           ]
+        },
+        {
+          "carpeta": "40-reportes",
+          "agentes": [
+            "ariadna"
+          ],
+          "es": "Los reportes a los supervisores: el calendario con su fecha límite y su transmisión, y las cifras reportadas con su valor contable",
+          "en": "Supervisory reports: the calendar with each deadline and transmission, and reported figures with their book value",
+          "patrones": [
+            "^calendario",
+            "^cifras"
+          ]
         }
       ]
     }

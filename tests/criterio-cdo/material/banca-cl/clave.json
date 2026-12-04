@@ -293,6 +293,10 @@
       "key": "corrida:RQ-22"
     },
     {
+      "signal": "regulatory_report_due",
+      "key": "reporte:operaciones_en_efectivo:2026-12-02"
+    },
+    {
       "signal": "retention_exceeded",
       "key": "conservacion:DS-04"
     },

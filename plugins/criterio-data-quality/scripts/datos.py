@@ -8,6 +8,15 @@
 # correr solo: un import a la ruta del otro plugin funciona en el repositorio y
 # falla en el equipo de quien lo instaló.
 # ─────────────────────────────────────────────────────────────────────────────
+# ─────────────────────────────────────────────────────────────────────────────
+# COPIA. No se edita aquí.
+#
+# La fuente es plugins/criterio-data-governance/scripts/datos.py. Este archivo lo escribe
+# scripts/sincronizar.py, y tests/coherencia.py falla si las dos versiones se
+# separan. Se copia en vez de importarse porque un plugin instalado tiene que
+# correr solo: un import a la ruta del otro plugin funciona en el repositorio y
+# falla en el equipo de quien lo instaló.
+# ─────────────────────────────────────────────────────────────────────────────
 # -*- coding: utf-8 -*-
 """El motor de la familia CDO: lo que calcula el código para Custodia y Ariadna.
 
@@ -246,6 +255,7 @@ SEVERIDAD = {
     "quality_rule_not_run": 2, "critical_data_without_rule": 2,
     "dataset_without_classification": 3, "policy_review_overdue": 3, "term_not_in_glossary": 3,
     "processing_without_legal_basis": 1, "processing_without_retention_term": 2, "catalog_review_overdue": 3, "processing_review_overdue": 3,
+    "regulatory_report_late": 1, "regulatory_figure_differs": 1, "regulatory_report_due": 2,
 }
 N.SEVERIDAD.update(SEVERIDAD)
 
@@ -475,6 +485,54 @@ def _iguales(a: float, b: float, tol_pct: float) -> bool:
     return base == 0 or abs(a - b) <= base * tol_pct / 100
 
 
+def reportes_regulatorios(cfg: dict, hoy: dt.date, tol: float) -> dict:
+    """Los reportes a los supervisores, en `40-reportes/`: `calendario.*` (reporte, supervisor,
+    fecha_limite, transmitido, responsable, formato) y `cifras.*` (reporte, rubro, valor_reportado,
+    valor_contable, fuente). Cada reporte contra su fecha límite y cada cifra reportada contra la de la
+    contabilidad, con la tolerancia de la metodología."""
+    docs = cfg["_docs"]
+    out = {"reportes": [], "cifras": 0, "alertas": [], "no_procesado": []}
+    carpeta = docs / "40-reportes"
+    aviso = numero((cfg.get("regulatory") or {}).get("warning_days"))
+    aviso = 10 if aviso is None else aviso
+    fc = N.buscar(carpeta, "calendario")
+    if fc:
+        t = N.Tabla(fc[0], ["reporte", "fecha_limite"], ["supervisor", "transmitido", "responsable", "formato"], (cfg.get("columns") or {}).get("regulatory_calendar"))
+        if t.faltan:
+            out["no_procesado"].append({"archivo": rel(t.ruta, docs), "motivo": f"faltan las columnas {', '.join(t.faltan)}"})
+        else:
+            for x in t.filas:
+                lim, tx = fecha(x["fecha_limite"]), fecha(x.get("transmitido"))
+                cita = t.cita(x, docs)
+                quien = x.get("responsable") or None
+                out["reportes"].append({"reporte": x["reporte"], "supervisor": x.get("supervisor"), "limite": iso(lim), "transmitido": iso(tx), "responsable": quien})
+                if lim and tx and tx > lim:
+                    out["alertas"].append(alerta("regulatory_report_late", f"{x['reporte']} ({x.get('supervisor') or 'supervisor'}): se transmitió el {iso(tx)} y vencía el {iso(lim)}",
+                                                 cita, responsable=quien, dias=(tx - lim).days, clave=f"reporte:{norm(x['reporte'])}:{iso(lim)}"))
+                elif lim and not tx and lim < hoy:
+                    out["alertas"].append(alerta("regulatory_report_late", f"{x['reporte']} ({x.get('supervisor') or 'supervisor'}): vencía el {iso(lim)} y no tiene fecha de transmisión",
+                                                 cita, responsable=quien, dias=(hoy - lim).days, clave=f"reporte:{norm(x['reporte'])}:{iso(lim)}"))
+                elif lim and not tx and (lim - hoy).days <= aviso:
+                    out["alertas"].append(alerta("regulatory_report_due", f"{x['reporte']} ({x.get('supervisor') or 'supervisor'}): vence el {iso(lim)}, en {(lim - hoy).days} días",
+                                                 cita, responsable=quien, dias=(lim - hoy).days, clave=f"reporte:{norm(x['reporte'])}:{iso(lim)}"))
+    ff = N.buscar(carpeta, "cifras")
+    if ff:
+        t = N.Tabla(ff[0], ["reporte", "rubro", "valor_reportado", "valor_contable"], ["fuente"], (cfg.get("columns") or {}).get("regulatory_figures"))
+        if t.faltan:
+            out["no_procesado"].append({"archivo": rel(t.ruta, docs), "motivo": f"faltan las columnas {', '.join(t.faltan)}"})
+        else:
+            for x in t.filas:
+                out["cifras"] += 1
+                vr, vc = numero(x["valor_reportado"]), numero(x["valor_contable"])
+                if vr is None or vc is None:
+                    continue
+                dif_pct = abs(vr - vc) / abs(vc) * 100 if vc else (0.0 if vr == vc else 100.0)
+                if dif_pct > tol:
+                    out["alertas"].append(alerta("regulatory_figure_differs", f"{x['reporte']} · {x['rubro']}: se reportó {_n(vr)} y la contabilidad dice {_n(vc)} ({dif_pct:.2f} %, la tolerancia es {tol:g} %)",
+                                                 t.cita(x, docs), vr - vc, clave=f"cifra:{norm(x['reporte'])}:{norm(x['rubro'])}"))
+    return out
+
+
 def ariadna(cfg: dict, periodo: str, hoy: dt.date) -> dict:
     N._PAIS[0] = N.pais_de(cfg)
     docs = cfg["_docs"]
@@ -575,7 +633,11 @@ def ariadna(cfg: dict, periodo: str, hoy: dt.date) -> dict:
             al.append(alerta("critical_data_without_rule", f"{x['dato']}: está marcado como dato crítico y ninguna regla de calidad lo mide", crit.cita(x, docs),
                              responsable=x.get("dueno") or None, clave=f"critico:{k}"))
     fuentes = ["F-01", "F-03"] + (["F-02"] if any(a["signal"] in ("figure_differs_from_source", "cutoff_mismatch", "figure_without_source") for a in al) else [])
+    reg = reportes_regulatorios(cfg, hoy, tol)
+    al += reg.pop("alertas")
+    no_proc += reg.pop("no_procesado")
     partes = {
+        "regulatory-reports": reg,
         "lineage-scan": {"cifras": len(revisadas), "indicadores": len(linaje), "reglas": len(lista_reglas), "fuentes": fuentes},
         "figure-check": {"cifras": revisadas, "tolerancia": tol, "fuentes": ["F-01", "F-02"]},
         "lineage-check": {"linaje": linaje, "fuentes": ["F-01"]},
@@ -594,6 +656,7 @@ SENALES_DE = {
     "figure-check": {"figure_without_source", "figure_differs_from_source", "cutoff_mismatch"},
     "lineage-check": {"lineage_broken"},
     "rule-check": {"quality_rule_below_threshold", "quality_rule_not_run", "critical_data_without_rule"},
+    "regulatory-reports": {"regulatory_report_late", "regulatory_report_due", "regulatory_figure_differs"},
 }
 
 
@@ -615,6 +678,13 @@ def _n(v) -> str:
 
 def _cuerpo(r: dict, comando: str, p: dict | None) -> list[str]:
     l: list[str] = []
+    if comando == "regulatory-reports" and p:
+        if p["reportes"]:
+            l += ["| Reporte | Supervisor | Vence | Transmitido | Responsable |", "|---|---|---|---|---|"]
+            l += [f"| {x['reporte']} | {x['supervisor'] or '—'} | {x['limite'] or '—'} | {x['transmitido'] or '—'} | {x['responsable'] or '—'} |" for x in sorted(p["reportes"], key=lambda x: x["limite"] or "9999")]
+            l.append("")
+        l += [f"**Cifras reportadas cruzadas con la contabilidad:** {p['cifras']}", ""]
+        return l
     if not p:
         return l
     if comando == "governance-scan":
@@ -894,6 +964,20 @@ def selftest() -> int:
         ok("Sección 6 · Ariadna: el linaje sin conjunto, la regla bajo el umbral y el dato crítico sin regla, desde 30-linhagem y 40-qualidade",
            sorted((a["signal"], a["key"]) for a in ariadna(cfg, "2026-09", hoy6)["alertas"]),
            [("critical_data_without_rule", "critico:ds_2"), ("lineage_broken", "linaje:c_02:3"), ("quality_rule_below_threshold", "umbral:RQ-1")])
+    # Ariadna · los reportes a los supervisores.
+    import tempfile as _tfr
+    with _tfr.TemporaryDirectory() as tr_:
+        dr = Path(tr_)
+        rr = dr / "40-reportes"
+        rr.mkdir()
+        (rr / "calendario.csv").write_text("reporte;supervisor;fecha_limite;transmitido\nFormato 351;SFC;2026-11-15;2026-11-18\nFormato 110;SFC;2026-11-20;\n"
+                                           "Formato 220;SFC;2026-12-05;\nFormato 400;SFC;2026-12-30;\nFormato 500;SFC;2026-11-10;2026-11-09\n", encoding="utf-8")
+        (rr / "cifras.csv").write_text("reporte;rubro;valor_reportado;valor_contable\nFormato 351;Cartera;1000;1000\nFormato 351;Depósitos;980;1000\n", encoding="utf-8")
+        rg = reportes_regulatorios({"_docs": dr}, dt.date(2026, 12, 1), 0.5)
+        ok("reportes: tarde, vencido sin transmitir, por vencer y una cifra distinta de la contabilidad",
+           sorted((a["signal"], a["key"]) for a in rg["alertas"]),
+           [("regulatory_figure_differs", "cifra:formato_351:depositos"), ("regulatory_report_due", "reporte:formato_220:2026-12-05"),
+            ("regulatory_report_late", "reporte:formato_110:2026-11-20"), ("regulatory_report_late", "reporte:formato_351:2026-11-15")])
     print(f"\n{'Todo bien' if not fallas else str(len(fallas)) + ' fallas'}.")
     return 1 if fallas else 0
 

@@ -2000,6 +2000,10 @@
             {
               "id": "rule-check",
               "etiqueta": "Las reglas de calidad"
+            },
+            {
+              "id": "regulatory-reports",
+              "etiqueta": "Los reportes a los supervisores"
             }
           ]
         },
@@ -2682,6 +2686,9 @@
     "register_differs_from_contract": "El valor o las fechas del registro no son los del documento",
     "register_mismatch": "Un contrato de la carpeta no está en el registro, o una fila del registro no tiene su documento",
     "regulatory_change_unassessed": "Una norma registrada lleva más días de los configurados sin evaluación de impacto",
+    "regulatory_figure_differs": "Una cifra reportada al supervisor difiere de la contabilidad más que la tolerancia",
+    "regulatory_report_due": "Un reporte al supervisor sin transmitir vence dentro de los días configurados",
+    "regulatory_report_late": "Un reporte al supervisor se transmitió después de su fecha límite, o venció sin transmitir",
     "renewal_notice_missed": "Pasó la fecha límite del preaviso de un contrato con renovación automática sin una decisión registrada",
     "report_case_overdue": "Un caso del canal de denuncias pasó el plazo de respuesta configurado",
     "report_differs_from_workpapers": "El informe trae un hallazgo, una prioridad o una cifra distinta a la de sus papeles",

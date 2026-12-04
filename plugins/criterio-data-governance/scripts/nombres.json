@@ -17,7 +17,10 @@
     "lineage_broken": "Un paso del linaje de una cifra no tiene su sistema de origen",
     "quality_rule_below_threshold": "El resultado de una regla de calidad en el periodo está bajo su umbral",
     "quality_rule_not_run": "Una regla de calidad sobre un dato crítico no tiene resultado en el periodo",
-    "critical_data_without_rule": "Un dato marcado como crítico no tiene ninguna regla de calidad"
+    "critical_data_without_rule": "Un dato marcado como crítico no tiene ninguna regla de calidad",
+    "regulatory_report_late": "Un reporte al supervisor se transmitió después de su fecha límite, o venció sin transmitir",
+    "regulatory_report_due": "Un reporte al supervisor sin transmitir vence dentro de los días configurados",
+    "regulatory_figure_differs": "Una cifra reportada al supervisor difiere de la contabilidad más que la tolerancia"
   },
   "comandos": {
     "governance-setup": "Instalación",
@@ -32,6 +35,7 @@
     "figure-check": "Cada cifra contra su fuente",
     "lineage-check": "El linaje de cada cifra",
     "rule-check": "Las reglas de calidad",
+    "regulatory-reports": "Los reportes a los supervisores",
     "lineage-wake": "Qué toca hoy"
   }
 }

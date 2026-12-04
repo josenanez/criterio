@@ -293,6 +293,10 @@
       "key": "corrida:RQ-22"
     },
     {
+      "signal": "regulatory_report_late",
+      "key": "reporte:estados_financieros_mensuales:2026-11-15"
+    },
+    {
       "signal": "retention_exceeded",
       "key": "conservacion:DS-04"
     },

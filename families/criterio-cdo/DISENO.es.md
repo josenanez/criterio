@@ -55,6 +55,9 @@ salen de [`familia.json`](familia.json), [`carpetas.json`](carpetas.json) y [`fu
 | `quality_rule_below_threshold` | El resultado de una regla de calidad en el periodo está bajo su umbral |
 | `quality_rule_not_run` | Una regla de calidad sobre un dato crítico no tiene resultado en el periodo |
 | `critical_data_without_rule` | Un dato marcado como crítico no tiene ninguna regla de calidad |
+| `regulatory_report_late` | Un reporte al supervisor se transmitió después de su fecha límite, o venció sin transmitir |
+| `regulatory_report_due` | Un reporte al supervisor sin transmitir vence dentro de los días configurados |
+| `regulatory_figure_differs` | Una cifra reportada al supervisor difiere de la contabilidad más que la tolerancia |
 <!-- /cdo:senales -->
 
 ## Los comandos de Custodia, en orden de importancia
@@ -81,8 +84,9 @@ salen de [`familia.json`](familia.json), [`carpetas.json`](carpetas.json) y [`fu
 | 2 | `figure-check` | La ficha —las cifras de los informes— y las cifras de la fuente de `30-calidad/` | Cada cifra de un informe contra la de su fuente al mismo corte, con la tolerancia de la política; si coincide con la de otro corte, lo dice | Las cifras sin fuente, las que no coinciden y las que salen de otro corte, con las dos citas |
 | 3 | `lineage-check` | La exportación del linaje de `30-calidad/` | Cada paso del linaje de cada indicador contra su sistema de origen | Los pasos sin sistema de origen, con su fila |
 | 4 | `rule-check` | Las reglas, sus resultados y los datos críticos de `30-calidad/` | Cada regla contra su umbral y su resultado del periodo, y cada dato crítico contra las reglas que lo miden | Las reglas bajo su umbral, las que no corrieron sobre un dato crítico y los datos críticos sin regla |
-| 5 | `lineage-wake` | La configuración y el registro de corridas | Decide si toca procesar la calidad —documentos nuevos o la revisión semanal— o un reporte con señales abiertas, y lo corre; si no toca nada, se calla | Lo que corrió y por qué, o nada |
-| 6 | `share-findings` | El rastro de las corridas de este agente en esta carpeta | Arma un resumen sin datos —qué comandos corrieron, cuántas señales, qué no se pudo procesar— y pregunta si se comparte; nada se envía solo | El resumen y la pregunta |
+| 5 | `regulatory-reports` | `40-reportes/`: el calendario de reportes con su fecha límite y su transmisión, y las cifras reportadas con su valor contable | Cada reporte contra su fecha límite; cada cifra reportada contra la de la contabilidad, con la tolerancia de la metodología | El calendario con lo transmitido y lo pendiente, y las cifras reportadas que no coinciden con la contabilidad |
+| 6 | `lineage-wake` | La configuración y el registro de corridas | Decide si toca procesar la calidad —documentos nuevos o la revisión semanal— o un reporte con señales abiertas, y lo corre; si no toca nada, se calla | Lo que corrió y por qué, o nada |
+| 7 | `share-findings` | El rastro de las corridas de este agente en esta carpeta | Arma un resumen sin datos —qué comandos corrieron, cuántas señales, qué no se pudo procesar— y pregunta si se comparte; nada se envía solo | El resumen y la pregunta |
 <!-- /cdo:comandos-ariadna -->
 
 ## Cifras de terceros

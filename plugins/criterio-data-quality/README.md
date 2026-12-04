@@ -36,7 +36,7 @@ You are responsible for the figure that reaches management. She comes with each 
 **What it can answer:** which report figure has no source, which does not match its source at the same cut-off and by how much, which comes from another cut-off, where the lineage breaks, which rule fails its threshold, which did not run and which critical data is not measured.
 
 <!-- cdo:comandos · generado por scripts/familias.py; no se edita a mano -->
-### The eight commands
+### The nine commands
 
 > They are typed with the plugin prefix: `/criterio-data-quality:` and autocomplete does the rest. It is the only form that resolves in a Claude Code session.
 
@@ -48,6 +48,7 @@ You are responsible for the figure that reaches management. She comes with each 
 | `/criterio-data-quality:figure-check` | Which figure does not hold up against its source |
 | `/criterio-data-quality:lineage-check` | Where a figure's thread breaks |
 | `/criterio-data-quality:rule-check` | Which critical data is not being measured or does not pass |
+| `/criterio-data-quality:regulatory-reports` | No supervisory report goes out late or with a figure the books do not support |
 | `/criterio-data-quality:lineage-wake` | Quality up to date without anyone having to remember |
 | `/criterio-data-quality:share-findings` | A summary with no data, only if the answer is yes |
 <!-- /cdo:comandos -->
@@ -55,7 +56,7 @@ You are responsible for the figure that reaches management. She comes with each 
 `lineage-setup` goes first because the others need it, and `lineage-wake` is the one you put on a clock.
 
 <!-- cdo:skills · generado por scripts/familias.py; no se edita a mano -->
-### The three skills
+### The four skills
 
 They load on their own when the subject comes up. They are the knowledge the commands share, and they are consulted like a manual.
 
@@ -64,6 +65,7 @@ They load on their own when the subject comes up. They are the knowledge the com
 | `data-intake` | The recommended structure of the data folder, what goes in each folder and which agent uses it | Copy of Custodia's |
 | `data-policy` | The data policy in the configuration: the tolerance between a figure and its source, and what is never processed | Copy of Custodia's |
 | `figure-record` | How each figure in a management report goes into the record: its indicator, value and cut-off, with its citation | Own |
+| `regulatory-report-record` | Supervisory reports against their deadline and their figures against the books | Own |
 <!-- /cdo:skills -->
 
 ## What it costs today

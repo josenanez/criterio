@@ -48,6 +48,8 @@ legal/
     ├── 30-normativa/
     ├── 40-canal/
     ├── 50-diligencia/
+    ├── 60-procesos/
+    ├── 70-societario/
     ├── contratos/<código>/
     │   ├── 10-contrato/
     │   ├── 20-garantias/
@@ -69,6 +71,8 @@ estado-legal/
 | `30-normativa/` | El registro normativo, los boletines y las evaluaciones de impacto de cada norma nueva | Constanza |
 | `40-canal/` | El registro de casos del canal de denuncias, con su fecha de recepción y de respuesta | Constanza |
 | `50-diligencia/` | La debida diligencia: los terceros con su riesgo, su última actualización y su consulta en listas restrictivas, y las alertas de operaciones inusuales | Constanza |
+| `60-procesos/` | El registro de procesos judiciales y administrativos, o la exportación del software de procesos | Fidel |
+| `70-societario/` | El libro de actas de junta y asamblea, con el quórum de los estatutos y la inscripción de cada reforma | Fidel |
 
 **`contratos/<código>/`** · Un contrato, con su código al inicio del nombre de la carpeta
 

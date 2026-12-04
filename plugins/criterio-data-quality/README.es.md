@@ -36,7 +36,7 @@ Tú respondes por la cifra que llega a la dirección. Ella llega con cada cifra 
 **Lo que puede responder:** qué cifra del informe no tiene fuente, cuál no coincide con su fuente al mismo corte y por cuánto, cuál sale de otro corte, dónde se corta el linaje, qué regla no pasa su umbral, cuál no corrió y qué dato crítico no se mide.
 
 <!-- cdo:comandos · generado por scripts/familias.py; no se edita a mano -->
-### Los ocho comandos
+### Los nueve comandos
 
 > Se escriben con el prefijo del plugin: `/criterio-data-quality:` y autocompletar hace el resto. Es la única forma que resuelve en una sesión de Claude Code.
 
@@ -48,6 +48,7 @@ Tú respondes por la cifra que llega a la dirección. Ella llega con cada cifra 
 | `/criterio-data-quality:figure-check` | Qué cifra no se sostiene en su fuente |
 | `/criterio-data-quality:lineage-check` | Dónde se corta el hilo de una cifra |
 | `/criterio-data-quality:rule-check` | Qué dato crítico no se está midiendo o no pasa |
+| `/criterio-data-quality:regulatory-reports` | Ningún reporte al supervisor sale tarde ni con una cifra que los libros no sostienen |
 | `/criterio-data-quality:lineage-wake` | La calidad al día sin que nadie se acuerde |
 | `/criterio-data-quality:share-findings` | Un resumen sin datos, solo si se dice que sí |
 <!-- /cdo:comandos -->
@@ -55,7 +56,7 @@ Tú respondes por la cifra que llega a la dirección. Ella llega con cada cifra 
 `lineage-setup` va primero porque los demás lo necesitan, y `lineage-wake` es el que se le pone a un reloj.
 
 <!-- cdo:skills · generado por scripts/familias.py; no se edita a mano -->
-### Los tres skills
+### Los cuatro skills
 
 Se cargan solos cuando el tema aparece. Son el conocimiento que los comandos comparten, y se consultan como un manual.
 
@@ -64,6 +65,7 @@ Se cargan solos cuando el tema aparece. Son el conocimiento que los comandos com
 | `data-intake` | La estructura recomendada de la carpeta de datos, qué va en cada carpeta y qué agente la usa | Copia de Custodia |
 | `data-policy` | La política de datos en la configuración: la tolerancia entre una cifra y su fuente, y lo que nunca se procesa | Copia de Custodia |
 | `figure-record` | Cómo se lleva a la ficha cada cifra de un informe de dirección: su indicador, su valor y su corte, con la cita | Propio |
+| `regulatory-report-record` | Los reportes a los supervisores contra su fecha límite y sus cifras contra la contabilidad | Propio |
 <!-- /cdo:skills -->
 
 ## Lo que cuesta hoy

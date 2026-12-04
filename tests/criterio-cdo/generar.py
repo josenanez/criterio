@@ -294,6 +294,41 @@ def _pesos(x: float) -> str:
     return f"{x:,.0f}".replace(",", ".")
 
 
+# Los reportes a los supervisores (regulatory-report-record): el calendario y las cifras reportadas.
+REPORTES = {"banca-co": ["reporte_tarde", "cifra_distinta"], "seguros-pe": ["reporte_vencido"], "banca-cl": ["por_vencer"],
+            "banca-pa": ["cifra_distinta"], "cooperativa-ec": ["reporte_tarde", "por_vencer"], "salud-pa": ["reporte_vencido"],
+            "oil-gas-co": ["cifra_distinta"], "telecomunicaciones-cl": ["reporte_tarde"]}
+
+
+def reportes_material(e: dict, docs: Path, esp) -> None:
+    if e["pais"] == "BR":
+        return
+    s = REPORTES.get(e["carpeta"], [])
+    cal = [["reporte", "supervisor", "fecha_limite", "transmitido", "responsable"],
+           ["Estados financieros mensuales", "Supervisor financiero", "2026-11-15", "2026-11-14", "Contraloría"],
+           ["Encaje y liquidez", "Banco central", "2026-11-20", "2026-11-19", "Tesorería"],
+           ["Riesgo de crédito trimestral", "Supervisor financiero", "2026-12-28", "", "Riesgos"]]
+    cif = [["reporte", "rubro", "valor_reportado", "valor_contable"],
+           ["Estados financieros mensuales", "Cartera bruta", 1250000, 1250000], ["Estados financieros mensuales", "Depósitos del público", 980000, 980000],
+           ["Encaje y liquidez", "Activos líquidos", 310000, 310000]]
+    if "reporte_tarde" in s:
+        cal[1][3] = "2026-11-18"
+        esp("regulatory_report_late", "reporte:estados_financieros_mensuales:2026-11-15")
+    if "reporte_vencido" in s:
+        cal[2][3] = ""
+        esp("regulatory_report_late", "reporte:encaje_y_liquidez:2026-11-20")
+    if "por_vencer" in s:
+        cal.append(["Operaciones en efectivo", "Unidad de análisis financiero", "2026-12-02", "", "Cumplimiento"])
+        esp("regulatory_report_due", "reporte:operaciones_en_efectivo:2026-12-02")
+    if "cifra_distinta" in s:
+        cif[2][2] = 965000
+        esp("regulatory_figure_differs", "cifra:estados_financieros_mensuales:depositos_del_publico")
+    for nombre, filas in (("calendario.csv", cal), ("cifras.csv", cif)):
+        ruta = docs / "40-reportes" / nombre
+        ruta.parent.mkdir(parents=True, exist_ok=True)
+        ruta.write_text("\n".join(";".join(str(c) for c in f) for f in filas) + "\n", encoding="utf-8")
+
+
 def construir(e: dict) -> dict:
     """La carpeta de una entidad y su clave."""
     s = e["siembra"]
@@ -532,6 +567,8 @@ def construir(e: dict) -> dict:
         criticos.append(["Crédito.calificación", "Riesgo"])
         esp("critical_data_without_rule", "critico:credito_calificacion")
     _xlsx(criticos, docs / "30-calidad" / ("dados-criticos.xlsx" if br else "datos_criticos.xlsx"))
+
+    reportes_material(e, docs, esp)
 
     def cfg(rol: str) -> dict:
         return {"version": "0.1", "role": rol, "entity": {"id": e["id"], "name": e["nombre"], "country": e["pais"], "currency": e["moneda"]},

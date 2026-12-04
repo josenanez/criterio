@@ -293,6 +293,10 @@
       "key": "corrida:RQ-22"
     },
     {
+      "signal": "regulatory_figure_differs",
+      "key": "cifra:estados_financieros_mensuales:depositos_del_publico"
+    },
+    {
       "signal": "retention_exceeded",
       "key": "conservacion:DS-04"
     },

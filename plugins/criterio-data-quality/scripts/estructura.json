@@ -47,6 +47,13 @@
             "^quality",
             "^critical"
           ]
+        },
+        {
+          "carpeta": "40-reportes",
+          "patrones": [
+            "^calendario",
+            "^cifras"
+          ]
         }
       ]
     }

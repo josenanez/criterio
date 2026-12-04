@@ -293,6 +293,10 @@
       "key": "corrida:RQ-22"
     },
     {
+      "signal": "regulatory_report_late",
+      "key": "reporte:encaje_y_liquidez:2026-11-20"
+    },
+    {
       "signal": "retention_exceeded",
       "key": "conservacion:DS-04"
     },

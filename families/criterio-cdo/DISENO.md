@@ -55,6 +55,9 @@ here: they come from [`familia.json`](familia.json), [`carpetas.json`](carpetas.
 | `quality_rule_below_threshold` | A quality rule's result for the period is below its threshold |
 | `quality_rule_not_run` | A quality rule on a critical data element has no result for the period |
 | `critical_data_without_rule` | A data element marked critical has no quality rule |
+| `regulatory_report_late` | A supervisory report was sent after its deadline, or is past due and not sent |
+| `regulatory_report_due` | An unsent supervisory report falls due within the configured days |
+| `regulatory_figure_differs` | A figure reported to the supervisor differs from the books by more than the tolerance |
 <!-- /cdo:senales -->
 
 ## Custodia's commands, in order of importance
@@ -81,8 +84,9 @@ here: they come from [`familia.json`](familia.json), [`carpetas.json`](carpetas.
 | 2 | `figure-check` | The record —the figures in the reports— and the source figures in `30-calidad/` | Each figure in a report against its source's at the same cut-off, with the policy's tolerance; if it matches another cut-off, it says so | The figures with no source, the ones that do not match and the ones taken from another cut-off, with both citations |
 | 3 | `lineage-check` | The lineage export in `30-calidad/` | Each step in each indicator's lineage against its source system | The steps with no source system, with their row |
 | 4 | `rule-check` | The rules, their results and the critical data in `30-calidad/` | Each rule against its threshold and the period's result, and each critical data element against the rules that measure it | The rules below threshold, the ones that did not run on a critical element and the critical elements with no rule |
-| 5 | `lineage-wake` | The configuration and the run log | Decides whether quality needs processing —new documents or the weekly review— or a report with open signals, and runs it; if nothing is due, it stays quiet | What ran and why, or nothing |
-| 6 | `share-findings` | The trail of this agent's runs in this folder | Builds a summary with no data —which commands ran, how many signals, what could not be processed— and asks whether to share it; nothing is sent on its own | The summary and the question |
+| 5 | `regulatory-reports` | `40-reportes/`: the reporting calendar with each deadline and transmission, and reported figures with their book value | Every report against its deadline; every reported figure against the books, with the methodology's tolerance | The calendar with what was sent and what is pending, and reported figures that do not match the books |
+| 6 | `lineage-wake` | The configuration and the run log | Decides whether quality needs processing —new documents or the weekly review— or a report with open signals, and runs it; if nothing is due, it stays quiet | What ran and why, or nothing |
+| 7 | `share-findings` | The trail of this agent's runs in this folder | Builds a summary with no data —which commands ran, how many signals, what could not be processed— and asks whether to share it; nothing is sent on its own | The summary and the question |
 <!-- /cdo:comandos-ariadna -->
 
 ## Third-party figures
