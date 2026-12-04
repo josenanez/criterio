@@ -1784,6 +1784,10 @@
               "etiqueta": "El programa y los papeles"
             },
             {
+              "id": "sample-check",
+              "etiqueta": "El muestreo"
+            },
+            {
               "id": "report-check",
               "etiqueta": "El informe contra los papeles"
             },
@@ -2742,6 +2746,9 @@
     "risk_assessment_outdated": "La evaluación de riesgos que sostiene el plan tiene más de un año (norma 9.4)",
     "risk_without_limit": "Un riesgo calificado alto o crítico en la matriz no tiene límite ni indicador clave",
     "sale_unsettled": "Una venta con tarjeta o por pasarela no tiene liquidación después del plazo",
+    "sample_below_minimum": "Una muestra está por debajo del mínimo de la metodología",
+    "sample_not_reproducible": "Una muestra aleatoria no es la que da su semilla sobre su población",
+    "sample_without_seed": "Una muestra aleatoria no registra su semilla",
     "screening_overdue": "Un tercero no tiene consulta en listas restrictivas, o la última pasó el plazo",
     "service_below_level": "La disponibilidad de un servicio en el periodo quedó por debajo del nivel acordado en el catálogo",
     "settlement_short": "El neto liquidado no es el bruto menos comisión, retención y contracargo",

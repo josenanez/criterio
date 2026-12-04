@@ -36,7 +36,7 @@ Tú respondes por los trabajos de auditoría. Él llega con cada trabajo al lado
 **Lo que puede responder:** qué hallazgo está incompleto, qué hallazgo no tiene un papel que lo soporte, qué paso del programa no se ejecutó, qué papel no se revisó antes del informe, en qué no coincide el informe con los papeles, qué prioridad no es la que da la metodología y qué asignación tiene un posible impedimento.
 
 <!-- cae:comandos · generado por scripts/familias.py; no se edita a mano -->
-### Los nueve comandos
+### Los diez comandos
 
 > Se escriben con el prefijo del plugin: `/criterio-audit-work:` y autocompletar hace el resto. Es la única forma que resuelve en una sesión de Claude Code.
 
@@ -47,6 +47,7 @@ Tú respondes por los trabajos de auditoría. Él llega con cada trabajo al lado
 | `/criterio-audit-work:work-scan` | La ficha del periodo al día |
 | `/criterio-audit-work:finding-check` | Qué hallazgo está incompleto y por qué |
 | `/criterio-audit-work:workpaper-check` | Qué falta en la documentación de cada trabajo |
+| `/criterio-audit-work:sample-check` | Cualquier revisor saca la misma muestra |
 | `/criterio-audit-work:report-check` | Si el informe dice lo que dicen los papeles |
 | `/criterio-audit-work:objectivity-check` | Qué asignación hay que revisar |
 | `/criterio-audit-work:work-wake` | Los trabajos al día sin que nadie se acuerde |
@@ -56,7 +57,7 @@ Tú respondes por los trabajos de auditoría. Él llega con cada trabajo al lado
 `work-setup` va primero porque los demás lo necesitan, y `work-wake` es el que se le pone a un reloj.
 
 <!-- cae:skills · generado por scripts/familias.py; no se edita a mano -->
-### Los tres skills
+### Los cuatro skills
 
 Se cargan solos cuando el tema aparece. Son el conocimiento que los comandos comparten, y se consultan como un manual.
 
@@ -64,6 +65,7 @@ Se cargan solos cuando el tema aparece. Son el conocimiento que los comandos com
 |---|---|---|
 | `audit-intake` | La estructura recomendada de la carpeta de auditoría, qué va en cada carpeta y qué agente la usa, cómo se nombran los trabajos y qué hacer con lo que no encaja | Copia de Prudencia · también en Remedios |
 | `audit-methodology` | La metodología de auditoría en la configuración: los ciclos por nivel de riesgo, la escala de prioridad con su impacto y su probabilidad, quién aprueba el plan, el programa y los papeles, y cuántas reprogramaciones se permiten | Copia de Prudencia · también en Remedios |
+| `audit-sampling` | Las muestras de auditoría contra su semilla, su población y el mínimo de la metodología | Propio |
 | `finding-record` | Cómo se lleva a la ficha cada hallazgo: su criterio, su condición, su causa o la razón por la que no se identificó, su efecto, su impacto, su probabilidad, su prioridad, los papeles que cita y lo que dice el informe, con la cita | Propio |
 <!-- /cae:skills -->
 

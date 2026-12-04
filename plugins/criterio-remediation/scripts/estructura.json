@@ -41,7 +41,9 @@
             "^informe",
             "^program",
             "^workpaper",
-            "^report"
+            "^report",
+            "^muestras",
+            "^poblacion"
           ]
         },
         {

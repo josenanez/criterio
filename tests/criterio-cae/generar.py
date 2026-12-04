@@ -271,6 +271,40 @@ def _hoja(h: dict) -> str:
     return f"\n## Hallazgo {h['id']}\n\n" + "\n".join(f"- {f}" for f in filas) + "\n"
 
 
+# El muestreo (audit-sampling): las muestras de cada entidad y sus poblaciones.
+MUESTREO = {"banca-co": ["no_reproduce", "sin_semilla"], "cooperativa-pe": ["bajo_minimo"], "banca-mx": ["no_reproduce"], "seguros-cl": ["sin_semilla"],
+            "banca-pa": ["bajo_minimo", "no_reproduce"], "mineria-pe": ["sin_semilla"], "publica-co": ["no_reproduce"]}
+MINIMO_MUESTRA = 25
+
+
+def muestras_material(e: dict, docs: Path, esp) -> bool:
+    if e["pais"] == "BR":
+        return False
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent.parent / "plugins" / "criterio-audit-work" / "scripts"))
+    import auditoria as AU
+    s = MUESTREO.get(e["carpeta"], [])
+    ids = [f"PAG-{i:04d}" for i in range(1, 401)]
+    pob = docs / "20-trabajos" / "poblacion-pagos-2026.csv"
+    pob.parent.mkdir(parents=True, exist_ok=True)
+    pob.write_text("id\n" + "\n".join(ids) + "\n", encoding="utf-8")
+    sel = AU.muestra(ids, 30, 20261101)
+    filas = [["trabajo", "prueba", "poblacion", "tamano", "metodo", "semilla", "seleccionados"],
+             ["AT-2026-07", "Pagos a proveedores", "20-trabajos/poblacion-pagos-2026.csv", 30, "aleatorio", 20261101, " ".join(sel)],
+             ["AT-2026-07", "Contratos de alto valor", "", 25, "juicio", "", ""]]
+    if "no_reproduce" in s:
+        otra = AU.muestra(ids, 30, 7)
+        filas.append(["AT-2026-09", "Desembolsos", "20-trabajos/poblacion-pagos-2026.csv", 30, "aleatorio", 20261102, " ".join(otra)])
+        esp("sample_not_reproducible", "reproduce:at_2026_09:desembolsos")
+    if "sin_semilla" in s:
+        filas.append(["AT-2026-09", "Accesos privilegiados", "", 30, "aleatorio", "", ""])
+        esp("sample_without_seed", "semilla:at_2026_09:accesos_privilegiados")
+    if "bajo_minimo" in s:
+        filas.append(["AT-2026-10", "Conciliaciones", "", 12, "juicio", "", ""])
+        esp("sample_below_minimum", "tamano:at_2026_10:conciliaciones")
+    (docs / "20-trabajos" / "muestras.csv").write_text("\n".join(";".join(str(c) for c in f) for f in filas) + "\n", encoding="utf-8")
+    return True
+
+
 def construir(e: dict) -> dict:
     """La carpeta de una entidad y su clave."""
     s = e["siembra"]
@@ -496,6 +530,8 @@ def construir(e: dict) -> dict:
     explicaciones = [] if "vencido" in s else [{"finding": "H-03", "date": "2026-10-01", "what": "El proveedor entrega en diciembre",
                                                  "source": "30-seguimiento/H-03/explicacion-del-atraso.pdf"}]
 
+    con_muestras = muestras_material(e, docs, esp)
+
     def cfg(rol: str) -> dict:
         return {"version": "0.1", "role": rol, "entity": {"id": e["id"], "name": e["nombre"], "country": e["pais"], "currency": e["moneda"]},
                 "paths": {"documents": f"auditoria/{nombre_carpeta}", "state": f"estado-auditoria/{nombre_carpeta}"}, "period": PERIODO, "publish_rostrum": False,
@@ -503,7 +539,7 @@ def construir(e: dict) -> dict:
                                 "risk_assessment_date": evaluacion, "risk_assessment_source": "00-referencia/metodologia-de-auditoria.pdf",
                                 "external_assessment_date": externa, "external_assessment_source": "00-referencia/metodologia-de-auditoria.pdf",
                                 "plan_approver": "Comité de auditoría", "priority": {"levels": [["Alta", 15], ["Media", 8], ["Baja", 1]]},
-                                "max_reschedules": 2},
+                                "max_reschedules": 2, **({"sampling": {"min_size": MINIMO_MUESTRA}} if con_muestras else {})},
                 "columns": {}, "report": {"language": "es"}, "execution": {"workers": 1}}
 
     clave = {"entidad": e["nombre"], "industria": e["industria"], "pais": e["pais"], "hoy": HOY.isoformat(), "periodo": PERIODO, "siembra": bool(s),

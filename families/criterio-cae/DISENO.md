@@ -57,6 +57,9 @@ here: they come from [`familia.json`](familia.json), [`carpetas.json`](carpetas.
 | `report_differs_from_workpapers` | The report carries a finding, a priority or a figure different from its papers |
 | `rating_inconsistent` | A finding's priority is not the one the methodology gives for its impact and likelihood (Standard 14.3) |
 | `auditor_reviews_own_work` | An auditor assigned to an assurance engagement was in charge of the audited activity in the previous twelve months (Standard 2.2) |
+| `sample_not_reproducible` | A random sample is not what its seed gives on its population |
+| `sample_below_minimum` | A sample is below the methodology's minimum |
+| `sample_without_seed` | A random sample does not record its seed |
 
 **Remedios · Finding follow-up**
 
@@ -95,10 +98,11 @@ here: they come from [`familia.json`](familia.json), [`carpetas.json`](carpetas.
 | 1 | `work-scan` | The programs, working papers and reports in `20-trabajos/`, and the period's record | Brings each new or changed finding into the record —its criteria, condition, cause, effect, priority and the papers it cites— and what the report says, with its citation; recalculates the signals | What went into the record; the documents not yet in it; the new signals; what could not be processed and why |
 | 2 | `finding-check` | The findings in the record and the priority scale in the configuration | Checks that each finding has its criteria, condition, effect, priority and root cause —or the reason it could not be identified—, and that its priority is the one the methodology gives for its impact and likelihood | Each finding with what it lacks and the priority the methodology gives |
 | 3 | `workpaper-check` | The work program and the index of working papers of each engagement in `20-trabajos/` | Checks that the program was approved before the first paper, that each step has its paper or the reason it does not apply, that each paper has its review and approval before the report and that each finding cites a paper that exists | Each engagement with its program, the steps with no paper, the papers with no review and the findings with no paper |
-| 4 | `report-check` | What the record holds from each engagement's report and working papers | Matches each finding in the report with the one in its papers: that it is there, with the same priority and the same figures | The differences between the report and the papers, each with both citations |
-| 5 | `objectivity-check` | Each engagement's assignments and the team's role history in `00-referencia/` | Matches each auditor assigned to an assurance engagement with the activities they were in charge of in the previous twelve months (Standard 2.2) | The assignments with a possible impairment, with the date and citation |
-| 6 | `work-wake` | The configuration and the run log | Decides whether the engagements need processing —new documents or the weekly review— or a report with open signals, and runs it; if nothing is due, it stays quiet | What ran and why, or nothing |
-| 7 | `share-findings` | The trail of this agent's runs in this folder | Builds a summary with no data —which commands ran, how many signals, what could not be processed— and asks whether to share it; nothing is sent on its own | The summary and the question |
+| 4 | `sample-check` | `20-trabajos/muestras` and the populations it cites; the minimum in the methodology | Reproduces every random sample with its seed on its population and compares the size with the minimum | Each sample with its method, size, seed, population and whether it reproduces |
+| 5 | `report-check` | What the record holds from each engagement's report and working papers | Matches each finding in the report with the one in its papers: that it is there, with the same priority and the same figures | The differences between the report and the papers, each with both citations |
+| 6 | `objectivity-check` | Each engagement's assignments and the team's role history in `00-referencia/` | Matches each auditor assigned to an assurance engagement with the activities they were in charge of in the previous twelve months (Standard 2.2) | The assignments with a possible impairment, with the date and citation |
+| 7 | `work-wake` | The configuration and the run log | Decides whether the engagements need processing —new documents or the weekly review— or a report with open signals, and runs it; if nothing is due, it stays quiet | What ran and why, or nothing |
+| 8 | `share-findings` | The trail of this agent's runs in this folder | Builds a summary with no data —which commands ran, how many signals, what could not be processed— and asks whether to share it; nothing is sent on its own | The summary and the question |
 <!-- /cae:comandos-justo -->
 
 ## Remedios's commands, in order of importance

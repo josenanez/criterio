@@ -8,6 +8,24 @@
 # correr solo: un import a la ruta del otro plugin funciona en el repositorio y
 # falla en el equipo de quien lo instaló.
 # ─────────────────────────────────────────────────────────────────────────────
+# ─────────────────────────────────────────────────────────────────────────────
+# COPIA. No se edita aquí.
+#
+# La fuente es plugins/criterio-audit-plan/scripts/auditoria.py. Este archivo lo escribe
+# scripts/sincronizar.py, y tests/coherencia.py falla si las dos versiones se
+# separan. Se copia en vez de importarse porque un plugin instalado tiene que
+# correr solo: un import a la ruta del otro plugin funciona en el repositorio y
+# falla en el equipo de quien lo instaló.
+# ─────────────────────────────────────────────────────────────────────────────
+# ─────────────────────────────────────────────────────────────────────────────
+# COPIA. No se edita aquí.
+#
+# La fuente es plugins/criterio-audit-plan/scripts/auditoria.py. Este archivo lo escribe
+# scripts/sincronizar.py, y tests/coherencia.py falla si las dos versiones se
+# separan. Se copia en vez de importarse porque un plugin instalado tiene que
+# correr solo: un import a la ruta del otro plugin funciona en el repositorio y
+# falla en el equipo de quien lo instaló.
+# ─────────────────────────────────────────────────────────────────────────────
 # -*- coding: utf-8 -*-
 """El motor de la familia CAE: lo que calcula el código para Prudencia, Justo y Remedios.
 
@@ -276,6 +294,7 @@ SEVERIDAD = {
     "risk_assessment_outdated": 3, "plan_area_not_considered": 3, "engagement_behind_schedule": 3, "plan_hours_exceed_capacity": 3,
     "external_assessment_overdue": 3, "procedure_not_executed": 3, "workpaper_not_reviewed": 3, "rating_inconsistent": 3,
     "due_date_extended_repeatedly": 3,
+    "sample_not_reproducible": 2, "sample_below_minimum": 2, "sample_without_seed": 3,
 }
 N.SEVERIDAD.update(SEVERIDAD)
 
@@ -551,6 +570,61 @@ def revisar_ficha_justo(f: dict) -> list[str]:
     return p
 
 
+def muestra(ids: list[str], tamano: int, semilla: int) -> list[str]:
+    """La muestra que el código saca de una población: los identificadores ordenados y `random.Random(semilla).sample`.
+    Con la misma población, el mismo tamaño y la misma semilla, cualquiera la reproduce."""
+    import random
+    orden = sorted({str(i).strip() for i in ids if str(i).strip()})
+    return sorted(random.Random(int(semilla)).sample(orden, min(int(tamano), len(orden))))
+
+
+def muestras(cfg: dict) -> dict:
+    """Las muestras de cada prueba, en `20-trabajos/muestras.*`: trabajo, prueba, poblacion (el archivo
+    con una columna `id`), tamano, metodo, semilla y seleccionados (los identificadores, separados por
+    coma). Una muestra aleatoria se reproduce con su semilla; el tamaño se compara con el mínimo de la
+    metodología (`sampling.min_size`)."""
+    docs = cfg["_docs"]
+    out = {"muestras": [], "alertas": [], "no_procesado": []}
+    f = N.buscar(docs / "20-trabajos", "muestras")
+    if not f:
+        return out
+    t = N.Tabla(f[0], ["trabajo", "prueba", "tamano"], ["poblacion", "metodo", "semilla", "seleccionados"], (cfg.get("columns") or {}).get("samples"))
+    if t.faltan:
+        out["no_procesado"].append({"archivo": rel(t.ruta, docs), "motivo": f"faltan las columnas {', '.join(t.faltan)}"})
+        return out
+    minimo = numero(((cfg.get("methodology") or {}).get("sampling") or {}).get("min_size"))
+    for x in t.filas:
+        n = int(numero(x["tamano"]) or 0)
+        aleatorio = norm(x.get("metodo") or "aleatorio").startswith(("aleator", "random", "azar"))
+        sem = numero(x.get("semilla"))
+        sel = sorted({s for s in re.split(r"[,;\s]+", str(x.get("seleccionados") or "")) if s})
+        cita = t.cita(x, docs)
+        clave = f"{norm(x['trabajo'])}:{norm(x['prueba'])}"
+        fila = {"trabajo": x["trabajo"], "prueba": x["prueba"], "tamano": n, "metodo": x.get("metodo") or "aleatorio", "semilla": int(sem) if sem is not None else None,
+                "poblacion": None, "reproduce": None}
+        if minimo and n < minimo:
+            out["alertas"].append(alerta("sample_below_minimum", f"{x['trabajo']} · {x['prueba']}: la muestra es de {n} y la metodología pide al menos {int(minimo)}",
+                                         cita, clave=f"tamano:{clave}"))
+        if aleatorio and sem is None:
+            out["alertas"].append(alerta("sample_without_seed", f"{x['trabajo']} · {x['prueba']}: la muestra es aleatoria y no registra su semilla; nadie la puede reproducir",
+                                         cita, clave=f"semilla:{clave}"))
+        elif aleatorio and x.get("poblacion") and sel:
+            rp = docs / str(x["poblacion"]).strip()
+            if not rp.is_file():
+                out["no_procesado"].append({"archivo": rel(t.ruta, docs), "motivo": f"fila {x['_fila']}: la población {x['poblacion']} no está en la carpeta"})
+            else:
+                tp = N.Tabla(rp, ["id"], [])
+                ids = [r["id"] for r in tp.filas] if not tp.faltan else []
+                fila["poblacion"] = len(ids)
+                esperada = muestra(ids, n, int(sem))
+                fila["reproduce"] = esperada == sel
+                if ids and esperada != sel:
+                    out["alertas"].append(alerta("sample_not_reproducible", f"{x['trabajo']} · {x['prueba']}: con la semilla {int(sem)} la muestra de {n} sobre {len(ids)} partidas no es la que se registró "
+                                                 f"({len(set(sel) - set(esperada))} seleccionadas que la semilla no da)", [cita, {"archivo": rel(rp, docs)}], clave=f"reproduce:{clave}"))
+        out["muestras"].append(fila)
+    return out
+
+
 def justo(cfg: dict, periodo: str, hoy: dt.date) -> dict:
     N._PAIS[0] = N.pais_de(cfg)
     docs = cfg["_docs"]
@@ -665,7 +739,11 @@ def justo(cfg: dict, periodo: str, hoy: dt.date) -> dict:
             al.append(alerta("auditor_reviews_own_work", f"{x['trabajo']}: {x['auditor']} está asignado a un trabajo de aseguramiento sobre {x.get('unidad')}, que tuvo a su cargo "
                              f"hasta el {iso(hasta)}, dentro de los doce meses anteriores al {iso(ini)} (norma 2.2)", [asig.cita(x, docs), cargos.cita(c, docs)],
                              clave=f"objetividad:{x['trabajo']}:{norm(x['auditor'])}"))
+    mu_ = muestras(cfg)
+    al += mu_.pop("alertas")
+    no_proc += mu_.pop("no_procesado")
     partes = {
+        "sample-check": mu_,
         "work-scan": {"trabajos": len(trabajos), "hallazgos": len(hallazgos), "fuentes": ["F-01"]},
         "finding-check": {"hallazgos": hallazgos, "escala": [[n, v] for n, v in escala(cfg)], "fuentes": ["F-01"]},
         "workpaper-check": {"trabajos": trabajos, "fuentes": ["F-01"]},
@@ -805,6 +883,7 @@ SENALES_DE = {
     "workpaper-check": {"work_program_not_approved", "procedure_not_executed", "workpaper_not_reviewed", "finding_without_workpaper"},
     "report-check": {"report_differs_from_workpapers"},
     "objectivity-check": {"auditor_reviews_own_work"},
+    "sample-check": {"sample_not_reproducible", "sample_below_minimum", "sample_without_seed"},
     "action-status": {"action_plan_missing", "action_plan_overdue", "due_date_extended_repeatedly"},
     "closure-check": {"closure_without_evidence", "finding_repeated"},
     "committee-brief": {"action_plan_overdue", "finding_repeated", "risk_accepted_not_escalated", "external_finding_untracked"},
@@ -824,6 +903,12 @@ def _cuerpo(r: dict, comando: str, p: dict | None) -> list[str]:
     l: list[str] = []
     if not p:
         return l
+    if comando == "sample-check":
+        if p["muestras"]:
+            l += ["| Trabajo | Prueba | Método | Tamaño | Semilla | Población | Se reproduce |", "|---|---|---|---|---|---|---|"]
+            l += [f"| {x['trabajo']} | {x['prueba']} | {x['metodo']} | {x['tamano']} | {x['semilla'] if x['semilla'] is not None else '—'} | {x['poblacion'] if x['poblacion'] is not None else '—'} | {'—' if x['reproduce'] is None else ('sí' if x['reproduce'] else 'no')} |" for x in p["muestras"]]
+            return l + ["", "La muestra aleatoria se reproduce así: los identificadores de la población ordenados y `random.Random(semilla).sample` con el tamaño registrado.", ""]
+        return l + ["No hay muestras registradas en `20-trabajos/muestras`.", ""]
     if comando == "plan-scan":
         l += [f"**Trabajos activos en el plan:** {p['trabajos']} · **Riesgos en la matriz:** {p['riesgos']} · **Unidades del universo:** {p['unidades']} · "
               f"**Aprobaciones en la ficha:** {p['aprobaciones']}.", ""]
@@ -1065,6 +1150,20 @@ def selftest() -> int:
         md = reporte(r, "committee-brief", "0.0.0")
         ok("el reporte sigue el orden común", [x for x in md.splitlines() if x.startswith("## ")],
            ["## Lo que hay que atender", "## El resultado", "## Lo que no se pudo procesar", "## Las preguntas que hizo", "## Fuentes"])
+    import tempfile as _tfj
+    with _tfj.TemporaryDirectory() as tj_:
+        dj = Path(tj_)
+        ids = [f"P-{i:03d}" for i in range(1, 101)]
+        _csv(dj / "20-trabajos" / "poblacion-pagos.csv", [["id"]] + [[i] for i in ids])
+        buena = ",".join(muestra(ids, 10, 42))
+        _csv(dj / "20-trabajos" / "muestras.csv", [["trabajo", "prueba", "poblacion", "tamano", "metodo", "semilla", "seleccionados"],
+             ["AT-1", "Pagos", "20-trabajos/poblacion-pagos.csv", "10", "aleatorio", "42", buena],
+             ["AT-1", "Pagos dos", "20-trabajos/poblacion-pagos.csv", "10", "aleatorio", "42", "P-001,P-002,P-003,P-004,P-005,P-006,P-007,P-008,P-009,P-010"],
+             ["AT-2", "Accesos", "", "8", "aleatorio", "", ""], ["AT-3", "Contratos", "", "25", "juicio", "", ""]])
+        rj = muestras({"_docs": dj, "methodology": {"sampling": {"min_size": 10}}})
+        ok("muestras: la que no se reproduce con su semilla, la aleatoria sin semilla y la que no llega al mínimo",
+           sorted((a["signal"], a["key"]) for a in rj["alertas"]),
+           [("sample_below_minimum", "tamano:at_2:accesos"), ("sample_not_reproducible", "reproduce:at_1:pagos_dos"), ("sample_without_seed", "semilla:at_2:accesos")])
     print(f"\n{'Todo bien' if not fallas else str(len(fallas)) + ' fallas'}.")
     return 1 if fallas else 0
 

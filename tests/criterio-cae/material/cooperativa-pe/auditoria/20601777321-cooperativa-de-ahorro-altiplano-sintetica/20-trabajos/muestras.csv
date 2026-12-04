@@ -1,0 +1,4 @@
+trabajo;prueba;poblacion;tamano;metodo;semilla;seleccionados
+AT-2026-07;Pagos a proveedores;20-trabajos/poblacion-pagos-2026.csv;30;aleatorio;20261101;PAG-0001 PAG-0004 PAG-0014 PAG-0023 PAG-0026 PAG-0031 PAG-0047 PAG-0053 PAG-0056 PAG-0060 PAG-0065 PAG-0070 PAG-0073 PAG-0096 PAG-0113 PAG-0141 PAG-0169 PAG-0182 PAG-0199 PAG-0202 PAG-0229 PAG-0251 PAG-0252 PAG-0254 PAG-0287 PAG-0320 PAG-0334 PAG-0351 PAG-0356 PAG-0378
+AT-2026-07;Contratos de alto valor;;25;juicio;;
+AT-2026-10;Conciliaciones;;12;juicio;;

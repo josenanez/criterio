@@ -322,6 +322,44 @@
     "sembrado": "tests/criterio-cae: el plan, los trabajos y el seguimiento de cada entidad con su clave",
     "esperado": "las señales de la clave del comando, ninguna de más; en los controles, ninguna"
    }
+  },
+  "sample-check": {
+   "funcion": "Cada muestra contra su semilla, su población y el mínimo de la metodología.",
+   "entrada": {
+    "argumento": "[AAAA-MM] o vacío",
+    "lee": [
+     "config",
+     "20-trabajos/muestras",
+     "las poblaciones que cita"
+    ]
+   },
+   "salida": {
+    "muestra": "Cada muestra con su método, tamaño, semilla, población y si se reproduce",
+    "escribe": [
+     "<estado>/trabajos/<AAAA-MM>/resultados.json",
+     "<estado>/trabajos/<AAAA-MM>/reporte-sample-check.md",
+     "<estado>/corridas/salida-sample-check.md"
+    ]
+   },
+   "reglas": {
+    "skills": [
+     "audit-sampling"
+    ],
+    "script": [
+     "corrida",
+     "reporte",
+     "terminos"
+    ],
+    "calcula": true
+   },
+   "corrida": {
+    "caso": true,
+    "tambien": []
+   },
+   "prueba": {
+    "sembrado": "tests/criterio-cae: las muestras y sus poblaciones de cada entidad con su clave",
+    "esperado": "las señales de la clave del comando, ninguna de más; en los controles, ninguna"
+   }
   }
  },
  "skills": {
@@ -366,6 +404,15 @@
     "workpaper_not_reviewed",
     "report_differs_from_workpapers",
     "rating_inconsistent"
+   ]
+  },
+  "audit-sampling": {
+   "decide": "Qué muestra no se reproduce, no tiene semilla o no llega al mínimo.",
+   "escribe": [],
+   "alimenta": [
+    "sample_not_reproducible",
+    "sample_below_minimum",
+    "sample_without_seed"
    ]
   }
  }

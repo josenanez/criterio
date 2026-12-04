@@ -53,7 +53,10 @@
             ]
           ]
         },
-        "max_reschedules": 2
+        "max_reschedules": 2,
+        "sampling": {
+          "min_size": 25
+        }
       },
       "columns": {},
       "report": {
@@ -110,7 +113,10 @@
             ]
           ]
         },
-        "max_reschedules": 2
+        "max_reschedules": 2,
+        "sampling": {
+          "min_size": 25
+        }
       },
       "columns": {},
       "report": {
@@ -167,7 +173,10 @@
             ]
           ]
         },
-        "max_reschedules": 2
+        "max_reschedules": 2,
+        "sampling": {
+          "min_size": 25
+        }
       },
       "columns": {},
       "report": {
@@ -418,6 +427,14 @@
     {
       "signal": "risk_assessment_outdated",
       "key": "evaluacion_de_riesgos"
+    },
+    {
+      "signal": "sample_below_minimum",
+      "key": "tamano:at_2026_10:conciliaciones"
+    },
+    {
+      "signal": "sample_not_reproducible",
+      "key": "reproduce:at_2026_09:desembolsos"
     },
     {
       "signal": "topical_requirement_missing",

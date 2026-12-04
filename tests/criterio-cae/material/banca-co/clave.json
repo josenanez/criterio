@@ -53,7 +53,10 @@
             ]
           ]
         },
-        "max_reschedules": 2
+        "max_reschedules": 2,
+        "sampling": {
+          "min_size": 25
+        }
       },
       "columns": {},
       "report": {
@@ -110,7 +113,10 @@
             ]
           ]
         },
-        "max_reschedules": 2
+        "max_reschedules": 2,
+        "sampling": {
+          "min_size": 25
+        }
       },
       "columns": {},
       "report": {
@@ -167,7 +173,10 @@
             ]
           ]
         },
-        "max_reschedules": 2
+        "max_reschedules": 2,
+        "sampling": {
+          "min_size": 25
+        }
       },
       "columns": {},
       "report": {
@@ -414,6 +423,14 @@
     {
       "signal": "risk_assessment_outdated",
       "key": "evaluacion_de_riesgos"
+    },
+    {
+      "signal": "sample_not_reproducible",
+      "key": "reproduce:at_2026_09:desembolsos"
+    },
+    {
+      "signal": "sample_without_seed",
+      "key": "semilla:at_2026_09:accesos_privilegiados"
     },
     {
       "signal": "topical_requirement_missing",

@@ -68,7 +68,7 @@ estado-auditoria/
 |---|---|---|
 | `00-referencia/` | El estatuto y la metodología de auditoría —los ciclos, la escala de prioridad, los plazos de seguimiento—, el informe de la última evaluación externa de calidad y el equipo: cada auditor con sus horas disponibles y los cargos que tuvo | Prudencia, Justo, Remedios |
 | `10-plan/` | El universo auditable, la matriz de riesgos de la segunda línea, el plan anual con sus trabajos y sus horas, y las actas del comité que lo aprueban y lo cambian | Prudencia |
-| `20-trabajos/` | Una carpeta por trabajo con su código: el programa de trabajo, el índice de papeles, los papeles de trabajo y el informe | Justo |
+| `20-trabajos/` | Una carpeta por trabajo con su código: el programa de trabajo, el índice de papeles, los papeles de trabajo y el informe; `muestras` con el registro de cada muestra y las poblaciones de donde salen | Justo |
 | `30-seguimiento/` | El registro de hallazgos y planes de acción, una carpeta por hallazgo con sus evidencias y explicaciones de atraso, el registro de riesgos aceptados y los informes del revisor fiscal, del auditor externo y del supervisor | Remedios |
 
 **`estado-auditoria/`** · Lo que escriben Prudencia, Justo y Remedios: la configuración, la ficha de cada periodo, los informes y los índices. Ninguna persona lo edita, y ningún agente escribe fuera de aquí.
@@ -100,7 +100,7 @@ Después, a cada agente se le pide en tus palabras, sin saber cómo se llama cad
 | | De qué responde | Lo que nunca hace | Su página | Sus pruebas |
 |---|---|---|---|---|
 | **Prudencia** · el plan de auditoría | El plan de auditoría contra el universo auditable y la matriz de riesgos: los riesgos altos sin un trabajo, las unidades que pasaron su ciclo, la evaluación de riesgos vencida, las áreas que el plan tiene que considerar, los cambios sin aprobación, los trabajos atrasados, las horas que no alcanzan, el requisito temático que falta y la evaluación externa de calidad | No aprueba el plan, no decide qué se audita, no emite una opinión y no copia el texto de las Normas | [criterio-audit-plan](../../plugins/criterio-audit-plan/README.es.md) · 9 comandos, 3 skills | [resultados](../../tests/criterio-audit-plan/RESULTADOS.md) |
-| **Justo** · los trabajos de auditoría | Cada trabajo contra su programa y sus papeles: el programa sin aprobar, el hallazgo sin su criterio, su condición, su causa, su efecto o su prioridad, el hallazgo sin papel, el paso sin ejecutar, el papel sin revisión, el informe que no dice lo que dicen los papeles, la prioridad que no da la metodología y el auditor que revisa lo que tuvo a su cargo | No emite una opinión, no firma ni aprueba un informe, no cambia la prioridad de un hallazgo, no edita un papel de trabajo y no califica a las personas | [criterio-audit-work](../../plugins/criterio-audit-work/README.es.md) · 9 comandos, 3 skills | [resultados](../../tests/criterio-audit-work/RESULTADOS.md) |
+| **Justo** · los trabajos de auditoría | Cada trabajo contra su programa y sus papeles: el programa sin aprobar, el hallazgo sin su criterio, su condición, su causa, su efecto o su prioridad, el hallazgo sin papel, el paso sin ejecutar, el papel sin revisión, el informe que no dice lo que dicen los papeles, la prioridad que no da la metodología y el auditor que revisa lo que tuvo a su cargo | No emite una opinión, no firma ni aprueba un informe, no cambia la prioridad de un hallazgo, no edita un papel de trabajo y no califica a las personas | [criterio-audit-work](../../plugins/criterio-audit-work/README.es.md) · 10 comandos, 4 skills | [resultados](../../tests/criterio-audit-work/RESULTADOS.md) |
 | **Remedios** · el seguimiento de los hallazgos | Cada hallazgo hasta su cierre: el plan de acción sin responsable o sin fecha, el vencido sin evidencia ni explicación, la fecha que se corre una y otra vez, el cierre sin evidencia o sin validación, el hallazgo que vuelve, el riesgo aceptado que no llegó a la alta dirección o al consejo y el hallazgo externo que no está en el registro | No cierra un hallazgo, no valida una evidencia por su cuenta, no acepta un riesgo y no comunica nada al comité: prepara lo que el responsable de auditoría lleva | [criterio-remediation](../../plugins/criterio-remediation/README.es.md) · 8 comandos, 3 skills | [resultados](../../tests/criterio-remediation/RESULTADOS.md) |
 | **Rostrum** · el portal | Publicar lo que escriben los agentes donde el equipo lo vea, y recibir la pregunta de quien no abre una carpeta | **No escribe en el estado ni recalcula nada**, y no decide nada | [criterio-server](../../plugins/criterio-server/README.es.md) · 3 comandos, uno para todas las familias | [resultados](../../tests/criterio-server/RESULTADOS.md) |
 <!-- /cae:familia-agentes -->
@@ -145,12 +145,13 @@ de más cuenta igual que una de menos.** Qué se siembra y qué no prueba el mat
 ## Los skills de la familia
 
 <!-- cae:skills-familia · generado por scripts/familias.py; no se edita a mano -->
-Cinco skills distintos entre los tres agentes. **Los que comparten son copias literales, no un módulo importado**: un plugin instalado tiene que correr solo. `scripts/sincronizar.py` las copia y `scripts/sincronizar.py --check` falla si se separan.
+Seis skills distintos entre los tres agentes. **Los que comparten son copias literales, no un módulo importado**: un plugin instalado tiene que correr solo. `scripts/sincronizar.py` las copia y `scripts/sincronizar.py --check` falla si se separan.
 
 | Skill | Prudencia | Justo | Remedios |
 |---|:--:|:--:|:--:|
 | `audit-intake` | ● | ● | ● |
 | `audit-methodology` | ● | ● | ● |
+| `audit-sampling` | · | ● | · |
 | `finding-record` | · | ● | · |
 | `follow-up-record` | · | · | ● |
 | `plan-record` | ● | · | · |
@@ -162,7 +163,7 @@ Cinco skills distintos entre los tres agentes. **Los que comparten son copias li
 | Agente | Se instala | Su prueba |
 |---|---|---|
 | **Prudencia** · El plan de auditoría | `criterio-audit-plan` · 9 comandos, 3 skills | El motor, probado; con el agente, todas las entidades del material, hasta la ronda 8 · [resultados](../../tests/criterio-audit-plan/RESULTADOS.md) |
-| **Justo** · Los trabajos de auditoría | `criterio-audit-work` · 9 comandos, 3 skills | El motor, probado; con el agente, todas las entidades del material, hasta la ronda 8 · [resultados](../../tests/criterio-audit-work/RESULTADOS.md) |
+| **Justo** · Los trabajos de auditoría | `criterio-audit-work` · 10 comandos, 4 skills | El motor, probado; con el agente, todas las entidades del material, hasta la ronda 8 · [resultados](../../tests/criterio-audit-work/RESULTADOS.md) |
 | **Remedios** · El seguimiento de los hallazgos | `criterio-remediation` · 8 comandos, 3 skills | El motor, probado; con el agente, todas las entidades del material, hasta la ronda 8 · [resultados](../../tests/criterio-remediation/RESULTADOS.md) |
 | **Rostrum** · el portal | `criterio-server` · 3 comandos, para todas las familias | — |
 

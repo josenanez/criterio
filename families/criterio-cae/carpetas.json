@@ -53,8 +53,8 @@
           "agentes": [
             "justo"
           ],
-          "es": "Una carpeta por trabajo con su código: el programa de trabajo, el índice de papeles, los papeles de trabajo y el informe",
-          "en": "One folder per engagement with its code: the work program, the index of working papers, the working papers and the report",
+          "es": "Una carpeta por trabajo con su código: el programa de trabajo, el índice de papeles, los papeles de trabajo y el informe; `muestras` con el registro de cada muestra y las poblaciones de donde salen",
+          "en": "One folder per engagement with its code: the work program, the index of working papers, the working papers and the report; `muestras` with each sample record and the populations they come from",
           "patrones": [
             "^programa",
             "^indice",
@@ -63,7 +63,9 @@
             "^informe",
             "^program",
             "^workpaper",
-            "^report"
+            "^report",
+            "^muestras",
+            "^poblacion"
           ]
         },
         {

@@ -1,7 +1,7 @@
 {
   "nota": "Fuente única de los agentes, los comandos y las señales de la familia CAE: scripts/familias.py escribe sus tablas en DISENO.es.md y el portal las publica con scripts/criterio-familias.mjs. Cada carpeta que cita un comando está en carpetas.json y cada fuente, en fuentes.json.",
   "sigla": "cae",
- "lanzamiento": "2026-11-23",
+  "lanzamiento": "2026-11-23",
   "orden": 80,
   "categoria": "audit",
   "adr": "0033-la-familia-cae.md",
@@ -201,6 +201,21 @@
         "senales": [
           "risk_accepted_not_escalated",
           "external_finding_untracked"
+        ]
+      },
+      {
+        "es": [
+          "Muestreo",
+          "Muestras que no se reproducen, sin semilla o por debajo del mínimo"
+        ],
+        "en": [
+          "Sampling",
+          "Samples that do not reproduce, have no seed or fall below the minimum"
+        ],
+        "senales": [
+          "sample_not_reproducible",
+          "sample_below_minimum",
+          "sample_without_seed"
         ]
       }
     ]
@@ -549,8 +564,26 @@
           }
         },
         {
-          "id": "report-check",
+          "id": "sample-check",
           "n": 4,
+          "es": {
+            "etiqueta": "El muestreo",
+            "entrada": "`20-trabajos/muestras` y las poblaciones que cita; el mínimo en la metodología",
+            "proceso": "Reproduce cada muestra aleatoria con su semilla sobre su población y compara el tamaño con el mínimo",
+            "reporte": "Cada muestra con su método, tamaño, semilla, población y si se reproduce",
+            "entrega": "Cualquier revisor saca la misma muestra"
+          },
+          "en": {
+            "etiqueta": "Sampling",
+            "entrada": "`20-trabajos/muestras` and the populations it cites; the minimum in the methodology",
+            "proceso": "Reproduces every random sample with its seed on its population and compares the size with the minimum",
+            "reporte": "Each sample with its method, size, seed, population and whether it reproduces",
+            "entrega": "Any reviewer draws the same sample"
+          }
+        },
+        {
+          "id": "report-check",
+          "n": 5,
           "es": {
             "etiqueta": "El informe contra los papeles",
             "entrada": "Lo que la ficha registra del informe y de los papeles de cada trabajo",
@@ -568,7 +601,7 @@
         },
         {
           "id": "objectivity-check",
-          "n": 5,
+          "n": 6,
           "es": {
             "etiqueta": "Las asignaciones y la objetividad",
             "entrada": "Las asignaciones de cada trabajo y la historia de cargos del equipo en `00-referencia/`",
@@ -586,7 +619,7 @@
         },
         {
           "id": "work-wake",
-          "n": 6,
+          "n": 7,
           "es": {
             "etiqueta": "Qué toca hoy",
             "entrada": "La configuración y el registro de corridas",
@@ -604,7 +637,7 @@
         },
         {
           "id": "share-findings",
-          "n": 7,
+          "n": 8,
           "es": {
             "etiqueta": "Compartir hallazgos",
             "entrada": "El rastro de las corridas de este agente en esta carpeta",
@@ -661,6 +694,21 @@
           "id": "auditor_reviews_own_work",
           "es": "Un auditor asignado a un trabajo de aseguramiento tuvo a su cargo la actividad auditada en los doce meses anteriores (norma 2.2)",
           "en": "An auditor assigned to an assurance engagement was in charge of the audited activity in the previous twelve months (Standard 2.2)"
+        },
+        {
+          "id": "sample_not_reproducible",
+          "es": "Una muestra aleatoria no es la que da su semilla sobre su población",
+          "en": "A random sample is not what its seed gives on its population"
+        },
+        {
+          "id": "sample_below_minimum",
+          "es": "Una muestra está por debajo del mínimo de la metodología",
+          "en": "A sample is below the methodology's minimum"
+        },
+        {
+          "id": "sample_without_seed",
+          "es": "Una muestra aleatoria no registra su semilla",
+          "en": "A random sample does not record its seed"
         }
       ]
     },
@@ -868,9 +916,9 @@
       "es": "La metodología de auditoría en la configuración: los ciclos por nivel de riesgo, la escala de prioridad con su impacto y su probabilidad, quién aprueba el plan, el programa y los papeles, y cuántas reprogramaciones se permiten",
       "en": "The audit methodology in the configuration: the cycles by risk level, the priority scale with its impact and likelihood, who approves the plan, the program and the papers, and how many reschedules are allowed"
     },
-    "plan-record": {
-      "es": "Cómo se lleva a la ficha cada acta del comité: qué trabajo agrega, cancela o aplaza, quién lo aprobó y la cita",
-      "en": "How each committee minute goes into the record: which engagement it adds, cancels or postpones, who approved it and the citation"
+    "audit-sampling": {
+      "es": "Las muestras de auditoría contra su semilla, su población y el mínimo de la metodología",
+      "en": "Audit samples against their seed, population and the methodology's minimum"
     },
     "finding-record": {
       "es": "Cómo se lleva a la ficha cada hallazgo: su criterio, su condición, su causa o la razón por la que no se identificó, su efecto, su impacto, su probabilidad, su prioridad, los papeles que cita y lo que dice el informe, con la cita",
@@ -879,6 +927,10 @@
     "follow-up-record": {
       "es": "Cómo se lleva a la ficha cada evidencia de implementación, cada explicación de atraso y cada hallazgo de un informe externo, con la cita",
       "en": "How each piece of implementation evidence, each explanation of delay and each finding in an external report goes into the record, with the citation"
+    },
+    "plan-record": {
+      "es": "Cómo se lleva a la ficha cada acta del comité: qué trabajo agrega, cancela o aplaza, quién lo aprobó y la cita",
+      "en": "How each committee minute goes into the record: which engagement it adds, cancels or postpones, who approved it and the citation"
     }
   },
   "impresora": {

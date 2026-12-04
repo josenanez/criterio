@@ -67,7 +67,7 @@ estado-auditoria/
 |---|---|---|
 | `00-referencia/` | The audit charter and methodology —the cycles, the priority scale, the follow-up deadlines—, the report of the last external quality assessment and the team: each auditor with their available hours and the roles they held | Prudencia, Justo, Remedios |
 | `10-plan/` | The audit universe, the second line's risk matrix, the annual plan with its engagements and hours, and the committee minutes that approve and change it | Prudencia |
-| `20-trabajos/` | One folder per engagement with its code: the work program, the index of working papers, the working papers and the report | Justo |
+| `20-trabajos/` | One folder per engagement with its code: the work program, the index of working papers, the working papers and the report; `muestras` with each sample record and the populations they come from | Justo |
 | `30-seguimiento/` | The findings and action-plan register, one folder per finding with its evidence and explanations of delay, the accepted-risk register and the reports of the statutory auditor, the external auditor and the supervisor | Remedios |
 
 **`estado-auditoria/`** · What Prudencia, Justo and Remedios write: the configuration, each period's record, the reports and the indexes. No person edits it, and no agent writes anywhere else.
@@ -99,7 +99,7 @@ Afterwards you ask each agent in your own words, without knowing what each comma
 | | What it answers for | What it never does | Its page | Its tests |
 |---|---|---|---|---|
 | **Prudencia** · the audit plan | The audit plan against the audit universe and the risk matrix: high risks with no engagement, units past their cycle, an outdated risk assessment, the areas the plan has to consider, unapproved changes, late engagements, hours that do not add up, a missing topical requirement and the external quality assessment | It does not approve the plan, decide what is audited, issue an opinion or copy the text of the Standards | [criterio-audit-plan](../../plugins/criterio-audit-plan/README.md) · 9 commands, 3 skills | [results](../../tests/criterio-audit-plan/RESULTADOS.md) |
-| **Justo** · audit engagements | Each engagement against its program and its working papers: an unapproved program, a finding without its criteria, condition, cause, effect or priority, a finding with no working paper, an unexecuted step, an unreviewed paper, a report that does not say what the papers say, a priority the methodology does not give and an auditor reviewing what they were in charge of | It does not issue an opinion, sign or approve a report, change a finding's priority, edit a working paper or rate people | [criterio-audit-work](../../plugins/criterio-audit-work/README.md) · 9 commands, 3 skills | [results](../../tests/criterio-audit-work/RESULTADOS.md) |
+| **Justo** · audit engagements | Each engagement against its program and its working papers: an unapproved program, a finding without its criteria, condition, cause, effect or priority, a finding with no working paper, an unexecuted step, an unreviewed paper, a report that does not say what the papers say, a priority the methodology does not give and an auditor reviewing what they were in charge of | It does not issue an opinion, sign or approve a report, change a finding's priority, edit a working paper or rate people | [criterio-audit-work](../../plugins/criterio-audit-work/README.md) · 10 commands, 4 skills | [results](../../tests/criterio-audit-work/RESULTADOS.md) |
 | **Remedios** · finding follow-up | Each finding until it is closed: an action plan with no owner or date, an overdue one with no evidence or explanation, a date pushed back again and again, a closure with no evidence or validation, a finding that comes back, an accepted risk that did not reach senior management or the board and an external finding missing from the register | It does not close a finding, validate evidence on its own, accept a risk or communicate anything to the committee: it prepares what the chief audit executive takes there | [criterio-remediation](../../plugins/criterio-remediation/README.md) · 8 commands, 3 skills | [results](../../tests/criterio-remediation/RESULTADOS.md) |
 | **Rostrum** · the portal | Publishing what the agents write where the team will see it, and taking the question from whoever will not open a folder | **Never writes the state or recalculates anything**, and decides nothing | [criterio-server](../../plugins/criterio-server/README.md) · 3 commands, one for every family | [results](../../tests/criterio-server/RESULTADOS.md) |
 <!-- /cae:familia-agentes -->
@@ -144,12 +144,13 @@ counts the same as one too few.** What is planted and what the material does not
 ## The family's skills
 
 <!-- cae:skills-familia · generado por scripts/familias.py; no se edita a mano -->
-Five distinct skills across the three agents. **The ones they share are literal copies, not an imported module**: an installed plugin has to run on its own. `scripts/sincronizar.py` copies them and `scripts/sincronizar.py --check` fails if they drift.
+Six distinct skills across the three agents. **The ones they share are literal copies, not an imported module**: an installed plugin has to run on its own. `scripts/sincronizar.py` copies them and `scripts/sincronizar.py --check` fails if they drift.
 
 | Skill | Prudencia | Justo | Remedios |
 |---|:--:|:--:|:--:|
 | `audit-intake` | ● | ● | ● |
 | `audit-methodology` | ● | ● | ● |
+| `audit-sampling` | · | ● | · |
 | `finding-record` | · | ● | · |
 | `follow-up-record` | · | · | ● |
 | `plan-record` | ● | · | · |
@@ -161,7 +162,7 @@ Five distinct skills across the three agents. **The ones they share are literal 
 | Agent | Installs as | Its test |
 |---|---|---|
 | **Prudencia** · The audit plan | `criterio-audit-plan` · 9 commands, 3 skills | The engine, tested; with the agent, every entitie in the material, up to round 8 · [results](../../tests/criterio-audit-plan/RESULTADOS.md) |
-| **Justo** · Audit engagements | `criterio-audit-work` · 9 commands, 3 skills | The engine, tested; with the agent, every entitie in the material, up to round 8 · [results](../../tests/criterio-audit-work/RESULTADOS.md) |
+| **Justo** · Audit engagements | `criterio-audit-work` · 10 commands, 4 skills | The engine, tested; with the agent, every entitie in the material, up to round 8 · [results](../../tests/criterio-audit-work/RESULTADOS.md) |
 | **Remedios** · Finding follow-up | `criterio-remediation` · 8 commands, 3 skills | The engine, tested; with the agent, every entitie in the material, up to round 8 · [results](../../tests/criterio-remediation/RESULTADOS.md) |
 | **Rostrum** · the portal | `criterio-server` · 3 commands, for every family | — |
 

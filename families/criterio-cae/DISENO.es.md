@@ -57,6 +57,9 @@ salen de [`familia.json`](familia.json), [`carpetas.json`](carpetas.json) y [`fu
 | `report_differs_from_workpapers` | El informe trae un hallazgo, una prioridad o una cifra distinta a la de sus papeles |
 | `rating_inconsistent` | La prioridad de un hallazgo no es la que da la metodología para su impacto y su probabilidad (norma 14.3) |
 | `auditor_reviews_own_work` | Un auditor asignado a un trabajo de aseguramiento tuvo a su cargo la actividad auditada en los doce meses anteriores (norma 2.2) |
+| `sample_not_reproducible` | Una muestra aleatoria no es la que da su semilla sobre su población |
+| `sample_below_minimum` | Una muestra está por debajo del mínimo de la metodología |
+| `sample_without_seed` | Una muestra aleatoria no registra su semilla |
 
 **Remedios · El seguimiento de los hallazgos**
 
@@ -95,10 +98,11 @@ salen de [`familia.json`](familia.json), [`carpetas.json`](carpetas.json) y [`fu
 | 1 | `work-scan` | Los programas, los papeles y los informes de `20-trabajos/`, y la ficha del periodo | Lleva a la ficha cada hallazgo nuevo o cambiado —su criterio, su condición, su causa, su efecto, su prioridad y los papeles que cita— y lo que dice el informe, con la cita; recalcula las señales | Lo que entró a la ficha; los documentos que todavía no están en ella; las señales nuevas; lo que no se pudo procesar y por qué |
 | 2 | `finding-check` | Los hallazgos de la ficha y la escala de prioridad de la configuración | Revisa que cada hallazgo tenga su criterio, su condición, su efecto, su prioridad y su causa raíz —o la razón por la que no se pudo identificar—, y que su prioridad sea la que da la metodología para su impacto y su probabilidad | Cada hallazgo con lo que le falta y la prioridad que da la metodología |
 | 3 | `workpaper-check` | El programa de trabajo y el índice de papeles de cada trabajo en `20-trabajos/` | Revisa que el programa se haya aprobado antes del primer papel, que cada paso tenga su papel o la razón por la que no aplica, que cada papel tenga su revisión y su aprobación antes del informe y que cada hallazgo cite un papel que existe | Cada trabajo con el programa, los pasos sin papel, los papeles sin revisión y los hallazgos sin papel |
-| 4 | `report-check` | Lo que la ficha registra del informe y de los papeles de cada trabajo | Cruza cada hallazgo del informe con el de sus papeles: que esté, que tenga la misma prioridad y las mismas cifras | Las diferencias entre el informe y los papeles, cada una con las dos citas |
-| 5 | `objectivity-check` | Las asignaciones de cada trabajo y la historia de cargos del equipo en `00-referencia/` | Cruza cada auditor asignado a un trabajo de aseguramiento con las actividades que tuvo a su cargo en los doce meses anteriores (norma 2.2) | Las asignaciones con un posible impedimento, con la fecha y la cita |
-| 6 | `work-wake` | La configuración y el registro de corridas | Decide si toca procesar los trabajos —documentos nuevos o la revisión semanal— o un reporte con señales abiertas, y lo corre; si no toca nada, se calla | Lo que corrió y por qué, o nada |
-| 7 | `share-findings` | El rastro de las corridas de este agente en esta carpeta | Arma un resumen sin datos —qué comandos corrieron, cuántas señales, qué no se pudo procesar— y pregunta si se comparte; nada se envía solo | El resumen y la pregunta |
+| 4 | `sample-check` | `20-trabajos/muestras` y las poblaciones que cita; el mínimo en la metodología | Reproduce cada muestra aleatoria con su semilla sobre su población y compara el tamaño con el mínimo | Cada muestra con su método, tamaño, semilla, población y si se reproduce |
+| 5 | `report-check` | Lo que la ficha registra del informe y de los papeles de cada trabajo | Cruza cada hallazgo del informe con el de sus papeles: que esté, que tenga la misma prioridad y las mismas cifras | Las diferencias entre el informe y los papeles, cada una con las dos citas |
+| 6 | `objectivity-check` | Las asignaciones de cada trabajo y la historia de cargos del equipo en `00-referencia/` | Cruza cada auditor asignado a un trabajo de aseguramiento con las actividades que tuvo a su cargo en los doce meses anteriores (norma 2.2) | Las asignaciones con un posible impedimento, con la fecha y la cita |
+| 7 | `work-wake` | La configuración y el registro de corridas | Decide si toca procesar los trabajos —documentos nuevos o la revisión semanal— o un reporte con señales abiertas, y lo corre; si no toca nada, se calla | Lo que corrió y por qué, o nada |
+| 8 | `share-findings` | El rastro de las corridas de este agente en esta carpeta | Arma un resumen sin datos —qué comandos corrieron, cuántas señales, qué no se pudo procesar— y pregunta si se comparte; nada se envía solo | El resumen y la pregunta |
 <!-- /cae:comandos-justo -->
 
 ## Los comandos de Remedios, en orden de importancia

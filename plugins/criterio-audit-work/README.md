@@ -36,7 +36,7 @@ You are responsible for audit engagements. He comes with each engagement next to
 **What it can answer:** which finding is incomplete, which finding has no paper behind it, which program step was not executed, which paper was not reviewed before the report, where the report differs from the papers, which priority is not the methodology's and which assignment has a possible impairment.
 
 <!-- cae:comandos · generado por scripts/familias.py; no se edita a mano -->
-### The nine commands
+### The ten commands
 
 > They are typed with the plugin prefix: `/criterio-audit-work:` and autocomplete does the rest. It is the only form that resolves in a Claude Code session.
 
@@ -47,6 +47,7 @@ You are responsible for audit engagements. He comes with each engagement next to
 | `/criterio-audit-work:work-scan` | The period's record up to date |
 | `/criterio-audit-work:finding-check` | Which finding is incomplete and why |
 | `/criterio-audit-work:workpaper-check` | What is missing in each engagement's documentation |
+| `/criterio-audit-work:sample-check` | Any reviewer draws the same sample |
 | `/criterio-audit-work:report-check` | Whether the report says what the papers say |
 | `/criterio-audit-work:objectivity-check` | Which assignment needs a look |
 | `/criterio-audit-work:work-wake` | The engagements up to date without anyone remembering |
@@ -56,7 +57,7 @@ You are responsible for audit engagements. He comes with each engagement next to
 `work-setup` goes first because the others need it, and `work-wake` is the one you put on a clock.
 
 <!-- cae:skills · generado por scripts/familias.py; no se edita a mano -->
-### The three skills
+### The four skills
 
 They load on their own when the subject comes up. They are the knowledge the commands share, and they are consulted like a manual.
 
@@ -64,6 +65,7 @@ They load on their own when the subject comes up. They are the knowledge the com
 |---|---|---|
 | `audit-intake` | The recommended structure of the audit folder, what goes in each folder and which agent uses it, how engagements are named and what to do with what does not fit | Copy of Prudencia's · also in Remedios |
 | `audit-methodology` | The audit methodology in the configuration: the cycles by risk level, the priority scale with its impact and likelihood, who approves the plan, the program and the papers, and how many reschedules are allowed | Copy of Prudencia's · also in Remedios |
+| `audit-sampling` | Audit samples against their seed, population and the methodology's minimum | Own |
 | `finding-record` | How each finding goes into the record: its criteria, condition, cause or the reason it was not identified, effect, impact, likelihood, priority, the papers it cites and what the report says, with the citation | Own |
 <!-- /cae:skills -->
 
