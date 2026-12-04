@@ -49,6 +49,8 @@ periodo, un proyecto, una ruta—, lo pide el propio comando.
 | Contralor · Estado del cierre | `/criterio-finance:close-status` | El estado del cierre: lo declarado contra lo evidenciado, tarea por tarea del checklist, con la ruta crítica |
 | Contralor · Conciliación bancaria | `/criterio-finance:bank-reconcile` | La conciliación de cada cuenta bancaria del periodo, con sus partidas abiertas por antigüedad y la diferencia sin explicar |
 | Contralor · Conciliación de cuentas | `/criterio-finance:account-reconcile` | Cada cuenta contra su auxiliar —cartera, proveedores, inventarios, activos fijos, intercompañías— con la diferencia y la antigüedad de sus partidas |
+| Contralor · Conciliación operativa | `/criterio-finance:ops-reconcile` | Las interfaces del core contra lo contabilizado, lote por lote, y las cuentas puente y por aplicar con su antigüedad y su responsable |
+| Contralor · Liquidaciones de adquirentes | `/criterio-finance:acquirer-check` | Las ventas con tarjeta y por pasarela contra la liquidación del adquirente: lo que no se liquidó, el neto que no cuadra y la comisión sobre la tarifa pactada |
 | Contralor · Cuadre del balance y el mayor | `/criterio-finance:ledger-check` | El cuadre del balance de comprobación y del libro mayor, cuenta por cuenta, y los saldos contrarios a su naturaleza |
 | Contralor · Facturas electrónicas | `/criterio-finance:einvoice-check` | Todas las facturas electrónicas del periodo contra la contabilidad —no una muestra—: sin registro, registros sin factura, diferencias y duplicados |
 | Contralor · Paquete del auditor | `/criterio-finance:audit-pack` | El índice del paquete del auditor: cada requerimiento con su respuesta, su soporte y su estado; no mueve ni copia archivos |

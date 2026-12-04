@@ -1,463 +1,490 @@
 {
- "nota": "Fuente única de la hoja de ruta de la familia CFO: la escriben scripts/hoja.py en DISENO.es.md y, en josenanez.com, scripts/criterio-hoja-de-ruta.mjs del portal. Un incremento lleva versión cuando entra en una; «liberada» solo si esa versión está en registro/versiones.json. Los países que siguen se nombran en `paises`, con su código y su nombre: entran al registro único de países cuando pasan su ronda.",
- "incrementos": [
-  {
-   "incremento": 1,
-   "version": "0.8.0",
-   "estado": "liberada",
-   "industrias": [],
-   "es": {
-    "titulo": "Construida, con el motor probado y una primera ronda con el agente",
-    "entra": [
-     "Los comandos de Clara y Tomás, sus skills y el motor de cálculo",
-     "La factura electrónica de la DIAN y del SRI, procesada desde su fuente técnica oficial",
-     "La carpeta raíz que cada agente busca y, con permiso, marca",
-     "La familia en Rostrum, con lo que vence y dónde trabaja cada agente",
-     "La primera ronda con el agente: Clara y Tomás sobre banca y el control de Colombia, con los defectos que encontró corregidos"
-    ],
-    "prueba": "El motor, contra 4 industrias y 2 entidades de control; el agente, sobre banca y el control de Colombia"
-   },
-   "en": {
-    "titulo": "Built, with the engine tested and a first round with the agent",
-    "entra": [
-     "Clara and Tomás’s commands, their skills and the calculation engine",
-     "DIAN and SRI electronic invoicing, processed from its official technical source",
-     "The root folder each agent searches for and, with permission, marks",
-     "The family in Rostrum, with what falls due and where each agent works",
-     "The first round with the agent: Clara and Tomás on banking and the Colombian control, with the defects it found fixed"
-    ],
-    "prueba": "The engine, against 4 industries and 2 control entities; the agent, on banking and the Colombian control"
-   }
-  },
-  {
-   "incremento": 2,
-   "version": "0.9.0",
-   "estado": "liberada",
-   "industrias": [],
-   "es": {
-    "titulo": "La ronda completa con el agente",
-    "entra": [
-     "Clara y Tomás corren sus comandos sobre el material de las cuatro industrias, como la PMO en cada ronda",
-     "Lo que solo traen las actas, los correos y las cartas del auditor, extraído y calificado contra la clave",
-     "Con la ronda completa, la familia se declara probada"
-    ],
-    "prueba": "4 industrias y 2 entidades de control, con la clave que el agente no ve"
-   },
-   "en": {
-    "titulo": "The full round with the agent",
-    "entra": [
-     "Clara and Tomás run their commands on the material of the four industries, as the PMO does in every round",
-     "What only minutes, emails and auditor letters carry, extracted and graded against the key",
-     "With a full round, the family is declared tested"
-    ],
-    "prueba": "4 industries and 2 control entities, with the key the agent never sees"
-   }
-  },
-  {
-   "incremento": 3,
-   "version": "0.10.0",
-   "estado": "liberada",
-   "industrias": [],
-   "es": {
-    "titulo": "Áurea, Perú y los formatos de un área financiera real",
-    "entra": [
-     "Áurea, el tercer agente: la caja, los pagos y la deuda contra su política",
-     "Perú, con el lector de la factura electrónica de la SUNAT desde su guía oficial",
-     "El material de prueba en Excel, Word y PDF, como lo tiene un área financiera, y el extracto bancario en PDF procesado por el motor"
-    ],
-    "prueba": "La ronda 4, completa: los tres agentes sobre las nueve entidades de Colombia, Ecuador y Perú, con los defectos que encontraron sus rondas corregidos y verificados"
-   },
-   "en": {
-    "titulo": "Áurea, Peru and the formats of a real finance function",
-    "entra": [
-     "Áurea, the third agent: cash, payments and debt against their policy",
-     "Peru, with the SUNAT e-invoice reader built from its official guide",
-     "The test material in Excel, Word and PDF, as a finance area holds it, and the bank statement in PDF processed by the engine"
-    ],
-    "prueba": "Round 4, complete: the three agents on the nine entities of Colombia, Ecuador and Peru, with the defects their rounds found fixed and verified"
-   }
-  },
-  {
-   "incremento": 4,
-   "version": "0.11.0",
-   "estado": "liberada",
-   "industrias": [],
-   "paises": [
+  "nota": "Fuente única de la hoja de ruta de la familia CFO: la escriben scripts/hoja.py en DISENO.es.md y, en josenanez.com, scripts/criterio-hoja-de-ruta.mjs del portal. Un incremento lleva versión cuando entra en una; «liberada» solo si esa versión está en registro/versiones.json. Los países que siguen se nombran en `paises`, con su código y su nombre: entran al registro único de países cuando pasan su ronda.",
+  "incrementos": [
     {
-     "codigo": "CL",
-     "nombre": {
-      "es": "Chile",
-      "en": "Chile"
-     }
-    }
-   ],
-   "es": {
-    "titulo": "Chile",
-    "entra": [
-     "El lector de la factura electrónica de Chile, el DTE del SII (F-16), con el RUT y su dígito verificador",
-     "El IVA del 19 % (F-17) y las NIIF que adoptó el Colegio de Contadores (F-18)",
-     "Material de retail, minería y una entidad de control de Chile"
-    ],
-    "prueba": "La ronda 5: los tres agentes sobre las tres entidades de Chile, 26 de 26 señales, ninguna de más y 24 de 24 datos"
-   },
-   "en": {
-    "titulo": "Chile",
-    "entra": [
-     "The reader for Chile's electronic invoice, the SII DTE (F-16), with the RUT and its check digit",
-     "The 19% VAT (F-17) and the IFRS adopted by the Colegio de Contadores (F-18)",
-     "Material for retail, mining and a control entity in Chile"
-    ],
-    "prueba": "Round 5: the three agents on the three Chilean entities, 26 of 26 signals, none extra and 24 of 24 data points"
-   }
-  },
-  {
-   "incremento": 5,
-   "version": "0.12.0",
-   "estado": "liberada",
-   "industrias": [],
-   "paises": [
-    {
-     "codigo": "MX",
-     "nombre": {
-      "es": "México",
-      "en": "Mexico"
-     }
-    }
-   ],
-   "es": {
-    "titulo": "México",
-    "entra": [
-     "El lector del CFDI 4.0 del SAT, desde su guía de llenado (F-19), con el RFC",
-     "El IVA del 16 % del catálogo de la guía y el marco NIIF o NIF de cada entidad (F-20)",
-     "Material de banca, retail y una entidad de control de México"
-    ],
-    "prueba": "La ronda 6: los tres agentes sobre las tres entidades de México, 27 de 27 señales, ninguna de más y 24 de 24 datos"
-   },
-   "en": {
-    "titulo": "Mexico",
-    "entra": [
-     "The reader for the SAT's CFDI 4.0, from its filling guide (F-19), with the RFC",
-     "The 16% VAT from the guide's catalogue and each entity's IFRS or NIF framework (F-20)",
-     "Material for banking, retail and a control entity in Mexico"
-    ],
-    "prueba": "Round 6: the three agents on the three Mexican entities, 27 of 27 signals, none extra and 24 of 24 data points"
-   }
-  },
-  {
-   "incremento": 6,
-   "version": "1.0.0",
-   "estado": "liberada",
-   "industrias": [],
-   "paises": [
-    {
-     "codigo": "BR",
-     "nombre": {
-      "es": "Brasil",
-      "en": "Brazil"
-     }
-    }
-   ],
-   "es": {
-    "titulo": "Brasil",
-    "entra": [
-     "Su entrada en el registro de países, el lector de su factura electrónica y sus fuentes verificadas",
-     "Los documentos en portugués: el motor los procesa como los de los demás países"
-    ],
-    "prueba": "La ronda 7 con los tres agentes en Brasil, con los documentos en portugués: 24 de 24 señales, ninguna de más, y 24 de 25 datos; el defecto que encontró, en la clave, con su corrección"
-   },
-   "en": {
-    "titulo": "Brazil",
-    "entra": [
-     "Its entry in the country registry, the reader for its electronic invoice and its verified sources",
-     "Documents in Portuguese: the engine processes them like those of the other countries"
-    ],
-    "prueba": "Round 7 with the three agents in Brazil, with the documents in Portuguese: 24 of 24 signals, none extra, and 24 of 25 data points; the defect it found, in the key, with its fix"
-   }
-  },
-  {
-   "incremento": 7,
-   "version": "1.1.0",
-   "estado": "liberada",
-   "industrias": [],
-   "paises": [
-    {
-     "codigo": "AR",
-     "nombre": {
-      "es": "Argentina",
-      "en": "Argentina"
-     }
+      "incremento": 1,
+      "version": "0.8.0",
+      "estado": "liberada",
+      "industrias": [],
+      "es": {
+        "titulo": "Construida, con el motor probado y una primera ronda con el agente",
+        "entra": [
+          "Los comandos de Clara y Tomás, sus skills y el motor de cálculo",
+          "La factura electrónica de la DIAN y del SRI, procesada desde su fuente técnica oficial",
+          "La carpeta raíz que cada agente busca y, con permiso, marca",
+          "La familia en Rostrum, con lo que vence y dónde trabaja cada agente",
+          "La primera ronda con el agente: Clara y Tomás sobre banca y el control de Colombia, con los defectos que encontró corregidos"
+        ],
+        "prueba": "El motor, contra 4 industrias y 2 entidades de control; el agente, sobre banca y el control de Colombia"
+      },
+      "en": {
+        "titulo": "Built, with the engine tested and a first round with the agent",
+        "entra": [
+          "Clara and Tomás’s commands, their skills and the calculation engine",
+          "DIAN and SRI electronic invoicing, processed from its official technical source",
+          "The root folder each agent searches for and, with permission, marks",
+          "The family in Rostrum, with what falls due and where each agent works",
+          "The first round with the agent: Clara and Tomás on banking and the Colombian control, with the defects it found fixed"
+        ],
+        "prueba": "The engine, against 4 industries and 2 control entities; the agent, on banking and the Colombian control"
+      }
     },
     {
-     "codigo": "PA",
-     "nombre": {
-      "es": "Panamá",
-      "en": "Panama"
-     }
+      "incremento": 2,
+      "version": "0.9.0",
+      "estado": "liberada",
+      "industrias": [],
+      "es": {
+        "titulo": "La ronda completa con el agente",
+        "entra": [
+          "Clara y Tomás corren sus comandos sobre el material de las cuatro industrias, como la PMO en cada ronda",
+          "Lo que solo traen las actas, los correos y las cartas del auditor, extraído y calificado contra la clave",
+          "Con la ronda completa, la familia se declara probada"
+        ],
+        "prueba": "4 industrias y 2 entidades de control, con la clave que el agente no ve"
+      },
+      "en": {
+        "titulo": "The full round with the agent",
+        "entra": [
+          "Clara and Tomás run their commands on the material of the four industries, as the PMO does in every round",
+          "What only minutes, emails and auditor letters carry, extracted and graded against the key",
+          "With a full round, the family is declared tested"
+        ],
+        "prueba": "4 industries and 2 control entities, with the key the agent never sees"
+      }
     },
     {
-     "codigo": "GT",
-     "nombre": {
-      "es": "Guatemala",
-      "en": "Guatemala"
-     }
+      "incremento": 3,
+      "version": "0.10.0",
+      "estado": "liberada",
+      "industrias": [],
+      "es": {
+        "titulo": "Áurea, Perú y los formatos de un área financiera real",
+        "entra": [
+          "Áurea, el tercer agente: la caja, los pagos y la deuda contra su política",
+          "Perú, con el lector de la factura electrónica de la SUNAT desde su guía oficial",
+          "El material de prueba en Excel, Word y PDF, como lo tiene un área financiera, y el extracto bancario en PDF procesado por el motor"
+        ],
+        "prueba": "La ronda 4, completa: los tres agentes sobre las nueve entidades de Colombia, Ecuador y Perú, con los defectos que encontraron sus rondas corregidos y verificados"
+      },
+      "en": {
+        "titulo": "Áurea, Peru and the formats of a real finance function",
+        "entra": [
+          "Áurea, the third agent: cash, payments and debt against their policy",
+          "Peru, with the SUNAT e-invoice reader built from its official guide",
+          "The test material in Excel, Word and PDF, as a finance area holds it, and the bank statement in PDF processed by the engine"
+        ],
+        "prueba": "Round 4, complete: the three agents on the nine entities of Colombia, Ecuador and Peru, with the defects their rounds found fixed and verified"
+      }
     },
     {
-     "codigo": "CR",
-     "nombre": {
-      "es": "Costa Rica",
-      "en": "Costa Rica"
-     }
+      "incremento": 4,
+      "version": "0.11.0",
+      "estado": "liberada",
+      "industrias": [],
+      "paises": [
+        {
+          "codigo": "CL",
+          "nombre": {
+            "es": "Chile",
+            "en": "Chile"
+          }
+        }
+      ],
+      "es": {
+        "titulo": "Chile",
+        "entra": [
+          "El lector de la factura electrónica de Chile, el DTE del SII (F-16), con el RUT y su dígito verificador",
+          "El IVA del 19 % (F-17) y las NIIF que adoptó el Colegio de Contadores (F-18)",
+          "Material de retail, minería y una entidad de control de Chile"
+        ],
+        "prueba": "La ronda 5: los tres agentes sobre las tres entidades de Chile, 26 de 26 señales, ninguna de más y 24 de 24 datos"
+      },
+      "en": {
+        "titulo": "Chile",
+        "entra": [
+          "The reader for Chile's electronic invoice, the SII DTE (F-16), with the RUT and its check digit",
+          "The 19% VAT (F-17) and the IFRS adopted by the Colegio de Contadores (F-18)",
+          "Material for retail, mining and a control entity in Chile"
+        ],
+        "prueba": "Round 5: the three agents on the three Chilean entities, 26 of 26 signals, none extra and 24 of 24 data points"
+      }
+    },
+    {
+      "incremento": 5,
+      "version": "0.12.0",
+      "estado": "liberada",
+      "industrias": [],
+      "paises": [
+        {
+          "codigo": "MX",
+          "nombre": {
+            "es": "México",
+            "en": "Mexico"
+          }
+        }
+      ],
+      "es": {
+        "titulo": "México",
+        "entra": [
+          "El lector del CFDI 4.0 del SAT, desde su guía de llenado (F-19), con el RFC",
+          "El IVA del 16 % del catálogo de la guía y el marco NIIF o NIF de cada entidad (F-20)",
+          "Material de banca, retail y una entidad de control de México"
+        ],
+        "prueba": "La ronda 6: los tres agentes sobre las tres entidades de México, 27 de 27 señales, ninguna de más y 24 de 24 datos"
+      },
+      "en": {
+        "titulo": "Mexico",
+        "entra": [
+          "The reader for the SAT's CFDI 4.0, from its filling guide (F-19), with the RFC",
+          "The 16% VAT from the guide's catalogue and each entity's IFRS or NIF framework (F-20)",
+          "Material for banking, retail and a control entity in Mexico"
+        ],
+        "prueba": "Round 6: the three agents on the three Mexican entities, 27 of 27 signals, none extra and 24 of 24 data points"
+      }
+    },
+    {
+      "incremento": 6,
+      "version": "1.0.0",
+      "estado": "liberada",
+      "industrias": [],
+      "paises": [
+        {
+          "codigo": "BR",
+          "nombre": {
+            "es": "Brasil",
+            "en": "Brazil"
+          }
+        }
+      ],
+      "es": {
+        "titulo": "Brasil",
+        "entra": [
+          "Su entrada en el registro de países, el lector de su factura electrónica y sus fuentes verificadas",
+          "Los documentos en portugués: el motor los procesa como los de los demás países"
+        ],
+        "prueba": "La ronda 7 con los tres agentes en Brasil, con los documentos en portugués: 24 de 24 señales, ninguna de más, y 24 de 25 datos; el defecto que encontró, en la clave, con su corrección"
+      },
+      "en": {
+        "titulo": "Brazil",
+        "entra": [
+          "Its entry in the country registry, the reader for its electronic invoice and its verified sources",
+          "Documents in Portuguese: the engine processes them like those of the other countries"
+        ],
+        "prueba": "Round 7 with the three agents in Brazil, with the documents in Portuguese: 24 of 24 signals, none extra, and 24 of 25 data points; the defect it found, in the key, with its fix"
+      }
+    },
+    {
+      "incremento": 7,
+      "version": "1.1.0",
+      "estado": "liberada",
+      "industrias": [],
+      "paises": [
+        {
+          "codigo": "AR",
+          "nombre": {
+            "es": "Argentina",
+            "en": "Argentina"
+          }
+        },
+        {
+          "codigo": "PA",
+          "nombre": {
+            "es": "Panamá",
+            "en": "Panama"
+          }
+        },
+        {
+          "codigo": "GT",
+          "nombre": {
+            "es": "Guatemala",
+            "en": "Guatemala"
+          }
+        },
+        {
+          "codigo": "CR",
+          "nombre": {
+            "es": "Costa Rica",
+            "en": "Costa Rica"
+          }
+        }
+      ],
+      "es": {
+        "titulo": "Argentina, Panamá, Guatemala y Costa Rica",
+        "entra": [
+          "Su entrada en el registro de países, con sus fuentes verificadas",
+          "Los lectores de su factura electrónica: el comprobante de ARCA con su CAE, la factura de la DGI con su CUFE, la FEL de la SAT con su número de autorización y el comprobante 4.4 de Hacienda con su clave",
+          "Tres entidades de prueba por país, una de ellas de control, sin defectos sembrados"
+        ],
+        "prueba": "Las rondas 8 a 11 con los tres agentes, una por país"
+      },
+      "en": {
+        "titulo": "Argentina, Panama, Guatemala and Costa Rica",
+        "entra": [
+          "Their entry in the country registry, with their verified sources",
+          "The readers for their electronic invoices: the ARCA voucher with its CAE, the DGI invoice with its CUFE, the SAT FEL with its authorization number and the Hacienda 4.4 voucher with its key",
+          "Three test entities per country, one of them a control with no seeded defects"
+        ],
+        "prueba": "Rounds 8 to 11 with the three agents, one per country"
+      }
+    },
+    {
+      "incremento": 8,
+      "version": "1.2.0",
+      "estado": "liberada",
+      "industrias": [],
+      "paises": [
+        {
+          "codigo": "HN",
+          "nombre": {
+            "es": "Honduras",
+            "en": "Honduras"
+          }
+        }
+      ],
+      "es": {
+        "titulo": "Honduras",
+        "entra": [
+          "Su entrada en el registro de países, con sus fuentes verificadas",
+          "La factura como documento, sin XML: el agente extrae el CAI, el rango autorizado, la fecha límite de emisión y el número correlativo, y el motor los valida (decisión 0024)",
+          "Una señal nueva: la factura recibida fuera de su rango autorizado o emitida después de su fecha límite",
+          "Tres entidades de prueba, una de ellas de control, sin defectos sembrados"
+        ],
+        "prueba": "La ronda 12 con los tres agentes"
+      },
+      "en": {
+        "titulo": "Honduras",
+        "entra": [
+          "Its entry in the country registry, with its verified sources",
+          "The invoice as a document, with no XML: the agent extracts the CAI, the authorized range, the issue deadline and the sequential number, and the engine validates them (decision 0024)",
+          "A new signal: the received invoice outside its authorized range or issued after its deadline",
+          "Three test entities, one of them a control with no seeded defects"
+        ],
+        "prueba": "Round 12 with the three agents"
+      }
+    },
+    {
+      "incremento": 9,
+      "version": "1.3.0",
+      "estado": "liberada",
+      "industrias": [],
+      "paises": [
+        {
+          "codigo": "PY",
+          "nombre": {
+            "es": "Paraguay",
+            "en": "Paraguay"
+          }
+        }
+      ],
+      "es": {
+        "titulo": "Paraguay",
+        "entra": [
+          "Su entrada en el registro de países, con sus fuentes verificadas",
+          "El lector del documento electrónico de SIFEN, desde el manual técnico 150 de la DNIT y su esquema (F-40 y F-41), por su CDC de cuarenta y cuatro posiciones, con el IVA a cualquiera de sus tasas",
+          "La factura recibida emitida antes de la vigencia de su timbrado, que SIFEN rechaza (validación 1103), en la señal de la factura fuera de su autorización",
+          "Tres entidades de prueba, una de ellas de control, sin defectos sembrados"
+        ],
+        "prueba": "La ronda 13 con los tres agentes"
+      },
+      "en": {
+        "titulo": "Paraguay",
+        "entra": [
+          "Its entry in the country registry, with its verified sources",
+          "The reader for the SIFEN electronic document, from the DNIT technical manual 150 and its schema (F-40 and F-41), by its forty-four-position CDC, with VAT at any of its rates",
+          "A received invoice issued before its timbrado took effect, which SIFEN rejects (validation 1103), in the signal for the invoice outside its authorization",
+          "Three test entities, one of them a control with no seeded defects"
+        ],
+        "prueba": "Round 13 with the three agents"
+      }
+    },
+    {
+      "incremento": 10,
+      "version": "1.4.0",
+      "estado": "liberada",
+      "industrias": [],
+      "es": {
+        "titulo": "La familia de una vez, y cada agente en palabras",
+        "entra": [
+          "La familia se instala con un solo plugin, criterio-cfo, que trae a sus agentes y a Rostrum (decisión 0026)",
+          "Su setup configura a todos en una sola conversación, sin volver a preguntar lo que ya se respondió",
+          "A cada agente se le pide en palabras, por su nombre, y corre el comando que lo resuelve (decisión 0027)"
+        ],
+        "prueba": "La verificación completa; la elección del comando, en la prueba de las entradas"
+      },
+      "en": {
+        "titulo": "The family at once, and each agent in words",
+        "entra": [
+          "The family installs with a single plugin, criterio-cfo, which brings its agents and Rostrum (decision 0026)",
+          "Its setup configures them all in one conversation, without asking again what was already answered",
+          "Each agent is asked in words, by name, and runs the command that does it (decision 0027)"
+        ],
+        "prueba": "The full verification; the choice of command, in the entry test"
+      }
+    },
+    {
+      "incremento": 11,
+      "version": "1.5.0",
+      "estado": "liberada",
+      "industrias": [],
+      "es": {
+        "titulo": "El reloj, con un sí",
+        "entra": [
+          "Al final del setup de la familia, una sola tarea programada que corre lo que toca hoy a cada agente, los días hábiles a las 7:00 como propuesta (decisión 0028)",
+          "En Cowork, una tarea de la app; en Claude Code, el programador del equipo; en los dos, solo con un sí explícito",
+          "La tarea solo procesa y escribe en el estado; no envía nada",
+          "El comando del reloj de cada agente, bien nombrado en la página de la familia: decía share-findings"
+        ],
+        "prueba": "La verificación completa; el reloj, en la prueba de la versión"
+      },
+      "en": {
+        "titulo": "The clock, with a yes",
+        "entra": [
+          "At the end of the family setup, a single scheduled task that runs what is due today for each agent, on weekdays at 7:00 as a proposal (decision 0028)",
+          "In Cowork, an app task; in Claude Code, the computer's scheduler; in both, only with an explicit yes",
+          "The task only processes and writes to the state; it sends nothing",
+          "Each agent's clock command, correctly named on the family page: it said share-findings"
+        ],
+        "prueba": "The full verification; the clock, in the version test"
+      }
+    },
+    {
+      "incremento": 12,
+      "version": "1.6.0",
+      "estado": "liberada",
+      "industrias": [],
+      "es": {
+        "titulo": "Las exportaciones de Business Central",
+        "entra": [
+          "El libro mayor y el balance de comprobación como los exporta Microsoft Dynamics 365 Business Central, reconocidos sin preguntar: los nombres de los campos de sus tablas, desde su fuente verificada (F-43)",
+          "Una entidad de prueba de México con su libro mayor y su balance en ese formato, el balance sin saldo inicial: el motor levanta cada señal, ninguna de más",
+          "El reloj por el camino corto: si no toca nada, el motor deja la corrida registrada en una sola llamada (decisión 0032)",
+          "Los reportes que presentan lo que el motor ya calculó corren con un modelo más pequeño",
+          "Rostrum dice cuántos tokens usa cada agente, comando por comando: los de esta organización, solo con un sí, y los de las pruebas"
+        ],
+        "prueba": "La ronda 14 con Clara, Tomás y Áurea sobre la entidad de Business Central: 9 de 9 señales y 8 de 8 datos, sin preguntar ninguna columna; y la ronda 15 sobre la misma entidad, con el reloj por el camino corto y los reportes en el modelo más pequeño: las mismas 9 de 9 señales y 8 de 8 datos, 29 % menos costo, y un día sin pendientes de unos 300 mil a 98 mil tokens por agente"
+      },
+      "en": {
+        "titulo": "Business Central exports",
+        "entra": [
+          "The general ledger and the trial balance as Microsoft Dynamics 365 Business Central exports them, recognised without asking: the field names of its tables, from its verified source (F-43)",
+          "A Mexican test entity with its ledger and trial balance in that format, the trial balance without an opening balance: the engine raises each signal, none extra",
+          "The clock by the short path: if nothing is due, the engine records the run in a single call (decision 0032)",
+          "The reports that present what the engine already calculated run on a smaller model",
+          "Rostrum says how many tokens each agent uses, command by command: this organisation's, only with a yes, and the tests'"
+        ],
+        "prueba": "Round 14 with Clara, Tomás and Áurea on the Business Central entity: 9 of 9 signals and 8 of 8 data points, without asking about any column; and round 15 on the same entity, with the short-path clock and the reports on the smaller model: the same 9 of 9 signals and 8 of 8 data points, 29% lower cost, and a day with nothing due from about 300 thousand to 98 thousand tokens per agent"
+      }
+    },
+    {
+      "incremento": 13,
+      "version": "1.8.0",
+      "estado": "liberada",
+      "industrias": [],
+      "es": {
+        "titulo": "Las exportaciones de Siigo, Alegra, SAP Business One y Odoo",
+        "entra": [
+          "El balance de prueba, el libro auxiliar, el plan de cuentas, la cartera y las cuentas por pagar por edades y la conciliación bancaria de Siigo Nube, Alegra, SAP Business One y Odoo, leídos sin preguntar desde los encabezados de exportaciones reales, con sus filas de título",
+          "Clara levanta el saldo contrario a la naturaleza de una cuenta —un banco o un inventario en crédito—, cuando la naturaleza es la de la cuenta y no la de su clase",
+          "Tomás procesa el informe de ejecución presupuestal que exporta el ERP cuando no hay versión aprobada mes a mes; Áurea da la caja según libros cuando falta el extracto",
+          "Clara se instala sin facturas que cruzar; proveedores se concilian por su magnitud; el checklist recomendado sin aprobar no levanta tareas vencidas"
+        ],
+        "prueba": "Clara, Tomás y Áurea sobre los cuatro ERP: la cartera y los proveedores que no cuadran con su auxiliar, el extracto que falta, el banco y el inventario en crédito en Siigo y Alegra, la ejecución del ERP leída línea por línea; lo mismo que el analista escribió antes de correr; la prueba de José con exportaciones reales sintetizadas (2026-12-01)"
+      },
+      "en": {
+        "titulo": "Siigo, Alegra, SAP Business One and Odoo exports",
+        "entra": [
+          "The trial balance, ledger, chart of accounts, receivables and payables ageing and bank reconciliation of Siigo Nube, Alegra, SAP Business One and Odoo, read without asking from the headers of real exports, title rows included",
+          "Clara raises a balance contrary to an account's nature —a bank or inventory with a credit balance— when the nature is the account's own, not its class's",
+          "Tomás processes the budget execution report the ERP exports when there is no approved monthly version; Áurea gives the book cash position when the statement is missing",
+          "Clara installs with no invoices to match; payables reconcile by magnitude; an unapproved recommended checklist raises no overdue tasks"
+        ],
+        "prueba": "Clara, Tomás and Áurea on the four ERPs: receivables and payables that do not tie to their subledger, the missing statement, the bank and inventory with credit balances in Siigo and Alegra, the ERP budget execution read line by line; what the analyst wrote before running; José's test with synthesised real exports (2026-12-01)"
+      }
+    },
+    {
+      "incremento": 14,
+      "version": "1.9.0",
+      "estado": "liberada",
+      "industrias": [],
+      "paises": [
+        {
+          "codigo": "AR",
+          "nombre": {
+            "es": "Argentina",
+            "en": "Argentina"
+          }
+        },
+        {
+          "codigo": "PE",
+          "nombre": {
+            "es": "Perú",
+            "en": "Peru"
+          }
+        },
+        {
+          "codigo": "GT",
+          "nombre": {
+            "es": "Guatemala",
+            "en": "Guatemala"
+          }
+        },
+        {
+          "codigo": "PY",
+          "nombre": {
+            "es": "Paraguay",
+            "en": "Paraguay"
+          }
+        },
+        {
+          "codigo": "CR",
+          "nombre": {
+            "es": "Costa Rica",
+            "en": "Costa Rica"
+          }
+        }
+      ],
+      "es": {
+        "titulo": "Más industrias: petróleo y gas, servicios profesionales, construcción, logística y energía",
+        "entra": [
+          "Material de prueba de petróleo y gas en Argentina, petróleo y gas en el Perú, servicios profesionales en Guatemala, construcción en Argentina, logística en Paraguay y energía en Costa Rica, con sus documentos, sus cifras y sus situaciones"
+        ],
+        "prueba": "Áurea, Clara y Tomás en las 6 entidades: todas las señales esperadas en cada una (14, 12, 11, 14, 10, 15), ninguna de más"
+      },
+      "en": {
+        "titulo": "More industries: oil and gas, professional services, construction, logistics and energy",
+        "entra": [
+          "Test material for oil and gas in Argentina, oil and gas in Peru, professional services in Guatemala, construction in Argentina, logistics in Paraguay and energy in Costa Rica, with their documents, figures and situations"
+        ],
+        "prueba": "Áurea, Clara and Tomás on the 6 entities: every expected signal in each (14, 12, 11, 14, 10, 15), none extra"
+      }
+    },
+    {
+      "incremento": 15,
+      "version": "1.10.0",
+      "estado": "en curso",
+      "industrias": [],
+      "paises": [],
+      "es": {
+        "titulo": "La conciliación operativa: interfaces del core, cuentas puente y adquirentes",
+        "entra": [
+          "Clara concilia cada interfaz del core contra lo contabilizado, lote por lote: ACH, canje, cajeros, corresponsales o el switch de tarjetas",
+          "Las cuentas puente y por aplicar, con la antigüedad de cada partida y el responsable de cada cuenta",
+          "Las ventas con tarjeta y por pasarela contra la liquidación del adquirente y su tarifa pactada",
+          "Los comandos ops-reconcile y acquirer-check, con sus skills operational-reconciliation, suspense-accounts y acquirer-settlement"
+        ],
+        "prueba": "El motor contra la clave de las 43 entidades: 417 señales levantadas, ninguna de más y ninguna en los controles; falta la ronda con el agente"
+      },
+      "en": {
+        "titulo": "Operational reconciliation: core interfaces, suspense accounts and acquirers",
+        "entra": [
+          "Clara reconciles every core interface against what was posted, batch by batch: ACH, clearing, ATMs, banking agents or the card switch",
+          "Suspense and unapplied accounts, with every item's age and every account's owner",
+          "Card and gateway sales against the acquirer's settlement and its agreed rate",
+          "The ops-reconcile and acquirer-check commands, with their skills operational-reconciliation, suspense-accounts and acquirer-settlement"
+        ],
+        "prueba": "The engine against the key for all 43 entities: 417 signals raised, none extra and none in the controls; the round with the agent is pending"
+      }
     }
-   ],
-   "es": {
-    "titulo": "Argentina, Panamá, Guatemala y Costa Rica",
-    "entra": [
-     "Su entrada en el registro de países, con sus fuentes verificadas",
-     "Los lectores de su factura electrónica: el comprobante de ARCA con su CAE, la factura de la DGI con su CUFE, la FEL de la SAT con su número de autorización y el comprobante 4.4 de Hacienda con su clave",
-     "Tres entidades de prueba por país, una de ellas de control, sin defectos sembrados"
-    ],
-    "prueba": "Las rondas 8 a 11 con los tres agentes, una por país"
-   },
-   "en": {
-    "titulo": "Argentina, Panama, Guatemala and Costa Rica",
-    "entra": [
-     "Their entry in the country registry, with their verified sources",
-     "The readers for their electronic invoices: the ARCA voucher with its CAE, the DGI invoice with its CUFE, the SAT FEL with its authorization number and the Hacienda 4.4 voucher with its key",
-     "Three test entities per country, one of them a control with no seeded defects"
-    ],
-    "prueba": "Rounds 8 to 11 with the three agents, one per country"
-   }
-  },
-  {
-   "incremento": 8,
-   "version": "1.2.0",
-   "estado": "liberada",
-   "industrias": [],
-   "paises": [
-    {
-     "codigo": "HN",
-     "nombre": {
-      "es": "Honduras",
-      "en": "Honduras"
-     }
-    }
-   ],
-   "es": {
-    "titulo": "Honduras",
-    "entra": [
-     "Su entrada en el registro de países, con sus fuentes verificadas",
-     "La factura como documento, sin XML: el agente extrae el CAI, el rango autorizado, la fecha límite de emisión y el número correlativo, y el motor los valida (decisión 0024)",
-     "Una señal nueva: la factura recibida fuera de su rango autorizado o emitida después de su fecha límite",
-     "Tres entidades de prueba, una de ellas de control, sin defectos sembrados"
-    ],
-    "prueba": "La ronda 12 con los tres agentes"
-   },
-   "en": {
-    "titulo": "Honduras",
-    "entra": [
-     "Its entry in the country registry, with its verified sources",
-     "The invoice as a document, with no XML: the agent extracts the CAI, the authorized range, the issue deadline and the sequential number, and the engine validates them (decision 0024)",
-     "A new signal: the received invoice outside its authorized range or issued after its deadline",
-     "Three test entities, one of them a control with no seeded defects"
-    ],
-    "prueba": "Round 12 with the three agents"
-   }
-  },
-  {
-   "incremento": 9,
-   "version": "1.3.0",
-   "estado": "liberada",
-   "industrias": [],
-   "paises": [
-    {
-     "codigo": "PY",
-     "nombre": {
-      "es": "Paraguay",
-      "en": "Paraguay"
-     }
-    }
-   ],
-   "es": {
-    "titulo": "Paraguay",
-    "entra": [
-     "Su entrada en el registro de países, con sus fuentes verificadas",
-     "El lector del documento electrónico de SIFEN, desde el manual técnico 150 de la DNIT y su esquema (F-40 y F-41), por su CDC de cuarenta y cuatro posiciones, con el IVA a cualquiera de sus tasas",
-     "La factura recibida emitida antes de la vigencia de su timbrado, que SIFEN rechaza (validación 1103), en la señal de la factura fuera de su autorización",
-     "Tres entidades de prueba, una de ellas de control, sin defectos sembrados"
-    ],
-    "prueba": "La ronda 13 con los tres agentes"
-   },
-   "en": {
-    "titulo": "Paraguay",
-    "entra": [
-     "Its entry in the country registry, with its verified sources",
-     "The reader for the SIFEN electronic document, from the DNIT technical manual 150 and its schema (F-40 and F-41), by its forty-four-position CDC, with VAT at any of its rates",
-     "A received invoice issued before its timbrado took effect, which SIFEN rejects (validation 1103), in the signal for the invoice outside its authorization",
-     "Three test entities, one of them a control with no seeded defects"
-    ],
-    "prueba": "Round 13 with the three agents"
-   }
-  },
-  {
-   "incremento": 10,
-   "version": "1.4.0",
-   "estado": "liberada",
-   "industrias": [],
-   "es": {
-    "titulo": "La familia de una vez, y cada agente en palabras",
-    "entra": [
-     "La familia se instala con un solo plugin, criterio-cfo, que trae a sus agentes y a Rostrum (decisión 0026)",
-     "Su setup configura a todos en una sola conversación, sin volver a preguntar lo que ya se respondió",
-     "A cada agente se le pide en palabras, por su nombre, y corre el comando que lo resuelve (decisión 0027)"
-    ],
-    "prueba": "La verificación completa; la elección del comando, en la prueba de las entradas"
-   },
-   "en": {
-    "titulo": "The family at once, and each agent in words",
-    "entra": [
-     "The family installs with a single plugin, criterio-cfo, which brings its agents and Rostrum (decision 0026)",
-     "Its setup configures them all in one conversation, without asking again what was already answered",
-     "Each agent is asked in words, by name, and runs the command that does it (decision 0027)"
-    ],
-    "prueba": "The full verification; the choice of command, in the entry test"
-   }
-  },
-  {
-   "incremento": 11,
-   "version": "1.5.0",
-   "estado": "liberada",
-   "industrias": [],
-   "es": {
-    "titulo": "El reloj, con un sí",
-    "entra": [
-     "Al final del setup de la familia, una sola tarea programada que corre lo que toca hoy a cada agente, los días hábiles a las 7:00 como propuesta (decisión 0028)",
-     "En Cowork, una tarea de la app; en Claude Code, el programador del equipo; en los dos, solo con un sí explícito",
-     "La tarea solo procesa y escribe en el estado; no envía nada",
-     "El comando del reloj de cada agente, bien nombrado en la página de la familia: decía share-findings"
-    ],
-    "prueba": "La verificación completa; el reloj, en la prueba de la versión"
-   },
-   "en": {
-    "titulo": "The clock, with a yes",
-    "entra": [
-     "At the end of the family setup, a single scheduled task that runs what is due today for each agent, on weekdays at 7:00 as a proposal (decision 0028)",
-     "In Cowork, an app task; in Claude Code, the computer's scheduler; in both, only with an explicit yes",
-     "The task only processes and writes to the state; it sends nothing",
-     "Each agent's clock command, correctly named on the family page: it said share-findings"
-    ],
-    "prueba": "The full verification; the clock, in the version test"
-   }
-  },
-  {
-   "incremento": 12,
-   "version": "1.6.0",
-   "estado": "liberada",
-   "industrias": [],
-   "es": {
-    "titulo": "Las exportaciones de Business Central",
-    "entra": [
-     "El libro mayor y el balance de comprobación como los exporta Microsoft Dynamics 365 Business Central, reconocidos sin preguntar: los nombres de los campos de sus tablas, desde su fuente verificada (F-43)",
-     "Una entidad de prueba de México con su libro mayor y su balance en ese formato, el balance sin saldo inicial: el motor levanta cada señal, ninguna de más",
-     "El reloj por el camino corto: si no toca nada, el motor deja la corrida registrada en una sola llamada (decisión 0032)",
-     "Los reportes que presentan lo que el motor ya calculó corren con un modelo más pequeño",
-     "Rostrum dice cuántos tokens usa cada agente, comando por comando: los de esta organización, solo con un sí, y los de las pruebas"
-    ],
-    "prueba": "La ronda 14 con Clara, Tomás y Áurea sobre la entidad de Business Central: 9 de 9 señales y 8 de 8 datos, sin preguntar ninguna columna; y la ronda 15 sobre la misma entidad, con el reloj por el camino corto y los reportes en el modelo más pequeño: las mismas 9 de 9 señales y 8 de 8 datos, 29 % menos costo, y un día sin pendientes de unos 300 mil a 98 mil tokens por agente"
-   },
-   "en": {
-    "titulo": "Business Central exports",
-    "entra": [
-     "The general ledger and the trial balance as Microsoft Dynamics 365 Business Central exports them, recognised without asking: the field names of its tables, from its verified source (F-43)",
-     "A Mexican test entity with its ledger and trial balance in that format, the trial balance without an opening balance: the engine raises each signal, none extra",
-     "The clock by the short path: if nothing is due, the engine records the run in a single call (decision 0032)",
-     "The reports that present what the engine already calculated run on a smaller model",
-     "Rostrum says how many tokens each agent uses, command by command: this organisation's, only with a yes, and the tests'"
-    ],
-    "prueba": "Round 14 with Clara, Tomás and Áurea on the Business Central entity: 9 of 9 signals and 8 of 8 data points, without asking about any column; and round 15 on the same entity, with the short-path clock and the reports on the smaller model: the same 9 of 9 signals and 8 of 8 data points, 29% lower cost, and a day with nothing due from about 300 thousand to 98 thousand tokens per agent"
-   }
-  },
-  {
-   "incremento": 13,
-   "version": "1.8.0",
-   "estado": "liberada",
-   "industrias": [],
-   "es": {
-    "titulo": "Las exportaciones de Siigo, Alegra, SAP Business One y Odoo",
-    "entra": [
-     "El balance de prueba, el libro auxiliar, el plan de cuentas, la cartera y las cuentas por pagar por edades y la conciliación bancaria de Siigo Nube, Alegra, SAP Business One y Odoo, leídos sin preguntar desde los encabezados de exportaciones reales, con sus filas de título",
-     "Clara levanta el saldo contrario a la naturaleza de una cuenta —un banco o un inventario en crédito—, cuando la naturaleza es la de la cuenta y no la de su clase",
-     "Tomás procesa el informe de ejecución presupuestal que exporta el ERP cuando no hay versión aprobada mes a mes; Áurea da la caja según libros cuando falta el extracto",
-     "Clara se instala sin facturas que cruzar; proveedores se concilian por su magnitud; el checklist recomendado sin aprobar no levanta tareas vencidas"
-    ],
-    "prueba": "Clara, Tomás y Áurea sobre los cuatro ERP: la cartera y los proveedores que no cuadran con su auxiliar, el extracto que falta, el banco y el inventario en crédito en Siigo y Alegra, la ejecución del ERP leída línea por línea; lo mismo que el analista escribió antes de correr; la prueba de José con exportaciones reales sintetizadas (2026-12-01)"
-   },
-   "en": {
-    "titulo": "Siigo, Alegra, SAP Business One and Odoo exports",
-    "entra": [
-     "The trial balance, ledger, chart of accounts, receivables and payables ageing and bank reconciliation of Siigo Nube, Alegra, SAP Business One and Odoo, read without asking from the headers of real exports, title rows included",
-     "Clara raises a balance contrary to an account's nature —a bank or inventory with a credit balance— when the nature is the account's own, not its class's",
-     "Tomás processes the budget execution report the ERP exports when there is no approved monthly version; Áurea gives the book cash position when the statement is missing",
-     "Clara installs with no invoices to match; payables reconcile by magnitude; an unapproved recommended checklist raises no overdue tasks"
-    ],
-    "prueba": "Clara, Tomás and Áurea on the four ERPs: receivables and payables that do not tie to their subledger, the missing statement, the bank and inventory with credit balances in Siigo and Alegra, the ERP budget execution read line by line; what the analyst wrote before running; José's test with synthesised real exports (2026-12-01)"
-   }
-  },
-  {
-   "incremento": 14,
-   "version": "1.9.0",
-   "estado": "liberada",
-   "industrias": [],
-   "paises": [
-    {
-     "codigo": "AR",
-     "nombre": {
-      "es": "Argentina",
-      "en": "Argentina"
-     }
-    },
-    {
-     "codigo": "PE",
-     "nombre": {
-      "es": "Perú",
-      "en": "Peru"
-     }
-    },
-    {
-     "codigo": "GT",
-     "nombre": {
-      "es": "Guatemala",
-      "en": "Guatemala"
-     }
-    },
-    {
-     "codigo": "PY",
-     "nombre": {
-      "es": "Paraguay",
-      "en": "Paraguay"
-     }
-    },
-    {
-     "codigo": "CR",
-     "nombre": {
-      "es": "Costa Rica",
-      "en": "Costa Rica"
-     }
-    }
-   ],
-   "es": {
-    "titulo": "Más industrias: petróleo y gas, servicios profesionales, construcción, logística y energía",
-    "entra": [
-     "Material de prueba de petróleo y gas en Argentina, petróleo y gas en el Perú, servicios profesionales en Guatemala, construcción en Argentina, logística en Paraguay y energía en Costa Rica, con sus documentos, sus cifras y sus situaciones"
-    ],
-    "prueba": "Áurea, Clara y Tomás en las 6 entidades: todas las señales esperadas en cada una (14, 12, 11, 14, 10, 15), ninguna de más"
-   },
-   "en": {
-    "titulo": "More industries: oil and gas, professional services, construction, logistics and energy",
-    "entra": [
-     "Test material for oil and gas in Argentina, oil and gas in Peru, professional services in Guatemala, construction in Argentina, logistics in Paraguay and energy in Costa Rica, with their documents, figures and situations"
-    ],
-    "prueba": "Áurea, Clara and Tomás on the 6 entities: every expected signal in each (14, 12, 11, 14, 10, 15), none extra"
-   }
-  }
- ]
+  ]
 }

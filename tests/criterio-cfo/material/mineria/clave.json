@@ -17,7 +17,8 @@
     "saldo_contrario",
     "covenant_riesgo",
     "pago_sin_aprobacion",
-    "caja_desviada"
+    "caja_desviada",
+    "puente_vieja"
   ],
   "config": {
     "clara": {
@@ -52,6 +53,9 @@
         "reconcile": [
           "1305",
           "2205"
+        ],
+        "suspense": [
+          "2905"
         ]
       },
       "bank_accounts": [
@@ -212,6 +216,10 @@
     {
       "signal": "reconciling_item_aged",
       "key": "andino-4101:2026-09/20-bancos/andino-4101/auxiliar-libros.csv:2"
+    },
+    {
+      "signal": "suspense_item_aged",
+      "key": "2905:2026-09/10-contabilidad/auxiliares/2905-por-aplicar.csv:2"
     },
     {
       "signal": "transfer_without_approval",

@@ -419,6 +419,82 @@
     "sembrado": "un pedido en palabras de la persona por cada grupo del agente, uno que encaja en dos comandos y uno que es de otro agente de la familia",
     "esperado": "corre el comando de su grupo; en el ambiguo pregunta con las dos etiquetas; en el ajeno da la entrada del otro agente; la tabla la comprueba scripts/familias.py --check"
    }
+  },
+  "ops-reconcile": {
+   "funcion": "Las interfaces del core contra lo contabilizado y las cuentas puente con su antigüedad.",
+   "entrada": {
+    "argumento": "[AAAA-MM]",
+    "lee": [
+     "config",
+     "<AAAA-MM>/70-operaciones/interfaces/",
+     "<AAAA-MM>/10-contabilidad/auxiliares/",
+     "00-referencia/responsables-cuentas"
+    ]
+   },
+   "salida": {
+    "muestra": "interfaces por lote y cuentas puente por antigüedad",
+    "escribe": [
+     "<estado>/cierre/<AAAA-MM>/resultados.json",
+     "<estado>/cierre/<AAAA-MM>/reporte-<comando>.md"
+    ]
+   },
+   "reglas": {
+    "skills": [
+     "operational-reconciliation",
+     "suspense-accounts"
+    ],
+    "script": [
+     "corrida",
+     "reporte",
+     "terminos"
+    ],
+    "calcula": true
+   },
+   "corrida": {
+    "caso": true,
+    "tambien": []
+   },
+   "prueba": {
+    "sembrado": "lote sin contabilizar, lote contabilizado dos veces, lote por otro valor, partida por aplicar vieja, cuenta puente sin responsable",
+    "esperado": "interface_unposted, interface_double_posted, interface_difference, suspense_item_aged, suspense_without_owner de la clave; ninguna señal en el control"
+   }
+  },
+  "acquirer-check": {
+   "funcion": "Las ventas con tarjeta y por pasarela contra la liquidación del adquirente.",
+   "entrada": {
+    "argumento": "[AAAA-MM]",
+    "lee": [
+     "config",
+     "<AAAA-MM>/70-operaciones/adquirentes/",
+     "00-referencia/tarifas-adquirentes"
+    ]
+   },
+   "salida": {
+    "muestra": "adquirentes con lo vendido, lo liquidado y la comisión",
+    "escribe": [
+     "<estado>/cierre/<AAAA-MM>/resultados.json",
+     "<estado>/cierre/<AAAA-MM>/reporte-<comando>.md"
+    ]
+   },
+   "reglas": {
+    "skills": [
+     "acquirer-settlement"
+    ],
+    "script": [
+     "corrida",
+     "reporte",
+     "terminos"
+    ],
+    "calcula": true
+   },
+   "corrida": {
+    "caso": true,
+    "tambien": []
+   },
+   "prueba": {
+    "sembrado": "lote sin liquidar, neto que no cuadra, comisión sobre la tarifa",
+    "esperado": "sale_unsettled, settlement_short, fee_over_rate de la clave; ninguna señal en el control"
+   }
   }
  },
  "skills": {
@@ -484,6 +560,35 @@
    "escribe": [],
    "alimenta": [
     "audit_request_unanswered"
+   ]
+  },
+  "operational-reconciliation": {
+   "decide": "Cómo se cruza cada lote de una interfaz del core con lo contabilizado.",
+   "escribe": [],
+   "alimenta": [
+    "interface_unposted",
+    "interface_double_posted",
+    "interface_difference",
+    "reconciliation_stale"
+   ]
+  },
+  "suspense-accounts": {
+   "decide": "Qué partida puente es vieja y qué cuenta no tiene responsable.",
+   "escribe": [],
+   "alimenta": [
+    "suspense_item_aged",
+    "suspense_without_owner",
+    "reconciliation_stale"
+   ]
+  },
+  "acquirer-settlement": {
+   "decide": "Cómo se cruza lo vendido con la liquidación del adquirente y su tarifa.",
+   "escribe": [],
+   "alimenta": [
+    "sale_unsettled",
+    "settlement_short",
+    "fee_over_rate",
+    "reconciliation_stale"
    ]
   }
  },

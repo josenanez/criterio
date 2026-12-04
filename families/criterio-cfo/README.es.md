@@ -148,7 +148,8 @@ finanzas/
     │   ├── 30-facturacion/
     │   ├── 40-soportes/
     │   ├── 50-auditoria/
-    │   └── 60-tesoreria/
+    │   ├── 60-tesoreria/
+    │   └── 70-operaciones/
     └── presupuesto-<AAAA>/
         ├── 10-aprobado/
         ├── 20-compromisos/
@@ -161,7 +162,7 @@ estado-finanzas/
 
 | Carpeta | Qué va | Agente |
 |---|---|---|
-| `00-referencia/` | El plan de cuentas con la naturaleza de cada cuenta, `checklist-cierre.xlsx` en el modelo definido y el mapeo de cuentas a centros de costo y líneas presupuestales; para Áurea, la política de tesorería, la matriz de firmas, el registro de la deuda y los covenants | Clara, Tomás, Áurea |
+| `00-referencia/` | El plan de cuentas con la naturaleza de cada cuenta, `checklist-cierre.xlsx` en el modelo definido y el mapeo de cuentas a centros de costo y líneas presupuestales; para Áurea, la política de tesorería, la matriz de firmas, el registro de la deuda y los covenants; para la conciliación operativa, `responsables-cuentas` de las cuentas puente y `tarifas-adquirentes` con la comisión pactada. | Clara, Tomás, Áurea |
 
 **`<AAAA-MM>/`** · Un periodo contable, numerado en el orden en que se trabaja el cierre
 
@@ -173,6 +174,7 @@ estado-finanzas/
 | `40-soportes/` | La evidencia de cada tarea del checklist —actas, correos, conciliaciones firmadas—, con el id de la tarea al inicio del nombre | Clara |
 | `50-auditoria/` | `requerimientos/` y `respuestas/` del auditor | Clara |
 | `60-tesoreria/` | El programa de pagos con quién aprobó cada uno y el flujo de caja proyectado al cierre del periodo | Áurea |
+| `70-operaciones/` | `interfaces/<interfaz>/` con el archivo del core y lo contabilizado, por lote (ACH, canje, cajeros, corresponsales, tarjetas); `adquirentes/<adquirente>/` con las ventas y la liquidación | Clara |
 
 **`presupuesto-<AAAA>/`** · Un año presupuestal
 
@@ -231,7 +233,7 @@ página de agente se lee sola** — alguien puede instalar uno sin el otro.
 <!-- cfo:familia-agentes · generado por scripts/familias.py; no se edita a mano -->
 | | De qué responde | Lo que nunca hace | Su página | Sus pruebas |
 |---|---|---|---|---|
-| **Clara** · contralor | El cierre mensual con su checklist y su evidencia, las conciliaciones bancarias y de cuentas, la factura electrónica contra la contabilidad y el paquete para el auditor | No registra asientos, no firma y no declara el estado del cierre | [criterio-finance](../../plugins/criterio-finance/README.es.md) · 11 comandos, 7 skills | [resultados](../../tests/criterio-finance/RESULTADOS.md) |
+| **Clara** · contralor | El cierre mensual con su checklist y su evidencia, las conciliaciones bancarias y de cuentas, la factura electrónica contra la contabilidad y el paquete para el auditor | No registra asientos, no firma y no declara el estado del cierre | [criterio-finance](../../plugins/criterio-finance/README.es.md) · 13 comandos, 10 skills | [resultados](../../tests/criterio-finance/RESULTADOS.md) |
 | **Tomás** · FP&A | El presupuesto aprobado contra lo ejecutado y lo comprometido, la proyección al cierre del año, los traslados y el material del comité de presupuesto | No aprueba traslados, no recomienda la decisión del comité y no declara el estado de ningún área | [criterio-budget](../../plugins/criterio-budget/README.es.md) · 9 comandos, 6 skills | [resultados](../../tests/criterio-budget/RESULTADOS.md) |
 | **Áurea** · tesorería | La caja contra su mínimo y su proyección, cada pago programado contra quién puede aprobarlo, la exposición cambiaria contra su límite, y la deuda contra su vencimiento y sus covenants | No mueve dinero, no hace pagos, no entra a un portal bancario y no recomienda una inversión, un financiamiento ni una cobertura | [criterio-treasury](../../plugins/criterio-treasury/README.es.md) · 8 comandos, 2 skills | [resultados](../../tests/criterio-treasury/RESULTADOS.md) |
 | **Rostrum** · el portal | Publicar lo que escriben los agentes donde el equipo lo vea, y recibir la pregunta de quien no abre una carpeta | **No escribe en el estado ni recalcula nada**, y no decide nada | [criterio-server](../../plugins/criterio-server/README.es.md) · 3 comandos, uno para todas las familias | [resultados](../../tests/criterio-server/RESULTADOS.md) |
@@ -410,16 +412,18 @@ La familia crece por incrementos. Cada uno es una versión con su prueba complet
 | 1.6.0 | Liberada | **Las exportaciones de Business Central**<br>· El libro mayor y el balance de comprobación como los exporta Microsoft Dynamics 365 Business Central, reconocidos sin preguntar: los nombres de los campos de sus tablas, desde su fuente verificada (F-43)<br>· Una entidad de prueba de México con su libro mayor y su balance en ese formato, el balance sin saldo inicial: el motor levanta cada señal, ninguna de más<br>· El reloj por el camino corto: si no toca nada, el motor deja la corrida registrada en una sola llamada (decisión 0032)<br>· Los reportes que presentan lo que el motor ya calculó corren con un modelo más pequeño<br>· Rostrum dice cuántos tokens usa cada agente, comando por comando: los de esta organización, solo con un sí, y los de las pruebas | La ronda 14 con Clara, Tomás y Áurea sobre la entidad de Business Central: 9 de 9 señales y 8 de 8 datos, sin preguntar ninguna columna; y la ronda 15 sobre la misma entidad, con el reloj por el camino corto y los reportes en el modelo más pequeño: las mismas 9 de 9 señales y 8 de 8 datos, 29 % menos costo, y un día sin pendientes de unos 300 mil a 98 mil tokens por agente |
 | 1.8.0 | Liberada | **Las exportaciones de Siigo, Alegra, SAP Business One y Odoo**<br>· El balance de prueba, el libro auxiliar, el plan de cuentas, la cartera y las cuentas por pagar por edades y la conciliación bancaria de Siigo Nube, Alegra, SAP Business One y Odoo, leídos sin preguntar desde los encabezados de exportaciones reales, con sus filas de título<br>· Clara levanta el saldo contrario a la naturaleza de una cuenta —un banco o un inventario en crédito—, cuando la naturaleza es la de la cuenta y no la de su clase<br>· Tomás procesa el informe de ejecución presupuestal que exporta el ERP cuando no hay versión aprobada mes a mes; Áurea da la caja según libros cuando falta el extracto<br>· Clara se instala sin facturas que cruzar; proveedores se concilian por su magnitud; el checklist recomendado sin aprobar no levanta tareas vencidas | Clara, Tomás y Áurea sobre los cuatro ERP: la cartera y los proveedores que no cuadran con su auxiliar, el extracto que falta, el banco y el inventario en crédito en Siigo y Alegra, la ejecución del ERP leída línea por línea; lo mismo que el analista escribió antes de correr; la prueba de José con exportaciones reales sintetizadas (2026-12-01) |
 | 1.9.0 | Liberada | **Más industrias: petróleo y gas, servicios profesionales, construcción, logística y energía**<br>· Material de prueba de petróleo y gas en Argentina, petróleo y gas en el Perú, servicios profesionales en Guatemala, construcción en Argentina, logística en Paraguay y energía en Costa Rica, con sus documentos, sus cifras y sus situaciones | Áurea, Clara y Tomás en las 6 entidades: todas las señales esperadas en cada una (14, 12, 11, 14, 10, 15), ninguna de más |
+| 1.10.0 | En curso | **La conciliación operativa: interfaces del core, cuentas puente y adquirentes**<br>· Clara concilia cada interfaz del core contra lo contabilizado, lote por lote: ACH, canje, cajeros, corresponsales o el switch de tarjetas<br>· Las cuentas puente y por aplicar, con la antigüedad de cada partida y el responsable de cada cuenta<br>· Las ventas con tarjeta y por pasarela contra la liquidación del adquirente y su tarifa pactada<br>· Los comandos ops-reconcile y acquirer-check, con sus skills operational-reconciliation, suspense-accounts y acquirer-settlement | El motor contra la clave de las 43 entidades: 417 señales levantadas, ninguna de más y ninguna en los controles; falta la ronda con el agente |
 
 <!-- /hoja de ruta -->
 
-## Los trece skills de la familia
+## Los dieciséis skills de la familia
 
 <!-- cfo:skills-familia · generado por scripts/familias.py; no se edita a mano -->
-Trece skills distintos entre los tres agentes. **Los que comparten son copias literales, no un módulo importado**: un plugin instalado tiene que correr solo. `scripts/sincronizar.py` las copia y `scripts/sincronizar.py --check` falla si se separan.
+Dieciséis skills distintos entre los tres agentes. **Los que comparten son copias literales, no un módulo importado**: un plugin instalado tiene que correr solo. `scripts/sincronizar.py` las copia y `scripts/sincronizar.py --check` falla si se separan.
 
 | Skill | Clara | Tomás | Áurea |
 |---|:--:|:--:|:--:|
+| `acquirer-settlement` | ● | · | · |
 | `audit-support` | ● | · | · |
 | `budget-record` | · | ● | · |
 | `close-checklist` | ● | · | · |
@@ -429,7 +433,9 @@ Trece skills distintos entre los tres agentes. **Los que comparten son copias li
 | `finance-intake` | ● | ● | ● |
 | `forecast-method` | · | ● | · |
 | `ledger-tieout` | ● | · | · |
+| `operational-reconciliation` | ● | · | · |
 | `reconciliation` | ● | · | · |
+| `suspense-accounts` | ● | · | · |
 | `transfer-control` | · | ● | · |
 | `treasury-control` | · | · | ● |
 | `variance-analysis` | · | ● | · |
@@ -444,7 +450,7 @@ sobre la documentación de una organización real.**
 <!-- cfo:estado · generado por scripts/familias.py; no se edita a mano -->
 | Agente | Se instala | Su prueba |
 |---|---|---|
-| **Clara** · Contralor | `criterio-finance` · 11 comandos, 7 skills | El motor, probado; con el agente, todas las entidades del material, hasta la ronda 17 · [resultados](../../tests/criterio-finance/RESULTADOS.md) |
+| **Clara** · Contralor | `criterio-finance` · 13 comandos, 10 skills | El motor, probado; con el agente, todas las entidades del material, hasta la ronda 17 · [resultados](../../tests/criterio-finance/RESULTADOS.md) |
 | **Tomás** · FP&A | `criterio-budget` · 9 comandos, 6 skills | El motor, probado; con el agente, todas las entidades del material, hasta la ronda 17 · [resultados](../../tests/criterio-budget/RESULTADOS.md) |
 | **Áurea** · Tesorería | `criterio-treasury` · 8 comandos, 2 skills | El motor, probado; con el agente, todas las entidades del material, hasta la ronda 17 · [resultados](../../tests/criterio-treasury/RESULTADOS.md) |
 | **Rostrum** · el portal | `criterio-server` · 3 comandos, para todas las familias | — |

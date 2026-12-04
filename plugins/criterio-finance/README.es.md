@@ -14,7 +14,7 @@ factura electrónica contra su registro.
 
 [English](README.md) · `criterio-finance` · Apache 2.0 · Una instancia por entidad
 
-**Estado: los once comandos construidos**, los siete skills y el motor de cálculo, probado
+**Estado: los trece comandos construidos**, los diez skills y el motor de cálculo, probado
 contra material sintético de cuatro industrias con una clave que el agente no ve y una entidad
 de control por país. **La extracción del agente pasó la [ronda completa](../../tests/evidencias/familias/cfo/RONDAS.md)** sobre las seis entidades; nada se ha corrido aún sobre los documentos de una organización. Nada se anuncia como terminado hasta que pasen los
 [criterios de aceptación](ACCEPTANCE.md).
@@ -48,7 +48,7 @@ SRI o de la SUNAT no tiene registro —o qué registro no tiene factura—, qué
 y qué requerimiento del auditor sigue sin respuesta con soporte.
 
 <!-- cfo:comandos · generado por scripts/familias.py; no se edita a mano -->
-### Los once comandos
+### Los trece comandos
 
 > Se escriben con el prefijo del plugin: `/criterio-finance:` y autocompletar hace el resto. Es la única forma que resuelve en una sesión de Claude Code.
 
@@ -60,6 +60,8 @@ y qué requerimiento del auditor sigue sin respuesta con soporte.
 | `/criterio-finance:close-status` | El estado del cierre: declarado contra evidenciado, tarea por tarea |
 | `/criterio-finance:bank-reconcile` | La conciliación de cada cuenta bancaria, con sus partidas abiertas por antigüedad |
 | `/criterio-finance:account-reconcile` | La conciliación de cada cuenta contra su auxiliar |
+| `/criterio-finance:ops-reconcile` | Cada interfaz del core conciliada contra contabilidad y cada cuenta puente con su antigüedad |
+| `/criterio-finance:acquirer-check` | Cada adquirente y pasarela con lo que liquidó contra lo vendido y lo pactado |
 | `/criterio-finance:ledger-check` | El cuadre del balance y del mayor, cuenta por cuenta |
 | `/criterio-finance:einvoice-check` | Todas las facturas electrónicas del periodo contra la contabilidad, no una muestra |
 | `/criterio-finance:audit-pack` | El índice del paquete del auditor, con el estado de cada requerimiento |
@@ -73,19 +75,22 @@ cambió, el estado, los bancos, las cuentas, el cuadre y las facturas, y al fina
 auditor.
 
 <!-- cfo:skills · generado por scripts/familias.py; no se edita a mano -->
-### Los siete skills
+### Los diez skills
 
 Se cargan solos cuando el tema aparece. Son el conocimiento que los comandos comparten, y se consultan como un manual.
 
 | Skill | Qué encapsula | De quién es |
 |---|---|---|
+| `acquirer-settlement` | Las ventas con tarjeta y por pasarela contra la liquidación del adquirente y su tarifa pactada | Propio |
 | `audit-support` | El paquete del auditor: el índice de requerimientos, cómo se nombra cada respuesta y cuándo un requerimiento está respondido con soporte | Propio |
 | `close-checklist` | El checklist del cierre: el modelo de columnas, cómo se prueba cada tarea con su soporte, el calendario en días hábiles y el checklist recomendado por industria como borrador | Propio |
 | `close-record` | La ficha del cierre: lo que el agente extrae de los documentos escritos —el estado declarado, los requerimientos que llegaron por correo o en Word— con su cita | Propio |
 | `einvoice-matching` | La factura electrónica de la DIAN, del SRI o de la SUNAT contra la contabilidad: los campos que se procesan y su fuente, las reglas del cruce, los duplicados, y lo que queda sin opinión fiscal | Propio |
 | `finance-intake` | Qué documentos procesa la familia, dónde va cada uno, qué procesa el motor directamente y qué extrae el agente a la ficha | Propio · también en Tomás y Áurea |
 | `ledger-tieout` | El cuadre del balance de comprobación y del mayor: débitos contra créditos, saldo inicial más movimientos contra saldo final, cuenta por cuenta, y los saldos contrarios a su naturaleza | Propio |
+| `operational-reconciliation` | Las interfaces del core contra contabilidad, lote por lote: sin contabilizar, dos veces, por otro valor o sin origen | Propio |
 | `reconciliation` | Cómo concilia el motor: el extracto contra el auxiliar de libros en tres pasadas, la clasificación de cada partida abierta, su antigüedad, y el mayor contra el auxiliar de cada cuenta | Propio |
+| `suspense-accounts` | Las cuentas puente y por aplicar: cada partida con su antigüedad y cada cuenta con su responsable | Propio |
 <!-- /cfo:skills -->
 
 ## Para qué sirve

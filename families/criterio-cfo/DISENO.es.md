@@ -2,7 +2,7 @@
 
 # criterio-cfo · el diseño de la familia
 
-**Estado: construida y probada sobre material sintético.** Los veintiocho comandos, los trece skills y el motor de cálculo
+**Estado: construida y probada sobre material sintético.** Los treinta comandos, los dieciséis skills y el motor de cálculo
 están construidos; el motor pasa su prueba determinista contra el material de cuatro industrias y
 dos entidades de control (`tests/criterio-cfo/`), y los agentes pasaron la ronda completa sobre las seis entidades ([las rondas](../../tests/evidencias/familias/cfo/RONDAS.md)).
 Alcance en [ADR 0006](../../docs/decisions/0006-scope-cfo.md); cómo se reparte el trabajo entre el
@@ -93,6 +93,14 @@ Dónde va cada documento, en la [estructura de carpetas recomendada](README.es.m
 | `invoice_outside_authorization` | Una factura recibida cae fuera de su autorización: en Honduras, fuera de su rango autorizado o emitida después de su fecha límite, y no sustenta el crédito fiscal del ISV; en Paraguay, emitida antes de la vigencia de su timbrado, y SIFEN la rechaza |
 | `audit_request_unanswered` | Un requerimiento del auditor no tiene respuesta con soporte |
 | `declared_close_vs_evidence` | El cierre se reporta como cerrado y hay señales abiertas que ese estado no explica |
+| `interface_unposted` | Un lote que el core procesó no está contabilizado |
+| `interface_double_posted` | Un lote del core está contabilizado más de una vez |
+| `interface_difference` | Un lote está contabilizado por un valor distinto del core, o sin lote en el core |
+| `suspense_item_aged` | Una partida de una cuenta puente o por aplicar lleva más días de los configurados |
+| `suspense_without_owner` | Una cuenta puente tiene partidas y ningún responsable |
+| `sale_unsettled` | Una venta con tarjeta o por pasarela no tiene liquidación después del plazo |
+| `settlement_short` | El neto liquidado no es el bruto menos comisión, retención y contracargo |
+| `fee_over_rate` | La comisión del adquirente pasa la tarifa pactada |
 
 **Tomás · FP&A**
 
@@ -189,11 +197,13 @@ recomendada, hace las preguntas que ningún documento responde y deja la configu
 | 2 | `close-status` | `00-referencia/checklist-cierre.xlsx`, `40-soportes/` y la ficha | Cruza cada tarea con su evidencia, su fecha y sus dependencias; calcula el avance con evidencia ponderado por criticidad | Estado declarado contra estado evidenciado; tabla de tareas ordenada por criticidad y vencimiento: cumplida con evidencia, cumplida sin evidencia, vencida, en plazo, bloqueada por otra; la ruta crítica del cierre |
 | 3 | `bank-reconcile` | Cada carpeta de `20-bancos/`: extracto y auxiliar, con fecha, descripción, referencia, valor y saldo | Cruce por referencia exacta, después por valor y fecha dentro de la ventana configurada, después por valor; clasifica cada partida abierta | Por cuenta: saldo según banco, consignaciones en tránsito, cheques pendientes de cobro, notas bancarias sin registrar y saldo según libros, con la diferencia sin explicar (debe ser cero); partidas abiertas por antigüedad (0–30, 31–60, 61–90 y más de 90 días) |
 | 4 | `account-reconcile` | `10-contabilidad/`: el mayor y `auxiliares/` de cuentas por cobrar, cuentas por pagar, inventarios, activos fijos e intercompañías | La lógica de `bank-reconcile`: el saldo del mayor contra el del auxiliar de cada cuenta, y las partidas abiertas con su antigüedad | Por cuenta: saldo según mayor, saldo según auxiliar, la diferencia y las partidas que la explican por antigüedad; las cuentas cuya conciliación no se actualizó en el periodo |
-| 5 | `ledger-check` | `10-contabilidad/`: balance de comprobación y libro mayor; el plan de cuentas de `00-referencia/` | Débitos contra créditos; saldo inicial más movimientos contra saldo final; mayor contra balance, cuenta por cuenta; saldos contrarios a la naturaleza que declara el plan de cuentas de la organización | El cuadre general; las diferencias por cuenta con su monto; las cuentas con saldo contrario a su naturaleza |
-| 6 | `einvoice-check` | `30-facturacion/` y los registros contables de las cuentas que la configuración asocia a ventas y compras | Procesa cada XML con la estructura oficial (F-01, F-04, F-13, F-16, F-19); cruza por número, NIT, RUC, RUT o RFC y valor, y detecta duplicados por CUFE, clave de acceso, serie y número o folio | Facturas sin registro, registros sin factura, diferencias de valor o de impuesto, duplicados; sin opinión fiscal: lo que es criterio tributario queda como pregunta para la persona |
-| 7 | `audit-pack` | `50-auditoria/` y la ficha | Cruza cada requerimiento con su respuesta y sus soportes | El índice del paquete: requerimiento, respuesta, soporte citado y estado (respondido con soporte, respondido sin soporte, sin responder, vencido); no mueve ni copia archivos |
-| 8 | `finance-wake` | La configuración y la ficha | Decide qué toca según la cadencia: a diario durante la ventana del cierre, semanal fuera de ella | Lo que corrió y lo que encontró; si no toca nada, se calla |
-| 9 | `share-findings` | El rastro local de las corridas de este agente, en `.criterio/corridas/` | El código arma un resumen sin datos —el plugin y su versión, cada comando con cuántas veces corrió y su duración mediana, cada señal por su código con cuántas veces salió— y pregunta siempre si se quiere compartir; nada se envía (decisión 0025) | El resumen tal cual y, con un sí, el enlace a la plantilla de hallazgo del repositorio, que abre la persona |
+| 5 | `ops-reconcile` | Cada carpeta de `70-operaciones/interfaces/`: el archivo del core y lo contabilizado, por lote; y las cuentas puente de la configuración con su auxiliar y su responsable | Cruce lote por lote por su identificación; antigüedad de cada partida puente contra el plazo configurado | Por interfaz: lotes y valor del core y de contabilidad, con los lotes sin contabilizar, contabilizados dos veces, por otro valor o sin origen; por cuenta puente: responsable, saldo y partidas por antigüedad |
+| 6 | `acquirer-check` | Cada carpeta de `70-operaciones/adquirentes/`: ventas y liquidación; la tarifa pactada en `00-referencia/tarifas-adquirentes` | Cada lote vendido contra su liquidación y su plazo; el neto contra el bruto menos comisión, retención y contracargo; la comisión contra la tarifa | Por adquirente: lo vendido, el neto liquidado, la comisión y la tarifa, con los lotes sin liquidar, los netos que no cuadran y las comisiones sobre la tarifa |
+| 7 | `ledger-check` | `10-contabilidad/`: balance de comprobación y libro mayor; el plan de cuentas de `00-referencia/` | Débitos contra créditos; saldo inicial más movimientos contra saldo final; mayor contra balance, cuenta por cuenta; saldos contrarios a la naturaleza que declara el plan de cuentas de la organización | El cuadre general; las diferencias por cuenta con su monto; las cuentas con saldo contrario a su naturaleza |
+| 8 | `einvoice-check` | `30-facturacion/` y los registros contables de las cuentas que la configuración asocia a ventas y compras | Procesa cada XML con la estructura oficial (F-01, F-04, F-13, F-16, F-19); cruza por número, NIT, RUC, RUT o RFC y valor, y detecta duplicados por CUFE, clave de acceso, serie y número o folio | Facturas sin registro, registros sin factura, diferencias de valor o de impuesto, duplicados; sin opinión fiscal: lo que es criterio tributario queda como pregunta para la persona |
+| 9 | `audit-pack` | `50-auditoria/` y la ficha | Cruza cada requerimiento con su respuesta y sus soportes | El índice del paquete: requerimiento, respuesta, soporte citado y estado (respondido con soporte, respondido sin soporte, sin responder, vencido); no mueve ni copia archivos |
+| 10 | `finance-wake` | La configuración y la ficha | Decide qué toca según la cadencia: a diario durante la ventana del cierre, semanal fuera de ella | Lo que corrió y lo que encontró; si no toca nada, se calla |
+| 11 | `share-findings` | El rastro local de las corridas de este agente, en `.criterio/corridas/` | El código arma un resumen sin datos —el plugin y su versión, cada comando con cuántas veces corrió y su duración mediana, cada señal por su código con cuántas veces salió— y pregunta siempre si se quiere compartir; nada se envía (decisión 0025) | El resumen tal cual y, con un sí, el enlace a la plantilla de hallazgo del repositorio, que abre la persona |
 <!-- /cfo:comandos-clara -->
 
 ### La conciliación contable

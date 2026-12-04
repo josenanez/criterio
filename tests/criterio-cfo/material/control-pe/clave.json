@@ -37,6 +37,9 @@
         "reconcile": [
           "1305",
           "2205"
+        ],
+        "suspense": [
+          "2905"
         ]
       },
       "bank_accounts": [

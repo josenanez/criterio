@@ -13,7 +13,10 @@
     "proyeccion_sobre_lo_aprobado",
     "cuenta_sin_auxiliar",
     "exposicion",
-    "vencimiento_cercano"
+    "vencimiento_cercano",
+    "venta_sin_liquidar",
+    "neto_distinto",
+    "comision_sobre_tarifa"
   ],
   "config": {
     "clara": {
@@ -48,6 +51,9 @@
         "reconcile": [
           "1305",
           "2205"
+        ],
+        "suspense": [
+          "2905"
         ]
       },
       "bank_accounts": [
@@ -173,6 +179,10 @@
       "key": "xml:6f290a8209c9975eaeac6b950d80319c50901ae41324697639b6a11b770bdc7ba53773c2bc482efe9adac0f7586f59bf"
     },
     {
+      "signal": "fee_over_rate",
+      "key": "redpagos:V0922:tarifa"
+    },
+    {
       "signal": "forecast_over_approved",
       "key": "proy:Tecnología:PRY-310"
     },
@@ -195,6 +205,14 @@
     {
       "signal": "reconciliation_stale",
       "key": "cuenta:2205"
+    },
+    {
+      "signal": "sale_unsettled",
+      "key": "redpagos:V0928"
+    },
+    {
+      "signal": "settlement_short",
+      "key": "redpagos:V0920"
     },
     {
       "signal": "spend_without_budget_line",

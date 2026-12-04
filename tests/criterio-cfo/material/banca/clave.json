@@ -15,7 +15,10 @@
     "proyecto_distinto",
     "caja_bajo_minimo",
     "pago_sin_aprobacion",
-    "covenant_riesgo"
+    "covenant_riesgo",
+    "lote_sin_contabilizar",
+    "lote_doble",
+    "puente_vieja"
   ],
   "config": {
     "clara": {
@@ -50,6 +53,9 @@
         "reconcile": [
           "1305",
           "2205"
+        ],
+        "suspense": [
+          "2905"
         ]
       },
       "bank_accounts": [
@@ -188,6 +194,14 @@
       "key": "xml:2026-09/30-facturacion/emitidas/fe-SETP99000104.xml"
     },
     {
+      "signal": "interface_double_posted",
+      "key": "ach:ACH0928"
+    },
+    {
+      "signal": "interface_unposted",
+      "key": "ach:ACH0925"
+    },
+    {
       "signal": "ledger_vs_trial_balance",
       "key": "mayor:5305"
     },
@@ -206,6 +220,10 @@
     {
       "signal": "reconciling_item_aged",
       "key": "andino-1101:2026-09/20-bancos/andino-1101/auxiliar-libros.csv:2"
+    },
+    {
+      "signal": "suspense_item_aged",
+      "key": "2905:2026-09/10-contabilidad/auxiliares/2905-por-aplicar.csv:2"
     },
     {
       "signal": "transfer_without_approval",

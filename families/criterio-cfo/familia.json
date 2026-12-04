@@ -128,11 +128,11 @@
       {
         "es": [
           "Conciliación",
-          "Movimientos del extracto sin registro, partidas con más días de los permitidos y saldos del mayor que no cuadran con el balance o el auxiliar"
+          "Movimientos del extracto sin registro, partidas con más días de los permitidos y saldos del mayor que no cuadran con el balance o el auxiliar; interfaces del core sin contabilizar o duplicadas, partidas puente viejas y liquidaciones de adquirentes que no cuadran"
         ],
         "en": [
           "Reconciliation",
-          "Statement movements with no entry, items older than allowed and ledger balances that do not match the trial balance or the subledger"
+          "Statement movements with no entry, items older than allowed and ledger balances that do not match the trial balance or the subledger; core interfaces not posted or duplicated, aged suspense items and acquirer settlements that do not add up"
         ],
         "senales": [
           "bank_unreconciled",
@@ -141,7 +141,15 @@
           "account_unreconciled",
           "ledger_vs_trial_balance",
           "trial_balance_unbalanced",
-          "balance_contrary_to_nature"
+          "balance_contrary_to_nature",
+          "interface_unposted",
+          "interface_double_posted",
+          "interface_difference",
+          "suspense_item_aged",
+          "suspense_without_owner",
+          "sale_unsettled",
+          "settlement_short",
+          "fee_over_rate"
         ]
       },
       {
@@ -377,8 +385,44 @@
           }
         },
         {
-          "id": "ledger-check",
+          "id": "ops-reconcile",
           "n": 5,
+          "es": {
+            "etiqueta": "Conciliación operativa",
+            "entrada": "Cada carpeta de `70-operaciones/interfaces/`: el archivo del core y lo contabilizado, por lote; y las cuentas puente de la configuración con su auxiliar y su responsable",
+            "proceso": "Cruce lote por lote por su identificación; antigüedad de cada partida puente contra el plazo configurado",
+            "reporte": "Por interfaz: lotes y valor del core y de contabilidad, con los lotes sin contabilizar, contabilizados dos veces, por otro valor o sin origen; por cuenta puente: responsable, saldo y partidas por antigüedad",
+            "entrega": "Cada interfaz del core conciliada contra contabilidad y cada cuenta puente con su antigüedad"
+          },
+          "en": {
+            "etiqueta": "Operational reconciliation",
+            "entrada": "Each folder in `70-operaciones/interfaces/`: the core file and what was posted, by batch; and the configured suspense accounts with their sub-ledger and owner",
+            "proceso": "Batch-by-batch match on its id; age of every suspense item against the configured limit",
+            "reporte": "Per interface: batches and amount in the core and in the books, with batches not posted, posted twice, posted for another amount or with no origin; per suspense account: owner, balance and items by age",
+            "entrega": "Every core interface reconciled against the books and every suspense account with its aging"
+          }
+        },
+        {
+          "id": "acquirer-check",
+          "n": 6,
+          "es": {
+            "etiqueta": "Liquidaciones de adquirentes",
+            "entrada": "Cada carpeta de `70-operaciones/adquirentes/`: ventas y liquidación; la tarifa pactada en `00-referencia/tarifas-adquirentes`",
+            "proceso": "Cada lote vendido contra su liquidación y su plazo; el neto contra el bruto menos comisión, retención y contracargo; la comisión contra la tarifa",
+            "reporte": "Por adquirente: lo vendido, el neto liquidado, la comisión y la tarifa, con los lotes sin liquidar, los netos que no cuadran y las comisiones sobre la tarifa",
+            "entrega": "Cada adquirente y pasarela con lo que liquidó contra lo vendido y lo pactado"
+          },
+          "en": {
+            "etiqueta": "Acquirer settlements",
+            "entrada": "Each folder in `70-operaciones/adquirentes/`: sales and settlement; the agreed rate in `00-referencia/tarifas-adquirentes`",
+            "proceso": "Every sold batch against its settlement and its deadline; net against gross less fee, withholding and chargeback; fee against the agreed rate",
+            "reporte": "Per acquirer: sold, net settled, fee and rate, with unsettled batches, nets that do not add up and fees over the rate",
+            "entrega": "Every acquirer and gateway with what it settled against what was sold and agreed"
+          }
+        },
+        {
+          "id": "ledger-check",
+          "n": 7,
           "es": {
             "etiqueta": "Cuadre del balance y el mayor",
             "entrada": "`10-contabilidad/`: balance de comprobación y libro mayor; el plan de cuentas de `00-referencia/`",
@@ -396,7 +440,7 @@
         },
         {
           "id": "einvoice-check",
-          "n": 6,
+          "n": 8,
           "es": {
             "etiqueta": "Facturas electrónicas",
             "entrada": "`30-facturacion/` y los registros contables de las cuentas que la configuración asocia a ventas y compras",
@@ -414,7 +458,7 @@
         },
         {
           "id": "audit-pack",
-          "n": 7,
+          "n": 9,
           "es": {
             "etiqueta": "Paquete del auditor",
             "entrada": "`50-auditoria/` y la ficha",
@@ -432,7 +476,7 @@
         },
         {
           "id": "finance-wake",
-          "n": 8,
+          "n": 10,
           "es": {
             "etiqueta": "Qué toca hoy",
             "entrada": "La configuración y la ficha",
@@ -450,6 +494,7 @@
         },
         {
           "id": "share-findings",
+          "n": 11,
           "es": {
             "etiqueta": "Compartir hallazgos",
             "entrada": "El rastro local de las corridas de este agente, en `.criterio/corridas/`",
@@ -463,8 +508,7 @@
             "proceso": "The code builds a summary with no data —the plugin and its version, each command with how many times it ran and its median duration, each signal by its code with how many times it came up— and always asks whether you want to share it; nothing is sent (decision 0025)",
             "reporte": "The summary as is and, with a yes, the link to the repository's finding template, which the person opens",
             "entrega": "A summary with no data to share, only if you say yes"
-          },
-          "n": 9
+          }
         }
       ],
       "senales": [
@@ -547,6 +591,46 @@
           "id": "declared_close_vs_evidence",
           "es": "El cierre se reporta como cerrado y hay señales abiertas que ese estado no explica",
           "en": "The close is reported as closed and there are open signals that status does not explain"
+        },
+        {
+          "id": "interface_unposted",
+          "es": "Un lote que el core procesó no está contabilizado",
+          "en": "A batch the core processed is not posted"
+        },
+        {
+          "id": "interface_double_posted",
+          "es": "Un lote del core está contabilizado más de una vez",
+          "en": "A core batch is posted more than once"
+        },
+        {
+          "id": "interface_difference",
+          "es": "Un lote está contabilizado por un valor distinto del core, o sin lote en el core",
+          "en": "A batch is posted for a different amount than the core, or with no batch in the core"
+        },
+        {
+          "id": "suspense_item_aged",
+          "es": "Una partida de una cuenta puente o por aplicar lleva más días de los configurados",
+          "en": "An item in a suspense or unapplied account is older than the configured days"
+        },
+        {
+          "id": "suspense_without_owner",
+          "es": "Una cuenta puente tiene partidas y ningún responsable",
+          "en": "A suspense account has items and no owner"
+        },
+        {
+          "id": "sale_unsettled",
+          "es": "Una venta con tarjeta o por pasarela no tiene liquidación después del plazo",
+          "en": "A card or gateway sale has no settlement after the deadline"
+        },
+        {
+          "id": "settlement_short",
+          "es": "El neto liquidado no es el bruto menos comisión, retención y contracargo",
+          "en": "The net settled is not gross less fee, withholding and chargeback"
+        },
+        {
+          "id": "fee_over_rate",
+          "es": "La comisión del adquirente pasa la tarifa pactada",
+          "en": "The acquirer's fee exceeds the agreed rate"
         }
       ],
       "area": "finanzas",
@@ -1096,6 +1180,10 @@
     "en": "One per entity"
   },
   "skills": {
+    "acquirer-settlement": {
+      "es": "Las ventas con tarjeta y por pasarela contra la liquidación del adquirente y su tarifa pactada",
+      "en": "Card and gateway sales against the acquirer's settlement and its agreed rate"
+    },
     "audit-support": {
       "es": "El paquete del auditor: el índice de requerimientos, cómo se nombra cada respuesta y cuándo un requerimiento está respondido con soporte",
       "en": "The auditor's package: the request index, how each response is named and when a request is answered with support"
@@ -1132,9 +1220,17 @@
       "es": "El cuadre del balance de comprobación y del mayor: débitos contra créditos, saldo inicial más movimientos contra saldo final, cuenta por cuenta, y los saldos contrarios a su naturaleza",
       "en": "The trial balance and ledger tie-out: debits against credits, opening balance plus movements against closing balance, account by account, and balances contrary to their nature"
     },
+    "operational-reconciliation": {
+      "es": "Las interfaces del core contra contabilidad, lote por lote: sin contabilizar, dos veces, por otro valor o sin origen",
+      "en": "Core interfaces against the books, batch by batch: not posted, posted twice, another amount or no origin"
+    },
     "reconciliation": {
       "es": "Cómo concilia el motor: el extracto contra el auxiliar de libros en tres pasadas, la clasificación de cada partida abierta, su antigüedad, y el mayor contra el auxiliar de cada cuenta",
       "en": "How the engine reconciles: the statement against the book ledger in three passes, how each open item is classified, its age, and the ledger against each account's subledger"
+    },
+    "suspense-accounts": {
+      "es": "Las cuentas puente y por aplicar: cada partida con su antigüedad y cada cuenta con su responsable",
+      "en": "Suspense and unapplied accounts: every item with its age and every account with its owner"
     },
     "transfer-control": {
       "es": "Los traslados, adiciones y reducciones: cómo se detectan comparando versiones, cómo se cruzan con el acta que los aprueba y qué es un acta sin cambio aplicado",

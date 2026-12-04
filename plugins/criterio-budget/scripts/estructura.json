@@ -16,7 +16,9 @@
             "^politica",
             "^matriz",
             "^registro_deuda",
-            "^covenants"
+            "^covenants",
+            "^responsables",
+            "^tarifas"
           ]
         }
       ]
@@ -63,6 +65,15 @@
           "patrones": [
             "^programa",
             "^flujo"
+          ]
+        },
+        {
+          "carpeta": "70-operaciones",
+          "patrones": [
+            "^core",
+            "^contabilizado",
+            "^ventas",
+            "^liquidacion"
           ]
         }
       ]

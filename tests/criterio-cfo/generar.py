@@ -624,6 +624,84 @@ def factura_pdf_hn(x: dict, emisor: str, cliente: str, destino: Path) -> None:
     FMT.pdf_de_lineas(lineas, destino)
 
 
+# La conciliación operativa (decisión de las skills de diciembre de 2026): interfaces del core, cuentas
+# puente y adquirentes. Cada entidad trae lo que tiene su industria; los defectos se siembran aquí y
+# las entidades de control traen lo mismo, limpio.
+OPERACIONES = {
+    "banca": ["lote_sin_contabilizar", "lote_doble", "puente_vieja"],
+    "cooperativas": ["lote_otro_valor", "puente_sin_responsable"],
+    "retail": ["venta_sin_liquidar", "neto_distinto", "comision_sobre_tarifa"],
+    "mineria": ["puente_vieja"],
+    "banca-pe": ["lote_doble", "lote_sin_origen"],
+    "retail-cl": ["comision_sobre_tarifa", "puente_vieja"],
+    "banca-mx": ["lote_sin_contabilizar", "puente_sin_responsable"],
+    "retail-mx": ["neto_distinto", "venta_sin_liquidar"],
+    "retail-br": ["venta_sin_liquidar", "puente_vieja"],
+}
+INTERFACES = {"banca": ["ach", "cajeros"], "cooperativas": ["corresponsales"]}
+
+
+def operaciones(e: dict, docs: Path, esperado: list) -> list:
+    """El material de la conciliación operativa de una entidad, con sus señales en la clave."""
+    s = OPERACIONES.get(e["carpeta"], [])
+    rnd = random.Random(e["semilla"] * 7)
+    esc = e["escala"]
+    p = docs / PERIODO / "70-operaciones"
+    # Las interfaces del core, en la banca y en las cooperativas.
+    for k, interfaz in enumerate(INTERFACES.get(e["industria"], [])):
+        core = [[f"2026-09-{d:02d}", f"{interfaz[:3].upper()}-09{d:02d}", r2(rnd.randint(40, 400) * esc / 100)] for d in range(22, 31)]
+        libros = [[f, lote, f"CB-{i + 1:03d}", v] for i, (f, lote, v) in enumerate(core)]
+        if k == 0:
+            if "lote_sin_contabilizar" in s:
+                quitado = libros.pop(3)
+                esperado.append(("interface_unposted", f"{interfaz}:{F.ident(quitado[1])}"))
+            if "lote_doble" in s:
+                libros.append([libros[5][0], libros[5][1], "CB-901", libros[5][3]])
+                esperado.append(("interface_double_posted", f"{interfaz}:{F.ident(libros[5][1])}"))
+            if "lote_otro_valor" in s:
+                libros[2][3] = r2(libros[2][3] - esc / 100)
+                esperado.append(("interface_difference", f"{interfaz}:{F.ident(libros[2][1])}"))
+            if "lote_sin_origen" in s:
+                libros.append(["2026-09-30", f"{interfaz[:3].upper()}-0999", "CB-902", r2(25 * esc / 100)])
+                esperado.append(("interface_difference", f"{interfaz}:{F.ident(f'{interfaz[:3].upper()}-0999')}"))
+        csv_(p / "interfaces" / interfaz / "core.csv", [["fecha", "lote", "valor"]] + core)
+        csv_(p / "interfaces" / interfaz / "contabilizado.csv", [["fecha", "lote", "comprobante", "valor"]] + libros)
+    # Los adquirentes, en el comercio.
+    if e["industria"] == "retail":
+        ventas, liq = [], []
+        for d in range(18, 31):
+            lote = f"V-09{d:02d}"
+            v = r2(rnd.randint(100, 900) * esc / 100)
+            ventas.append([f"2026-09-{d:02d}", lote, v])
+            com, ret = r2(v * 0.018), r2(v * 0.004)
+            liq.append([lote, v, com, ret, 0, r2(v - com - ret), f"2026-09-{min(d + 2, 30):02d}"])
+        if "venta_sin_liquidar" in s:
+            quitado = liq.pop(10)
+            esperado.append(("sale_unsettled", f"redpagos:{F.ident(quitado[0])}"))
+        if "neto_distinto" in s:
+            liq[2][5] = r2(liq[2][5] - esc / 50)
+            esperado.append(("settlement_short", f"redpagos:{F.ident(liq[2][0])}"))
+        if "comision_sobre_tarifa" in s:
+            liq[4][2] = r2(liq[4][1] * 0.026)
+            liq[4][5] = r2(liq[4][1] - liq[4][2] - liq[4][3])
+            esperado.append(("fee_over_rate", f"redpagos:{F.ident(liq[4][0])}:tarifa"))
+        csv_(p / "adquirentes" / "redpagos" / "ventas.csv", [["fecha", "lote", "valor"]] + ventas)
+        csv_(p / "adquirentes" / "redpagos" / "liquidacion.csv", [["lote", "bruto", "comision", "retencion", "contracargo", "neto", "fecha_abono"]] + liq)
+        csv_(docs / "00-referencia" / "tarifas-adquirentes.csv", [["adquirente", "comision_pct"], ["redpagos", "2.0"]])
+    # La cuenta por aplicar, en todas: consignaciones sin identificar del mes.
+    partidas = [[f"2026-09-{d:02d}", f"PA-{d:02d}", "Consignación sin identificar", r2(rnd.randint(5, 60) * esc / 100)] for d in (8, 17, 26)]
+    rel_aux = f"{PERIODO}/10-contabilidad/auxiliares/2905-por-aplicar.csv"
+    if "puente_vieja" in s:
+        partidas.insert(0, ["2026-07-14", "PA-714", "Consignación sin identificar", r2(33 * esc / 100)])
+        esperado.append(("suspense_item_aged", f"2905:{rel_aux}:2"))
+    csv_(docs / PERIODO / "10-contabilidad" / "auxiliares" / "2905-por-aplicar.csv", [["fecha", "documento", "descripcion", "valor"]] + partidas)
+    if "puente_sin_responsable" in s:
+        esperado.append(("suspense_without_owner", "puente:2905"))
+    else:
+        csv_(docs / "00-referencia" / "responsables-cuentas.csv", [["cuenta", "responsable"], ["2905", "Marta Ríos"]])
+    return s
+
+
 def generar(e: dict) -> dict:
     rnd = random.Random(e["semilla"])
     s = set(e["siembra"])
@@ -1166,16 +1244,17 @@ def generar(e: dict) -> dict:
         esperado.append(("project_budget_mismatch", "pry:PRY-310"))
 
     cfg_tesoreria, siembra_t = tesoreria(e, docs, esperado)
+    siembra_o = operaciones(e, docs, esperado)
     entidad = {"id": e["id"], "name": e["nombre"], "country": pais, "currency": e["moneda"], "approver": "Sofía León"}
     rutas = {"documents": f"finanzas/{ent_dir}", "state": f"estado-finanzas/{ent_dir}"}
     config = {
         "clara": {"entity": entidad, "paths": rutas, "period": PERIODO,
-                  "accounts": {"sales": ["4135"], "purchases": ["1435", "5135", "5145", "5195"], "vat_generated": ["2408"], "vat_deductible": ["2408"], "reconcile": ["1305", "2205"]},
+                  "accounts": {"sales": ["4135"], "purchases": ["1435", "5135", "5145", "5195"], "vat_generated": ["2408"], "vat_deductible": ["2408"], "reconcile": ["1305", "2205"], "suspense": ["2905"]},
                   "bank_accounts": sorted(subcarpetas.values()), "checklist": {"source": "organizacion", "approved": True}, "holidays": []},
         "tomas": {"entity": entidad, "paths": rutas, "budget": {"year": ANIO, "cut": PERIODO, "pmo_records": "estado-pmo/records", "expense_prefixes": ["51", "52"]}},
         "aurea": {"entity": entidad, "paths": rutas, "period": PERIODO, **cfg_tesoreria},
     }
-    clave = {"entidad": e["nombre"], "industria": e["industria"], "pais": pais, "hoy": HOY, "siembra": e["siembra"] + siembra_t,
+    clave = {"entidad": e["nombre"], "industria": e["industria"], "pais": pais, "hoy": HOY, "siembra": e["siembra"] + siembra_t + siembra_o,
              **({"erp": ERP_NOMBRE[e["erp"]]} if e.get("erp") else {}), "config": config, "extraccion": extraccion,
              "esperado": sorted(({"signal": a, "key": b} for a, b in set(esperado)), key=lambda x: (x["signal"], x["key"]))}
     texto = json.dumps(clave, ensure_ascii=False, indent=2)

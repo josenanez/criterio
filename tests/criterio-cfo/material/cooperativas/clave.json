@@ -16,7 +16,9 @@
     "version_distinta",
     "caja_desviada",
     "firmante_sin_facultad",
-    "vencimiento_cercano"
+    "vencimiento_cercano",
+    "lote_otro_valor",
+    "puente_sin_responsable"
   ],
   "config": {
     "clara": {
@@ -51,6 +53,9 @@
         "reconcile": [
           "1305",
           "2205"
+        ],
+        "suspense": [
+          "2905"
         ]
       },
       "bank_accounts": [
@@ -194,6 +199,10 @@
       "key": "stale:Operaciones:Transporte"
     },
     {
+      "signal": "interface_difference",
+      "key": "corresponsales:COR0924"
+    },
+    {
       "signal": "maturity_near",
       "key": "vence:credito_de_tesoreria"
     },
@@ -208,6 +217,10 @@
     {
       "signal": "signatory_without_authority",
       "key": "firma:P-3:carlos_paz"
+    },
+    {
+      "signal": "suspense_without_owner",
+      "key": "puente:2905"
     }
   ]
 }

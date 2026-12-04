@@ -2,7 +2,7 @@
 
 # criterio-cfo · the family design
 
-**Status: built and tested on synthetic material.** The twenty-eight commands, the thirteen skills and the calculation
+**Status: built and tested on synthetic material.** The thirty commands, the sixteen skills and the calculation
 engine are built; the engine passes its deterministic test against the material of four industries
 and two control entities (`tests/criterio-cfo/`), and the agents passed the full round on the six entities ([the rounds](../../tests/evidencias/familias/cfo/RONDAS.md)).
 Scope in [ADR 0006](../../docs/decisions/0006-scope-cfo.md); how the work is split between the
@@ -94,6 +94,14 @@ rule 2). Where each document goes, in the [recommended folder structure](README.
 | `invoice_outside_authorization` | A received invoice falls outside its authorization: in Honduras, outside its authorized range or issued after its deadline, and it does not support the sales-tax credit; in Paraguay, issued before its timbrado took effect, and SIFEN rejects it |
 | `audit_request_unanswered` | An auditor request has no supported answer |
 | `declared_close_vs_evidence` | The close is reported as closed and there are open signals that status does not explain |
+| `interface_unposted` | A batch the core processed is not posted |
+| `interface_double_posted` | A core batch is posted more than once |
+| `interface_difference` | A batch is posted for a different amount than the core, or with no batch in the core |
+| `suspense_item_aged` | An item in a suspense or unapplied account is older than the configured days |
+| `suspense_without_owner` | A suspense account has items and no owner |
+| `sale_unsettled` | A card or gateway sale has no settlement after the deadline |
+| `settlement_short` | The net settled is not gross less fee, withholding and chargeback |
+| `fee_over_rate` | The acquirer's fee exceeds the agreed rate |
 
 **Tomás · FP&A**
 
@@ -189,11 +197,13 @@ structure, asks the questions no document answers and leaves the configuration.
 | 2 | `close-status` | `00-referencia/checklist-cierre.xlsx`, `40-soportes/` and the record | Matches each task with its evidence, its date and its dependencies; calculates evidenced progress weighted by criticality | Declared status against evidenced status; task table ordered by criticality and due date: done with evidence, done without evidence, overdue, on time, blocked by another; the close's critical path |
 | 3 | `bank-reconcile` | Each folder in `20-bancos/`: statement and ledger, with date, description, reference, amount and balance | Matches by exact reference, then by amount and date within the configured window, then by amount; classifies every open item | Per account: balance per bank, deposits in transit, outstanding cheques, unrecorded bank notes and balance per books, with the unexplained difference (it must be zero); open items by age (0–30, 31–60, 61–90 and over 90 days) |
 | 4 | `account-reconcile` | `10-contabilidad/`: the general ledger and `auxiliares/` for receivables, payables, inventory, fixed assets and intercompany | The logic of `bank-reconcile`: the general-ledger balance against the subledger balance of each account, and open items with their age | Per account: balance per general ledger, balance per subledger, the difference and the items that explain it by age; the accounts whose reconciliation was not updated in the period |
-| 5 | `ledger-check` | `10-contabilidad/`: trial balance and general ledger; the chart of accounts in `00-referencia/` | Debits against credits; opening balance plus movements against closing balance; ledger against trial balance, account by account; balances contrary to the nature declared by the organisation's chart of accounts | The overall tie-out; differences by account with their amount; accounts with a balance contrary to their nature |
-| 6 | `einvoice-check` | `30-facturacion/` and the accounting entries of the accounts the configuration links to sales and purchases | Processes each XML with its official structure (F-01, F-04, F-13, F-16, F-19); matches by number, NIT, RUC, RUT or RFC and amount, and finds duplicates by CUFE, access key, series and number or folio | Invoices without an entry, entries without an invoice, differences in amount or tax, duplicates; no tax opinion: whatever is a tax judgement is left as a question for the person |
-| 7 | `audit-pack` | `50-auditoria/` and the record | Matches each request with its answer and its supporting documents | The package index: request, answer, cited support and status (answered with support, answered without support, unanswered, overdue); moves or copies no files |
-| 8 | `finance-wake` | The configuration and the record | Decides what is due by cadence: daily during the close window, weekly outside it | What ran and what it found; if nothing is due, it stays silent |
-| 9 | `share-findings` | The local trail of this agent's runs, in `.criterio/corridas/` | The code builds a summary with no data —the plugin and its version, each command with how many times it ran and its median duration, each signal by its code with how many times it came up— and always asks whether you want to share it; nothing is sent (decision 0025) | The summary as is and, with a yes, the link to the repository's finding template, which the person opens |
+| 5 | `ops-reconcile` | Each folder in `70-operaciones/interfaces/`: the core file and what was posted, by batch; and the configured suspense accounts with their sub-ledger and owner | Batch-by-batch match on its id; age of every suspense item against the configured limit | Per interface: batches and amount in the core and in the books, with batches not posted, posted twice, posted for another amount or with no origin; per suspense account: owner, balance and items by age |
+| 6 | `acquirer-check` | Each folder in `70-operaciones/adquirentes/`: sales and settlement; the agreed rate in `00-referencia/tarifas-adquirentes` | Every sold batch against its settlement and its deadline; net against gross less fee, withholding and chargeback; fee against the agreed rate | Per acquirer: sold, net settled, fee and rate, with unsettled batches, nets that do not add up and fees over the rate |
+| 7 | `ledger-check` | `10-contabilidad/`: trial balance and general ledger; the chart of accounts in `00-referencia/` | Debits against credits; opening balance plus movements against closing balance; ledger against trial balance, account by account; balances contrary to the nature declared by the organisation's chart of accounts | The overall tie-out; differences by account with their amount; accounts with a balance contrary to their nature |
+| 8 | `einvoice-check` | `30-facturacion/` and the accounting entries of the accounts the configuration links to sales and purchases | Processes each XML with its official structure (F-01, F-04, F-13, F-16, F-19); matches by number, NIT, RUC, RUT or RFC and amount, and finds duplicates by CUFE, access key, series and number or folio | Invoices without an entry, entries without an invoice, differences in amount or tax, duplicates; no tax opinion: whatever is a tax judgement is left as a question for the person |
+| 9 | `audit-pack` | `50-auditoria/` and the record | Matches each request with its answer and its supporting documents | The package index: request, answer, cited support and status (answered with support, answered without support, unanswered, overdue); moves or copies no files |
+| 10 | `finance-wake` | The configuration and the record | Decides what is due by cadence: daily during the close window, weekly outside it | What ran and what it found; if nothing is due, it stays silent |
+| 11 | `share-findings` | The local trail of this agent's runs, in `.criterio/corridas/` | The code builds a summary with no data —the plugin and its version, each command with how many times it ran and its median duration, each signal by its code with how many times it came up— and always asks whether you want to share it; nothing is sent (decision 0025) | The summary as is and, with a yes, the link to the repository's finding template, which the person opens |
 <!-- /cfo:comandos-clara -->
 
 ### Account reconciliation

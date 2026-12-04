@@ -14,7 +14,9 @@
     "traslado_sin_acta",
     "exposicion",
     "firmante_sin_facultad",
-    "vencimiento_cercano"
+    "vencimiento_cercano",
+    "lote_doble",
+    "lote_sin_origen"
   ],
   "config": {
     "clara": {
@@ -49,6 +51,9 @@
         "reconcile": [
           "1305",
           "2205"
+        ],
+        "suspense": [
+          "2905"
         ]
       },
       "bank_accounts": [
@@ -187,6 +192,14 @@
     {
       "signal": "fx_exposure_over_limit",
       "key": "exposicion:USD"
+    },
+    {
+      "signal": "interface_difference",
+      "key": "ach:ACH0999"
+    },
+    {
+      "signal": "interface_double_posted",
+      "key": "ach:ACH0927"
     },
     {
       "signal": "maturity_near",

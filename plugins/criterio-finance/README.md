@@ -14,7 +14,7 @@ reconciled and every e-invoice against its entry.
 
 [Español](README.es.md) · `criterio-finance` · Apache 2.0 · One instance per entity
 
-**Status: the eleven commands are built**, along with the seven skills and the calculation engine,
+**Status: the thirteen commands are built**, along with the ten skills and the calculation engine,
 tested against synthetic material from four industries with a key the agent never sees and one
 control entity per country. **The agent's extraction passed the [full round](../../tests/evidencias/familias/cfo/RONDAS.md)** on the six entities; nothing has been run yet on an organisation's documents. Nothing is announced as finished until the
 [acceptance criteria](ACCEPTANCE.md) pass.
@@ -47,7 +47,7 @@ entry —or which entry has no invoice—, which account does not tie out with i
 auditor request is still without a supported answer.
 
 <!-- cfo:comandos · generado por scripts/familias.py; no se edita a mano -->
-### The eleven commands
+### The thirteen commands
 
 > They are typed with the plugin prefix: `/criterio-finance:` and autocomplete does the rest. It is the only form that resolves in a Claude Code session.
 
@@ -59,6 +59,8 @@ auditor request is still without a supported answer.
 | `/criterio-finance:close-status` | The close status: declared against evidenced, task by task |
 | `/criterio-finance:bank-reconcile` | Each bank account reconciled, with its open items by age |
 | `/criterio-finance:account-reconcile` | Each account reconciled against its sub-ledger |
+| `/criterio-finance:ops-reconcile` | Every core interface reconciled against the books and every suspense account with its aging |
+| `/criterio-finance:acquirer-check` | Every acquirer and gateway with what it settled against what was sold and agreed |
 | `/criterio-finance:ledger-check` | The trial balance and ledger tie-out, account by account |
 | `/criterio-finance:einvoice-check` | Every e-invoice in the period against the books, not a sample |
 | `/criterio-finance:audit-pack` | The auditor's package index, with the status of every request |
@@ -72,19 +74,22 @@ status, the banks, the accounts, the tie-out and the invoices, and at the end th
 package.
 
 <!-- cfo:skills · generado por scripts/familias.py; no se edita a mano -->
-### The seven skills
+### The ten skills
 
 They load on their own when the subject comes up. They are the knowledge the commands share, and they are consulted like a manual.
 
 | Skill | What it encapsulates | Whose it is |
 |---|---|---|
+| `acquirer-settlement` | Card and gateway sales against the acquirer's settlement and its agreed rate | Own |
 | `audit-support` | The auditor's package: the request index, how each response is named and when a request is answered with support | Own |
 | `close-checklist` | The close checklist: the column model, how each task is proven with its support, the business-day calendar and the recommended checklist per industry as a draft | Own |
 | `close-record` | The close record: what the agent extracts from written documents —the declared status, the requests that arrived by email or in Word— with its citation | Own |
 | `einvoice-matching` | The DIAN, SRI or SUNAT e-invoice against the books: the fields processed and their source, the matching rules, duplicates, and what is left without a tax opinion | Own |
 | `finance-intake` | Which documents the family processes, where each one goes, what the engine processes directly and what the agent extracts to the record | Own · also in Tomás and Áurea |
 | `ledger-tieout` | The trial balance and ledger tie-out: debits against credits, opening balance plus movements against closing balance, account by account, and balances contrary to their nature | Own |
+| `operational-reconciliation` | Core interfaces against the books, batch by batch: not posted, posted twice, another amount or no origin | Own |
 | `reconciliation` | How the engine reconciles: the statement against the book ledger in three passes, how each open item is classified, its age, and the ledger against each account's subledger | Own |
+| `suspense-accounts` | Suspense and unapplied accounts: every item with its age and every account with its owner | Own |
 <!-- /cfo:skills -->
 
 ## What it is for

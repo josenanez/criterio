@@ -15,7 +15,9 @@
     "factura_sin_registro",
     "exposicion",
     "caja_desviada",
-    "pago_sin_aprobacion"
+    "pago_sin_aprobacion",
+    "lote_sin_contabilizar",
+    "puente_sin_responsable"
   ],
   "config": {
     "clara": {
@@ -50,6 +52,9 @@
         "reconcile": [
           "1305",
           "2205"
+        ],
+        "suspense": [
+          "2905"
         ]
       },
       "bank_accounts": [
@@ -194,6 +199,10 @@
       "key": "exposicion:USD"
     },
     {
+      "signal": "interface_unposted",
+      "key": "ach:ACH0925"
+    },
+    {
       "signal": "ledger_vs_trial_balance",
       "key": "mayor:5305"
     },
@@ -208,6 +217,10 @@
     {
       "signal": "reconciling_item_aged",
       "key": "andino-1301:2026-09/20-bancos/andino-1301/auxiliar-libros.csv:2"
+    },
+    {
+      "signal": "suspense_without_owner",
+      "key": "puente:2905"
     },
     {
       "signal": "transfer_without_approval",

@@ -37,7 +37,8 @@ finanzas/
     │   ├── 30-facturacion/
     │   ├── 40-soportes/
     │   ├── 50-auditoria/
-    │   └── 60-tesoreria/
+    │   ├── 60-tesoreria/
+    │   └── 70-operaciones/
     └── presupuesto-<AAAA>/
         ├── 10-aprobado/
         ├── 20-compromisos/
@@ -50,7 +51,7 @@ estado-finanzas/
 
 | Carpeta | Qué va | Agente |
 |---|---|---|
-| `00-referencia/` | El plan de cuentas con la naturaleza de cada cuenta, `checklist-cierre.xlsx` en el modelo definido y el mapeo de cuentas a centros de costo y líneas presupuestales; para Áurea, la política de tesorería, la matriz de firmas, el registro de la deuda y los covenants | Clara, Tomás, Áurea |
+| `00-referencia/` | El plan de cuentas con la naturaleza de cada cuenta, `checklist-cierre.xlsx` en el modelo definido y el mapeo de cuentas a centros de costo y líneas presupuestales; para Áurea, la política de tesorería, la matriz de firmas, el registro de la deuda y los covenants; para la conciliación operativa, `responsables-cuentas` de las cuentas puente y `tarifas-adquirentes` con la comisión pactada. | Clara, Tomás, Áurea |
 
 **`<AAAA-MM>/`** · Un periodo contable, numerado en el orden en que se trabaja el cierre
 
@@ -62,6 +63,7 @@ estado-finanzas/
 | `40-soportes/` | La evidencia de cada tarea del checklist —actas, correos, conciliaciones firmadas—, con el id de la tarea al inicio del nombre | Clara |
 | `50-auditoria/` | `requerimientos/` y `respuestas/` del auditor | Clara |
 | `60-tesoreria/` | El programa de pagos con quién aprobó cada uno y el flujo de caja proyectado al cierre del periodo | Áurea |
+| `70-operaciones/` | `interfaces/<interfaz>/` con el archivo del core y lo contabilizado, por lote (ACH, canje, cajeros, corresponsales, tarjetas); `adquirentes/<adquirente>/` con las ventas y la liquidación | Clara |
 
 **`presupuesto-<AAAA>/`** · Un año presupuestal
 

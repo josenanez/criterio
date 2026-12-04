@@ -761,6 +761,8 @@ DEFECTOS = {
         "cash_forecast_pct": 10,          # Áurea: la caja real contra la proyectada
         "maturity_days": 30,              # Áurea: una obligación o inversión que vence dentro de N días
         "covenant_margin_pct": 10,        # Áurea: a menos de este margen del límite, el covenant está en riesgo
+        "suspense_item_days": 30,         # Clara: una partida en cuenta puente o por aplicar más vieja se señala
+        "settlement_days": 5,             # Clara: una venta con tarjeta sin liquidar después de N días se señala
     },
     "holidays": [],
     "report": {"language": "es"},
@@ -838,6 +840,9 @@ SEVERIDAD = {
     "reconciliation_stale": 3, "forecast_stale": 3,
     "cash_below_minimum": 1, "payment_without_approval": 1, "signatory_without_authority": 1, "covenant_at_risk": 1,
     "cash_vs_forecast": 2, "fx_exposure_over_limit": 2, "maturity_near": 2,
+    "interface_unposted": 1, "interface_double_posted": 1, "interface_difference": 2,
+    "suspense_item_aged": 2, "suspense_without_owner": 3,
+    "settlement_short": 2, "fee_over_rate": 2, "sale_unsettled": 2,
 }
 N.SEVERIDAD.update(SEVERIDAD)
 
@@ -1209,6 +1214,8 @@ def cuentas(cfg: dict, periodo: str) -> dict:
             out["no_procesado"].append({"archivo": rel(f, docs), "motivo": "el nombre no empieza por el número de la cuenta"})
             continue
         cta = cta.group(0)
+        if _empieza(cta, (cfg.get("accounts") or {}).get("suspense")) and not _empieza(cta, conciliar):
+            continue          # una cuenta puente la concilia ops-reconcile, con su antigüedad y su responsable
         vistas.add(cta)
         t = Tabla(f, ["valor"], ["fecha", "tercero", "documento", "descripcion", "saldo_final"], (cfg.get("columns") or {}).get("subledger"))
         if t.faltan:
@@ -1248,6 +1255,207 @@ def cuentas(cfg: dict, periodo: str) -> dict:
     for cta in sorted(c for c in set(conciliar) if not any(v.startswith(c) for v in vistas)):
         out["alertas"].append(alerta("reconciliation_stale", f"cuenta {cta}: no hay auxiliar del periodo para conciliarla",
                                      {"archivo": f"{periodo}/10-contabilidad/auxiliares/"}, clave=f"cuenta:{cta}"))
+    return out
+
+
+# ================================================================ Clara · las operaciones
+
+def _tramo(dias: int | None) -> str | None:
+    return None if dias is None else "0-30" if dias <= 30 else "31-60" if dias <= 60 else "61-90" if dias <= 90 else "más de 90"
+
+
+def interfaces(cfg: dict, periodo: str) -> dict:
+    """Cada interfaz del core contra lo que llegó a contabilidad, lote por lote.
+
+    En `<AAAA-MM>/70-operaciones/interfaces/<interfaz>/`: `core.*` —lo que el sistema de origen
+    (ACH, canje, cajeros, corresponsales, el switch de tarjetas) dice que procesó, un lote por fila—
+    y `contabilizado.*` —lo que contabilidad registró con el mismo número de lote—. El lote se cruza
+    por su identificación; un lote del core sin registro, registrado dos veces o por otro valor es
+    una señal. El código no decide por qué: lo dice la persona que conoce la interfaz."""
+    docs = cfg["_docs"]
+    carpeta = docs / periodo / "70-operaciones" / "interfaces"
+    tol = tolerancias(cfg)[0]
+    cols = cfg.get("columns") or {}
+    out = {"periodo": periodo, "interfaces": [], "alertas": [], "no_procesado": []}
+    for sub in sorted(p for p in carpeta.iterdir() if p.is_dir()) if carpeta.is_dir() else []:
+        co, cn = buscar(sub, "core"), buscar(sub, "contabilizado")
+        if not co or not cn:
+            out["alertas"].append(alerta("reconciliation_stale", f"interfaz {sub.name}: falta {'el archivo del core' if not co else 'lo contabilizado'} del periodo",
+                                         {"archivo": rel(sub, docs) + "/"}, clave=f"interfaz:{sub.name}"))
+            continue
+        tc = Tabla(co[0], ["lote", "valor"], ["fecha", "descripcion"], cols.get("interface_core"))
+        tl = Tabla(cn[0], ["lote", "valor"], ["fecha", "comprobante", "descripcion"], cols.get("interface_books"))
+        malas = [t for t in (tc, tl) if t.faltan]
+        if malas:
+            for t in malas:
+                out["no_procesado"].append({"archivo": rel(t.ruta, docs), "motivo": f"faltan las columnas {', '.join(t.faltan)}"})
+            continue
+        core, libros = {}, {}
+        for x in tc.filas:
+            core.setdefault(ident(x["lote"]), []).append(x)
+        for x in tl.filas:
+            libros.setdefault(ident(x["lote"]), []).append(x)
+        v_core = sum(numero(x["valor"]) or 0.0 for xs in core.values() for x in xs)
+        v_lib = sum(numero(x["valor"]) or 0.0 for xs in libros.values() for x in xs)
+        sin, dobles, distintos, sueltos = 0, 0, 0, 0
+        for lote, xs in sorted(core.items()):
+            vc = sum(numero(x["valor"]) or 0.0 for x in xs)
+            cita = tc.cita(xs[0], docs)
+            ys = libros.get(lote) or []
+            vl = sum(numero(y["valor"]) or 0.0 for y in ys)
+            nombre = xs[0]["lote"]
+            if not ys:
+                sin += 1
+                out["alertas"].append(alerta("interface_unposted", f"interfaz {sub.name}: el lote {nombre} del core ({mon(vc)}) no está contabilizado",
+                                             cita, vc, clave=f"{sub.name}:{lote}"))
+            elif len(ys) > 1 and all(abs((numero(y["valor"]) or 0.0) - vc) <= tol for y in ys):
+                dobles += 1
+                out["alertas"].append(alerta("interface_double_posted", f"interfaz {sub.name}: el lote {nombre} está contabilizado {len(ys)} veces por {mon(vc)}",
+                                             [cita] + [tl.cita(y, docs) for y in ys], vc * (len(ys) - 1), clave=f"{sub.name}:{lote}"))
+            elif abs(vl - vc) > tol:
+                distintos += 1
+                out["alertas"].append(alerta("interface_difference", f"interfaz {sub.name}: el lote {nombre} vale {mon(vc)} en el core y {mon(vl)} en contabilidad",
+                                             [cita] + [tl.cita(y, docs) for y in ys], vc - vl, clave=f"{sub.name}:{lote}"))
+        for lote, ys in sorted(libros.items()):
+            if lote not in core:
+                sueltos += 1
+                vl = sum(numero(y["valor"]) or 0.0 for y in ys)
+                out["alertas"].append(alerta("interface_difference", f"interfaz {sub.name}: el lote {ys[0]['lote']} está contabilizado ({mon(vl)}) y no viene del core",
+                                             [tl.cita(y, docs) for y in ys], -vl, clave=f"{sub.name}:{lote}"))
+        out["interfaces"].append({"interfaz": sub.name, "lotes_core": len(core), "lotes_contabilizados": len(libros),
+                                  "valor_core": redondo(v_core), "valor_contabilizado": redondo(v_lib), "diferencia": redondo(v_core - v_lib),
+                                  "sin_contabilizar": sin, "contabilizados_dos_veces": dobles, "con_otro_valor": distintos,
+                                  "sin_origen_en_el_core": sueltos, "cita": [{"archivo": rel(tc.ruta, docs)}, {"archivo": rel(tl.ruta, docs)}]})
+    return out
+
+
+def puentes(cfg: dict, periodo: str) -> dict:
+    """Las cuentas puente, transitorias y por aplicar: cada partida con su antigüedad y su responsable.
+
+    Las cuentas salen de `accounts.suspense` (prefijos, como en `reconcile`); sus partidas, del
+    auxiliar de `10-contabilidad/auxiliares/`. El responsable de cada cuenta, de
+    `00-referencia/responsables-cuentas.*` (cuenta, responsable). Una partida más vieja que
+    `suspense_item_days` o una cuenta sin responsable es una señal; el saldo se compara con el
+    balance como en la conciliación de cuentas."""
+    docs = cfg["_docs"]
+    carpeta = docs / periodo / "10-contabilidad" / "auxiliares"
+    corte = fin_de_mes(periodo)
+    dias_max = umbral(cfg, "suspense_item_days")
+    prefijos = [str(x) for x in ((cfg.get("accounts") or {}).get("suspense") or [])]
+    out = {"periodo": periodo, "cuentas": [], "alertas": [], "no_procesado": []}
+    if not prefijos:
+        return out
+    resp = {}
+    t_r = _referencia(cfg, "responsables", ["cuenta", "responsable"])
+    if t_r is not None:
+        for x in t_r.filas:
+            if (x.get("responsable") or "").strip():
+                resp[str(x["cuenta"]).strip()] = (x["responsable"].strip(), t_r.cita(x, docs))
+    vistas = set()
+    for f in sorted(p for p in carpeta.iterdir() if p.is_file() and p.suffix.lower() in TABLAS) if carpeta.is_dir() else []:
+        cta = re.match(r"[0-9]+", f.stem)
+        if not cta or not _empieza(cta.group(0), prefijos):
+            continue
+        cta = cta.group(0)
+        vistas.add(cta)
+        t = Tabla(f, ["valor"], ["fecha", "tercero", "documento", "descripcion"], (cfg.get("columns") or {}).get("subledger"))
+        if t.faltan:
+            out["no_procesado"].append({"archivo": rel(f, docs), "motivo": f"faltan las columnas {', '.join(t.faltan)}"})
+            continue
+        dueno = next((resp[k] for k in sorted(resp, key=len, reverse=True) if cta.startswith(k)), None)
+        partidas = []
+        for x in t.filas:
+            d = fecha(x.get("fecha"))
+            dias = (corte - d).days if d else None
+            partidas.append({"fecha": iso(d), "documento": x.get("documento"), "descripcion": x.get("descripcion"),
+                             "valor": numero(x["valor"]) or 0.0, "dias": dias, "tramo": _tramo(dias), "cita": t.cita(x, docs)})
+        viejas = [p for p in partidas if p["dias"] is not None and p["dias"] > dias_max]
+        out["cuentas"].append({"cuenta": cta, "responsable": dueno[0] if dueno else None, "partidas": len(partidas),
+                               "saldo": redondo(sum(p["valor"] for p in partidas)), "mas_viejas_que_el_plazo": len(viejas),
+                               "por_tramo": {k: redondo(sum(p["valor"] for p in partidas if p["tramo"] == k)) for k in ("0-30", "31-60", "61-90", "más de 90")},
+                               "cita": {"archivo": rel(f, docs)}})
+        if partidas and not dueno:
+            out["alertas"].append(alerta("suspense_without_owner", f"cuenta {cta}: tiene {len(partidas)} partidas y ningún responsable en la referencia",
+                                         {"archivo": rel(f, docs)}, sum(p["valor"] for p in partidas), clave=f"puente:{cta}"))
+        for p in viejas:
+            out["alertas"].append(alerta("suspense_item_aged", f"cuenta {cta}: {p['descripcion'] or p['documento'] or 'partida'} del {p['fecha']} por {mon(p['valor'])} lleva {p['dias']} días",
+                                         p["cita"], p["valor"], responsable=dueno[0] if dueno else None, dias=p["dias"],
+                                         clave=f"{cta}:{p['cita']['archivo']}:{p['cita']['fila']}"))
+    for cta in sorted(c for c in prefijos if not any(v.startswith(c) for v in vistas)):
+        out["alertas"].append(alerta("reconciliation_stale", f"cuenta {cta}: no hay auxiliar del periodo de la cuenta puente",
+                                     {"archivo": f"{periodo}/10-contabilidad/auxiliares/"}, clave=f"cuenta:{cta}"))
+    return out
+
+
+def adquirentes(cfg: dict, periodo: str, hoy: dt.date) -> dict:
+    """Las ventas con tarjeta y por pasarela contra la liquidación del adquirente.
+
+    En `<AAAA-MM>/70-operaciones/adquirentes/<adquirente>/`: `ventas.*` (fecha, lote, valor) —lo que
+    vendieron los datáfonos o la pasarela— y `liquidacion.*` (lote, bruto, comision, retencion,
+    contracargo, neto, fecha_abono) —lo que el adquirente liquidó—. La tarifa pactada, de
+    `00-referencia/tarifas-adquirentes.*` (adquirente, comision_pct). El código comprueba tres cosas:
+    que cada lote vendido tenga su liquidación dentro de `settlement_days`, que el neto sea el bruto
+    menos lo descontado, y que la comisión no pase la tarifa pactada."""
+    docs = cfg["_docs"]
+    carpeta = docs / periodo / "70-operaciones" / "adquirentes"
+    tol = tolerancias(cfg)[0]
+    plazo = umbral(cfg, "settlement_days")
+    cols = cfg.get("columns") or {}
+    out = {"periodo": periodo, "adquirentes": [], "alertas": [], "no_procesado": []}
+    tarifas = {}
+    t_t = _referencia(cfg, "tarifas", ["adquirente", "comision_pct"])
+    if t_t is not None:
+        for x in t_t.filas:
+            pct = numero(x.get("comision_pct"))
+            if pct is not None:
+                tarifas[ident(x["adquirente"])] = (pct, t_t.cita(x, docs))
+    for sub in sorted(p for p in carpeta.iterdir() if p.is_dir()) if carpeta.is_dir() else []:
+        vt, lq = buscar(sub, "ventas"), buscar(sub, "liquidacion")
+        if not vt or not lq:
+            out["alertas"].append(alerta("reconciliation_stale", f"adquirente {sub.name}: falta {'el archivo de ventas' if not vt else 'la liquidación'} del periodo",
+                                         {"archivo": rel(sub, docs) + "/"}, clave=f"adquirente:{sub.name}"))
+            continue
+        tv = Tabla(vt[0], ["lote", "valor"], ["fecha"], cols.get("acquirer_sales"))
+        tq = Tabla(lq[0], ["lote", "bruto", "neto"], ["comision", "retencion", "contracargo", "fecha_abono"], cols.get("acquirer_settlement"))
+        malas = [t for t in (tv, tq) if t.faltan]
+        if malas:
+            for t in malas:
+                out["no_procesado"].append({"archivo": rel(t.ruta, docs), "motivo": f"faltan las columnas {', '.join(t.faltan)}"})
+            continue
+        liq = {}
+        for x in tq.filas:
+            liq.setdefault(ident(x["lote"]), []).append(x)
+        tarifa = tarifas.get(ident(sub.name))
+        vendido, liquidado, comision_t, sin_liq, mal_neto, sobre_tarifa = 0.0, 0.0, 0.0, 0, 0, 0
+        for x in tv.filas:
+            v = numero(x["valor"]) or 0.0
+            vendido += v
+            d = fecha(x.get("fecha"))
+            if ident(x["lote"]) not in liq and d and (hoy - d).days > plazo:
+                sin_liq += 1
+                out["alertas"].append(alerta("sale_unsettled", f"adquirente {sub.name}: el lote {x['lote']} del {iso(d)} por {mon(v)} no tiene liquidación después de {(hoy - d).days} días",
+                                             tv.cita(x, docs), v, dias=(hoy - d).days, clave=f"{sub.name}:{ident(x['lote'])}"))
+        for lote, ys in sorted(liq.items()):
+            for y in ys:
+                bruto, neto = numero(y["bruto"]) or 0.0, numero(y["neto"]) or 0.0
+                com = numero(y.get("comision")) or 0.0
+                desc = com + (numero(y.get("retencion")) or 0.0) + (numero(y.get("contracargo")) or 0.0)
+                liquidado += neto
+                comision_t += com
+                if abs(bruto - desc - neto) > tol:
+                    mal_neto += 1
+                    out["alertas"].append(alerta("settlement_short", f"adquirente {sub.name}: el lote {y['lote']} liquida {mon(neto)} y debía ser {mon(bruto - desc)} (bruto {mon(bruto)} menos {mon(desc)})",
+                                                 tq.cita(y, docs), bruto - desc - neto, clave=f"{sub.name}:{lote}"))
+                if tarifa and bruto and com / bruto * 100 > tarifa[0] + 0.005:
+                    sobre_tarifa += 1
+                    out["alertas"].append(alerta("fee_over_rate", f"adquirente {sub.name}: el lote {y['lote']} cobra {com / bruto * 100:.2f} % de comisión y la tarifa pactada es {tarifa[0]:.2f} %",
+                                                 [tq.cita(y, docs), tarifa[1]], com - bruto * tarifa[0] / 100, clave=f"{sub.name}:{lote}:tarifa"))
+        if not tarifa:
+            out["no_procesado"].append({"archivo": rel(sub, docs) + "/", "motivo": f"el adquirente {sub.name} no tiene tarifa pactada en la referencia: la comisión no se compara"})
+        out["adquirentes"].append({"adquirente": sub.name, "vendido": redondo(vendido), "neto_liquidado": redondo(liquidado),
+                                   "comision": redondo(comision_t), "tarifa_pct": tarifa[0] if tarifa else None,
+                                   "sin_liquidar": sin_liq, "neto_distinto": mal_neto, "sobre_tarifa": sobre_tarifa,
+                                   "cita": [{"archivo": rel(tv.ruta, docs)}, {"archivo": rel(tq.ruta, docs)}]})
     return out
 
 
@@ -1531,6 +1739,11 @@ def auditoria(cfg: dict, periodo: str, hoy: dt.date, ficha: dict) -> dict:
 
 # ================================================================ Clara · todo el periodo
 
+def _operaciones(i: dict, c: dict) -> dict:
+    return {"periodo": i["periodo"], "interfaces": i["interfaces"], "cuentas_puente": c["cuentas"],
+            "alertas": i["alertas"] + c["alertas"], "no_procesado": i["no_procesado"] + c["no_procesado"]}
+
+
 def clara(cfg: dict, periodo: str, hoy: dt.date) -> dict:
     _PAIS[0] = N.pais_de(cfg)
     estado = cfg["_estado"] / "cierre" / periodo
@@ -1539,6 +1752,8 @@ def clara(cfg: dict, periodo: str, hoy: dt.date) -> dict:
     partes = {
         "ledger-check": cuadre(cfg, periodo), "bank-reconcile": bancos(cfg, periodo),
         "account-reconcile": cuentas(cfg, periodo), "einvoice-check": facturas(cfg, periodo, ficha),
+        "ops-reconcile": _operaciones(interfaces(cfg, periodo), puentes(cfg, periodo)),
+        "acquirer-check": adquirentes(cfg, periodo, hoy),
         "close-status": checklist(cfg, periodo, hoy), "audit-pack": auditoria(cfg, periodo, hoy, ficha),
     }
     alertas = [a for p in partes.values() for a in p["alertas"]]
@@ -2244,6 +2459,8 @@ SENALES_DE = {
     "einvoice-check": {"einvoice_not_recorded", "recorded_without_einvoice", "einvoice_amount_mismatch", "einvoice_duplicate", "invoice_outside_authorization"},
     "close-status": {"close_task_overdue", "close_task_done_without_evidence", "declared_close_vs_evidence"},
     "audit-pack": {"audit_request_unanswered"},
+    "ops-reconcile": {"interface_unposted", "interface_double_posted", "interface_difference", "suspense_item_aged", "suspense_without_owner", "reconciliation_stale"},
+    "acquirer-check": {"settlement_short", "fee_over_rate", "sale_unsettled", "reconciliation_stale"},
     "variance-report": {"variance_over_threshold", "committed_near_approved", "spend_without_budget_line", "declared_vs_evidence", "project_budget_mismatch"},
     "forecast": {"forecast_over_approved", "forecast_stale", "budget_version_mismatch"},
     "transfer-log": {"transfer_without_approval"},
@@ -2287,6 +2504,24 @@ def _cuerpo(r: dict, comando: str, p: dict | None) -> list[str]:
         l += ["| Cuenta | Nombre | Saldo según mayor | Saldo según auxiliar | Diferencia | 0–30 | 31–60 | 61–90 | Más de 90 |", "|---|---|---|---|---|---|---|---|---|"]
         l += [f"| {c['cuenta']} | {c.get('nombre') or ''} | {_m(c['saldo_mayor'])} | {_m(c['saldo_auxiliar'])} | {_m(c['diferencia'])} | " + " | ".join(_m(c["por_tramo"][k]) for k in ("0-30", "31-60", "61-90", "más de 90")) + " |" for c in p["cuentas"]]
         l.append("")
+    elif comando == "ops-reconcile" and p:
+        if p.get("interfaces"):
+            l += ["**Interfaces del core contra contabilidad**", "", "| Interfaz | Lotes del core | Lotes contabilizados | Valor del core | Valor contabilizado | Diferencia | Sin contabilizar | Dos veces | Otro valor | Sin origen |", "|---|---|---|---|---|---|---|---|---|---|"]
+            l += [f"| {x['interfaz']} | {x['lotes_core']} | {x['lotes_contabilizados']} | {_m(x['valor_core'])} | {_m(x['valor_contabilizado'])} | {_m(x['diferencia'])} | {x['sin_contabilizar']} | {x['contabilizados_dos_veces']} | {x['con_otro_valor']} | {x['sin_origen_en_el_core']} |" for x in p["interfaces"]]
+            l.append("")
+        if p.get("cuentas_puente"):
+            l += ["**Cuentas puente y por aplicar**", "", "| Cuenta | Responsable | Partidas | Saldo | Más viejas que el plazo | 0–30 | 31–60 | 61–90 | Más de 90 |", "|---|---|---|---|---|---|---|---|---|"]
+            l += [f"| {c['cuenta']} | {c['responsable'] or '—'} | {c['partidas']} | {_m(c['saldo'])} | {c['mas_viejas_que_el_plazo']} | " + " | ".join(_m(c["por_tramo"][k]) for k in ("0-30", "31-60", "61-90", "más de 90")) + " |" for c in p["cuentas_puente"]]
+            l.append("")
+        if not p.get("interfaces") and not p.get("cuentas_puente"):
+            l += ["No hay interfaces en `70-operaciones/interfaces/` ni cuentas puente en `accounts.suspense` de la configuración.", ""]
+    elif comando == "acquirer-check" and p:
+        if p.get("adquirentes"):
+            l += ["| Adquirente | Vendido | Neto liquidado | Comisión | Tarifa pactada | Sin liquidar | Neto distinto | Sobre la tarifa |", "|---|---|---|---|---|---|---|---|"]
+            l += [f"| {x['adquirente']} | {_m(x['vendido'])} | {_m(x['neto_liquidado'])} | {_m(x['comision'])} | {_m(x['tarifa_pct']) + ' %' if x['tarifa_pct'] is not None else '—'} | {x['sin_liquidar']} | {x['neto_distinto']} | {x['sobre_tarifa']} |" for x in p["adquirentes"]]
+            l.append("")
+        else:
+            l += ["No hay adquirentes en `70-operaciones/adquirentes/`.", ""]
     elif comando == "einvoice-check" and p:
         l += [f"{p['facturas']} facturas y notas electrónicas procesadas · {p['cruzadas']} cruzadas con su registro · {len(p['solo_identidad'])} identificadas solo por la clave de acceso · {len(p['sin_documento'])} líneas de ventas o compras sin número de documento.", "",
               "Sin opinión fiscal: lo que es criterio tributario queda como pregunta para la persona.", ""]
@@ -3235,6 +3470,38 @@ def selftest() -> int:
         ra = aurea(cfg, "2026-09", dt.date(2026, 10, 1))
         ok("Áurea: la moneda del extracto cuando la configuración no la dice",
            [a["key"] for a in ra["alertas"] if a["signal"] == "fx_exposure_over_limit"], ["exposicion:USD"])
+
+    # Clara · las operaciones: interfaces del core, cuentas puente y adquirentes.
+    with _tf2.TemporaryDirectory() as t3:
+        d3 = Path(t3) / "docs"
+        op = d3 / "2026-09" / "70-operaciones"
+        _csv(op / "interfaces" / "ach" / "core.csv", [["fecha", "lote", "valor"], ["2026-09-28", "L-1", "100"], ["2026-09-29", "L-2", "200"],
+             ["2026-09-30", "L-3", "300"], ["2026-09-30", "L-4", "400"]])
+        _csv(op / "interfaces" / "ach" / "contabilizado.csv", [["fecha", "lote", "comprobante", "valor"], ["2026-09-28", "L-1", "C1", "100"],
+             ["2026-09-29", "L-2", "C2", "200"], ["2026-09-29", "L-2", "C3", "200"], ["2026-09-30", "L-3", "C4", "290"], ["2026-09-30", "L-9", "C5", "50"]])
+        ri = interfaces({"_docs": d3, "thresholds": {"amount_tolerance": 0.01}}, "2026-09")
+        ok("interfaces: sin contabilizar, dos veces, otro valor y sin origen",
+           sorted((a["signal"], a["key"]) for a in ri["alertas"]),
+           [("interface_difference", "ach:L3"), ("interface_difference", "ach:L9"), ("interface_double_posted", "ach:L2"), ("interface_unposted", "ach:L4")])
+        _csv(d3 / "2026-09" / "10-contabilidad" / "auxiliares" / "2905-por-aplicar.csv", [["fecha", "documento", "descripcion", "valor"],
+             ["2026-07-15", "D-1", "Consignación sin identificar", "80"], ["2026-09-25", "D-2", "Abono por aplicar", "20"]])
+        _csv(d3 / "2026-09" / "10-contabilidad" / "auxiliares" / "2910-puente.csv", [["fecha", "documento", "descripcion", "valor"], ["2026-09-29", "D-3", "Traslado", "5"]])
+        _csv(d3 / "00-referencia" / "responsables-cuentas.csv", [["cuenta", "responsable"], ["2905", "Marta Ríos"]])
+        rp = puentes({"_docs": d3, "accounts": {"suspense": ["2905", "2910", "2915"]}}, "2026-09")
+        ok("cuentas puente: la partida vieja, la cuenta sin responsable y la que no tiene auxiliar",
+           sorted((a["signal"], a["key"]) for a in rp["alertas"]),
+           [("reconciliation_stale", "cuenta:2915"), ("suspense_item_aged", "2905:2026-09/10-contabilidad/auxiliares/2905-por-aplicar.csv:2"),
+            ("suspense_without_owner", "puente:2910")])
+        _csv(op / "adquirentes" / "redpagos" / "ventas.csv", [["fecha", "lote", "valor"], ["2026-09-20", "V-1", "1000"], ["2026-09-21", "V-2", "500"],
+             ["2026-09-29", "V-3", "300"]])
+        _csv(op / "adquirentes" / "redpagos" / "liquidacion.csv", [["lote", "bruto", "comision", "retencion", "contracargo", "neto", "fecha_abono"],
+             ["V-1", "1000", "20", "10", "0", "970", "2026-09-22"], ["V-2", "500", "15", "5", "0", "470", "2026-09-23"]])
+        _csv(d3 / "00-referencia" / "tarifas-adquirentes.csv", [["adquirente", "comision_pct"], ["redpagos", "2.0"]])
+        rq = adquirentes({"_docs": d3, "thresholds": {"amount_tolerance": 0.01}}, "2026-09", dt.date(2026, 10, 1))
+        ok("adquirentes: el neto que no cuadra y la comisión sobre la tarifa; la venta reciente aún no es señal",
+           sorted((a["signal"], a["key"]) for a in rq["alertas"]), [("fee_over_rate", "redpagos:V2:tarifa"), ("settlement_short", "redpagos:V2")])
+        rq = adquirentes({"_docs": d3, "thresholds": {"amount_tolerance": 0.01}}, "2026-09", dt.date(2026, 10, 10))
+        ok("adquirentes: diez días después, la venta sin liquidar", [a["key"] for a in rq["alertas"] if a["signal"] == "sale_unsettled"], ["redpagos:V3"])
 
     print(f"\n{'OK' if not fallas else str(len(fallas)) + ' FALLAS'}")
     return 1 if fallas else 0

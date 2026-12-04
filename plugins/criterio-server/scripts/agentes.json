@@ -589,6 +589,14 @@
               "etiqueta": "Conciliación de cuentas"
             },
             {
+              "id": "ops-reconcile",
+              "etiqueta": "Conciliación operativa"
+            },
+            {
+              "id": "acquirer-check",
+              "etiqueta": "Liquidaciones de adquirentes"
+            },
+            {
               "id": "ledger-check",
               "etiqueta": "Cuadre del balance y el mayor"
             },
@@ -2549,6 +2557,7 @@
     "external_assessment_overdue": "La última evaluación externa de calidad tiene más de cinco años (norma 8.4)",
     "external_finding_untracked": "Un hallazgo del revisor fiscal, del auditor externo o del supervisor no está en el registro con su plan",
     "failed_change_without_review": "Un cambio fallido o revertido no tiene su revisión posterior",
+    "fee_over_rate": "La comisión del adquirente pasa la tarifa pactada",
     "figure_differs_from_source": "La cifra del informe no coincide con la de su fuente al mismo corte, más allá de la tolerancia que fija la organización",
     "figure_without_source": "Una cifra de un informe de dirección no tiene fuente en el linaje ni en las cifras de la fuente exportadas",
     "finding_element_missing": "Un hallazgo no tiene su criterio, su condición, su efecto o su prioridad, o no tiene su causa raíz ni la razón por la que no se pudo identificar (normas 14.2 y 14.3)",
@@ -2564,6 +2573,9 @@
     "incident_notification_late": "Una notificación que pide la matriz —al supervisor, a la autoridad de datos, a los clientes— se hizo tarde o no se hizo",
     "incident_response_late": "Un incidente se contuvo después del plazo de su severidad en la política, o sigue sin contener pasado ese plazo",
     "incident_without_review": "Un incidente cerrado no tiene su revisión posterior dentro del plazo",
+    "interface_difference": "Un lote está contabilizado por un valor distinto del core, o sin lote en el core",
+    "interface_double_posted": "Un lote del core está contabilizado más de una vez",
+    "interface_unposted": "Un lote que el core procesó no está contabilizado",
     "invoice_outside_authorization": "Una factura recibida cae fuera de su autorización: en Honduras, fuera de su rango autorizado o emitida después de su fecha límite, y no sustenta el crédito fiscal del ISV; en Paraguay, emitida antes de la vigencia de su timbrado, y SIFEN la rechaza",
     "kev_past_due": "Una vulnerabilidad del catálogo KEV sigue abierta después de su fecha de corrección",
     "kri_alert_without_action": "Un indicador clave está en su umbral de alerta o de límite y no tiene acción registrada",
@@ -2635,7 +2647,9 @@
     "risk_accepted_not_escalated": "La gerencia aceptó un riesgo por encima del apetito y no hay constancia de que se discutiera con la alta dirección o, sin resolverse, de que llegara al consejo (norma 11.5)",
     "risk_assessment_outdated": "La evaluación de riesgos que sostiene el plan tiene más de un año (norma 9.4)",
     "risk_without_limit": "Un riesgo calificado alto o crítico en la matriz no tiene límite ni indicador clave",
+    "sale_unsettled": "Una venta con tarjeta o por pasarela no tiene liquidación después del plazo",
     "service_below_level": "La disponibilidad de un servicio en el periodo quedó por debajo del nivel acordado en el catálogo",
+    "settlement_short": "El neto liquidado no es el bruto menos comisión, retención y contracargo",
     "signatory_without_authority": "Quien aprueba un pago no tiene la facultad según la matriz de firmas, o no está en ella",
     "signed_without_authority": "Quien firmó por la entidad no tenía facultad por el tipo o el monto según la matriz de atribuciones",
     "signed_without_invoice": "Un contrato firmado no tiene su factura en la ficha de Clara dentro del plazo de facturación",
@@ -2644,6 +2658,8 @@
     "sponsored_content_unidentified": "Una pieza pagada a un influenciador no se identifica como publicidad",
     "stage_without_evidence": "Una oportunidad está en una etapa y no tiene el documento que esa etapa exige: la propuesta enviada, la orden de compra",
     "stalled_opportunity": "Una oportunidad abierta no tiene actividad registrada en los días configurados",
+    "suspense_item_aged": "Una partida de una cuenta puente o por aplicar lleva más días de los configurados",
+    "suspense_without_owner": "Una cuenta puente tiene partidas y ningún responsable",
     "target_vs_closed": "Lo cerrado al corte se aparta de la meta del periodo, prorrateada por los días transcurridos, más del umbral",
     "term_not_in_glossary": "Un término de un informe de dirección no tiene su definición en el glosario de negocio",
     "third_party_assessment_overdue": "La evaluación de seguridad de un tercero crítico pasó su fecha, o no hay ninguna",

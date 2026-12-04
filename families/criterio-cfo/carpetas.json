@@ -19,8 +19,8 @@
             "tomas",
             "aurea"
           ],
-          "es": "El plan de cuentas con la naturaleza de cada cuenta, `checklist-cierre.xlsx` en el modelo definido y el mapeo de cuentas a centros de costo y líneas presupuestales; para Áurea, la política de tesorería, la matriz de firmas, el registro de la deuda y los covenants",
-          "en": "The chart of accounts with each account's nature, `checklist-cierre.xlsx` in the defined model, and the mapping of accounts to cost centres and budget lines; for Áurea, the treasury policy, the signing-authority matrix, the debt register and the covenants",
+          "es": "El plan de cuentas con la naturaleza de cada cuenta, `checklist-cierre.xlsx` en el modelo definido y el mapeo de cuentas a centros de costo y líneas presupuestales; para Áurea, la política de tesorería, la matriz de firmas, el registro de la deuda y los covenants; para la conciliación operativa, `responsables-cuentas` de las cuentas puente y `tarifas-adquirentes` con la comisión pactada.",
+          "en": "The chart of accounts with each account's nature, `checklist-cierre.xlsx` in the defined model, and the mapping of accounts to cost centres and budget lines; for Áurea, the treasury policy, the signing-authority matrix, the debt register and the covenants; for operational reconciliation, `responsables-cuentas` for suspense accounts and `tarifas-adquirentes` with the agreed fee.",
           "patrones": [
             "^plan",
             "^checklist",
@@ -28,7 +28,9 @@
             "^politica",
             "^matriz",
             "^registro_deuda",
-            "^covenants"
+            "^covenants",
+            "^responsables",
+            "^tarifas"
           ]
         }
       ]
@@ -107,6 +109,20 @@
           "patrones": [
             "^programa",
             "^flujo"
+          ]
+        },
+        {
+          "carpeta": "70-operaciones",
+          "agentes": [
+            "clara"
+          ],
+          "es": "`interfaces/<interfaz>/` con el archivo del core y lo contabilizado, por lote (ACH, canje, cajeros, corresponsales, tarjetas); `adquirentes/<adquirente>/` con las ventas y la liquidación",
+          "en": "`interfaces/<interface>/` with the core file and what was posted, by batch (ACH, clearing, ATMs, agents, cards); `adquirentes/<acquirer>/` with sales and settlement",
+          "patrones": [
+            "^core",
+            "^contabilizado",
+            "^ventas",
+            "^liquidacion"
           ]
         }
       ],

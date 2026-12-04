@@ -14,7 +14,9 @@
     "comprometido_al_limite",
     "exposicion",
     "pago_sin_aprobacion",
-    "vencimiento_cercano"
+    "vencimiento_cercano",
+    "venta_sin_liquidar",
+    "puente_vieja"
   ],
   "config": {
     "clara": {
@@ -49,6 +51,9 @@
         "reconcile": [
           "1305",
           "2205"
+        ],
+        "suspense": [
+          "2905"
         ]
       },
       "bank_accounts": [
@@ -203,6 +208,14 @@
     {
       "signal": "reconciling_item_aged",
       "key": "bandeirante-2901:2026-09/20-bancos/bandeirante-2901/auxiliar-livros.csv:2"
+    },
+    {
+      "signal": "sale_unsettled",
+      "key": "redpagos:V0928"
+    },
+    {
+      "signal": "suspense_item_aged",
+      "key": "2905:2026-09/10-contabilidad/auxiliares/2905-por-aplicar.csv:2"
     },
     {
       "signal": "variance_over_threshold",

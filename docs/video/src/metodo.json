@@ -370,6 +370,11 @@
    [
     "cfo",
     "clara",
+    "acquirer-settlement"
+   ],
+   [
+    "cfo",
+    "clara",
     "audit-support"
    ],
    [
@@ -400,7 +405,17 @@
    [
     "cfo",
     "clara",
+    "operational-reconciliation"
+   ],
+   [
+    "cfo",
+    "clara",
     "reconciliation"
+   ],
+   [
+    "cfo",
+    "clara",
+    "suspense-accounts"
    ],
    [
     "cfo",
@@ -789,7 +804,7 @@
    ]
   ],
   "agentes": 27,
-  "skills": 88,
+  "skills": 91,
   "compartidas": 24,
   "roles": 12
  },
