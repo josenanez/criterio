@@ -98,6 +98,10 @@ SENALES = (
     "assumption_unverified",
     "evidence_stale",
     "claim_vs_metric",
+    # La cadena intent.md → spec.md → plan.md, del skill intent-record.
+    "spec_without_intent",
+    "intent_changed_after_spec",
+    "build_without_plan",
     # No sale de `compute`: sale de cruzar este producto contra los que otros
     # publicaron. Vive en la misma lista porque es una señal como las demás, y
     # `product-health` tiene que explicarla igual.
@@ -227,6 +231,23 @@ def compute_requirement(req: dict, today: dt.date, th: dict) -> dict:
     out["assumptions_unverified"] = sin_verificar
     for s in sin_verificar:
         alert("assumption_unverified", s)
+
+    # --- la cadena de artefactos (intent-record) --------------------------
+    # The AI-Native SDLC Playbook de Anthropic: cada etapa deja un archivo en git y la siguiente
+    # parte de él —intent.md, spec.md, plan.md—. La ficha trae en `artifacts` cada uno con su
+    # ruta y su fecha. Una especificación sin intención, una intención que cambió después de su
+    # especificación o algo en construcción sin plan son señales; el contenido lo juzga la persona.
+    art = req.get("artifacts") or {}
+    if art:
+        fi, fs, fp_ = (as_date((art.get(k) or {}).get("date")) if isinstance(art.get(k), dict) else None for k in ("intent", "spec", "plan"))
+        tiene = {k: bool(isinstance(art.get(k), dict) and (art[k].get("source") or art[k].get("path"))) for k in ("intent", "spec", "plan")}
+        out["artifacts"] = {k: (art.get(k) or {}).get("source") or (art.get(k) or {}).get("path") if isinstance(art.get(k), dict) else None for k in ("intent", "spec", "plan")}
+        if tiene["spec"] and not tiene["intent"]:
+            alert("spec_without_intent", {"spec": out["artifacts"]["spec"]})
+        if tiene["intent"] and tiene["spec"] and fi and fs and fi > fs:
+            alert("intent_changed_after_spec", {"intent_date": fi.isoformat(), "spec_date": fs.isoformat()})
+        if estado in ("aceptado", "en_construccion") and proyecto and not tiene["plan"]:
+            alert("build_without_plan", {"state": estado, "project": proyecto})
 
     return out
 

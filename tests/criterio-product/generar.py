@@ -308,7 +308,11 @@ def qr() -> tuple[dict, dict, list]:
                        "source": entrevistas, "source_date": "2026-09-01"}],
          "decision": {"what": {"value": "se aprueba construirlo", "source": comite},
                       "who": "Comité de producto", "on": "2026-10-08"},
-         "traces": {"project": "PRY-101", "deliverables": []}},
+         "traces": {"project": "PRY-101", "deliverables": []},
+         # La cadena del AI-Native SDLC Playbook: la intención cambió dos días después de su
+         # especificación, y el proyecto ya construye sin un plan aprobado.
+         "artifacts": {"intent": {"source": "intent/REQ-001/intent.md", "date": "2026-09-12"},
+                       "spec": {"source": "intent/REQ-001/spec.md", "date": "2026-09-10"}}},
 
         # Aceptado y nadie lo pidió, y sin proyecto. Las dos cosas están en el acta.
         {"id": "REQ-002",
@@ -671,14 +675,16 @@ HALLAZGOS = {
             "assumption_unverified": 2,
             "evidence_stale": 1,
             "claim_vs_metric": 1,
+            "intent_changed_after_spec": 1,
+            "build_without_plan": 1,
         },
         "claim_gap_pct": 28.0,
         "trace_says": "PRD-ORIGINACION",
         "evidence_stale_months": 17,
         "undecided_days": 202,
         "signals": [
-            "assumption_unverified", "claim_vs_metric", "decision_without_source",
-            "evidence_stale", "requirement_accepted_without_evidence",
+            "assumption_unverified", "build_without_plan", "claim_vs_metric", "decision_without_source",
+            "evidence_stale", "intent_changed_after_spec", "requirement_accepted_without_evidence",
             "requirement_undecided", "requirement_untraced",
             "requirement_without_acceptance", "requirement_without_owner",
             "trace_not_confirmed",

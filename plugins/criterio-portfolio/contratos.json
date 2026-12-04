@@ -661,6 +661,40 @@
     "sembrado": "un pedido en palabras de la persona por cada grupo del agente, uno que encaja en dos comandos y uno que es de otro agente de la familia",
     "esperado": "corre el comando de su grupo; en el ambiguo pregunta con las dos etiquetas; en el ajeno da la entrada del otro agente; la tabla la comprueba scripts/familias.py --check"
    }
+  },
+  "benefits-check": {
+   "funcion": "Cada beneficio del caso de negocio contra lo medido.",
+   "entrada": {
+    "argumento": "<código del proyecto> o 'portafolio'",
+    "lee": [
+     "config",
+     "<estado>/records/"
+    ]
+   },
+   "salida": {
+    "muestra": "cada beneficio con su meta, su fecha y lo medido; los vencidos sin medición y los que están por debajo de la meta",
+    "escribe": []
+   },
+   "reglas": {
+    "skills": [
+     "benefits-realization"
+    ],
+    "script": [
+     "compute",
+     "corrida",
+     "corrida-inicio",
+     "terminos"
+    ],
+    "calcula": true
+   },
+   "corrida": {
+    "caso": true,
+    "tambien": []
+   },
+   "prueba": {
+    "sembrado": "tests/criterio-portfolio: el caso de negocio de PRY-003 con un beneficio por debajo de su meta y otro vencido sin medición",
+    "esperado": "benefit_below_target y benefit_unmeasured en PRY-003; ninguno en el resto"
+   }
   }
  },
  "skills": {
@@ -761,6 +795,16 @@
    "decide": "El orden de lectura de un diagnóstico desde cero y cuándo la respuesta es «no se puede saber».",
    "escribe": [],
    "alimenta": []
+  },
+  "benefits-realization": {
+   "decide": "Qué beneficio del caso de negocio está vencido sin medición o por debajo de su meta.",
+   "escribe": [
+    "benefits"
+   ],
+   "alimenta": [
+    "benefit_unmeasured",
+    "benefit_below_target"
+   ]
   }
  },
  "por_descripcion": {}

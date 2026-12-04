@@ -24,7 +24,9 @@
       "decision_without_source": 1,
       "assumption_unverified": 2,
       "evidence_stale": 1,
-      "claim_vs_metric": 1
+      "claim_vs_metric": 1,
+      "intent_changed_after_spec": 1,
+      "build_without_plan": 1
     },
     "claim_gap_pct": 28.0,
     "trace_says": "PRD-ORIGINACION",
@@ -32,9 +34,11 @@
     "undecided_days": 202,
     "signals": [
       "assumption_unverified",
+      "build_without_plan",
       "claim_vs_metric",
       "decision_without_source",
       "evidence_stale",
+      "intent_changed_after_spec",
       "requirement_accepted_without_evidence",
       "requirement_undecided",
       "requirement_untraced",

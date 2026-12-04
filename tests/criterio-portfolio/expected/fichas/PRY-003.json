@@ -321,9 +321,95 @@
       "state": "found"
     }
   },
+  "benefits": [
+    {
+      "benefit": {
+        "value": "Ahorro mensual en infraestructura",
+        "source": "PRY-003-migracion-nube/00-gobierno/2026-03-02-caso-de-negocio.md",
+        "source_date": "2026-03-02",
+        "state": "found"
+      },
+      "target": {
+        "value": 40000000,
+        "source": "PRY-003-migracion-nube/00-gobierno/2026-03-02-caso-de-negocio.md",
+        "source_date": "2026-03-02",
+        "state": "found"
+      },
+      "due": {
+        "value": "2026-07-31",
+        "source": "PRY-003-migracion-nube/00-gobierno/2026-03-02-caso-de-negocio.md",
+        "source_date": "2026-03-02",
+        "state": "found"
+      },
+      "actual": {
+        "value": 22000000,
+        "source": "PRY-003-migracion-nube/20-seguimiento/2026-08-15-medicion-beneficios.md",
+        "source_date": "2026-08-15",
+        "state": "found"
+      }
+    },
+    {
+      "benefit": {
+        "value": "Cargas migradas a nube",
+        "source": "PRY-003-migracion-nube/00-gobierno/2026-03-02-caso-de-negocio.md",
+        "source_date": "2026-03-02",
+        "state": "found"
+      },
+      "target": {
+        "value": 20,
+        "source": "PRY-003-migracion-nube/00-gobierno/2026-03-02-caso-de-negocio.md",
+        "source_date": "2026-03-02",
+        "state": "found"
+      },
+      "due": {
+        "value": "2026-09-15",
+        "source": "PRY-003-migracion-nube/00-gobierno/2026-03-02-caso-de-negocio.md",
+        "source_date": "2026-03-02",
+        "state": "found"
+      },
+      "actual": {
+        "value": null,
+        "source": null,
+        "source_date": null,
+        "state": "not_found"
+      }
+    },
+    {
+      "benefit": {
+        "value": "Disponibilidad de los servicios migrados",
+        "source": "PRY-003-migracion-nube/00-gobierno/2026-03-02-caso-de-negocio.md",
+        "source_date": "2026-03-02",
+        "state": "found"
+      },
+      "target": {
+        "value": 99.9,
+        "source": "PRY-003-migracion-nube/00-gobierno/2026-03-02-caso-de-negocio.md",
+        "source_date": "2026-03-02",
+        "state": "found"
+      },
+      "due": {
+        "value": "2026-12-18",
+        "source": "PRY-003-migracion-nube/00-gobierno/2026-03-02-caso-de-negocio.md",
+        "source_date": "2026-03-02",
+        "state": "found"
+      },
+      "actual": {
+        "value": null,
+        "source": null,
+        "source_date": null,
+        "state": "not_found"
+      }
+    }
+  ],
   "meta": {
     "record_updated": "2026-09-30",
     "documents_seen": [
+      {
+        "path": "PRY-003-migracion-nube/00-gobierno/2026-03-02-caso-de-negocio.md",
+        "hash": "5f9b05fd5f2165fd6c102253230134bd621b197e5aaebc892cb5eb159e428048",
+        "text_hash": "3bef5d2b4409a1f5e78342bd2ce7427b685568ae8d5fe9cf747e281f1e6c8cac",
+        "date": "2026-03-02"
+      },
       {
         "path": "PRY-003-migracion-nube/00-gobierno/2026-03-09-acta-constitucion.md",
         "hash": "9ee488f872f2057619f593cbc0502344c1f2cec6c5a2bb23611af8a92a05ca44",
@@ -341,6 +427,12 @@
         "hash": "bec341671fa1e8923dc3adf4e9714274e8f16e96c11faf000cc3c11b16b23fcf",
         "text_hash": "011b4e478109520e4b6e93b91256ad29efa32c64c4518cc0a2e0ead422915b5a",
         "date": "2026-06-05"
+      },
+      {
+        "path": "PRY-003-migracion-nube/20-seguimiento/2026-08-15-medicion-beneficios.md",
+        "hash": "8c86858f14340539341b100c928e6f03da54e05ff4e0021369411bf143f5b151",
+        "text_hash": "69cc5072d367aa96f00c0267c2d441c98bae9cf9bbf246a20ed908a4355927ae",
+        "date": "2026-08-15"
       },
       {
         "path": "PRY-003-migracion-nube/20-seguimiento/2026-09-20-informe-avance.md",

@@ -66,6 +66,7 @@ and who is reached when a project moves.
 | `/criterio-portfolio:raid-log` | Risks, assumptions, issues and dependencies, including the ones said and never recorded |
 | `/criterio-portfolio:change-control` | Assesses a change in scope, time and cost, computes who it reaches, and creates a new baseline without erasing the previous one |
 | `/criterio-portfolio:budget-tracking` | Approved, committed, spent and forecast, with variance against both baselines |
+| `/criterio-portfolio:benefits-check` | Each business case benefit against what was measured: overdue unmeasured and below target |
 | `/criterio-portfolio:vendor-tracking` | Contractual deliverables against evidence of receipt and against invoicing |
 | `/criterio-portfolio:product-view` | A product's state across all the projects building it |
 | `/criterio-portfolio:project-charter` | Reviews or drafts the charter, pointing out what is missing and what follows from that |

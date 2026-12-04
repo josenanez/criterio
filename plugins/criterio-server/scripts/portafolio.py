@@ -638,6 +638,25 @@ def compute_record(rec: dict, today: dt.date, th: dict) -> dict:
     for d in contrastar(rec, rec.get("pm_record"), today):
         alert("pm_vs_pmo", d)
 
+    # --- los beneficios del caso de negocio (benefits-realization) -------
+    # Cada beneficio que prometió el caso de negocio, con su meta y su fecha, contra lo que
+    # se midió. La ficha los trae en `benefits`: benefit, target, actual, due y measured_at,
+    # cada uno con su cita. Un beneficio vencido sin medición o medido por debajo de su meta
+    # es una señal; el código no juzga si el beneficio era alcanzable.
+    out["benefits"] = []
+    for b in rec.get("benefits") or []:
+        nombre_b = value(b.get("benefit"))
+        meta, real, vence = as_number(b.get("target")), as_number(b.get("actual")), as_date(b.get("due"))
+        out["benefits"].append({"benefit": nombre_b, "target": meta, "actual": real, "due": vence.isoformat() if vence else None,
+                                "source": source_of(b.get("target")) or value(b.get("source"))})
+        if not vence or vence > today:
+            continue
+        if real is None:
+            alert("benefit_unmeasured", {"benefit": nombre_b, "due": vence.isoformat(), "days": (today - vence).days})
+        elif meta is not None and real < meta:
+            alert("benefit_below_target", {"benefit": nombre_b, "target": meta, "actual": real,
+                                           "pct": round(100 * real / meta, 1) if meta else None})
+
     return out
 
 

@@ -66,6 +66,7 @@ explica, y a quién alcanza mover un proyecto.
 | `/criterio-portfolio:raid-log` | Riesgos, supuestos, incidencias y dependencias, incluidos los que se dijeron y nadie registró |
 | `/criterio-portfolio:change-control` | Evalúa un cambio en alcance, tiempo y costo, calcula a quién alcanza, y crea línea base nueva sin borrar la anterior |
 | `/criterio-portfolio:budget-tracking` | Aprobado, comprometido, ejecutado y proyección, con desviación contra las dos líneas base |
+| `/criterio-portfolio:benefits-check` | Cada beneficio del caso de negocio contra lo medido: vencidos sin medición y por debajo de su meta |
 | `/criterio-portfolio:vendor-tracking` | Entregables contractuales contra evidencia de recibo y contra facturación |
 | `/criterio-portfolio:product-view` | El estado de un producto a través de todos los proyectos que lo construyen |
 | `/criterio-portfolio:project-charter` | Revisa o redacta el acta, señalando qué falta y qué consecuencia tiene |

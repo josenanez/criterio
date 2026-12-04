@@ -58,6 +58,7 @@ building**.
 | `/criterio-product:alba` | **Ask Alba in your own words.** You say what you need and Alba picks the command that does it and runs it; with no argument, shows what it can do |
 | `/criterio-product:product-discovery` | Interviews and tickets into themes with the citation of who said it, and the theme that has gone months said without anybody turning it into anything |
 | `/criterio-product:product-requirements` | The register with its gaps: no owner, no acceptance criteria, accepted without anybody asking for it, and what nobody decides |
+| `/criterio-product:intent-check` | Each requirement's intent.md, spec.md and plan.md chain: spec with no intent, intent changed afterwards and build with no plan |
 | `/criterio-product:product-definition` | The definition against the evidence of demand, and where the business and the data do not match |
 | `/criterio-product:product-trace` | Requirement → decision → project → deliverable, and the two gaps above |
 | `/criterio-product:product-spec` | The draft specification with verifiable criteria and the gaps pointed out, not filled in |

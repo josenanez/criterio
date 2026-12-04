@@ -57,6 +57,7 @@ periodo, un proyecto, una ruta—, lo pide el propio comando.
 | Un proyecto a fondo · Acta de constitución | `/criterio-portfolio:project-charter` | Revisa o redacta el acta de constitución de un proyecto, señalando qué falta y qué consecuencia tiene que falte |
 | Un proyecto a fondo · Cierre del proyecto | `/criterio-portfolio:project-closure` | Cierra un proyecto contra el criterio de éxito pactado y deja lecciones aprendidas que se puedan sustentar |
 | Dinero y proveedores · Presupuesto | `/criterio-portfolio:budget-tracking` | Presupuesto aprobado, comprometido, ejecutado y proyección, con la desviación contra la línea base original y la vigente |
+| Dinero y proveedores · Beneficios | `/criterio-portfolio:benefits-check` | Cada beneficio del caso de negocio contra lo medido: los vencidos sin medición y los medidos por debajo de su meta |
 | Dinero y proveedores · Proveedores | `/criterio-portfolio:vendor-tracking` | Contrasta los entregables contractuales de un proveedor contra el avance real y contra lo facturado |
 | Productos · Un producto y sus proyectos | `/criterio-portfolio:product-view` | El estado de un producto a través de todos los proyectos que lo construyen, y no de uno |
 | Compartir · Compartir hallazgos | `/criterio-portfolio:share-findings` | Arma un resumen sin datos de lo que corrió este agente en esta carpeta y pregunta si quieres compartirlo; nada se envía |

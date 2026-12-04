@@ -319,6 +319,26 @@ Cuarenta cargas migradas con ventana de indisponibilidad menor a cuatro horas ca
 una, y costo de infraestructura mensual no superior al actual más 15%.
 """)
 
+escribir(INPUT / "PRY-003-migracion-nube/00-gobierno/2026-03-02-caso-de-negocio.md", """
+# Caso de negocio · Migración de cargas a nube
+
+**Código:** PRY-003 · aprobado por el Comité de Tecnología el 2 de marzo de 2026.
+
+## Beneficios esperados
+
+| Beneficio | Meta | Fecha |
+|---|---|---|
+| Ahorro mensual en infraestructura | 40.000.000 | 31 de julio de 2026 |
+| Cargas migradas a nube | 20 | 15 de septiembre de 2026 |
+| Disponibilidad de los servicios migrados | 99,9 | 18 de diciembre de 2026 |
+""")
+
+escribir(INPUT / "PRY-003-migracion-nube/20-seguimiento/2026-08-15-medicion-beneficios.md", """
+# Medición de beneficios · PRY-003
+
+Corte al 15 de agosto de 2026. Ahorro mensual en infraestructura medido: 22.000.000.
+""")
+
 escribir(INPUT / "PRY-003-migracion-nube/00-gobierno/2026-04-06-contrato-oc-2214.md", """
 # Orden de compra OC-2214 · Nubetec S.A.S.
 
@@ -850,6 +870,20 @@ FICHAS["PRY-003"] = {
         "last_document_date": campo("2026-09-20", "20-seguimiento/2026-09-20-informe-avance.md", "2026-09-20"),
         "last_meeting_date": campo("2026-09-03", "30-reuniones/2026-09-03-seguimiento-proveedor.md", "2026-09-03"),
     },
+    "benefits": [
+        {"benefit": campo("Ahorro mensual en infraestructura", "00-gobierno/2026-03-02-caso-de-negocio.md", "2026-03-02"),
+         "target": campo(40000000, "00-gobierno/2026-03-02-caso-de-negocio.md", "2026-03-02"),
+         "due": campo("2026-07-31", "00-gobierno/2026-03-02-caso-de-negocio.md", "2026-03-02"),
+         "actual": campo(22000000, "20-seguimiento/2026-08-15-medicion-beneficios.md", "2026-08-15")},
+        {"benefit": campo("Cargas migradas a nube", "00-gobierno/2026-03-02-caso-de-negocio.md", "2026-03-02"),
+         "target": campo(20, "00-gobierno/2026-03-02-caso-de-negocio.md", "2026-03-02"),
+         "due": campo("2026-09-15", "00-gobierno/2026-03-02-caso-de-negocio.md", "2026-03-02"),
+         "actual": campo(None, None, None, "not_found")},
+        {"benefit": campo("Disponibilidad de los servicios migrados", "00-gobierno/2026-03-02-caso-de-negocio.md", "2026-03-02"),
+         "target": campo(99.9, "00-gobierno/2026-03-02-caso-de-negocio.md", "2026-03-02"),
+         "due": campo("2026-12-18", "00-gobierno/2026-03-02-caso-de-negocio.md", "2026-03-02"),
+         "actual": campo(None, None, None, "not_found")},
+    ],
 }
 
 FICHAS["PRY-004"] = {
@@ -1071,7 +1105,7 @@ HALLAZGOS = {
         },
         "PRY-003": {
             "por_que": "El proyecto de proveedores.",
-            "senales": ["commitment_overdue", "vendor_accepted_without_evidence",
+            "senales": ["benefit_below_target", "benefit_unmeasured", "commitment_overdue", "vendor_accepted_without_evidence",
                         "vendor_deliverable_late", "vendor_invoiced_over_accepted"],
             "valores": {
                 "days_silent": 10,

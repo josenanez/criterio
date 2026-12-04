@@ -58,6 +58,7 @@ construyendo**.
 | `/criterio-product:alba` | **Pídeselo a Alba en tus palabras.** Dices lo que necesitas y Alba elige el comando que lo resuelve y lo corre; sin argumento, te muestra lo que sabe hacer |
 | `/criterio-product:product-discovery` | Entrevistas y tickets en temas con la cita de quién lo dijo, y el tema que lleva meses dicho sin que nadie lo convierta en nada |
 | `/criterio-product:product-requirements` | El registro con sus vacíos: sin doliente, sin criterio, aceptado sin que nadie lo pidiera, y lo que nadie decide |
+| `/criterio-product:intent-check` | La cadena intent.md, spec.md y plan.md de cada requerimiento: especificación sin intención, intención cambiada después y construcción sin plan |
 | `/criterio-product:product-definition` | La definición contra la evidencia de demanda, y dónde el negocio y los datos no coinciden |
 | `/criterio-product:product-trace` | Requerimiento → decisión → proyecto → entregable, y las dos brechas de arriba |
 | `/criterio-product:product-spec` | El borrador de especificación con criterios verificables y los vacíos señalados, no rellenados |

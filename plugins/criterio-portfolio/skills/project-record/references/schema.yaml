@@ -134,6 +134,12 @@ commitments:            # ver el skill commitment-tracking
                         # distintas —una con la original como entrada, otra sin ella—
                         # y el conteo de reprogramaciones salió distinto para el mismo caso.
 
+benefits:               # los beneficios del caso de negocio (benefits-realization)
+  - benefit:            # como lo nombra el caso de negocio
+    target:             # la meta, un número; not_found si el caso de negocio no la mide
+    due:                # la fecha en que debía lograrse
+    actual:             # lo medido, del último documento de medición; not_found si nadie lo midió
+
 activity:               # lo calcula el script a partir de los nombres de archivo
   last_document_date:
   last_meeting_date:

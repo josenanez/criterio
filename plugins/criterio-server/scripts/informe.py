@@ -211,6 +211,8 @@ NOMBRES = {
     'vendor_accepted_without_evidence': 'aceptado sin evidencia',
     'vendor_invoiced_without_delivery': 'facturado sin entrega',
     'vendor_invoiced_over_accepted': 'facturado sobre lo aceptado',
+    'benefit_unmeasured': 'beneficio vencido sin medición',
+    'benefit_below_target': 'beneficio por debajo de su meta',
 }
 
 
