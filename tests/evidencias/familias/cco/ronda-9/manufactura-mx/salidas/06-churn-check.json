@@ -1,0 +1,31 @@
+{
+  "n": 6,
+  "agente": "augusto",
+  "comando": "churn-check",
+  "argumento": "",
+  "inicio": "2026-12-05T11:39:35",
+  "estado": "success",
+  "error": false,
+  "segundos": 19,
+  "turnos": 9,
+  "tokens": 404469,
+  "tokens_salida": 2809,
+  "costo_usd": 0.1526122,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/corridas/comercial/2026-12-05-churn-check-1.html",
+      ".criterio/corridas/comercial/2026-12-05-churn-check-1.md",
+      ".criterio/en-curso/<sesion>.json",
+      "estado-comercial/MBA120315KT4-manufacturas-del-bajio/comercial/2026-11/reporte-churn-check.md",
+      "estado-comercial/MBA120315KT4-manufacturas-del-bajio/comercial/2026-11/resultados.json",
+      "estado-comercial/MBA120315KT4-manufacturas-del-bajio/corridas/2026-11-05-churn-check-1.md",
+      "estado-comercial/MBA120315KT4-manufacturas-del-bajio/corridas/salida-churn-check.md"
+    ],
+    "modificados": [
+      ".criterio/corridas/comercial/corridas.json",
+      "estado-comercial/MBA120315KT4-manufacturas-del-bajio/corridas.json"
+    ],
+    "borrados": []
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "n": 7,
+  "agente": "norma",
+  "comando": "salary-check",
+  "argumento": "",
+  "inicio": "2026-12-05T11:20:14",
+  "estado": "success",
+  "error": false,
+  "segundos": 21,
+  "turnos": 9,
+  "tokens": 405031,
+  "tokens_salida": 3167,
+  "costo_usd": 0.14279270000000002,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-talento/tba110315k21-tiendas-del-bajio-sinteticas/corridas/2026-11-16-salary-check-1.md",
+      "estado-talento/tba110315k21-tiendas-del-bajio-sinteticas/corridas/salida-salary-check.md",
+      "estado-talento/tba110315k21-tiendas-del-bajio-sinteticas/perfiles/2026-11/reporte-salary-check.md"
+    ],
+    "modificados": [
+      ".criterio/rastro-errores.log",
+      "estado-talento/tba110315k21-tiendas-del-bajio-sinteticas/corridas.json"
+    ],
+    "borrados": []
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "n": 21,
+  "agente": "remedios",
+  "comando": "supervisor-check",
+  "argumento": "",
+  "inicio": "2026-12-05T11:42:47",
+  "estado": "success",
+  "error": false,
+  "segundos": 19,
+  "turnos": 8,
+  "tokens": 354454,
+  "tokens_salida": 2722,
+  "costo_usd": 0.1464687,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-auditoria/901777321-banco-andino-sintetico/corridas/2026-11-24-supervisor-check-1.md",
+      "estado-auditoria/901777321-banco-andino-sintetico/corridas/salida-supervisor-check.md",
+      "estado-auditoria/901777321-banco-andino-sintetico/seguimiento/2026-11/reporte-supervisor-check.md"
+    ],
+    "modificados": [
+      ".criterio/rastro-errores.log",
+      "estado-auditoria/901777321-banco-andino-sintetico/corridas.json"
+    ],
+    "borrados": []
+  }
+}

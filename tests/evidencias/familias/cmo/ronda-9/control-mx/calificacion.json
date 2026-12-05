@@ -1,0 +1,21 @@
+{
+  "entidad": "Consumo Control de Mercadeo Sintético",
+  "agentes": [
+    "prospero"
+  ],
+  "tokens": 1189952,
+  "enfocada": [
+    "attribution-check"
+  ],
+  "senales": {
+    "esperadas": 0,
+    "acertadas": 0,
+    "de_mas": [],
+    "faltantes": []
+  },
+  "extraccion": {
+    "campos": 0,
+    "bien": 0,
+    "mal": []
+  }
+}

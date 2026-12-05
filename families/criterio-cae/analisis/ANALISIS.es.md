@@ -1,14 +1,14 @@
 # Análisis estadístico de las pruebas · familia CAE
 
-Generado por `scripts/analisis_familias.py` desde `tests/evidencias/familias/cae/` · ronda más reciente: 9 · [English](ANALISIS.md)
+Generado por `scripts/analisis_familias.py` desde `tests/evidencias/familias/cae/` · ronda más reciente: 10 · [English](ANALISIS.md)
 
 No se edita a mano: cada cifra sale de la evidencia y el análisis se regenera con cada ronda.
 
 ## En una mirada
 
-La ronda más reciente, la 9, parcial, sobre 3 de las 13 entidades del material: 4 de 4 señales sembradas encontradas (margen del 95 %: 51–100 %) y 0 de más; 0 de 0 datos extraídos bien (—, margen del 95 %: —); y 1 de 1 entidades de control sin ninguna señal.
+La ronda más reciente, la 10, parcial, sobre 3 de las 13 entidades del material: 4 de 4 señales sembradas encontradas (margen del 95 %: 51–100 %) y 0 de más; 0 de 0 datos extraídos bien (—, margen del 95 %: —); y 1 de 1 entidades de control sin ninguna señal.
 
-Sumando las rondas 1–9, 336 de 339 señales encontradas, 2 de más y 1238 de 1276 datos bien. Las rondas repiten el mismo material: no son muestras independientes, y el margen se calcula sobre los casos de cada una.
+Sumando las rondas 1–10, 340 de 343 señales encontradas, 2 de más y 1238 de 1276 datos bien. Las rondas repiten el mismo material: no son muestras independientes, y el margen se calcula sobre los casos de cada una.
 
 ## Qué se probó y cómo
 
@@ -18,21 +18,21 @@ Cobertura: de las señales sembradas, cuántas encontró. Precisión: de las que
 
 |   |   |
 |---|---|
-| Rondas | 9; la más reciente, la 9, es parcial |
-| Material | Banca · Colombia, Banca · Panamá |
+| Rondas | 10; la más reciente, la 10, es parcial |
+| Material | Banca · Colombia, Seguros · Chile |
 | Entidades de control | Control · Perú |
-| Corridas de una entidad | 21 |
-| Señales sembradas | 339 |
+| Corridas de una entidad | 24 |
+| Señales sembradas | 343 |
 | Datos calificados | 1276 |
 
-## Resultados acumulados · rondas 1–9
+## Resultados acumulados · rondas 1–10
 
 | Métrica | Casos | Resultado | Margen del 95 % |
 |---|---|---|---|
-| Señales · cobertura | 336 de 339 | 99,1 % | 97,4–99,7 % |
-| Señales · precisión | 336 de 338 | 99,4 % | 97,8–99,9 % |
+| Señales · cobertura | 340 de 343 | 99,1 % | 97,4–99,8 % |
+| Señales · precisión | 340 de 342 | 99,4 % | 97,8–99,9 % |
 | Extracción · datos correctos | 1238 de 1276 | 97 % | 95,9–97,9 % |
-| Control · sin ninguna señal | 5 de 5 | 100 % | 56,5–100 % |
+| Control · sin ninguna señal | 6 de 6 | 100 % | 60,9–100 % |
 
 ## Evolución por ronda
 
@@ -51,8 +51,9 @@ Una ronda que no corre todas las entidades es parcial: la primera, pequeña, ant
 | 7 | 1 | 100 % | 100 % | 100 % | 0 de 0 | 10,5 M | 0 |
 | 8 | 2 | 100 % | 100 % | 100 % | 0 de 0 | 18,4 M | 0 |
 | 9 | 3 | 100 % | 100 % | — | 1 de 1 | 3,8 M | 1 |
+| 10 | 3 | 100 % | 100 % | — | 1 de 1 | 8,3 M | 0 |
 
-## La ronda más reciente · ronda 9
+## La ronda más reciente · ronda 10
 
 | Métrica | Casos | Resultado | Margen del 95 % |
 |---|---|---|---|
@@ -61,17 +62,17 @@ Una ronda que no corre todas las entidades es parcial: la primera, pequeña, ant
 | Extracción · datos correctos | 0 de 0 | — | — |
 | Control · sin ninguna señal | 1 de 1 | 100 % | 20,6–100 % |
 
-## Por industria y país · ronda 9
+## Por industria y país · ronda 10
 
 | Material | Agentes | Señales | De más | Extracción | Tokens |
 |---|---|---|---|---|---|
-| Banca · Colombia | Justo | 2 de 2 | 0 | 0 de 0 | 1,2 M |
-| Banca · Panamá | Justo | 2 de 2 | 0 | 0 de 0 | 1,2 M |
-| Control · Perú | Justo | 0 de 0 | 0 | 0 de 0 | 1,5 M |
+| Banca · Colombia | Prudencia, Remedios | 2 de 2 | 0 | 0 de 0 | 2,6 M |
+| Seguros · Chile | Prudencia, Remedios | 2 de 2 | 0 | 0 de 0 | 2,9 M |
+| Control · Perú | Prudencia, Remedios | 0 de 0 | 0 | 0 de 0 | 2,8 M |
 
-## Lo que falló, uno por uno · rondas 1–9
+## Lo que falló, uno por uno · rondas 1–10
 
-43 fallas en 21 corridas, cada una con el defecto que la explica: su origen dice si falló el agente o la prueba. Las cifras son las de la calificación original: 1 de esas fallas vino de la prueba —el arnés o la clave—, no del agente, y con la prueba corregida se califican como correctas.
+43 fallas en 24 corridas, cada una con el defecto que la explica: su origen dice si falló el agente o la prueba. Las cifras son las de la calificación original: 1 de esas fallas vino de la prueba —el arnés o la clave—, no del agente, y con la prueba corregida se califican como correctas.
 
 | Ronda | Material | Qué | Dónde | Defecto | Origen |
 |---|---|---|---|---|---|
@@ -139,7 +140,7 @@ Una ronda que no corre todas las entidades es parcial: la primera, pequeña, ant
 
 ## Consumo y próximo paso
 
-Las 9 rondas usaron 198,1 millones de tokens: 196,8 millones en las corridas calificadas y 1,4 en las que se repitieron después de corregir un defecto. En promedio, 9,4 millones por entidad.
+Las 10 rondas usaron 206,4 millones de tokens: 205,1 millones en las corridas calificadas y 1,4 en las que se repitieron después de corregir un defecto. En promedio, 8,5 millones por entidad.
 
 El material es sintético. Si una versión es estable o de laboratorio lo dice esta evidencia, no su número: estable, con el piso del margen del 95 % en 95 % o más en señales y en datos sobre la corrida más reciente de cada entidad, y ninguna señal en los controles (decisión 0020).
 

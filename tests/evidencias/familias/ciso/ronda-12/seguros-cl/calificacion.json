@@ -1,0 +1,21 @@
+{
+  "entidad": "Seguros del Sur Sintéticos",
+  "agentes": [
+    "alexis"
+  ],
+  "tokens": 1317289,
+  "enfocada": [
+    "exceptions-check"
+  ],
+  "senales": {
+    "esperadas": 2,
+    "acertadas": 2,
+    "de_mas": [],
+    "faltantes": []
+  },
+  "extraccion": {
+    "campos": 0,
+    "bien": 0,
+    "mal": []
+  }
+}

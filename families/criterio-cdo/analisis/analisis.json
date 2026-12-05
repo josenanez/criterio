@@ -1,7 +1,7 @@
 {
  "meta": {
   "generado_desde": "tests/evidencias/familias/cdo",
-  "ultima_ronda": 11,
+  "ultima_ronda": 12,
   "completa": false,
   "rondas": [
    1,
@@ -14,7 +14,8 @@
    8,
    9,
    10,
-   11
+   11,
+   12
   ]
  },
  "secciones": [
@@ -26,12 +27,12 @@
    },
    "parrafos": {
     "es": [
-     "La ronda más reciente, la 11, parcial, sobre 3 de las 17 entidades del material: 4 de 4 señales sembradas encontradas (margen del 95 %: 51–100 %) y 0 de más; 0 de 0 datos extraídos bien (—, margen del 95 %: —); y 1 de 1 entidades de control sin ninguna señal.",
-     "Sumando las rondas 1–11, 454 de 467 señales encontradas, 0 de más y 1216 de 1290 datos bien. Las rondas repiten el mismo material: no son muestras independientes, y el margen se calcula sobre los casos de cada una."
+     "La ronda más reciente, la 12, parcial, sobre 3 de las 17 entidades del material: 4 de 4 señales sembradas encontradas (margen del 95 %: 51–100 %) y 0 de más; 0 de 0 datos extraídos bien (—, margen del 95 %: —); y 1 de 1 entidades de control sin ninguna señal.",
+     "Sumando las rondas 1–12, 458 de 471 señales encontradas, 0 de más y 1216 de 1290 datos bien. Las rondas repiten el mismo material: no son muestras independientes, y el margen se calcula sobre los casos de cada una."
     ],
     "en": [
-     "The most recent round, round 11, partial, on 3 of the material's 17 entities: 4 of 4 seeded signals found (95% margin: 51–100%) and 0 extra; 0 of 0 data items extracted right (—, 95% margin: —); and 1 of 1 control entities with no signal at all.",
-     "Across rounds 1–11, 454 of 467 signals found, 0 extra and 1216 of 1290 data items right. The rounds repeat the same material: they are not independent samples, and the margin is computed over each round's cases."
+     "The most recent round, round 12, partial, on 3 of the material's 17 entities: 4 of 4 seeded signals found (95% margin: 51–100%) and 0 extra; 0 of 0 data items extracted right (—, 95% margin: —); and 1 of 1 control entities with no signal at all.",
+     "Across rounds 1–12, 458 of 471 signals found, 0 extra and 1216 of 1290 data items right. The rounds repeat the same material: they are not independent samples, and the margin is computed over each round's cases."
     ]
    }
   },
@@ -56,23 +57,23 @@
      "es": [
       [
        "Rondas",
-       "11; la más reciente, la 11, es parcial"
+       "12; la más reciente, la 12, es parcial"
       ],
       [
        "Material",
-       "Banca · Colombia, Cooperativas · Ecuador"
+       "Banca · Chile, Banca · Colombia"
       ],
       [
        "Entidades de control",
-       "Control · Colombia"
+       "Control · México"
       ],
       [
        "Corridas de una entidad",
-       "26"
+       "29"
       ],
       [
        "Señales sembradas",
-       "467"
+       "471"
       ],
       [
        "Datos calificados",
@@ -82,23 +83,23 @@
      "en": [
       [
        "Rounds",
-       "11; the most recent, round 11, is partial"
+       "12; the most recent, round 12, is partial"
       ],
       [
        "Material",
-       "Banking · Colombia, Credit unions · Ecuador"
+       "Banking · Chile, Banking · Colombia"
       ],
       [
        "Control entities",
-       "Control · Colombia"
+       "Control · Mexico"
       ],
       [
        "Entity runs",
-       "26"
+       "29"
       ],
       [
        "Seeded signals",
-       "467"
+       "471"
       ],
       [
        "Data items graded",
@@ -121,8 +122,8 @@
   {
    "id": "acumulado",
    "titulo": {
-    "es": "Resultados acumulados · rondas 1–11",
-    "en": "Cumulative results · rounds 1–11"
+    "es": "Resultados acumulados · rondas 1–12",
+    "en": "Cumulative results · rounds 1–12"
    },
    "tabla": {
     "cab": {
@@ -143,13 +144,13 @@
      "es": [
       [
        "Señales · cobertura",
-       "454 de 467",
+       "458 de 471",
        "97,2 %",
-       "95,2–98,4 %"
+       "95,3–98,4 %"
       ],
       [
        "Señales · precisión",
-       "454 de 454",
+       "458 de 458",
        "100 %",
        "99,1–100 %"
       ],
@@ -161,21 +162,21 @@
       ],
       [
        "Control · sin ninguna señal",
-       "5 de 5",
+       "6 de 6",
        "100 %",
-       "56,5–100 %"
+       "60,9–100 %"
       ]
      ],
      "en": [
       [
        "Signals · coverage",
-       "454 of 467",
+       "458 of 471",
        "97.2%",
-       "95.2–98.4%"
+       "95.3–98.4%"
       ],
       [
        "Signals · precision",
-       "454 of 454",
+       "458 of 458",
        "100%",
        "99.1–100%"
       ],
@@ -187,9 +188,9 @@
       ],
       [
        "Control · with no signal",
-       "5 of 5",
+       "6 of 6",
        "100%",
-       "56.5–100%"
+       "60.9–100%"
       ]
      ]
     }
@@ -339,6 +340,16 @@
        "1 de 1",
        "3,3 M",
        "0"
+      ],
+      [
+       "12",
+       "3",
+       "100 %",
+       "100 %",
+       "—",
+       "1 de 1",
+       "4 M",
+       "0"
       ]
      ],
      "en": [
@@ -451,6 +462,16 @@
        "1 of 1",
        "3.3 M",
        "0"
+      ],
+      [
+       "12",
+       "3",
+       "100%",
+       "100%",
+       "—",
+       "1 of 1",
+       "4 M",
+       "0"
       ]
      ]
     }
@@ -467,8 +488,8 @@
   {
    "id": "ultima",
    "titulo": {
-    "es": "La ronda más reciente · ronda 11",
-    "en": "The most recent round · round 11"
+    "es": "La ronda más reciente · ronda 12",
+    "en": "The most recent round · round 12"
    },
    "tabla": {
     "cab": {
@@ -544,8 +565,8 @@
   {
    "id": "industrias",
    "titulo": {
-    "es": "Por industria y país · ronda 11",
-    "en": "By industry and country · round 11"
+    "es": "Por industria y país · ronda 12",
+    "en": "By industry and country · round 12"
    },
    "tabla": {
     "cab": {
@@ -569,24 +590,24 @@
     "filas": {
      "es": [
       [
+       "Banca · Chile",
+       "Custodia",
+       "2 de 2",
+       "0",
+       "0 de 0",
+       "1,2 M"
+      ],
+      [
        "Banca · Colombia",
-       "Ariadna",
+       "Custodia",
        "2 de 2",
        "0",
        "0 de 0",
-       "1,1 M"
+       "1,6 M"
       ],
       [
-       "Cooperativas · Ecuador",
-       "Ariadna",
-       "2 de 2",
-       "0",
-       "0 de 0",
-       "1 M"
-      ],
-      [
-       "Control · Colombia",
-       "Ariadna",
+       "Control · México",
+       "Custodia",
        "0 de 0",
        "0",
        "0 de 0",
@@ -595,24 +616,24 @@
      ],
      "en": [
       [
+       "Banking · Chile",
+       "Custodia",
+       "2 of 2",
+       "0",
+       "0 of 0",
+       "1.2 M"
+      ],
+      [
        "Banking · Colombia",
-       "Ariadna",
+       "Custodia",
        "2 of 2",
        "0",
        "0 of 0",
-       "1.1 M"
+       "1.6 M"
       ],
       [
-       "Credit unions · Ecuador",
-       "Ariadna",
-       "2 of 2",
-       "0",
-       "0 of 0",
-       "1 M"
-      ],
-      [
-       "Control · Colombia",
-       "Ariadna",
+       "Control · Mexico",
+       "Custodia",
        "0 of 0",
        "0",
        "0 of 0",
@@ -625,15 +646,15 @@
   {
    "id": "senales",
    "titulo": {
-    "es": "Lo que falló, uno por uno · rondas 1–11",
-    "en": "What failed, one by one · rounds 1–11"
+    "es": "Lo que falló, uno por uno · rondas 1–12",
+    "en": "What failed, one by one · rounds 1–12"
    },
    "parrafos": {
     "es": [
-     "87 fallas en 26 corridas, cada una con el defecto que la explica: su origen dice si falló el agente o la prueba. Las cifras son las de la calificación original: 74 de esas fallas vinieron de la prueba —el arnés o la clave—, no del agente, y con la prueba corregida se califican como correctas."
+     "87 fallas en 29 corridas, cada una con el defecto que la explica: su origen dice si falló el agente o la prueba. Las cifras son las de la calificación original: 74 de esas fallas vinieron de la prueba —el arnés o la clave—, no del agente, y con la prueba corregida se califican como correctas."
     ],
     "en": [
-     "87 failures in 26 runs, each with the defect that explains it: its origin says whether the agent or the test failed. The figures are those of the original grading: 74 of those failures came from the test —the harness or the key—, not from the agent, and with the test fixed they grade as right."
+     "87 failures in 29 runs, each with the defect that explains it: its origin says whether the agent or the test failed. The figures are those of the original grading: 74 of those failures came from the test —the harness or the key—, not from the agent, and with the test fixed they grade as right."
     ]
    },
    "tabla": {
@@ -2134,11 +2155,11 @@
    },
    "parrafos": {
     "es": [
-     "Las 11 rondas usaron 154,7 millones de tokens: 154,7 millones en las corridas calificadas y 0 en las que se repitieron después de corregir un defecto. En promedio, 5,9 millones por entidad.",
+     "Las 12 rondas usaron 158,6 millones de tokens: 158,6 millones en las corridas calificadas y 0 en las que se repitieron después de corregir un defecto. En promedio, 5,5 millones por entidad.",
      "El material es sintético. Si una versión es estable o de laboratorio lo dice esta evidencia, no su número: estable, con el piso del margen del 95 % en 95 % o más en señales y en datos sobre la corrida más reciente de cada entidad, y ninguna señal en los controles (decisión 0020)."
     ],
     "en": [
-     "The 11 rounds used 154.7 million tokens: 154.7 million in the graded runs and 0 in the ones repeated after fixing a defect. On average, 5.9 million per entity.",
+     "The 12 rounds used 158.6 million tokens: 158.6 million in the graded runs and 0 in the ones repeated after fixing a defect. On average, 5.5 million per entity.",
      "The material is synthetic. Whether a version is stable or laboratory is said by this evidence, not its number: stable, with the floor of the 95% margin at 95% or more for signals and data over each entity's most recent run, and no signal in the controls (decision 0020)."
     ]
    }

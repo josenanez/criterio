@@ -1,0 +1,21 @@
+{
+  "entidad": "Retail Control de Datos Sintético",
+  "agentes": [
+    "custodia"
+  ],
+  "tokens": 1192195,
+  "enfocada": [
+    "ai-use-check"
+  ],
+  "senales": {
+    "esperadas": 0,
+    "acertadas": 0,
+    "de_mas": [],
+    "faltantes": []
+  },
+  "extraccion": {
+    "campos": 0,
+    "bien": 0,
+    "mal": []
+  }
+}

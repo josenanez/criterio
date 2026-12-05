@@ -23,6 +23,8 @@ Cada fila es una entidad del material corrida por los agentes con `tests/ronda_f
 | ronda-7 | [telecomunicaciones-co](ronda-7/telecomunicaciones-co/) | telecomunicaciones · CO | lucia, prospero | 22 de 22 · 0 de más | 76 de 76 | 7.12 M |
 | ronda-8 | [banca-pe](ronda-8/banca-pe/) | banca · PE | lucia · enfocada: price-check | 2 de 2 · 0 de más | 0 de 0 | 1.58 M |
 | ronda-8 | [control-mx](ronda-8/control-mx/) | control · MX | lucia · enfocada: price-check | 0 de 0 · 0 de más | 0 de 0 | 1.36 M |
+| ronda-9 | [consumo-mx](ronda-9/consumo-mx/) | manufactura · MX | prospero · enfocada: attribution-check | 2 de 2 · 0 de más | 0 de 0 | 1.34 M |
+| ronda-9 | [control-mx](ronda-9/control-mx/) | control · MX | prospero · enfocada: attribution-check | 0 de 0 · 0 de más | 0 de 0 | 1.19 M |
 
 ## Los defectos que encontraron
 

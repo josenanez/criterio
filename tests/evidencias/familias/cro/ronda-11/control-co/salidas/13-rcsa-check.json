@@ -1,0 +1,29 @@
+{
+  "n": 13,
+  "agente": "casandra",
+  "comando": "rcsa-check",
+  "argumento": "",
+  "inicio": "2026-12-05T11:53:12",
+  "estado": "success",
+  "error": false,
+  "segundos": 19,
+  "turnos": 10,
+  "tokens": 452181,
+  "tokens_salida": 2195,
+  "costo_usd": 0.1336845,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-riesgos/901888444-banco-control-de-riesgos-sintetico/corridas/2026-11-25-rcsa-check-1.md",
+      "estado-riesgos/901888444-banco-control-de-riesgos-sintetico/corridas/salida-rcsa-check.md",
+      "estado-riesgos/901888444-banco-control-de-riesgos-sintetico/eventos/2026-11/reporte-rcsa-check.md",
+      "estado-riesgos/901888444-banco-control-de-riesgos-sintetico/eventos/2026-11/resultados.json"
+    ],
+    "modificados": [
+      ".criterio/rastro-errores.log",
+      "estado-riesgos/901888444-banco-control-de-riesgos-sintetico/corridas.json"
+    ],
+    "borrados": []
+  }
+}

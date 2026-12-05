@@ -1,0 +1,27 @@
+{
+  "n": 8,
+  "agente": "alexis",
+  "comando": "exceptions-check",
+  "argumento": "",
+  "inicio": "2026-12-05T11:31:43",
+  "estado": "success",
+  "error": false,
+  "segundos": 21,
+  "turnos": 10,
+  "tokens": 460021,
+  "tokens_salida": 2864,
+  "costo_usd": 0.1492309,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-seguridad/ccm090101ab3-comercial-control-sintetica/corridas/2026-10-15-exceptions-check-1.md",
+      "estado-seguridad/ccm090101ab3-comercial-control-sintetica/corridas/salida-exceptions-check.md",
+      "estado-seguridad/ccm090101ab3-comercial-control-sintetica/seguridad/2026-10/reporte-exceptions-check.md"
+    ],
+    "modificados": [
+      "estado-seguridad/ccm090101ab3-comercial-control-sintetica/corridas.json"
+    ],
+    "borrados": []
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "n": 15,
+  "agente": "candido",
+  "comando": "offer-check",
+  "argumento": "",
+  "inicio": "2026-12-05T11:21:53",
+  "estado": "success",
+  "error": false,
+  "segundos": 19,
+  "turnos": 7,
+  "tokens": 352423,
+  "tokens_salida": 2727,
+  "costo_usd": 0.1304616,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-talento/tba110315k21-tiendas-del-bajio-sinteticas/corridas/2026-11-16-offer-check-1.md",
+      "estado-talento/tba110315k21-tiendas-del-bajio-sinteticas/corridas/salida-offer-check.md",
+      "estado-talento/tba110315k21-tiendas-del-bajio-sinteticas/seleccion/2026-11/reporte-offer-check.md"
+    ],
+    "modificados": [
+      ".criterio/rastro-errores.log",
+      "estado-talento/tba110315k21-tiendas-del-bajio-sinteticas/corridas.json"
+    ],
+    "borrados": []
+  }
+}

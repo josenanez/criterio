@@ -1,0 +1,21 @@
+{
+  "entidad": "Banco Control de Riesgos Sintético",
+  "agentes": [
+    "casandra"
+  ],
+  "tokens": 1242290,
+  "enfocada": [
+    "rcsa-check"
+  ],
+  "senales": {
+    "esperadas": 0,
+    "acertadas": 0,
+    "de_mas": [],
+    "faltantes": []
+  },
+  "extraccion": {
+    "campos": 0,
+    "bien": 0,
+    "mal": []
+  }
+}

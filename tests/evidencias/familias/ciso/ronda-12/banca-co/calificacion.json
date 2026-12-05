@@ -1,0 +1,21 @@
+{
+  "entidad": "Banco Cordillera Sintético",
+  "agentes": [
+    "alexis"
+  ],
+  "tokens": 1804557,
+  "enfocada": [
+    "exceptions-check"
+  ],
+  "senales": {
+    "esperadas": 2,
+    "acertadas": 2,
+    "de_mas": [],
+    "faltantes": []
+  },
+  "extraccion": {
+    "campos": 0,
+    "bien": 0,
+    "mal": []
+  }
+}

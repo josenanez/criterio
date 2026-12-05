@@ -1,0 +1,29 @@
+{
+  "n": 13,
+  "agente": "casandra",
+  "comando": "rcsa-check",
+  "argumento": "",
+  "inicio": "2026-12-05T11:32:42",
+  "estado": "success",
+  "error": false,
+  "segundos": 20,
+  "turnos": 8,
+  "tokens": 404606,
+  "tokens_salida": 2733,
+  "costo_usd": 0.1533594,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-riesgos/bms0907153r2-banco-mesoamericano-sintetico/corridas/2026-11-25-rcsa-check-1.md",
+      "estado-riesgos/bms0907153r2-banco-mesoamericano-sintetico/corridas/salida-rcsa-check.md",
+      "estado-riesgos/bms0907153r2-banco-mesoamericano-sintetico/eventos/2026-11/reporte-rcsa-check.md",
+      "estado-riesgos/bms0907153r2-banco-mesoamericano-sintetico/eventos/2026-11/resultados.json"
+    ],
+    "modificados": [
+      ".criterio/rastro-errores.log",
+      "estado-riesgos/bms0907153r2-banco-mesoamericano-sintetico/corridas.json"
+    ],
+    "borrados": []
+  }
+}

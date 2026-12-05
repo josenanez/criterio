@@ -1,0 +1,28 @@
+{
+  "n": 15,
+  "agente": "candido",
+  "comando": "offer-check",
+  "argumento": "",
+  "inicio": "2026-12-05T11:19:02",
+  "estado": "success",
+  "error": false,
+  "segundos": 19,
+  "turnos": 9,
+  "tokens": 402414,
+  "tokens_salida": 2432,
+  "costo_usd": 0.14625639999999998,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-talento/901555123-banco-cordillera-sintetico/corridas/2026-11-16-offer-check-1.md",
+      "estado-talento/901555123-banco-cordillera-sintetico/corridas/salida-offer-check.md",
+      "estado-talento/901555123-banco-cordillera-sintetico/seleccion/2026-11/reporte-offer-check.md"
+    ],
+    "modificados": [
+      ".criterio/rastro-errores.log",
+      "estado-talento/901555123-banco-cordillera-sintetico/corridas.json"
+    ],
+    "borrados": []
+  }
+}

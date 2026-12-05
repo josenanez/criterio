@@ -1,0 +1,21 @@
+{
+  "entidad": "Comercial Control Sintética",
+  "agentes": [
+    "alexis"
+  ],
+  "tokens": 1716906,
+  "enfocada": [
+    "exceptions-check"
+  ],
+  "senales": {
+    "esperadas": 0,
+    "acertadas": 0,
+    "de_mas": [],
+    "faltantes": []
+  },
+  "extraccion": {
+    "campos": 0,
+    "bien": 0,
+    "mal": []
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "n": 13,
+  "agente": "prospero",
+  "comando": "attribution-check",
+  "argumento": "",
+  "inicio": "2026-12-05T11:37:16",
+  "estado": "success",
+  "error": false,
+  "segundos": 21,
+  "turnos": 10,
+  "tokens": 420273,
+  "tokens_salida": 2796,
+  "costo_usd": 0.17036590000000001,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-mercadeo/cms210415xy3-consumo-maya-sintetico/campanas/2026-10/reporte-attribution-check.md",
+      "estado-mercadeo/cms210415xy3-consumo-maya-sintetico/corridas/2026-11-25-attribution-check-1.md",
+      "estado-mercadeo/cms210415xy3-consumo-maya-sintetico/corridas/salida-attribution-check.md"
+    ],
+    "modificados": [
+      "estado-mercadeo/cms210415xy3-consumo-maya-sintetico/corridas.json"
+    ],
+    "borrados": []
+  }
+}

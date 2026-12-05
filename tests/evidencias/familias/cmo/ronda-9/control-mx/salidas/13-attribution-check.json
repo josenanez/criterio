@@ -1,0 +1,30 @@
+{
+  "n": 13,
+  "agente": "prospero",
+  "comando": "attribution-check",
+  "argumento": "",
+  "inicio": "2026-12-05T11:38:15",
+  "estado": "success",
+  "error": false,
+  "segundos": 23,
+  "turnos": 10,
+  "tokens": 510888,
+  "tokens_salida": 2878,
+  "costo_usd": 0.1551074,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-mercadeo/ccm220101zz9-consumo-control-de-mercadeo-sintetico/campanas/2026-10/reporte-attribution-check.md",
+      "estado-mercadeo/ccm220101zz9-consumo-control-de-mercadeo-sintetico/campanas/2026-11/reporte-attribution-check.md",
+      "estado-mercadeo/ccm220101zz9-consumo-control-de-mercadeo-sintetico/campanas/2026-11/resultados.json",
+      "estado-mercadeo/ccm220101zz9-consumo-control-de-mercadeo-sintetico/corridas/2026-11-25-attribution-check-1.md",
+      "estado-mercadeo/ccm220101zz9-consumo-control-de-mercadeo-sintetico/corridas/salida-attribution-check.md"
+    ],
+    "modificados": [
+      ".criterio/rastro-errores.log",
+      "estado-mercadeo/ccm220101zz9-consumo-control-de-mercadeo-sintetico/corridas.json"
+    ],
+    "borrados": []
+  }
+}

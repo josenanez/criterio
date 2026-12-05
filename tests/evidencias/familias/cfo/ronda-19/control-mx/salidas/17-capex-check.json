@@ -1,0 +1,30 @@
+{
+  "n": 17,
+  "agente": "tomas",
+  "comando": "capex-check",
+  "argumento": "",
+  "inicio": "2026-12-05T11:27:25",
+  "estado": "success",
+  "error": false,
+  "segundos": 21,
+  "turnos": 10,
+  "tokens": 464011,
+  "tokens_salida": 2848,
+  "costo_usd": 0.1516516,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/corridas/presupuesto/2026-12-05-capex-check-1.html",
+      ".criterio/corridas/presupuesto/2026-12-05-capex-check-1.md",
+      ".criterio/en-curso/<sesion>.json",
+      "estado-finanzas/CCM120615R59-comercial-control-centro/corridas/2026-10-06-capex-check-1.md",
+      "estado-finanzas/CCM120615R59-comercial-control-centro/corridas/salida-capex-check.md",
+      "estado-finanzas/CCM120615R59-comercial-control-centro/presupuesto/2026/reporte-capex-check.md"
+    ],
+    "modificados": [
+      ".criterio/corridas/presupuesto/corridas.json",
+      "estado-finanzas/CCM120615R59-comercial-control-centro/corridas.json"
+    ],
+    "borrados": []
+  }
+}

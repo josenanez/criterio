@@ -1,0 +1,28 @@
+{
+  "n": 6,
+  "agente": "custodia",
+  "comando": "ai-use-check",
+  "argumento": "",
+  "inicio": "2026-12-05T11:35:09",
+  "estado": "success",
+  "error": false,
+  "segundos": 19,
+  "turnos": 7,
+  "tokens": 352037,
+  "tokens_salida": 2810,
+  "costo_usd": 0.1310653,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      ".criterio/rastro-errores.log",
+      "estado-datos/97123456-k-banco-austral-sintetico/corridas/2026-11-25-ai-use-check-1.md",
+      "estado-datos/97123456-k-banco-austral-sintetico/corridas/salida-ai-use-check.md",
+      "estado-datos/97123456-k-banco-austral-sintetico/gobierno/2026-11/reporte-ai-use-check.md"
+    ],
+    "modificados": [
+      "estado-datos/97123456-k-banco-austral-sintetico/corridas.json"
+    ],
+    "borrados": []
+  }
+}

@@ -1,14 +1,14 @@
 # Análisis estadístico de las pruebas · familia CFO
 
-Generado por `scripts/analisis_familias.py` desde `tests/evidencias/familias/cfo/` · ronda más reciente: 18 · [English](ANALISIS.md)
+Generado por `scripts/analisis_familias.py` desde `tests/evidencias/familias/cfo/` · ronda más reciente: 19 · [English](ANALISIS.md)
 
 No se edita a mano: cada cifra sale de la evidencia y el análisis se regenera con cada ronda.
 
 ## En una mirada
 
-La ronda más reciente, la 18, parcial, sobre 6 de las 43 entidades del material: 19 de 19 señales sembradas encontradas (margen del 95 %: 83,1–100 %) y 0 de más; 0 de 0 datos extraídos bien (—, margen del 95 %: —); y 1 de 1 entidades de control sin ninguna señal.
+La ronda más reciente, la 19, parcial, sobre 2 de las 43 entidades del material: 2 de 2 señales sembradas encontradas (margen del 95 %: 34,2–100 %) y 0 de más; 0 de 0 datos extraídos bien (—, margen del 95 %: —); y 1 de 1 entidades de control sin ninguna señal.
 
-Sumando las rondas 1–18, 523 de 523 señales encontradas, 0 de más y 1056 de 1058 datos bien. Las rondas repiten el mismo material: no son muestras independientes, y el margen se calcula sobre los casos de cada una.
+Sumando las rondas 1–19, 525 de 525 señales encontradas, 0 de más y 1056 de 1058 datos bien. Las rondas repiten el mismo material: no son muestras independientes, y el margen se calcula sobre los casos de cada una.
 
 ## Qué se probó y cómo
 
@@ -18,21 +18,21 @@ Cobertura: de las señales sembradas, cuántas encontró. Precisión: de las que
 
 |   |   |
 |---|---|
-| Rondas | 18; la más reciente, la 18, es parcial |
-| Material | Banca · Colombia, Banca · Perú, Cooperativas · Ecuador, Minería · Ecuador, Retail · Colombia |
-| Entidades de control | Control · Colombia |
-| Corridas de una entidad | 62 |
-| Señales sembradas | 523 |
+| Rondas | 19; la más reciente, la 19, es parcial |
+| Material | Banca · Colombia |
+| Entidades de control | Control · México |
+| Corridas de una entidad | 64 |
+| Señales sembradas | 525 |
 | Datos calificados | 1058 |
 
-## Resultados acumulados · rondas 1–18
+## Resultados acumulados · rondas 1–19
 
 | Métrica | Casos | Resultado | Margen del 95 % |
 |---|---|---|---|
-| Señales · cobertura | 523 de 523 | 100 % | 99,2–100 % |
-| Señales · precisión | 523 de 523 | 100 % | 99,2–100 % |
+| Señales · cobertura | 525 de 525 | 100 % | 99,2–100 % |
+| Señales · precisión | 525 de 525 | 100 % | 99,2–100 % |
 | Extracción · datos correctos | 1056 de 1058 | 99,8 % | 99,3–100 % |
-| Control · sin ninguna señal | 17 de 17 | 100 % | 81,5–100 % |
+| Control · sin ninguna señal | 18 de 18 | 100 % | 82,4–100 % |
 
 ## Evolución por ronda
 
@@ -60,30 +60,27 @@ Una ronda que no corre todas las entidades es parcial: la primera, pequeña, ant
 | 16 | 3 | 100 % | 100 % | 100 % | 0 de 0 | 32,2 M | 0 |
 | 17 | 3 | 100 % | 100 % | 100 % | 0 de 0 | 31,4 M | 0 |
 | 18 | 6 | 100 % | 100 % | — | 1 de 1 | 17,1 M | 2 |
+| 19 | 2 | 100 % | 100 % | — | 1 de 1 | 2,9 M | 0 |
 
-## La ronda más reciente · ronda 18
+## La ronda más reciente · ronda 19
 
 | Métrica | Casos | Resultado | Margen del 95 % |
 |---|---|---|---|
-| Señales · cobertura | 19 de 19 | 100 % | 83,1–100 % |
-| Señales · precisión | 19 de 19 | 100 % | 83,1–100 % |
+| Señales · cobertura | 2 de 2 | 100 % | 34,2–100 % |
+| Señales · precisión | 2 de 2 | 100 % | 34,2–100 % |
 | Extracción · datos correctos | 0 de 0 | — | — |
 | Control · sin ninguna señal | 1 de 1 | 100 % | 20,6–100 % |
 
-## Por industria y país · ronda 18
+## Por industria y país · ronda 19
 
 | Material | Agentes | Señales | De más | Extracción | Tokens |
 |---|---|---|---|---|---|
-| Banca · Colombia | Áurea, Clara | 5 de 5 | 0 | 0 de 0 | 2,7 M |
-| Banca · Perú | Áurea, Clara | 3 de 3 | 0 | 0 de 0 | 3,4 M |
-| Cooperativas · Ecuador | Áurea, Clara | 4 de 4 | 0 | 0 de 0 | 2,8 M |
-| Minería · Ecuador | Áurea, Clara | 2 de 2 | 0 | 0 de 0 | 2,8 M |
-| Retail · Colombia | Áurea, Clara | 5 de 5 | 0 | 0 de 0 | 2,7 M |
-| Control · Colombia | Áurea, Clara | 0 de 0 | 0 | 0 de 0 | 2,7 M |
+| Banca · Colombia | Tomás | 2 de 2 | 0 | 0 de 0 | 1,3 M |
+| Control · México | Tomás | 0 de 0 | 0 | 0 de 0 | 1,5 M |
 
-## Lo que falló, uno por uno · rondas 1–18
+## Lo que falló, uno por uno · rondas 1–19
 
-2 fallas en 62 corridas, cada una con el defecto que la explica: su origen dice si falló el agente o la prueba. Las cifras son las de la calificación original: 1 de esas fallas vino de la prueba —el arnés o la clave—, no del agente, y con la prueba corregida se califican como correctas.
+2 fallas en 64 corridas, cada una con el defecto que la explica: su origen dice si falló el agente o la prueba. Las cifras son las de la calificación original: 1 de esas fallas vino de la prueba —el arnés o la clave—, no del agente, y con la prueba corregida se califican como correctas.
 
 | Ronda | Material | Qué | Dónde | Defecto | Origen |
 |---|---|---|---|---|---|
@@ -113,7 +110,7 @@ Una ronda que no corre todas las entidades es parcial: la primera, pequeña, ant
 
 ## Consumo y próximo paso
 
-Las 18 rondas usaron 357,5 millones de tokens: 341,6 millones en las corridas calificadas y 15,9 en las que se repitieron después de corregir un defecto. En promedio, 5,5 millones por entidad.
+Las 19 rondas usaron 360,3 millones de tokens: 344,5 millones en las corridas calificadas y 15,9 en las que se repitieron después de corregir un defecto. En promedio, 5,4 millones por entidad.
 
 El material es sintético. Si una versión es estable o de laboratorio lo dice esta evidencia, no su número: estable, con el piso del margen del 95 % en 95 % o más en señales y en datos sobre la corrida más reciente de cada entidad, y ninguna señal en los controles (decisión 0020).
 

@@ -1,0 +1,23 @@
+{
+  "entidad": "Cooperativa Control Sintética",
+  "agentes": [
+    "prudencia",
+    "remedios"
+  ],
+  "tokens": 2831727,
+  "enfocada": [
+    "supervisor-check",
+    "universe-check"
+  ],
+  "senales": {
+    "esperadas": 0,
+    "acertadas": 0,
+    "de_mas": [],
+    "faltantes": []
+  },
+  "extraccion": {
+    "campos": 0,
+    "bien": 0,
+    "mal": []
+  }
+}

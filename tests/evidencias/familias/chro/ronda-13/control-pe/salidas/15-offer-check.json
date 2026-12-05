@@ -1,0 +1,28 @@
+{
+  "n": 15,
+  "agente": "candido",
+  "comando": "offer-check",
+  "argumento": "",
+  "inicio": "2026-12-05T11:52:09",
+  "estado": "success",
+  "error": false,
+  "segundos": 18,
+  "turnos": 8,
+  "tokens": 352032,
+  "tokens_salida": 2507,
+  "costo_usd": 0.1424132,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      ".criterio/seleccion/20601234567/corridas/salida-offer-check.md",
+      "estado-talento/20601234567-servicios-andinos-control-sinteticos/corridas/2026-11-16-offer-check-1.md",
+      "estado-talento/20601234567-servicios-andinos-control-sinteticos/seleccion/2026-11/reporte-offer-check.md"
+    ],
+    "modificados": [
+      ".criterio/rastro-errores.log",
+      "estado-talento/20601234567-servicios-andinos-control-sinteticos/corridas.json"
+    ],
+    "borrados": []
+  }
+}

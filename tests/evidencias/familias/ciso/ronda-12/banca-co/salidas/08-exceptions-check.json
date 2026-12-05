@@ -1,0 +1,30 @@
+{
+  "n": 8,
+  "agente": "alexis",
+  "comando": "exceptions-check",
+  "argumento": "",
+  "inicio": "2026-12-05T11:29:04",
+  "estado": "success",
+  "error": false,
+  "segundos": 22,
+  "turnos": 9,
+  "tokens": 406701,
+  "tokens_salida": 3252,
+  "costo_usd": 0.1592413,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/corridas/seguridad/2026-12-05-exceptions-check-1.html",
+      ".criterio/corridas/seguridad/2026-12-05-exceptions-check-1.md",
+      ".criterio/en-curso/<sesion>.json",
+      "estado-seguridad/901555123-banco-cordillera-sintetico/corridas/2026-10-15-exceptions-check-1.md",
+      "estado-seguridad/901555123-banco-cordillera-sintetico/corridas/salida-exceptions-check.md",
+      "estado-seguridad/901555123-banco-cordillera-sintetico/seguridad/2026-10/reporte-exceptions-check.md"
+    ],
+    "modificados": [
+      ".criterio/corridas/seguridad/corridas.json",
+      "estado-seguridad/901555123-banco-cordillera-sintetico/corridas.json"
+    ],
+    "borrados": []
+  }
+}

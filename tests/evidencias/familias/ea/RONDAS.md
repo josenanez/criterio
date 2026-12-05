@@ -26,6 +26,8 @@ Cada fila es una entidad del material corrida por los agentes con `tests/ronda_f
 | ronda-4 | [tecnologia-cl](ronda-4/tecnologia-cl/) | tecnologia · CL | ofelia | 39 de 39 · 0 de más | 41 de 41 | 5.55 M |
 | ronda-5 | [banca-pa](ronda-5/banca-pa/) | banca · PA | ofelia | 40 de 40 · 0 de más | 41 de 41 | 5.59 M |
 | ronda-6 | [manufactura-br](ronda-6/manufactura-br/) | manufactura · BR | ofelia | 39 de 39 · 0 de más | 41 de 41 | 5.51 M |
+| ronda-7 | [banca](ronda-7/banca/) | banca · CO | ofelia · enfocada: expense-check | 2 de 2 · 0 de más | 0 de 0 | 0.95 M |
+| ronda-7 | [control-mx](ronda-7/control-mx/) | control · MX | ofelia · enfocada: expense-check | 0 de 0 · 0 de más | 0 de 0 | 0.94 M |
 
 ## Los defectos que encontraron
 

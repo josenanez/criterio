@@ -15,6 +15,9 @@ Cada fila es una entidad del material corrida por los agentes con `tests/ronda_f
 | ronda-11 | [banca-co](ronda-11/banca-co/) | banca · CO | ariadna · enfocada: regulatory-reports | 2 de 2 · 0 de más | 0 de 0 | 1.12 M |
 | ronda-11 | [control-co](ronda-11/control-co/) | control · CO | ariadna · enfocada: regulatory-reports | 0 de 0 · 0 de más | 0 de 0 | 1.18 M |
 | ronda-11 | [cooperativa-ec](ronda-11/cooperativa-ec/) | cooperativas · EC | ariadna · enfocada: regulatory-reports | 2 de 2 · 0 de más | 0 de 0 | 1.05 M |
+| ronda-12 | [banca-cl](ronda-12/banca-cl/) | banca · CL | custodia · enfocada: ai-use-check | 2 de 2 · 0 de más | 0 de 0 | 1.22 M |
+| ronda-12 | [banca-co](ronda-12/banca-co/) | banca · CO | custodia · enfocada: ai-use-check | 2 de 2 · 0 de más | 0 de 0 | 1.55 M |
+| ronda-12 | [control-mx](ronda-12/control-mx/) | control · MX | custodia · enfocada: ai-use-check | 0 de 0 · 0 de más | 0 de 0 | 1.19 M |
 | ronda-2 | [banca-co](ronda-2/banca-co/) | banca · CO | ariadna, custodia | 40 de 40 · 0 de más | 104 de 104 | 6.69 M |
 | ronda-2 | [control-co](ronda-2/control-co/) | control · CO | ariadna, custodia | 0 de 0 · 0 de más | 46 de 46 | 6.60 M |
 | ronda-2 | [control-mx](ronda-2/control-mx/) | control · MX | ariadna, custodia | 0 de 0 · 0 de más | 46 de 46 | 7.00 M |

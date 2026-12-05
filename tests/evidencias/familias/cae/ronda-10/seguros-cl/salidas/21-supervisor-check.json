@@ -1,0 +1,28 @@
+{
+  "n": 21,
+  "agente": "remedios",
+  "comando": "supervisor-check",
+  "argumento": "",
+  "inicio": "2026-12-05T11:45:07",
+  "estado": "success",
+  "error": false,
+  "segundos": 22,
+  "turnos": 9,
+  "tokens": 407166,
+  "tokens_salida": 2910,
+  "costo_usd": 0.1415695,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-auditoria/96834567-2-seguros-cordillera-del-sur-sinteticos/corridas/2026-11-24-supervisor-check-1.md",
+      "estado-auditoria/96834567-2-seguros-cordillera-del-sur-sinteticos/corridas/salida-supervisor-check.md",
+      "estado-auditoria/96834567-2-seguros-cordillera-del-sur-sinteticos/seguimiento/2026-11/reporte-supervisor-check.md"
+    ],
+    "modificados": [
+      ".criterio/rastro-errores.log",
+      "estado-auditoria/96834567-2-seguros-cordillera-del-sur-sinteticos/corridas.json"
+    ],
+    "borrados": []
+  }
+}

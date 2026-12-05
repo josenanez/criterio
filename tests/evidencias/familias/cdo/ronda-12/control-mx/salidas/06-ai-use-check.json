@@ -1,0 +1,28 @@
+{
+  "n": 6,
+  "agente": "custodia",
+  "comando": "ai-use-check",
+  "argumento": "",
+  "inicio": "2026-12-05T11:36:08",
+  "estado": "success",
+  "error": false,
+  "segundos": 18,
+  "turnos": 9,
+  "tokens": 400938,
+  "tokens_salida": 2360,
+  "costo_usd": 0.1303459,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-datos/rcc200101cd2-retail-control-de-datos-sintetico/corridas/2026-11-25-ai-use-check-1.md",
+      "estado-datos/rcc200101cd2-retail-control-de-datos-sintetico/corridas/salida-ai-use-check.md",
+      "estado-datos/rcc200101cd2-retail-control-de-datos-sintetico/gobierno/2026-11/reporte-ai-use-check.md"
+    ],
+    "modificados": [
+      ".criterio/rastro-errores.log",
+      "estado-datos/rcc200101cd2-retail-control-de-datos-sintetico/corridas.json"
+    ],
+    "borrados": []
+  }
+}

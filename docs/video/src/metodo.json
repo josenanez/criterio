@@ -986,7 +986,7 @@
  },
  "costo": {
   "consulta_usd": 0.16,
-  "consulta_s": 38,
+  "consulta_s": 34,
   "reloj_antes": 300000,
   "reloj_ahora": 97716
  }

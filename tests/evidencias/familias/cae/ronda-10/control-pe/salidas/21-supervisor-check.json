@@ -1,0 +1,28 @@
+{
+  "n": 21,
+  "agente": "remedios",
+  "comando": "supervisor-check",
+  "argumento": "",
+  "inicio": "2026-12-05T11:47:28",
+  "estado": "success",
+  "error": false,
+  "segundos": 16,
+  "turnos": 8,
+  "tokens": 352471,
+  "tokens_salida": 2074,
+  "costo_usd": 0.1229643,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      ".criterio/seguimiento/20602888432/corridas/salida-supervisor-check.md",
+      "estado-auditoria/20602888432-cooperativa-control-sintetica/corridas/2026-11-24-supervisor-check-1.md",
+      "estado-auditoria/20602888432-cooperativa-control-sintetica/seguimiento/2026-11/reporte-supervisor-check.md"
+    ],
+    "modificados": [
+      ".criterio/rastro-errores.log",
+      "estado-auditoria/20602888432-cooperativa-control-sintetica/corridas.json"
+    ],
+    "borrados": []
+  }
+}

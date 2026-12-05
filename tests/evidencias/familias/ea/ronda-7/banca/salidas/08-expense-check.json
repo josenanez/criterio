@@ -1,0 +1,30 @@
+{
+  "n": 8,
+  "agente": "ofelia",
+  "comando": "expense-check",
+  "argumento": "",
+  "inicio": "2026-12-05T11:48:31",
+  "estado": "success",
+  "error": false,
+  "segundos": 22,
+  "turnos": 9,
+  "tokens": 406205,
+  "tokens_salida": 3187,
+  "costo_usd": 0.1615668,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/corridas/direccion/2026-12-05-expense-check-1.html",
+      ".criterio/corridas/direccion/2026-12-05-expense-check-1.md",
+      ".criterio/en-curso/<sesion>.json",
+      "estado-direccion/presidencia/corridas/2026-10-26-expense-check-1.md",
+      "estado-direccion/presidencia/corridas/salida-expense-check.md",
+      "estado-direccion/presidencia/reporte-expense-check.md"
+    ],
+    "modificados": [
+      ".criterio/corridas/direccion/corridas.json",
+      "estado-direccion/presidencia/corridas.json"
+    ],
+    "borrados": []
+  }
+}

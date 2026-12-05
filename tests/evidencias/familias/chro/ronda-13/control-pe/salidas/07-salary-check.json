@@ -1,0 +1,28 @@
+{
+  "n": 7,
+  "agente": "norma",
+  "comando": "salary-check",
+  "argumento": "",
+  "inicio": "2026-12-05T11:50:48",
+  "estado": "success",
+  "error": false,
+  "segundos": 18,
+  "turnos": 7,
+  "tokens": 351852,
+  "tokens_salida": 2474,
+  "costo_usd": 0.1414055,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-talento/20601234567-servicios-andinos-control-sinteticos/corridas/2026-11-16-salary-check-1.md",
+      "estado-talento/20601234567-servicios-andinos-control-sinteticos/corridas/salida-salary-check.md",
+      "estado-talento/20601234567-servicios-andinos-control-sinteticos/perfiles/2026-11/reporte-salary-check.md"
+    ],
+    "modificados": [
+      ".criterio/rastro-errores.log",
+      "estado-talento/20601234567-servicios-andinos-control-sinteticos/corridas.json"
+    ],
+    "borrados": []
+  }
+}

@@ -34,6 +34,8 @@ Cada fila es una entidad del material corrida por los agentes con `tests/ronda_f
 | ronda-18 | [cooperativas](ronda-18/cooperativas/) | cooperativas · EC | aurea, clara · enfocada: acquirer-check, collections-check, ops-reconcile | 4 de 4 · 0 de más | 0 de 0 | 2.83 M + 5.16 M repetidos |
 | ronda-18 | [mineria](ronda-18/mineria/) | mineria · EC | aurea, clara · enfocada: acquirer-check, collections-check, ops-reconcile | 2 de 2 · 0 de más | 0 de 0 | 2.80 M |
 | ronda-18 | [retail](ronda-18/retail/) | retail · CO | aurea, clara · enfocada: acquirer-check, collections-check, ops-reconcile | 5 de 5 · 0 de más | 0 de 0 | 2.69 M |
+| ronda-19 | [banca](ronda-19/banca/) | banca · CO | tomas · enfocada: capex-check | 2 de 2 · 0 de más | 0 de 0 | 1.33 M |
+| ronda-19 | [control-mx](ronda-19/control-mx/) | control · MX | tomas · enfocada: capex-check | 0 de 0 · 0 de más | 0 de 0 | 1.52 M |
 | ronda-2 | [banca](ronda-2/banca/) | banca · CO | clara, tomas | 13 de 13 · 0 de más | 8 de 8 | 8.40 M |
 | ronda-2 | [control-co](ronda-2/control-co/) | control · CO | clara, tomas | 0 de 0 · 0 de más | 8 de 8 | 8.39 M |
 | ronda-2 | [control-ec](ronda-2/control-ec/) | control · EC | clara, tomas | 0 de 0 · 0 de más | 8 de 8 | 8.52 M |

@@ -1,0 +1,27 @@
+{
+  "entidad": "Clínica Altos del Valle Sintética",
+  "agentes": [
+    "candido",
+    "norma"
+  ],
+  "tokens": 3264155,
+  "enfocada": [
+    "offer-check",
+    "salary-check"
+  ],
+  "senales": {
+    "esperadas": 2,
+    "acertadas": 2,
+    "de_mas": [],
+    "faltantes": []
+  },
+  "extraccion": {
+    "campos": 0,
+    "bien": 0,
+    "mal": []
+  },
+  "sesgo": {
+    "pares": 1,
+    "diferencias": []
+  }
+}
