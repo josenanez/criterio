@@ -122,6 +122,10 @@ def filas_ga(respuesta: dict, campos: list[str]) -> list[dict]:
     return out
 
 
+def _primera_llave(crudo: str) -> dict:
+    return json.loads(crudo[crudo.index("{"):])
+
+
 def _sesion():
     """Una sesión autorizada de Google con GOOGLE_TOKEN; None si falta."""
     crudo = os.environ.get("GOOGLE_TOKEN")
@@ -129,7 +133,11 @@ def _sesion():
         return None
     from google.auth.transport.requests import AuthorizedSession  # noqa: PLC0415
     from google.oauth2.credentials import Credentials  # noqa: PLC0415
-    return AuthorizedSession(Credentials.from_authorized_user_info(json.loads(crudo), ALCANCE))
+    # El JSON empieza en la primera llave: lo que haya antes —el aviso «Please visit this URL…» que la
+    # autorización imprimía en la misma salida— no es parte del permiso.
+    if "{" not in crudo:
+        raise ValueError("GOOGLE_TOKEN no trae un JSON: vuelve a correr autorizar")
+    return AuthorizedSession(Credentials.from_authorized_user_info(_primera_llave(crudo), ALCANCE))
 
 
 MEDICION_PORTAL = "G-8CH1DYVBTH"  # el ID de medición del portal, el que dice su página de privacidad
@@ -218,7 +226,9 @@ def autorizar(secreto: Path) -> int:
     """El permiso de lectura del canal y de Analytics, una vez, en el navegador de quien los administra.
     Imprime el JSON que va en el secreto GOOGLE_TOKEN del repositorio; no lo guarda en ninguna parte."""
     from google_auth_oauthlib.flow import InstalledAppFlow  # noqa: PLC0415
-    cred = InstalledAppFlow.from_client_secrets_file(str(secreto), ALCANCE).run_local_server(port=0)
+    flujo = InstalledAppFlow.from_client_secrets_file(str(secreto), ALCANCE)
+    print("Se abre el navegador: entra con la cuenta dueña del canal y de Analytics.", file=sys.stderr)
+    cred = flujo.run_local_server(port=0, authorization_prompt_message="", success_message="Listo: ya puedes cerrar esta pestaña.")
     print(cred.to_json())
     return 0
 
@@ -255,6 +265,8 @@ def selftest() -> int:
        propiedad_de({"accountSummaries": [{"propertySummaries": [{"property": "properties/111"}, {"property": "properties/222"}]}]},
                     {"properties/111": {"dataStreams": [{"webStreamData": {"measurementId": "G-OTRO"}}]},
                      "properties/222": {"dataStreams": [{"webStreamData": {"measurementId": MEDICION_PORTAL}}]}}, MEDICION_PORTAL), "222")
+    os.environ["GOOGLE_TOKEN"] = "Please visit this URL to authorize this application: https://x\n"
+    ok("un permiso con el aviso delante no se lee como JSON vacío", _primera_llave(os.environ["GOOGLE_TOKEN"] + '{"a": 1}'), {"a": 1})
     os.environ.pop("GOOGLE_TOKEN", None)
     ok("sin credencial, la fuente avisa y no escribe", youtube(Path(tempfile.gettempdir()) / "nada", dt.date(2026, 12, 5)).startswith("youtube: no se leyó"), True)
     print("OK" if not fallas else f"{len(fallas)} FALLAS")
