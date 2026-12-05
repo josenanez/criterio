@@ -205,6 +205,10 @@
   },
   "esperado": [
     {
+      "signal": "ai_use_without_owner",
+      "key": "ia_dueno:resumen_de_actas_de_comite"
+    },
+    {
       "signal": "critical_data_without_rule",
       "key": "critico:contacto_telefono"
     },

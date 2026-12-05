@@ -256,6 +256,7 @@ SEVERIDAD = {
     "dataset_without_classification": 3, "policy_review_overdue": 3, "term_not_in_glossary": 3,
     "processing_without_legal_basis": 1, "processing_without_retention_term": 2, "catalog_review_overdue": 3, "processing_review_overdue": 3,
     "regulatory_report_late": 1, "regulatory_figure_differs": 1, "regulatory_report_due": 2,
+    "ai_use_personal_data_without_basis": 1, "ai_use_without_impact_assessment": 2, "ai_use_without_owner": 2,
 }
 N.SEVERIDAD.update(SEVERIDAD)
 
@@ -464,7 +465,11 @@ def custodia(cfg: dict, periodo: str, hoy: dt.date) -> dict:
                              dias=(hoy - rev).days, clave=f"revision_operacion:{oid}"))
     if personales and registro is None:
         no_proc.append({"archivo": "10-catalogo", "motivo": "no está el registro de bases de datos personales de la organización: sin él no se sabe qué base con datos personales falta"})
+    ia_ = usos_ia(cfg)
+    al += ia_["alertas"]
+    no_proc += ia_["no_procesado"]
     partes = {
+        "ai-use-check": {"usos": ia_["usos"]},
         "governance-scan": {"conjuntos": len(conjuntos), "politicas": len(politicas), "terminos": len(lista_terminos), "personales": len(personales),
                             "operaciones": len(operaciones), "fuentes": ["F-01"]},
         "catalog-check": {"conjuntos": conjuntos, "fuentes": ["F-01"]},
@@ -483,6 +488,39 @@ def custodia(cfg: dict, periodo: str, hoy: dt.date) -> dict:
 def _iguales(a: float, b: float, tol_pct: float) -> bool:
     base = max(abs(a), abs(b))
     return base == 0 or abs(a - b) <= base * tol_pct / 100
+
+
+SI = ("si", "sí", "yes", "x", "true", "verdadero", "sim")
+
+
+def usos_ia(cfg: dict) -> dict:
+    """El registro de usos de inteligencia artificial (ai-use-register), en `50-ia/registro.*`: uso,
+    sistema, datos, datos_personales, base_legal, evaluacion_impacto y dueno. Un uso sin dueño, uno que
+    procesa datos personales sin base legal o sin evaluación de impacto es una señal. Los datos que
+    procesa cada uso los dice el registro de la organización; el código no los deduce."""
+    docs = cfg["_docs"]
+    out = {"usos": [], "alertas": [], "no_procesado": []}
+    f = N.buscar(docs / "50-ia", "registro") or N.buscar(docs / "50-ia", "usos")
+    if not f:
+        return out
+    t = N.Tabla(f[0], ["uso", "datos_personales"], ["sistema", "datos", "base_legal", "evaluacion_impacto", "dueno"], (cfg.get("columns") or {}).get("ai_uses"))
+    if t.faltan:
+        out["no_procesado"].append({"archivo": rel(t.ruta, docs), "motivo": f"faltan las columnas {', '.join(t.faltan)}"})
+        return out
+    for x in t.filas:
+        pers = norm(x["datos_personales"]) in SI
+        k, cita = norm(x["uso"]), t.cita(x, docs)
+        out["usos"].append({"uso": x["uso"], "sistema": x.get("sistema") or None, "datos": x.get("datos") or None, "personales": pers,
+                            "base_legal": x.get("base_legal") or None, "evaluacion_impacto": x.get("evaluacion_impacto") or None, "dueno": x.get("dueno") or None})
+        if not (x.get("dueno") or "").strip():
+            out["alertas"].append(alerta("ai_use_without_owner", f"{x['uso']}: el uso de IA no tiene dueño", cita, clave=f"ia_dueno:{k}"))
+        if pers and not (x.get("base_legal") or "").strip():
+            out["alertas"].append(alerta("ai_use_personal_data_without_basis", f"{x['uso']}: procesa datos personales y el registro no le asigna una base legal",
+                                         cita, responsable=x.get("dueno") or None, clave=f"ia_base:{k}"))
+        if pers and not (x.get("evaluacion_impacto") or "").strip():
+            out["alertas"].append(alerta("ai_use_without_impact_assessment", f"{x['uso']}: procesa datos personales y no tiene evaluación de impacto",
+                                         cita, responsable=x.get("dueno") or None, clave=f"ia_impacto:{k}"))
+    return out
 
 
 def reportes_regulatorios(cfg: dict, hoy: dt.date, tol: float) -> dict:
@@ -657,6 +695,7 @@ SENALES_DE = {
     "lineage-check": {"lineage_broken"},
     "rule-check": {"quality_rule_below_threshold", "quality_rule_not_run", "critical_data_without_rule"},
     "regulatory-reports": {"regulatory_report_late", "regulatory_report_due", "regulatory_figure_differs"},
+    "ai-use-check": {"ai_use_without_owner", "ai_use_personal_data_without_basis", "ai_use_without_impact_assessment"},
 }
 
 
@@ -678,6 +717,15 @@ def _n(v) -> str:
 
 def _cuerpo(r: dict, comando: str, p: dict | None) -> list[str]:
     l: list[str] = []
+    if comando == "ai-use-check" and p:
+        if p["usos"]:
+            l += ["| Uso | Sistema | Datos | Datos personales | Base legal | Evaluación de impacto | Dueño |", "|---|---|---|---|---|---|---|"]
+            l += [f"| {x['uso']} | {x['sistema'] or '—'} | {x['datos'] or '—'} | {'sí' if x['personales'] else 'no'} | {x['base_legal'] or '—'} | "
+                  f"{x['evaluacion_impacto'] or '—'} | {x['dueno'] or '—'} |" for x in p["usos"]]
+            l.append("")
+        else:
+            l += ["No hay registro de usos de inteligencia artificial en `50-ia/`.", ""]
+        return l
     if comando == "regulatory-reports" and p:
         if p["reportes"]:
             l += ["| Reporte | Supervisor | Vence | Transmitido | Responsable |", "|---|---|---|---|---|"]
@@ -978,6 +1026,18 @@ def selftest() -> int:
            sorted((a["signal"], a["key"]) for a in rg["alertas"]),
            [("regulatory_figure_differs", "cifra:formato_351:depositos"), ("regulatory_report_due", "reporte:formato_220:2026-12-05"),
             ("regulatory_report_late", "reporte:formato_110:2026-11-20"), ("regulatory_report_late", "reporte:formato_351:2026-11-15")])
+        ri = dr / "50-ia"
+        ri.mkdir()
+        (ri / "registro.csv").write_text("uso;sistema;datos;datos_personales;base_legal;evaluacion_impacto;dueno\n"
+                                         "Asistente de servicio;Modelo de lenguaje (LLM) de un proveedor;consultas de clientes;sí;Autorización del titular;2026-05-10;Canales\n"
+                                         "Resumen de actas;LLM interno;actas de comité;no;;;Secretaría general\n"
+                                         "Scoring de cobranza;Modelo propio;historial de pagos;sí;;;Cobranza\n"
+                                         "Clasificación de correos;LLM de un proveedor;correos;sí;Interés legítimo;2026-03-01;\n", encoding="utf-8")
+        ru = usos_ia({"_docs": dr})
+        ok("usos de IA: sin dueño, con datos personales sin base legal y sin evaluación de impacto; sin datos personales no pide nada",
+           sorted((a["signal"], a["key"]) for a in ru["alertas"]),
+           [("ai_use_personal_data_without_basis", "ia_base:scoring_de_cobranza"), ("ai_use_without_impact_assessment", "ia_impacto:scoring_de_cobranza"),
+            ("ai_use_without_owner", "ia_dueno:clasificacion_de_correos")])
     print(f"\n{'Todo bien' if not fallas else str(len(fallas)) + ' fallas'}.")
     return 1 if fallas else 0
 

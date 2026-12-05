@@ -420,6 +420,29 @@
   },
   {
    "incremento": 12,
+   "version": "1.9.0",
+   "estado": "en curso",
+   "industrias": [],
+   "paises": [],
+   "es": {
+    "titulo": "El registro de usos de IA",
+    "entra": [
+     "Custodia revisa el registro de usos de inteligencia artificial: un uso sin dueño, y uno que procesa datos personales sin base legal o sin evaluación de impacto",
+     "El comando ai-use-check, con su skill ai-use-register, y la carpeta 50-ia"
+    ],
+    "prueba": "El motor contra la clave de las entidades del material, con el registro sembrado; ronda enfocada con los agentes"
+   },
+   "en": {
+    "titulo": "The AI use register",
+    "entra": [
+     "Custodia reviews the AI use register: a use with no owner, and one processing personal data with no legal basis or no impact assessment",
+     "The ai-use-check command, with its ai-use-register skill, and the 50-ia folder"
+    ],
+    "prueba": "The engine against the key of the material's entities, with the seeded register; focused round with the agents"
+   }
+  },
+  {
+   "incremento": 13,
    "version": null,
    "estado": "siguiente",
    "industrias": [],

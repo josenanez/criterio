@@ -205,6 +205,14 @@
   },
   "esperado": [
     {
+      "signal": "ai_use_without_impact_assessment",
+      "key": "ia_impacto:asistente_de_servicio_al_cliente"
+    },
+    {
+      "signal": "ai_use_without_owner",
+      "key": "ia_dueno:resumen_de_actas_de_comite"
+    },
+    {
       "signal": "critical_data_without_rule",
       "key": "critico:paciente_diagnostico"
     },

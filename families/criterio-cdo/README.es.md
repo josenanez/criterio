@@ -58,7 +58,8 @@ datos/
     ├── 10-catalogo/
     ├── 20-informes/
     ├── 30-calidad/
-    └── 40-reportes/
+    ├── 40-reportes/
+    └── 50-ia/
 estado-datos/
 ```
 
@@ -71,6 +72,7 @@ estado-datos/
 | `20-informes/` | Los informes de dirección, de junta y al supervisor, con sus cifras y su fecha de corte | Custodia, Ariadna |
 | `30-calidad/` | La exportación del linaje de cada cifra, las cifras de la fuente por corte, las reglas de calidad con su umbral, sus resultados por periodo y la lista de datos críticos | Ariadna |
 | `40-reportes/` | Los reportes a los supervisores: el calendario con su fecha límite y su transmisión, y las cifras reportadas con su valor contable | Ariadna |
+| `50-ia/` | El registro de usos de inteligencia artificial: cada uso con su sistema, sus datos, su base legal, su evaluación de impacto y su dueño | Custodia |
 
 **`estado-datos/`** · Lo que escriben Custodia y Ariadna: la configuración, la ficha de cada periodo, los informes y los índices. Ninguna persona lo edita, y ningún agente escribe fuera de aquí.
 <!-- /cdo:carpetas -->
@@ -100,7 +102,7 @@ Después, a cada agente se le pide en tus palabras, sin saber cómo se llama cad
 <!-- cdo:familia-agentes · generado por scripts/familias.py; no se edita a mano -->
 | | De qué responde | Lo que nunca hace | Su página | Sus pruebas |
 |---|---|---|---|---|
-| **Custodia** · el gobierno de los datos | El catálogo de datos contra sus dueños, su clasificación, su conservación y sus políticas: el conjunto sin dueño o sin clasificar, la política con la revisión vencida, lo que se conserva más de lo que dice la política, el término del informe que no está en el glosario y la base con datos personales que no está en el registro de la organización | No se conecta a una base ni a un sistema, no procesa un dato personal —solo sus metadatos—, no asigna un dueño, no decide una clasificación y no borra nada | [criterio-data-governance](../../plugins/criterio-data-governance/README.es.md) · 8 comandos, 3 skills | [resultados](../../tests/criterio-data-governance/RESULTADOS.md) |
+| **Custodia** · el gobierno de los datos | El catálogo de datos contra sus dueños, su clasificación, su conservación y sus políticas: el conjunto sin dueño o sin clasificar, la política con la revisión vencida, lo que se conserva más de lo que dice la política, el término del informe que no está en el glosario y la base con datos personales que no está en el registro de la organización | No se conecta a una base ni a un sistema, no procesa un dato personal —solo sus metadatos—, no asigna un dueño, no decide una clasificación y no borra nada | [criterio-data-governance](../../plugins/criterio-data-governance/README.es.md) · 9 comandos, 4 skills | [resultados](../../tests/criterio-data-governance/RESULTADOS.md) |
 | **Ariadna** · la calidad y el linaje | Cada cifra de un informe de dirección contra su fuente, su corte y su linaje, y cada regla de calidad contra su umbral: la cifra sin fuente, la que no coincide con su fuente en el mismo corte, la que sale de otro corte, el linaje que se corta, la regla bajo su umbral, la que no corrió y el dato crítico sin regla | No se conecta a una base ni a un sistema, no procesa un dato personal, no corrige una cifra y no decide cuál de dos cifras es la correcta | [criterio-data-quality](../../plugins/criterio-data-quality/README.es.md) · 9 comandos, 4 skills | [resultados](../../tests/criterio-data-quality/RESULTADOS.md) |
 | **Rostrum** · el portal | Publicar lo que escriben los agentes donde el equipo lo vea, y recibir la pregunta de quien no abre una carpeta | **No escribe en el estado ni recalcula nada**, y no decide nada | [criterio-server](../../plugins/criterio-server/README.es.md) · 3 comandos, uno para todas las familias | [resultados](../../tests/criterio-server/RESULTADOS.md) |
 <!-- /cdo:familia-agentes -->
@@ -145,10 +147,11 @@ de más cuenta igual que una de menos.** Qué se siembra y qué no prueba el mat
 ## Los skills de la familia
 
 <!-- cdo:skills-familia · generado por scripts/familias.py; no se edita a mano -->
-Cinco skills distintos entre los dos agentes. **Los que comparten son copias literales, no un módulo importado**: un plugin instalado tiene que correr solo. `scripts/sincronizar.py` las copia y `scripts/sincronizar.py --check` falla si se separan.
+Seis skills distintos entre los dos agentes. **Los que comparten son copias literales, no un módulo importado**: un plugin instalado tiene que correr solo. `scripts/sincronizar.py` las copia y `scripts/sincronizar.py --check` falla si se separan.
 
 | Skill | Custodia | Ariadna |
 |---|:--:|:--:|
+| `ai-use-register` | ● | · |
 | `data-intake` | ● | ● |
 | `data-policy` | ● | ● |
 | `figure-record` | · | ● |
@@ -161,7 +164,7 @@ Cinco skills distintos entre los dos agentes. **Los que comparten son copias lit
 <!-- cdo:estado · generado por scripts/familias.py; no se edita a mano -->
 | Agente | Se instala | Su prueba |
 |---|---|---|
-| **Custodia** · El gobierno de los datos | `criterio-data-governance` · 8 comandos, 3 skills | El motor, probado; con el agente, todas las entidades del material, hasta la ronda 10 · [resultados](../../tests/criterio-data-governance/RESULTADOS.md) |
+| **Custodia** · El gobierno de los datos | `criterio-data-governance` · 9 comandos, 4 skills | El motor, probado; con el agente, todas las entidades del material, hasta la ronda 10 · [resultados](../../tests/criterio-data-governance/RESULTADOS.md) |
 | **Ariadna** · La calidad y el linaje | `criterio-data-quality` · 9 comandos, 4 skills | El motor, probado; con el agente, todas las entidades del material, hasta la ronda 10 · [resultados](../../tests/criterio-data-quality/RESULTADOS.md) |
 | **Rostrum** · el portal | `criterio-server` · 3 comandos, para todas las familias | — |
 

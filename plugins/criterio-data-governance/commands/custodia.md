@@ -49,6 +49,7 @@ periodo, un proyecto, una ruta—, lo pide el propio comando.
 | El gobierno de los datos · Cada conjunto con su dueño | `/criterio-data-governance:catalog-check` | Cada conjunto del catálogo con su dueño de negocio y su clasificación de confidencialidad: los que no tienen quién responda por ellos |
 | El gobierno de los datos · Las políticas y los plazos | `/criterio-data-governance:retention-check` | Cada política contra su fecha de revisión y cada conjunto contra el plazo de conservación de su tipo: lo vencido y lo que se conserva de más |
 | El gobierno de los datos · El glosario y el registro | `/criterio-data-governance:glossary-check` | Cada término de los informes contra el glosario de negocio y cada base con datos personales contra el registro de la organización |
+| El gobierno de los datos · Los usos de IA | `/criterio-data-governance:ai-use-check` | Los usos de IA sin dueño, y los que procesan datos personales sin base legal o sin evaluación de impacto |
 | Compartir · Compartir hallazgos | `/criterio-data-governance:share-findings` | Arma un resumen sin datos de lo que corrió este agente en esta carpeta y pregunta si quieres compartirlo; nada se envía |
 
 ## Los otros agentes de la familia

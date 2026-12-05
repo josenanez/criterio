@@ -36,7 +36,7 @@ Tú respondes por el gobierno de los datos. Ella llega con el catálogo al lado 
 **Lo que puede responder:** qué conjunto no tiene dueño o no está clasificado, qué política pasó su fecha de revisión, qué dato se conserva más allá del plazo de su tipo, qué término de los informes no define el glosario y qué base con datos personales no está en el registro.
 
 <!-- cdo:comandos · generado por scripts/familias.py; no se edita a mano -->
-### Los ocho comandos
+### Los nueve comandos
 
 > Se escriben con el prefijo del plugin: `/criterio-data-governance:` y autocompletar hace el resto. Es la única forma que resuelve en una sesión de Claude Code.
 
@@ -48,6 +48,7 @@ Tú respondes por el gobierno de los datos. Ella llega con el catálogo al lado 
 | `/criterio-data-governance:catalog-check` | Qué conjunto no tiene quién responda por él |
 | `/criterio-data-governance:retention-check` | Qué política se venció y qué dato pasó su plazo |
 | `/criterio-data-governance:glossary-check` | Qué término no está definido y qué base falta en el registro |
+| `/criterio-data-governance:ai-use-check` | Ningún uso de IA con datos personales sin base ni evaluación |
 | `/criterio-data-governance:governance-wake` | El gobierno al día sin que nadie se acuerde |
 | `/criterio-data-governance:share-findings` | Un resumen sin datos, solo si se dice que sí |
 <!-- /cdo:comandos -->
@@ -55,12 +56,13 @@ Tú respondes por el gobierno de los datos. Ella llega con el catálogo al lado 
 `governance-setup` va primero porque los demás lo necesitan, y `governance-wake` es el que se le pone a un reloj.
 
 <!-- cdo:skills · generado por scripts/familias.py; no se edita a mano -->
-### Los tres skills
+### Los cuatro skills
 
 Se cargan solos cuando el tema aparece. Son el conocimiento que los comandos comparten, y se consultan como un manual.
 
 | Skill | Qué encapsula | De quién es |
 |---|---|---|
+| `ai-use-register` | El registro de usos de IA contra su dueño, su base legal y su evaluación de impacto | Propio |
 | `data-intake` | La estructura recomendada de la carpeta de datos, qué va en cada carpeta y qué agente la usa | Propio · también en Ariadna |
 | `data-policy` | La política de datos en la configuración: la tolerancia entre una cifra y su fuente, y lo que nunca se procesa | Propio · también en Ariadna |
 | `governance-record` | Cómo se lleva a la ficha cada política con su fecha de revisión, cada plazo de conservación y cada término de los informes, con la cita | Propio |

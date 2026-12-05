@@ -797,6 +797,11 @@
    [
     "cdo",
     "custodia",
+    "ai-use-register"
+   ],
+   [
+    "cdo",
+    "custodia",
     "data-intake"
    ],
    [
@@ -946,7 +951,7 @@
    ]
   ],
   "agentes": 27,
-  "skills": 119,
+  "skills": 120,
   "compartidas": 24,
   "roles": 12
  },

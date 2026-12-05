@@ -300,6 +300,32 @@ REPORTES = {"banca-co": ["reporte_tarde", "cifra_distinta"], "seguros-pe": ["rep
             "oil-gas-co": ["cifra_distinta"], "telecomunicaciones-cl": ["reporte_tarde"]}
 
 
+# El registro de usos de IA (ai-use-register).
+USOS_IA = {"banca-co": ["sin_base", "sin_dueno"], "retail-mx": ["sin_impacto"], "seguros-pe": ["sin_base"], "salud-pa": ["sin_impacto", "sin_dueno"],
+           "servicios-co": ["sin_dueno"], "banca-cl": ["sin_base", "sin_impacto"]}
+
+
+def usos_ia_material(e: dict, docs: Path, esp) -> None:
+    if e["pais"] == "BR":
+        return
+    s = USOS_IA.get(e["carpeta"], [])
+    filas = [["uso", "sistema", "datos", "datos_personales", "base_legal", "evaluacion_impacto", "dueno"],
+             ["Asistente de servicio al cliente", "Modelo de lenguaje (LLM) de un proveedor", "consultas y datos de contacto", "sí",
+              "Autorización del titular", "2026-05-10", "Canales digitales"],
+             ["Resumen de actas de comité", "Modelo de lenguaje (LLM) interno", "actas", "no", "", "", "Secretaría general"],
+             ["Clasificación de solicitudes", "Modelo propio", "solicitudes de clientes", "sí", "Ejecución del contrato", "2026-04-02", "Operaciones"]]
+    if "sin_base" in s:
+        filas[3][4] = ""
+        esp("ai_use_personal_data_without_basis", "ia_base:clasificacion_de_solicitudes")
+    if "sin_impacto" in s:
+        filas[1][5] = ""
+        esp("ai_use_without_impact_assessment", "ia_impacto:asistente_de_servicio_al_cliente")
+    if "sin_dueno" in s:
+        filas[2][6] = ""
+        esp("ai_use_without_owner", "ia_dueno:resumen_de_actas_de_comite")
+    _xlsx(filas, docs / "50-ia" / "registro_usos_ia.xlsx")
+
+
 def reportes_material(e: dict, docs: Path, esp) -> None:
     if e["pais"] == "BR":
         return
@@ -569,6 +595,7 @@ def construir(e: dict) -> dict:
     _xlsx(criticos, docs / "30-calidad" / ("dados-criticos.xlsx" if br else "datos_criticos.xlsx"))
 
     reportes_material(e, docs, esp)
+    usos_ia_material(e, docs, esp)
 
     def cfg(rol: str) -> dict:
         return {"version": "0.1", "role": rol, "entity": {"id": e["id"], "name": e["nombre"], "country": e["pais"], "currency": e["moneda"]},

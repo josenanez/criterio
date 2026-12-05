@@ -196,6 +196,21 @@
           "regulatory_report_due",
           "regulatory_figure_differs"
         ]
+      },
+      {
+        "es": [
+          "Usos de inteligencia artificial",
+          "Usos de IA sin dueño, sin base legal o sin evaluación de impacto"
+        ],
+        "en": [
+          "AI uses",
+          "AI uses with no owner, no legal basis or no impact assessment"
+        ],
+        "senales": [
+          "ai_use_personal_data_without_basis",
+          "ai_use_without_impact_assessment",
+          "ai_use_without_owner"
+        ]
       }
     ]
   },
@@ -336,8 +351,26 @@
           }
         },
         {
-          "id": "governance-wake",
+          "id": "ai-use-check",
           "n": 5,
+          "es": {
+            "etiqueta": "Los usos de IA",
+            "entrada": "`50-ia/registro`: cada uso con su sistema, sus datos, su base legal, su evaluación de impacto y su dueño",
+            "proceso": "Revisa que cada uso tenga dueño y que el que procesa datos personales tenga base legal y evaluación de impacto",
+            "reporte": "Cada uso de IA con lo que tiene y lo que le falta",
+            "entrega": "Ningún uso de IA con datos personales sin base ni evaluación"
+          },
+          "en": {
+            "etiqueta": "AI uses",
+            "entrada": "`50-ia/registro`: each use with its system, data, legal basis, impact assessment and owner",
+            "proceso": "Checks every use has an owner and that one processing personal data has a legal basis and an impact assessment",
+            "reporte": "Each AI use with what it has and what it lacks",
+            "entrega": "No AI use with personal data and no basis or assessment"
+          }
+        },
+        {
+          "id": "governance-wake",
+          "n": 6,
           "es": {
             "etiqueta": "Qué toca hoy",
             "entrada": "La configuración y el registro de corridas",
@@ -355,7 +388,7 @@
         },
         {
           "id": "share-findings",
-          "n": 6,
+          "n": 7,
           "es": {
             "etiqueta": "Compartir hallazgos",
             "entrada": "El rastro de las corridas de este agente en esta carpeta",
@@ -422,6 +455,21 @@
           "id": "processing_review_overdue",
           "es": "Una operación del registro de operaciones de tratamiento pasó la periodicidad de revisión que fija la política",
           "en": "A processing operation in the record of processing activities is past the review period the policy sets"
+        },
+        {
+          "id": "ai_use_personal_data_without_basis",
+          "es": "Un uso de IA procesa datos personales sin base legal",
+          "en": "An AI use processes personal data with no legal basis"
+        },
+        {
+          "id": "ai_use_without_impact_assessment",
+          "es": "Un uso de IA procesa datos personales sin evaluación de impacto",
+          "en": "An AI use processes personal data with no impact assessment"
+        },
+        {
+          "id": "ai_use_without_owner",
+          "es": "Un uso de IA no tiene dueño",
+          "en": "An AI use has no owner"
         }
       ]
     },
@@ -656,6 +704,10 @@
     }
   ],
   "skills": {
+    "ai-use-register": {
+      "es": "El registro de usos de IA contra su dueño, su base legal y su evaluación de impacto",
+      "en": "The AI use register against owner, legal basis and impact assessment"
+    },
     "data-intake": {
       "es": "La estructura recomendada de la carpeta de datos, qué va en cada carpeta y qué agente la usa",
       "en": "The recommended structure of the data folder, what goes in each folder and which agent uses it"

@@ -50,7 +50,8 @@ datos/
     ├── 10-catalogo/
     ├── 20-informes/
     ├── 30-calidad/
-    └── 40-reportes/
+    ├── 40-reportes/
+    └── 50-ia/
 estado-datos/
 ```
 
@@ -63,6 +64,7 @@ estado-datos/
 | `20-informes/` | Los informes de dirección, de junta y al supervisor, con sus cifras y su fecha de corte | Custodia, Ariadna |
 | `30-calidad/` | La exportación del linaje de cada cifra, las cifras de la fuente por corte, las reglas de calidad con su umbral, sus resultados por periodo y la lista de datos críticos | Ariadna |
 | `40-reportes/` | Los reportes a los supervisores: el calendario con su fecha límite y su transmisión, y las cifras reportadas con su valor contable | Ariadna |
+| `50-ia/` | El registro de usos de inteligencia artificial: cada uso con su sistema, sus datos, su base legal, su evaluación de impacto y su dueño | Custodia |
 
 **`estado-datos/`** · Lo que escriben Custodia y Ariadna: la configuración, la ficha de cada periodo, los informes y los índices. Ninguna persona lo edita, y ningún agente escribe fuera de aquí.
 <!-- /cdo:intake -->

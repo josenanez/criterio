@@ -54,6 +54,13 @@
             "^calendario",
             "^cifras"
           ]
+        },
+        {
+          "carpeta": "50-ia",
+          "patrones": [
+            "^registro",
+            "^usos"
+          ]
         }
       ]
     }

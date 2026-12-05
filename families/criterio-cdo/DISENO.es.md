@@ -43,6 +43,9 @@ salen de [`familia.json`](familia.json), [`carpetas.json`](carpetas.json) y [`fu
 | `processing_without_retention_term` | Una operación del registro de operaciones de tratamiento no fija cuánto se conservan sus datos |
 | `catalog_review_overdue` | El registro de un conjunto en el catálogo pasó la periodicidad de revisión que fija la política |
 | `processing_review_overdue` | Una operación del registro de operaciones de tratamiento pasó la periodicidad de revisión que fija la política |
+| `ai_use_personal_data_without_basis` | Un uso de IA procesa datos personales sin base legal |
+| `ai_use_without_impact_assessment` | Un uso de IA procesa datos personales sin evaluación de impacto |
+| `ai_use_without_owner` | Un uso de IA no tiene dueño |
 
 **Ariadna · La calidad y el linaje**
 
@@ -70,8 +73,9 @@ salen de [`familia.json`](familia.json), [`carpetas.json`](carpetas.json) y [`fu
 | 2 | `catalog-check` | La exportación del catálogo de `10-catalogo/` | Cada conjunto del catálogo contra su dueño de negocio y su clasificación de confidencialidad | Los conjuntos sin dueño o sin clasificación, con su fila |
 | 3 | `retention-check` | La ficha —las políticas y los plazos de conservación— y el catálogo | Cada política contra su fecha de revisión y cada conjunto contra el plazo de conservación de su tipo | Las políticas con la revisión vencida y los conjuntos que conservan registros más allá de su plazo, con los días |
 | 4 | `glossary-check` | La ficha —los términos de los informes—, el glosario de `00-referencia/` y el registro de bases de datos personales | Cada término de los informes de dirección contra el glosario de negocio, y cada conjunto con datos personales contra el registro de bases de la organización | Los términos sin definición y las bases con datos personales fuera del registro, con su cita |
-| 5 | `governance-wake` | La configuración y el registro de corridas | Decide si toca procesar el gobierno —documentos nuevos o la revisión semanal— o un reporte con señales abiertas, y lo corre; si no toca nada, se calla | Lo que corrió y por qué, o nada |
-| 6 | `share-findings` | El rastro de las corridas de este agente en esta carpeta | Arma un resumen sin datos —qué comandos corrieron, cuántas señales, qué no se pudo procesar— y pregunta si se comparte; nada se envía solo | El resumen y la pregunta |
+| 5 | `ai-use-check` | `50-ia/registro`: cada uso con su sistema, sus datos, su base legal, su evaluación de impacto y su dueño | Revisa que cada uso tenga dueño y que el que procesa datos personales tenga base legal y evaluación de impacto | Cada uso de IA con lo que tiene y lo que le falta |
+| 6 | `governance-wake` | La configuración y el registro de corridas | Decide si toca procesar el gobierno —documentos nuevos o la revisión semanal— o un reporte con señales abiertas, y lo corre; si no toca nada, se calla | Lo que corrió y por qué, o nada |
+| 7 | `share-findings` | El rastro de las corridas de este agente en esta carpeta | Arma un resumen sin datos —qué comandos corrieron, cuántas señales, qué no se pudo procesar— y pregunta si se comparte; nada se envía solo | El resumen y la pregunta |
 <!-- /cdo:comandos-custodia -->
 
 ## Los comandos de Ariadna, en orden de importancia

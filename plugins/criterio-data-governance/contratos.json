@@ -284,6 +284,43 @@
         "sembrado": "un rastro con el nombre, la identificación y una cifra de una entidad en el argumento, la nota y una llave de señal",
         "esperado": "compartir.py --selftest: el resumen cuenta comandos y señales y no lleva ninguno de esos valores"
       }
+    },
+    "ai-use-check": {
+      "funcion": "Cada uso de IA contra su dueño, su base legal y su evaluación de impacto.",
+      "entrada": {
+        "argumento": "[AAAA-MM] o vacío",
+        "lee": [
+          "config",
+          "50-ia/registro"
+        ]
+      },
+      "salida": {
+        "muestra": "Cada uso de IA con su sistema, sus datos, su base legal, su evaluación de impacto y su dueño",
+        "escribe": [
+          "<estado>/gobierno/<AAAA-MM>/resultados.json",
+          "<estado>/gobierno/<AAAA-MM>/reporte-ai-use-check.md",
+          "<estado>/corridas/salida-ai-use-check.md"
+        ]
+      },
+      "reglas": {
+        "skills": [
+          "ai-use-register"
+        ],
+        "script": [
+          "corrida",
+          "reporte",
+          "terminos"
+        ],
+        "calcula": true
+      },
+      "corrida": {
+        "caso": true,
+        "tambien": []
+      },
+      "prueba": {
+        "sembrado": "tests/criterio-cdo: el registro de usos de IA de cada entidad con su clave",
+        "esperado": "las señales de la clave del comando, ninguna de más; en los controles, ninguna"
+      }
     }
   },
   "skills": {
@@ -325,6 +362,15 @@
         "term_not_in_glossary",
         "catalog_review_overdue",
         "processing_review_overdue"
+      ]
+    },
+    "ai-use-register": {
+      "decide": "Qué uso de IA no tiene dueño y cuál procesa datos personales sin base legal o sin evaluación de impacto.",
+      "escribe": [],
+      "alimenta": [
+        "ai_use_personal_data_without_basis",
+        "ai_use_without_impact_assessment",
+        "ai_use_without_owner"
       ]
     }
   }

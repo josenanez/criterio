@@ -43,6 +43,9 @@ here: they come from [`familia.json`](familia.json), [`carpetas.json`](carpetas.
 | `processing_without_retention_term` | A processing operation in the record of processing activities sets no retention term for its data |
 | `catalog_review_overdue` | A dataset's catalog entry is past the review period the policy sets |
 | `processing_review_overdue` | A processing operation in the record of processing activities is past the review period the policy sets |
+| `ai_use_personal_data_without_basis` | An AI use processes personal data with no legal basis |
+| `ai_use_without_impact_assessment` | An AI use processes personal data with no impact assessment |
+| `ai_use_without_owner` | An AI use has no owner |
 
 **Ariadna · Quality and lineage**
 
@@ -70,8 +73,9 @@ here: they come from [`familia.json`](familia.json), [`carpetas.json`](carpetas.
 | 2 | `catalog-check` | The catalog export in `10-catalogo/` | Each dataset in the catalog against its business owner and its confidentiality classification | The datasets with no owner or no classification, with their row |
 | 3 | `retention-check` | The record —the policies and the retention periods— and the catalog | Each policy against its review date and each dataset against its type's retention period | The policies past their review and the datasets keeping records beyond their period, with the days |
 | 4 | `glossary-check` | The record —the terms in the reports—, the glossary in `00-referencia/` and the register of personal databases | Each term in the management reports against the business glossary, and each dataset with personal data against the organisation's database register | The undefined terms and the databases with personal data missing from the register, with their citation |
-| 5 | `governance-wake` | The configuration and the run log | Decides whether governance needs processing —new documents or the weekly review— or a report with open signals, and runs it; if nothing is due, it stays quiet | What ran and why, or nothing |
-| 6 | `share-findings` | The trail of this agent's runs in this folder | Builds a summary with no data —which commands ran, how many signals, what could not be processed— and asks whether to share it; nothing is sent on its own | The summary and the question |
+| 5 | `ai-use-check` | `50-ia/registro`: each use with its system, data, legal basis, impact assessment and owner | Checks every use has an owner and that one processing personal data has a legal basis and an impact assessment | Each AI use with what it has and what it lacks |
+| 6 | `governance-wake` | The configuration and the run log | Decides whether governance needs processing —new documents or the weekly review— or a report with open signals, and runs it; if nothing is due, it stays quiet | What ran and why, or nothing |
+| 7 | `share-findings` | The trail of this agent's runs in this folder | Builds a summary with no data —which commands ran, how many signals, what could not be processed— and asks whether to share it; nothing is sent on its own | The summary and the question |
 <!-- /cdo:comandos-custodia -->
 
 ## Ariadna's commands, in order of importance

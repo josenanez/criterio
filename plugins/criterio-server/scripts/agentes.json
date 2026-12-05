@@ -1966,6 +1966,10 @@
             {
               "id": "glossary-check",
               "etiqueta": "El glosario y el registro"
+            },
+            {
+              "id": "ai-use-check",
+              "etiqueta": "Los usos de IA"
             }
           ]
         },
@@ -2571,6 +2575,9 @@
     "action_plan_overdue": "Un plan de acción pasó su fecha sin la evidencia de su implementación ni la explicación documentada del atraso (norma 15.2)",
     "agreement_without_date": "Un acuerdo del acta no tiene fecha",
     "agreement_without_owner": "Un acuerdo del acta no tiene responsable",
+    "ai_use_personal_data_without_basis": "Un uso de IA procesa datos personales sin base legal",
+    "ai_use_without_impact_assessment": "Un uso de IA procesa datos personales sin evaluación de impacto",
+    "ai_use_without_owner": "Un uso de IA no tiene dueño",
     "aml_alert_unattended": "Una alerta de operación inusual lleva más días abierta que el plazo, sin gestión",
     "appetite_statement_outdated": "La declaración de apetito no tiene la revisión de la junta en el plazo que fija el marco",
     "applicable_norm_not_in_matrix": "Una norma que aplica no tiene ninguna obligación en la matriz",

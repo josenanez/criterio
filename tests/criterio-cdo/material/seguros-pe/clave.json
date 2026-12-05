@@ -205,6 +205,10 @@
   },
   "esperado": [
     {
+      "signal": "ai_use_personal_data_without_basis",
+      "key": "ia_base:clasificacion_de_solicitudes"
+    },
+    {
       "signal": "critical_data_without_rule",
       "key": "critico:cliente_ingresos"
     },

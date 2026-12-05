@@ -36,7 +36,7 @@ You are responsible for data governance. She comes with the catalog next to its 
 **What it can answer:** which dataset has no owner or is unclassified, which policy is past its review date, which data is kept beyond its type's period, which report term the glossary does not define and which database with personal data is missing from the register.
 
 <!-- cdo:comandos · generado por scripts/familias.py; no se edita a mano -->
-### The eight commands
+### The nine commands
 
 > They are typed with the plugin prefix: `/criterio-data-governance:` and autocomplete does the rest. It is the only form that resolves in a Claude Code session.
 
@@ -48,6 +48,7 @@ You are responsible for data governance. She comes with the catalog next to its 
 | `/criterio-data-governance:catalog-check` | Which dataset has nobody answering for it |
 | `/criterio-data-governance:retention-check` | Which policy is overdue and which data is past its period |
 | `/criterio-data-governance:glossary-check` | Which term is undefined and which database is missing from the register |
+| `/criterio-data-governance:ai-use-check` | No AI use with personal data and no basis or assessment |
 | `/criterio-data-governance:governance-wake` | Governance up to date without anyone having to remember |
 | `/criterio-data-governance:share-findings` | A summary with no data, only if the answer is yes |
 <!-- /cdo:comandos -->
@@ -55,12 +56,13 @@ You are responsible for data governance. She comes with the catalog next to its 
 `governance-setup` goes first because the others need it, and `governance-wake` is the one you put on a clock.
 
 <!-- cdo:skills · generado por scripts/familias.py; no se edita a mano -->
-### The three skills
+### The four skills
 
 They load on their own when the subject comes up. They are the knowledge the commands share, and they are consulted like a manual.
 
 | Skill | What it encapsulates | Whose it is |
 |---|---|---|
+| `ai-use-register` | The AI use register against owner, legal basis and impact assessment | Own |
 | `data-intake` | The recommended structure of the data folder, what goes in each folder and which agent uses it | Own · also in Ariadna |
 | `data-policy` | The data policy in the configuration: the tolerance between a figure and its source, and what is never processed | Own · also in Ariadna |
 | `governance-record` | How each policy with its review date, each retention period and each term in the reports goes into the record, with its citation | Own |
