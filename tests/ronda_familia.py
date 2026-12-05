@@ -9,9 +9,15 @@ no vieron.
     python3 tests/ronda_familia.py calificar <carpeta>
     python3 tests/ronda_familia.py publicar <carpeta> --ronda 1 --nombre banca
     python3 tests/ronda_familia.py resumen
+    python3 tests/ronda_familia.py armar <carpeta> --familia cfo --entidad banca --comandos ops-reconcile --senales interface_unposted …
 
 La familia queda escrita en `<carpeta>/familia.txt` al armar, y las otras dos acciones la toman
-de ahí. Las rondas de la PMO tienen su propio arnés, `tests/ronda.py`.
+de ahí.
+
+**La ronda enfocada** prueba una capacidad nueva sin repetir todo lo demás: con `--comandos`, corren
+solo la instalación de cada agente que los tiene y esos comandos; con `--senales`, se califican solo
+esas señales —las de la capacidad— y, con `--campos`, solo esos campos de la ficha (sin `--campos`, la
+extracción no se califica). Quedan escritos en la carpeta y la calificación los repite. Las rondas de la PMO tienen su propio arnés, `tests/ronda.py`.
 
 **El tope es obligatorio.** Antes de cada comando se suma lo que gastaron los anteriores; si
 llegó al tope, la ronda para ahí y lo dice. Un comando ya empezado no se corta: el tope se puede
@@ -199,6 +205,9 @@ def armar(a) -> int:
     shutil.copytree(origen, espacio, ignore=shutil.ignore_patterns("clave.json"))
     shutil.copy2(origen / "clave.json", carpeta / "clave.json")
     (carpeta / "familia.txt").write_text(a.familia + "\n", encoding="utf-8")
+    for nombre in ("comandos", "senales", "campos"):
+        if getattr(a, nombre):
+            (carpeta / f"{nombre}.txt").write_text("\n".join(getattr(a, nombre)) + "\n", encoding="utf-8")
     print(f"armado: {a.entidad} en {espacio}")
     return 0
 
@@ -212,17 +221,27 @@ def instalar(espacio: Path, orden: list) -> None:
                        cwd=espacio, capture_output=True)
 
 
+def _lista(carpeta: Path, nombre: str) -> set | None:
+    """Lo que la ronda enfocada dejó escrito al armar: los comandos, las señales o los campos."""
+    f = carpeta / f"{nombre}.txt"
+    return {x.strip() for x in f.read_text(encoding="utf-8").splitlines() if x.strip()} if f.is_file() else None
+
+
 def correr(a) -> int:
     carpeta = Path(a.carpeta).expanduser()
     espacio, sal = carpeta / "espacio", carpeta / "salidas"
     clave, F = _j(carpeta / "clave.json"), de_carpeta(carpeta)
     sal.mkdir(exist_ok=True)
     instalar(espacio, F["orden"])
+    enfocados = _lista(carpeta, "comandos")
+    if enfocados:
+        agentes = {ag for ag, _, c in F["orden"] if c in enfocados}
+        enfocados |= {c for ag, _, c in F["orden"] if ag in agentes and c.endswith("-setup")}
     docs = next(iter(clave["config"].values()))["paths"]["documents"]
     gastado = sum(_j(f).get("tokens") or 0 for f in sal.glob("*.json"))
     for n, (agente, plugin, cmd) in enumerate(F["orden"], start=1):
         base = sal / f"{n:02d}-{cmd}"
-        if base.with_suffix(".json").is_file() or (a.solo and n not in a.solo):
+        if base.with_suffix(".json").is_file() or (a.solo and n not in a.solo) or (enfocados and cmd not in enfocados):
             continue
         if gastado >= a.tope:
             print(f"tope alcanzado: {gastado / 1e6:.2f} M de {a.tope / 1e6:.2f} M tokens; la ronda para antes de {cmd}")
@@ -436,9 +455,13 @@ def calificar(a) -> int:
     corridos = {_j(f)["agente"] for f in (carpeta / "salidas").glob("*.json")}
     esperado = {(x["signal"], x["key"]) for x in clave["esperado"]
                 if any(x["signal"] in F["de"][r] for r in corridos)}
+    senales, campos = _lista(carpeta, "senales"), _lista(carpeta, "campos")
+    if senales:
+        obtenido = {x for x in obtenido if x[0] in senales}
+        esperado = {x for x in esperado if x[0] in senales}
     ok, sobran, faltan = obtenido & esperado, obtenido - esperado, esperado - obtenido
     extraccion = []
-    for sub, ref in (clave.get("extraccion") or {}).items():
+    for sub, ref in (clave.get("extraccion") or {}).items() if not senales or campos else ():
         rol, patron = F["fichas"][sub]
         if rol not in corridos:
             continue
@@ -452,7 +475,7 @@ def calificar(a) -> int:
             por_registro = F.get("registros") or False
             hecho = dict(_plano(ficha, registros=por_registro))
             for ruta, valor in _plano(esperado_k, registros=por_registro):
-                if ruta.split(".")[0].split("[")[0] in PROPIOS:
+                if ruta.split(".")[0].split("[")[0] in PROPIOS or (campos and ruta.split(".")[0].split("[")[0] not in campos):
                     continue
                 obtenido = hecho.get(ruta)
                 # Abierto registro por registro, una cita llega sola: vale si señala lo mismo (CLO-5, CHRO-9).
@@ -572,6 +595,9 @@ def main() -> int:
     s.add_argument("carpeta")
     s.add_argument("--familia", required=True, choices=sorted(FAMILIAS))
     s.add_argument("--entidad", required=True, help="una carpeta de tests/criterio-<familia>/material/")
+    s.add_argument("--comandos", nargs="*", help="la ronda enfocada: solo estos comandos y la instalación de sus agentes")
+    s.add_argument("--senales", nargs="*", help="la ronda enfocada: solo se califican estas señales")
+    s.add_argument("--campos", nargs="*", help="la ronda enfocada: solo se califican estos campos de la ficha")
     s = sp.add_parser("correr")
     s.add_argument("carpeta")
     s.add_argument("--tope", type=int, required=True, help="tokens; la ronda para antes del comando que lo pase")

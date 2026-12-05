@@ -120,6 +120,11 @@ tiene que estar cubierto por un trabajo del plan anual.
 La prioridad sale del impacto por la probabilidad, cada uno de 1 a 5: alta desde 15, media desde 8 y
 baja desde 1.
 
+## Muestreo
+
+Una muestra estadística se selecciona con una semilla registrada, para que se pueda reproducir, y no
+tiene menos de 25 elementos.
+
 ## Seguimiento
 
 La fecha de un plan de acción se puede correr hasta dos veces. Un cierre lo valida auditoría con la

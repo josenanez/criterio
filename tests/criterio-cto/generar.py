@@ -227,7 +227,8 @@ def construir(e: dict) -> dict:
          "## As mudanças\n\nToda mudança normal é aprovada pelo comitê de mudanças antes de ser implementada. Uma mudança padrão é pré-aprovada. "
          f"Uma mudança emergencial é revisada no comitê nos {METODO['emergency_review_days']} dias seguintes à sua implementação, "
          "e uma mudança que falhou ou foi revertida é sempre revisada.\n\n"
-         f"## Os incidentes\n\nTodo incidente maior tem seu registro de problema, com sua causa, nos {METODO['problem_days']} dias seguintes à sua resolução.\n\n"
+         f"## Os incidentes\n\nTodo incidente maior tem seu registro de problema, com sua causa, nos {METODO['problem_days']} dias seguintes à sua resolução. "
+         f"Um serviço com {RECURRENCIA} incidentes ou mais no mês abre um registro de problema, mesmo que nenhum seja maior.\n\n"
          "## Os níveis de serviço\n\nO nível de cada serviço é o do catálogo de serviços.\n\n"
          f"## Os ativos e os fornecedores\n\nTolera-se até {METODO['unused_license_pct']} % de licenças pagas sem uso. "
          f"O gasto de cada conta da nuvem não supera seu orçamento em mais de {METODO['cloud_tolerance_pct']} %.\n",
@@ -235,7 +236,8 @@ def construir(e: dict) -> dict:
          "## Los cambios\n\nTodo cambio normal lo aprueba el comité de cambios antes de implementarse. Un cambio estándar está preaprobado. "
          f"Un cambio de emergencia se revisa en el comité dentro de los {METODO['emergency_review_days']} días siguientes a su implementación, "
          "y un cambio fallido o revertido se revisa siempre.\n\n"
-         f"## Los incidentes\n\nTodo incidente mayor tiene su registro de problema, con su causa, dentro de los {METODO['problem_days']} días siguientes a su solución.\n\n"
+         f"## Los incidentes\n\nTodo incidente mayor tiene su registro de problema, con su causa, dentro de los {METODO['problem_days']} días siguientes a su solución. "
+         f"Un servicio con {RECURRENCIA} incidentes o más en el mes abre un registro de problema, aunque ninguno sea mayor.\n\n"
          "## Los niveles de servicio\n\nEl nivel de cada servicio es el del catálogo de servicios.\n\n"
          f"## Los activos y los proveedores\n\nSe tolera hasta un {METODO['unused_license_pct']} % de licencias pagadas sin uso. "
          f"El gasto de cada cuenta de la nube no supera su presupuesto en más del {METODO['cloud_tolerance_pct']} %.\n",

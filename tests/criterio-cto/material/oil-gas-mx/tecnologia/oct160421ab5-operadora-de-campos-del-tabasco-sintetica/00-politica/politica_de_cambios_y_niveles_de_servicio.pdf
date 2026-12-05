@@ -9,7 +9,7 @@ endobj
 << /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
 endobj
 4 0 obj
-<< /Length 1267 >>
+<< /Length 1402 >>
 stream
 BT /F1 14 Tf 50 774 Td (Pol\355tica de cambios y de niveles de servicio \267 Operadora de Campos del Tabasco Sint\351tica) Tj ET
 BT /F1 10 Tf 50 755 Td (Aprobada por el comit\351 de tecnolog\355a el 2025-11-20.) Tj ET
@@ -19,12 +19,13 @@ BT /F1 10 Tf 50 692 Td (est\341ndar est\341 preaprobado. Un cambio de emergencia
 BT /F1 10 Tf 50 677 Td (d\355as siguientes a su implementaci\363n, y un cambio fallido o revertido se revisa siempre.) Tj ET
 BT /F1 12 Tf 50 646 Td (Los incidentes) Tj ET
 BT /F1 10 Tf 50 629 Td (Todo incidente mayor tiene su registro de problema, con su causa, dentro de los 10 d\355as) Tj ET
-BT /F1 10 Tf 50 614 Td (siguientes a su soluci\363n.) Tj ET
-BT /F1 12 Tf 50 583 Td (Los niveles de servicio) Tj ET
-BT /F1 10 Tf 50 566 Td (El nivel de cada servicio es el del cat\341logo de servicios.) Tj ET
-BT /F1 12 Tf 50 535 Td (Los activos y los proveedores) Tj ET
-BT /F1 10 Tf 50 518 Td (Se tolera hasta un 15 % de licencias pagadas sin uso. El gasto de cada cuenta de la nube no) Tj ET
-BT /F1 10 Tf 50 503 Td (supera su presupuesto en m\341s del 5 %.) Tj ET
+BT /F1 10 Tf 50 614 Td (siguientes a su soluci\363n. Un servicio con 4 incidentes o m\341s en el mes abre un registro de) Tj ET
+BT /F1 10 Tf 50 599 Td (problema, aunque ninguno sea mayor.) Tj ET
+BT /F1 12 Tf 50 568 Td (Los niveles de servicio) Tj ET
+BT /F1 10 Tf 50 551 Td (El nivel de cada servicio es el del cat\341logo de servicios.) Tj ET
+BT /F1 12 Tf 50 520 Td (Los activos y los proveedores) Tj ET
+BT /F1 10 Tf 50 503 Td (Se tolera hasta un 15 % de licencias pagadas sin uso. El gasto de cada cuenta de la nube no) Tj ET
+BT /F1 10 Tf 50 488 Td (supera su presupuesto en m\341s del 5 %.) Tj ET
 endstream
 endobj
 5 0 obj
@@ -40,10 +41,10 @@ xref
 0000000116 00000 n 
 0000000173 00000 n 
 0000000270 00000 n 
-0000001588 00000 n 
-0000001714 00000 n 
+0000001723 00000 n 
+0000001849 00000 n 
 trailer
 << /Size 7 /Root 1 0 R /Info 6 0 R >>
 startxref
-1863
+1998
 %%EOF
