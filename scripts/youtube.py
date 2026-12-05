@@ -84,6 +84,40 @@ ALCANCE = [
     {"rotulo": {"es": r"^Cada línea, una prueba publicada\.$", "en": r"^Every line, a published test\.$"},
      "es": "Cada línea, una prueba publicada, y lo que viene", "en": "Every line a published test, and what comes next"},
 ]
+# El video educativo «Cómo se construye un agente, archivo por archivo» (docs/video/src/ciclo.jsx en horizontal):
+# las seis etapas del AI-Native SDLC Playbook de Anthropic y el archivo de cada capacidad. Criterio va solo en la firma.
+CICLO = [
+    {"rotulo": {"es": r"^El código dejó de ser", "en": r"^Code is no longer"},
+     "es": "El código dejó de ser el cuello de botella", "en": "Code is no longer the bottleneck"},
+    {"rotulo": {"es": r"^La idea queda escrita", "en": r"^The idea gets written down"},
+     "es": "Planear y diseñar: intent.md y spec.md", "en": "Plan and design: intent.md and spec.md"},
+    {"rotulo": {"es": r"^Nada se implementa sin un plan aprobado", "en": r"^Nothing is built without an approved plan"},
+     "es": "Construir: plan, CLAUDE.md, skills, hooks y subagentes", "en": "Build: plan, CLAUDE.md, skills, hooks and subagents"},
+    {"rotulo": {"es": r"^Que el agente compruebe su propio trabajo", "en": r"^Let the agent check its own work"},
+     "es": "Probar: verificación y evals", "en": "Test: verification and evals"},
+    {"rotulo": {"es": r"^El agente revisa y es revisado", "en": r"^The agent reviews and is reviewed"},
+     "es": "Desplegar: revisión y gobierno", "en": "Deploy: review and governance"},
+    {"rotulo": {"es": r"^El ciclo se cierra solo", "en": r"^The loop closes itself"},
+     "es": "Mantener: el ciclo se cierra", "en": "Maintain: the loop closes"},
+]
+CICLO_T = {
+    "es": {"que": "El código dejó de ser el cuello de botella. Lo lento ahora es todo lo que rodea al código. Este video recorre las seis "
+                  "etapas del ciclo de desarrollo con agentes y, en cada una, la capacidad del agente con el archivo que la hace posible: "
+                  "intent.md, spec.md, plan.md, CLAUDE.md, SKILL.md, hooks, subagentes, evals, REVIEW.md, managed settings y bands.yaml.",
+           "cierre": "El ciclo corre solo. La decisión sigue siendo de la persona.",
+           "fuente": "Fuente: Anthropic, The AI-Native SDLC Playbook. Los ejemplos de archivo son propios, de un caso bancario.",
+           "metodo": "El mismo recorrido, por escrito: {url}",
+           "firma": "José Ñáñez · josenanez.com",
+           "hashtags": "#AgentesDeIA #ClaudeCode #DesarrolloDeSoftware"},
+    "en": {"que": "Code is no longer the bottleneck. What is slow now is everything around the code. This video walks through the six "
+                  "stages of the development lifecycle with agents and, in each one, the agent capability and the file that makes it possible: "
+                  "intent.md, spec.md, plan.md, CLAUDE.md, SKILL.md, hooks, subagents, evals, REVIEW.md, managed settings and bands.yaml.",
+           "cierre": "The loop runs on its own. The decision stays with the person.",
+           "fuente": "Source: Anthropic, The AI-Native SDLC Playbook. The file examples are my own, from a banking case.",
+           "metodo": "The same walkthrough, in writing: {url}",
+           "firma": "José Ñáñez · josenanez.com",
+           "hashtags": "#AIAgents #ClaudeCode #SoftwareDevelopment"},
+}
 # Los capítulos de una familia con una sola agente, en singular.
 UNA = {"Los agentes y lo que preparan": {"es": "La agente y lo que prepara", "en": "The agent and what she prepares"},
        "Lo que encontró cada agente": {"es": "Lo que encontró", "en": "What she found"}}
@@ -497,6 +531,23 @@ def de_alcance(v: dict, publicadas: list[str], idioma: str = "es", par: dict | N
     return out
 
 
+def de_ciclo(v: dict, idioma: str = "es", par: dict | None = None) -> dict:
+    """El video educativo del AI-Native SDLC Playbook: qué recorre, la fuente, la página de método y los capítulos."""
+    caps = capitulos(marcas_de(v["transcripcion"], CICLO, idioma), v["duracion"], v["transcripcion"])
+    out = {"idioma": idioma, "localizaciones": [idioma]}
+    for l in ("es", "en"):
+        c = CICLO_T[l]
+        partes = aviso(l, idioma) + [c["que"], "", c["cierre"], "", c["fuente"], "",
+                                     c["metodo"].format(url=f"{PORTAL}{'/es' if l == 'es' else ''}/agents/metodo"), *gemelo(l, idioma, par), ""]
+        partes += bloque_capitulos(caps, l) + ["", c["firma"], "", c["hashtags"]]
+        out[l] = {"title": titulo_de(v, par, idioma, l) or CICLO[0][l], "description": "\n".join(partes)}
+    out["tags"] = etiquetas(["agentes de IA", "AI agents", "Claude Code", "AI-Native SDLC", "Anthropic", "SDLC", "ciclo de desarrollo",
+                             "software development lifecycle", "CLAUDE.md", "skills", "hooks", "subagentes", "subagents", "evals",
+                             "plan mode", "intent.md", "spec.md", "plan.md", "gobierno de IA", "AI governance"], [])
+    out["chapters"] = [{"t": _hms(t), "es": m["es"], "en": m["en"]} for t, m in caps]
+    return out
+
+
 def revisar(cat: dict) -> list[str]:
     malos = []
     for i, v in cat["videos"].items():
@@ -530,6 +581,11 @@ def generar() -> dict:
         videos[a["id"]] = {"video": "alcance", **de_alcance(a, publicadas_, "es", a.get("en"))}
         if a.get("en"):
             videos[a["en"]["id"]] = {"video": "alcance/en", **de_alcance(a["en"], publicadas_, "en", a)}
+    ci = reg.get("ciclo")
+    if ci:
+        videos[ci["id"]] = {"video": "ciclo", **de_ciclo(ci, "es", ci.get("en"))}
+        if ci.get("en"):
+            videos[ci["en"]["id"]] = {"video": "ciclo/en", **de_ciclo(ci["en"], "en", ci)}
     c = reg["criterio"]
     videos[c["id"]] = {"video": "criterio", **de_criterio(c, publicadas_, "es", c.get("en"))}
     if c.get("en"):
@@ -567,7 +623,7 @@ def medir() -> int:
             return next(iter(sorted((VIDEO / "uso" / "tomas").glob(f"{s}-*/{n}"))), VIDEO / "uso" / "tomas" / n)
         return VIDEO / "youtube" / n
 
-    todos = [reg["criterio"]] + ([reg["alcance"]] if reg.get("alcance") else []) + [v for par in reg["familias"].values() for v in par.values()]
+    todos = [reg["criterio"]] + ([reg["alcance"]] if reg.get("alcance") else []) + ([reg["ciclo"]] if reg.get("ciclo") else []) + [v for par in reg["familias"].values() for v in par.values()]
     todos += [v["en"] for v in todos if v.get("en")]
     for v in todos:
         p = mp4(v)

@@ -271,7 +271,9 @@ está en el canal: el gemelo en inglés cuelga del español en videos.json. Devu
         s, tipo = p["familia"], p["tipo"]
         # El video del alcance es de Criterio, no de una familia: va en su propia clave de videos.json.
         alcance = tipo == "alcance"
-        actual = (reg.get("alcance") if alcance else reg["familias"].setdefault(s, {}).get(tipo)) or {}
+        # El video educativo del AI-Native SDLC Playbook, como el del alcance, va en su propia clave.
+        propio = tipo in ("alcance", "ciclo")
+        actual = (reg.get(tipo) if propio else reg["familias"].setdefault(s, {}).get(tipo)) or {}
         hecho = {"es": actual.get("id"), "en": (actual.get("en") or {}).get("id")}
         for idioma in ("es", "en"):
             x = p.get(idioma)
@@ -288,6 +290,8 @@ está en el canal: el gemelo en inglés cuelga del español en videos.json. Devu
             v = {k: x[k] for k in ("titulo", "transcripcion", "duracion")}
             if alcance:
                 meta = Y.de_alcance(v, Y.publicadas(), idioma, None)
+            elif tipo == "ciclo":
+                meta = Y.de_ciclo(v, idioma, None)
             elif tipo == "presentacion":
                 meta = Y.presentacion(s, v, reg["familias"][s].get("uso"), idioma, None)
             else:
@@ -321,8 +325,8 @@ está en el canal: el gemelo en inglés cuelga del español en videos.json. Devu
                 actual = {**nuevo, **({"en": actual["en"]} if actual.get("en") else {})}
             else:
                 actual = {**actual, "en": nuevo}
-            if alcance:
-                reg["alcance"] = actual
+            if propio:
+                reg[tipo] = actual
             else:
                 reg["familias"][s][tipo] = actual
             _escribir(REGISTRO, reg)
