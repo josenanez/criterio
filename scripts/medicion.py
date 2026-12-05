@@ -208,18 +208,26 @@ def filas_youtube(respuesta: dict) -> list[dict]:
 
 
 def youtube(carpeta: Path, hoy: dt.date) -> str:
+    """YouTube Analytics no da día y video juntos para todo el canal: primero los videos con vistas en
+    la ventana, después cada uno día por día."""
     s = _sesion()
     if not s:
         return "youtube: no se leyó (falta GOOGLE_TOKEN; corre autorizar una vez)"
     desde = (hoy - dt.timedelta(days=RELEER)).isoformat()
-    r = s.get("https://youtubeanalytics.googleapis.com/v2/reports", params={
-        "ids": "channel==MINE", "startDate": desde, "endDate": hoy.isoformat(), "dimensions": "day,video",
-        "metrics": "views,estimatedMinutesWatched,averageViewPercentage,subscribersGained", "maxResults": 200,
-        "sort": "day"}, timeout=60)
+    url, metricas = "https://youtubeanalytics.googleapis.com/v2/reports", "views,estimatedMinutesWatched,averageViewPercentage,subscribersGained"
+    base = {"ids": "channel==MINE", "startDate": desde, "endDate": hoy.isoformat(), "metrics": metricas}
+    r = s.get(url, params={**base, "dimensions": "video", "sort": "-views", "maxResults": 200}, timeout=60)
     if r.status_code != 200:
         return f"youtube: la API respondió {r.status_code}: {r.text[:300]}"
-    n = guardar(carpeta, "youtube.csv", filas_youtube(r.json()))
-    return f"youtube: desde {desde} · youtube.csv con {n} filas"
+    videos = [x["video"] for x in filas_youtube(r.json())]
+    filas = []
+    for v in videos:
+        d = s.get(url, params={**base, "dimensions": "day", "filters": f"video=={v}", "sort": "day"}, timeout=60)
+        if d.status_code != 200:
+            return f"youtube: la API respondió {d.status_code} para el video {v}: {d.text[:300]}"
+        filas += [dict(x, video=v) for x in filas_youtube(d.json())]
+    n = guardar(carpeta, "youtube.csv", filas)
+    return f"youtube: desde {desde} · {len(videos)} videos con vistas · youtube.csv con {n} filas"
 
 
 def autorizar(secreto: Path) -> int:
