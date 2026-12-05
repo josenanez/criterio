@@ -48,7 +48,8 @@ riesgos/
     ├── 20-indicadores/
     ├── 30-eventos/
     ├── 40-actas/
-    └── 50-modelos/
+    ├── 50-modelos/
+    └── 60-autoevaluacion/
 estado-riesgos/
 ```
 
@@ -62,6 +63,7 @@ estado-riesgos/
 | `30-eventos/` | The loss event database export: each event with its dates, process, type, cause, amount and risk | Casandra |
 | `40-actas/` | The minutes of the risk committee and the board, with the approved breaches, the statement's review and the actions on indicators | Severo, Casandra |
 | `50-modelos/` | The model inventory —credit, fraud, generative AI— with its owner, risk and last validation | Severo |
+| `60-autoevaluacion/` | The risk and control self-assessment: each control with its risk, rating and date | Casandra |
 
 **`estado-riesgos/`** · What Severo and Casandra write: the configuration, each period's record, the reports and the indexes. No person edits it, and no agent writes anywhere else.
 <!-- /cro:carpetas -->
@@ -92,7 +94,7 @@ Then you ask each agent in your own words, without knowing each command's name:
 | | What it answers for | What it never does | Its page | Its tests |
 |---|---|---|---|---|
 | **Severo** · risk appetite | The appetite statement against its limits and each limit against the exposure the areas report: a limit breached with no plan or approval, a late report, a limit with no owner or past its review, a high risk in the register with no limit or indicator and a statement the board has not reviewed within the framework's period | It does not set or change a limit, approve a breach, accept a risk, calculate capital or value at risk, or connect to a system | [criterio-risk-appetite](../../plugins/criterio-risk-appetite/README.md) · 9 commands, 4 skills | [results](../../tests/criterio-risk-appetite/RESULTADOS.md) |
-| **Casandra** · indicators and events | The key risk indicators against their thresholds and the loss event database against its records: an indicator on alert with no action, one not reported, an event with no cause, amount or process, one registered late, one repeating in the same process and one missing from the risk register | It does not set a threshold, rate a risk, calculate expected loss or capital, close an event, or connect to a system | [criterio-risk-events](../../plugins/criterio-risk-events/README.md) · 8 commands, 3 skills | [results](../../tests/criterio-risk-events/RESULTADOS.md) |
+| **Casandra** · indicators and events | The key risk indicators against their thresholds and the loss event database against its records: an indicator on alert with no action, one not reported, an event with no cause, amount or process, one registered late, one repeating in the same process and one missing from the risk register | It does not set a threshold, rate a risk, calculate expected loss or capital, close an event, or connect to a system | [criterio-risk-events](../../plugins/criterio-risk-events/README.md) · 9 commands, 4 skills | [results](../../tests/criterio-risk-events/RESULTADOS.md) |
 | **Rostrum** · the portal | Publishing what the agents write where the team will see it, and taking the question from whoever will not open a folder | **Never writes the state or recalculates anything**, and decides nothing | [criterio-server](../../plugins/criterio-server/README.md) · 3 commands, one for every family | [results](../../tests/criterio-server/RESULTADOS.md) |
 <!-- /cro:familia-agentes -->
 
@@ -136,13 +138,14 @@ many counts the same as one too few.** What is planted and what the material doe
 ## The family's skills
 
 <!-- cro:skills-familia · generado por scripts/familias.py; no se edita a mano -->
-Five distinct skills across the two agents. **The ones they share are literal copies, not an imported module**: an installed plugin has to run on its own. `scripts/sincronizar.py` copies them and `scripts/sincronizar.py --check` fails if they drift.
+Six distinct skills across the two agents. **The ones they share are literal copies, not an imported module**: an installed plugin has to run on its own. `scripts/sincronizar.py` copies them and `scripts/sincronizar.py --check` fails if they drift.
 
 | Skill | Severo | Casandra |
 |---|:--:|:--:|
 | `appetite-record` | ● | · |
 | `kri-record` | · | ● |
 | `model-inventory` | ● | · |
+| `rcsa-record` | · | ● |
 | `risk-intake` | ● | ● |
 | `risk-policy` | ● | ● |
 <!-- /cro:skills-familia -->
@@ -153,7 +156,7 @@ Five distinct skills across the two agents. **The ones they share are literal co
 | Agent | Installs as | Its test |
 |---|---|---|
 | **Severo** · Risk appetite | `criterio-risk-appetite` · 9 commands, 4 skills | The engine, tested; with the agent, every entitie in the material, up to round 9 · [results](../../tests/criterio-risk-appetite/RESULTADOS.md) |
-| **Casandra** · Indicators and events | `criterio-risk-events` · 8 commands, 3 skills | The engine, tested; with the agent, every entitie in the material, up to round 9 · [results](../../tests/criterio-risk-events/RESULTADOS.md) |
+| **Casandra** · Indicators and events | `criterio-risk-events` · 9 commands, 4 skills | The engine, tested; with the agent, every entitie in the material, up to round 9 · [results](../../tests/criterio-risk-events/RESULTADOS.md) |
 | **Rostrum** · the portal | `criterio-server` · 3 commands, for every family | — |
 
 Tests use synthetic material built on real company information, anonymised before processing: no name, identifier, figure or personal data that could identify a company or a person is kept or published. What is published from each test is its results, without data.

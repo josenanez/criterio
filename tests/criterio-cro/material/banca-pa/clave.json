@@ -207,6 +207,10 @@
       "key": "modelo:scoring_de_originacion:validacion"
     },
     {
+      "signal": "rcsa_risk_unassessed",
+      "key": "rcsa_sin:r_04"
+    },
+    {
       "signal": "risk_without_limit",
       "key": "riesgo:R-04"
     },

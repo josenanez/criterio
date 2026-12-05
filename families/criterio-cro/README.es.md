@@ -48,7 +48,8 @@ riesgos/
     ├── 20-indicadores/
     ├── 30-eventos/
     ├── 40-actas/
-    └── 50-modelos/
+    ├── 50-modelos/
+    └── 60-autoevaluacion/
 estado-riesgos/
 ```
 
@@ -62,6 +63,7 @@ estado-riesgos/
 | `30-eventos/` | La exportación de la base de eventos de pérdida: cada evento con sus fechas, su proceso, su tipo, su causa, su monto y su riesgo | Casandra |
 | `40-actas/` | Las actas del comité de riesgos y de la junta, con los excesos aprobados, la revisión de la declaración y las acciones sobre los indicadores | Severo, Casandra |
 | `50-modelos/` | El inventario de modelos —de crédito, de fraude, de IA generativa—, con su dueño, su riesgo y su última validación | Severo |
+| `60-autoevaluacion/` | La autoevaluación de riesgos y controles: cada control con su riesgo, su calificación y su fecha | Casandra |
 
 **`estado-riesgos/`** · Lo que escriben Severo y Casandra: la configuración, la ficha de cada periodo, los informes y los índices. Ninguna persona lo edita, y ningún agente escribe fuera de aquí.
 <!-- /cro:carpetas -->
@@ -92,7 +94,7 @@ Después, a cada agente se le pide en tus palabras, sin saber cómo se llama cad
 | | De qué responde | Lo que nunca hace | Su página | Sus pruebas |
 |---|---|---|---|---|
 | **Severo** · el apetito por riesgo | La declaración de apetito contra sus límites y cada límite contra la exposición que reportan las áreas: el límite excedido sin plan ni aprobación, el reporte fuera de plazo, el límite sin dueño o con la revisión vencida, el riesgo alto de la matriz sin límite ni indicador y la declaración que la junta no ha revisado en el plazo del marco | No fija ni cambia un límite, no aprueba un exceso, no acepta un riesgo, no calcula capital ni valor en riesgo y no se conecta a un sistema | [criterio-risk-appetite](../../plugins/criterio-risk-appetite/README.es.md) · 9 comandos, 4 skills | [resultados](../../tests/criterio-risk-appetite/RESULTADOS.md) |
-| **Casandra** · los indicadores y los eventos | Los indicadores clave de riesgo contra sus umbrales y la base de eventos de pérdida contra sus registros: el indicador en alerta sin acción, el que no se reportó, el evento sin causa, sin monto o sin proceso, el que se registró fuera de plazo, el que se repite en el mismo proceso y el que no está en la matriz de riesgos | No fija un umbral, no califica un riesgo, no calcula una pérdida esperada ni capital, no cierra un evento y no se conecta a un sistema | [criterio-risk-events](../../plugins/criterio-risk-events/README.es.md) · 8 comandos, 3 skills | [resultados](../../tests/criterio-risk-events/RESULTADOS.md) |
+| **Casandra** · los indicadores y los eventos | Los indicadores clave de riesgo contra sus umbrales y la base de eventos de pérdida contra sus registros: el indicador en alerta sin acción, el que no se reportó, el evento sin causa, sin monto o sin proceso, el que se registró fuera de plazo, el que se repite en el mismo proceso y el que no está en la matriz de riesgos | No fija un umbral, no califica un riesgo, no calcula una pérdida esperada ni capital, no cierra un evento y no se conecta a un sistema | [criterio-risk-events](../../plugins/criterio-risk-events/README.es.md) · 9 comandos, 4 skills | [resultados](../../tests/criterio-risk-events/RESULTADOS.md) |
 | **Rostrum** · el portal | Publicar lo que escriben los agentes donde el equipo lo vea, y recibir la pregunta de quien no abre una carpeta | **No escribe en el estado ni recalcula nada**, y no decide nada | [criterio-server](../../plugins/criterio-server/README.es.md) · 3 comandos, uno para todas las familias | [resultados](../../tests/criterio-server/RESULTADOS.md) |
 <!-- /cro:familia-agentes -->
 
@@ -136,13 +138,14 @@ de más cuenta igual que una de menos.** Qué se siembra y qué no prueba el mat
 ## Los skills de la familia
 
 <!-- cro:skills-familia · generado por scripts/familias.py; no se edita a mano -->
-Cinco skills distintos entre los dos agentes. **Los que comparten son copias literales, no un módulo importado**: un plugin instalado tiene que correr solo. `scripts/sincronizar.py` las copia y `scripts/sincronizar.py --check` falla si se separan.
+Seis skills distintos entre los dos agentes. **Los que comparten son copias literales, no un módulo importado**: un plugin instalado tiene que correr solo. `scripts/sincronizar.py` las copia y `scripts/sincronizar.py --check` falla si se separan.
 
 | Skill | Severo | Casandra |
 |---|:--:|:--:|
 | `appetite-record` | ● | · |
 | `kri-record` | · | ● |
 | `model-inventory` | ● | · |
+| `rcsa-record` | · | ● |
 | `risk-intake` | ● | ● |
 | `risk-policy` | ● | ● |
 <!-- /cro:skills-familia -->
@@ -153,7 +156,7 @@ Cinco skills distintos entre los dos agentes. **Los que comparten son copias lit
 | Agente | Se instala | Su prueba |
 |---|---|---|
 | **Severo** · El apetito por riesgo | `criterio-risk-appetite` · 9 comandos, 4 skills | El motor, probado; con el agente, todas las entidades del material, hasta la ronda 9 · [resultados](../../tests/criterio-risk-appetite/RESULTADOS.md) |
-| **Casandra** · Los indicadores y los eventos | `criterio-risk-events` · 8 comandos, 3 skills | El motor, probado; con el agente, todas las entidades del material, hasta la ronda 9 · [resultados](../../tests/criterio-risk-events/RESULTADOS.md) |
+| **Casandra** · Los indicadores y los eventos | `criterio-risk-events` · 9 comandos, 4 skills | El motor, probado; con el agente, todas las entidades del material, hasta la ronda 9 · [resultados](../../tests/criterio-risk-events/RESULTADOS.md) |
 | **Rostrum** · el portal | `criterio-server` · 3 comandos, para todas las familias | — |
 
 Las pruebas usan material sintético construido sobre información real de empresas, anonimizada antes de procesarse: ningún nombre, identificación, cifra ni dato personal que permita reconocer a una empresa o a una persona se conserva ni se publica. Lo que se publica de cada prueba son sus resultados, sin datos.

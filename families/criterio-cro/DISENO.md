@@ -54,6 +54,8 @@ here: they come from [`familia.json`](familia.json), [`carpetas.json`](carpetas.
 | `loss_event_registered_late` | An event was registered after the policy's deadline from its discovery |
 | `loss_event_repeated` | The same type of event repeats in the same process within the policy's window |
 | `loss_event_risk_unmapped` | An event does not belong to any risk in the register |
+| `rcsa_effective_despite_losses` | A control rated effective had loss events afterwards |
+| `rcsa_risk_unassessed` | A risk with loss events is not in the self-assessment |
 <!-- /cro:senales -->
 
 ## Severo's commands, in order of importance
@@ -81,8 +83,9 @@ here: they come from [`familia.json`](familia.json), [`carpetas.json`](carpetas.
 | 2 | `kri-check` | The indicators in `00-marco/`, their values and actions in `20-indicadores/`, and the actions in the record | Each key indicator with its value for the period, against its alert and limit thresholds in the direction the framework sets; the one on alert, against its action | The indicators on alert with no action and those with no value for the period |
 | 3 | `event-check` | The loss event database in `30-eventos/` | Each event against its cause, amount and process, and its registration date against the policy's deadline from discovery | The incomplete events and those registered late, with the days |
 | 4 | `pattern-check` | The event database in `30-eventos/` and the risk register in `00-marco/` | Events of the same type in the same process within the policy's window, and each event against the register risk it belongs to | The repeated events, with their amount, and those missing from the register |
-| 5 | `events-wake` | The configuration and the run log | Decides whether the events need processing —new documents or the weekly review— or a report with open signals, and runs it; if nothing is due, it stays quiet | What ran and why, or nothing |
-| 6 | `share-findings` | The trail of this agent's runs in this folder | Builds a summary with no data —which commands ran, how many signals, what could not be processed— and asks whether to share it; nothing is sent on its own | The summary and the question |
+| 5 | `rcsa-check` | `60-autoevaluacion/rcsa` and the events in `30-eventos/` | Matches each rated control with its risk's events after the rating | Each control with its rating and the events afterwards |
+| 6 | `events-wake` | The configuration and the run log | Decides whether the events need processing —new documents or the weekly review— or a report with open signals, and runs it; if nothing is due, it stays quiet | What ran and why, or nothing |
+| 7 | `share-findings` | The trail of this agent's runs in this folder | Builds a summary with no data —which commands ran, how many signals, what could not be processed— and asks whether to share it; nothing is sent on its own | The summary and the question |
 <!-- /cro:comandos-casandra -->
 
 ## Third-party figures

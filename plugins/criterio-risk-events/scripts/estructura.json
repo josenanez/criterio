@@ -66,6 +66,13 @@
           "patrones": [
             "^inventario"
           ]
+        },
+        {
+          "carpeta": "60-autoevaluacion",
+          "patrones": [
+            "^rcsa",
+            "^autoevaluacion"
+          ]
         }
       ]
     }

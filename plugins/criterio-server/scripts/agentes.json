@@ -2196,6 +2196,10 @@
             {
               "id": "pattern-check",
               "etiqueta": "Lo que se repite"
+            },
+            {
+              "id": "rcsa-check",
+              "etiqueta": "La autoevaluación"
             }
           ]
         },
@@ -2752,6 +2756,8 @@
     "quality_rule_below_threshold": "El resultado de una regla de calidad en el periodo está bajo su umbral",
     "quality_rule_not_run": "Una regla de calidad sobre un dato crítico no tiene resultado en el periodo",
     "rating_inconsistent": "La prioridad de un hallazgo no es la que da la metodología para su impacto y su probabilidad (norma 14.3)",
+    "rcsa_effective_despite_losses": "Un control calificado efectivo tuvo eventos de pérdida después",
+    "rcsa_risk_unassessed": "Un riesgo con eventos de pérdida no está en la autoevaluación",
     "reconciliation_stale": "La conciliación de una cuenta no se actualizó en el periodo",
     "reconciling_item_aged": "Una partida conciliatoria lleva más días de los configurados",
     "recorded_without_einvoice": "Un registro que la necesita no tiene factura electrónica que lo soporte",

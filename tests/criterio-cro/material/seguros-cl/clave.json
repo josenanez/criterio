@@ -207,6 +207,10 @@
       "key": "modelo:asistente_de_servicio_al_cliente:dueno"
     },
     {
+      "signal": "rcsa_risk_unassessed",
+      "key": "rcsa_sin:r_04"
+    },
+    {
       "signal": "risk_without_limit",
       "key": "riesgo:R-04"
     },

@@ -192,6 +192,20 @@
           "model_without_owner",
           "model_validation_not_independent"
         ]
+      },
+      {
+        "es": [
+          "Autoevaluación de riesgos y controles",
+          "Controles efectivos con pérdidas después y riesgos con eventos sin evaluar"
+        ],
+        "en": [
+          "Risk and control self-assessment",
+          "Effective controls with later losses and risks with events left unassessed"
+        ],
+        "senales": [
+          "rcsa_effective_despite_losses",
+          "rcsa_risk_unassessed"
+        ]
       }
     ]
   },
@@ -559,8 +573,26 @@
           }
         },
         {
-          "id": "events-wake",
+          "id": "rcsa-check",
           "n": 5,
+          "es": {
+            "etiqueta": "La autoevaluación",
+            "entrada": "`60-autoevaluacion/rcsa` y los eventos de `30-eventos/`",
+            "proceso": "Cruza cada control calificado con los eventos de su riesgo después de la calificación",
+            "reporte": "Cada control con su calificación y los eventos después",
+            "entrega": "Una calificación que se sostiene con lo que pasó"
+          },
+          "en": {
+            "etiqueta": "Self-assessment",
+            "entrada": "`60-autoevaluacion/rcsa` and the events in `30-eventos/`",
+            "proceso": "Matches each rated control with its risk's events after the rating",
+            "reporte": "Each control with its rating and the events afterwards",
+            "entrega": "A rating that holds up against what happened"
+          }
+        },
+        {
+          "id": "events-wake",
+          "n": 6,
           "es": {
             "etiqueta": "Qué toca hoy",
             "entrada": "La configuración y el registro de corridas",
@@ -578,7 +610,7 @@
         },
         {
           "id": "share-findings",
-          "n": 6,
+          "n": 7,
           "es": {
             "etiqueta": "Compartir hallazgos",
             "entrada": "El rastro de las corridas de este agente en esta carpeta",
@@ -625,6 +657,16 @@
           "id": "loss_event_risk_unmapped",
           "es": "Un evento no corresponde a ningún riesgo de la matriz",
           "en": "An event does not belong to any risk in the register"
+        },
+        {
+          "id": "rcsa_effective_despite_losses",
+          "es": "Un control calificado efectivo tuvo eventos de pérdida después",
+          "en": "A control rated effective had loss events afterwards"
+        },
+        {
+          "id": "rcsa_risk_unassessed",
+          "es": "Un riesgo con eventos de pérdida no está en la autoevaluación",
+          "en": "A risk with loss events is not in the self-assessment"
         }
       ]
     }
@@ -641,6 +683,10 @@
     "model-inventory": {
       "es": "El inventario de modelos, incluidos los de IA, contra su dueño, su plazo de validación y la independencia de quien valida",
       "en": "The model inventory, AI included, against its owner, validation deadline and validator independence"
+    },
+    "rcsa-record": {
+      "es": "La autoevaluación de riesgos y controles contra los eventos de pérdida",
+      "en": "The risk and control self-assessment against loss events"
     },
     "risk-intake": {
       "es": "La estructura recomendada de la carpeta de riesgos, qué va en cada carpeta y qué agente la usa",

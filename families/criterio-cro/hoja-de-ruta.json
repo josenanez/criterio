@@ -494,6 +494,29 @@
   },
   {
    "incremento": 14,
+   "version": "2.0.0",
+   "estado": "en curso",
+   "industrias": [],
+   "paises": [],
+   "es": {
+    "titulo": "La autoevaluación contra los eventos",
+    "entra": [
+     "Casandra cruza la autoevaluación de riesgos y controles con los eventos de pérdida: un control calificado efectivo con pérdidas después de la calificación, y un riesgo de la matriz con eventos que nadie evaluó",
+     "El comando rcsa-check, con su skill rcsa-record, y la carpeta 60-autoevaluacion"
+    ],
+    "prueba": "El motor contra la clave de las entidades del material, con la autoevaluación sembrada; ronda enfocada con los agentes"
+   },
+   "en": {
+    "titulo": "Self-assessment against loss events",
+    "entra": [
+     "Casandra matches the risk and control self-assessment with loss events: a control rated effective with losses after the rating, and a matrix risk with events nobody assessed",
+     "The rcsa-check command, with its rcsa-record skill, and the 60-autoevaluacion folder"
+    ],
+    "prueba": "The engine against the key of the material's entities, with the seeded self-assessment; focused round with the agents"
+   }
+  },
+  {
+   "incremento": 15,
    "version": null,
    "estado": "siguiente",
    "industrias": [],

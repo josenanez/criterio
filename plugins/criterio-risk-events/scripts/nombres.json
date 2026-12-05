@@ -16,7 +16,9 @@
     "loss_event_incomplete": "Un evento de pérdida no tiene causa, monto o proceso",
     "loss_event_registered_late": "Un evento se registró después del plazo de la política desde que se descubrió",
     "loss_event_repeated": "El mismo tipo de evento se repite en el mismo proceso dentro de la ventana de la política",
-    "loss_event_risk_unmapped": "Un evento no corresponde a ningún riesgo de la matriz"
+    "loss_event_risk_unmapped": "Un evento no corresponde a ningún riesgo de la matriz",
+    "rcsa_effective_despite_losses": "Un control calificado efectivo tuvo eventos de pérdida después",
+    "rcsa_risk_unassessed": "Un riesgo con eventos de pérdida no está en la autoevaluación"
   },
   "comandos": {
     "appetite-setup": "Instalación",
@@ -32,6 +34,7 @@
     "kri-check": "Cada indicador contra su umbral",
     "event-check": "Cada evento con su registro",
     "pattern-check": "Lo que se repite",
+    "rcsa-check": "La autoevaluación",
     "events-wake": "Qué toca hoy"
   }
 }

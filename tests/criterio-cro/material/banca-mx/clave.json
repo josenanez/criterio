@@ -203,6 +203,14 @@
       "key": "modelo:asistente_de_servicio_al_cliente:validacion"
     },
     {
+      "signal": "rcsa_effective_despite_losses",
+      "key": "rcsa:r_02:conciliacion_de_la_liquidacion"
+    },
+    {
+      "signal": "rcsa_risk_unassessed",
+      "key": "rcsa_sin:r_04"
+    },
+    {
       "signal": "risk_without_limit",
       "key": "riesgo:R-04"
     },

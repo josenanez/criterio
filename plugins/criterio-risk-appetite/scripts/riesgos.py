@@ -259,6 +259,7 @@ SEVERIDAD = {
     "loss_event_registered_late": 2, "loss_event_risk_unmapped": 2, "kri_not_reported": 2,
     "limit_review_overdue": 3, "loss_event_incomplete": 3,
     "model_validation_overdue": 1, "model_validation_not_independent": 2, "model_without_owner": 2,
+    "rcsa_effective_despite_losses": 2, "rcsa_risk_unassessed": 2,
 }
 N.SEVERIDAD.update(SEVERIDAD)
 PARAMETROS = {
@@ -367,6 +368,44 @@ def _meses(d: dt.date, m: int) -> dt.date:
     a_, k = d.year + k // 12, k % 12 + 1
     import calendar
     return dt.date(a_, k, min(d.day, calendar.monthrange(a_, k)[1]))
+
+
+def autoevaluacion(cfg: dict, eventos: list[dict], matriz: set | None = None) -> dict:
+    """La autoevaluación de riesgos y controles (rcsa-record), en `60-autoevaluacion/rcsa.*`: riesgo,
+    control, calificacion y fecha. Un control calificado efectivo cuando el mismo riesgo tuvo eventos
+    de pérdida después de la calificación, o un riesgo con eventos que la autoevaluación no evaluó, es
+    una señal. La calificación no se cambia: se muestra contra lo que pasó."""
+    docs = cfg["_docs"]
+    out = {"controles": [], "alertas": [], "no_procesado": []}
+    f = N.buscar(docs / "60-autoevaluacion", "rcsa") or N.buscar(docs / "60-autoevaluacion", "autoevaluacion")
+    if not f:
+        return out
+    t = N.Tabla(f[0], ["riesgo", "control", "calificacion"], ["fecha"], (cfg.get("columns") or {}).get("rcsa"))
+    if t.faltan:
+        out["no_procesado"].append({"archivo": rel(t.ruta, docs), "motivo": f"faltan las columnas {', '.join(t.faltan)}"})
+        return out
+    por_riesgo: dict[str, list] = {}
+    for e in eventos:
+        if e.get("riesgo"):
+            por_riesgo.setdefault(norm(e["riesgo"]), []).append(e)
+    evaluados = set()
+    for x in t.filas:
+        r, ff = norm(x["riesgo"]), fecha(x.get("fecha"))
+        evaluados.add(r)
+        efectivo = norm(x["calificacion"]).startswith(("efectiv", "fuerte", "effective", "strong", "eficaz"))
+        despues = [e for e in por_riesgo.get(r, []) if e.get("ocurrencia") and (not ff or fecha(e["ocurrencia"]) >= ff)]
+        out["controles"].append({"riesgo": x["riesgo"], "control": x["control"], "calificacion": x["calificacion"], "fecha": iso(ff),
+                                 "eventos_despues": [e["evento"] for e in despues]})
+        if efectivo and despues:
+            out["alertas"].append(alerta("rcsa_effective_despite_losses", f"{x['riesgo']} · {x['control']}: calificado {x['calificacion']} el {iso(ff) or 'sin fecha'}, "
+                                         f"y el riesgo tuvo {len(despues)} evento{'s' if len(despues) != 1 else ''} de pérdida después ({', '.join(e['evento'] for e in despues)})",
+                                         t.cita(x, docs), monto=sum(e.get("monto") or 0 for e in despues), clave=f"rcsa:{r}:{norm(x['control'])}"))
+    for r, es in sorted(por_riesgo.items()):
+        # Un riesgo que no está en la matriz ya es su propia señal (loss_event_risk_unmapped).
+        if r not in evaluados and (matriz is None or r in matriz):
+            out["alertas"].append(alerta("rcsa_risk_unassessed", f"{es[0]['riesgo']}: tuvo {len(es)} evento{'s' if len(es) != 1 else ''} de pérdida y la autoevaluación no lo evalúa",
+                                         None, monto=sum(e.get("monto") or 0 for e in es), clave=f"rcsa_sin:{r}"))
+    return out
 
 
 def modelos(cfg: dict, hoy: dt.date) -> dict:
@@ -718,11 +757,15 @@ def casandra(cfg: dict, periodo: str, hoy: dt.date) -> dict:
                              + (f", por la misma causa ({primero.get('causa')})" if misma_causa else "")
                              + f": {len(ys)} eventos {cuando} ({', '.join(ids)}), del {iso(ys[0][0])} al {iso(ys[-1][0])}",
                              [eve.cita(x, docs) for _, x in ys], monto=total, clave=clave))
+    rc_ = autoevaluacion(cfg, eventos, riesgos if mat is not None else None)
+    al += rc_["alertas"]
+    no_proc += rc_["no_procesado"]
     partes = {
         "events-scan": {"indicadores": len(indicadores), "en_alerta": sum(1 for x in indicadores if x["zona"] in ("alerta", "límite")),
                         "eventos": len(eventos), "acciones_ficha": len(acciones_ficha), "fuentes": ["F-01"]},
         "kri-check": {"indicadores": indicadores, "fuentes": ["F-01"]},
         "event-check": {"eventos": eventos, "dias": dias_registro, "habiles": habiles, "fuentes": ["F-01"]},
+        "rcsa-check": {"controles": rc_["controles"]},
         "pattern-check": {"repetidos": repetidos, "ventana": ventana, "ventana_dias": ventana_dias,
                           "sin_riesgo": [x["evento"] for x in eventos if mat is not None and (not x["riesgo"] or norm(x["riesgo"]) not in riesgos)],
                           "fuentes": ["F-01"]},
@@ -741,6 +784,7 @@ SENALES_DE = {
     "kri-check": {"kri_alert_without_action", "kri_not_reported"},
     "event-check": {"loss_event_incomplete", "loss_event_registered_late"},
     "pattern-check": {"loss_event_repeated", "loss_event_risk_unmapped"},
+    "rcsa-check": {"rcsa_effective_despite_losses", "rcsa_risk_unassessed"},
 }
 
 
@@ -808,6 +852,13 @@ def _cuerpo(r: dict, comando: str, p: dict | None) -> list[str]:
         l += [f"| {x['evento']} | {x['tipo'] or '—'} | {x['proceso'] or '—'} | {x['ocurrencia'] or '—'} | {x['registro'] or '—'} | {_num(x['monto'])} | "
               f"{', '.join(x['faltan']) or '—'} | {x['dias_tarde'] or '—'} |" for x in p["eventos"]]
         l.append("")
+    elif comando == "rcsa-check":
+        if p["controles"]:
+            l += ["| Riesgo | Control | Calificación | Fecha | Eventos después |", "|---|---|---|---|---|"]
+            l += [f"| {x['riesgo']} | {x['control']} | {x['calificacion']} | {x['fecha'] or '—'} | {', '.join(x['eventos_despues']) or '—'} |" for x in p["controles"]]
+            l.append("")
+        else:
+            l += ["No hay autoevaluación de riesgos y controles en `60-autoevaluacion/`.", ""]
     elif comando == "pattern-check":
         if p["repetidos"]:
             l += [f"| Proceso | Tipo de evento | Eventos {'a ' + str(p['ventana_dias']) + ' días o menos' if p.get('ventana_dias') else 'en ' + str(int(p['ventana'])) + ' meses'} | Monto |",
@@ -1054,6 +1105,16 @@ def selftest() -> int:
            sorted((a["signal"], a["key"]) for a in rm_["alertas"]),
            [("model_validation_not_independent", "modelo:alertas_de_fraude:independencia"), ("model_validation_overdue", "modelo:asistente_de_servicio:validacion"),
             ("model_validation_overdue", "modelo:scoring_de_originacion:validacion"), ("model_without_owner", "modelo:asistente_de_servicio:dueno")])
+    with tempfile.TemporaryDirectory() as ta_:
+        da = Path(ta_) / "60-autoevaluacion"
+        da.mkdir()
+        (da / "rcsa.csv").write_text("riesgo;control;calificacion;fecha\nR-01;Conciliación diaria;Efectivo;2026-06-30\nR-02;Doble firma;Efectivo;2026-06-30\n"
+                                     "R-03;Monitoreo;Inefectivo;2026-06-30\n", encoding="utf-8")
+        ev_ = [{"evento": "EV-1", "riesgo": "R-01", "ocurrencia": "2026-08-10", "monto": 100.0}, {"evento": "EV-2", "riesgo": "R-02", "ocurrencia": "2026-05-01", "monto": 50.0},
+               {"evento": "EV-3", "riesgo": "R-03", "ocurrencia": "2026-08-01", "monto": 30.0}, {"evento": "EV-4", "riesgo": "R-09", "ocurrencia": "2026-09-01", "monto": 10.0}]
+        ra_ = autoevaluacion({"_docs": Path(ta_)}, ev_)
+        ok("autoevaluación: el control efectivo con pérdidas después y el riesgo con eventos sin evaluar; antes de la calificación o inefectivo no cuenta",
+           sorted((a["signal"], a["key"]) for a in ra_["alertas"]), [("rcsa_effective_despite_losses", "rcsa:r_01:conciliacion_diaria"), ("rcsa_risk_unassessed", "rcsa_sin:r_09")])
     print(f"\n{'Todo bien' if not fallas else str(len(fallas)) + ' fallas'}.")
     return 1 if fallas else 0
 

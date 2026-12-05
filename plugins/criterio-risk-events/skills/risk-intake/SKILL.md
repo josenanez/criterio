@@ -52,7 +52,8 @@ riesgos/
     ├── 20-indicadores/
     ├── 30-eventos/
     ├── 40-actas/
-    └── 50-modelos/
+    ├── 50-modelos/
+    └── 60-autoevaluacion/
 estado-riesgos/
 ```
 
@@ -66,6 +67,7 @@ estado-riesgos/
 | `30-eventos/` | La exportación de la base de eventos de pérdida: cada evento con sus fechas, su proceso, su tipo, su causa, su monto y su riesgo | Casandra |
 | `40-actas/` | Las actas del comité de riesgos y de la junta, con los excesos aprobados, la revisión de la declaración y las acciones sobre los indicadores | Severo, Casandra |
 | `50-modelos/` | El inventario de modelos —de crédito, de fraude, de IA generativa—, con su dueño, su riesgo y su última validación | Severo |
+| `60-autoevaluacion/` | La autoevaluación de riesgos y controles: cada control con su riesgo, su calificación y su fecha | Casandra |
 
 **`estado-riesgos/`** · Lo que escriben Severo y Casandra: la configuración, la ficha de cada periodo, los informes y los índices. Ninguna persona lo edita, y ningún agente escribe fuera de aquí.
 <!-- /cro:intake -->

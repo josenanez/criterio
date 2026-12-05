@@ -54,6 +54,8 @@ salen de [`familia.json`](familia.json), [`carpetas.json`](carpetas.json) y [`fu
 | `loss_event_registered_late` | Un evento se registró después del plazo de la política desde que se descubrió |
 | `loss_event_repeated` | El mismo tipo de evento se repite en el mismo proceso dentro de la ventana de la política |
 | `loss_event_risk_unmapped` | Un evento no corresponde a ningún riesgo de la matriz |
+| `rcsa_effective_despite_losses` | Un control calificado efectivo tuvo eventos de pérdida después |
+| `rcsa_risk_unassessed` | Un riesgo con eventos de pérdida no está en la autoevaluación |
 <!-- /cro:senales -->
 
 ## Los comandos de Severo, en orden de importancia
@@ -81,8 +83,9 @@ salen de [`familia.json`](familia.json), [`carpetas.json`](carpetas.json) y [`fu
 | 2 | `kri-check` | Los indicadores de `00-marco/`, sus valores y sus acciones de `20-indicadores/`, y las acciones de la ficha | Cada indicador clave con su valor del periodo, contra su umbral de alerta y de límite en el sentido que fija el marco; el que está en alerta, contra su acción | Los indicadores en alerta sin acción y los que no tienen valor en el periodo |
 | 3 | `event-check` | La base de eventos de pérdida de `30-eventos/` | Cada evento contra su causa, su monto y su proceso, y su fecha de registro contra el plazo de la política desde que se descubrió | Los eventos incompletos y los registrados fuera de plazo, con los días |
 | 4 | `pattern-check` | La base de eventos de `30-eventos/` y la matriz de riesgos de `00-marco/` | Los eventos del mismo tipo en el mismo proceso dentro de la ventana de la política, y cada evento contra el riesgo de la matriz al que corresponde | Los eventos repetidos, con su monto, y los que no están en la matriz |
-| 5 | `events-wake` | La configuración y el registro de corridas | Decide si toca procesar los eventos —documentos nuevos o la revisión semanal— o un reporte con señales abiertas, y lo corre; si no toca nada, se calla | Lo que corrió y por qué, o nada |
-| 6 | `share-findings` | El rastro de las corridas de este agente en esta carpeta | Arma un resumen sin datos —qué comandos corrieron, cuántas señales, qué no se pudo procesar— y pregunta si se comparte; nada se envía solo | El resumen y la pregunta |
+| 5 | `rcsa-check` | `60-autoevaluacion/rcsa` y los eventos de `30-eventos/` | Cruza cada control calificado con los eventos de su riesgo después de la calificación | Cada control con su calificación y los eventos después |
+| 6 | `events-wake` | La configuración y el registro de corridas | Decide si toca procesar los eventos —documentos nuevos o la revisión semanal— o un reporte con señales abiertas, y lo corre; si no toca nada, se calla | Lo que corrió y por qué, o nada |
+| 7 | `share-findings` | El rastro de las corridas de este agente en esta carpeta | Arma un resumen sin datos —qué comandos corrieron, cuántas señales, qué no se pudo procesar— y pregunta si se comparte; nada se envía solo | El resumen y la pregunta |
 <!-- /cro:comandos-casandra -->
 
 ## Cifras de terceros

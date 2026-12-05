@@ -857,6 +857,11 @@
    [
     "cro",
     "casandra",
+    "rcsa-record"
+   ],
+   [
+    "cro",
+    "casandra",
     "risk-intake"
    ],
    [
@@ -941,7 +946,7 @@
    ]
   ],
   "agentes": 27,
-  "skills": 118,
+  "skills": 119,
   "compartidas": 24,
   "roles": 12
  },

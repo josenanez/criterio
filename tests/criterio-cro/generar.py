@@ -351,6 +351,9 @@ def _monto(x: float, lengua: str) -> str:
 
 
 # El inventario de modelos, incluidos los de IA (model-inventory).
+# La autoevaluación de riesgos y controles (rcsa-record).
+RCSA = {"banca-co": ["efectivo_con_perdidas"], "seguros-cl": ["sin_evaluar"], "banca-mx": ["efectivo_con_perdidas", "sin_evaluar"],
+        "mineria-co": ["efectivo_con_perdidas"], "banca-pa": ["sin_evaluar"]}
 MODELOS = {"banca-co": ["validacion_vencida", "no_independiente"], "seguros-pe": ["sin_duenio"], "banca-mx": ["nunca_validado"],
            "banca-ec": ["validacion_vencida"], "seguros-cl": ["no_independiente", "sin_duenio"], "banca-pa": ["nunca_validado", "validacion_vencida"],
            "energia-cl": ["sin_duenio"]}
@@ -577,6 +580,22 @@ def construir(e: dict) -> dict:
         ev.append([f"EV-4{i}", "2026-08-12", "2026-08-14", "2026-08-21", proc, tipo, causa, {2: 12_000_000, 3: 8_500_000}[i], rie])
         esp("loss_event_risk_unmapped", f"sin_riesgo:EV-4{i}")
     _xlsx(ev, docs / "30-eventos" / t["eventos"][0])
+
+    # ------------------------------------------------------------ 60-autoevaluacion (rcsa-record)
+    if not pt:
+        sa = RCSA.get(e["carpeta"], [])
+        rcsa = [["riesgo", "control", "calificacion", "fecha"],
+                ["R-01", "Doble validación del desembolso", "Efectivo", "2026-09-30"],
+                ["R-02", "Conciliación de la liquidación", "Efectivo" if "efectivo_con_perdidas" in sa else "Requiere mejora", "2026-06-30"],
+                ["R-03", "Monitoreo transaccional de canales", "Requiere mejora", "2026-06-30"],
+                ["R-04", "Plan de capacidad de la plataforma", "Efectivo", "2026-07-15"],
+                ["R-05", "Revisión jurídica de las piezas", "Requiere mejora", "2026-06-30"]]
+        if "efectivo_con_perdidas" in sa:
+            esp("rcsa_effective_despite_losses", "rcsa:r_02:conciliacion_de_la_liquidacion")
+        if "sin_evaluar" in sa:
+            rcsa = [x for x in rcsa if x[0] != "R-04"]
+            esp("rcsa_risk_unassessed", "rcsa_sin:r_04")
+        _xlsx(rcsa, docs / "60-autoevaluacion" / "rcsa.xlsx")
 
     # ------------------------------------------------------------ 40-actas
     acta = f"40-actas/{t['acta']}"

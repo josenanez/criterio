@@ -247,6 +247,10 @@
       "key": "modelo:scoring_de_originacion:validacion"
     },
     {
+      "signal": "rcsa_effective_despite_losses",
+      "key": "rcsa:r_02:conciliacion_de_la_liquidacion"
+    },
+    {
       "signal": "risk_without_limit",
       "key": "riesgo:R-04"
     },

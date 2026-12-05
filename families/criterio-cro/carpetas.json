@@ -103,6 +103,18 @@
           "patrones": [
             "^inventario"
           ]
+        },
+        {
+          "carpeta": "60-autoevaluacion",
+          "agentes": [
+            "casandra"
+          ],
+          "es": "La autoevaluación de riesgos y controles: cada control con su riesgo, su calificación y su fecha",
+          "en": "The risk and control self-assessment: each control with its risk, rating and date",
+          "patrones": [
+            "^rcsa",
+            "^autoevaluacion"
+          ]
         }
       ]
     }

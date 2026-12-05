@@ -36,7 +36,7 @@ Tú respondes por los indicadores clave de riesgo y la base de eventos de pérdi
 **Lo que puede responder:** qué indicador está en alerta sin una acción, cuál no se reportó, qué evento no tiene causa, monto o proceso, cuál se registró fuera de plazo, qué se repite en el mismo proceso y qué evento no corresponde a ningún riesgo de la matriz.
 
 <!-- cro:comandos · generado por scripts/familias.py; no se edita a mano -->
-### Los ocho comandos
+### Los nueve comandos
 
 > Se escriben con el prefijo del plugin: `/criterio-risk-events:` y autocompletar hace el resto. Es la única forma que resuelve en una sesión de Claude Code.
 
@@ -48,6 +48,7 @@ Tú respondes por los indicadores clave de riesgo y la base de eventos de pérdi
 | `/criterio-risk-events:kri-check` | Qué aviso llegó y nadie atendió |
 | `/criterio-risk-events:event-check` | Qué evento no está completo ni a tiempo |
 | `/criterio-risk-events:pattern-check` | Qué evento se repite y cuál la matriz no ve |
+| `/criterio-risk-events:rcsa-check` | Una calificación que se sostiene con lo que pasó |
 | `/criterio-risk-events:events-wake` | Los eventos al día sin que nadie se acuerde |
 | `/criterio-risk-events:share-findings` | Un resumen sin datos, solo si se dice que sí |
 <!-- /cro:comandos -->
@@ -55,13 +56,14 @@ Tú respondes por los indicadores clave de riesgo y la base de eventos de pérdi
 `events-setup` va primero porque los demás lo necesitan, y `events-wake` es el que se le pone a un reloj.
 
 <!-- cro:skills · generado por scripts/familias.py; no se edita a mano -->
-### Los tres skills
+### Los cuatro skills
 
 Se cargan solos cuando el tema aparece. Son el conocimiento que los comandos comparten, y se consultan como un manual.
 
 | Skill | Qué encapsula | De quién es |
 |---|---|---|
 | `kri-record` | Cómo se lleva a la ficha cada acción sobre un indicador clave que quedó en un acta, con la cita | Propio |
+| `rcsa-record` | La autoevaluación de riesgos y controles contra los eventos de pérdida | Propio |
 | `risk-intake` | La estructura recomendada de la carpeta de riesgos, qué va en cada carpeta y qué agente la usa | Copia de Severo |
 | `risk-policy` | Los plazos del marco de apetito en la configuración, y lo que nunca se decide | Copia de Severo |
 <!-- /cro:skills -->

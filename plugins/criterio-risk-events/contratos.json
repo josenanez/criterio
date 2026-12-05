@@ -284,6 +284,44 @@
         "sembrado": "un rastro con el nombre, la identificación y una cifra de una entidad en el argumento, la nota y una llave de señal",
         "esperado": "compartir.py --selftest: el resumen cuenta comandos y señales y no lleva ninguno de esos valores"
       }
+    },
+    "rcsa-check": {
+      "funcion": "Cada control de la autoevaluación contra los eventos de pérdida de su riesgo.",
+      "entrada": {
+        "argumento": "[AAAA-MM] o vacío",
+        "lee": [
+          "config",
+          "60-autoevaluacion/rcsa",
+          "30-eventos"
+        ]
+      },
+      "salida": {
+        "muestra": "Cada control con su riesgo, su calificación, su fecha y los eventos después de ella",
+        "escribe": [
+          "<estado>/eventos/<AAAA-MM>/resultados.json",
+          "<estado>/eventos/<AAAA-MM>/reporte-rcsa-check.md",
+          "<estado>/corridas/salida-rcsa-check.md"
+        ]
+      },
+      "reglas": {
+        "skills": [
+          "rcsa-record"
+        ],
+        "script": [
+          "corrida",
+          "reporte",
+          "terminos"
+        ],
+        "calcula": true
+      },
+      "corrida": {
+        "caso": true,
+        "tambien": []
+      },
+      "prueba": {
+        "sembrado": "tests/criterio-cro: la autoevaluación de cada entidad con su clave",
+        "esperado": "las señales de la clave del comando, ninguna de más; en los controles, ninguna"
+      }
     }
   },
   "skills": {
@@ -293,6 +331,14 @@
       ],
       "alimenta": [
         "kri_alert_without_action"
+      ]
+    },
+    "rcsa-record": {
+      "decide": "Qué control calificado efectivo tuvo pérdidas después y qué riesgo con eventos no se evaluó.",
+      "escribe": [],
+      "alimenta": [
+        "rcsa_effective_despite_losses",
+        "rcsa_risk_unassessed"
       ]
     }
   }

@@ -36,7 +36,7 @@ You are responsible for the key risk indicators and the loss event database. She
 **What it can answer:** which indicator is on alert with no action, which one was not reported, which event has no cause, amount or process, which was registered late, what repeats in the same process and which event belongs to no risk in the register.
 
 <!-- cro:comandos · generado por scripts/familias.py; no se edita a mano -->
-### The eight commands
+### The nine commands
 
 > They are typed with the plugin prefix: `/criterio-risk-events:` and autocomplete does the rest. It is the only form that resolves in a Claude Code session.
 
@@ -48,6 +48,7 @@ You are responsible for the key risk indicators and the loss event database. She
 | `/criterio-risk-events:kri-check` | Which warning arrived and nobody dealt with |
 | `/criterio-risk-events:event-check` | Which event is neither complete nor on time |
 | `/criterio-risk-events:pattern-check` | Which event repeats and which one the register does not see |
+| `/criterio-risk-events:rcsa-check` | A rating that holds up against what happened |
 | `/criterio-risk-events:events-wake` | The events up to date without anyone having to remember |
 | `/criterio-risk-events:share-findings` | A summary with no data, only if the answer is yes |
 <!-- /cro:comandos -->
@@ -55,13 +56,14 @@ You are responsible for the key risk indicators and the loss event database. She
 `events-setup` goes first because the others need it, and `events-wake` is the one you put on a clock.
 
 <!-- cro:skills · generado por scripts/familias.py; no se edita a mano -->
-### The three skills
+### The four skills
 
 They load on their own when the subject comes up. They are the knowledge the commands share, and they are consulted like a manual.
 
 | Skill | What it encapsulates | Whose it is |
 |---|---|---|
 | `kri-record` | How each action on a key indicator agreed in the minutes goes into the record, with its citation | Own |
+| `rcsa-record` | The risk and control self-assessment against loss events | Own |
 | `risk-intake` | The recommended structure of the risk folder, what goes in each folder and which agent uses it | Copy of Severo's |
 | `risk-policy` | The appetite framework's deadlines in the configuration, and what is never decided | Copy of Severo's |
 <!-- /cro:skills -->

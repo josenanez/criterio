@@ -49,6 +49,7 @@ periodo, un proyecto, una ruta—, lo pide el propio comando.
 | Los indicadores y los eventos · Cada indicador contra su umbral | `/criterio-risk-events:kri-check` | Cada indicador clave contra sus umbrales: los que están en alerta sin una acción registrada y los que no tienen valor en el periodo |
 | Los indicadores y los eventos · Cada evento con su registro | `/criterio-risk-events:event-check` | Cada evento de pérdida con su registro: los que no traen causa, monto o proceso, y los registrados fuera del plazo de la política |
 | Los indicadores y los eventos · Lo que se repite | `/criterio-risk-events:pattern-check` | Lo que se repite: los eventos del mismo tipo en el mismo proceso dentro de la ventana de la política, y los eventos que no corresponden a ningún riesgo de la matriz |
+| Los indicadores y los eventos · La autoevaluación | `/criterio-risk-events:rcsa-check` | Los controles calificados efectivos con pérdidas después y los riesgos con eventos que la autoevaluación no evalúa |
 | Compartir · Compartir hallazgos | `/criterio-risk-events:share-findings` | Arma un resumen sin datos de lo que corrió este agente en esta carpeta y pregunta si quieres compartirlo; nada se envía |
 
 ## Los otros agentes de la familia
