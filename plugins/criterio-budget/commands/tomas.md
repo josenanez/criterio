@@ -49,6 +49,7 @@ periodo, un proyecto, una ruta—, lo pide el propio comando.
 | FP&A · Ejecución contra aprobado | `/criterio-budget:variance-report` | Aprobado, ejecutado, comprometido, disponible y desviación por área y línea, contra la versión aprobada |
 | FP&A · Proyección al cierre del año | `/criterio-budget:forecast` | La proyección al cierre del año: la del área y dos calculadas, al ritmo y al plan, cada una con su supuesto escrito |
 | FP&A · Traslados y sus actas | `/criterio-budget:transfer-log` | Cada traslado, adición o reducción del presupuesto con el acta que lo aprueba, y los que no la tienen |
+| FP&A · La inversión | `/criterio-budget:capex-check` | Los proyectos de inversión que ejecutaron más de lo aprobado y los que ejecutan sin aprobación |
 | FP&A · Paquete del comité de presupuesto | `/criterio-budget:budget-committee-pack` | El material del comité de presupuesto como paquete de decisiones: cada una con su cifra, su cita y quién la toma |
 | Compartir · Compartir hallazgos | `/criterio-budget:share-findings` | Arma un resumen sin datos de lo que corrió este agente en esta carpeta y pregunta si quieres compartirlo; nada se envía |
 

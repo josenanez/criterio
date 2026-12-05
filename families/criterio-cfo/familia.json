@@ -229,6 +229,20 @@
         "senales": [
           "audit_request_unanswered"
         ]
+      },
+      {
+        "es": [
+          "Inversión",
+          "Proyectos de inversión sobre lo aprobado o sin aprobación"
+        ],
+        "en": [
+          "Capex",
+          "Investment projects over the approved amount or with no approval"
+        ],
+        "senales": [
+          "capex_over_approved",
+          "capex_without_approval"
+        ]
       }
     ]
   },
@@ -762,8 +776,26 @@
           }
         },
         {
-          "id": "budget-committee-pack",
+          "id": "capex-check",
           "n": 5,
+          "es": {
+            "etiqueta": "La inversión",
+            "entrada": "`presupuesto-<año>/50-inversion/`: cada proyecto con lo aprobado, lo ejecutado y su acta adicional",
+            "proceso": "Compara lo ejecutado de cada proyecto con lo aprobado y busca el acta de la diferencia",
+            "reporte": "Cada proyecto con lo aprobado, lo ejecutado y lo disponible",
+            "entrega": "Ninguna inversión sobre lo aprobado sin su acta"
+          },
+          "en": {
+            "etiqueta": "Capex",
+            "entrada": "`presupuesto-<año>/50-inversion/`: each project with approved, spent and additional minutes",
+            "proceso": "Compares each project's spend with the approved amount and looks for the minutes of the difference",
+            "reporte": "Each project with approved, spent and available",
+            "entrega": "No investment over the approved amount without its minutes"
+          }
+        },
+        {
+          "id": "budget-committee-pack",
+          "n": 6,
           "es": {
             "etiqueta": "Paquete del comité de presupuesto",
             "entrada": "Las fichas, `variance-report`, `forecast` y `transfer-log` del corte, y el acta del comité anterior en `40-actas/`",
@@ -781,7 +813,7 @@
         },
         {
           "id": "budget-wake",
-          "n": 6,
+          "n": 7,
           "es": {
             "etiqueta": "Qué toca hoy",
             "entrada": "La configuración y las fichas",
@@ -799,6 +831,7 @@
         },
         {
           "id": "share-findings",
+          "n": 8,
           "es": {
             "etiqueta": "Compartir hallazgos",
             "entrada": "El rastro local de las corridas de este agente, en `.criterio/corridas/`",
@@ -812,8 +845,7 @@
             "proceso": "The code builds a summary with no data —the plugin and its version, each command with how many times it ran and its median duration, each signal by its code with how many times it came up— and always asks whether you want to share it; nothing is sent (decision 0025)",
             "reporte": "The summary as is and, with a yes, the link to the repository's finding template, which the person opens",
             "entrega": "A summary with no data to share, only if you say yes"
-          },
-          "n": 7
+          }
         }
       ],
       "senales": [
@@ -861,6 +893,16 @@
           "id": "project_budget_mismatch",
           "es": "El presupuesto de un proyecto en su ficha no es el que tiene asignado el área",
           "en": "A project's budget in its record differs from what the area has assigned"
+        },
+        {
+          "id": "capex_over_approved",
+          "es": "Un proyecto de inversión ejecutó más de lo aprobado, sin acta",
+          "en": "An investment project spent more than approved, with no minutes"
+        },
+        {
+          "id": "capex_without_approval",
+          "es": "Un proyecto de inversión ejecuta sin valor aprobado",
+          "en": "An investment project is spending with no approved amount"
         }
       ],
       "area": "presupuesto",
@@ -1257,6 +1299,10 @@
     "budget-record": {
       "es": "La ficha del presupuesto: lo que el agente extrae de los documentos escritos —actas de aprobación y de traslado, lo que cada área declara, los compromisos del comité— con su cita",
       "en": "The budget record: what the agent extracts from written documents —approval and transfer minutes, what each area declares, the committee's commitments— with its citation"
+    },
+    "capex-record": {
+      "es": "Lo ejecutado de cada proyecto de inversión contra lo aprobado",
+      "en": "Each investment project's spend against the approved amount"
     },
     "close-checklist": {
       "es": "El checklist del cierre: el modelo de columnas, cómo se prueba cada tarea con su soporte, el calendario en días hábiles y el checklist recomendado por industria como borrador",

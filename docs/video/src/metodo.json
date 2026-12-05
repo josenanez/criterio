@@ -437,6 +437,11 @@
    [
     "cfo",
     "tomas",
+    "capex-record"
+   ],
+   [
+    "cfo",
+    "tomas",
     "committee-pack"
    ],
    [
@@ -931,7 +936,7 @@
    ]
   ],
   "agentes": 27,
-  "skills": 116,
+  "skills": 117,
   "compartidas": 24,
   "roles": 12
  },

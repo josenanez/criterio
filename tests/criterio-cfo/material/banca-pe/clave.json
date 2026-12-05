@@ -171,6 +171,10 @@
       "key": "andino-7101:2026-09/20-bancos/andino-7101/auxiliar-libros.csv:17"
     },
     {
+      "signal": "capex_over_approved",
+      "key": "capex:inv_01"
+    },
+    {
       "signal": "close_task_done_without_evidence",
       "key": "tarea:C-02"
     },

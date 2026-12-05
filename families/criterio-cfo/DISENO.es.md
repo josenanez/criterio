@@ -2,7 +2,7 @@
 
 # criterio-cfo · el diseño de la familia
 
-**Estado: construida y probada sobre material sintético.** Los 31 comandos, los diecinueve skills y el motor de cálculo
+**Estado: construida y probada sobre material sintético.** Los 31 comandos, los veinte skills y el motor de cálculo
 están construidos; el motor pasa su prueba determinista contra el material de cuatro industrias y
 dos entidades de control (`tests/criterio-cfo/`), y los agentes pasaron la ronda completa sobre las seis entidades ([las rondas](../../tests/evidencias/familias/cfo/RONDAS.md)).
 Alcance en [ADR 0006](../../docs/decisions/0006-scope-cfo.md); cómo se reparte el trabajo entre el
@@ -115,6 +115,8 @@ Dónde va cada documento, en la [estructura de carpetas recomendada](README.es.m
 | `spend_without_budget_line` | Hay gasto en una cuenta o centro de costo sin línea presupuestal |
 | `declared_vs_evidence` | El área se reporta dentro del presupuesto y los números no lo sostienen |
 | `project_budget_mismatch` | El presupuesto de un proyecto en su ficha no es el que tiene asignado el área |
+| `capex_over_approved` | Un proyecto de inversión ejecutó más de lo aprobado, sin acta |
+| `capex_without_approval` | Un proyecto de inversión ejecuta sin valor aprobado |
 
 **Áurea · Tesorería**
 
@@ -236,9 +238,10 @@ supuesto escrito, y la decisión del comité la toma una persona.
 | 2 | `variance-report` | Las fichas al corte y la versión aprobada vigente; si la organización usa la familia PMO, el presupuesto de cada proyecto en su ficha | Por área, línea y cuenta: aprobado, ejecutado, comprometido y disponible (aprobado menos ejecutado menos comprometido); la desviación del ejecutado contra el aprobado acumulado al corte, con su distribución mensual si existe, y si no existe lo dice; el presupuesto de cada proyecto contra el asignado al área | La tabla por área ordenada por desviación; las líneas sobre el umbral; el gasto sin línea presupuestal; los proyectos cuyo presupuesto no cuadra con el del área; estado declarado por el área contra estado evidenciado |
 | 3 | `forecast` | La ejecución al corte, `20-compromisos/` y la proyección de cada área en `30-proyecciones/` | Dos proyecciones calculadas, cada una con su supuesto escrito: al ritmo (el ejecutado más el mayor entre el promedio mensual por los meses que faltan y lo comprometido) y al plan (el ejecutado más lo que falta del aprobado según su distribución mensual); las compara con la proyección que entregó el área | Por área: aprobado, la proyección del área y las dos calculadas, con la diferencia de cada una; las áreas cuya proyección supera lo aprobado; las proyecciones que no se actualizaron en los días configurados |
 | 4 | `transfer-log` | Las versiones de `10-aprobado/` y las actas de `40-actas/` | Compara cada versión con la anterior, línea por línea: cada cambio de valor es un traslado, una adición o una reducción; lo cruza con el acta que lo aprueba por fecha, valor y líneas de origen y destino | El registro: fecha, origen, destino, valor, acta y estado (con acta, sin acta, acta sin cambio aplicado); los traslados dejan igual el total, y las adiciones y reducciones se muestran aparte |
-| 5 | `budget-committee-pack` | Las fichas, `variance-report`, `forecast` y `transfer-log` del corte, y el acta del comité anterior en `40-actas/` | Arma los puntos de decisión: líneas sobre el umbral, proyecciones sobre lo aprobado, traslados sin acta y los compromisos del comité anterior con su evidencia | El paquete en el formato común: cada decisión con su cifra, su cita y quién la toma; los compromisos del acta anterior con su estado; no recomienda la decisión |
-| 6 | `budget-wake` | La configuración y las fichas | Decide qué toca según la cadencia: cuando aparece un periodo nuevo en `10-contabilidad/`, antes de cada comité y una vez por semana para los compromisos | Lo que corrió y lo que encontró; si no toca nada, se calla |
-| 7 | `share-findings` | El rastro local de las corridas de este agente, en `.criterio/corridas/` | El código arma un resumen sin datos —el plugin y su versión, cada comando con cuántas veces corrió y su duración mediana, cada señal por su código con cuántas veces salió— y pregunta siempre si se quiere compartir; nada se envía (decisión 0025) | El resumen tal cual y, con un sí, el enlace a la plantilla de hallazgo del repositorio, que abre la persona |
+| 5 | `capex-check` | `presupuesto-<año>/50-inversion/`: cada proyecto con lo aprobado, lo ejecutado y su acta adicional | Compara lo ejecutado de cada proyecto con lo aprobado y busca el acta de la diferencia | Cada proyecto con lo aprobado, lo ejecutado y lo disponible |
+| 6 | `budget-committee-pack` | Las fichas, `variance-report`, `forecast` y `transfer-log` del corte, y el acta del comité anterior en `40-actas/` | Arma los puntos de decisión: líneas sobre el umbral, proyecciones sobre lo aprobado, traslados sin acta y los compromisos del comité anterior con su evidencia | El paquete en el formato común: cada decisión con su cifra, su cita y quién la toma; los compromisos del acta anterior con su estado; no recomienda la decisión |
+| 7 | `budget-wake` | La configuración y las fichas | Decide qué toca según la cadencia: cuando aparece un periodo nuevo en `10-contabilidad/`, antes de cada comité y una vez por semana para los compromisos | Lo que corrió y lo que encontró; si no toca nada, se calla |
+| 8 | `share-findings` | El rastro local de las corridas de este agente, en `.criterio/corridas/` | El código arma un resumen sin datos —el plugin y su versión, cada comando con cuántas veces corrió y su duración mediana, cada señal por su código con cuántas veces salió— y pregunta siempre si se quiere compartir; nada se envía (decisión 0025) | El resumen tal cual y, con un sí, el enlace a la plantilla de hallazgo del repositorio, que abre la persona |
 <!-- /cfo:comandos-tomas -->
 
 ## Los comandos de Áurea, en orden de importancia

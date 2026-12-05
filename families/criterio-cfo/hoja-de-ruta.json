@@ -487,6 +487,29 @@
     ],
     "prueba": "The engine against the key for all 43 entities: 431 signals raised, none extra and none in the controls; the round with the agents is pending"
    }
+  },
+  {
+   "incremento": 16,
+   "version": "2.1.0",
+   "estado": "en curso",
+   "industrias": [],
+   "paises": [],
+   "es": {
+    "titulo": "La inversión del año",
+    "entra": [
+     "Tomás compara lo ejecutado de cada proyecto de inversión con lo aprobado: lo que ejecutó de más sin un acta que apruebe la diferencia, y lo que ejecuta sin un valor aprobado",
+     "El comando capex-check, con su skill capex-record, y la carpeta 50-inversion del presupuesto"
+    ],
+    "prueba": "El motor contra la clave de las entidades del material, con la inversión sembrada; ronda enfocada con los agentes"
+   },
+   "en": {
+    "titulo": "The year's capex",
+    "entra": [
+     "Tomás compares each investment project's spend with the approved amount: overspend without minutes approving the difference, and spend with no approved amount",
+     "The capex-check command, with its capex-record skill, and the budget's 50-inversion folder"
+    ],
+    "prueba": "The engine against the key of the material's entities, with seeded capex; focused round with the agents"
+   }
   }
  ]
 }

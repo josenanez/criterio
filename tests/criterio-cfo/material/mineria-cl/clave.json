@@ -167,6 +167,10 @@
       "key": "andino-8901:2026-09/20-bancos/andino-8901/extracto.xlsx:17"
     },
     {
+      "signal": "capex_without_approval",
+      "key": "capex_sin:inv_04"
+    },
+    {
       "signal": "cash_below_minimum",
       "key": "caja:andino-8901"
     },

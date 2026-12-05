@@ -170,6 +170,10 @@
       "key": "bandeirante-2901:2026-09/20-bancos/bandeirante-2901/auxiliar-livros.csv:2"
     },
     {
+      "signal": "capex_without_approval",
+      "key": "capex_sin:inv_04"
+    },
+    {
       "signal": "close_task_done_without_evidence",
       "key": "tarea:C-02"
     },

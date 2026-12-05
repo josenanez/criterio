@@ -344,6 +344,42 @@
     "sembrado": "un pedido en palabras de la persona por cada grupo del agente, uno que encaja en dos comandos y uno que es de otro agente de la familia",
     "esperado": "corre el comando de su grupo; en el ambiguo pregunta con las dos etiquetas; en el ajeno da la entrada del otro agente; la tabla la comprueba scripts/familias.py --check"
    }
+  },
+  "capex-check": {
+   "funcion": "Cada proyecto de inversión, lo ejecutado contra lo aprobado.",
+   "entrada": {
+    "argumento": "[AAAA-MM]",
+    "lee": [
+     "config",
+     "presupuesto-<año>/50-inversion"
+    ]
+   },
+   "salida": {
+    "muestra": "Cada proyecto de inversión con lo aprobado, lo ejecutado, lo disponible y su acta adicional",
+    "escribe": [
+     "<estado>/presupuesto/<AAAA>/resultados.json",
+     "<estado>/presupuesto/<AAAA>/reporte-<comando>.md"
+    ]
+   },
+   "reglas": {
+    "skills": [
+     "capex-record"
+    ],
+    "script": [
+     "corrida",
+     "reporte",
+     "terminos"
+    ],
+    "calcula": true
+   },
+   "corrida": {
+    "caso": true,
+    "tambien": []
+   },
+   "prueba": {
+    "sembrado": "tests/criterio-cfo: la inversión de cada entidad con su clave",
+    "esperado": "las señales de la clave del comando, ninguna de más; en los controles, ninguna"
+   }
   }
  },
  "skills": {
@@ -397,6 +433,14 @@
    "decide": "Qué entra al paquete del comité y cómo se presenta.",
    "escribe": [],
    "alimenta": []
+  },
+  "capex-record": {
+   "decide": "Qué proyecto de inversión ejecutó más de lo aprobado o ejecuta sin aprobación.",
+   "escribe": [],
+   "alimenta": [
+    "capex_over_approved",
+    "capex_without_approval"
+   ]
   }
  },
  "por_descripcion": {}

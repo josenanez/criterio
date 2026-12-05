@@ -14,7 +14,7 @@ proyección al cierre del año con su supuesto escrito y cada traslado con su ac
 
 [English](README.md) · `criterio-budget` · Apache 2.0 · Una instancia por entidad
 
-**Estado: los nueve comandos construidos**, los seis skills y el motor de cálculo, probado contra
+**Estado: los diez comandos construidos**, los siete skills y el motor de cálculo, probado contra
 material sintético de cuatro industrias con una clave que el agente no ve y una entidad de
 control por país. **La extracción del agente pasó la [ronda completa](../../tests/evidencias/familias/cfo/RONDAS.md)** sobre las seis entidades; nada se ha corrido aún sobre los documentos de una organización. Nada se anuncia como terminado hasta que pasen los
 [criterios de aceptación](ACCEPTANCE.md).
@@ -47,7 +47,7 @@ cayó en una cuenta sin línea presupuestal y qué proyecto tiene en su ficha ot
 asignado al área.
 
 <!-- cfo:comandos · generado por scripts/familias.py; no se edita a mano -->
-### Los nueve comandos
+### Los diez comandos
 
 > Se escriben con el prefijo del plugin: `/criterio-budget:` y autocompletar hace el resto. Es la única forma que resuelve en una sesión de Claude Code.
 
@@ -59,6 +59,7 @@ asignado al área.
 | `/criterio-budget:variance-report` | Aprobado, ejecutado, comprometido, disponible y desviación por área y cuenta |
 | `/criterio-budget:forecast` | La proyección al cierre del año, con su supuesto declarado |
 | `/criterio-budget:transfer-log` | Cada traslado con su acta, y los que no la tienen |
+| `/criterio-budget:capex-check` | Ninguna inversión sobre lo aprobado sin su acta |
 | `/criterio-budget:budget-committee-pack` | El material del comité de presupuesto como paquete de decisiones |
 | `/criterio-budget:budget-wake` | Lo que toca hoy en el presupuesto; si no toca nada, se calla |
 | `/criterio-budget:share-findings` | Un resumen sin datos para compartir, solo si dices que sí |
@@ -69,13 +70,14 @@ reloj. Entre los dos, los cuatro que preparan el comité: qué cambió, la ejecu
 los traslados, y al final el paquete con los puntos de decisión.
 
 <!-- cfo:skills · generado por scripts/familias.py; no se edita a mano -->
-### Los seis skills
+### Los siete skills
 
 Se cargan solos cuando el tema aparece. Son el conocimiento que los comandos comparten, y se consultan como un manual.
 
 | Skill | Qué encapsula | De quién es |
 |---|---|---|
 | `budget-record` | La ficha del presupuesto: lo que el agente extrae de los documentos escritos —actas de aprobación y de traslado, lo que cada área declara, los compromisos del comité— con su cita | Propio |
+| `capex-record` | Lo ejecutado de cada proyecto de inversión contra lo aprobado | Propio |
 | `committee-pack` | El material del comité de presupuesto como paquete de decisiones: qué entra, cómo se presenta cada punto con su cifra y su cita, y los compromisos del comité anterior | Propio |
 | `finance-intake` | Qué documentos procesa la familia, dónde va cada uno, qué procesa el motor directamente y qué extrae el agente a la ficha | Copia de Clara · también en Áurea |
 | `forecast-method` | Las dos proyecciones al cierre del año —al ritmo y al plan—, sus supuestos, cómo se comparan con la del área y cuándo una proyección está vencida | Propio |

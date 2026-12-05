@@ -639,6 +639,28 @@ OPERACIONES = {
     "retail-br": ["venta_sin_liquidar", "puente_vieja"],
 }
 INTERFACES = {"banca": ["ach", "cajeros"], "cooperativas": ["corresponsales"]}
+# La inversión del año (capex-record): cada proyecto con lo aprobado, lo ejecutado y el acta que aprueba un
+# valor adicional. Los defectos se siembran aquí y la clave los registra.
+INVERSION = {"banca": ["sobre_aprobado", "sin_aprobacion"], "retail": ["sobre_aprobado"], "cooperativas": ["sin_aprobacion"],
+             "banca-pe": ["sobre_aprobado"], "mineria-cl": ["sin_aprobacion"], "banca-mx": ["sobre_aprobado"], "retail-br": ["sin_aprobacion"]}
+
+
+def inversion_material(e: dict, pr: Path, esperado: list) -> None:
+    s = INVERSION.get(e["carpeta"], [])
+    esc = e["escala"]
+    filas = [["proyecto", "nombre", "aprobado", "ejecutado", "aprobacion_adicional"],
+             ["INV-01", "Renovación de la plataforma", r2(800 * esc), r2(520 * esc), ""],
+             ["INV-02", "Adecuación de oficinas", r2(300 * esc), r2(345 * esc), f"presupuesto-{ANIO}/40-actas/acta-05-traslado.md"],
+             ["INV-03", "Equipos de cómputo", r2(150 * esc), r2(90 * esc), ""]]
+    if "sobre_aprobado" in s:
+        filas[1][3] = r2(910 * esc)
+        esperado.append(("capex_over_approved", "capex:inv_01"))
+    if "sin_aprobacion" in s:
+        filas.append(["INV-04", "Licencias de analítica", "", r2(60 * esc), ""])
+        esperado.append(("capex_without_approval", "capex_sin:inv_04"))
+    csv_(pr / "50-inversion" / f"inversion-{ANIO}.csv", filas)
+
+
 RECAUDO = {
     "banca": ["pago_sin_aplicar", "promesa_rota"],
     "cooperativas": ["aplicado_de_mas", "mora_sin_gestion"],
@@ -1248,6 +1270,7 @@ def generar(e: dict) -> dict:
         ej = sum(real[k])
         comp[k] = r2(0.96 * sum(v2[k]) - ej + 0.01 * esc)
         esperado.append(("committed_near_approved", f"com:{k[0]}:{k[1]}"))
+    inversion_material(e, pr, esperado)
     csv_(pr / "20-compromisos" / "compromisos-2026-09-30.csv",
          [["numero", "fecha", "area", "linea", "proveedor", "valor", "saldo_por_ejecutar"]] +
          [[f"OC-{i:04d}", "2026-09-15", a, l, tercero(500 + i), r2(comp[(a, l)] * 2), comp[(a, l)]] for i, (a, l, *_ ) in enumerate(LINEAS) if comp[(a, l)]])

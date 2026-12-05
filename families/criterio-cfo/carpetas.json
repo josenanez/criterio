@@ -181,6 +181,18 @@
           "patrones": [
             "^acta"
           ]
+        },
+        {
+          "carpeta": "50-inversion",
+          "agentes": [
+            "tomas"
+          ],
+          "es": "La inversión del año: cada proyecto con lo aprobado, lo ejecutado y el acta de un valor adicional",
+          "en": "The year's capex: each project with approved, spent and the minutes of any additional amount",
+          "patrones": [
+            "^inversion",
+            "^capex"
+          ]
         }
       ],
       "ruta": "presupuesto-\\d{4}"

@@ -181,6 +181,10 @@
       "key": "version:presupuesto-2026/30-proyecciones/proyeccion-comercial-2026-09-30.xlsx:Comercial:Publicidad"
     },
     {
+      "signal": "capex_without_approval",
+      "key": "capex_sin:inv_04"
+    },
+    {
       "signal": "cash_vs_forecast",
       "key": "proyeccion:andino-2301"
     },

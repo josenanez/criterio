@@ -14,7 +14,7 @@ stated assumption and every transfer with its minutes.
 
 [Español](README.es.md) · `criterio-budget` · Apache 2.0 · One instance per entity
 
-**Status: the nine commands are built**, along with the six skills and the calculation engine,
+**Status: the ten commands are built**, along with the seven skills and the calculation engine,
 tested against synthetic material from four industries with a key the agent never sees and one
 control entity per country. **The agent's extraction passed the [full round](../../tests/evidencias/familias/cfo/RONDAS.md)** on the six entities; nothing has been run yet on an organisation's documents. Nothing is announced as finished until the
 [acceptance criteria](ACCEPTANCE.md) pass.
@@ -47,7 +47,7 @@ spend landed on an account with no budget line and which project carries in its 
 other than the one assigned to the area.
 
 <!-- cfo:comandos · generado por scripts/familias.py; no se edita a mano -->
-### The nine commands
+### The ten commands
 
 > They are typed with the plugin prefix: `/criterio-budget:` and autocomplete does the rest. It is the only form that resolves in a Claude Code session.
 
@@ -59,6 +59,7 @@ other than the one assigned to the area.
 | `/criterio-budget:variance-report` | Approved, actual, committed, available and variance by area and account |
 | `/criterio-budget:forecast` | The year-end forecast, with its stated assumption |
 | `/criterio-budget:transfer-log` | Every transfer with its approval minutes, and those without |
+| `/criterio-budget:capex-check` | No investment over the approved amount without its minutes |
 | `/criterio-budget:budget-committee-pack` | The budget committee material as a decision pack |
 | `/criterio-budget:budget-wake` | What the budget needs today; silent when nothing does |
 | `/criterio-budget:share-findings` | A summary with no data to share, only if you say yes |
@@ -69,13 +70,14 @@ clock. Between them, the four that prepare the committee: what changed, actuals,
 the transfers, and at the end the pack with the decision points.
 
 <!-- cfo:skills · generado por scripts/familias.py; no se edita a mano -->
-### The six skills
+### The seven skills
 
 They load on their own when the subject comes up. They are the knowledge the commands share, and they are consulted like a manual.
 
 | Skill | What it encapsulates | Whose it is |
 |---|---|---|
 | `budget-record` | The budget record: what the agent extracts from written documents —approval and transfer minutes, what each area declares, the committee's commitments— with its citation | Own |
+| `capex-record` | Each investment project's spend against the approved amount | Own |
 | `committee-pack` | The budget committee material as a decision pack: what goes in, how each point is presented with its figure and citation, and the previous committee's commitments | Own |
 | `finance-intake` | Which documents the family processes, where each one goes, what the engine processes directly and what the agent extracts to the record | Copy of Clara's · also in Áurea |
 | `forecast-method` | The two year-end forecasts —at the current pace and to plan—, their assumptions, how they compare with the area's own and when a forecast is stale | Own |

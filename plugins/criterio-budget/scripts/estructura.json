@@ -111,6 +111,13 @@
           "patrones": [
             "^acta"
           ]
+        },
+        {
+          "carpeta": "50-inversion",
+          "patrones": [
+            "^inversion",
+            "^capex"
+          ]
         }
       ]
     }

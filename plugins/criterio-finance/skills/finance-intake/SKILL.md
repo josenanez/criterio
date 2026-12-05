@@ -42,7 +42,8 @@ finanzas/
         ├── 10-aprobado/
         ├── 20-compromisos/
         ├── 30-proyecciones/
-        └── 40-actas/
+        ├── 40-actas/
+        └── 50-inversion/
 estado-finanzas/
 ```
 
@@ -72,6 +73,7 @@ estado-finanzas/
 | `20-compromisos/` | Órdenes de compra y compromisos exportados del ERP, con la fecha de corte en el nombre | Tomás |
 | `30-proyecciones/` | La proyección de cada área, una por área y fecha | Tomás |
 | `40-actas/` | Actas del comité de presupuesto, de aprobación y de traslados | Tomás |
+| `50-inversion/` | La inversión del año: cada proyecto con lo aprobado, lo ejecutado y el acta de un valor adicional | Tomás |
 
 **`estado-finanzas/`** · Lo que escriben Clara, Tomás y Áurea: la configuración, las fichas, los informes y los índices. Ninguna persona lo edita, y ningún agente escribe fuera de aquí.
 <!-- /cfo:intake -->

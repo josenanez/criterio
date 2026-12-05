@@ -2,7 +2,7 @@
 
 # criterio-cfo · the family design
 
-**Status: built and tested on synthetic material.** The thirty-one commands, the nineteen skills and the calculation
+**Status: built and tested on synthetic material.** The thirty-one commands, the twenty skills and the calculation
 engine are built; the engine passes its deterministic test against the material of four industries
 and two control entities (`tests/criterio-cfo/`), and the agents passed the full round on the six entities ([the rounds](../../tests/evidencias/familias/cfo/RONDAS.md)).
 Scope in [ADR 0006](../../docs/decisions/0006-scope-cfo.md); how the work is split between the
@@ -116,6 +116,8 @@ rule 2). Where each document goes, in the [recommended folder structure](README.
 | `spend_without_budget_line` | There is spend in an account or cost centre with no budget line |
 | `declared_vs_evidence` | The area reports itself within budget and the numbers do not support it |
 | `project_budget_mismatch` | A project's budget in its record differs from what the area has assigned |
+| `capex_over_approved` | An investment project spent more than approved, with no minutes |
+| `capex_without_approval` | An investment project is spending with no approved amount |
 
 **Áurea · Treasury**
 
@@ -236,9 +238,10 @@ written assumption, and the committee's decision is made by a person.
 | 2 | `variance-report` | The records at cut-off and the approved version in force; if the organisation uses the PMO family, each project's budget in its record | By area, line and account: approved, actual, committed and available (approved minus actual minus committed); actual against approved accumulated to cut-off, with its monthly phasing if there is one, and saying so if there is not; each project's budget against the one assigned to the area | The table by area ordered by variance; lines over the threshold; spend with no budget line; projects whose budget does not tie out with the area's; status declared by the area against evidenced status |
 | 3 | `forecast` | Actual at cut-off, `20-compromisos/` and each area's forecast in `30-proyecciones/` | Two calculated forecasts, each with its written assumption: at run rate (actual plus the greater of the monthly average times the remaining months and what is committed) and at plan (actual plus what is left of the approved budget by its monthly phasing); compares them with the forecast the area delivered | By area: approved, the area's forecast and the two calculated ones, with the difference of each; areas whose forecast exceeds what was approved; forecasts not updated within the configured days |
 | 4 | `transfer-log` | The versions in `10-aprobado/` and the minutes in `40-actas/` | Compares each version with the previous one, line by line: every change in amount is a transfer, an addition or a reduction; matches it with the minutes that approve it by date, amount and source and destination lines | The log: date, source, destination, amount, minutes and status (with minutes, without minutes, minutes with no change applied); transfers leave the total unchanged, and additions and reductions are shown separately |
-| 5 | `budget-committee-pack` | The records, `variance-report`, `forecast` and `transfer-log` at cut-off, and the previous committee's minutes in `40-actas/` | Builds the decision points: lines over the threshold, forecasts over what was approved, transfers without minutes and the previous committee's commitments with their evidence | The pack in the common format: each decision with its figure, its citation and who makes it; the previous minutes' commitments with their status; it does not recommend the decision |
-| 6 | `budget-wake` | The configuration and the records | Decides what is due by cadence: when a new period appears in `10-contabilidad/`, before each committee and once a week for commitments | What ran and what it found; if nothing is due, it stays silent |
-| 7 | `share-findings` | The local trail of this agent's runs, in `.criterio/corridas/` | The code builds a summary with no data —the plugin and its version, each command with how many times it ran and its median duration, each signal by its code with how many times it came up— and always asks whether you want to share it; nothing is sent (decision 0025) | The summary as is and, with a yes, the link to the repository's finding template, which the person opens |
+| 5 | `capex-check` | `presupuesto-<año>/50-inversion/`: each project with approved, spent and additional minutes | Compares each project's spend with the approved amount and looks for the minutes of the difference | Each project with approved, spent and available |
+| 6 | `budget-committee-pack` | The records, `variance-report`, `forecast` and `transfer-log` at cut-off, and the previous committee's minutes in `40-actas/` | Builds the decision points: lines over the threshold, forecasts over what was approved, transfers without minutes and the previous committee's commitments with their evidence | The pack in the common format: each decision with its figure, its citation and who makes it; the previous minutes' commitments with their status; it does not recommend the decision |
+| 7 | `budget-wake` | The configuration and the records | Decides what is due by cadence: when a new period appears in `10-contabilidad/`, before each committee and once a week for commitments | What ran and what it found; if nothing is due, it stays silent |
+| 8 | `share-findings` | The local trail of this agent's runs, in `.criterio/corridas/` | The code builds a summary with no data —the plugin and its version, each command with how many times it ran and its median duration, each signal by its code with how many times it came up— and always asks whether you want to share it; nothing is sent (decision 0025) | The summary as is and, with a yes, the link to the repository's finding template, which the person opens |
 <!-- /cfo:comandos-tomas -->
 
 ## Áurea's commands, in order of importance

@@ -176,6 +176,14 @@
       "key": "andino-1101:2026-09/20-bancos/andino-1101/extracto.xlsx:17"
     },
     {
+      "signal": "capex_over_approved",
+      "key": "capex:inv_01"
+    },
+    {
+      "signal": "capex_without_approval",
+      "key": "capex_sin:inv_04"
+    },
+    {
       "signal": "cash_below_minimum",
       "key": "caja:andino-1101"
     },

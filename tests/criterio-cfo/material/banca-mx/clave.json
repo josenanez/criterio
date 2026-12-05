@@ -177,6 +177,10 @@
       "key": "andino-1301:2026-09/20-bancos/andino-1301/extracto.xlsx:17"
     },
     {
+      "signal": "capex_over_approved",
+      "key": "capex:inv_01"
+    },
+    {
       "signal": "cash_vs_forecast",
       "key": "proyeccion:pacifico-1302"
     },

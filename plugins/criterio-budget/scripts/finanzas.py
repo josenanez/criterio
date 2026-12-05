@@ -845,6 +845,7 @@ SEVERIDAD = {
     "settlement_short": 2, "fee_over_rate": 2, "sale_unsettled": 2,
     "payment_unidentified": 2, "payment_double_applied": 1, "payment_misapplied": 2, "customer_over_limit": 2,
     "overdue_without_action": 2, "promise_broken": 3, "contact_outside_hours": 2, "contact_too_frequent": 2,
+    "capex_over_approved": 2, "capex_without_approval": 1,
 }
 N.SEVERIDAD.update(SEVERIDAD)
 
@@ -1925,6 +1926,39 @@ def compromisos(cfg: dict, anio: str) -> dict:
     return out
 
 
+def inversion(cfg: dict, anio: str) -> dict:
+    """La inversión del año (capex-record), en `presupuesto-<año>/50-inversion/`: cada proyecto de inversión
+    con lo aprobado y lo ejecutado, y el acta que aprueba un valor adicional si la hay. Lo ejecutado por
+    encima de lo aprobado, o un proyecto con ejecución y sin aprobación, sin acta, es una señal."""
+    docs = cfg["_docs"]
+    out = {"archivo": None, "proyectos": [], "alertas": [], "no_procesado": []}
+    fs = buscar(docs / f"presupuesto-{anio}" / "50-inversion", "")
+    if not fs:
+        return out
+    p = fs[-1]
+    t = Tabla(p, ["proyecto", "ejecutado"], ["nombre", "aprobado", "aprobacion_adicional"], (cfg.get("columns") or {}).get("capex"))
+    out["archivo"] = rel(p, docs)
+    if t.faltan:
+        out["no_procesado"].append({"archivo": rel(p, docs), "motivo": f"faltan las columnas {', '.join(t.faltan)}"})
+        return out
+    for f in t.filas:
+        cod = str(f["proyecto"]).strip()
+        apr, eje = numero(f.get("aprobado")), numero(f["ejecutado"]) or 0.0
+        acta = str(f.get("aprobacion_adicional") or "").strip()
+        cita = t.cita(f, docs)
+        out["proyectos"].append({"proyecto": cod, "nombre": f.get("nombre") or "", "aprobado": apr, "ejecutado": eje,
+                                 "disponible": (apr - eje) if apr is not None else None, "acta": acta or None})
+        if acta:
+            continue
+        if not apr and eje > 0:
+            out["alertas"].append(alerta("capex_without_approval", f"{cod}: ejecutó {mon(eje)} y no tiene un valor aprobado ni un acta que lo apruebe",
+                                         cita, eje, clave=f"capex_sin:{N.norm(cod)}"))
+        elif apr and eje > apr + 0.5:
+            out["alertas"].append(alerta("capex_over_approved", f"{cod}: ejecutó {mon(eje)} sobre {mon(apr)} aprobados, sin un acta que apruebe la diferencia",
+                                         cita, eje - apr, clave=f"capex:{N.norm(cod)}"))
+    return out
+
+
 def proyecciones(cfg: dict, anio: str) -> list[dict]:
     docs = cfg["_docs"]
     out = []
@@ -2153,6 +2187,9 @@ def tomas(cfg: dict, anio: str, corte: str, hoy: dt.date) -> dict:
             if linea and apr is not None and abs(apr - (linea["aprobado"] or 0)) > 0.5:
                 alertas.append(alerta("project_budget_mismatch", f"{code}: la ficha del proyecto dice {mon(apr)} y el área tiene asignado {mon(linea['aprobado'])}",
                                       [{"archivo": r.name}] + linea["cita"][:1], apr - linea["aprobado"], clave=f"pry:{code}"))
+    inv = inversion(cfg, anio)
+    alertas += inv["alertas"]
+    no_proc += inv["no_procesado"]
     partes = {
         "variance-report": {"version_vigente": vig["version"], "archivo_vigente": vig["archivo"], "lineas": filas, "sin_linea": ej["sin_linea"],
                             "periodos": ej["periodos"], "compromisos": co.get("archivo"), "proyectos": proyectos},
@@ -2160,6 +2197,7 @@ def tomas(cfg: dict, anio: str, corte: str, hoy: dt.date) -> dict:
                      "supuestos": {"ritmo": "el ejecutado más el mayor entre el promedio mensual por los meses que faltan y lo comprometido",
                                    "plan": "el ejecutado más lo que falta del aprobado según su distribución mensual"}},
         "transfer-log": tr,
+        "capex-check": {"archivo": inv["archivo"], "proyectos": inv["proyectos"]},
         "budget-committee-pack": {"compromisos_comite": ficha.get("committee_commitments") or []},
     }
     # El presupuesto no tiene fechas que venzan en su ficha: lo que vence en el año es del cierre.
@@ -2624,6 +2662,7 @@ SENALES_DE = {
     "variance-report": {"variance_over_threshold", "committed_near_approved", "spend_without_budget_line", "declared_vs_evidence", "project_budget_mismatch"},
     "forecast": {"forecast_over_approved", "forecast_stale", "budget_version_mismatch"},
     "transfer-log": {"transfer_without_approval"},
+    "capex-check": {"capex_over_approved", "capex_without_approval"},
     "cash-position": {"cash_below_minimum", "cash_vs_forecast", "fx_exposure_over_limit"},
     "payment-check": {"payment_without_approval", "signatory_without_authority"},
     "debt-watch": {"covenant_at_risk", "maturity_near"},
@@ -2724,6 +2763,14 @@ def _cuerpo(r: dict, comando: str, p: dict | None) -> list[str]:
         l += ["| Área | Línea | Aprobado | Proyección del área | Al ritmo | Al plan |", "|---|---|---|---|---|---|"]
         l += [f"| {f['area']} | {f['linea']} | {_m(f['aprobado'])} | {_m(f.get('proyeccion_area'))}{' (' + f['proyeccion_area_fecha'] + ')' if f.get('proyeccion_area_fecha') else ''} | {_m(f['proyeccion_ritmo'])} | {_m(f['proyeccion_plan'])} |" for f in p["lineas"]]
         l += ["", f"**Al ritmo:** {p['supuestos']['ritmo']}. **Al plan:** {p['supuestos']['plan']}.", ""]
+    elif comando == "capex-check" and p:
+        if p["proyectos"]:
+            l += ["| Proyecto | Nombre | Aprobado | Ejecutado | Disponible | Acta adicional |", "|---|---|---|---|---|---|"]
+            l += [f"| {x['proyecto']} | {x['nombre'] or '—'} | {_m(x['aprobado'])} | {_m(x['ejecutado'])} | {_m(x['disponible'])} | {('`' + x['acta'] + '`') if x['acta'] else '—'} |"
+                  for x in p["proyectos"]]
+            l.append("")
+        else:
+            l += ["No hay inversión registrada en `50-inversion/` del presupuesto del año.", ""]
     elif comando == "transfer-log" and p:
         l += ["| Versión | Área | Línea | Valor | Tipo | Acta | Estado |", "|---|---|---|---|---|---|---|"]
         l += [f"| `{c['de']}` | {c['area']} | {c['linea']} | {_m(c['valor'])} | {c['tipo']} | {('`' + c['acta'] + '`') if c['acta'] else '—'} | {c['estado']} |" for c in p["cambios"]]
@@ -3701,6 +3748,17 @@ def selftest() -> int:
             ("overdue_without_action", "mora:F10"), ("payment_double_applied", "pago:R2"), ("payment_misapplied", "pago:R3:tercero"),
             ("payment_unidentified", "pago:R4"), ("promise_broken", "promesa:803:2026-09-15")])
 
+    # La inversión (capex-record).
+    import tempfile
+    with tempfile.TemporaryDirectory() as tmp:
+        di = Path(tmp)
+        (di / "presupuesto-2026" / "50-inversion").mkdir(parents=True)
+        (di / "presupuesto-2026" / "50-inversion" / "inversion-2026.csv").write_text(
+            "proyecto;nombre;aprobado;ejecutado;aprobacion_adicional\nINV-01;Core bancario;1000;1200;\nINV-02;Sucursal;500;650;Acta 07-2026\n"
+            "INV-03;Servidores;;300;\nINV-04;Licencias;400;380;\n", encoding="utf-8")
+        ri = inversion({"_docs": di}, "2026")
+        ok("capex-check: sobre lo aprobado sin acta y ejecución sin aprobación; con acta no es señal",
+           sorted((a["signal"], a["key"]) for a in ri["alertas"]), [("capex_over_approved", "capex:inv_01"), ("capex_without_approval", "capex_sin:inv_03")])
     print(f"\n{'OK' if not fallas else str(len(fallas)) + ' FALLAS'}")
     return 1 if fallas else 0
 

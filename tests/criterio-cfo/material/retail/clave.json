@@ -165,6 +165,10 @@
       "key": "andino-3701:2026-09/20-bancos/andino-3701/auxiliar-libros.csv:17"
     },
     {
+      "signal": "capex_over_approved",
+      "key": "capex:inv_01"
+    },
+    {
       "signal": "contact_outside_hours",
       "key": "hora:37002:2026-09-08:20:15"
     },

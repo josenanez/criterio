@@ -153,7 +153,8 @@ finanzas/
         ├── 10-aprobado/
         ├── 20-compromisos/
         ├── 30-proyecciones/
-        └── 40-actas/
+        ├── 40-actas/
+        └── 50-inversion/
 estado-finanzas/
 ```
 
@@ -183,6 +184,7 @@ estado-finanzas/
 | `20-compromisos/` | Purchase orders and commitments exported from the ERP, with the cut-off date in the name | Tomás |
 | `30-proyecciones/` | Each area's forecast, one per area and date | Tomás |
 | `40-actas/` | Minutes of the budget committee, of approvals and of transfers | Tomás |
+| `50-inversion/` | The year's capex: each project with approved, spent and the minutes of any additional amount | Tomás |
 
 **`estado-finanzas/`** · What Clara, Tomás and Áurea write: the configuration, the records, the reports and the indexes. No person edits it, and no agent writes anywhere else.
 <!-- /cfo:carpetas -->
@@ -233,7 +235,7 @@ lives. **Each agent page stands on its own** — somebody can install one withou
 | | What it answers for | What it never does | Its page | Its tests |
 |---|---|---|---|---|
 | **Clara** · controller | The monthly close with its checklist and evidence, bank and account reconciliations, e-invoices against the books, and the auditor's package | It does not post entries, does not sign and does not declare the close status | [criterio-finance](../../plugins/criterio-finance/README.md) · 13 commands, 10 skills | [results](../../tests/criterio-finance/RESULTADOS.md) |
-| **Tomás** · FP&A | The approved budget against actual and committed spend, the year-end forecast, budget transfers and the budget committee pack | It does not approve transfers, does not recommend the committee's decision and does not declare any area's status | [criterio-budget](../../plugins/criterio-budget/README.md) · 9 commands, 6 skills | [results](../../tests/criterio-budget/RESULTADOS.md) |
+| **Tomás** · FP&A | The approved budget against actual and committed spend, the year-end forecast, budget transfers and the budget committee pack | It does not approve transfers, does not recommend the committee's decision and does not declare any area's status | [criterio-budget](../../plugins/criterio-budget/README.md) · 10 commands, 7 skills | [results](../../tests/criterio-budget/RESULTADOS.md) |
 | **Áurea** · treasury | Cash against its minimum and projection, each scheduled payment against who may approve it, currency exposure against its limit, and debt against its maturity and its covenants | It does not move money, make payments or log into a bank portal, and it does not recommend an investment, a financing or a hedge | [criterio-treasury](../../plugins/criterio-treasury/README.md) · 9 commands, 5 skills | [results](../../tests/criterio-treasury/RESULTADOS.md) |
 | **Rostrum** · the portal | Publishing what the agents write where the team will see it, and taking the question from whoever will not open a folder | **Never writes the state or recalculates anything**, and decides nothing | [criterio-server](../../plugins/criterio-server/README.md) · 3 commands, one for every family | [results](../../tests/criterio-server/RESULTADOS.md) |
 <!-- /cfo:familia-agentes -->
@@ -413,19 +415,21 @@ The family grows in increments. Each one is a version with its full test and its
 | 1.8.0 | Released | **Siigo, Alegra, SAP Business One and Odoo exports**<br>· The trial balance, ledger, chart of accounts, receivables and payables ageing and bank reconciliation of Siigo Nube, Alegra, SAP Business One and Odoo, read without asking from the headers of real exports, title rows included<br>· Clara raises a balance contrary to an account's nature —a bank or inventory with a credit balance— when the nature is the account's own, not its class's<br>· Tomás processes the budget execution report the ERP exports when there is no approved monthly version; Áurea gives the book cash position when the statement is missing<br>· Clara installs with no invoices to match; payables reconcile by magnitude; an unapproved recommended checklist raises no overdue tasks | Clara, Tomás and Áurea on the four ERPs: receivables and payables that do not tie to their subledger, the missing statement, the bank and inventory with credit balances in Siigo and Alegra, the ERP budget execution read line by line; what the analyst wrote before running; José's test with synthesised real exports (2026-12-01) |
 | 1.9.0 | Released | **More industries: oil and gas, professional services, construction, logistics and energy**<br>· Test material for oil and gas in Argentina, oil and gas in Peru, professional services in Guatemala, construction in Argentina, logistics in Paraguay and energy in Costa Rica, with their documents, figures and situations | Áurea, Clara and Tomás on the 6 entities: every expected signal in each (14, 12, 11, 14, 10, 15), none extra |
 | 2.0.0 | Released | **Operational reconciliation and collections: core interfaces, suspense accounts, acquirers and receivables**<br>· Clara reconciles every core interface against what was posted, batch by batch: ACH, clearing, ATMs, banking agents or the card switch<br>· Suspense and unapplied accounts, with every item's age and every account's owner<br>· Card and gateway sales against the acquirer's settlement and its agreed rate<br>· Áurea matches every payment received with its application, receivables by age with the policy's limit and overdue days, and every collection action with its promise and the contact limits the organisation sets<br>· The ops-reconcile, acquirer-check and collections-check commands, with their skills operational-reconciliation, suspense-accounts, acquirer-settlement, collection-record, receivables-aging and collection-management | The engine against the key for all 43 entities: 431 signals raised, none extra and none in the controls; the round with the agents is pending |
+| 2.1.0 | In progress | **The year's capex**<br>· Tomás compares each investment project's spend with the approved amount: overspend without minutes approving the difference, and spend with no approved amount<br>· The capex-check command, with its capex-record skill, and the budget's 50-inversion folder | The engine against the key of the material's entities, with seeded capex; focused round with the agents |
 
 <!-- /hoja de ruta -->
 
-## The family's nineteen skills
+## The family's twenty skills
 
 <!-- cfo:skills-familia · generado por scripts/familias.py; no se edita a mano -->
-Nineteen distinct skills across the three agents. **The ones they share are literal copies, not an imported module**: an installed plugin has to run on its own. `scripts/sincronizar.py` copies them and `scripts/sincronizar.py --check` fails if they drift.
+Twenty distinct skills across the three agents. **The ones they share are literal copies, not an imported module**: an installed plugin has to run on its own. `scripts/sincronizar.py` copies them and `scripts/sincronizar.py --check` fails if they drift.
 
 | Skill | Clara | Tomás | Áurea |
 |---|:--:|:--:|:--:|
 | `acquirer-settlement` | ● | · | · |
 | `audit-support` | ● | · | · |
 | `budget-record` | · | ● | · |
+| `capex-record` | · | ● | · |
 | `close-checklist` | ● | · | · |
 | `close-record` | ● | · | · |
 | `collection-management` | · | · | ● |
@@ -454,7 +458,7 @@ documentation.**
 | Agent | Installs as | Its test |
 |---|---|---|
 | **Clara** · Controller | `criterio-finance` · 13 commands, 10 skills | The engine, tested; with the agent, every entitie in the material, up to round 17 · [results](../../tests/criterio-finance/RESULTADOS.md) |
-| **Tomás** · FP&A | `criterio-budget` · 9 commands, 6 skills | The engine, tested; with the agent, every entitie in the material, up to round 17 · [results](../../tests/criterio-budget/RESULTADOS.md) |
+| **Tomás** · FP&A | `criterio-budget` · 10 commands, 7 skills | The engine, tested; with the agent, every entitie in the material, up to round 17 · [results](../../tests/criterio-budget/RESULTADOS.md) |
 | **Áurea** · Treasury | `criterio-treasury` · 9 commands, 5 skills | The engine, tested; with the agent, every entitie in the material, up to round 17 · [results](../../tests/criterio-treasury/RESULTADOS.md) |
 | **Rostrum** · the portal | `criterio-server` · 3 commands, for every family | — |
 
