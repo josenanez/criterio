@@ -46,6 +46,9 @@
      "estado civil",
      "fotografía"
     ]
+   },
+   "compensation": {
+    "gap_pct": 30
    }
   },
   "candido": {
@@ -1104,6 +1107,10 @@
   {
    "signal": "candidate_not_answered",
    "key": "respuesta:CAN-A09"
+  },
+  {
+   "signal": "profile_without_band",
+   "key": "sinbanda:pv_07"
   }
  ]
 }

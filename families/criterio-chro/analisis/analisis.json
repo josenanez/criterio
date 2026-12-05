@@ -2024,10 +2024,10 @@
    },
    "parrafos": {
     "es": [
-     "14 defectos registrados, cada uno con su origen, su corrección y la corrida que la verificó: 13 verificados y 1 por verificar. 9 vinieron del material, la clave o el arnés de pruebas, no de los agentes."
+     "14 defectos registrados, cada uno con su origen, su corrección y la corrida que la verificó: 14 verificados y 0 por verificar. 9 vinieron del material, la clave o el arnés de pruebas, no de los agentes."
     ],
     "en": [
-     "14 defects logged, each with its origin, its fix and the run that verified it: 13 verified and 1 to verify. 9 came from the material, the key or the test harness, not from the agents."
+     "14 defects logged, each with its origin, its fix and the run that verified it: 14 verified and 0 to verify. 9 came from the material, the key or the test harness, not from the agents."
     ]
    },
    "tabla": {

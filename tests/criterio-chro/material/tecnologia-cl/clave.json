@@ -41,6 +41,9 @@
      "estado civil",
      "fotografía"
     ]
+   },
+   "compensation": {
+    "gap_pct": 30
    }
   },
   "candido": {
@@ -746,6 +749,10 @@
   {
    "signal": "interview_protected_question",
    "key": "guia:vac_24:religion"
+  },
+  {
+   "signal": "offer_outside_band",
+   "key": "oferta:can_301"
   }
  ]
 }

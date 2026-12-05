@@ -36,7 +36,7 @@ You answer for job profiles and the duties manual. She comes with every profile 
 **What it can answer:** which profile has no occupation, which skill of its occupation it leaves out, which requirement no task supports, which profile asks for age, marital status or sensitive data, which profile asks for a degree its occupation does not require and which profiles are the same one under another name.
 
 <!-- chro:comandos · generado por scripts/familias.py; no se edita a mano -->
-### The nine commands
+### The ten commands
 
 > They are typed with the plugin prefix: `/criterio-roles:` and autocomplete does the rest. It is the only form that resolves in a Claude Code session.
 
@@ -49,6 +49,7 @@ You answer for job profiles and the duties manual. She comes with every profile 
 | `/criterio-roles:profile-check` | Each profile against its standard |
 | `/criterio-roles:profile-language` | The requirements that ask for what cannot be asked |
 | `/criterio-roles:profile-map` | The map of the organisation's profiles |
+| `/criterio-roles:salary-check` | Pay against its own rule, with no personal data |
 | `/criterio-roles:roles-wake` | What is due today in the profiles |
 | `/criterio-roles:share-findings` | A summary with no data, only on a yes |
 <!-- /chro:comandos -->
@@ -56,7 +57,7 @@ You answer for job profiles and the duties manual. She comes with every profile 
 `roles-setup` comes first because the others need it, and `roles-wake` is the one you put on a clock. Between them, the ones that prepare the work: what changed, a new profile from its occupation, profiles against their occupation, what cannot be asked for and the map.
 
 <!-- chro:skills · generado por scripts/familias.py; no se edita a mano -->
-### The three skills
+### The four skills
 
 They load on their own when the subject comes up. They are the knowledge the commands share, and they are consulted like a manual.
 
@@ -64,6 +65,7 @@ They load on their own when the subject comes up. They are the knowledge the com
 |---|---|---|
 | `occupation-standard` | The occupational standard: the official CUOC or O*NET download, each occupation's code, the O*NET importance threshold, the skill level and how the organisation's education maps to ISCED | Own |
 | `profile-record` | How a job profile goes into the record: its occupation, its tasks, each requirement with the task and standard element behind it, its education, what does not apply with its reason, and its review | Own |
+| `salary-bands` | Salaries against their profile's band and between peers in the same profile | Own |
 | `talent-intake` | The recommended structure of the talent folder, what goes in each folder and which agent uses it, how profiles, candidate folders and exports are named, and what is never asked for or processed | Own · also in Cándido |
 <!-- /chro:skills -->
 

@@ -46,6 +46,9 @@
      "estado civil",
      "fotografía"
     ]
+   },
+   "compensation": {
+    "gap_pct": 30
    }
   },
   "candido": {
@@ -1109,6 +1112,14 @@
   {
    "signal": "reference_contradicts_cv",
    "key": "contradice:CAN-901:ana_gil"
+  },
+  {
+   "signal": "pay_gap_unexplained",
+   "key": "brecha:ps_02"
+  },
+  {
+   "signal": "offer_without_band",
+   "key": "oferta_sin_banda:can_909"
   }
  ]
 }

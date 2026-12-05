@@ -8,6 +8,9 @@
     "education_level_inconsistent": "El nivel de estudios que pide el perfil no corresponde al nivel de competencia de su ocupación",
     "profiles_overlap": "Dos perfiles comparten la ocupación y la mayor parte de sus requisitos",
     "profile_review_overdue": "Un perfil pasó su fecha de revisión",
+    "salary_outside_band": "Un salario está fuera de la banda de su perfil",
+    "profile_without_band": "Un perfil con personas no tiene banda salarial",
+    "pay_gap_unexplained": "Dos personas del mismo perfil tienen una diferencia mayor que la de la política, sin justificación",
     "claim_without_support": "La hoja de vida afirma un título, una certificación o un empleo sin el documento que lo soporte",
     "certification_expired": "Una certificación que el perfil exige venció antes de la postulación",
     "employment_dates_differ": "Las fechas de un empleo en la hoja de vida no son las de su certificado laboral",
@@ -29,7 +32,9 @@
     "reference_without_consent": "Se consultó una referencia sin la autorización del candidato",
     "reference_contradicts_cv": "Una referencia contradice la hoja de vida",
     "decision_without_record": "Una vacante se cerró sin registro de quién decidió ni con qué evidencia",
-    "candidate_not_answered": "Un candidato de una vacante cerrada no recibió respuesta en el plazo de la política"
+    "candidate_not_answered": "Un candidato de una vacante cerrada no recibió respuesta en el plazo de la política",
+    "offer_outside_band": "Una oferta está fuera de la banda del perfil, sin excepción aprobada",
+    "offer_without_band": "Una oferta no tiene banda contra la cual compararse"
   },
   "comandos": {
     "roles-setup": "Instalación",
@@ -38,6 +43,7 @@
     "profile-check": "Los perfiles contra su ocupación",
     "profile-language": "Lo que un perfil no puede pedir",
     "profile-map": "El mapa de los perfiles",
+    "salary-check": "Las bandas salariales",
     "roles-wake": "Qué toca hoy",
     "share-findings": "Compartir hallazgos",
     "talent-setup": "Instalación",
@@ -46,6 +52,7 @@
     "cv-check": "Las hojas de vida contra sus soportes",
     "candidate-fit": "Cada candidato contra el perfil",
     "selection-check": "La evaluación, igual para todos",
+    "offer-check": "Las ofertas",
     "privacy-check": "La autorización y la conservación de los datos",
     "vacancy-status": "Las vacantes contra su plazo",
     "talent-wake": "Qué toca hoy"

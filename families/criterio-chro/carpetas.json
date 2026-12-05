@@ -114,8 +114,8 @@
           "agentes": [
             "candido"
           ],
-          "es": "Lo que registra la organización al evaluar: dónde publicó cada vacante, la guía de entrevista y lo que se registró de cada candidato, las pruebas, las verificaciones de títulos, las referencias y las decisiones",
-          "en": "What the organisation records while assessing: where each vacancy was posted, the interview guide and what was recorded for each candidate, tests, credential checks, references and decisions",
+          "es": "Lo que registra la organización al evaluar: dónde publicó cada vacante, la guía de entrevista y lo que se registró de cada candidato, las pruebas, las verificaciones de títulos, las referencias las decisiones y las ofertas",
+          "en": "What the organisation records while assessing: where each vacancy was posted, the interview guide and what was recorded for each candidate, tests, credential checks, references decisions and offers",
           "patrones": [
             "^publicaciones",
             "^guia",
@@ -123,7 +123,21 @@
             "^pruebas",
             "^verificaciones",
             "^referencias",
-            "^decisiones"
+            "^decisiones",
+            "^ofertas"
+          ]
+        },
+        {
+          "carpeta": "70-compensacion",
+          "agentes": [
+            "norma",
+            "candido"
+          ],
+          "es": "Las bandas salariales de cada perfil y los salarios de cada persona, por su código",
+          "en": "Each profile's salary band and each person's salary, by code",
+          "patrones": [
+            "^bandas",
+            "^salarios"
           ]
         }
       ]

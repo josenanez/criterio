@@ -40,5 +40,8 @@
   },
   "execution": {
     "workers": 1
+  },
+  "compensation": {
+    "gap_pct": null
   }
 }

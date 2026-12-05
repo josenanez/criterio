@@ -439,6 +439,7 @@ SEVERIDAD = {
     "interview_protected_question": 1, "reference_without_consent": 1, "credential_not_found": 1,
     "interview_without_guide": 2, "interview_requirement_missing": 2, "assessment_inconsistent": 2, "decision_without_record": 2,
     "reference_contradicts_cv": 2, "credential_not_verified": 2, "vacancy_single_channel": 3, "interview_off_guide": 3, "candidate_not_answered": 3,
+    "salary_outside_band": 2, "pay_gap_unexplained": 2, "profile_without_band": 3, "offer_outside_band": 2, "offer_without_band": 3,
 }
 N.SEVERIDAD.update(SEVERIDAD)
 
@@ -571,6 +572,92 @@ def _cubre(req: dict, elemento: dict) -> bool:
     return norm(elemento["nombre"]) in norm(req.get("text"))
 
 
+def bandas(cfg: dict, no_proc: list) -> tuple[dict, Path | None]:
+    """Las bandas salariales de la organización, en `70-compensacion/bandas.*`: perfil, mínimo y máximo."""
+    docs = cfg["_docs"]
+    t = leer_tabla(docs, "70-compensacion", ("bandas", "bands", "faixas"), ["perfil", "minimo", "maximo"], [], {
+        "perfil": ["perfil", "id_perfil", "cargo", "profile"], "minimo": ["minimo", "min", "desde", "minimum"],
+        "maximo": ["maximo", "max", "hasta", "maximum"]}, (cfg.get("columns") or {}).get("bands"), no_proc, "las bandas salariales")
+    out = {}
+    for x in t.filas if t else []:
+        lo, hi = numero(x["minimo"]), numero(x["maximo"])
+        if lo is not None and hi is not None:
+            out[x["perfil"]] = {"minimo": lo, "maximo": hi, "cita": t.cita(x, docs)}
+    return out, (t.ruta if t else None)
+
+
+def compensacion(cfg: dict, no_proc: list) -> tuple[dict, list]:
+    """Los salarios contra su banda y entre pares (salary-bands). Cada persona por su código, nunca por
+    su nombre ni por un atributo personal: la equidad se mide entre quienes tienen el mismo perfil, y una
+    diferencia mayor que `compensation.gap_pct` sin una justificación registrada es una señal."""
+    docs = cfg["_docs"]
+    al: list[dict] = []
+    banda, _ = bandas(cfg, no_proc)
+    gap = numero((cfg.get("compensation") or {}).get("gap_pct"))
+    t = leer_tabla(docs, "70-compensacion", ("salarios", "salaries", "salarios-por-cargo"), ["persona", "perfil", "salario"], ["justificacion"], {
+        "persona": ["persona", "codigo", "empleado", "id"], "perfil": ["perfil", "id_perfil", "cargo"], "salario": ["salario", "salary", "basico"],
+        "justificacion": ["justificacion", "motivo", "razon", "justification"]}, (cfg.get("columns") or {}).get("salaries"), no_proc, "los salarios")
+    por_perfil: dict[str, list] = {}
+    filas = []
+    for x in t.filas if t else []:
+        v = numero(x["salario"])
+        if v is None:
+            continue
+        b = banda.get(x["perfil"])
+        cita = t.cita(x, docs)
+        fila = {"persona": x["persona"], "perfil": x["perfil"], "salario": v, "minimo": b["minimo"] if b else None,
+                "maximo": b["maximo"] if b else None, "en_banda": (b["minimo"] <= v <= b["maximo"]) if b else None}
+        filas.append(fila)
+        por_perfil.setdefault(x["perfil"], []).append((x, v, cita))
+        if b and not fila["en_banda"]:
+            lado = "debajo del mínimo" if v < b["minimo"] else "encima del máximo"
+            al.append(alerta("salary_outside_band", f"{x['persona']} · {x['perfil']}: el salario está {lado} de su banda", [cita, b["cita"]],
+                             monto=v, clave=f"banda:{N.norm(x['persona'])}"))
+    if t and banda is not None:
+        for pid in sorted(por_perfil):
+            if pid not in banda:
+                al.append(alerta("profile_without_band", f"{pid}: {len(por_perfil[pid])} persona{'s' if len(por_perfil[pid]) != 1 else ''} en un perfil sin banda salarial",
+                                 [c for _, _, c in por_perfil[pid]][:3], clave=f"sinbanda:{N.norm(pid)}"))
+    if gap:
+        for pid, xs in sorted(por_perfil.items()):
+            if len(xs) < 2:
+                continue
+            lo, hi = min(xs, key=lambda z: z[1]), max(xs, key=lambda z: z[1])
+            if lo[1] > 0 and (hi[1] - lo[1]) / lo[1] * 100 > gap and not (lo[0].get("justificacion") or hi[0].get("justificacion")):
+                al.append(alerta("pay_gap_unexplained", f"{pid}: entre {lo[0]['persona']} y {hi[0]['persona']} hay {round((hi[1] - lo[1]) / lo[1] * 100, 1)} % de "
+                                 f"diferencia en el mismo perfil, más que el {gap:g} % de la política, y ninguna justificación registrada",
+                                 [lo[2], hi[2]], clave=f"brecha:{N.norm(pid)}"))
+    return {"personas": filas, "bandas": len(banda), "gap_pct": gap}, al
+
+
+def ofertas(cfg: dict, vac: dict, no_proc: list) -> tuple[dict, list]:
+    """Cada oferta contra la banda del perfil de su vacante (offer-record), en `60-evaluacion/ofertas.*`. Una
+    oferta fuera de la banda necesita la aprobación de la excepción, registrada en la misma fila."""
+    docs = cfg["_docs"]
+    al: list[dict] = []
+    banda, _ = bandas(cfg, [])
+    t = leer_tabla(docs, "60-evaluacion", ("ofertas", "offers", "propostas"), ["vacante", "candidato", "salario"], ["fecha", "aprobacion_excepcion"], {
+        "aprobacion_excepcion": ["aprobacion_excepcion", "excepcion", "aprobacion", "exception_approval"]},
+        (cfg.get("columns") or {}).get("offers"), no_proc, "las ofertas")
+    filas = []
+    for x in t.filas if t else []:
+        v = numero(x["salario"])
+        pid = (vac.get(x["vacante"]) or {}).get("perfil") or ""
+        b = banda.get(pid)
+        cita = t.cita(x, docs)
+        fila = {"vacante": x["vacante"], "candidato": x["candidato"], "perfil": pid or None, "salario": v,
+                "minimo": b["minimo"] if b else None, "maximo": b["maximo"] if b else None,
+                "en_banda": (b["minimo"] <= v <= b["maximo"]) if b and v is not None else None, "excepcion": bool(x.get("aprobacion_excepcion"))}
+        filas.append(fila)
+        if not b:
+            al.append(alerta("offer_without_band", f"{x['vacante']} · {x['candidato']}: la oferta no tiene contra qué banda compararse (perfil {pid or 'sin perfil'})",
+                             cita, clave=f"oferta_sin_banda:{N.norm(x['candidato'])}"))
+        elif v is not None and fila["en_banda"] is False and not fila["excepcion"]:
+            al.append(alerta("offer_outside_band", f"{x['vacante']} · {x['candidato']}: la oferta está fuera de la banda del perfil {pid} y no registra "
+                             "la aprobación de la excepción", [cita, b["cita"]], monto=v, clave=f"oferta:{N.norm(x['candidato'])}"))
+    return {"ofertas": filas}, al
+
+
 def norma(cfg: dict, periodo: str, hoy: dt.date) -> dict:
     _pais(cfg)
     docs = cfg["_docs"]
@@ -692,7 +779,10 @@ def norma(cfg: dict, periodo: str, hoy: dt.date) -> dict:
     ley = (sensibles().get("leyes") or {}).get(((cfg.get("entity") or {}).get("country") or "").upper())
     if ley and any(a["signal"] == "requirement_not_allowed" for a in al):
         fuentes.append(ley["fuente"])
+    comp, al_comp = compensacion(cfg, no_proc)
+    al += al_comp
     partes = {
+        "salary-check": comp,
         "roles-scan": {"perfiles": len(perfiles), "estandar": est["estandar"] if est else None,
                        "ocupaciones": len(est["ocupaciones"]) if est else 0, "fuentes": fuentes},
         "profile-check": {"perfiles": perfiles, "fuentes": fuentes},
@@ -1123,8 +1213,11 @@ def candido(cfg: dict, periodo: str, hoy: dt.date) -> dict:
 
     ev, al_ev = evaluacion(cfg, hoy, vac, ats, perfil, no_proc)
     al += al_ev
+    of, al_of = ofertas(cfg, vac, no_proc)
+    al += al_of
     partes = {
         "selection-check": ev,
+        "offer-check": of,
         "talent-scan": {"candidatos": len(candidatos), "vacantes": len(vacantes), "perfiles": len(perfiles), "perfiles_de": de_periodo},
         "cv-check": {"candidatos": candidatos},
         "candidate-fit": {"candidatos": candidatos, "perfiles": {k: {"titulo": v.get("title")} for k, v in perfil.items()}},
@@ -1230,6 +1323,8 @@ SENALES_DE = {
     "candidate-fit": {"requirement_not_evidenced"},
     "privacy-check": {"protected_data_received", "consent_missing", "retention_exceeded"},
     "vacancy-status": {"vacancy_past_target", "vacancy_filled_late", "vacancy_without_approval"},
+    "salary-check": {"salary_outside_band", "profile_without_band", "pay_gap_unexplained"},
+    "offer-check": {"offer_outside_band", "offer_without_band"},
     "selection-check": {"vacancy_single_channel", "interview_without_guide", "interview_off_guide", "interview_requirement_missing",
                         "interview_protected_question", "assessment_inconsistent", "credential_not_found", "credential_not_verified",
                         "reference_without_consent", "reference_contradicts_cv", "decision_without_record", "candidate_not_answered"},
@@ -1248,6 +1343,24 @@ def _si(b) -> str:
 def _cuerpo(r: dict, comando: str, p: dict | None) -> list[str]:
     l: list[str] = []
     if not p:
+        return l
+    if comando == "salary-check":
+        if p["personas"]:
+            l += ["| Persona | Perfil | Salario | Mínimo | Máximo | En la banda |", "|---|---|---|---|---|---|"]
+            l += [f"| {x['persona']} | {x['perfil']} | {N.mon(x['salario'])} | {N.mon(x['minimo']) if x['minimo'] is not None else '—'} | "
+                  f"{N.mon(x['maximo']) if x['maximo'] is not None else '—'} | {'—' if x['en_banda'] is None else _si(x['en_banda'])} |" for x in p["personas"]]
+            l.append("")
+        l += ["Cada persona por su código: la equidad se mide entre quienes tienen el mismo perfil, nunca por un dato personal. La decisión es de la persona.", ""]
+        return l
+    if comando == "offer-check":
+        if p["ofertas"]:
+            l += ["| Vacante | Candidato | Perfil | Oferta | Mínimo | Máximo | En la banda | Excepción aprobada |", "|---|---|---|---|---|---|---|---|"]
+            l += [f"| {x['vacante']} | {x['candidato']} | {x['perfil'] or '—'} | {N.mon(x['salario']) if x['salario'] is not None else '—'} | "
+                  f"{N.mon(x['minimo']) if x['minimo'] is not None else '—'} | {N.mon(x['maximo']) if x['maximo'] is not None else '—'} | "
+                  f"{'—' if x['en_banda'] is None else _si(x['en_banda'])} | {_si(x['excepcion'])} |" for x in p["ofertas"]]
+            l.append("")
+        else:
+            l += ["No hay ofertas registradas en `60-evaluacion/ofertas`.", ""]
         return l
     if comando == "selection-check":
         l += [f"**Guías de entrevista:** {p['guias']} · **Entrevistas:** {p['entrevistas']} · **Pruebas:** {p['pruebas']} · **Verificaciones:** {p['verificaciones']} · "
@@ -1671,6 +1784,27 @@ def selftest() -> int:
             ("interview_requirement_missing", "entrevistareq:C-2:r2"), ("interview_without_guide", "singuia:v_3"), ("reference_contradicts_cv", "contradice:C-2:luis_paz"),
             ("reference_without_consent", "referencia:C-2:luis_paz"), ("vacancy_single_channel", "canales:v_2")])
         ok("selection-check: una pregunta protegida no cuenta además como fuera de guía", [a["key"] for a in al5 if a["signal"] == "interview_off_guide"], [])
+    # Las bandas salariales (salary-bands) y las ofertas (offer-record).
+    with tempfile.TemporaryDirectory() as tmp:
+        dc = Path(tmp)
+        _csv(dc / "70-compensacion" / "bandas.csv", [["perfil", "minimo", "maximo"], ["PC-01", "4000000", "6000000"], ["PC-02", "2500000", "3500000"]])
+        _csv(dc / "70-compensacion" / "salarios.csv", [["persona", "perfil", "salario", "justificacion"],
+                                                       ["E-01", "PC-01", "4200000", ""], ["E-02", "PC-01", "5900000", ""],
+                                                       ["E-03", "PC-02", "3800000", ""], ["E-04", "PC-02", "2600000", "Recién ingresada, en periodo de prueba"],
+                                                       ["E-05", "PC-03", "3000000", ""]])
+        np_: list = []
+        rc, alc = compensacion({"_docs": dc, "compensation": {"gap_pct": 30}}, np_)
+        ok("salary-check: fuera de banda, el perfil sin banda y la brecha sin justificar entre pares",
+           sorted((a["signal"], a["key"]) for a in alc),
+           [("pay_gap_unexplained", "brecha:pc_01"), ("profile_without_band", "sinbanda:pc_03"), ("salary_outside_band", "banda:e_03")])
+        rc, alc = compensacion({"_docs": dc}, np_)
+        ok("salary-check: sin el porcentaje de la política no compara brechas", sorted(a["signal"] for a in alc), ["profile_without_band", "salary_outside_band"])
+        _csv(dc / "60-evaluacion" / "ofertas.csv", [["vacante", "candidato", "salario", "fecha", "aprobacion_excepcion"],
+                                                    ["VAC-01", "CAN-001", "6500000", "2026-11-02", ""], ["VAC-01", "CAN-002", "6500000", "2026-11-03", "Acta comité 11-2026"],
+                                                    ["VAC-02", "CAN-009", "3000000", "2026-11-04", ""], ["VAC-03", "CAN-010", "2000000", "2026-11-05", ""]])
+        ro, alo = ofertas({"_docs": dc}, {"VAC-01": {"perfil": "PC-01"}, "VAC-02": {"perfil": "PC-02"}, "VAC-03": {"perfil": "PC-09"}}, np_)
+        ok("offer-check: la oferta fuera de banda sin excepción y la que no tiene banda; la excepción aprobada no es señal",
+           sorted((a["signal"], a["key"]) for a in alo), [("offer_outside_band", "oferta:can_001"), ("offer_without_band", "oferta_sin_banda:can_010")])
     print(f"\n{'todo en orden' if not fallas else str(len(fallas)) + ' fallas'}")
     return 1 if fallas else 0
 

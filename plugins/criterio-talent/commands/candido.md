@@ -50,6 +50,7 @@ periodo, un proyecto, una ruta—, lo pide el propio comando.
 | La selección · Las hojas de vida contra sus soportes | `/criterio-talent:cv-check` | Cada título, certificación y empleo de las hojas de vida contra su soporte: sin soporte, fechas que no coinciden y certificaciones vencidas |
 | La selección · Cada candidato contra el perfil | `/criterio-talent:candidate-fit` | Cada candidato de una vacante contra el perfil, requisito por requisito y con la cita; sin puntaje y sin orden por número |
 | La selección · La evaluación, igual para todos | `/criterio-talent:selection-check` | La evaluación igual para todos: canales, guía de entrevista, pruebas, títulos verificados, referencias, la decisión y la respuesta a cada candidato; sin puntaje y sin orden |
+| La selección · Las ofertas | `/criterio-talent:offer-check` | Las ofertas fuera de la banda del perfil sin una excepción aprobada, y las que no tienen banda contra la cual compararse |
 | La selección · La autorización y la conservación de los datos | `/criterio-talent:privacy-check` | Cada candidato contra su autorización de tratamiento de datos y contra la conservación de la política; lo que llegó y no se debe tratar |
 | La selección · Las vacantes contra su plazo | `/criterio-talent:vacancy-status` | Cada vacante abierta contra el plazo de cobertura de la política: las que lo pasaron |
 | Compartir · Compartir hallazgos | `/criterio-talent:share-findings` | Arma un resumen sin datos de lo que corrió este agente en esta carpeta y pregunta si quieres compartirlo; nada se envía |

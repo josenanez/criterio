@@ -82,7 +82,15 @@
             "^pruebas",
             "^verificaciones",
             "^referencias",
-            "^decisiones"
+            "^decisiones",
+            "^ofertas"
+          ]
+        },
+        {
+          "carpeta": "70-compensacion",
+          "patrones": [
+            "^bandas",
+            "^salarios"
           ]
         }
       ]

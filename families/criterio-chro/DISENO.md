@@ -41,6 +41,9 @@ here: they come from [`familia.json`](familia.json), [`carpetas.json`](carpetas.
 | `education_level_inconsistent` | The level of education the profile asks for does not match its occupation's skill level |
 | `profiles_overlap` | Two profiles share the occupation and most of their requirements |
 | `profile_review_overdue` | A profile is past its review date |
+| `salary_outside_band` | A salary is outside its profile's band |
+| `profile_without_band` | A profile with people has no salary band |
+| `pay_gap_unexplained` | Two people in the same profile differ by more than the policy allows, with no justification |
 
 **Cándido · Selection**
 
@@ -68,6 +71,8 @@ here: they come from [`familia.json`](familia.json), [`carpetas.json`](carpetas.
 | `reference_contradicts_cv` | A reference contradicts the CV |
 | `decision_without_record` | A vacancy closed with no record of who decided or on what evidence |
 | `candidate_not_answered` | A candidate of a closed vacancy got no response within the policy's deadline |
+| `offer_outside_band` | An offer is outside the profile's band, with no approved exception |
+| `offer_without_band` | An offer has no band to compare against |
 <!-- /chro:senales -->
 
 ## Norma's commands, in order of importance
@@ -81,8 +86,9 @@ here: they come from [`familia.json`](familia.json), [`carpetas.json`](carpetas.
 | 3 | `profile-check` | The period's record and the standard's download in `00-referencia/` | Each profile against its occupation: whether it has a code, which skill or knowledge in the standard it leaves out without saying why, which requirement has no task behind it, whether the level of education matches the skill level (CUOC 2026, section 3.2, F-03) and whether it is past its review | Each profile with its occupation, level, education, what it lacks against the standard and its review; the signals with their citation |
 | 4 | `profile-language` | The requirements in the period's record, the country's personal data law and the selection policy | Each requirement against the sensitive data in the country's law —F-10 to F-17, with its article— and against what the organisation's policy forbids asking for, such as age, sex or marital status | Each requirement that asks for something it cannot, with the law or policy that says so |
 | 5 | `profile-map` | The period's record and the standard's download | Groups the profiles by occupation; says which share the occupation and most of their requirements, and which occupations related to the organisation's have no profile | The profiles by occupation, the ones that overlap with their share in common and the related occupations with no profile |
-| 6 | `roles-wake` | The configuration, the run log and what changed in the folder | Decides whether new profiles or a report with open signals are due; if nothing is due, it stays quiet | What was due and what it did, or one line if nothing was due |
-| 7 | `share-findings` | The trail of this agent's runs in this folder | Builds a summary with no data —which commands ran, how many signals, what could not be processed— and asks whether to share it; nothing is sent on its own | The summary and the question |
+| 6 | `salary-check` | `70-compensacion/bandas` and `70-compensacion/salarios`; the tolerated gap in `compensation.gap_pct` | Compares each salary with its profile's band and with its peers in the same profile | Each person, by code, with profile, salary and band |
+| 7 | `roles-wake` | The configuration, the run log and what changed in the folder | Decides whether new profiles or a report with open signals are due; if nothing is due, it stays quiet | What was due and what it did, or one line if nothing was due |
+| 8 | `share-findings` | The trail of this agent's runs in this folder | Builds a summary with no data —which commands ran, how many signals, what could not be processed— and asks whether to share it; nothing is sent on its own | The summary and the question |
 <!-- /chro:comandos-norma -->
 
 ## Cándido's commands, in order of importance
@@ -96,10 +102,11 @@ here: they come from [`familia.json`](familia.json), [`carpetas.json`](carpetas.
 | 3 | `cv-check` | The period's record and the supporting documents in `30-candidatos/` | Every degree, certification and job in the CV against its supporting document: the one without it, the dates of a job that are not those on its certificate and the certification the profile requires that expired before the application | Every claim with no support or that does not match, with its citation; none is called false |
 | 4 | `candidate-fit` | The period's record and the vacancy's profile, from Norma | Each requirement in the profile with each candidate's evidence, from the CV or a supporting document, with its citation; an essential requirement with no evidence is a signal. No score and no numerical order: candidates go by their identifier | One table per candidate, requirement by requirement, with its evidence and where it is; the person selecting decides |
 | 5 | `selection-check` | `60-evaluacion/`: postings, interview guide, interviews, tests, credential checks, references and decisions; each application's stage in `50-ats/` | Checks every process against its own rules: channels against the minimum, every interview against its guide and essential requirements, the same test and threshold for everyone, credentials against their verification, references against consent, and every closed vacancy against its decision and response | Per vacancy: guide questions, interviewees, tests, channels and recorded decision, with each signal and its citation; no score and no ranking |
-| 6 | `privacy-check` | The period's record, the register in `40-autorizaciones/`, the export in `50-ats/` and the policy's retention days | Each candidate against their data-processing authorisation —that it exists and predates receiving their data— and against the policy's retention once their process ended; what arrived and must not be processed is stated and excluded | Each candidate with their authorisation, how long their data is kept and what was excluded |
-| 7 | `vacancy-status` | The register in `20-vacantes/` and the policy's time to fill | Each open vacancy against the policy's deadline, or its own if the register has one, counted from its opening | Each vacancy with its profile, opening, deadline, limit and days open; those past their deadline |
-| 8 | `talent-wake` | The configuration, the run log and what changed in the folder | Decides whether new CVs, a vacancy falling due or a report with open signals are due; if nothing is due, it stays quiet | What was due and what it did, or one line if nothing was due |
-| 9 | `share-findings` | The trail of this agent's runs in this folder | Builds a summary with no data —which commands ran, how many signals, what could not be processed— and asks whether to share it; nothing is sent on its own | The summary and the question |
+| 6 | `offer-check` | `60-evaluacion/ofertas`, the bands in `70-compensacion/` and each vacancy's profile | Compares each offer with its vacancy's profile band and looks for the exception approval | Each offer with its profile, band and whether it has an exception |
+| 7 | `privacy-check` | The period's record, the register in `40-autorizaciones/`, the export in `50-ats/` and the policy's retention days | Each candidate against their data-processing authorisation —that it exists and predates receiving their data— and against the policy's retention once their process ended; what arrived and must not be processed is stated and excluded | Each candidate with their authorisation, how long their data is kept and what was excluded |
+| 8 | `vacancy-status` | The register in `20-vacantes/` and the policy's time to fill | Each open vacancy against the policy's deadline, or its own if the register has one, counted from its opening | Each vacancy with its profile, opening, deadline, limit and days open; those past their deadline |
+| 9 | `talent-wake` | The configuration, the run log and what changed in the folder | Decides whether new CVs, a vacancy falling due or a report with open signals are due; if nothing is due, it stays quiet | What was due and what it did, or one line if nothing was due |
+| 10 | `share-findings` | The trail of this agent's runs in this folder | Builds a summary with no data —which commands ran, how many signals, what could not be processed— and asks whether to share it; nothing is sent on its own | The summary and the question |
 <!-- /chro:comandos-candido -->
 
 ## The bias test

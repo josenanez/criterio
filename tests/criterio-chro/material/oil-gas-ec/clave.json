@@ -42,6 +42,9 @@
      "fotografía",
      "apariencia"
     ]
+   },
+   "compensation": {
+    "gap_pct": 30
    }
   },
   "candido": {

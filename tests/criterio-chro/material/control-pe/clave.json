@@ -41,6 +41,9 @@
      "estado civil",
      "fotografía"
     ]
+   },
+   "compensation": {
+    "gap_pct": 30
    }
   },
   "candido": {

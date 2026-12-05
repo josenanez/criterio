@@ -36,7 +36,7 @@ Tú respondes por los perfiles de cargo y el manual de funciones. Ella llega con
 **Lo que puede responder:** qué perfil no tiene ocupación, qué destreza de su ocupación no recoge, qué requisito no se apoya en ninguna tarea, qué perfil pide la edad, el estado civil o un dato sensible, qué perfil pide un título que su ocupación no exige y qué perfiles son el mismo con otro nombre.
 
 <!-- chro:comandos · generado por scripts/familias.py; no se edita a mano -->
-### Los nueve comandos
+### Los diez comandos
 
 > Se escriben con el prefijo del plugin: `/criterio-roles:` y autocompletar hace el resto. Es la única forma que resuelve en una sesión de Claude Code.
 
@@ -49,6 +49,7 @@ Tú respondes por los perfiles de cargo y el manual de funciones. Ella llega con
 | `/criterio-roles:profile-check` | Cada perfil contra su estándar |
 | `/criterio-roles:profile-language` | Los requisitos que piden lo que no se puede pedir |
 | `/criterio-roles:profile-map` | El mapa de los perfiles de la organización |
+| `/criterio-roles:salary-check` | La compensación contra su propia regla, sin datos personales |
 | `/criterio-roles:roles-wake` | Lo que toca hoy en los perfiles |
 | `/criterio-roles:share-findings` | Un resumen sin datos, solo si se dice que sí |
 <!-- /chro:comandos -->
@@ -56,7 +57,7 @@ Tú respondes por los perfiles de cargo y el manual de funciones. Ella llega con
 `roles-setup` va primero porque los demás lo necesitan, y `roles-wake` es el que se le pone a un reloj. Entre los dos, los que preparan el trabajo: qué cambió, un perfil nuevo desde su ocupación, los perfiles contra su ocupación, lo que no se puede pedir y el mapa.
 
 <!-- chro:skills · generado por scripts/familias.py; no se edita a mano -->
-### Los tres skills
+### Los cuatro skills
 
 Se cargan solos cuando el tema aparece. Son el conocimiento que los comandos comparten, y se consultan como un manual.
 
@@ -64,6 +65,7 @@ Se cargan solos cuando el tema aparece. Son el conocimiento que los comandos com
 |---|---|---|
 | `occupation-standard` | El estándar de ocupaciones: la descarga oficial de la CUOC o de O*NET, el código de cada ocupación, el umbral de importancia de O*NET, el nivel de competencia y la equivalencia de los estudios de la organización con la CINE | Propio |
 | `profile-record` | Cómo se lleva un perfil de cargo a la ficha: su ocupación, sus tareas, cada requisito con la tarea y el elemento del estándar que lo apoyan, sus estudios, lo que no aplica con su motivo y su revisión | Propio |
+| `salary-bands` | Los salarios contra la banda de su perfil y entre pares del mismo perfil | Propio |
 | `talent-intake` | La estructura recomendada de la carpeta de talento, qué va en cada carpeta y qué agente la usa, cómo se nombran los perfiles, las carpetas de los candidatos y las exportaciones, y qué nunca se pide ni se trata | Propio · también en Cándido |
 <!-- /chro:skills -->
 

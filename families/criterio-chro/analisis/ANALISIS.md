@@ -166,7 +166,7 @@ A round that does not run every entity is partial: the first, small one, before 
 
 ![Defects](defectos-en.svg)
 
-14 defects logged, each with its origin, its fix and the run that verified it: 13 verified and 1 to verify. 9 came from the material, the key or the test harness, not from the agents.
+14 defects logged, each with its origin, its fix and the run that verified it: 14 verified and 0 to verify. 9 came from the material, the key or the test harness, not from the agents.
 
 | Origin | Defects |
 |---|---|

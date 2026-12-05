@@ -50,6 +50,7 @@ periodo, un proyecto, una ruta—, lo pide el propio comando.
 | Los perfiles de cargo · Los perfiles contra su ocupación | `/criterio-roles:profile-check` | Cada perfil de cargo contra la ocupación de su estándar: sin ocupación, lo que no recoge, requisitos sin tarea, estudios que no corresponden y la revisión vencida |
 | Los perfiles de cargo · Lo que un perfil no puede pedir | `/criterio-roles:profile-language` | Cada requisito de los perfiles contra los datos sensibles de la ley del país y lo que la política prohíbe pedir |
 | Los perfiles de cargo · El mapa de los perfiles | `/criterio-roles:profile-map` | Los perfiles de la organización por ocupación: los que se solapan y las ocupaciones afines que no tienen perfil |
+| Los perfiles de cargo · Las bandas salariales | `/criterio-roles:salary-check` | Los salarios fuera de su banda, los perfiles sin banda y las diferencias sin justificar entre personas del mismo perfil |
 | Compartir · Compartir hallazgos | `/criterio-roles:share-findings` | Arma un resumen sin datos de lo que corrió este agente en esta carpeta y pregunta si quieres compartirlo; nada se envía |
 
 ## Los otros agentes de la familia

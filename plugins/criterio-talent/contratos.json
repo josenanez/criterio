@@ -408,6 +408,45 @@
     "sembrado": "tests/criterio-chro: guía, entrevistas, pruebas, verificaciones, referencias y decisiones de cada entidad con su clave",
     "esperado": "las señales de la clave del comando, ninguna de más; en los controles, ninguna; y cada par de la prueba de sesgo igual"
    }
+  },
+  "offer-check": {
+   "funcion": "Cada oferta contra la banda del perfil de su vacante.",
+   "entrada": {
+    "argumento": "[AAAA-MM] o vacío",
+    "lee": [
+     "config",
+     "60-evaluacion/ofertas",
+     "70-compensacion/bandas",
+     "el registro de vacantes"
+    ]
+   },
+   "salida": {
+    "muestra": "Cada oferta con su perfil, su banda y si tiene excepción aprobada",
+    "escribe": [
+     "<estado>/seleccion/<AAAA-MM>/resultados.json",
+     "<estado>/seleccion/<AAAA-MM>/reporte-offer-check.md",
+     "<estado>/corridas/salida-offer-check.md"
+    ]
+   },
+   "reglas": {
+    "skills": [
+     "offer-record"
+    ],
+    "script": [
+     "corrida",
+     "reporte",
+     "terminos"
+    ],
+    "calcula": true
+   },
+   "corrida": {
+    "caso": true,
+    "tambien": []
+   },
+   "prueba": {
+    "sembrado": "tests/criterio-chro: las ofertas de cada entidad con su clave",
+    "esperado": "las señales de la clave del comando, ninguna de más; en los controles, ninguna"
+   }
   }
  },
  "skills": {
@@ -494,6 +533,14 @@
    "alimenta": [
     "decision_without_record",
     "candidate_not_answered"
+   ]
+  },
+  "offer-record": {
+   "decide": "Qué oferta queda fuera de su banda sin excepción y cuál no tiene banda.",
+   "escribe": [],
+   "alimenta": [
+    "offer_outside_band",
+    "offer_without_band"
    ]
   }
  }

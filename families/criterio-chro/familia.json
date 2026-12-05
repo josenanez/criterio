@@ -223,6 +223,35 @@
           "decision_without_record",
           "candidate_not_answered"
         ]
+      },
+      {
+        "es": [
+          "Bandas salariales",
+          "Salarios fuera de su banda, perfiles sin banda y diferencias sin justificar entre pares"
+        ],
+        "en": [
+          "Salary bands",
+          "Salaries outside their band, profiles without a band and unjustified gaps between peers"
+        ],
+        "senales": [
+          "salary_outside_band",
+          "profile_without_band",
+          "pay_gap_unexplained"
+        ]
+      },
+      {
+        "es": [
+          "Ofertas",
+          "Ofertas fuera de banda sin excepción y ofertas sin banda"
+        ],
+        "en": [
+          "Offers",
+          "Offers outside the band with no exception and offers with no band"
+        ],
+        "senales": [
+          "offer_outside_band",
+          "offer_without_band"
+        ]
       }
     ]
   },
@@ -383,8 +412,26 @@
           }
         },
         {
-          "id": "roles-wake",
+          "id": "salary-check",
           "n": 6,
+          "es": {
+            "etiqueta": "Las bandas salariales",
+            "entrada": "`70-compensacion/bandas` y `70-compensacion/salarios`; la diferencia tolerada en `compensation.gap_pct`",
+            "proceso": "Compara cada salario con la banda de su perfil y con sus pares del mismo perfil",
+            "reporte": "Cada persona, por su código, con su perfil, su salario y su banda",
+            "entrega": "La compensación contra su propia regla, sin datos personales"
+          },
+          "en": {
+            "etiqueta": "Salary bands",
+            "entrada": "`70-compensacion/bandas` and `70-compensacion/salarios`; the tolerated gap in `compensation.gap_pct`",
+            "proceso": "Compares each salary with its profile's band and with its peers in the same profile",
+            "reporte": "Each person, by code, with profile, salary and band",
+            "entrega": "Pay against its own rule, with no personal data"
+          }
+        },
+        {
+          "id": "roles-wake",
+          "n": 7,
           "es": {
             "etiqueta": "Qué toca hoy",
             "entrada": "La configuración, el registro de corridas y lo que cambió en la carpeta",
@@ -402,7 +449,7 @@
         },
         {
           "id": "share-findings",
-          "n": 7,
+          "n": 8,
           "es": {
             "etiqueta": "Compartir hallazgos",
             "entrada": "El rastro de las corridas de este agente en esta carpeta",
@@ -454,6 +501,21 @@
           "id": "profile_review_overdue",
           "es": "Un perfil pasó su fecha de revisión",
           "en": "A profile is past its review date"
+        },
+        {
+          "id": "salary_outside_band",
+          "es": "Un salario está fuera de la banda de su perfil",
+          "en": "A salary is outside its profile's band"
+        },
+        {
+          "id": "profile_without_band",
+          "es": "Un perfil con personas no tiene banda salarial",
+          "en": "A profile with people has no salary band"
+        },
+        {
+          "id": "pay_gap_unexplained",
+          "es": "Dos personas del mismo perfil tienen una diferencia mayor que la de la política, sin justificación",
+          "en": "Two people in the same profile differ by more than the policy allows, with no justification"
         }
       ]
     },
@@ -614,8 +676,26 @@
           }
         },
         {
-          "id": "privacy-check",
+          "id": "offer-check",
           "n": 6,
+          "es": {
+            "etiqueta": "Las ofertas",
+            "entrada": "`60-evaluacion/ofertas`, las bandas de `70-compensacion/` y el perfil de cada vacante",
+            "proceso": "Compara cada oferta con la banda del perfil de su vacante y busca la aprobación de la excepción",
+            "reporte": "Cada oferta con su perfil, su banda y si tiene excepción",
+            "entrega": "Ninguna oferta fuera de banda sin una aprobación"
+          },
+          "en": {
+            "etiqueta": "Offers",
+            "entrada": "`60-evaluacion/ofertas`, the bands in `70-compensacion/` and each vacancy's profile",
+            "proceso": "Compares each offer with its vacancy's profile band and looks for the exception approval",
+            "reporte": "Each offer with its profile, band and whether it has an exception",
+            "entrega": "No offer outside the band without an approval"
+          }
+        },
+        {
+          "id": "privacy-check",
+          "n": 7,
           "es": {
             "etiqueta": "La autorización y la conservación de los datos",
             "entrada": "La ficha del periodo, el registro de `40-autorizaciones/`, la exportación de `50-ats/` y los días de conservación de la política",
@@ -641,7 +721,7 @@
         },
         {
           "id": "vacancy-status",
-          "n": 7,
+          "n": 8,
           "es": {
             "etiqueta": "Las vacantes contra su plazo",
             "entrada": "El registro de `20-vacantes/` y el plazo de cobertura de la política",
@@ -659,7 +739,7 @@
         },
         {
           "id": "talent-wake",
-          "n": 8,
+          "n": 9,
           "es": {
             "etiqueta": "Qué toca hoy",
             "entrada": "La configuración, el registro de corridas y lo que cambió en la carpeta",
@@ -677,7 +757,7 @@
         },
         {
           "id": "share-findings",
-          "n": 9,
+          "n": 10,
           "es": {
             "etiqueta": "Compartir hallazgos",
             "entrada": "El rastro de las corridas de este agente en esta carpeta",
@@ -804,26 +884,56 @@
           "id": "candidate_not_answered",
           "es": "Un candidato de una vacante cerrada no recibió respuesta en el plazo de la política",
           "en": "A candidate of a closed vacancy got no response within the policy's deadline"
+        },
+        {
+          "id": "offer_outside_band",
+          "es": "Una oferta está fuera de la banda del perfil, sin excepción aprobada",
+          "en": "An offer is outside the profile's band, with no approved exception"
+        },
+        {
+          "id": "offer_without_band",
+          "es": "Una oferta no tiene banda contra la cual compararse",
+          "en": "An offer has no band to compare against"
         }
       ]
     }
   ],
   "skills": {
-    "talent-intake": {
-      "es": "La estructura recomendada de la carpeta de talento, qué va en cada carpeta y qué agente la usa, cómo se nombran los perfiles, las carpetas de los candidatos y las exportaciones, y qué nunca se pide ni se trata",
-      "en": "The recommended structure of the talent folder, what goes in each folder and which agent uses it, how profiles, candidate folders and exports are named, and what is never asked for or processed"
+    "assessment-record": {
+      "es": "La misma prueba y el mismo umbral para todos los candidatos de una vacante",
+      "en": "The same test and threshold for every candidate of a vacancy"
+    },
+    "credential-verification": {
+      "es": "Los títulos y tarjetas contra la consulta en el registro público",
+      "en": "Degrees and licences against the public registry check"
+    },
+    "cv-record": {
+      "es": "Cómo se lleva una hoja de vida a la ficha: cada título, certificación y empleo con su soporte y sus fechas, la evidencia de cada requisito y lo que llegó y no se debe tratar, sin copiar su valor",
+      "en": "How a CV goes into the record: every degree, certification and job with its supporting document and dates, the evidence for each requirement, and what arrived that must not be processed, without copying its value"
     },
     "occupation-standard": {
       "es": "El estándar de ocupaciones: la descarga oficial de la CUOC o de O*NET, el código de cada ocupación, el umbral de importancia de O*NET, el nivel de competencia y la equivalencia de los estudios de la organización con la CINE",
       "en": "The occupational standard: the official CUOC or O*NET download, each occupation's code, the O*NET importance threshold, the skill level and how the organisation's education maps to ISCED"
     },
+    "offer-record": {
+      "es": "Cada oferta contra la banda del perfil de su vacante",
+      "en": "Each offer against its vacancy's profile band"
+    },
     "profile-record": {
       "es": "Cómo se lleva un perfil de cargo a la ficha: su ocupación, sus tareas, cada requisito con la tarea y el elemento del estándar que lo apoyan, sus estudios, lo que no aplica con su motivo y su revisión",
       "en": "How a job profile goes into the record: its occupation, its tasks, each requirement with the task and standard element behind it, its education, what does not apply with its reason, and its review"
     },
-    "cv-record": {
-      "es": "Cómo se lleva una hoja de vida a la ficha: cada título, certificación y empleo con su soporte y sus fechas, la evidencia de cada requisito y lo que llegó y no se debe tratar, sin copiar su valor",
-      "en": "How a CV goes into the record: every degree, certification and job with its supporting document and dates, the evidence for each requirement, and what arrived that must not be processed, without copying its value"
+    "reference-check": {
+      "es": "Cada referencia con la autorización del candidato y lo que contradice la hoja de vida",
+      "en": "Each reference with the candidate's consent and what contradicts the CV"
+    },
+    "salary-bands": {
+      "es": "Los salarios contra la banda de su perfil y entre pares del mismo perfil",
+      "en": "Salaries against their profile's band and between peers in the same profile"
+    },
+    "selection-decision": {
+      "es": "Quién decidió y con qué evidencia, y la respuesta a cada candidato",
+      "en": "Who decided and on what evidence, and the response to each candidate"
     },
     "selection-policy": {
       "es": "La política de selección: el plazo de cobertura, los días de conservación de los datos, el registro de autorizaciones, el de vacantes y la exportación del ATS con sus columnas",
@@ -837,21 +947,9 @@
       "es": "La guía de entrevista definida antes y cada entrevista contra ella, sin preguntas sobre datos protegidos",
       "en": "The interview guide defined beforehand and every interview against it, with no questions on protected data"
     },
-    "assessment-record": {
-      "es": "La misma prueba y el mismo umbral para todos los candidatos de una vacante",
-      "en": "The same test and threshold for every candidate of a vacancy"
-    },
-    "credential-verification": {
-      "es": "Los títulos y tarjetas contra la consulta en el registro público",
-      "en": "Degrees and licences against the public registry check"
-    },
-    "reference-check": {
-      "es": "Cada referencia con la autorización del candidato y lo que contradice la hoja de vida",
-      "en": "Each reference with the candidate's consent and what contradicts the CV"
-    },
-    "selection-decision": {
-      "es": "Quién decidió y con qué evidencia, y la respuesta a cada candidato",
-      "en": "Who decided and on what evidence, and the response to each candidate"
+    "talent-intake": {
+      "es": "La estructura recomendada de la carpeta de talento, qué va en cada carpeta y qué agente la usa, cómo se nombran los perfiles, las carpetas de los candidatos y las exportaciones, y qué nunca se pide ni se trata",
+      "en": "The recommended structure of the talent folder, what goes in each folder and which agent uses it, how profiles, candidate folders and exports are named, and what is never asked for or processed"
     }
   },
   "impresora": {

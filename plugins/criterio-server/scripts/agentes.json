@@ -1529,6 +1529,10 @@
             {
               "id": "profile-map",
               "etiqueta": "El mapa de los perfiles"
+            },
+            {
+              "id": "salary-check",
+              "etiqueta": "Las bandas salariales"
             }
           ]
         },
@@ -1634,6 +1638,10 @@
             {
               "id": "selection-check",
               "etiqueta": "La evaluación, igual para todos"
+            },
+            {
+              "id": "offer-check",
+              "etiqueta": "Las ofertas"
             },
             {
               "id": "privacy-check",
@@ -2691,7 +2699,10 @@
     "notice_deadline_near": "La fecha límite del preaviso de no renovación de un contrato con renovación automática cae dentro de los días configurados",
     "obligation_without_owner": "Una obligación de la matriz no tiene responsable",
     "obligation_without_source": "Una obligación de la matriz no cita la norma, el contrato o la política de la que sale",
+    "offer_outside_band": "Una oferta está fuera de la banda del perfil, sin excepción aprobada",
+    "offer_without_band": "Una oferta no tiene banda contra la cual compararse",
     "overdue_without_action": "Una factura vencida pasó los días de mora de la política sin gestión de cobro",
+    "pay_gap_unexplained": "Dos personas del mismo perfil tienen una diferencia mayor que la de la política, sin justificación",
     "payment_after_termination": "Hay pagos con fecha posterior a la terminación del contrato",
     "payment_double_applied": "Un pago está aplicado por más de lo que vale",
     "payment_misapplied": "Un pago de un tercero está aplicado a la cuenta de otro",
@@ -2712,6 +2723,7 @@
     "processing_without_legal_basis": "Una operación del registro de operaciones de tratamiento no tiene base legal",
     "processing_without_retention_term": "Una operación del registro de operaciones de tratamiento no fija cuánto se conservan sus datos",
     "profile_review_overdue": "Un perfil pasó su fecha de revisión",
+    "profile_without_band": "Un perfil con personas no tiene banda salarial",
     "profile_without_occupation": "Un perfil no tiene un código de ocupación que lo ate a un estándar, o su código no está en el estándar",
     "profiles_overlap": "Dos perfiles comparten la ocupación y la mayor parte de sus requisitos",
     "project_budget_mismatch": "El presupuesto de un proyecto en su ficha no es el que tiene asignado el área",
@@ -2753,6 +2765,7 @@
     "risk_accepted_not_escalated": "La gerencia aceptó un riesgo por encima del apetito y no hay constancia de que se discutiera con la alta dirección o, sin resolverse, de que llegara al consejo (norma 11.5)",
     "risk_assessment_outdated": "La evaluación de riesgos que sostiene el plan tiene más de un año (norma 9.4)",
     "risk_without_limit": "Un riesgo calificado alto o crítico en la matriz no tiene límite ni indicador clave",
+    "salary_outside_band": "Un salario está fuera de la banda de su perfil",
     "sale_unsettled": "Una venta con tarjeta o por pasarela no tiene liquidación después del plazo",
     "sample_below_minimum": "Una muestra está por debajo del mínimo de la metodología",
     "sample_not_reproducible": "Una muestra aleatoria no es la que da su semilla sobre su población",

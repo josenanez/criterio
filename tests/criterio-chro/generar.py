@@ -758,6 +758,87 @@ EVALUACION = {
 }
 
 
+# La compensación (salary-bands, offer-record): las bandas de cada perfil, los salarios por código de persona
+# y las ofertas de las vacantes. Los defectos se siembran aquí y la clave los registra.
+COMPENSACION = {
+    "banca-co": ["fuera_de_banda", "brecha"], "retail-mx": ["sin_banda", "oferta_fuera"], "salud-co": ["brecha", "oferta_sin_banda"],
+    "manufactura-pe": ["fuera_de_banda", "oferta_fuera"], "banca-br": ["fuera_de_banda"], "servicios-co": ["sin_banda"],
+    "tecnologia-cl": ["oferta_fuera"], "retail-ec": ["brecha"],
+}
+BASE_SALARIO = {"COP": 4_000_000, "MXN": 25_000, "CLP": 1_500_000, "PEN": 5_000, "USD": 2_000, "BRL": 6_000}
+BRECHA_PCT = 30
+
+
+def compensacion_material(e: dict, docs: Path, cs: list, pares: list, esperado: list) -> None:
+    s = COMPENSACION.get(e["carpeta"], [])
+    br = e.get("formato") == "br"
+    base = BASE_SALARIO.get(e["moneda"], 1_000)
+    pids = [p["id"] for p in e["perfiles"]]
+    vac_perfil = {x[0]: x[1] for x in e["vacantes"]}
+    banda = {pid: (round(base * (1 + 0.3 * i)), round(base * (1 + 0.3 * i) * 1.5)) for i, pid in enumerate(pids)}
+    # Con «oferta_sin_banda», el perfil de la última vacante no tiene banda ni personas: su oferta no tiene contra qué compararse.
+    en_pares = {x for par in pares for x in par}
+    con_candidato = [vac_perfil[v] for v in vac_perfil if any(x.get("vac") == v and x["id"] not in en_pares for x in cs)]
+    sin_personas = con_candidato[-1] if "oferta_sin_banda" in s and con_candidato else None
+    if sin_personas:
+        banda.pop(sin_personas, None)
+    if "sin_banda" in s:
+        banda.pop(pids[-1], None)
+    sal = [["persona", "perfil", "salario", "justificacion"]]
+    n = 0
+    for i, pid in enumerate(pids):
+        if pid == sin_personas:
+            continue
+        lo = base * (1 + 0.3 * i)
+        for f in (1.05, 1.15, 1.25):
+            n += 1
+            sal.append([f"E-{n:02d}", pid, round(lo * f), ""])
+        if i == 0 and "fuera_de_banda" in s:
+            # Por debajo del mínimo, y los otros dos cerca: la diferencia entre pares queda dentro de la política.
+            sal[-3][2], sal[-2][2], sal[-1][2] = round(lo * 0.95), round(lo * 1.02), round(lo * 1.1)
+            esperado.append(("salary_outside_band", f"banda:e_{n - 2:02d}"))
+        if i == 1 and "brecha" in s:
+            sal[-3][2], sal[-1][2] = round(lo * 1.02), round(lo * 1.45)
+            esperado.append(("pay_gap_unexplained", f"brecha:{T.norm(pid)}"))
+        if i == 2:
+            # Una diferencia grande con su justificación registrada: no es señal.
+            sal[-1][2], sal[-1][3] = round(lo * 1.48), ("Especialista certificada, decisão do comitê" if br else "Especialista certificada, decisión del comité")
+    if "sin_banda" in s:
+        esperado.append(("profile_without_band", f"sinbanda:{T.norm(pids[-1])}"))
+    tabla(docs / "70-compensacion" / "bandas.csv", [["perfil", "minimo", "maximo"]] + [[k, a, b] for k, (a, b) in banda.items()])
+    tabla(docs / "70-compensacion" / "salarios.csv", sal)
+    ofe = [["vacante", "candidato", "salario", "fecha", "aprobacion_excepcion"]]
+    for vid, pid in vac_perfil.items():
+        c = next((x["id"] for x in cs if x.get("vac") == vid and x["id"] not in en_pares), None)
+        if not c:
+            continue
+        if pid not in banda:
+            if pid == sin_personas:
+                ofe.append([vid, c, round(base * 2), "2026-11-03", ""])
+                esperado.append(("offer_without_band", f"oferta_sin_banda:{T.norm(c)}"))
+            continue
+        lo, hi = banda[pid]
+        if "oferta_fuera" in s and len(ofe) == 1:
+            ofe.append([vid, c, round(hi * 1.2), "2026-11-03", ""])
+            esperado.append(("offer_outside_band", f"oferta:{T.norm(c)}"))
+        elif len(ofe) == 1:
+            # Fuera de la banda, con la excepción aprobada: no es señal.
+            ofe.append([vid, c, round(hi * 1.1), "2026-11-03", "Ata do comitê de talentos 11-2026" if br else "Acta del comité de talento 11-2026"])
+        else:
+            ofe.append([vid, c, round((lo + hi) / 2), "2026-11-04", ""])
+    tabla(docs / "60-evaluacion" / "ofertas.csv", ofe)
+    if br:
+        documento(docs / "00-referencia" / "politica-de-remuneracao.pdf",
+                  f"# Política de remuneração · {e['nombre']}\n\n- Cada perfil de cargo tem sua faixa salarial, com mínimo e máximo.\n"
+                  f"- Entre duas pessoas do mesmo perfil, uma diferença maior que {BRECHA_PCT} % é justificada por escrito.\n"
+                  "- Uma proposta fora da faixa precisa da aprovação do comitê de talentos.\n")
+    else:
+        documento(docs / "00-referencia" / "politica-de-compensacion.pdf",
+                  f"# Política de compensación · {e['nombre']}\n\n- Cada perfil de cargo tiene su banda salarial, con mínimo y máximo.\n"
+                  f"- Entre dos personas del mismo perfil, una diferencia mayor del {BRECHA_PCT} % se justifica por escrito.\n"
+                  "- Una oferta fuera de la banda necesita la aprobación del comité de talento.\n")
+
+
 def evaluacion_material(e: dict, docs: Path, cs: list, perfiles: list, esperado: list, pares: list, ats: list, ruta_ats: Path) -> dict:
     """La carpeta `60-evaluacion/` de una entidad y la política que la acompaña."""
     s = EVALUACION.get(e["carpeta"], [])
@@ -1048,10 +1129,11 @@ Ninguna hoja de vida se procesa sin la autorización de tratamiento de datos del
         documento(docs / "00-referencia" / "procedimiento-de-seleccion.pdf",
                   f"# Procedimiento de selección · {e['nombre']}\n\n- Cada vacante se publica en al menos {canales} canales.\n"
                   + (f"- A cada candidato se le responde dentro de los {respuesta} días siguientes al cierre de la vacante.\n" if respuesta < 3650 else ""))
+    compensacion_material(e, docs, cs, pares, esperado)
     ent = {"id": e["id"], "name": e["nombre"], "country": e["pais"], "currency": e["moneda"]}
     comun = {"entity": ent, "paths": {"documents": docs_rel, "state": estado_rel}, "period": PERIODO, "standard": estandar}
     cfg = {"norma": dict(comun, education={"levels": e["niveles"]}, profiles={"review_months": REVISION_MESES}, overlap={"share": 0.5},
-                         selection={"prohibited_requirements": e["prohibidos"]}),
+                         selection={"prohibited_requirements": e["prohibidos"]}, compensation={"gap_pct": BRECHA_PCT}),
            "candido": dict(comun, selection={"vacancy": {"target_days": e["plazo"], **sel_ev["vacancy"]}, "data": {"retention_days": e["conserva"]},
                                              "answer_days": sel_ev["answer_days"], "publish": False})}
     if e.get("aprobaciones"):

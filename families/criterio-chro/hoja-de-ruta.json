@@ -374,6 +374,31 @@
   },
   {
    "incremento": 12,
+   "version": "1.9.0",
+   "estado": "en curso",
+   "industrias": [],
+   "paises": [],
+   "es": {
+    "titulo": "La compensación: bandas, equidad entre pares y ofertas",
+    "entra": [
+     "Norma compara cada salario con la banda de su perfil y con sus pares del mismo perfil, cada persona por su código: un salario fuera de banda, un perfil sin banda y una diferencia mayor que la de la política sin justificación",
+     "Cándido compara cada oferta con la banda del perfil de su vacante: fuera de banda sin la aprobación de la excepción, o sin banda contra la cual compararse",
+     "Los comandos salary-check y offer-check, con sus skills salary-bands y offer-record; roles-setup pide la diferencia que tolera la política de compensación"
+    ],
+    "prueba": "El motor contra la clave de las 12 entidades, con la política de compensación en los documentos; ronda enfocada con los agentes"
+   },
+   "en": {
+    "titulo": "Pay: bands, peer equity and offers",
+    "entra": [
+     "Norma compares each salary with its profile's band and with peers in the same profile, each person by code: a salary outside the band, a profile without a band and a gap larger than the policy allows with no justification",
+     "Cándido compares each offer with its vacancy's profile band: outside the band without the exception approval, or with no band to compare against",
+     "The salary-check and offer-check commands, with their salary-bands and offer-record skills; roles-setup asks for the gap the pay policy tolerates"
+    ],
+    "prueba": "The engine against the key of the 12 entities, with the pay policy in the documents; focused round with the agents"
+   }
+  },
+  {
+   "incremento": 13,
    "version": null,
    "estado": "siguiente",
    "industrias": [],

@@ -46,6 +46,9 @@
      "estado civil",
      "fotografía"
     ]
+   },
+   "compensation": {
+    "gap_pct": 30
    }
   },
   "candido": {
@@ -1110,6 +1113,14 @@
   {
    "signal": "credential_not_found",
    "key": "titulo:CAN-101:contador_publico"
+  },
+  {
+   "signal": "salary_outside_band",
+   "key": "banda:e_01"
+  },
+  {
+   "signal": "pay_gap_unexplained",
+   "key": "brecha:pc_02"
   }
  ]
 }

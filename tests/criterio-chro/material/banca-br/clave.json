@@ -44,6 +44,9 @@
      "fotografia",
      "saúde"
     ]
+   },
+   "compensation": {
+    "gap_pct": 30
    }
   },
   "candido": {
@@ -1024,6 +1027,10 @@
   {
    "signal": "decision_without_record",
    "key": "decision:vac_03"
+  },
+  {
+   "signal": "salary_outside_band",
+   "key": "banda:e_01"
   }
  ]
 }

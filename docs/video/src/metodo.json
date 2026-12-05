@@ -677,6 +677,11 @@
    [
     "chro",
     "norma",
+    "salary-bands"
+   ],
+   [
+    "chro",
+    "norma",
     "talent-intake"
    ],
    [
@@ -693,6 +698,11 @@
     "chro",
     "candido",
     "cv-record"
+   ],
+   [
+    "chro",
+    "candido",
+    "offer-record"
    ],
    [
     "chro",
@@ -921,7 +931,7 @@
    ]
   ],
   "agentes": 27,
-  "skills": 114,
+  "skills": 116,
   "compartidas": 24,
   "roles": 12
  },

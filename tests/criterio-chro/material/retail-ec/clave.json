@@ -42,6 +42,9 @@
      "fotografía",
      "apariencia"
     ]
+   },
+   "compensation": {
+    "gap_pct": 30
    }
   },
   "candido": {
@@ -745,6 +748,10 @@
   {
    "signal": "reference_without_consent",
    "key": "referencia:CAN-601:ana_gil"
+  },
+  {
+   "signal": "pay_gap_unexplained",
+   "key": "brecha:pt_02"
   }
  ]
 }

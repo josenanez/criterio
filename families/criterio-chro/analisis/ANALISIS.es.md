@@ -166,7 +166,7 @@ Una ronda que no corre todas las entidades es parcial: la primera, pequeña, ant
 
 ![Defectos](defectos-es.svg)
 
-14 defectos registrados, cada uno con su origen, su corrección y la corrida que la verificó: 13 verificados y 1 por verificar. 9 vinieron del material, la clave o el arnés de pruebas, no de los agentes.
+14 defectos registrados, cada uno con su origen, su corrección y la corrida que la verificó: 14 verificados y 0 por verificar. 9 vinieron del material, la clave o el arnés de pruebas, no de los agentes.
 
 | Origen | Defectos |
 |---|---|

@@ -49,7 +49,8 @@ talento/
     ├── 30-candidatos/
     ├── 40-autorizaciones/
     ├── 50-ats/
-    └── 60-evaluacion/
+    ├── 60-evaluacion/
+    └── 70-compensacion/
 estado-talento/
 ```
 
@@ -63,7 +64,8 @@ estado-talento/
 | `30-candidatos/` | Una carpeta por vacante y, dentro, una por candidato con su identificador: la hoja de vida y sus soportes —diplomas, actas de grado, certificaciones y certificados laborales— | Cándido |
 | `40-autorizaciones/` | El registro de autorizaciones de tratamiento de datos de los candidatos, con su fecha | Cándido |
 | `50-ats/` | La exportación del sistema de selección (ATS) —cada candidato con su vacante, su postulación y su etapa— y la base de talento interna | Cándido |
-| `60-evaluacion/` | Lo que registra la organización al evaluar: dónde publicó cada vacante, la guía de entrevista y lo que se registró de cada candidato, las pruebas, las verificaciones de títulos, las referencias y las decisiones | Cándido |
+| `60-evaluacion/` | Lo que registra la organización al evaluar: dónde publicó cada vacante, la guía de entrevista y lo que se registró de cada candidato, las pruebas, las verificaciones de títulos, las referencias las decisiones y las ofertas | Cándido |
+| `70-compensacion/` | Las bandas salariales de cada perfil y los salarios de cada persona, por su código | Norma, Cándido |
 
 **`estado-talento/`** · Lo que escriben Norma y Cándido: la configuración, la ficha de cada periodo, los informes y los índices. Ninguna persona lo edita, y ningún agente escribe fuera de aquí.
 <!-- /chro:intake -->
