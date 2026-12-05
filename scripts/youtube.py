@@ -604,9 +604,10 @@ def generar() -> dict:
     # primero y, después, la presentación y el uso de cada familia, cada lista con los de su idioma.
     orden = sorted(reg["familias"], key=lambda s: familia(s)["orden"])
     pares = [v for s in orden for v in (reg["familias"][s].get("presentacion"), reg["familias"][s].get("uso")) if v]
-    # El video del alcance va primero: es el que presenta Criterio hoy.
-    listas = {"es": ([a["id"]] if a else []) + [c["id"]] + [v["id"] for v in pares],
-              "en": ([a["en"]["id"]] if a and a.get("en") else []) + ([c["en"]["id"]] if c.get("en") else []) + [v["en"]["id"] for v in pares if v.get("en")]}
+    # El video del alcance va primero: es el que presenta Criterio hoy. El del ciclo, el educativo, va después del de Criterio.
+    listas = {"es": ([a["id"]] if a else []) + [c["id"]] + ([ci["id"]] if ci else []) + [v["id"] for v in pares],
+              "en": ([a["en"]["id"]] if a and a.get("en") else []) + ([c["en"]["id"]] if c.get("en") else [])
+              + ([ci["en"]["id"]] if ci and ci.get("en") else []) + [v["en"]["id"] for v in pares if v.get("en")]}
     listas = {l: {"id": (reg.get("listas") or {}).get(l), "videos": ids} for l, ids in listas.items()}
     return {"nota": "Generado por scripts/youtube.py desde el repositorio; no se edita a mano. Lo sube docs/video/sync_youtube.py.",
             "videos": videos, "listas": listas}
