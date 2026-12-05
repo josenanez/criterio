@@ -1216,7 +1216,7 @@ def cuentas(cfg: dict, periodo: str) -> dict:
             out["no_procesado"].append({"archivo": rel(f, docs), "motivo": "el nombre no empieza por el número de la cuenta"})
             continue
         cta = cta.group(0)
-        if _empieza(cta, (cfg.get("accounts") or {}).get("suspense")) and not _empieza(cta, conciliar):
+        if _empieza(cta, _codigos((cfg.get("accounts") or {}).get("suspense"))) and not _empieza(cta, conciliar):
             continue          # una cuenta puente la concilia ops-reconcile, con su antigüedad y su responsable
         vistas.add(cta)
         t = Tabla(f, ["valor"], ["fecha", "tercero", "documento", "descripcion", "saldo_final"], (cfg.get("columns") or {}).get("subledger"))
@@ -1343,7 +1343,7 @@ def puentes(cfg: dict, periodo: str) -> dict:
     carpeta = docs / periodo / "10-contabilidad" / "auxiliares"
     corte = fin_de_mes(periodo)
     dias_max = umbral(cfg, "suspense_item_days")
-    prefijos = [str(x) for x in ((cfg.get("accounts") or {}).get("suspense") or [])]
+    prefijos = _codigos((cfg.get("accounts") or {}).get("suspense"))
     out = {"periodo": periodo, "cuentas": [], "alertas": [], "no_procesado": []}
     if not prefijos:
         return out
@@ -1465,6 +1465,12 @@ def adquirentes(cfg: dict, periodo: str, hoy: dt.date) -> dict:
 
 def _empieza(cta: str, prefijos) -> bool:
     return any(str(cta).startswith(str(p)) for p in prefijos or [])
+
+
+def _codigos(cuentas) -> list[str]:
+    """Las cuentas por su código: «2905-por-aplicar» o «2905 Consignaciones por aplicar» es la 2905.
+    Una configuración que copió el nombre del auxiliar no deja de reconocer la cuenta."""
+    return [(re.match(r"\s*(\d+)", str(x)) or re.match(r"(.*)", str(x).strip())).group(1) for x in cuentas or []]
 
 
 def facturas(cfg: dict, periodo: str, ficha: dict | None = None) -> dict:
