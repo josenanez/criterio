@@ -6,7 +6,9 @@ name: descargas
 # la insignia que muestran los README: el promedio diario y las barras de cada día. El tráfico
 # necesita el secreto TRAFFIC_TOKEN, un token de grano fino con lectura de administración sobre
 # este repositorio; lo crea quien lo administra. Sin él, el flujo guarda las estrellas y los forks y
-# deja un aviso. Sin acciones de terceros: el repositorio solo admite acciones de josenanez; git y
+# deja un aviso. El mismo flujo mide lo demás (scripts/medicion.py): la procedencia del repositorio, las
+# visitas del portal y cada video, con GOOGLE_TOKEN y GA4_PROPIEDAD; una fuente sin su
+# secreto avisa y no escribe. Sin acciones de terceros: el repositorio solo admite acciones de josenanez; git y
 # Python son los del runner.
 
 on:
@@ -35,18 +37,28 @@ jobs:
           git fetch -q origin descargas:descargas 2>/dev/null || true
           mkdir -p historial
           if git show-ref --verify --quiet refs/heads/descargas; then
-            git --work-tree=historial checkout descargas -- descargas.csv 2>/dev/null || true
+            for f in descargas.csv procedencia.csv portal.csv portal-fuentes.csv youtube.csv; do
+              git --work-tree=historial checkout descargas -- "$f" 2>/dev/null || true
+            done
           fi
       - name: Capturar el día
         env:
           TRAFFIC_TOKEN: ${{ secrets.TRAFFIC_TOKEN }}
           GITHUB_TOKEN: ${{ github.token }}
         run: python3 scripts/descargas.py capturar --csv historial/descargas.csv
+      - name: Medir todo lo demás (scripts/medicion.py)
+        env:
+          TRAFFIC_TOKEN: ${{ secrets.TRAFFIC_TOKEN }}
+          GOOGLE_TOKEN: ${{ secrets.GOOGLE_TOKEN }}
+          GA4_PROPIEDAD: ${{ secrets.GA4_PROPIEDAD }}
+        run: |
+          python3 -m pip install --quiet google-auth requests
+          python3 scripts/medicion.py todo --dir historial
       - name: La insignia de los README
         run: python3 scripts/descargas.py insignia --csv historial/descargas.csv --dir historial
       - name: Guardar en la rama descargas
         run: |
-          mkdir -p /tmp/descargas && cp historial/descargas.csv historial/descargas-*.svg /tmp/descargas/
+          mkdir -p /tmp/descargas && cp historial/*.csv historial/descargas-*.svg /tmp/descargas/
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           if git show-ref --verify --quiet refs/heads/descargas; then
@@ -56,6 +68,6 @@ jobs:
             git rm -rf --quiet .
           fi
           cp /tmp/descargas/* .
-          git add descargas.csv descargas-*.svg
+          git add *.csv descargas-*.svg
           git diff --cached --quiet || git commit -m "Descargas al $(date -u +%F)"
           git push origin descargas

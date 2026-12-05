@@ -117,7 +117,7 @@
   },
   "puertas": {
    "ruta": "scripts/verificar.py",
-   "total": 106
+   "total": 107
   },
   "liberar": {
    "ruta": "registro/versiones.json",

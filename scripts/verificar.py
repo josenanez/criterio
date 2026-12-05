@@ -247,6 +247,8 @@ PUERTAS = [
      "Que la página de resultados no deje una puerta sin dueño"),
     ("estructura", [sys.executable, str(RAIZ / "scripts/descargas.py"), "selftest"],
      "el historial de descargas conserva cada día que sale de la ventana de GitHub"),
+    ("estructura", [sys.executable, str(RAIZ / "scripts/medicion.py"), "selftest"],
+     "Lo que se mide además de las descargas: la procedencia del repositorio, las visitas del portal y cada video, día por día"),
 ]
 
 VERDE, ROJO, GRIS = "\033[32m", "\033[31m", "\033[90m"
