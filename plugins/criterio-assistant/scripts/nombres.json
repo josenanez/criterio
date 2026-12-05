@@ -28,5 +28,36 @@
     "ea-weekly": "Resumen de la semana",
     "ea-wake": "Qué toca hoy",
     "share-findings": "Compartir hallazgos"
+  },
+  "en": {
+    "senales": {
+      "meeting_conflict": "Two of the executive's meetings overlap in the exported calendar",
+      "meeting_without_material": "Within the configured days before a governing-body meeting, its materials are not in the folder",
+      "meeting_without_minutes": "The configured days after a meeting have passed and its signed minutes are not there",
+      "agreement_without_owner": "An agreement in the minutes has no owner",
+      "agreement_without_date": "An agreement in the minutes has no date",
+      "commitment_overdue": "A commitment is overdue and no document supports it as done",
+      "commitment_rescheduled": "A commitment was moved more times than configured",
+      "correspondence_unanswered": "A saved email asks for a reply and its deadline passed with no saved reply",
+      "decision_deadline": "A pending decision has a date that sets it within the configured days",
+      "meeting_during_flight": "A meeting in the calendar falls during a flight in the executive's itinerary",
+      "meeting_while_away": "An in-person meeting in the executive's home city falls while the itinerary has them travelling in another city",
+      "trip_not_in_agenda": "A flight in the itinerary is not in the calendar: that time looks free",
+      "expense_over_policy": "A travel expense is over the policy limit",
+      "expense_without_receipt": "A travel expense has no receipt"
+    },
+    "comandos": {
+      "ea-setup": "Setup",
+      "ea-scan": "Process",
+      "ea-agenda": "The week",
+      "ea-prep": "Prepare a meeting",
+      "ea-minutes": "Draft minutes",
+      "ea-commitments": "Commitments",
+      "ea-mail": "Correspondence",
+      "expense-check": "Travel expenses",
+      "ea-weekly": "Weekly summary",
+      "ea-wake": "What is due today",
+      "share-findings": "Share findings"
+    }
   }
 }

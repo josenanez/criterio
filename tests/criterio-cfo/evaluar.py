@@ -31,6 +31,7 @@ AQUI = Path(__file__).resolve().parent
 RAIZ = AQUI.parent.parent
 sys.path.insert(0, str(RAIZ / "plugins" / "criterio-finance" / "scripts"))
 import finanzas as F  # noqa: E402
+_es = sys.modules["nucleo"].en_espanol  # el motivo en español, en cualquier idioma del informe
 
 MATERIAL = AQUI / "material"
 
@@ -70,11 +71,11 @@ def evaluar(carpeta: Path) -> dict:
     if sin_cruce:
         aritmetica.append(f"{sin_cruce} facturas sin cruce ni señal")
     # Una cuenta sin extracto ya la señala el cierre; para Áurea no es una falla distinta.
-    no_proc_a = [x for x in ra["no_procesado"] if not ("banco_sin_extracto" in clave["siembra"] and "extracto" in x["motivo"])]
-    no_proc = no_proc_a + rc["partes"]["einvoice-check"]["no_procesado"] + [x for p in rc["partes"].values() for x in p.get("no_procesado", []) if "factura" not in x["motivo"]] + rt.get("no_procesado", [])
+    no_proc_a = [x for x in ra["no_procesado"] if not ("banco_sin_extracto" in clave["siembra"] and "extracto" in _es(x["motivo"]))]
+    no_proc = no_proc_a + rc["partes"]["einvoice-check"]["no_procesado"] + [x for p in rc["partes"].values() for x in p.get("no_procesado", []) if "factura" not in _es(x["motivo"])] + rt.get("no_procesado", [])
     return {"entidad": clave["entidad"], "pais": clave["pais"], "control": not clave["siembra"],
             "esperado": esperado, "obtenido": obtenido, "aritmetica": aritmetica, "issues": rc["record_issues"] + rt["record_issues"],
-            "no_procesado": [x for x in no_proc if "para revisar" not in x["motivo"]]}
+            "no_procesado": [x for x in no_proc if "para revisar" not in _es(x["motivo"])]}
 
 
 # Qué señales son de cada agente: las de su lista en el diseño.

@@ -113,6 +113,7 @@ DUENIOS = [
     ("tests/sintetico/", "La familia"),
     ("tests/coherencia.py", "La familia"),
     ("tests/contratos.py", "La familia"),
+    ("tests/idioma.py", "La familia"),
     ("tests/banco.py", "La familia"),
     ("tests/cronograma.py", "Rostrum"),
     ("tests/ronda.py", "La familia"),

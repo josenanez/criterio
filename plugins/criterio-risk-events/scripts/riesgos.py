@@ -48,6 +48,7 @@ from pathlib import Path
 AQUI = Path(__file__).resolve().parent
 sys.path.insert(0, str(AQUI))
 import nucleo as N  # noqa: E402
+from nucleo import tx, tv  # noqa: E402,F401
 from nucleo import (  # noqa: E402
     _hoy, _xlsx, alerta, escribir_json, fecha, filas_de, iso, leer_json, marco_reporte, norm, numero, ordenar,
     registro_corridas, rel,
@@ -220,8 +221,7 @@ def tabla(cfg: dict, que: str, no_proc: list, periodo: str | None = None) -> Hoj
         rutas = del_periodo or rutas
     t = Hoja(rutas[-1], REQ[que], [c for c in ALIAS[que] if c not in REQ[que]], ALIAS[que], (cfg.get("columns") or {}).get(que))
     if t.faltan:
-        no_proc.append({"archivo": rel(t.ruta, docs), "motivo": f"{que}: no trae una columna reconocible para {', '.join(t.faltan)}; "
-                                                                f"di cuál es en la configuración (columns.{que})"})
+        no_proc.append({"archivo": rel(t.ruta, docs), "motivo": tx('{0}: no trae una columna reconocible para {1}; di cuál es en la configuración (columns.{2})', que, ', '.join(t.faltan), que)})
         return None
     # Un catálogo con límites e indicadores, y una columna que dice cuál es cada fila: cada tabla toma las suyas.
     if que in ("limites", "indicadores") and "clase" in t.mapa and any(norm(x.get("clase")).startswith(ES_LIMITE + ES_INDICADOR) for x in t.filas):
@@ -290,27 +290,27 @@ def revisar_config(cfg: dict, rol: str) -> list[str]:
     ent = cfg.get("entity") or {}
     for k in ("name", "country"):
         if not ent.get(k):
-            p.append(f"entity.{k} vacío")
+            p.append(tx('entity.{0} vacío', k))
     p += N.revisar_pais(ent)
     for k, n in (("_docs", "documents"), ("_estado", "state")):
         if cfg.get(k) is None:
-            p.append(f"paths.{n} vacío")
+            p.append(tx('paths.{0} vacío', n))
     if cfg.get("_docs") and not cfg["_docs"].is_dir():
-        p.append(f"la carpeta de documentos {cfg['_docs']} no existe")
+        p.append(tx('la carpeta de documentos {0} no existe', cfg['_docs']))
     if cfg.get("_docs") and cfg.get("_estado"):
         try:
             cfg["_estado"].resolve().relative_to(cfg["_docs"].resolve())
-            p.append("el estado no puede vivir dentro de la carpeta de documentos: ahí lo tomaría por un documento")
+            p.append(tx('el estado no puede vivir dentro de la carpeta de documentos: ahí lo tomaría por un documento'))
         except ValueError:
             pass
     if not _periodo_ok(cfg.get("period")):
-        p.append("period vacío: el periodo que se evalúa, AAAA-MM, el último cerrado")
+        p.append(tx('period vacío: el periodo que se evalúa, AAAA-MM, el último cerrado'))
     for k, que in PARAMETROS.get(rol, ()):
         v = numero(metodologia(cfg).get(k))
         if (v is None or v < 0) and k in EQUIVALE:
             v = numero(metodologia(cfg).get(EQUIVALE[k]))
         if v is None or v < 0:
-            p.append(f"methodology.{k} vacío: {que}")
+            p.append(tx('methodology.{0} vacío: {1}', k, que))
     return p
 
 
@@ -354,7 +354,7 @@ def _sin_ficha(docs: Path, carpetas: tuple, citadas: set, aviso: str) -> list[st
             if p.suffix.lower() in (".csv", ".xlsx"):
                 continue
             if rel(p, docs) not in citadas:
-                out.append(f"{rel(p, docs)} no está en la ficha: {aviso}")
+                out.append(tx('{0} no está en la ficha: {1}', rel(p, docs), aviso))
     return out
 
 
@@ -391,7 +391,7 @@ def autoevaluacion(cfg: dict, eventos: list[dict], matriz: set | None = None) ->
         return out
     t = N.Tabla(f[0], ["riesgo", "control", "calificacion"], ["fecha"], (cfg.get("columns") or {}).get("rcsa"))
     if t.faltan:
-        out["no_procesado"].append({"archivo": rel(t.ruta, docs), "motivo": f"faltan las columnas {', '.join(t.faltan)}"})
+        out["no_procesado"].append({"archivo": rel(t.ruta, docs), "motivo": tx('faltan las columnas {0}', ', '.join(t.faltan))})
         return out
     por_riesgo: dict[str, list] = {}
     for e in eventos:
@@ -406,13 +406,12 @@ def autoevaluacion(cfg: dict, eventos: list[dict], matriz: set | None = None) ->
         out["controles"].append({"riesgo": x["riesgo"], "control": x["control"], "calificacion": x["calificacion"], "fecha": iso(ff),
                                  "eventos_despues": [e["evento"] for e in despues]})
         if efectivo and despues:
-            out["alertas"].append(alerta("rcsa_effective_despite_losses", f"{x['riesgo']} · {x['control']}: calificado {x['calificacion']} el {iso(ff) or 'sin fecha'}, "
-                                         f"y el riesgo tuvo {len(despues)} evento{'s' if len(despues) != 1 else ''} de pérdida después ({', '.join(e['evento'] for e in despues)})",
+            out["alertas"].append(alerta("rcsa_effective_despite_losses", tx('{0} · {1}: calificado {2} el {3}, y el riesgo tuvo {4} evento{5} de pérdida después ({6})', x['riesgo'], x['control'], x['calificacion'], iso(ff) or tx('sin fecha'), len(despues), 's' if len(despues) != 1 else '', ', '.join(e['evento'] for e in despues)),
                                          t.cita(x, docs), monto=sum(e.get("monto") or 0 for e in despues), clave=f"rcsa:{r}:{norm(x['control'])}"))
     for r, es in sorted(por_riesgo.items()):
         # Un riesgo que no está en la matriz ya es su propia señal (loss_event_risk_unmapped).
         if r not in evaluados and (matriz is None or r in matriz):
-            out["alertas"].append(alerta("rcsa_risk_unassessed", f"{es[0]['riesgo']}: tuvo {len(es)} evento{'s' if len(es) != 1 else ''} de pérdida y la autoevaluación no lo evalúa",
+            out["alertas"].append(alerta("rcsa_risk_unassessed", tx('{0}: tuvo {1} evento{2} de pérdida y la autoevaluación no lo evalúa', es[0]['riesgo'], len(es), 's' if len(es) != 1 else ''),
                                          None, monto=sum(e.get("monto") or 0 for e in es), clave=f"rcsa_sin:{r}"))
     return out
 
@@ -429,11 +428,11 @@ def modelos(cfg: dict, hoy: dt.date) -> dict:
         return out
     t = N.Tabla(f[0], ["modelo", "riesgo"], ["tipo", "uso", "dueno", "desarrollador", "en_produccion", "ultima_validacion", "validador"], (cfg.get("columns") or {}).get("models"))
     if t.faltan:
-        out["no_procesado"].append({"archivo": rel(t.ruta, docs), "motivo": f"faltan las columnas {', '.join(t.faltan)}"})
+        out["no_procesado"].append({"archivo": rel(t.ruta, docs), "motivo": tx('faltan las columnas {0}', ', '.join(t.faltan))})
         return out
     plazos = {norm(k): numero(v) for k, v in ((cfg.get("models") or {}).get("validation_months") or {}).items() if numero(v)}
     if not plazos:
-        out["no_procesado"].append({"archivo": "50-modelos/", "motivo": "la configuración no trae cada cuántos meses se valida un modelo por su riesgo (models.validation_months): las validaciones no se comparan"})
+        out["no_procesado"].append({"archivo": "50-modelos/", "motivo": tx('la configuración no trae cada cuántos meses se valida un modelo por su riesgo (models.validation_months): las validaciones no se comparan')})
     for x in t.filas:
         cita = t.cita(x, docs)
         nombre = x["modelo"]
@@ -447,15 +446,15 @@ def modelos(cfg: dict, hoy: dt.date) -> dict:
         if not prod:
             continue
         if m and not uv:
-            out["alertas"].append(alerta("model_validation_overdue", f"{nombre} ({x.get('tipo') or 'modelo'}, riesgo {x['riesgo']}): está en producción y nunca se ha validado",
+            out["alertas"].append(alerta("model_validation_overdue", tx('{0} ({1}, riesgo {2}): está en producción y nunca se ha validado', nombre, x.get('tipo') or 'modelo', x['riesgo']),
                                          cita, responsable=x.get("dueno") or None, clave=f"modelo:{clave}:validacion"))
         elif tope and tope < hoy:
-            out["alertas"].append(alerta("model_validation_overdue", f"{nombre} ({x.get('tipo') or 'modelo'}, riesgo {x['riesgo']}): la última validación es del {iso(uv)} y la política la pide cada {int(m)} meses",
+            out["alertas"].append(alerta("model_validation_overdue", tx('{0} ({1}, riesgo {2}): la última validación es del {3} y la política la pide cada {4} meses', nombre, x.get('tipo') or 'modelo', x['riesgo'], iso(uv), int(m)),
                                          cita, responsable=x.get("dueno") or None, dias=(hoy - tope).days, clave=f"modelo:{clave}:validacion"))
         if not (x.get("dueno") or "").strip():
-            out["alertas"].append(alerta("model_without_owner", f"{nombre}: está en producción y no tiene dueño en el inventario", cita, clave=f"modelo:{clave}:dueno"))
+            out["alertas"].append(alerta("model_without_owner", tx('{0}: está en producción y no tiene dueño en el inventario', nombre), cita, clave=f"modelo:{clave}:dueno"))
         if (x.get("validador") or "").strip() and norm(x.get("validador")) == norm(x.get("desarrollador") or ""):
-            out["alertas"].append(alerta("model_validation_not_independent", f"{nombre}: lo validó {x['validador']}, que también lo desarrolló",
+            out["alertas"].append(alerta("model_validation_not_independent", tx('{0}: lo validó {1}, que también lo desarrolló', nombre, x['validador']),
                                          cita, responsable=x.get("dueno") or None, clave=f"modelo:{clave}:independencia"))
     return out
 
@@ -472,17 +471,17 @@ def severo(cfg: dict, periodo: str, hoy: dt.date) -> dict:
     mat, lim, kri = (tabla(cfg, q, no_proc) for q in ("matriz", "limites", "indicadores"))
     exp, pla = tabla(cfg, "exposicion", no_proc, periodo), tabla(cfg, "planes", no_proc)
     if lim is None and not any(x["motivo"].startswith("limites") for x in no_proc):
-        no_proc.append({"archivo": "00-marco", "motivo": "no está la tabla de límites del marco de apetito: sin ella no se contrasta ninguna exposición"})
+        no_proc.append({"archivo": "00-marco", "motivo": tx('no está la tabla de límites del marco de apetito: sin ella no se contrasta ninguna exposición')})
     decl = ficha.get("statement") or {}
     aprob = ficha.get("approvals") or []
     citadas = {str(decl.get("source"))} | {str(x.get("source")) for x in aprob} | {str(s) for s in ficha.get("reviewed") or []}
-    problemas = _sin_ficha(docs, ESCRITOS, citadas, "es parte del marco o un acta del comité o de la junta; corre appetite-scan")
+    problemas = _sin_ficha(docs, ESCRITOS, citadas, tx('es parte del marco o un acta del comité o de la junta; corre appetite-scan'))
     if not decl.get("source"):
-        problemas.append("la ficha no trae la declaración de apetito con la fecha de su última revisión por la junta y su cita")
+        problemas.append(tx('la ficha no trae la declaración de apetito con la fecha de su última revisión por la junta y su cita'))
     fin = _fin(periodo)
     for x in aprob:
         if not (x.get("limit") and x.get("source")):
-            problemas.append(f"una aprobación de la ficha no trae el límite o la cita: {json.dumps(x, ensure_ascii=False)[:160]}")
+            problemas.append(tx('una aprobación de la ficha no trae el límite o la cita: {0}', json.dumps(x, ensure_ascii=False)[:160]))
     plazo = fin + dt.timedelta(days=dias_reporte)
     exposiciones = {}
     for x in exp.filas if exp else []:
@@ -507,7 +506,7 @@ def severo(cfg: dict, periodo: str, hoy: dt.date) -> dict:
             aprobados[norm(x["limit"])] = x
     filas = lim.filas if lim else []
     if filas and exp is None:
-        no_proc.append({"archivo": "10-exposicion", "motivo": f"no está la exposición de {periodo}: sin ella no se sabe qué límite está excedido"})
+        no_proc.append({"archivo": "10-exposicion", "motivo": tx('no está la exposición de {0}: sin ella no se sabe qué límite está excedido', periodo)})
     limites = []
     for x in filas:
         lid, cita = x["limite"], lim.cita(x, docs)
@@ -536,28 +535,25 @@ def severo(cfg: dict, periodo: str, hoy: dt.date) -> dict:
                                   "aprobacion": plan.get("aprobacion") or None} if plan else None)})
         # 1 · La exposición contra su límite, y el exceso con su plan o su aprobación.
         if excedido and not cubierto:
-            al.append(alerta("limit_breached_without_plan", f"{nom}: la exposición de {periodo} es {_num(v)} {x.get('unidad') or ''} y el límite "
-                             f"{'mínimo' if minimo else 'máximo'} es {_num(valor)}; no hay plan de acción ni aprobación del exceso",
+            al.append(alerta("limit_breached_without_plan", tx('{0}: la exposición de {1} es {2} {3} y el límite {4} es {5}; no hay plan de acción ni aprobación del exceso', nom, periodo, _num(v), x.get('unidad') or '', 'mínimo' if minimo else 'máximo', _num(valor)),
                              [cita, exp.cita(e, docs)], monto=abs(v - valor), responsable=x.get("dueno") or None, clave=f"limite:{lid}"))
         if excedido and vence_plan and vence_plan < hoy:
-            pid = plan.get("id") or "el plan"
-            al.append(alerta("breach_plan_overdue", f"{nom}: la exposición de {periodo} sigue excedida ({_num(v)} frente a un límite {'mínimo' if minimo else 'máximo'} "
-                             f"de {_num(valor)}) y {pid} venció el {iso(vence_plan)} sin cerrarse", [cita, exp.cita(e, docs), pla.cita(plan, docs)],
+            pid = plan.get("id") or tx('el plan')
+            al.append(alerta("breach_plan_overdue", tx('{0}: la exposición de {1} sigue excedida ({2} frente a un límite {3} de {4}) y {5} venció el {6} sin cerrarse', nom, periodo, _num(v), 'mínimo' if minimo else 'máximo', _num(valor), pid, iso(vence_plan)), [cita, exp.cita(e, docs), pla.cita(plan, docs)],
                              monto=abs(v - valor), responsable=plan.get("responsable") or x.get("dueno") or None, dias=(hoy - vence_plan).days,
                              clave=f"plan_vencido:{lid}"))
         if e is None and exp is not None:
-            no_proc.append({"archivo": rel(exp.ruta, docs), "motivo": f"{nom}: ningún área reportó su exposición de {periodo}"})
+            no_proc.append({"archivo": rel(exp.ruta, docs), "motivo": tx('{0}: ningún área reportó su exposición de {1}', nom, periodo)})
         # 2 · El reporte de la exposición contra el plazo del marco.
         if e is not None and rep and rep > plazo:
-            al.append(alerta("exposure_report_late", f"{nom}: {e.get('area') or 'el área'} reportó su exposición de {periodo} el {iso(rep)}, y el marco da "
-                             f"{dias_reporte} días después del cierre: hasta el {iso(plazo)}", exp.cita(e, docs),
+            al.append(alerta("exposure_report_late", tx('{0}: {1} reportó su exposición de {2} el {3}, y el marco da {4} días después del cierre: hasta el {5}', nom, e.get('area') or tx('el área'), periodo, iso(rep), dias_reporte, iso(plazo)), exp.cita(e, docs),
                              responsable=e.get("area") or None, dias=(rep - plazo).days, clave=f"reporte:{lid}"))
         # 3 · El límite con su dueño y su revisión.
         if not x.get("dueno"):
-            al.append(alerta("limit_without_owner", f"{nom}: el límite no tiene un dueño que responda por él", cita, clave=f"dueno:{lid}"))
+            al.append(alerta("limit_without_owner", tx('{0}: el límite no tiene un dueño que responda por él', nom), cita, clave=f"dueno:{lid}"))
         if rev and rev < hoy:
-            al.append(alerta("limit_review_overdue", f"{nom}: su revisión tocaba el {iso(rev)}"
-                             + (f" (la última fue el {iso(ultima)}, y el marco la pide cada {int(meses_lim)} meses)" if ultima and not x.get("revision") else ""),
+            al.append(alerta("limit_review_overdue", tx('{0}: su revisión tocaba el {1}', nom, iso(rev))
+                             + (tx(' (la última fue el {0}, y el marco la pide cada {1} meses)', iso(ultima), int(meses_lim)) if ultima and not x.get("revision") else ""),
                              cita, responsable=x.get("dueno") or None,
                              dias=(hoy - rev).days, clave=f"revision:{lid}"))
     # 4 · Cada riesgo alto o crítico de la matriz con su límite o su indicador.
@@ -573,7 +569,7 @@ def severo(cfg: dict, periodo: str, hoy: dt.date) -> dict:
             con_indicador.add(norm(x["riesgo"]))
     cobertura = []
     if mat is None:
-        no_proc.append({"archivo": "00-marco", "motivo": "no está la matriz de riesgos: sin ella no se sabe qué riesgo alto no tiene límite ni indicador"})
+        no_proc.append({"archivo": "00-marco", "motivo": tx('no está la matriz de riesgos: sin ella no se sabe qué riesgo alto no tiene límite ni indicador')})
     for x in mat.filas if mat else []:
         if not _alto(x.get("calificacion")):
             continue
@@ -581,19 +577,17 @@ def severo(cfg: dict, periodo: str, hoy: dt.date) -> dict:
         cobertura.append({"riesgo": x["riesgo"], "nombre": x.get("nombre"), "calificacion": x.get("calificacion"),
                           "limite": k in con_limite, "indicador": k in con_indicador})
         if lim is not None and k not in con_limite and k not in con_indicador:
-            al.append(alerta("risk_without_limit", f"{x['riesgo']} · {x.get('nombre') or ''}: calificado {x.get('calificacion')} en la matriz, sin límite "
-                             f"en el marco ni indicador clave que lo mida", mat.cita(x, docs), responsable=x.get("dueno") or None, clave=f"riesgo:{x['riesgo']}"))
+            al.append(alerta("risk_without_limit", tx('{0} · {1}: calificado {2} en la matriz, sin límite en el marco ni indicador clave que lo mida', x['riesgo'], x.get('nombre') or '', x.get('calificacion')), mat.cita(x, docs), responsable=x.get("dueno") or None, clave=f"riesgo:{x['riesgo']}"))
     # 5 · La declaración de apetito contra la revisión de la junta.
     revisada = fecha(decl.get("board_review"))
     vence_decl = None
     if decl.get("source"):
         if not revisada:
-            no_proc.append({"archivo": _archivo(decl.get("source")), "motivo": "la ficha no trae la fecha en que la junta revisó la declaración de apetito"})
+            no_proc.append({"archivo": _archivo(decl.get("source")), "motivo": tx('la ficha no trae la fecha en que la junta revisó la declaración de apetito')})
         elif meses_decl is not None:
             vence_decl = _meses_atras(revisada, -meses_decl)
             if vence_decl < hoy:
-                al.append(alerta("appetite_statement_outdated", f"{decl.get('name') or 'La declaración de apetito'}: la junta la revisó el {iso(revisada)}, y el marco "
-                                 f"pide revisarla cada {int(meses_decl)} meses: tocaba el {iso(vence_decl)}", _cita(decl.get("source")),
+                al.append(alerta("appetite_statement_outdated", tx('{0}: la junta la revisó el {1}, y el marco pide revisarla cada {2} meses: tocaba el {3}', decl.get('name') or tx('La declaración de apetito'), iso(revisada), int(meses_decl), iso(vence_decl)), _cita(decl.get("source")),
                                  dias=(hoy - vence_decl).days, clave="declaracion:"))
     excedidos = [x for x in limites if x["excedido"]]
     marco = ["F-01"] + ([REGULADOR[_pais(cfg)]] if _pais(cfg) in REGULADOR else [])
@@ -609,7 +603,7 @@ def severo(cfg: dict, periodo: str, hoy: dt.date) -> dict:
                                                                "fuente": _archivo(decl.get("source"))}, "fuentes": marco},
         "coverage-check": {"riesgos": cobertura, "fuentes": ["F-01"]},
     }
-    vence = sorted(({"fecha": x["revision"], "que": f"{x['limite']} · revisión", "caso": x["limite"], "estado": "pendiente", "comando": "framework-check"}
+    vence = sorted(({"fecha": x["revision"], "que": tx('{0} · revisión', x['limite']), "caso": x["limite"], "estado": "pendiente", "comando": "framework-check"}
                     for x in limites if x["revision"] and 0 <= (fecha(x["revision"]) - hoy).days <= 30), key=lambda v: (v["fecha"], v["que"]))
     return {"agente": "severo", "entidad": cfg.get("entity"), "periodo": periodo, "corte": iso(hoy), "hoy": iso(hoy), "partes": partes,
             "alertas": ordenar(al), "no_procesado": no_proc, "record_issues": problemas, "preguntas": ficha.get("questions") or [], "vence": vence}
@@ -659,12 +653,12 @@ def casandra(cfg: dict, periodo: str, hoy: dt.date) -> dict:
     eve = tabla(cfg, "eventos", no_proc)
     acciones_ficha = ficha.get("actions") or []
     citadas = {str(x.get("source")) for x in acciones_ficha} | {str(s) for s in ficha.get("reviewed") or []}
-    problemas = _sin_ficha(docs, ("40-actas",), citadas, "es un acta: las acciones sobre un indicador que acordó van a la ficha; corre events-scan")
+    problemas = _sin_ficha(docs, ("40-actas",), citadas, tx('es un acta: las acciones sobre un indicador que acordó van a la ficha; corre events-scan'))
     for x in acciones_ficha:
         if not (x.get("indicator") and x.get("source")):
-            problemas.append(f"una acción de la ficha no trae el indicador o la cita: {json.dumps(x, ensure_ascii=False)[:160]}")
+            problemas.append(tx('una acción de la ficha no trae el indicador o la cita: {0}', json.dumps(x, ensure_ascii=False)[:160]))
     if kri is None and not any(x["motivo"].startswith("indicadores") for x in no_proc):
-        no_proc.append({"archivo": "00-marco", "motivo": "no están los indicadores clave de riesgo con sus umbrales: sin ellos no se sabe cuál está en alerta"})
+        no_proc.append({"archivo": "00-marco", "motivo": tx('no están los indicadores clave de riesgo con sus umbrales: sin ellos no se sabe cuál está en alerta')})
     # 1 y 2 · Cada indicador con su valor del periodo, y el que está en alerta con su acción.
     valores = {}
     for x in val.filas if val else []:
@@ -690,24 +684,23 @@ def casandra(cfg: dict, periodo: str, hoy: dt.date) -> dict:
         if v is not None:
             zona = _zona(v, alerta_u, limite_u, menor)
         indicadores.append({"indicador": x["indicador"], "nombre": x.get("nombre"), "riesgo": x.get("riesgo"), "alerta": alerta_u, "limite": limite_u,
-                            "sentido": "menor es peor" if menor else "mayor es peor", "valor": v, "zona": zona, "accion": k in con_accion})
+                            "sentido": tx('menor es peor') if menor else tx('mayor es peor'), "valor": v, "zona": zona, "accion": k in con_accion})
         if r is None:
             # Un periodo que todavía no cierra no tiene por qué tener su valor.
             if val is not None and _fin(periodo) < hoy:
-                al.append(alerta("kri_not_reported", f"{nom}: no tiene valor en {periodo}", kri.cita(x, docs), responsable=x.get("dueno") or None,
+                al.append(alerta("kri_not_reported", tx('{0}: no tiene valor en {1}', nom, periodo), kri.cita(x, docs), responsable=x.get("dueno") or None,
                                  clave=f"reporte:{x['indicador']}"))
             continue
         if zona in ("alerta", "límite") and k not in con_accion:
             umbral = limite_u if zona == "límite" else alerta_u
-            al.append(alerta("kri_alert_without_action", f"{nom}: dio {_num(v)} en {periodo}, en su zona de {zona} ({_num(umbral)}), y no hay una acción "
-                             f"registrada en la tabla de acciones ni en un acta", [kri.cita(x, docs), val.cita(r, docs)],
+            al.append(alerta("kri_alert_without_action", tx('{0}: dio {1} en {2}, en su zona de {3} ({4}), y no hay una acción registrada en la tabla de acciones ni en un acta', nom, _num(v), periodo, zona, _num(umbral)), [kri.cita(x, docs), val.cita(r, docs)],
                              responsable=x.get("dueno") or None, clave=f"alerta:{x['indicador']}"))
     if kri is not None and val is None:
-        no_proc.append({"archivo": "20-indicadores", "motivo": f"no están los valores de los indicadores de {periodo}"})
+        no_proc.append({"archivo": "20-indicadores", "motivo": tx('no están los valores de los indicadores de {0}', periodo)})
     # 3 a 6 · Cada evento de pérdida contra su causa, su monto, su proceso, su plazo, su repetición y la matriz.
     riesgos = {norm(x["riesgo"]) for x in (mat.filas if mat else [])}
     if eve is not None and mat is None:
-        no_proc.append({"archivo": "00-marco", "motivo": "no está la matriz de riesgos: sin ella no se sabe qué evento no corresponde a ningún riesgo"})
+        no_proc.append({"archivo": "00-marco", "motivo": tx('no está la matriz de riesgos: sin ella no se sabe qué evento no corresponde a ningún riesgo')})
     eventos, grupos = [], {}
     desde = _meses_atras(hoy, ventana or 12)
     for x in eve.filas if eve else []:
@@ -724,16 +717,15 @@ def casandra(cfg: dict, periodo: str, hoy: dt.date) -> dict:
         eventos.append({"evento": eid, "tipo": x.get("tipo"), "proceso": x.get("proceso"), "ocurrencia": iso(ocu), "registro": iso(reg),
                         "monto": monto, "riesgo": x.get("riesgo"), "faltan": faltan, "dias_tarde": tarde if tarde and tarde > 0 else 0})
         if faltan:
-            al.append(alerta("loss_event_incomplete", f"{eid} · {x.get('tipo') or 'sin tipo'}: la base no trae {', '.join(faltan)}", cita,
+            al.append(alerta("loss_event_incomplete", tx('{0} · {1}: la base no trae {2}', eid, x.get('tipo') or tx('sin tipo'), ', '.join(faltan)), cita,
                              monto=monto, clave=f"incompleto:{eid}"))
         if tarde is not None and tarde > 0:
-            al.append(alerta("loss_event_registered_late", f"{eid} · {x.get('tipo') or 'sin tipo'}: se descubrió el {iso(des or ocu)} y se registró el {iso(reg)}; "
-                             f"la política da {dias_registro} días{' hábiles' if habiles else ''}"
-                             + (f", y vencía el {iso(N.dia_habil(base, dias_registro, feriados))}: {tarde} días hábiles tarde" if habiles else ""),
+            al.append(alerta("loss_event_registered_late", tx('{0} · {1}: se descubrió el {2} y se registró el {3}; la política da {4} días{5}', eid, x.get('tipo') or tx('sin tipo'), iso(des or ocu), iso(reg), dias_registro, ' hábiles' if habiles else '')
+                             + (tx(', y vencía el {0}: {1} días hábiles tarde', iso(N.dia_habil(base, dias_registro, feriados)), tarde) if habiles else ""),
                              cita, monto=monto, dias=tarde, clave=f"tarde:{eid}"))
         if mat is not None and (not x.get("riesgo") or norm(x.get("riesgo")) not in riesgos):
-            al.append(alerta("loss_event_risk_unmapped", f"{eid} · {x.get('tipo') or 'sin tipo'}: "
-                             + (f"el riesgo {x.get('riesgo')} no está en la matriz" if x.get("riesgo") else "no está asociado a ningún riesgo de la matriz"),
+            al.append(alerta("loss_event_risk_unmapped", f"{eid} · {x.get('tipo') or tx('sin tipo')}: "
+                             + (tx('el riesgo {0} no está en la matriz', x.get('riesgo')) if x.get("riesgo") else tx('no está asociado a ningún riesgo de la matriz')),
                              [cita, {"archivo": rel(mat.ruta, docs)}], monto=monto, clave=f"sin_riesgo:{eid}"))
         if x.get("proceso") and x.get("tipo") and ocu and desde <= ocu <= hoy and (x.get("causa") or not misma_causa):
             g = (norm(x["proceso"]), norm(x["tipo"])) + ((norm(x["causa"]),) if misma_causa else ())
@@ -760,11 +752,11 @@ def casandra(cfg: dict, periodo: str, hoy: dt.date) -> dict:
             primero = ys[0][1]
             repetidos.append({"proceso": primero["proceso"], "tipo": primero["tipo"], "causa": primero.get("causa") if misma_causa else None,
                               "eventos": ids, "monto": total})
-            cuando = (f"a {ventana_dias} días o menos uno del otro" if ventana_dias else f"en los últimos {int(ventana)} meses")
+            cuando = (tx('a {0} días o menos uno del otro', ventana_dias) if ventana_dias else tx('en los últimos {0} meses', int(ventana)))
             clave = f"repetido:{':'.join(g)}" + (f":{norm(ids[0])}" if len(rachas) > 1 else "")
-            al.append(alerta("loss_event_repeated", f"«{primero['tipo']}» en {primero['proceso']}"
-                             + (f", por la misma causa ({primero.get('causa')})" if misma_causa else "")
-                             + f": {len(ys)} eventos {cuando} ({', '.join(ids)}), del {iso(ys[0][0])} al {iso(ys[-1][0])}",
+            al.append(alerta("loss_event_repeated", tx('«{0}» en {1}', primero['tipo'], primero['proceso'])
+                             + (tx(', por la misma causa ({0})', primero.get('causa')) if misma_causa else "")
+                             + tx(': {0} eventos {1} ({2}), del {3} al {4}', len(ys), cuando, ', '.join(ids), iso(ys[0][0]), iso(ys[-1][0])),
                              [eve.cita(x, docs) for _, x in ys], monto=total, clave=clave))
     rc_ = autoevaluacion(cfg, eventos, riesgos if mat is not None else None)
     al += rc_["alertas"]
@@ -799,7 +791,7 @@ SENALES_DE = {
 
 def reporte(r: dict, comando: str, version: str) -> str:
     return marco_reporte(r, comando, version, agente=NOMBRE.get(r.get("agente"), r.get("agente")), senales=SENALES_DE.get(comando),
-                         alcance=f"periodo {r['periodo']}", cuerpo=_cuerpo, familia="criterio-cro")
+                         alcance=tx('periodo {0}', r['periodo']), cuerpo=_cuerpo, familia="criterio-cro")
 
 
 def _cubre(x: dict) -> str:
@@ -807,7 +799,7 @@ def _cubre(x: dict) -> str:
     pl = x.get("plan")
     if not pl:
         return x.get("cubierto") or "—"
-    partes = [pl.get("id") or "plan"] + [f"vence {pl['vence']}" if pl.get("vence") else ""] + [pl.get("estado") or "", pl.get("aprobacion") or ""]
+    partes = [pl.get("id") or "plan"] + [tx('vence {0}', pl['vence']) if pl.get("vence") else ""] + [pl.get("estado") or "", pl.get("aprobacion") or ""]
     return " · ".join(p for p in partes if p)
 
 
@@ -821,62 +813,60 @@ def _cuerpo(r: dict, comando: str, p: dict | None) -> list[str]:
         return l
     if comando == "model-check":
         if p["modelos"]:
-            l += ["| Modelo | Tipo | Riesgo | Dueño | En producción | Última validación | Vence | Validador |", "|---|---|---|---|---|---|---|---|"]
+            l += [tx('| Modelo | Tipo | Riesgo | Dueño | En producción | Última validación | Vence | Validador |'), "|---|---|---|---|---|---|---|---|"]
             l += [f"| {x['modelo']} | {x['tipo'] or '—'} | {x['riesgo']} | {x['dueno'] or '—'} | {'sí' if x['en_produccion'] else 'no'} | {x['ultima_validacion'] or '—'} | {x['vence'] or '—'} | {x['validador'] or '—'} |" for x in p["modelos"]]
-            l += ["", "El riesgo de cada modelo y su validación son de la organización: el código compara fechas y nombres.", ""]
+            l += ["", tx('El riesgo de cada modelo y su validación son de la organización: el código compara fechas y nombres.'), ""]
         else:
-            l += ["No hay inventario de modelos en `50-modelos/`.", ""]
+            l += [tx('No hay inventario de modelos en `50-modelos/`.'), ""]
         return l
     if comando == "appetite-scan":
-        l += [f"**Límites en el marco:** {p['limites']} · **Con exposición reportada:** {p['reportados']} · **Excedidos:** {p['excedidos']} · "
-              f"**Riesgos altos o críticos en la matriz:** {p['riesgos_altos']} · **Excesos aprobados en las actas:** {p['aprobaciones']}.", ""]
+        l += [tx('**Límites en el marco:** {0} · **Con exposición reportada:** {1} · **Excedidos:** {2} · **Riesgos altos o críticos en la matriz:** {3} · **Excesos aprobados en las actas:** {4}.', p['limites'], p['reportados'], p['excedidos'], p['riesgos_altos'], p['aprobaciones']), ""]
     elif comando == "limit-check":
-        l += [f"**Plazo del marco para reportar:** {p['dias']} días después del cierre, hasta el {p['plazo']}.", "",
-              "| Límite | Métrica | Límite | Exposición | Excedido | Plan o aprobación | Área | Reportó |", "|---|---|---|---|---|---|---|---|"]
+        l += [tx('**Plazo del marco para reportar:** {0} días después del cierre, hasta el {1}.', p['dias'], p['plazo']), "",
+              tx('| Límite | Métrica | Límite | Exposición | Excedido | Plan o aprobación | Área | Reportó |'), "|---|---|---|---|---|---|---|---|"]
         l += [f"| {x['limite']} | {x['metrica'] or '—'} | {x['sentido']} {_num(x['valor'])} {x['unidad'] or ''} | {_num(x['exposicion'])} | {_sn(x['excedido'])} | "
               f"{_cubre(x)} | {x['area'] or '—'} | {x['reporte'] or '—'} |" for x in p["limites"]]
-        l += ["", "Qué se hace con un exceso lo deciden el comité y la junta: aquí se dice cuál no tiene plan ni aprobación.", ""]
+        l += ["", tx('Qué se hace con un exceso lo deciden el comité y la junta: aquí se dice cuál no tiene plan ni aprobación.'), ""]
     elif comando == "framework-check":
         d = p["declaracion"]
-        l += [f"**Declaración de apetito:** {d['nombre'] or '—'} · revisada por la junta el {d['revisada'] or '—'} · próxima revisión {d['vence'] or '—'}"
+        l += [tx('**Declaración de apetito:** {0} · revisada por la junta el {1} · próxima revisión {2}', d['nombre'] or '—', d['revisada'] or '—', d['vence'] or '—')
               + (f" · `{d['fuente']}`" if d["fuente"] else "") + ".", "",
-              "| Límite | Métrica | Dueño | Próxima revisión |", "|---|---|---|---|"]
+              tx('| Límite | Métrica | Dueño | Próxima revisión |'), "|---|---|---|---|"]
         l += [f"| {x['limite']} | {x['metrica'] or '—'} | {x['dueno'] or '—'} | {x['revision'] or '—'} |" for x in p["limites"]]
-        l += ["", "Quién es el dueño de un límite y cuándo se revisa lo fija el marco: aquí se dice cuál falta o se venció.", ""]
+        l += ["", tx('Quién es el dueño de un límite y cuándo se revisa lo fija el marco: aquí se dice cuál falta o se venció.'), ""]
     elif comando == "coverage-check":
-        l += ["| Riesgo | Calificación | Con límite | Con indicador |", "|---|---|---|---|"]
-        l += [f"| {x['riesgo']} · {x['nombre'] or ''} | {x['calificacion']} | {_sn(x['limite'])} | {_sn(x['indicador'])} |" for x in p["riesgos"]]
-        l += ["", "Si un riesgo necesita un límite o un indicador lo decide el comité de riesgos.", ""]
+        l += [tx('| Riesgo | Calificación | Con límite | Con indicador |'), "|---|---|---|---|"]
+        l += [f"| {x['riesgo']} · {x['nombre'] or ''} | {tv(x['calificacion'])} | {_sn(x['limite'])} | {_sn(x['indicador'])} |" for x in p["riesgos"]]
+        l += ["", tx('Si un riesgo necesita un límite o un indicador lo decide el comité de riesgos.'), ""]
     elif comando == "events-scan":
-        l += [f"**Indicadores clave de riesgo:** {p['indicadores']} · **En alerta o en su límite:** {p['en_alerta']} · **Eventos en la base:** {p['eventos']} · "
-              f"**Acciones tomadas de las actas:** {p['acciones_ficha']}.", ""]
+        l += [tx('**Indicadores clave de riesgo:** {0} · **En alerta o en su límite:** {1} · **Eventos en la base:** {2} · **Acciones tomadas de las actas:** {3}.', p['indicadores'], p['en_alerta'], p['eventos'], p['acciones_ficha']), ""]
     elif comando == "kri-check":
-        l += ["| Indicador | Sentido | Alerta | Límite | Valor del periodo | Zona | Acción |", "|---|---|---|---|---|---|---|"]
-        l += [f"| {x['indicador']} · {x['nombre'] or ''} | {x['sentido']} | {_num(x['alerta'])} | {_num(x['limite'])} | {_num(x['valor'])} | {x['zona'] or 'sin valor'} | "
+        l += [tx('| Indicador | Sentido | Alerta | Límite | Valor del periodo | Zona | Acción |'), "|---|---|---|---|---|---|---|"]
+        l += [f"| {x['indicador']} · {x['nombre'] or ''} | {x['sentido']} | {_num(x['alerta'])} | {_num(x['limite'])} | {_num(x['valor'])} | {x['zona'] or tx('sin valor')} | "
               f"{_sn(x['accion'])} |" for x in p["indicadores"]]
-        l += ["", "Los umbrales los fija el marco de apetito de la organización.", ""]
+        l += ["", tx('Los umbrales los fija el marco de apetito de la organización.'), ""]
     elif comando == "event-check":
-        l += [f"**Plazo de la política para registrar un evento:** {p['dias']} días{' hábiles' if p.get('habiles') else ''} desde que se descubre.", "",
-              "| Evento | Tipo | Proceso | Ocurrió | Se registró | Monto | Le falta | Días tarde |", "|---|---|---|---|---|---|---|---|"]
+        l += [tx('**Plazo de la política para registrar un evento:** {0} días{1} desde que se descubre.', p['dias'], ' hábiles' if p.get('habiles') else ''), "",
+              tx('| Evento | Tipo | Proceso | Ocurrió | Se registró | Monto | Le falta | Días tarde |'), "|---|---|---|---|---|---|---|---|"]
         l += [f"| {x['evento']} | {x['tipo'] or '—'} | {x['proceso'] or '—'} | {x['ocurrencia'] or '—'} | {x['registro'] or '—'} | {_num(x['monto'])} | "
               f"{', '.join(x['faltan']) or '—'} | {x['dias_tarde'] or '—'} |" for x in p["eventos"]]
         l.append("")
     elif comando == "rcsa-check":
         if p["controles"]:
-            l += ["| Riesgo | Control | Calificación | Fecha | Eventos después |", "|---|---|---|---|---|"]
-            l += [f"| {x['riesgo']} | {x['control']} | {x['calificacion']} | {x['fecha'] or '—'} | {', '.join(x['eventos_despues']) or '—'} |" for x in p["controles"]]
+            l += [tx('| Riesgo | Control | Calificación | Fecha | Eventos después |'), "|---|---|---|---|---|"]
+            l += [f"| {x['riesgo']} | {x['control']} | {tv(x['calificacion'])} | {x['fecha'] or '—'} | {', '.join(x['eventos_despues']) or '—'} |" for x in p["controles"]]
             l.append("")
         else:
-            l += ["No hay autoevaluación de riesgos y controles en `60-autoevaluacion/`.", ""]
+            l += [tx('No hay autoevaluación de riesgos y controles en `60-autoevaluacion/`.'), ""]
     elif comando == "pattern-check":
         if p["repetidos"]:
-            l += [f"| Proceso | Tipo de evento | Eventos {'a ' + str(p['ventana_dias']) + ' días o menos' if p.get('ventana_dias') else 'en ' + str(int(p['ventana'])) + ' meses'} | Monto |",
+            l += [tx('| Proceso | Tipo de evento | Eventos {0} | Monto |', 'a ' + str(p['ventana_dias']) + tx(' días o menos') if p.get('ventana_dias') else 'en ' + str(int(p['ventana'])) + ' meses'),
                   "|---|---|---|---|"]
-            l += [f"| {x['proceso']} | {x['tipo']} | {', '.join(x['eventos'])} | {_num(x['monto'])} |" for x in p["repetidos"]]
+            l += [f"| {x['proceso']} | {tv(x['tipo'])} | {', '.join(x['eventos'])} | {_num(x['monto'])} |" for x in p["repetidos"]]
             l.append("")
         if p["sin_riesgo"]:
-            l += ["**Eventos sin un riesgo de la matriz:** " + ", ".join(p["sin_riesgo"]) + ".", ""]
-        l += ["Si un evento cambia la calificación de un riesgo lo decide el área de riesgos: aquí se dice qué se repite y qué no está en la matriz.", ""]
+            l += [tx('**Eventos sin un riesgo de la matriz:** ') + ", ".join(p["sin_riesgo"]) + ".", ""]
+        l += [tx('Si un evento cambia la calificación de un riesgo lo decide el área de riesgos: aquí se dice qué se repite y qué no está en la matriz.'), ""]
     return l
 
 
@@ -888,7 +878,7 @@ def despertar(cfg: dict, rol: str, hoy: dt.date) -> dict:
     periodo = cfg.get("period")
     toca, motivo = [], []
     if not periodo:
-        return {"toca": [], "motivo": ["falta el periodo en la configuración"], "hoy": iso(hoy), "callado": False}
+        return {"toca": [], "motivo": [tx('falta el periodo en la configuración')], "hoy": iso(hoy), "callado": False}
     docs = cfg["_docs"]
     nueva = lambda carpeta, desde: [p for p in (docs / carpeta).rglob("*") if p.is_file() and (not desde or dt.date.fromtimestamp(p.stat().st_mtime) >= desde)] if (docs / carpeta).is_dir() else []  # noqa: E731
     scan = {"severo": "appetite-scan", "casandra": "events-scan"}[rol]
@@ -896,12 +886,12 @@ def despertar(cfg: dict, rol: str, hoy: dt.date) -> dict:
     u = ultima(scan)
     if not u or (hoy - u).days >= 7 or any(nueva(c, u) for c in carpetas):
         toca.append(scan)
-        motivo.append("documentos nuevos o la revisión semanal")
+        motivo.append(tx('documentos nuevos o la revisión semanal'))
     r = AGENTE[rol](cfg, periodo, hoy)
     for cmd, senales in SENALES_DE.items():
         if cmd in r["partes"] and any(a["signal"] in senales for a in r["alertas"]) and ultima(cmd) != hoy:
             toca.append(cmd)
-            motivo.append(f"{sum(1 for a in r['alertas'] if a['signal'] in senales)} señales abiertas en {N.nombre_comando(cmd).lower()}")
+            motivo.append(tx('{0} señales abiertas en {1}', sum(1 for a in r['alertas'] if a['signal'] in senales), N.nombre_comando(cmd).lower()))
     return {"toca": toca, "motivo": motivo, "hoy": iso(hoy), "callado": not toca}
 
 
@@ -918,7 +908,7 @@ def calcular(cfg: dict, rol: str, a) -> tuple[dict, Path]:
     hoy = _hoy(a)
     periodo = a.period or cfg.get("period")
     if not periodo:
-        raise SystemExit("falta el periodo: --period AAAA-MM o `period` en la configuración")
+        raise SystemExit(tx('falta el periodo: --period AAAA-MM o `period` en la configuración'))
     r = AGENTE[rol](cfg, periodo, hoy)
     destino = cfg["_estado"] / SUB[rol] / periodo / "resultados.json"
     escribir_json(destino, r)
@@ -926,7 +916,7 @@ def calcular(cfg: dict, rol: str, a) -> tuple[dict, Path]:
 
 
 def main() -> int:
-    ap = N.argumentos("El motor de Severo y Casandra.")
+    ap = N.argumentos(tx('El motor de Severo y Casandra.'))
     ap.add_argument("action", choices=["init", "config", "terminos", "aceptar", "inventario", "convertir", "compute", "reporte", "despertar",
                                        "responder", "corrida", "buscar-raiz", "marcar-raiz", "arranque", "dejar-listo", "selftest"])
     a = ap.parse_args()

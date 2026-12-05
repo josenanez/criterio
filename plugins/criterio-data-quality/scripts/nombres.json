@@ -41,5 +41,49 @@
     "rule-check": "Las reglas de calidad",
     "regulatory-reports": "Los reportes a los supervisores",
     "lineage-wake": "Qué toca hoy"
+  },
+  "en": {
+    "senales": {
+      "dataset_without_owner": "A dataset in the catalog has no business owner",
+      "dataset_without_classification": "A dataset has no confidentiality classification",
+      "policy_review_overdue": "A data or retention policy is past its review date",
+      "retention_exceeded": "A dataset keeps records longer than the policy sets for its type",
+      "term_not_in_glossary": "A term in a management report has no definition in the business glossary",
+      "personal_data_unregistered": "A dataset with personal data is not in the organisation's register of personal databases",
+      "processing_without_legal_basis": "A processing operation in the record of processing activities has no legal basis",
+      "processing_without_retention_term": "A processing operation in the record of processing activities sets no retention term for its data",
+      "catalog_review_overdue": "A dataset's catalog entry is past the review period the policy sets",
+      "processing_review_overdue": "A processing operation in the record of processing activities is past the review period the policy sets",
+      "ai_use_personal_data_without_basis": "An AI use processes personal data with no legal basis",
+      "ai_use_without_impact_assessment": "An AI use processes personal data with no impact assessment",
+      "ai_use_without_owner": "An AI use has no owner",
+      "figure_without_source": "A figure in a management report has no source in the lineage or in the exported source figures",
+      "figure_differs_from_source": "The report's figure does not match its source's at the same cut-off, beyond the tolerance the organisation sets",
+      "cutoff_mismatch": "The report's figure is the source's at a cut-off other than the one the report states",
+      "lineage_broken": "A step in a figure's lineage has no source system",
+      "quality_rule_below_threshold": "A quality rule's result for the period is below its threshold",
+      "quality_rule_not_run": "A quality rule on a critical data element has no result for the period",
+      "critical_data_without_rule": "A data element marked critical has no quality rule",
+      "regulatory_report_late": "A supervisory report was sent after its deadline, or is past due and not sent",
+      "regulatory_report_due": "An unsent supervisory report falls due within the configured days",
+      "regulatory_figure_differs": "A figure reported to the supervisor differs from the books by more than the tolerance"
+    },
+    "comandos": {
+      "governance-setup": "Setup",
+      "governance-scan": "What changed in governance",
+      "catalog-check": "Each dataset with its owner",
+      "retention-check": "Policies and periods",
+      "glossary-check": "The glossary and the register",
+      "ai-use-check": "AI uses",
+      "governance-wake": "What is due today",
+      "share-findings": "Share findings",
+      "lineage-setup": "Setup",
+      "lineage-scan": "What changed in quality",
+      "figure-check": "Each figure against its source",
+      "lineage-check": "The lineage of each figure",
+      "rule-check": "Quality rules",
+      "regulatory-reports": "Supervisory reports",
+      "lineage-wake": "What is due today"
+    }
   }
 }

@@ -45,6 +45,10 @@ import sys
 import unicodedata
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import nucleo as N  # noqa: E402
+from nucleo import tx, tv  # noqa: E402,F401
+
 # ---------------------------------------------------------------- la paleta
 # Modo claro de docs/design.md. Usar un valor del modo oscuro aquí es el error
 # que más ha costado en el portal.
@@ -357,7 +361,7 @@ def nombre_campo(rec: dict, ruta: str) -> str:
     if ruta.startswith('pm_record.'):
         # El contraste con la ficha del gerente (Samuel) trae las rutas de su ficha.
         dentro = nombre_campo(rec.get('pm_record') or {}, ruta[len('pm_record.'):])
-        return f'En la ficha del gerente: {dentro[:1].lower()}{dentro[1:]}'
+        return tx('En la ficha del gerente: {0}{1}', dentro[:1].lower(), dentro[1:])
     if ruta in LEXICO:
         return LEXICO[ruta]
     trozos = _trozos(ruta)
@@ -383,7 +387,7 @@ def nombre_campo(rec: dict, ruta: str) -> str:
                     break
     if etiqueta is None:
         return ruta
-    sujeto = f'{etiqueta} «{rotulo}»' if rotulo else f'{etiqueta} sin nombre'
+    sujeto = f'{etiqueta} «{rotulo}»' if rotulo else tx('{0} sin nombre', etiqueta)
     frase = f'{HOJAS.get(hoja, hoja)} {sujeto}'
     # «La evidencia de el entregable» delata que la frase la armó una máquina.
     return frase.replace(' de el ', ' del ')
@@ -438,8 +442,8 @@ def con_cita(rec: dict, ruta: str, formato=str):
     """Un dato tal como se defiende ante un comité: el valor y de dónde salió."""
     valor, fuente, fecha, estado = campo(rec, ruta)
     if valor is None:
-        return f'<span class="vacio">no está dicho en ninguna parte</span>'
-    pie = f'{e(fuente)} · {e(fecha)}' if fuente else 'sin cita'
+        return tx('<span class="vacio">no está dicho en ninguna parte</span>')
+    pie = f'{e(fuente)} · {e(fecha)}' if fuente else tx('sin cita')
     marca = ' · <strong>contradicho</strong>' if estado == 'ambiguous' else ''
     return f'{e(formato(valor))}<span class="cita">{pie}{marca}</span>'
 
@@ -455,7 +459,7 @@ ESTADO_NOMBRE = {0: 'verde', 1: 'amarillo', 2: 'rojo'}
 def semaforo(valor):
     clase = {'verde': 'verde', 'green': 'verde', 'amarillo': 'amarillo', 'yellow': 'amarillo',
              'rojo': 'rojo', 'red': 'rojo'}.get(str(valor).lower(), 'nada')
-    return f'<span class="sem {clase}">{e(valor) if valor else "sin declarar"}</span>'
+    return f'<span class="sem {clase}">{e(valor) if valor else tx("sin declarar")}</span>'
 
 
 def senales(alertas, proyecto=None):
@@ -485,10 +489,8 @@ SECCIONES = (
 def barra(seccion, org):
     """La misma barra en todas las páginas. Sin esto son informes sueltos; con esto
     es un sitio por el que alguien se mueve sin volver a preguntar el enlace."""
-    casa = (f'<a class="casa" href="index.html"><span>Oficina de proyectos</span>'
-            f'{e(org)}</a>' if org else
-            '<a class="casa" href="index.html"><span>Oficina de proyectos</span>'
-            'Portafolio</a>')
+    casa = (tx('<a class="casa" href="index.html"><span>Oficina de proyectos</span>{0}</a>', e(org)) if org else
+            tx('<a class="casa" href="index.html"><span>Oficina de proyectos</span>Portafolio</a>'))
     enlaces = ''.join(
         '<a href="{}" class="{}">{}</a>'.format(
             arch, 'aqui' if clave == seccion else '', e(nombre))
@@ -553,19 +555,7 @@ def tablas(html_: str) -> str:
 def pagina(titulo, cuerpo, hoy, nav=''):
     """La página entera. El contenido va en `<main>`, con un enlace para saltar a él: el menú de
     Rostrum va antes, y quien navega con teclado no tiene por qué recorrerlo en cada página."""
-    return f"""<!doctype html>
-<html lang="es"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow"><link rel="icon" href="data:,">
-<title>{e(titulo)}</title><style>{CSS}</style></head>
-<body><a class="saltar" href="#contenido">Saltar al contenido</a><div class="hoja"><main id="contenido" tabindex="-1">{nav}{tablas(cuerpo)}</main>
-<footer class="pie">
-Producido por <strong>Vera</strong>, el agente PMO de Criterio, el {e(hoy)}.
-Es <strong>análisis contrastado contra la evidencia, para la decisión de quien la firma</strong>: cada
-dato lleva la cita del documento del que salió para que se verifique, y «no está dicho en ninguna
-parte» es un hallazgo. El agente sabe lo que se escribió, no lo que se acordó fuera de los documentos.
-</footer>{DESLIZA}</div></body></html>
-"""
+    return tx('<!doctype html>\n<html lang="es"><head><meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1">\n<meta name="robots" content="noindex,nofollow"><link rel="icon" href="data:,">\n<title>{0}</title><style>{1}</style></head>\n<body><a class="saltar" href="#contenido">Saltar al contenido</a><div class="hoja"><main id="contenido" tabindex="-1">{2}{3}</main>\n<footer class="pie">\nProducido por <strong>Vera</strong>, el agente PMO de Criterio, el {4}.\nEs <strong>análisis contrastado contra la evidencia, para la decisión de quien la firma</strong>: cada\ndato lleva la cita del documento del que salió para que se verifique, y «no está dicho en ninguna\nparte» es un hallazgo. El agente sabe lo que se escribió, no lo que se acordó fuera de los documentos.\n</footer>{5}</div></body></html>\n', e(titulo), CSS, nav, tablas(cuerpo), e(hoy), DESLIZA)
 
 
 # ---------------------------------------------------------------- las vistas
@@ -596,10 +586,10 @@ def vista_pmo(datos, fichas, hoy, org):
     t = datos['totals']
     cifras = [
         (t['projects'], 'proyectos', False),
-        (t['green_contradicted'], 'verdes que la evidencia no sostiene', t['green_contradicted'] > 0),
-        (t['with_alerts'], 'con algo que mirar', False),
-        (t['no_baseline'], 'sin línea base', t['no_baseline'] > 0),
-        (t.get('no_authority', 0), 'sin autoridad declarada', t.get('no_authority', 0) > 0),
+        (t['green_contradicted'], tx('verdes que la evidencia no sostiene'), t['green_contradicted'] > 0),
+        (t['with_alerts'], tx('con algo que mirar'), False),
+        (t['no_baseline'], tx('sin línea base'), t['no_baseline'] > 0),
+        (t.get('no_authority', 0), tx('sin autoridad declarada'), t.get('no_authority', 0) > 0),
     ]
     tarjetas = ''.join(
         f'<div class="cifra{" mala" if mala else ""}"><span class="n">{n}</span>'
@@ -612,9 +602,8 @@ def vista_pmo(datos, fichas, hoy, org):
         f"<tr><td><a href=\"{e(p['code'])}.html\">{e(p['code'])}</a> {e(p.get('name'))}</td>"
         f"<td>{plural(p['days_silent'], 'día', 'días')}</td></tr>"
         for p in silenciosos if p['days_silent'] > 0)
-    silencio = (f'<table><tr><th>Proyecto</th><th>Sin un documento nuevo desde hace</th></tr>'
-                f'{filas_sil}</table>' if filas_sil
-                else '<p class="vacio">Ninguno lleva días sin un documento nuevo.</p>')
+    silencio = (tx('<table><tr><th>Proyecto</th><th>Sin un documento nuevo desde hace</th></tr>{0}</table>', filas_sil) if filas_sil
+                else tx('<p class="vacio">Ninguno lleva días sin un documento nuevo.</p>'))
 
     choques = {}
     for p in datos['projects']:
@@ -627,41 +616,19 @@ def vista_pmo(datos, fichas, hoy, org):
         filas_rep = ''.join(
             f"<tr><td>{e(k)}</td><td>{', '.join(e(c) for c in sorted(v))}</td></tr>"
             for k, v in sorted(repetidos.items()))
-        patrocinio = f"""<table><tr><th>Patrocinador</th><th>Proyectos</th></tr>{filas_rep}</table>
-<p class="pie-cab">No es un hallazgo por sí solo. Lo es cuando dos de ellos compiten por la
-misma fecha o el mismo equipo, y eso no está en la carpeta: lo sabe la persona.</p>"""
+        patrocinio = tx('<table><tr><th>Patrocinador</th><th>Proyectos</th></tr>{0}</table>\n<p class="pie-cab">No es un hallazgo por sí solo. Lo es cuando dos de ellos compiten por la\nmisma fecha o el mismo equipo, y eso no está en la carpeta: lo sabe la persona.</p>', filas_rep)
     else:
-        patrocinio = '<p class="vacio">Nadie patrocina más de un proyecto.</p>'
+        patrocinio = tx('<p class="vacio">Nadie patrocina más de un proyecto.</p>')
 
     sin_producto = [p for p in datos['projects'] if not p.get('product')]
     resumen_prod = (
-        f"<p>{plural(len(datos.get('products') or []), 'producto declarado', 'productos declarados')}"
-        f" en el portafolio. "
-        + (f"<strong>{plural(len(sin_producto), 'proyecto no dice', 'proyectos no dicen')} "
-           f"qué producto construye</strong>, así que su avance no se ve desde el lado del "
-           f"producto: {', '.join(e(p['code']) for p in sin_producto)}."
-           if sin_producto else 'Todos los proyectos dicen qué producto construyen.')
-        + ' <a href="productos.html">Ver los productos</a></p>')
+        tx('<p>{0} en el portafolio. ', plural(len(datos.get('products') or []), tx('producto declarado'), tx('productos declarados')))
+        + (tx('<strong>{0} qué producto construye</strong>, así que su avance no se ve desde el lado del producto: {1}.', plural(len(sin_producto), tx('proyecto no dice'), tx('proyectos no dicen')), ', '.join(e(p['code']) for p in sin_producto))
+           if sin_producto else tx('Todos los proyectos dicen qué producto construyen.'))
+        + tx(' <a href="productos.html">Ver los productos</a></p>'))
 
-    cuerpo = f"""<span class="ante">Informe PMO</span>
-<h1>Cómo va el portafolio</h1>
-<p class="pie-cab">Al {e(datos['as_of'])} · cada dato con la cita del documento del que salió ·
-<a href="decisiones.html">lo que necesita una decisión del comité</a></p>
-<div class="cifras">{tarjetas}</div>
-
-<h2>Lo que solo se ve mirando todo junto</h2>
-<h3>Proyectos en silencio</h3>
-<p class="pie-cab">Nadie escribió nada nuevo. No significa que no esté pasando nada;
-significa que no hay contra qué contrastar lo que se reporta.</p>
-{silencio}
-
-<h3>Quién patrocina más de un proyecto</h3>
-{patrocinio}
-
-<h2>Por producto</h2>
-<p>Un proyecto termina; un producto sobrevive a todos los proyectos que lo construyeron.</p>
-{resumen_prod}"""
-    return pagina('Informe PMO · el portafolio', cuerpo, hoy, barra('pmo', org))
+    cuerpo = tx('<span class="ante">Informe PMO</span>\n<h1>Cómo va el portafolio</h1>\n<p class="pie-cab">Al {0} · cada dato con la cita del documento del que salió ·\n<a href="decisiones.html">lo que necesita una decisión del comité</a></p>\n<div class="cifras">{1}</div>\n\n<h2>Lo que solo se ve mirando todo junto</h2>\n<h3>Proyectos en silencio</h3>\n<p class="pie-cab">Nadie escribió nada nuevo. No significa que no esté pasando nada;\nsignifica que no hay contra qué contrastar lo que se reporta.</p>\n{2}\n\n<h3>Quién patrocina más de un proyecto</h3>\n{3}\n\n<h2>Por producto</h2>\n<p>Un proyecto termina; un producto sobrevive a todos los proyectos que lo construyeron.</p>\n{4}', e(datos['as_of']), tarjetas, silencio, patrocinio, resumen_prod)
+    return pagina(tx('Informe PMO · el portafolio'), cuerpo, hoy, barra('pmo', org))
 
 
 def vista_proyectos(datos, fichas, hoy, org):
@@ -671,23 +638,17 @@ def vista_proyectos(datos, fichas, hoy, org):
         silencio = p.get('days_silent')
         prod = p.get('product')
         prod_html = (f'<a href="{archivo_producto(prod)}">{e(prod)}</a>' if prod
-                     else '<span class="vacio">no lo dice</span>')
+                     else tx('<span class="vacio">no lo dice</span>'))
         filas.append(f"""<tr>
 <td><a href="{e(p['code'])}.html"><strong>{e(p['code'])}</strong></a><br>{e(p.get('name'))}</td>
 <td>{prod_html}</td>
 <td>{semaforo(p.get('declared', {}).get('status'))}
-  <span class="cita">{e(p.get('declared', {}).get('source') or 'sin fuente')}</span></td>
+  <span class="cita">{e(p.get('declared', {}).get('source') or tx('sin fuente'))}</span></td>
 <td>{senales(p['alerts'])}</td>
 <td>{'—' if silencio is None else plural(silencio, 'día', 'días')}</td>
 </tr>""")
 
-    cuerpo = f"""<span class="ante">Proyectos</span>
-<h1>{plural(len(datos['projects']), 'proyecto', 'proyectos')} en el portafolio</h1>
-<p class="pie-cab">Al {e(datos['as_of'])} · ordenados por lo que más pide atención, no por
-código · entra en cualquiera para ver de dónde sale cada dato</p>
-<table><tr><th>Proyecto</th><th>Producto</th><th>Declara</th>
-<th>Lo que la evidencia dice</th><th>Silencio</th></tr>
-{''.join(filas)}</table>"""
+    cuerpo = tx('<span class="ante">Proyectos</span>\n<h1>{0} en el portafolio</h1>\n<p class="pie-cab">Al {1} · ordenados por lo que más pide atención, no por\ncódigo · entra en cualquiera para ver de dónde sale cada dato</p>\n<table><tr><th>Proyecto</th><th>Producto</th><th>Declara</th>\n<th>Lo que la evidencia dice</th><th>Silencio</th></tr>\n{2}</table>', plural(len(datos['projects']), 'proyecto', 'proyectos'), e(datos['as_of']), ''.join(filas))
     return pagina('Proyectos', cuerpo, hoy, barra('proyectos', org))
 
 
@@ -705,13 +666,12 @@ def vista_productos(datos, fichas, hoy, org):
         # que este portal existe para no hacer.
         contradichos = [p['code'] for p in suyos
                         if any(a['signal'] == 'declared_vs_evidence' for a in p['alerts'])]
-        marca = (f'<span class="cita"><strong>la evidencia no lo sostiene</strong> en '
-                 f'{", ".join(e(c) for c in contradichos)}</span>' if contradichos else '')
+        marca = (tx('<span class="cita"><strong>la evidencia no lo sostiene</strong> en {0}</span>', ", ".join(e(c) for c in contradichos)) if contradichos else '')
         filas.append(f"""<tr>
 <td><a href="{archivo_producto(g['product'])}"><strong>{e(g['product'])}</strong></a></td>
 <td>{', '.join(f'<a href="{e(c)}.html">{e(c)}</a>' for c in g['projects'])}</td>
-<td>{e(' · '.join(comites)) or '<span class="vacio">no está dicho</span>'}
-  {'<span class="cita"><strong>más de un comité mira este producto</strong></span>' if len(comites) > 1 else ''}</td>
+<td>{e(' · '.join(comites)) or tx('<span class="vacio">no está dicho</span>')}
+  {tx('<span class="cita"><strong>más de un comité mira este producto</strong></span>') if len(comites) > 1 else ''}</td>
 <td>{semaforo(ESTADO_NOMBRE.get(peor))}{marca}</td>
 <td>{g['alerts']}</td>
 </tr>""")
@@ -722,21 +682,9 @@ def vista_productos(datos, fichas, hoy, org):
         filas_h = ''.join(
             f"<tr><td><a href=\"{e(p['code'])}.html\">{e(p['code'])}</a></td>"
             f"<td>{e(p.get('name'))}</td></tr>" for p in sin)
-        huerfanos = f"""<h2>Proyectos que no dicen qué producto construyen</h2>
-<p>No es un error de ellos: <strong>hay proyectos que no construyen un producto</strong> —una
-migración de infraestructura, una obligación regulatoria—. Pero mientras no esté dicho, su
-avance no se ve desde el lado del producto, y nadie puede responder «¿cómo va la cuenta
-transaccional?» sin abrirlos uno por uno.</p>
-<table><tr><th>Proyecto</th><th>Nombre</th></tr>{filas_h}</table>"""
+        huerfanos = tx('<h2>Proyectos que no dicen qué producto construyen</h2>\n<p>No es un error de ellos: <strong>hay proyectos que no construyen un producto</strong> —una\nmigración de infraestructura, una obligación regulatoria—. Pero mientras no esté dicho, su\navance no se ve desde el lado del producto, y nadie puede responder «¿cómo va la cuenta\ntransaccional?» sin abrirlos uno por uno.</p>\n<table><tr><th>Proyecto</th><th>Nombre</th></tr>{0}</table>', filas_h)
 
-    cuerpo = f"""<span class="ante">Productos</span>
-<h1>{plural(len(datos.get('products') or []), 'producto', 'productos')} en construcción</h1>
-<p class="pie-cab">Al {e(datos['as_of'])} · salen de lo que cada proyecto declara en su acta ·
-entra en cualquiera para ver qué lo construye</p>
-<table><tr><th>Producto</th><th>Lo construyen</th><th>Comité</th>
-<th>Lo peor que declaran</th><th>Señales</th></tr>
-{''.join(filas) or '<tr><td colspan="5" class="vacio">Ningún proyecto declara un producto.</td></tr>'}</table>
-{huerfanos}"""
+    cuerpo = tx('<span class="ante">Productos</span>\n<h1>{0} en construcción</h1>\n<p class="pie-cab">Al {1} · salen de lo que cada proyecto declara en su acta ·\nentra en cualquiera para ver qué lo construye</p>\n<table><tr><th>Producto</th><th>Lo construyen</th><th>Comité</th>\n<th>Lo peor que declaran</th><th>Señales</th></tr>\n{2}</table>\n{3}', plural(len(datos.get('products') or []), 'producto', 'productos'), e(datos['as_of']), ''.join(filas) or tx('<tr><td colspan="5" class="vacio">Ningún proyecto declara un producto.</td></tr>'), huerfanos)
     return pagina('Productos', cuerpo, hoy, barra('productos', org))
 
 
@@ -752,11 +700,11 @@ def con_cifra(p, senal):
             continue
         d = a['detail'] or {}
         if senal == 'silent' and d.get('days') is not None:
-            return f"{nombre} desde hace {plural(d['days'], 'día', 'días')}"
+            return tx('{0} desde hace {1}', nombre, plural(d['days'], 'día', 'días'))
         if senal in ('variance_time',) and d.get('days') is not None:
             return f"{nombre}: {plural(d['days'], 'día', 'días')}"
         if senal in ('variance_cost',) and d.get('pct') is not None:
-            return f"{nombre}: {pct(d['pct'])} sobre lo aprobado"
+            return tx('{0}: {1} sobre lo aprobado', nombre, pct(d['pct']))
         if senal == 'budget_committed' and d.get('pct') is not None:
             return f"{nombre}: {pct(d['pct'])}"
         break
@@ -778,37 +726,37 @@ def vista_decisiones(datos, fichas, hoy, org=None):
             d = por_senal['declared_vs_evidence'][0]
             faltan = ', '.join(con_cifra(p, x) for x in d.get('signals', []))
             decisiones.append((nombre,
-                '¿Se mantiene el estado reportado, o se corrige?',
-                [('Qué se declaró', f"{d.get('declared')}, el {d.get('as_of')}"),
-                 ('Qué no explica ese estado', faltan),
-                 ('Si no se decide', 'el comité sigue decidiendo sobre un estado que la evidencia no sostiene')]))
+                tx('¿Se mantiene el estado reportado, o se corrige?'),
+                [(tx('Qué se declaró'), tx('{0}, el {1}', d.get('declared'), d.get('as_of'))),
+                 (tx('Qué no explica ese estado'), faltan),
+                 (tx('Si no se decide'), tx('el comité sigue decidiendo sobre un estado que la evidencia no sostiene'))]))
 
         if 'rebaseline_unauthorized' in por_senal:
             d = por_senal['rebaseline_unauthorized'][0]
             decisiones.append((nombre,
-                '¿Se ratifican los días que la línea base se movió de más?',
-                [('La línea base se movió', plural(d.get('moved') or 0, 'día', 'días')),
-                 ('Los cambios aprobados autorizan', plural(d.get('authorized') or 0, 'día', 'días')),
-                 ('Ningún documento autoriza', plural(d.get('days') or 0, 'día', 'días')),
-                 ('Si no se decide', 'la desviación se reporta contra una fecha que nadie aprobó')]))
+                tx('¿Se ratifican los días que la línea base se movió de más?'),
+                [(tx('La línea base se movió'), plural(d.get('moved') or 0, 'día', 'días')),
+                 (tx('Los cambios aprobados autorizan'), plural(d.get('authorized') or 0, 'día', 'días')),
+                 (tx('Ningún documento autoriza'), plural(d.get('days') or 0, 'día', 'días')),
+                 (tx('Si no se decide'), tx('la desviación se reporta contra una fecha que nadie aprobó'))]))
 
         for d in por_senal.get('vendor_invoiced_over_accepted', []):
             declarados = d.get('amounts_declared')
             decisiones.append((nombre,
-                f"¿Se aprueba la facturación de {e(d.get('vendor'))} por encima de lo aceptado?",
+                tx('¿Se aprueba la facturación de {0} por encima de lo aceptado?', e(d.get('vendor'))),
                 [('Facturado', plata(d.get('invoiced'))),
-                 ('Entregables aceptados', plata(d.get('accepted_amount'))),
+                 (tx('Entregables aceptados'), plata(d.get('accepted_amount'))),
                  ('Diferencia', plata(d.get('difference'))),
-                 ('Entregables con monto en el contrato',
-                  declarados if declarados else 'no está dicho en ninguna parte'),
-                 ('Si no se decide', 'se paga contra entregables que ningún acta sustenta')]))
+                 (tx('Entregables con monto en el contrato'),
+                  declarados if declarados else tx('no está dicho en ninguna parte')),
+                 (tx('Si no se decide'), tx('se paga contra entregables que ningún acta sustenta'))]))
 
         for d in por_senal.get('governance_change', []):
             decisiones.append((nombre,
-                '¿Quién es hoy el responsable de este rol?',
-                [('Dice un documento', f"{d.get('value')} — {d.get('source')}"),
-                 ('Dice otro', f"{(d.get('conflict') or {}).get('value')} — {(d.get('conflict') or {}).get('source')}"),
-                 ('Si no se decide', 'no hay a quién escalar lo que se escale')]))
+                tx('¿Quién es hoy el responsable de este rol?'),
+                [(tx('Dice un documento'), f"{d.get('value')} — {d.get('source')}"),
+                 (tx('Dice otro'), f"{(d.get('conflict') or {}).get('value')} — {(d.get('conflict') or {}).get('source')}"),
+                 (tx('Si no se decide'), tx('no hay a quién escalar lo que se escale'))]))
 
         if len(decisiones) > antes:
             con_punto.add(p['code'])
@@ -820,22 +768,13 @@ def vista_decisiones(datos, fichas, hoy, org=None):
 </div>""" for proy, preg, datos_d in decisiones)
 
     if not decisiones:
-        bloques = """<div class="bloque info"><h2 class="t">No hay decisiones pendientes</h2>
-<p>Nada de lo que el agente encontró excede la autoridad de quien gerencia cada proyecto.
-Eso no significa que todo vaya bien: significa que nada requiere una decisión de este
-comité.</p></div>"""
+        bloques = tx('<div class="bloque info"><h2 class="t">No hay decisiones pendientes</h2>\n<p>Nada de lo que el agente encontró excede la autoridad de quien gerencia cada proyecto.\nEso no significa que todo vaya bien: significa que nada requiere una decisión de este\ncomité.</p></div>')
 
     total = len(datos['projects'])
-    alcance = (f"{plural(len(decisiones), 'punto', 'puntos')}, "
-               f"en {len(con_punto)} de {plural(total, 'proyecto', 'proyectos')}"
-               if decisiones else f"ningún punto, sobre {plural(total, 'proyecto', 'proyectos')}")
-    cuerpo = f"""<p class="migas"><a href="index.html">Informes PMO</a> · Decisiones</p>
-<span class="ante">Comité · vista de decisiones</span>
-<h1>Lo que necesita una decisión</h1>
-<p class="pie-cab">Al {e(datos['as_of'])} · {alcance} · la cadena de evidencia completa está
-en <a href="index.html">el informe del portafolio</a> y en la página de cada proyecto</p>
-{bloques}"""
-    return pagina('Comité · decisiones', cuerpo, hoy, barra('pmo', org))
+    alcance = (tx('{0}, en {1} de {2}', plural(len(decisiones), 'punto', 'puntos'), len(con_punto), plural(total, 'proyecto', 'proyectos'))
+               if decisiones else tx('ningún punto, sobre {0}', plural(total, 'proyecto', 'proyectos')))
+    cuerpo = tx('<p class="migas"><a href="index.html">Informes PMO</a> · Decisiones</p>\n<span class="ante">Comité · vista de decisiones</span>\n<h1>Lo que necesita una decisión</h1>\n<p class="pie-cab">Al {0} · {1} · la cadena de evidencia completa está\nen <a href="index.html">el informe del portafolio</a> y en la página de cada proyecto</p>\n{2}', e(datos['as_of']), alcance, bloques)
+    return pagina(tx('Comité · decisiones'), cuerpo, hoy, barra('pmo', org))
 
 
 def vista_producto(g, datos, fichas, hoy, org):
@@ -867,25 +806,22 @@ def vista_producto(g, datos, fichas, hoy, org):
     sin_fecha = [p['code'] for p in suyos if not p.get('end_date')]
     if fechas:
         aterriza = e(fechas[-1][0])
-        pie_fecha = (f"Cuando cierre el último de sus proyectos. La fecha más lejana la "
-                     f"pone {e(fechas[-1][1])}")
+        pie_fecha = (tx('Cuando cierre el último de sus proyectos. La fecha más lejana la pone {0}', e(fechas[-1][1])))
         if sin_fecha:
-            pie_fecha += f", y {', '.join(e(c) for c in sin_fecha)} no declara ninguna"
+            pie_fecha += tx(', y {0} no declara ninguna', ', '.join(e(c) for c in sin_fecha))
     else:
-        aterriza = 'no se sabe'
-        pie_fecha = 'Ninguno de sus proyectos declara fecha de cierre'
+        aterriza = tx('no se sabe')
+        pie_fecha = tx('Ninguno de sus proyectos declara fecha de cierre')
 
     # El dinero solo se suma si todos lo declaran. Media suma es un número falso.
     aprobados = [(p['money'] or {}).get('approved') for p in suyos]
     if aprobados and all(x is not None for x in aprobados):
         dinero = plata(sum(aprobados))
-        pie_dinero = ('Suma de lo aprobado a cada proyecto. No es un presupuesto de '
-                      'producto: nadie aprobó esa cifra junta')
+        pie_dinero = (tx('Suma de lo aprobado a cada proyecto. No es un presupuesto de producto: nadie aprobó esa cifra junta'))
     else:
         faltan = [p['code'] for p, a in zip(suyos, aprobados) if a is None]
-        dinero = 'no se puede sumar'
-        pie_dinero = (f'{", ".join(e(c) for c in faltan)} no declara presupuesto, y media '
-                      f'suma es un número falso')
+        dinero = tx('no se puede sumar')
+        pie_dinero = (tx('{0} no declara presupuesto, y media suma es un número falso', ", ".join(e(c) for c in faltan)))
 
     filas = ''.join(f"""<tr>
 <td><a href="{e(p['code'])}.html"><strong>{e(p['code'])}</strong></a><br>{e(p.get('name'))}</td>
@@ -897,64 +833,28 @@ def vista_producto(g, datos, fichas, hoy, org):
     # El hallazgo propio de esta página.
     hallazgos = []
     if len(comites) > 1:
-        detalle = '; '.join(f'{e(k)} mira {", ".join(e(c) for c in v)}'
+        detalle = '; '.join(tx('{0} mira {1}', e(k), ", ".join(e(c) for c in v))
                             for k, v in sorted(comites.items()))
         hallazgos.append(
-            f'<h3>Ningún comité ve este producto completo</h3>'
-            f'<p>Lo construyen {plural(len(suyos), "proyecto", "proyectos")} que reportan a '
-            f'<strong>{plural(len(comites), "comité distinto", "comités distintos")}</strong>: '
-            f'{detalle}. Cada uno ve su proyecto y ninguno ve el producto, que es exactamente '
-            f'lo que esta página existe para mostrar.</p>')
+            tx('<h3>Ningún comité ve este producto completo</h3><p>Lo construyen {0} que reportan a <strong>{1}</strong>: {2}. Cada uno ve su proyecto y ninguno ve el producto, que es exactamente lo que esta página existe para mostrar.</p>', plural(len(suyos), "proyecto", "proyectos"), plural(len(comites), tx('comité distinto'), tx('comités distintos')), detalle))
     if len(patrocinadores) > 1:
         hallazgos.append(
-            f'<h3>Más de un patrocinador</h3><p>'
-            + '; '.join(f'<strong>{e(k)}</strong> responde por {", ".join(e(c) for c in v)}'
+            tx('<h3>Más de un patrocinador</h3><p>')
+            + '; '.join(tx('<strong>{0}</strong> responde por {1}', e(k), ", ".join(e(c) for c in v))
                         for k, v in sorted(patrocinadores.items()))
-            + '. Si las dos partes no llegan, la pregunta de a quién se le escala el producto '
-              'no tiene una respuesta sola.</p>')
+            + tx('. Si las dos partes no llegan, la pregunta de a quién se le escala el producto no tiene una respuesta sola.</p>'))
 
     limpios = [p for p in suyos if not p['alerts']]
     con_ruido = [p for p in suyos if p['alerts']]
     if limpios and con_ruido:
         hallazgos.append(
-            f'<h3>El proyecto sano no salva al producto</h3>'
-            f'<p>{", ".join(e(p["code"]) for p in limpios)} está limpio y '
-            f'{", ".join(e(p["code"]) for p in con_ruido)} no. '
-            f'<strong>El producto no llega hasta que llegan los dos</strong>, así que el estado '
-            f'del producto es el del peor, no el promedio de los dos.</p>')
+            tx('<h3>El proyecto sano no salva al producto</h3><p>{0} está limpio y {1} no. <strong>El producto no llega hasta que llegan los dos</strong>, así que el estado del producto es el del peor, no el promedio de los dos.</p>', ", ".join(e(p["code"]) for p in limpios), ", ".join(e(p["code"]) for p in con_ruido)))
     if not hallazgos:
         hallazgos.append(
-            '<h3>Nada que reportar de este producto</h3>'
-            '<p>Un solo proyecto lo construye, un solo comité lo mira, y la evidencia no '
-            'contradice lo que declara. Que no haya hallazgo es un resultado, no un vacío.</p>')
+            tx('<h3>Nada que reportar de este producto</h3><p>Un solo proyecto lo construye, un solo comité lo mira, y la evidencia no contradice lo que declara. Que no haya hallazgo es un resultado, no un vacío.</p>'))
 
-    cuerpo = f"""<p class="migas"><a href="productos.html">Productos</a> · {e(g['product'])}</p>
-<span class="ante">Informe de producto</span>
-<h1>{e(g['product'])}</h1>
-<p class="pie-cab">Al {e(datos['as_of'])} · construido a partir de lo que declaran
-{plural(len(suyos), 'proyecto', 'proyectos')}</p>
-
-<div class="par">
-<div class="cifra"><span class="n">{aterriza}</span><span class="q">{pie_fecha}</span></div>
-<div class="cifra"><span class="n">{dinero}</span><span class="q">{pie_dinero}</span></div>
-</div>
-
-<h2>Lo que lo construye</h2>
-<table><tr><th>Proyecto</th><th>Declara</th><th>Reporta a</th>
-<th>Lo que la evidencia dice</th></tr>{filas}</table>
-
-<h2>Lo que se ve desde el producto y no desde el proyecto</h2>
-{''.join(hallazgos)}
-
-<div class="bloque info">
-<h3>Lo que esta página no puede decir</h3>
-<p>De este producto no hay <strong>adopción, ingreso, incidencias en producción ni
-satisfacción</strong>, porque nada de eso está en la carpeta de proyectos: son datos de
-operación y viven en otro sistema. Lo que hay aquí es <strong>cómo va lo que se está
-construyendo</strong>, que es una pregunta distinta y la única que estos documentos
-permiten responder.</p>
-</div>"""
-    return pagina(f"Producto · {g['product']}", cuerpo, hoy, barra('productos', org))
+    cuerpo = tx('<p class="migas"><a href="productos.html">Productos</a> · {0}</p>\n<span class="ante">Informe de producto</span>\n<h1>{1}</h1>\n<p class="pie-cab">Al {2} · construido a partir de lo que declaran\n{3}</p>\n\n<div class="par">\n<div class="cifra"><span class="n">{4}</span><span class="q">{5}</span></div>\n<div class="cifra"><span class="n">{6}</span><span class="q">{7}</span></div>\n</div>\n\n<h2>Lo que lo construye</h2>\n<table><tr><th>Proyecto</th><th>Declara</th><th>Reporta a</th>\n<th>Lo que la evidencia dice</th></tr>{8}</table>\n\n<h2>Lo que se ve desde el producto y no desde el proyecto</h2>\n{9}\n\n<div class="bloque info">\n<h3>Lo que esta página no puede decir</h3>\n<p>De este producto no hay <strong>adopción, ingreso, incidencias en producción ni\nsatisfacción</strong>, porque nada de eso está en la carpeta de proyectos: son datos de\noperación y viven en otro sistema. Lo que hay aquí es <strong>cómo va lo que se está\nconstruyendo</strong>, que es una pregunta distinta y la única que estos documentos\npermiten responder.</p>\n</div>', e(g['product']), e(g['product']), e(datos['as_of']), plural(len(suyos), 'proyecto', 'proyectos'), aterriza, pie_fecha, dinero, pie_dinero, filas, ''.join(hallazgos))
+    return pagina(tx('Producto · {0}', g['product']), cuerpo, hoy, barra('productos', org))
 
 
 # ---------------------------------------------------------------- el cronograma
@@ -1009,9 +909,7 @@ def _eje(a, b, x, alto, y0=0, limite=None):
         xx = x(m)
         if limite is not None and xx + 40 > limite:
             continue
-        out.append(f'<line x1="{xx:.1f}" y1="{y0}" x2="{xx:.1f}" y2="{alto}" stroke="{FILETE_SUAVE}" stroke-width="1"/>'
-                   f'<text x="{xx + 3:.1f}" y="{y0 + 12}" font-size="12" fill="{APAGADO}">'
-                   f'{MESES_CORTO[m.month - 1]} {str(m.year)[2:]}</text>')
+        out.append(tx('<line x1="{0:.1f}" y1="{1}" x2="{2:.1f}" y2="{3}" stroke="{4}" stroke-width="1"/><text x="{5:.1f}" y="{6}" font-size="12" fill="{7}">{8} {9}</text>', xx, y0, xx, alto, FILETE_SUAVE, xx + 3, y0 + 12, APAGADO, MESES_CORTO[m.month - 1], str(m.year)[2:]))
     return ''.join(out)
 
 
@@ -1031,7 +929,7 @@ def gantt(s):
     """Cada línea base aprobada, el plan vigente y cada hito: dónde estaba y dónde está."""
     dom = _dominio(s or {})
     if not dom:
-        return '<p class="vacio">El cronograma no trae fechas suficientes para dibujarlo.</p>'
+        return tx('<p class="vacio">El cronograma no trae fechas suficientes para dibujarlo.</p>')
     a, b = dom
     ancho, izq, der, fila = ANCHO_GRAFICO, 210, 170, 30
     filas = [('base', x) for x in s.get('baselines') or []]
@@ -1049,19 +947,17 @@ def gantt(s):
         y = 26 + fila * i + fila / 2
         if tipo == 'base':
             ini, fin = _f(dato.get('start')), _f(dato.get('end'))
-            etiqueta = f"Línea base {dato.get('version') or i + 1}"
-            nota = f"aprobada el {dato.get('approved_on')}" if dato.get('approved_on') else ''
+            etiqueta = tx('Línea base {0}', dato.get('version') or i + 1)
+            nota = tx('aprobada el {0}', dato.get('approved_on')) if dato.get('approved_on') else ''
             if ini and fin:
-                partes.append(f'<rect x="{x(ini):.1f}" y="{y - 6:.1f}" width="{max(x(fin) - x(ini), 2):.1f}" height="12" rx="4" '
-                              f'fill="{FILETE}"><title>{e(etiqueta)}: {e(dato.get("start"))} a {e(dato.get("end"))} · {e(nota)}</title></rect>')
+                partes.append(tx('<rect x="{0:.1f}" y="{1:.1f}" width="{2:.1f}" height="12" rx="4" fill="{3}"><title>{4}: {5} a {6} · {7}</title></rect>', x(ini), y - 6, max(x(fin) - x(ini), 2), FILETE, e(etiqueta), e(dato.get("start")), e(dato.get("end")), e(nota)))
         elif tipo == 'vigente':
             ini, fin = _f(s.get('start')), _f(s.get('end'))
-            etiqueta, nota = 'Plan vigente', f"cierre {s.get('end')}" if s.get('end') else 'sin cierre'
+            etiqueta, nota = tx('Plan vigente'), tx('cierre {0}', s.get('end')) if s.get('end') else tx('sin cierre')
             if ini and fin:
-                partes.append(f'<rect x="{x(ini):.1f}" y="{y - 6:.1f}" width="{max(x(fin) - x(ini), 2):.1f}" height="12" rx="4" '
-                              f'fill="{ORO}"><title>Plan vigente: {e(s.get("start"))} a {e(s.get("end"))}</title></rect>')
+                partes.append(tx('<rect x="{0:.1f}" y="{1:.1f}" width="{2:.1f}" height="12" rx="4" fill="{3}"><title>Plan vigente: {4} a {5}</title></rect>', x(ini), y - 6, max(x(fin) - x(ini), 2), ORO, e(s.get("start")), e(s.get("end"))))
         else:
-            etiqueta = dato.get('name') or 'Hito sin nombre'
+            etiqueta = dato.get('name') or tx('Hito sin nombre')
             texto, color = ESTADO_HITO.get(dato.get('status'),
                         ('—', CUERPO))
             nota = texto
@@ -1070,29 +966,23 @@ def gantt(s):
                 partes.append(f'<line x1="{x(base):.1f}" y1="{y:.1f}" x2="{x(act):.1f}" y2="{y:.1f}" '
                               f'stroke="{APAGADO}" stroke-width="2"/>')
             if base:
-                partes.append(_rombo(x(base), y, 6, CREMA, APAGADO, f"{etiqueta}: línea base {dato.get('baseline')}"))
+                partes.append(_rombo(x(base), y, 6, CREMA, APAGADO, tx('{0}: línea base {1}', etiqueta, dato.get('baseline'))))
             if act:
                 partes.append(_rombo(x(act), y, 7, color, color,
-                                     f"{etiqueta}: vigente {dato.get('current')} · {texto}"))
-        partes.append(f'<text x="0" y="{y + 4:.1f}" font-size="13" fill="{TINTA}">{e(_recorta(etiqueta, 30))}</text>')
-        partes.append(f'<text x="{ancho - der + 12}" y="{y + 4:.1f}" font-size="12" fill="{APAGADO}">{e(nota)}</text>')
+                                     tx('{0}: vigente {1} · {2}', etiqueta, dato.get('current'), texto)))
+        partes.append(tx('<text x="0" y="{0:.1f}" font-size="13" fill="{1}">{2}</text>', y + 4, TINTA, e(_recorta(etiqueta, 30))))
+        partes.append(tx('<text x="{0}" y="{1:.1f}" font-size="12" fill="{2}">{3}</text>', ancho - der + 12, y + 4, APAGADO, e(nota)))
     if hoy and a <= hoy <= b:
-        partes.append(f'<line x1="{x(hoy):.1f}" y1="18" x2="{x(hoy):.1f}" y2="{alto}" stroke="{TINTA}" '
-                      f'stroke-width="1.5" stroke-dasharray="4 3"/>'
-                      f'<text x="{x(hoy) + 4:.1f}" y="{alto - 4}" font-size="12" fill="{TINTA}">hoy</text>')
-    desc = (f"{len(s.get('baselines') or [])} líneas base, el plan vigente y {len(s.get('milestones') or [])} hitos, "
-            f"del {a.isoformat()} al {b.isoformat()}. La misma información está en la tabla de hitos.")
-    return (f'<div class="grafico" tabindex="0" role="region" aria-label="Gantt de línea base contra vigente">'
-            f'<svg viewBox="0 0 {ancho} {alto}" width="{ancho}" height="{alto}" role="img" aria-labelledby="gt gd">'
-            f'<title id="gt">Línea base contra vigente</title><desc id="gd">{e(desc)}</desc>'
-            f'{"".join(partes)}</svg></div>'
-            + _leyenda([('m', f"background:{FILETE}", 'línea base aprobada'),
-                        ('m', f"background:{ORO}", 'plan vigente'),
-                        ('r', f"border-color:{APAGADO};background:{CREMA}", 'hito en la línea base'),
-                        ('r', f"border-color:{OK_};background:{OK_}", 'cumplido'),
-                        ('r', f"border-color:{CUERPO};background:{CUERPO}", 'pendiente'),
-                        ('r', f"border-color:{ERROR};background:{ERROR}", 'vencido sin evidencia'),
-                        ('r', f"border-color:{ALERTA};background:{ALERTA}", 'cumplido sin evidencia')]))
+        partes.append(tx('<line x1="{0:.1f}" y1="18" x2="{1:.1f}" y2="{2}" stroke="{3}" stroke-width="1.5" stroke-dasharray="4 3"/><text x="{4:.1f}" y="{5}" font-size="12" fill="{6}">hoy</text>', x(hoy), x(hoy), alto, TINTA, x(hoy) + 4, alto - 4, TINTA))
+    desc = (tx('{0} líneas base, el plan vigente y {1} hitos, del {2} al {3}. La misma información está en la tabla de hitos.', len(s.get('baselines') or []), len(s.get('milestones') or []), a.isoformat(), b.isoformat()))
+    return (tx('<div class="grafico" tabindex="0" role="region" aria-label="Gantt de línea base contra vigente"><svg viewBox="0 0 {0} {1}" width="{2}" height="{3}" role="img" aria-labelledby="gt gd"><title id="gt">Línea base contra vigente</title><desc id="gd">{4}</desc>{5}</svg></div>', ancho, alto, ancho, alto, e(desc), "".join(partes))
+            + _leyenda([('m', tx('background:{0}', FILETE), tx('línea base aprobada')),
+                        ('m', tx('background:{0}', ORO), tx('plan vigente')),
+                        ('r', tx('border-color:{0};background:{1}', APAGADO, CREMA), tx('hito en la línea base')),
+                        ('r', tx('border-color:{0};background:{1}', OK_, OK_), 'cumplido'),
+                        ('r', tx('border-color:{0};background:{1}', CUERPO, CUERPO), 'pendiente'),
+                        ('r', tx('border-color:{0};background:{1}', ERROR, ERROR), tx('vencido sin evidencia')),
+                        ('r', tx('border-color:{0};background:{1}', ALERTA, ALERTA), tx('cumplido sin evidencia'))]))
 
 
 def curva(s, declarado=None):
@@ -1100,7 +990,7 @@ def curva(s, declarado=None):
     c = (s or {}).get('curve')
     dom = _dominio(s or {})
     if not c or not dom:
-        return '<p class="vacio">Sin hitos en el cronograma no hay curva de avance.</p>'
+        return tx('<p class="vacio">Sin hitos en el cronograma no hay curva de avance.</p>')
     a, b = dom
     ancho, izq, der, arriba, abajo = ANCHO_GRAFICO, 44, 20, 24, 30
     alto = 230
@@ -1125,42 +1015,31 @@ def curva(s, declarado=None):
 
     partes = [_eje(a, b, x, alto - abajo, arriba - 14, limite=ancho)]
     for p in (0, 50, 100):
-        partes.append(f'<line x1="{izq}" y1="{y(p):.1f}" x2="{ancho - der}" y2="{y(p):.1f}" stroke="{FILETE_SUAVE}"/>'
-                      f'<text x="{izq - 6}" y="{y(p) + 4:.1f}" font-size="12" fill="{APAGADO}" text-anchor="end">{p} %</text>')
-    partes.append(f'<path d="{camino(c["baseline"], b)}" fill="none" stroke="{APAGADO}" stroke-width="2" '
-                  f'stroke-dasharray="6 4"><title>Plan de la línea base</title></path>')
+        partes.append(tx('<line x1="{0}" y1="{1:.1f}" x2="{2}" y2="{3:.1f}" stroke="{4}"/><text x="{5}" y="{6:.1f}" font-size="12" fill="{7}" text-anchor="end">{8} %</text>', izq, y(p), ancho - der, y(p), FILETE_SUAVE, izq - 6, y(p) + 4, APAGADO, p))
+    partes.append(tx('<path d="{0}" fill="none" stroke="{1}" stroke-width="2" stroke-dasharray="6 4"><title>Plan de la línea base</title></path>', camino(c["baseline"], b), APAGADO))
     partes.append(f'<path d="{camino(c["current"], b)}" fill="none" stroke="{ORO}" stroke-width="2">'
                   f'<title>Plan vigente</title></path>')
     if hoy:
-        partes.append(f'<path d="{camino(c["met"], min(hoy, b))}" fill="none" stroke="{OK_}" stroke-width="2.5">'
-                      f'<title>Cumplidos con evidencia</title></path>')
+        partes.append(tx('<path d="{0}" fill="none" stroke="{1}" stroke-width="2.5"><title>Cumplidos con evidencia</title></path>', camino(c["met"], min(hoy, b)), OK_))
     for pnt in c['met']:
         f = _f(pnt['date'])
         if f:
-            partes.append(f'<circle cx="{x(f):.1f}" cy="{y(pnt["pct"]):.1f}" r="4.5" fill="{OK_}" stroke="{CREMA}" stroke-width="2">'
-                          f'<title>{pnt["pct"]} % de los hitos cumplidos con evidencia al {pnt["date"]}</title></circle>')
+            partes.append(tx('<circle cx="{0:.1f}" cy="{1:.1f}" r="4.5" fill="{2}" stroke="{3}" stroke-width="2"><title>{4} % de los hitos cumplidos con evidencia al {5}</title></circle>', x(f), y(pnt["pct"]), OK_, CREMA, pnt["pct"], pnt["date"]))
     if declarado and declarado.get('pct') is not None and _f(declarado.get('date')):
         f = _f(declarado['date'])
         if a <= f <= b:
             partes.append(_rombo(x(f), y(declarado['pct']), 7, CREMA, TINTA,
-                                 f"Avance declarado: {pct(declarado['pct'])} al {declarado['date']}"))
-            partes.append(f'<text x="{x(f) + 12:.1f}" y="{y(declarado["pct"]) + 4:.1f}" font-size="12" '
-                          f'fill="{TINTA}">declarado {e(pct(declarado["pct"]))}</text>')
+                                 tx('Avance declarado: {0} al {1}', pct(declarado['pct']), declarado['date'])))
+            partes.append(tx('<text x="{0:.1f}" y="{1:.1f}" font-size="12" fill="{2}">declarado {3}</text>', x(f) + 12, y(declarado["pct"]) + 4, TINTA, e(pct(declarado["pct"]))))
     if hoy and a <= hoy <= b:
-        partes.append(f'<line x1="{x(hoy):.1f}" y1="{arriba}" x2="{x(hoy):.1f}" y2="{alto - abajo}" stroke="{TINTA}" '
-                      f'stroke-width="1.5" stroke-dasharray="4 3"/>'
-                      f'<text x="{x(hoy) + 4:.1f}" y="{alto - abajo - 6}" font-size="12" fill="{TINTA}">hoy</text>')
-    desc = (f"El porcentaje de los {c['milestones']} hitos que debía estar cumplido según la línea base y según el "
-            f"plan vigente, y el que está cumplido con evidencia. Cuenta hitos, no esfuerzo.")
-    return (f'<div class="grafico" tabindex="0" role="region" aria-label="Curva de avance por hitos">'
-            f'<svg viewBox="0 0 {ancho} {alto}" width="{ancho}" height="{alto}" role="img" aria-labelledby="ct cd">'
-            f'<title id="ct">Curva de avance por hitos</title><desc id="cd">{e(desc)}</desc>'
-            f'{"".join(partes)}</svg></div>'
-            + _leyenda([('l', f"border-top:2px dashed {APAGADO}", 'plan de la línea base'),
-                        ('l', f"border-top:2px solid {ORO}", 'plan vigente'),
-                        ('l', f"border-top:3px solid {OK_}", 'cumplidos con evidencia'),
-                        ('r', f"border-color:{TINTA};background:{CREMA}", 'avance declarado')])
-            + f'<p class="cita">La curva cuenta hitos, no esfuerzo: un hito cumplido sin evidencia no suma.</p>')
+        partes.append(tx('<line x1="{0:.1f}" y1="{1}" x2="{2:.1f}" y2="{3}" stroke="{4}" stroke-width="1.5" stroke-dasharray="4 3"/><text x="{5:.1f}" y="{6}" font-size="12" fill="{7}">hoy</text>', x(hoy), arriba, x(hoy), alto - abajo, TINTA, x(hoy) + 4, alto - abajo - 6, TINTA))
+    desc = (tx('El porcentaje de los {0} hitos que debía estar cumplido según la línea base y según el plan vigente, y el que está cumplido con evidencia. Cuenta hitos, no esfuerzo.', c['milestones']))
+    return (tx('<div class="grafico" tabindex="0" role="region" aria-label="Curva de avance por hitos"><svg viewBox="0 0 {0} {1}" width="{2}" height="{3}" role="img" aria-labelledby="ct cd"><title id="ct">Curva de avance por hitos</title><desc id="cd">{4}</desc>{5}</svg></div>', ancho, alto, ancho, alto, e(desc), "".join(partes))
+            + _leyenda([('l', tx('border-top:2px dashed {0}', APAGADO), tx('plan de la línea base')),
+                        ('l', tx('border-top:2px solid {0}', ORO), tx('plan vigente')),
+                        ('l', tx('border-top:3px solid {0}', OK_), tx('cumplidos con evidencia')),
+                        ('r', tx('border-color:{0};background:{1}', TINTA, CREMA), tx('avance declarado'))])
+            + tx('<p class="cita">La curva cuenta hitos, no esfuerzo: un hito cumplido sin evidencia no suma.</p>'))
 
 
 def corrimiento(dias):
@@ -1168,7 +1047,7 @@ def corrimiento(dias):
     if dias is None:
         return '—'
     if dias == 0:
-        return 'a tiempo'
+        return tx('a tiempo')
     return f"{plural(abs(dias), 'día', 'días')} {'después' if dias > 0 else 'antes'}"
 
 
@@ -1181,13 +1060,9 @@ def tabla_hitos(s):
     if not hitos:
         return ''
     filas = ''.join(
-        f"<tr><td data-col=\"Hito\">{e(h.get('name'))}</td><td data-col=\"Línea base\">{e(h.get('baseline') or '—')}</td>"
-        f"<td data-col=\"Vigente\">{e(h.get('current') or '—')}</td>"
-        f"<td data-col=\"Corrimiento\">{corrimiento(h.get('slip_days'))}</td>"
-        f"<td data-col=\"Estado\">{e(estado_hito(h))}</td></tr>"
+        tx('<tr><td data-col="Hito">{0}</td><td data-col="Línea base">{1}</td><td data-col="Vigente">{2}</td><td data-col="Corrimiento">{3}</td><td data-col="Estado">{4}</td></tr>', e(h.get('name')), e(h.get('baseline') or '—'), e(h.get('current') or '—'), corrimiento(h.get('slip_days')), e(estado_hito(h)))
         for h in hitos)
-    return ('<table class="apila"><thead><tr><th>Hito</th><th>Línea base</th><th>Vigente</th><th>Corrimiento</th>'
-            f'<th>Estado</th></tr></thead><tbody>{filas}</tbody></table>')
+    return (tx('<table class="apila"><thead><tr><th>Hito</th><th>Línea base</th><th>Vigente</th><th>Corrimiento</th><th>Estado</th></tr></thead><tbody>{0}</tbody></table>', filas))
 
 
 def vista_proyecto(p, rec, hoy, org=None):
@@ -1200,19 +1075,19 @@ def vista_proyecto(p, rec, hoy, org=None):
         f"<td>{plural(m.get('days') or 0, 'día', 'días')}</td></tr>"
         for m in p.get('milestones_overdue', []))
     hitos = f'<table><tr><th>Hito</th><th>Fecha</th><th>Vencido hace</th></tr>{hitos}</table>' \
-        if hitos else '<p class="vacio">Ninguno vencido sin evidencia.</p>'
+        if hitos else tx('<p class="vacio">Ninguno vencido sin evidencia.</p>')
 
     comp = ''.join(
         f"<tr><td>{e(c.get('who'))}</td><td>{e(c.get('what'))}</td>"
         f"<td>{e(c.get('due'))}<span class=\"cita\">{e(c.get('source'))}</span></td></tr>"
         for c in p.get('commitments_overdue', []))
-    comp = f'<table><tr><th>Quién</th><th>Qué</th><th>Prometido para</th></tr>{comp}</table>' \
+    comp = tx('<table><tr><th>Quién</th><th>Qué</th><th>Prometido para</th></tr>{0}</table>', comp) \
         if comp else '<p class="vacio">Ninguno vencido.</p>'
 
     faltan = p.get('fields_missing') or []
     vacios = ''.join(f'<li>{e(nombre_campo(rec, x))}</li>' for x in faltan)
     vacios = (f'<ul>{vacios}</ul>' if vacios
-              else '<p class="vacio">Nada de lo que la ficha espera quedó sin decir.</p>')
+              else tx('<p class="vacio">Nada de lo que la ficha espera quedó sin decir.</p>'))
 
     # El enlace al producto que le dio origen. Es de ida y vuelta a propósito: quien
     # entra por el proyecto quiere saber para qué es, y quien entra por el producto
@@ -1224,67 +1099,10 @@ def vista_proyecto(p, rec, hoy, org=None):
         origen = (f'<p class="migas"><a href="proyectos.html">Proyectos</a> · {e(p["code"])} · '
                   f'<span class="vacio">no dice qué producto construye</span></p>')
 
-    cuerpo = f"""{origen}
-<span class="ante">{e(p['code'])}</span>
-<h1>{e(p.get('name') or p['code'])}</h1>
-<p class="pie-cab">Al {e(hoy)}</p>
-
-<div class="bloque">
-<h2 class="t">La declaración y la evidencia</h2>
-<p><strong>Declara:</strong> {semaforo(d.get('status'))}
-{f"· {pct(d.get('progress_pct'))} de avance" if d.get('progress_pct') is not None else ''}
-· al {e(d.get('as_of'))}
-{f"· hace {plural(d['age_days'], 'día', 'días')}" if d.get('age_days') is not None else ''}</p>
-<p><strong>Lo que ese estado no explica:</strong> {senales(p['alerts'], p)}</p>
-</div>
-
-<h2>Gobierno</h2>
-<table>
-<tr><th>Campo</th><th>Qué dicen los documentos</th></tr>
-<tr><td>Patrocinador</td><td>{con_cita(rec, 'identity.sponsor')}</td></tr>
-<tr><td>Gerente</td><td>{con_cita(rec, 'identity.manager')}</td></tr>
-<tr><td>Comité</td><td>{con_cita(rec, 'identity.committee')}</td></tr>
-<tr><td>Autoridad del gerente</td><td>{con_cita(rec, 'identity.authority')}</td></tr>
-<tr><td>Producto</td><td>{con_cita(rec, 'identity.product')}</td></tr>
-</table>
-
-<h2>Contra el plan</h2>
-<table>
-<tr><th>Medida</th><th>Valor</th></tr>
-<tr><td>Fecha de cierre vigente</td><td>{con_cita(rec, 'plan.end_date')}</td></tr>
-<tr><td>Desviación contra la línea base original</td>
-    <td>{'—' if p.get('slip_vs_original_days') is None else plural(p['slip_vs_original_days'], 'día', 'días')}</td></tr>
-<tr><td>Desviación contra la vigente</td>
-    <td>{'—' if p.get('slip_vs_current_days') is None else plural(p['slip_vs_current_days'], 'día', 'días')}</td></tr>
-<tr><td>Replanificaciones</td><td>{p.get('replans', 0)}</td></tr>
-<tr><td>Días que ningún documento autoriza</td>
-    <td>{'—' if (p.get('changes') or {}).get('unauthorized_days') is None
-         else plural(p['changes']['unauthorized_days'], 'día', 'días')}</td></tr>
-</table>
-
-<h2>El cronograma: línea base contra vigente</h2>
-{gantt(p.get('schedule'))}
-{tabla_hitos(p.get('schedule'))}
-
-<h2>La curva de avance</h2>
-{curva(p.get('schedule'), {'pct': d.get('progress_pct'), 'date': d.get('as_of')})}
-
-<h2>Dinero</h2>
-<table>
-<tr><th>Aprobado</th><th>Comprometido</th><th>Ejecutado</th><th>Proyección</th><th>Disponible real</th></tr>
-<tr><td>{plata(money.get('approved'))}</td>
-<td>{plata(money.get('committed'))}<span class="cita">{pct(money.get('pct_committed'))} de lo aprobado</span></td>
-<td>{plata(money.get('executed'))}<span class="cita">{pct(money.get('pct_executed'))} de lo aprobado</span></td>
-<td>{plata(money.get('projection'))}<span class="cita">{
-    '—' if money.get('projection_over_pct') is None
-    else (f"{pct(money['projection_over_pct'])} por encima" if money['projection_over_pct'] > 0
-          else f"{pct(abs(money['projection_over_pct']))} por debajo")}</span></td>
-<td>{plata(money.get('available_real'))}</td></tr>
-</table>
-
-<h2>Hitos vencidos sin evidencia</h2>{hitos}
-<h2>Compromisos vencidos</h2>{comp}
-<h2>Lo que no está dicho en ninguna parte</h2>{vacios}"""
+    cuerpo = tx('{0}\n<span class="ante">{1}</span>\n<h1>{2}</h1>\n<p class="pie-cab">Al {3}</p>\n\n<div class="bloque">\n<h2 class="t">La declaración y la evidencia</h2>\n<p><strong>Declara:</strong> {4}\n{5}\n· al {6}\n{7}</p>\n<p><strong>Lo que ese estado no explica:</strong> {8}</p>\n</div>\n\n<h2>Gobierno</h2>\n<table>\n<tr><th>Campo</th><th>Qué dicen los documentos</th></tr>\n<tr><td>Patrocinador</td><td>{9}</td></tr>\n<tr><td>Gerente</td><td>{10}</td></tr>\n<tr><td>Comité</td><td>{11}</td></tr>\n<tr><td>Autoridad del gerente</td><td>{12}</td></tr>\n<tr><td>Producto</td><td>{13}</td></tr>\n</table>\n\n<h2>Contra el plan</h2>\n<table>\n<tr><th>Medida</th><th>Valor</th></tr>\n<tr><td>Fecha de cierre vigente</td><td>{14}</td></tr>\n<tr><td>Desviación contra la línea base original</td>\n    <td>{15}</td></tr>\n<tr><td>Desviación contra la vigente</td>\n    <td>{16}</td></tr>\n<tr><td>Replanificaciones</td><td>{17}</td></tr>\n<tr><td>Días que ningún documento autoriza</td>\n    <td>{18}</td></tr>\n</table>\n\n<h2>El cronograma: línea base contra vigente</h2>\n{19}\n{20}\n\n<h2>La curva de avance</h2>\n{21}\n\n<h2>Dinero</h2>\n<table>\n<tr><th>Aprobado</th><th>Comprometido</th><th>Ejecutado</th><th>Proyección</th><th>Disponible real</th></tr>\n<tr><td>{22}</td>\n<td>{23}<span class="cita">{24} de lo aprobado</span></td>\n<td>{25}<span class="cita">{26} de lo aprobado</span></td>\n<td>{27}<span class="cita">{28}</span></td>\n<td>{29}</td></tr>\n</table>\n\n<h2>Hitos vencidos sin evidencia</h2>{30}\n<h2>Compromisos vencidos</h2>{31}\n<h2>Lo que no está dicho en ninguna parte</h2>{32}', origen, e(p['code']), e(p.get('name') or p['code']), e(hoy), semaforo(d.get('status')), tx('· {0} de avance', pct(d.get('progress_pct'))) if d.get('progress_pct') is not None else '', e(d.get('as_of')), tx('· hace {0}', plural(d['age_days'], 'día', 'días')) if d.get('age_days') is not None else '', senales(p['alerts'], p), con_cita(rec, 'identity.sponsor'), con_cita(rec, 'identity.manager'), con_cita(rec, 'identity.committee'), con_cita(rec, 'identity.authority'), con_cita(rec, 'identity.product'), con_cita(rec, 'plan.end_date'), '—' if p.get('slip_vs_original_days') is None else plural(p['slip_vs_original_days'], 'día', 'días'), '—' if p.get('slip_vs_current_days') is None else plural(p['slip_vs_current_days'], 'día', 'días'), p.get('replans', 0), '—' if (p.get('changes') or {}).get('unauthorized_days') is None
+         else plural(p['changes']['unauthorized_days'], 'día', 'días'), gantt(p.get('schedule')), tabla_hitos(p.get('schedule')), curva(p.get('schedule'), {'pct': d.get('progress_pct'), 'date': d.get('as_of')}), plata(money.get('approved')), plata(money.get('committed')), pct(money.get('pct_committed')), plata(money.get('executed')), pct(money.get('pct_executed')), plata(money.get('projection')), '—' if money.get('projection_over_pct') is None
+    else (tx('{0} por encima', pct(money['projection_over_pct'])) if money['projection_over_pct'] > 0
+          else tx('{0} por debajo', pct(abs(money['projection_over_pct'])))), plata(money.get('available_real')), hitos, comp, vacios)
     return pagina(f"{p['code']} · {p.get('name') or ''}", cuerpo, hoy,
                   barra('proyectos', org))
 
@@ -1499,14 +1317,13 @@ def carpeta_informe(config, salida):
         reportes = (json.loads(Path(config).read_text(encoding='utf-8')).get('paths') or {}).get('reports')
     if not reportes:
         if salida is None:
-            return None, 'sin --salida, la configuración tiene que decir paths.reports'
+            return None, tx('sin --salida, la configuración tiene que decir paths.reports')
         return Path(salida), None
     raiz = Path(config).resolve().parents[2]
     destino = Path(reportes).expanduser()
     destino = (destino if destino.is_absolute() else raiz / destino).resolve()
     if salida is not None and Path(salida).resolve() != destino:
-        return None, (f'el informe va a {destino} (paths.reports de la configuración): '
-                      'es la carpeta que Rostrum sirve. Omite --salida.')
+        return None, (tx('el informe va a {0} (paths.reports de la configuración): es la carpeta que Rostrum sirve. Omite --salida.', destino))
     return destino, None
 
 
@@ -1519,6 +1336,8 @@ def main() -> int:
     ap.add_argument('--selftest', action='store_true',
                     help='comprueba las traducciones y el formato, sin estado')
     args = ap.parse_args()
+    if args.config and args.config.exists():
+        N.idioma(json.loads(args.config.read_text(encoding="utf-8")))
     if args.selftest:
         return selftest()
     if not args.state:

@@ -45,8 +45,8 @@
    "ruta": "plugins/criterio-changes/scripts/tecnologia.py",
    "lineas": [
     "if not emerg and not estd and (not apr or apr > impl):",
-    "    al.append(alerta(\"change_without_approval\", f\"{nom}: se implementó el {iso(impl)} \"",
-    "                     + (f\"y el comité lo aprobó el {iso(apr)}, después\" if apr else \"sin una aprobación en las actas del comité de cambios\"),",
+    "    al.append(alerta(\"change_without_approval\", tx('{0}: se implementó el {1} ', nom, iso(impl))",
+    "                     + (tx('y el comité lo aprobó el {0}, después', iso(apr)) if apr else tx('sin una aprobación en las actas del comité de cambios')),",
     "                     cita, dias=(apr - impl).days if apr else None, clave=f\"aprobacion:{cid}\"))"
    ]
   },
@@ -117,7 +117,7 @@
   },
   "puertas": {
    "ruta": "scripts/verificar.py",
-   "total": 105
+   "total": 106
   },
   "liberar": {
    "ruta": "registro/versiones.json",

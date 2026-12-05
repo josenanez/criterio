@@ -29,6 +29,7 @@ AQUI = Path(__file__).resolve().parent
 RAIZ = AQUI.parent.parent
 sys.path.insert(0, str(RAIZ / "plugins" / "criterio-assistant" / "scripts"))
 import asistente as A  # noqa: E402
+_es = sys.modules["nucleo"].en_espanol  # el motivo en español, en cualquier idioma del informe
 
 
 def sembrar(clave: dict, estado: Path) -> None:
@@ -84,7 +85,7 @@ def main() -> int:
             reglas.append(f"la configuración de la clave no pasa: {e['problemas_config']}")
         if ("agenda_vieja" in siembra) != bool(r["avisos"]):
             reglas.append("la agenda vieja tiene que avisar, y solo ella")
-        if ("borrador_en_acta" in siembra) != any("borrador en 40-acta" in x["motivo"] for x in r["no_procesado"]):
+        if ("borrador_en_acta" in siembra) != any("borrador en 40-acta" in _es(x["motivo"]) for x in r["no_procesado"]):
             reglas.append("un borrador en 40-acta/ tiene que decirse, y solo ese")
         if "carpeta_excluida" in siembra and any("personal" in (x.get("archivo") or "") for x in r["no_procesado"]):
             reglas.append("la carpeta excluida no se procesa ni se menciona como pendiente")

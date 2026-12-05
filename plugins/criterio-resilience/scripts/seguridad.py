@@ -65,6 +65,7 @@ from pathlib import Path
 AQUI = Path(__file__).resolve().parent
 sys.path.insert(0, str(AQUI))
 import nucleo as N  # noqa: E402
+from nucleo import tx, tv  # noqa: E402,F401
 from nucleo import (  # noqa: E402
     _csv, _hoy, _m, _xlsx, alerta, escribir_json, fecha, filas_de, iso, leer_json, marco_reporte,
     norm, numero, ordenar, registro_corridas, rel,
@@ -98,9 +99,9 @@ def excluidos(docs: Path, cfg: dict) -> list[dict]:
         if p.name.lower().endswith(".json.gz") and "50-escaneos" in p.relative_to(docs).parts:
             continue
         if p.suffix.lower() in ext:
-            motivo = f"excluido por omisión: {p.suffix.lower()} es una llave, una credencial o un respaldo"
+            motivo = tx('excluido por omisión: {0} es una llave, una credencial o un respaldo', p.suffix.lower())
         elif EXCLUIDOS["nombres"].match(norm(p.stem) if not p.name.startswith(".") else p.name):
-            motivo = "excluido por omisión: por su nombre es una credencial o una llave"
+            motivo = tx('excluido por omisión: por su nombre es una credencial o una llave')
         if motivo:
             out.append({"archivo": rel(p, docs), "motivo": motivo})
     return out
@@ -166,11 +167,11 @@ def leer_tabla(docs: Path, carpeta: str, patrones: tuple, requeridas: list, opci
                columnas: dict | None, no_proc: list, que: str) -> Hoja | None:
     rutas = hallar(docs / carpeta, *patrones)
     if not rutas:
-        no_proc.append({"archivo": f"{carpeta}/", "motivo": f"no está {que}"})
+        no_proc.append({"archivo": f"{carpeta}/", "motivo": tx('no está {0}', que)})
         return None
     t = Hoja(rutas[-1], requeridas, opcionales, alias, columnas)
     if t.faltan:
-        no_proc.append({"archivo": rel(t.ruta, docs), "motivo": f"faltan las columnas {', '.join(t.faltan)}"})
+        no_proc.append({"archivo": rel(t.ruta, docs), "motivo": tx('faltan las columnas {0}', ', '.join(t.faltan))})
         return None
     return t
 
@@ -390,13 +391,13 @@ def catalogo_kev(docs: Path, no_proc: list) -> tuple[dict, str | None]:
     rutas = [p for p in (docs / "50-escaneos").iterdir() if p.is_file() and p.suffix.lower() in (".csv", ".xlsx") and es_kev(p)] \
         if (docs / "50-escaneos").is_dir() else []
     if not rutas:
-        no_proc.append({"archivo": "50-escaneos/", "motivo": "no está el catálogo KEV de CISA (known_exploited_vulnerabilities.csv): sin él no se revisa lo explotado"})
+        no_proc.append({"archivo": "50-escaneos/", "motivo": tx('no está el catálogo KEV de CISA (known_exploited_vulnerabilities.csv): sin él no se revisa lo explotado')})
         return {}, None
     ruta = sorted(rutas)[-1]
     t = Hoja(ruta, ["cveID", "dueDate"], [k for k in CAMPOS_KEV if k not in ("cveID", "dueDate")],
              {k: [norm(k)] for k in CAMPOS_KEV})
     if t.faltan:
-        no_proc.append({"archivo": rel(ruta, docs), "motivo": f"el catálogo no trae {', '.join(t.faltan)} (F-06)"})
+        no_proc.append({"archivo": rel(ruta, docs), "motivo": tx('el catálogo no trae {0} (F-06)', ', '.join(t.faltan))})
         return {}, rel(ruta, docs)
     out = {}
     for f in t.filas:
@@ -423,27 +424,27 @@ def escaneos(docs: Path, cfg: dict, no_proc: list, excl: list) -> list[dict]:
             m = FECHA_EN_NOMBRE.search(p.name)
             f = dt.date(int(m[1]), int(m[2]), int(m[3])) if m else max((fecha(x.get("fecha")) for x in t.filas if fecha(x.get("fecha"))), default=None)
             if t.faltan or not f:
-                no_proc.append({"archivo": rel(p, docs), "motivo": "la lista de activos escaneados no trae " + (", ".join(t.faltan) if t.faltan else "su fecha")})
+                no_proc.append({"archivo": rel(p, docs), "motivo": tx('la lista de activos escaneados no trae ') + (", ".join(t.faltan) if t.faltan else tx('su fecha'))})
                 continue
             listas.append({"archivo": rel(p, docs), "fecha": f, "activos": {norm(x["activo"]) for x in t.filas} | {norm(x["ip"]) for x in t.filas if x.get("ip")}})
             continue
         es_json = p.suffix.lower() == ".json" or p.name.lower().endswith(".json.gz")
         if p.suffix.lower() not in (".csv", ".xlsx") and not es_json:
-            no_proc.append({"archivo": rel(p, docs), "motivo": "una exportación del escáner se procesa en CSV, Excel o, la de Defender, en JSON"})
+            no_proc.append({"archivo": rel(p, docs), "motivo": tx('una exportación del escáner se procesa en CSV, Excel o, la de Defender, en JSON')})
             continue
         try:
             crudas = filas_json(p) if es_json else None
         except (OSError, ValueError) as err:
-            no_proc.append({"archivo": rel(p, docs), "motivo": f"el JSON no se pudo leer: {err}"})
+            no_proc.append({"archivo": rel(p, docs), "motivo": tx('el JSON no se pudo leer: {0}', err)})
             continue
         t = Hoja(p, ["activo", "vulnerabilidad"], ["titulo", "severidad", "cvss", "primera", "fecha", "estado", "plugin", "id_activo"], ALIAS_ESCANER, cols, crudas)
         if t.faltan:
-            no_proc.append({"archivo": rel(p, docs), "motivo": f"faltan las columnas {', '.join(t.faltan)}: dilas en scanner.columns"})
+            no_proc.append({"archivo": rel(p, docs), "motivo": tx('faltan las columnas {0}: dilas en scanner.columns', ', '.join(t.faltan))})
             continue
         m = FECHA_EN_NOMBRE.search(p.name)
         f = dt.date(int(m[1]), int(m[2]), int(m[3])) if m else max((fecha(x.get("fecha")) for x in t.filas if fecha(x.get("fecha"))), default=None)
         if not f:
-            no_proc.append({"archivo": rel(p, docs), "motivo": "sin la fecha del escaneo, en el nombre del archivo o en una columna"})
+            no_proc.append({"archivo": rel(p, docs), "motivo": tx('sin la fecha del escaneo, en el nombre del archivo o en una columna')})
             continue
         filas, activos, ids = [], set(), {}
         sin_sev = 0
@@ -464,7 +465,7 @@ def escaneos(docs: Path, cfg: dict, no_proc: list, excl: list) -> list[dict]:
                           "cves": cves(x["vulnerabilidad"]) or cves(x.get("titulo")), "titulo": x.get("titulo") or "",
                           "sev": s, "primera": fecha(x.get("primera")), "cita": t.cita(x, docs)})
         if sin_sev:
-            no_proc.append({"archivo": rel(p, docs), "motivo": f"{sin_sev} filas sin severidad ni puntaje CVSS: no se les aplica un plazo"})
+            no_proc.append({"archivo": rel(p, docs), "motivo": tx('{0} filas sin severidad ni puntaje CVSS: no se les aplica un plazo', sin_sev)})
         nombre, fuente, cubre = formato_escaner(t.cabecera)
         out.append({"archivo": rel(p, docs), "fecha": f, "filas": filas, "activos": activos, "ids": ids, "formato": nombre, "fuente": fuente, "cubre": cubre})
     # Con la lista, el escaneo de esa fecha cubre todos sus activos: el que está en la lista y no tiene hallazgos
@@ -479,7 +480,7 @@ def escaneos(docs: Path, cfg: dict, no_proc: list, excl: list) -> list[dict]:
             e["cubre"] = True
             e["lista"] = l["archivo"]
         else:
-            out.append({"archivo": l["archivo"], "fecha": l["fecha"], "filas": [], "activos": l["activos"], "ids": {}, "formato": "lista de activos escaneados",
+            out.append({"archivo": l["archivo"], "fecha": l["fecha"], "filas": [], "activos": l["activos"], "ids": {}, "formato": tx('lista de activos escaneados'),
                         "fuente": None, "cubre": True, "lista": l["archivo"]})
     return sorted(out, key=lambda e: (e["fecha"], e["archivo"]))
 
@@ -523,35 +524,34 @@ def revisar_config(cfg: dict, rol: str) -> list[str]:
     ent = cfg.get("entity") or {}
     for k in ("id", "name", "country"):
         if not ent.get(k):
-            p.append(f"entity.{k} vacío")
+            p.append(tx('entity.{0} vacío', k))
     p += N.revisar_pais(ent)
     for k, n in (("_docs", "documents"), ("_estado", "state")):
         if cfg.get(k) is None:
-            p.append(f"paths.{n} vacío")
+            p.append(tx('paths.{0} vacío', n))
     if cfg.get("_docs") and not cfg["_docs"].is_dir():
-        p.append(f"la carpeta de documentos {cfg['_docs']} no existe")
+        p.append(tx('la carpeta de documentos {0} no existe', cfg['_docs']))
     if cfg.get("_docs") and cfg.get("_estado"):
         try:
             cfg["_estado"].resolve().relative_to(cfg["_docs"].resolve())
-            p.append("el estado no puede vivir dentro de la carpeta de documentos: ahí lo tomaría por un documento")
+            p.append(tx('el estado no puede vivir dentro de la carpeta de documentos: ahí lo tomaría por un documento'))
         except ValueError:
             pass
     if not re.fullmatch(r"\d{4}-\d{2}", str(cfg.get("period") or "")):
-        p.append("period vacío: el periodo que se evalúa, AAAA-MM")
+        p.append(tx('period vacío: el periodo que se evalúa, AAAA-MM'))
     if rol == "guillermo":
         sla = plazos(cfg, "vulnerability", "sla_days")
         faltan = [s for s in SEVERIDADES if s not in sla]
         if faltan:
-            p.append(f"vulnerability.sla_days: faltan los plazos de {', '.join(faltan)}, en días, como los dice la política de gestión de vulnerabilidades")
+            p.append(tx('vulnerability.sla_days: faltan los plazos de {0}, en días, como los dice la política de gestión de vulnerabilidades', ', '.join(faltan)))
     if rol == "amparo":
         cont = plazos(cfg, "incident", "containment_hours")
         faltan = [s for s in SEVERIDADES if s not in cont]
         if faltan:
-            p.append(f"incident.containment_hours: faltan los plazos de contención de {', '.join(faltan)}, en horas, como los dice la política de respuesta a incidentes")
+            p.append(tx('incident.containment_hours: faltan los plazos de contención de {0}, en horas, como los dice la política de respuesta a incidentes', ', '.join(faltan)))
         _rd = (cfg.get("incident") or {}).get("review_days")
         if (numero(_rd) is None and not isinstance(_rd, dict)) or (isinstance(_rd, dict) and not plazos(cfg, "incident", "review_days")):
-            p.append("incident.review_days vacío: los días que da la política para la revisión posterior de un incidente cerrado, uno para todo o uno por severidad "
-                     "({\"critica\": 5, \"alta\": 10}); incident.review_business_days en true si son hábiles")
+            p.append(tx('incident.review_days vacío: los días que da la política para la revisión posterior de un incidente cerrado, uno para todo o uno por severidad ({{"critica": 5, "alta": 10}}); incident.review_business_days en true si son hábiles'))
     return p
 
 
@@ -576,7 +576,7 @@ def _sin_ficha(docs: Path, carpeta: str, citadas: set, excl: list, aviso: str) -
             continue
         r = rel(p, docs)
         if r not in citadas:
-            out.append(f"{r} no está en la ficha: {aviso}")
+            out.append(tx('{0} no está en la ficha: {1}', r, aviso))
     return out
 
 
@@ -632,12 +632,12 @@ def revisar_ficha_alexis(f: dict) -> list[str]:
         for i, x in enumerate(f.get(lista) or []):
             for c in campos:
                 if x.get(c) in (None, ""):
-                    p.append(f"{k}[{i}]: falta {c}")
+                    p.append(tx('{0}[{1}]: falta {2}', k, i, c))
             if x.get("date") and not fecha(x.get("date")):
-                p.append(f"{k}[{i}]: la fecha «{x.get('date')}» no es una fecha")
+                p.append(tx('{0}[{1}]: la fecha «{2}» no es una fecha', k, i, x.get('date')))
     for i, q in enumerate(f.get("questions") or []):
         if not (q.get("question") and q.get("answer")):
-            p.append(f"questions[{i}]: lleva question y answer")
+            p.append(tx('questions[{0}]: lleva question y answer', i))
     return p
 
 
@@ -658,16 +658,16 @@ def alexis(cfg: dict, periodo: str, hoy: dt.date) -> dict:
         if d and d <= hoy:
             evid.setdefault(control_id(e.get("control")), []).append({"fecha": d, "fuente": e.get("source")})
     citadas = {str(x.get("source")) for k in ("evidence", "access_reviews", "third_party_assessments", "reviewed") for x in ficha.get(k) or []}
-    for carpeta, que in (("10-controles", "es evidencia de un control; corre security-scan"),
-                         ("20-accesos", "es una revisión de accesos; corre security-scan"),
-                         ("30-terceros", "es la evaluación de un tercero; corre security-scan")):
+    for carpeta, que in (("10-controles", tx('es evidencia de un control; corre security-scan')),
+                         ("20-accesos", tx('es una revisión de accesos; corre security-scan')),
+                         ("30-terceros", tx('es la evaluación de un tercero; corre security-scan'))):
         problemas += _sin_ficha(docs, carpeta, citadas, excl, que)
 
     # 1 · La declaración de aplicabilidad.
     controles = []
     soa = leer_tabla(docs, "00-referencia", ("declaracion", "soa", "aplicabilidad"), ["control", "aplicable"],
                      ["nombre", "estado", "responsable", "periodicidad", "justificacion"], ALIAS_SOA, cols.get("soa"), no_proc,
-                     "la declaración de aplicabilidad")
+                     tx('la declaración de aplicabilidad'))
     for x in soa.filas if soa else []:
         cid = control_id(x["control"])
         aplica, opera = si(x.get("aplicable")), norm(x.get("estado")) in OPERANDO
@@ -684,12 +684,12 @@ def alexis(cfg: dict, periodo: str, hoy: dt.date) -> dict:
         cita = soa.cita(x, docs)
         nombre = f"{x['control']}{' · ' + x['nombre'] if x.get('nombre') else ''}"
         if not (x.get("responsable") or "").strip():
-            al.append(alerta("soa_control_unassigned", f"{nombre}: aplicable y sin responsable en la declaración", cita, clave=f"responsable:{cid}"))
+            al.append(alerta("soa_control_unassigned", tx('{0}: aplicable y sin responsable en la declaración', nombre), cita, clave=f"responsable:{cid}"))
         if opera and not ev:
-            al.append(alerta("control_without_evidence", f"{nombre}: figura «{x.get('estado')}» y la ficha no tiene ninguna evidencia de que operó",
+            al.append(alerta("control_without_evidence", tx('{0}: figura «{1}» y la ficha no tiene ninguna evidencia de que operó', nombre, x.get('estado')),
                              cita, responsable=x.get("responsable") or None, clave=f"evidencia:{cid}"))
         elif opera and vence and vence < hoy:
-            al.append(alerta("control_evidence_stale", f"{nombre}: la evidencia más reciente es del {iso(ultima['fecha'])} y su periodicidad es de {per} días; venció el {iso(vence)}",
+            al.append(alerta("control_evidence_stale", tx('{0}: la evidencia más reciente es del {1} y su periodicidad es de {2} días; venció el {3}', nombre, iso(ultima['fecha']), per, iso(vence)),
                              [cita, {"archivo": ultima["fuente"]}], responsable=x.get("responsable") or None,
                              dias=(hoy - vence).days, clave=f"vigencia:{cid}"))
 
@@ -709,7 +709,7 @@ def alexis(cfg: dict, periodo: str, hoy: dt.date) -> dict:
         t = Hoja(f, ["usuario", "decision"], ["sistema", "fecha_ejecucion", "fecha_revision", "estado", "rol", "revisor"], ALIAS_REVISION_ACCESOS,
                  cols.get("access_reviews"))
         if t.faltan:
-            no_proc.append({"archivo": rel(f, docs), "motivo": f"la revisión de accesos no trae {', '.join(t.faltan)}"})
+            no_proc.append({"archivo": rel(f, docs), "motivo": tx('la revisión de accesos no trae {0}', ', '.join(t.faltan))})
             continue
         sis_nombre = re.match(r"([A-Za-z]+-[A-Za-z0-9]+(?:-\d+)?)_", f.name)
         m = FECHA_EN_NOMBRE.search(f.name)
@@ -721,12 +721,11 @@ def alexis(cfg: dict, periodo: str, hoy: dt.date) -> dict:
             dec = norm(x["decision"])
             if dec.startswith(CAMBIO_DE_ACCESO) and not fecha(x.get("fecha_ejecucion")):
                 cambios.append({"sistema": sis, "usuario": x["usuario"], "decision": x["decision"], "revision": iso(d), "estado": x.get("estado") or ""})
-                al.append(alerta("access_change_not_executed", f"{sis} · {x['usuario']}: la revisión del {iso(d) or 'sin fecha'} decidió «{x['decision']}» y no hay fecha de "
-                                 f"ejecución" + (f"; la cuenta figura «{x['estado']}»" if x.get("estado") else ""), t.cita(x, docs),
+                al.append(alerta("access_change_not_executed", tx('{0} · {1}: la revisión del {2} decidió «{3}» y no hay fecha de ejecución', sis, x['usuario'], iso(d) or tx('sin fecha'), x['decision']) + (tx('; la cuenta figura «{0}»', x['estado']) if x.get("estado") else ""), t.cita(x, docs),
                                  dias=(hoy - d).days if d else None, clave=f"revocacion:{norm(sis)}:{norm(x['usuario'])}"))
     sistemas = []
     t = leer_tabla(docs, "00-referencia", ("sistemas",), ["sistema", "revision_dias"], ["criticidad", "responsable", "tipo"], ALIAS_SISTEMAS,
-                   cols.get("systems"), no_proc, "la tabla de sistemas con la frecuencia de su revisión de accesos")
+                   cols.get("systems"), no_proc, tx('la tabla de sistemas con la frecuencia de su revisión de accesos'))
     for x in t.filas if t else []:
         if not de_tipo(x, ES_SISTEMA):
             continue
@@ -739,10 +738,10 @@ def alexis(cfg: dict, periodo: str, hoy: dt.date) -> dict:
         if not dias:
             continue
         if not ultima:
-            al.append(alerta("access_review_overdue", f"{x['sistema']}: ninguna revisión de accesos registrada; la tabla pide una cada {dias} días",
+            al.append(alerta("access_review_overdue", tx('{0}: ninguna revisión de accesos registrada; la tabla pide una cada {1} días', x['sistema'], dias),
                              t.cita(x, docs), responsable=x.get("responsable") or None, clave=f"accesos:{norm(x['sistema'])}"))
         elif vence < hoy:
-            al.append(alerta("access_review_overdue", f"{x['sistema']}: la última revisión de accesos es del {iso(ultima['fecha'])}; tocaba el {iso(vence)}",
+            al.append(alerta("access_review_overdue", tx('{0}: la última revisión de accesos es del {1}; tocaba el {2}', x['sistema'], iso(ultima['fecha']), iso(vence)),
                              [t.cita(x, docs), {"archivo": ultima["fuente"]}], responsable=x.get("responsable") or None,
                              dias=(hoy - vence).days, clave=f"accesos:{norm(x['sistema'])}"))
 
@@ -754,7 +753,7 @@ def alexis(cfg: dict, periodo: str, hoy: dt.date) -> dict:
             evals.setdefault(norm(r.get("third_party")), []).append({"fecha": d, "fuente": r.get("source"), "resultado": r.get("result")})
     terceros = []
     t = leer_tabla(docs, "00-referencia", ("terceros", "sistemas_y_terceros"), ["tercero", "evaluacion_dias"], ["critico", "criticidad", "servicio", "tipo"],
-                   ALIAS_TERCEROS, cols.get("third_parties"), no_proc, "el registro de terceros con la frecuencia de su evaluación")
+                   ALIAS_TERCEROS, cols.get("third_parties"), no_proc, tx('el registro de terceros con la frecuencia de su evaluación'))
     niveles = {norm(v) for v in ((cfg.get("third_parties") or {}).get("critical_levels") or CRITICOS)}
     for x in t.filas if t else []:
         if not de_tipo(x, ES_TERCERO):
@@ -770,27 +769,26 @@ def alexis(cfg: dict, periodo: str, hoy: dt.date) -> dict:
         if not critico or not dias:
             continue
         if not ultima:
-            al.append(alerta("third_party_assessment_overdue", f"{x['tercero']}: tercero crítico sin ninguna evaluación de seguridad registrada; el registro pide una cada {dias} días",
+            al.append(alerta("third_party_assessment_overdue", tx('{0}: tercero crítico sin ninguna evaluación de seguridad registrada; el registro pide una cada {1} días', x['tercero'], dias),
                              t.cita(x, docs), clave=f"tercero:{norm(x['tercero'])}"))
         elif vence < hoy:
-            al.append(alerta("third_party_assessment_overdue", f"{x['tercero']}: la última evaluación es del {iso(ultima['fecha'])}; tocaba el {iso(vence)}",
+            al.append(alerta("third_party_assessment_overdue", tx('{0}: la última evaluación es del {1}; tocaba el {2}', x['tercero'], iso(ultima['fecha']), iso(vence)),
                              [t.cita(x, docs), {"archivo": ultima["fuente"]}], dias=(hoy - vence).days, clave=f"tercero:{norm(x['tercero'])}"))
 
     # 4 · Las aceptaciones de riesgo.
     riesgos = []
     t = leer_tabla(docs, "40-riesgos", ("registro_riesgos", "riesgos"), ["riesgo", "decision", "revision"], ["descripcion", "aceptado_por"],
-                   ALIAS_RIESGOS, cols.get("risks"), no_proc, "el registro de riesgos")
+                   ALIAS_RIESGOS, cols.get("risks"), no_proc, tx('el registro de riesgos'))
     for x in t.filas if t else []:
         acepta = norm(x["decision"]).startswith(("acept", "accept", "asum", "retener", "retain"))
         rev = fecha(x["revision"])
         riesgos.append({"riesgo": x["riesgo"], "descripcion": x.get("descripcion") or "", "decision": x["decision"],
                         "aceptado_por": x.get("aceptado_por") or "", "revision": iso(rev), "aceptado": acepta})
         if acepta and rev and rev < hoy:
-            al.append(alerta("risk_acceptance_expired", f"{x['riesgo']}{' · ' + x['descripcion'] if x.get('descripcion') else ''}: aceptado"
-                             f"{' por ' + x['aceptado_por'] if x.get('aceptado_por') else ''} hasta el {iso(rev)}, y no se volvió a revisar",
+            al.append(alerta("risk_acceptance_expired", tx('{0}{1}: aceptado{2} hasta el {3}, y no se volvió a revisar', x['riesgo'], ' · ' + x['descripcion'] if x.get('descripcion') else '', ' por ' + x['aceptado_por'] if x.get('aceptado_por') else '', iso(rev)),
                              t.cita(x, docs), responsable=x.get("aceptado_por") or None, dias=(hoy - rev).days, clave=f"riesgo:{norm(x['riesgo'])}"))
         elif acepta and not rev:
-            no_proc.append({"archivo": rel(t.ruta, docs), "motivo": f"fila {x['_fila']}: el riesgo {x['riesgo']} está aceptado sin fecha de revisión"})
+            no_proc.append({"archivo": rel(t.ruta, docs), "motivo": tx('fila {0}: el riesgo {1} está aceptado sin fecha de revisión', x['_fila'], x['riesgo'])})
 
     exc_ = excepciones(cfg, hoy)
     al += exc_["alertas"]
@@ -805,10 +803,10 @@ def alexis(cfg: dict, periodo: str, hoy: dt.date) -> dict:
         "risk-register": {"riesgos": riesgos},
         "exceptions-check": {"excepciones": exc_["excepciones"]},
     }
-    vence = sorted(({"fecha": c["vence"], "que": f"{c['control']} · la evidencia vence", "caso": c["control"], "estado": "pendiente", "comando": "control-evidence"}
+    vence = sorted(({"fecha": c["vence"], "que": tx('{0} · la evidencia vence', c['control']), "caso": c["control"], "estado": "pendiente", "comando": "control-evidence"}
                     for c in controles if c["vence"] and 0 <= (fecha(c["vence"]) - hoy).days <= 30)
                    , key=lambda v: (v["fecha"], v["que"]))
-    vence += sorted(({"fecha": s["vence"], "que": f"{s['sistema']} · revisión de accesos", "caso": s["sistema"], "estado": "pendiente", "comando": "access-reviews"}
+    vence += sorted(({"fecha": s["vence"], "que": tx('{0} · revisión de accesos', s['sistema']), "caso": s["sistema"], "estado": "pendiente", "comando": "access-reviews"}
                      for s in sistemas if s["vence"] and 0 <= (fecha(s["vence"]) - hoy).days <= 30), key=lambda v: (v["fecha"], v["que"]))
     return {"agente": "alexis", "entidad": cfg.get("entity"), "periodo": periodo, "corte": iso(hoy), "hoy": iso(hoy),
             "partes": partes, "alertas": ordenar(al), "no_procesado": no_proc, "record_issues": problemas,
@@ -844,7 +842,7 @@ def excepciones(cfg: dict, hoy: dt.date) -> dict:
         return out
     t = N.Tabla(f[0], ["excepcion", "control"], ["responsable", "aprobada_por", "vence", "estado", "compensatorio"], (cfg.get("columns") or {}).get("exceptions"))
     if t.faltan:
-        out["no_procesado"].append({"archivo": rel(t.ruta, docs), "motivo": f"faltan las columnas {', '.join(t.faltan)}"})
+        out["no_procesado"].append({"archivo": rel(t.ruta, docs), "motivo": tx('faltan las columnas {0}', ', '.join(t.faltan))})
         return out
     for x in t.filas:
         cerrada = norm(x.get("estado") or "").startswith(("cerrad", "closed", "retirad", "levantad", "encerrad"))
@@ -857,13 +855,13 @@ def excepciones(cfg: dict, hoy: dt.date) -> dict:
         cita = t.cita(x, docs)
         k = norm(x["excepcion"])
         if ve and ve < hoy:
-            out["alertas"].append(alerta("exception_expired", f"{x['excepcion']} ({x['control']}): venció el {iso(ve)} y sigue vigente", cita,
+            out["alertas"].append(alerta("exception_expired", tx('{0} ({1}): venció el {2} y sigue vigente', x['excepcion'], x['control'], iso(ve)), cita,
                                          responsable=x.get("responsable") or None, dias=(hoy - ve).days, clave=f"excepcion:{k}"))
         if not (x.get("aprobada_por") or "").strip():
-            out["alertas"].append(alerta("exception_without_approval", f"{x['excepcion']} ({x['control']}): no registra quién la aprobó", cita,
+            out["alertas"].append(alerta("exception_without_approval", tx('{0} ({1}): no registra quién la aprobó', x['excepcion'], x['control']), cita,
                                          responsable=x.get("responsable") or None, clave=f"aprobacion:{k}"))
         if not (x.get("responsable") or "").strip():
-            out["alertas"].append(alerta("exception_without_owner", f"{x['excepcion']} ({x['control']}): no tiene responsable", cita, clave=f"responsable:{k}"))
+            out["alertas"].append(alerta("exception_without_owner", tx('{0} ({1}): no tiene responsable', x['excepcion'], x['control']), cita, clave=f"responsable:{k}"))
     return out
 
 
@@ -879,7 +877,7 @@ def pentest(cfg: dict, hoy: dt.date) -> dict:
         return out
     t = N.Tabla(f[0], ["hallazgo", "severidad", "informe"], ["prueba", "estado", "cierre", "retest", "responsable"], (cfg.get("columns") or {}).get("pentest"))
     if t.faltan:
-        out["no_procesado"].append({"archivo": rel(t.ruta, docs), "motivo": f"faltan las columnas {', '.join(t.faltan)}"})
+        out["no_procesado"].append({"archivo": rel(t.ruta, docs), "motivo": tx('faltan las columnas {0}', ', '.join(t.faltan))})
         return out
     sla = plazos(cfg, "vulnerability", "sla_days")
     for x in t.filas:
@@ -893,10 +891,10 @@ def pentest(cfg: dict, hoy: dt.date) -> dict:
         cita = t.cita(x, docs)
         if not cerrado and tope and tope < hoy:
             out["alertas"].append(alerta("pentest_finding_past_sla", f"{x['hallazgo']} ({sev or x['severidad']}" + (f", {x['prueba']}" if x.get("prueba") else "")
-                                         + f"): reportado el {iso(inf)}, sigue abierto y el plazo de la política venció el {iso(tope)}",
+                                         + tx('): reportado el {0}, sigue abierto y el plazo de la política venció el {1}', iso(inf), iso(tope)),
                                          cita, responsable=x.get("responsable") or None, dias=(hoy - tope).days, clave=f"pentest:{norm(x['hallazgo'])}"))
         if cerrado and not ret:
-            out["alertas"].append(alerta("pentest_closed_without_retest", f"{x['hallazgo']}: está cerrado y ninguna nueva prueba confirma el cierre",
+            out["alertas"].append(alerta("pentest_closed_without_retest", tx('{0}: está cerrado y ninguna nueva prueba confirma el cierre', x['hallazgo']),
                                          cita, responsable=x.get("responsable") or None, clave=f"retest:{norm(x['hallazgo'])}"))
     return out
 
@@ -915,7 +913,7 @@ def respaldos(cfg: dict, hoy: dt.date) -> dict:
     tr = N.Tabla(fr[0], ["sistema", "fecha", "resultado"], ["hora"], (cfg.get("columns") or {}).get("backups"))
     for x in (tb, tr):
         if x.faltan:
-            out["no_procesado"].append({"archivo": rel(x.ruta, docs), "motivo": f"faltan las columnas {', '.join(x.faltan)}"})
+            out["no_procesado"].append({"archivo": rel(x.ruta, docs), "motivo": tx('faltan las columnas {0}', ', '.join(x.faltan))})
     if tb.faltan or tr.faltan:
         return out
     exitos: dict[str, list] = {}
@@ -944,11 +942,10 @@ def respaldos(cfg: dict, hoy: dt.date) -> dict:
                 peor, donde = g, (hs[-1][0], corte, hs[-1][1])
         out["sistemas"].append({"sistema": x["sistema"], "rpo_horas": rpo, "respaldos_exitosos": len(hs), "mayor_brecha_horas": round(peor, 1) if hs else None})
         if not hs:
-            out["alertas"].append(alerta("backup_gap_over_rpo", f"{x['sistema']}: el análisis de impacto le da un RPO de {rpo:g} horas y la bitácora no trae ningún respaldo exitoso",
+            out["alertas"].append(alerta("backup_gap_over_rpo", tx('{0}: el análisis de impacto le da un RPO de {1:g} horas y la bitácora no trae ningún respaldo exitoso', x['sistema'], rpo),
                                          tb.cita(x, docs), clave=f"respaldo:{s}"))
         elif peor > rpo:
-            out["alertas"].append(alerta("backup_gap_over_rpo", f"{x['sistema']}: pasaron {peor:.1f} horas sin respaldo exitoso (del {donde[0]:%Y-%m-%d %H:%M} al {donde[1]:%Y-%m-%d %H:%M}) "
-                                         f"y su RPO es de {rpo:g} horas", [tb.cita(x, docs), tr.cita(donde[2], docs)], clave=f"respaldo:{s}"))
+            out["alertas"].append(alerta("backup_gap_over_rpo", tx('{0}: pasaron {1:.1f} horas sin respaldo exitoso (del {2:%Y-%m-%d %H:%M} al {3:%Y-%m-%d %H:%M}) y su RPO es de {4:g} horas', x['sistema'], peor, donde[0], donde[1], rpo), [tb.cita(x, docs), tr.cita(donde[2], docs)], clave=f"respaldo:{s}"))
     return out
 
 
@@ -956,7 +953,7 @@ def guillermo(cfg: dict, periodo: str, hoy: dt.date) -> dict:
     _pais(cfg)
     docs = cfg["_docs"]
     ficha = _ficha(cfg, "guillermo", periodo)
-    problemas = [f"questions[{i}]: lleva question y answer" for i, q in enumerate(ficha.get("questions") or []) if not (q.get("question") and q.get("answer"))]
+    problemas = [tx('questions[{0}]: lleva question y answer', i) for i, q in enumerate(ficha.get("questions") or []) if not (q.get("question") and q.get("answer"))]
     excl = excluidos(docs, cfg)
     al: list[dict] = []
     no_proc: list[dict] = list(excl)
@@ -1002,7 +999,7 @@ def guillermo(cfg: dict, periodo: str, hoy: dt.date) -> dict:
         return equiv.get(n, n)
     t = leer_tabla(docs, "60-remediacion", ("excepciones", "remediacion_y_excepciones", "seguimiento_y_excepciones"), ["vulnerabilidad", "vence"],
                    ["activo", "aprobada_por", "tiene_excepcion"], ALIAS_EXCEPCIONES,
-                   cols.get("exceptions"), no_proc, "el registro de excepciones")   # sin columnas, se dice (CISO-15)
+                   cols.get("exceptions"), no_proc, tx('el registro de excepciones'))   # sin columnas, se dice (CISO-15)
     for x in t.filas if t else []:
         if (x.get("tiene_excepcion") not in (None, "") and not si(x["tiene_excepcion"])) or x.get("vence") in (None, ""):
             continue
@@ -1024,14 +1021,12 @@ def guillermo(cfg: dict, periodo: str, hoy: dt.date) -> dict:
                       "dias": edad, "plazo": plazo, "excepcion": iso(exc["vence"]) if exc else None, "kev": en_kev,
                       "kev_vence": iso(kev[en_kev[0]]["vence"]) if en_kev else None})
         if plazo is not None and edad > plazo and not vigente:
-            al.append(alerta("vuln_past_sla", f"{x['activo']} · {v}{' · ' + x['titulo'] if x['titulo'] else ''}: {x['sev']}, abierta desde el {iso(x['desde'])} "
-                             f"({edad} días) y la política da {int(plazo)} días", x["cita"], dias=edad - int(plazo), clave=f"sla:{a}:{v}"))
+            al.append(alerta("vuln_past_sla", tx('{0} · {1}{2}: {3}, abierta desde el {4} ({5} días) y la política da {6} días', x['activo'], v, ' · ' + x['titulo'] if x['titulo'] else '', x['sev'], iso(x['desde']), edad, int(plazo)), x["cita"], dias=edad - int(plazo), clave=f"sla:{a}:{v}"))
         for c in en_kev:
             k = kev[c]
             if k["vence"] and k["vence"] < hoy:
-                al.append(alerta("kev_past_due", f"{x['activo']} · {c}: está en el catálogo KEV desde el {iso(k['agregada'])} con corrección al {iso(k['vence'])}, "
-                                 f"y el escaneo del {iso(x['fecha_escaneo'])} la sigue encontrando"
-                                 + (" · uso conocido en ransomware" if norm(k.get("ransomware")) == "known" else ""),
+                al.append(alerta("kev_past_due", tx('{0} · {1}: está en el catálogo KEV desde el {2} con corrección al {3}, y el escaneo del {4} la sigue encontrando', x['activo'], c, iso(k['agregada']), iso(k['vence']), iso(x['fecha_escaneo']))
+                                 + (tx(' · uso conocido en ransomware') if norm(k.get("ransomware")) == "known" else ""),
                                  [x["cita"], k["cita"]], dias=(hoy - k["vence"]).days, clave=f"kev:{a}:{c}"))
 
     # 3 · Las excepciones vencidas sobre lo que sigue abierto.
@@ -1040,22 +1035,21 @@ def guillermo(cfg: dict, periodo: str, hoy: dt.date) -> dict:
             continue
         sigue = [x for (a, v), x in abiertas.items() if v == exc["vuln"] and exc["a"] in ("", a)]
         if sigue:
-            donde = exc["activo"] or "todos los activos"
-            al.append(alerta("vuln_exception_expired", f"{exc['vuln']} en {donde}: la excepción venció el {iso(exc['vence'])} y la vulnerabilidad sigue abierta en "
-                             f"{', '.join(sorted(x['activo'] for x in sigue))}", [exc["cita"]] + [x["cita"] for x in sigue[:2]],
+            donde = exc["activo"] or tx('todos los activos')
+            al.append(alerta("vuln_exception_expired", tx('{0} en {1}: la excepción venció el {2} y la vulnerabilidad sigue abierta en {3}', exc['vuln'], donde, iso(exc['vence']), ', '.join(sorted(x['activo'] for x in sigue))), [exc["cita"]] + [x["cita"] for x in sigue[:2]],
                              responsable=exc["aprobada_por"] or None, dias=(hoy - exc["vence"]).days,
                              clave=f"excepcion:{exc['vuln']}:{exc['a'] or 'todos'}"))
 
     # 4 · Lo cerrado sin un escaneo que lo pruebe.
     cierres = []
     t = leer_tabla(docs, "60-remediacion", ("seguimiento", "remediacion"), ["activo", "vulnerabilidad", "estado"], ["cierre", "ticket"],
-                   ALIAS_SEGUIMIENTO, cols.get("tracker"), no_proc, "el seguimiento de la remediación")
+                   ALIAS_SEGUIMIENTO, cols.get("tracker"), no_proc, tx('el seguimiento de la remediación'))
     for x in t.filas if t else []:
         if norm(x["estado"]) not in CERRADA:
             continue
         a, v, cerro = canon(x["activo"]), vuln_id(x["vulnerabilidad"]), fecha(x.get("cierre"))
         if not cerro:
-            no_proc.append({"archivo": rel(t.ruta, docs), "motivo": f"fila {x['_fila']}: cerrada sin fecha de cierre"})
+            no_proc.append({"archivo": rel(t.ruta, docs), "motivo": tx('fila {0}: cerrada sin fecha de cierre', x['_fila'])})
             continue
         # Una exportación que no dice qué equipos se escanearon (Defender, F-09) prueba el cierre si ya no
         # trae la vulnerabilidad en ese activo.
@@ -1065,10 +1059,10 @@ def guillermo(cfg: dict, periodo: str, hoy: dt.date) -> dict:
                         "escaneo_posterior": iso(despues[0]["fecha"]) if despues else None, "sigue": iso(sigue["fecha"]) if sigue else None})
         caso = f"{x.get('ticket') + ' · ' if x.get('ticket') else ''}{x['activo']} · {v}"
         if not despues:
-            al.append(alerta("vuln_closed_without_rescan", f"{caso}: figura cerrada el {iso(cerro)} y ningún escaneo posterior incluye el activo",
+            al.append(alerta("vuln_closed_without_rescan", tx('{0}: figura cerrada el {1} y ningún escaneo posterior incluye el activo', caso, iso(cerro)),
                              t.cita(x, docs), dias=(hoy - cerro).days, clave=f"cierre:{a}:{v}"))
         elif sigue:
-            al.append(alerta("vuln_closed_without_rescan", f"{caso}: figura cerrada el {iso(cerro)} y el escaneo del {iso(sigue['fecha'])} la sigue encontrando",
+            al.append(alerta("vuln_closed_without_rescan", tx('{0}: figura cerrada el {1} y el escaneo del {2} la sigue encontrando', caso, iso(cerro), iso(sigue['fecha'])),
                              [t.cita(x, docs), {"archivo": sigue["archivo"]}], dias=(hoy - cerro).days, clave=f"cierre:{a}:{v}"))
 
     # 5 · Los activos del inventario sin escaneo en la ventana.
@@ -1076,13 +1070,12 @@ def guillermo(cfg: dict, periodo: str, hoy: dt.date) -> dict:
     desde = hoy - dt.timedelta(days=ventana)
     cobertura = []
     inv = leer_tabla(docs, "00-referencia", ("inventario", "activos"), ["activo"], ["ip", "alcance", "criticidad", "responsable", "tipo"], ALIAS_ACTIVOS,
-                     cols.get("assets"), no_proc, "el inventario de activos")
+                     cols.get("assets"), no_proc, tx('el inventario de activos'))
     # Solo cuentan las exportaciones que dicen qué equipos se escanearon: la de Defender lista
     # vulnerabilidades, y un equipo sin ninguna no aparece en ella (F-09).
     cubren = [e for e in scans if e["cubre"]]
     if scans and not cubren:
-        no_proc.append({"archivo": "50-escaneos/", "motivo": "las exportaciones de Microsoft Defender listan vulnerabilidades, no los equipos escaneados: "
-                                                             "la cobertura del inventario no se calcula sin otra exportación que lo diga"})
+        no_proc.append({"archivo": "50-escaneos/", "motivo": tx('las exportaciones de Microsoft Defender listan vulnerabilidades, no los equipos escaneados: la cobertura del inventario no se calcula sin otra exportación que lo diga')})
     inventariados = {norm(x["activo"]) for x in (inv.filas if inv else [])} | {norm(x.get("ip")) for x in (inv.filas if inv else []) if x.get("ip")}
     for x in inv.filas if inv and (cubren or not scans) else []:
         a = norm(x["activo"])
@@ -1093,8 +1086,8 @@ def guillermo(cfg: dict, periodo: str, hoy: dt.date) -> dict:
         cobertura.append({"activo": x["activo"], "criticidad": x.get("criticidad") or "", "ultimo_escaneo": iso(visto),
                           "en_ventana": bool(visto and visto >= desde)})
         if not visto or visto < desde:
-            al.append(alerta("asset_not_scanned", f"{x['activo']}: " + (f"el último escaneo que lo incluye es del {iso(visto)}" if visto else "ningún escaneo lo incluye")
-                             + f"; la ventana es de {ventana} días", inv.cita(x, docs), responsable=x.get("responsable") or None,
+            al.append(alerta("asset_not_scanned", f"{x['activo']}: " + (tx('el último escaneo que lo incluye es del {0}', iso(visto)) if visto else tx('ningún escaneo lo incluye'))
+                             + tx('; la ventana es de {0} días', ventana), inv.cita(x, docs), responsable=x.get("responsable") or None,
                              dias=(hoy - visto).days if visto else None, clave=f"cobertura:{a}"))
     fuera = sorted({x["activo"] for e in scans for x in e["filas"] if x["a"] not in inventariados}) if inv else []
 
@@ -1114,7 +1107,7 @@ def guillermo(cfg: dict, periodo: str, hoy: dt.date) -> dict:
         "kev-check": {"en_kev": [f for f in filas if f["kev"]], "kev": {"archivo": kev_archivo, "entradas": len(kev)}, "fuentes": ["F-06"], "publicar": publicar},
         "scan-coverage": {"activos": cobertura, "ventana": ventana, "fuera_de_inventario": fuera, "cierres": cierres, "publicar": publicar},
     }
-    vence = sorted(({"fecha": iso(x["desde"] + dt.timedelta(days=int(sla[x["sev"]]))), "que": f"{x['activo']} · {v} · plazo de {x['sev']}",
+    vence = sorted(({"fecha": iso(x["desde"] + dt.timedelta(days=int(sla[x["sev"]]))), "que": tx('{0} · {1} · plazo de {2}', x['activo'], v, x['sev']),
                      "caso": v, "estado": "pendiente", "comando": "vuln-sla"}
                     for (a, v), x in abiertas.items() if sla.get(x["sev"]) is not None
                     and 0 <= (x["desde"] + dt.timedelta(days=int(sla[x["sev"]])) - hoy).days <= 15), key=lambda v: (v["fecha"], v["que"]))
@@ -1177,25 +1170,25 @@ def revisar_ficha_amparo(f: dict) -> list[str]:
     for i, x in enumerate(f.get("incidents") or []):
         for c in ("id", "severity", "detected_at", "source"):
             if x.get(c) in (None, ""):
-                p.append(f"incidents[{i}]: falta {c}")
+                p.append(tx('incidents[{0}]: falta {1}', i, c))
         if x.get("severity") and SEV_SINONIMOS.get(norm(x["severity"])) not in SEVERIDADES:
-            p.append(f"incidents[{i}]: la severidad «{x['severity']}» no es crítica, alta, media ni baja")
+            p.append(tx('incidents[{0}]: la severidad «{1}» no es crítica, alta, media ni baja', i, x['severity']))
         for c in ("detected_at", "contained_at"):
             if x.get(c) and not fecha_hora(x[c]):
-                p.append(f"incidents[{i}]: {c} «{x[c]}» no es una fecha con hora")
+                p.append(tx('incidents[{0}]: {1} «{2}» no es una fecha con hora', i, c, x[c]))
         for j, n in enumerate(x.get("notifications") or []):
             # Una constancia que no dice la hora va sin `at`: el motor dice que el plazo no se puede comprobar.
             for c in ("to", "source"):
                 if n.get(c) in (None, ""):
-                    p.append(f"incidents[{i}].notifications[{j}]: falta {c}")
+                    p.append(tx('incidents[{0}].notifications[{1}]: falta {2}', i, j, c))
     for k, campos in (("reviews", ("incident", "date", "source")), ("tests", ("test", "date", "source"))):
         for i, x in enumerate(f.get(k) or []):
             for c in campos:
                 if x.get(c) in (None, ""):
-                    p.append(f"{k}[{i}]: falta {c}")
+                    p.append(tx('{0}[{1}]: falta {2}', k, i, c))
     for i, q in enumerate(f.get("questions") or []):
         if not (q.get("question") and q.get("answer")):
-            p.append(f"questions[{i}]: lleva question y answer")
+            p.append(tx('questions[{0}]: lleva question y answer', i))
     return p
 
 
@@ -1213,11 +1206,11 @@ def programadas(docs: Path, cols: dict, no_proc: list, hechas: dict, hoy: dt.dat
     quince días antes de esa fecha está vencida. El informe se reconoce por las palabras de la prueba."""
     rutas = hallar(docs / "00-referencia", "matriz", "calendario")
     if not rutas:
-        no_proc.append({"archivo": "00-referencia/", "motivo": "no está el calendario de continuidad"})
+        no_proc.append({"archivo": "00-referencia/", "motivo": tx('no está el calendario de continuidad')})
         return []
     t = Hoja(rutas[-1], ["prueba", "programada"], ["sistema", "responsable", "categoria"], ALIAS_CALENDARIO, cols.get("calendar"))
     if t.faltan:
-        no_proc.append({"archivo": rel(t.ruta, docs), "motivo": f"faltan las columnas {', '.join(t.faltan)}"})
+        no_proc.append({"archivo": rel(t.ruta, docs), "motivo": tx('faltan las columnas {0}', ', '.join(t.faltan))})
         return []
     out = []
     for x in t.filas:
@@ -1239,7 +1232,7 @@ def programadas(docs: Path, cols: dict, no_proc: list, hechas: dict, hoy: dt.dat
             continue
         k = norm(x["prueba"])
         al.append(alerta("restore_test_overdue" if restaura else "continuity_test_overdue",
-                         f"{x['prueba']}: programada el {iso(cuando)} y sin informe de la prueba", t.cita(x, docs),
+                         tx('{0}: programada el {1} y sin informe de la prueba', x['prueba'], iso(cuando)), t.cita(x, docs),
                          responsable=x.get("responsable") or None, dias=(hoy - cuando).days, clave=f"prueba:{k}"))
     return out
 
@@ -1264,8 +1257,8 @@ def amparo(cfg: dict, periodo: str, hoy: dt.date) -> dict:
     citadas = {str(x.get("source")) for x in ficha.get("incidents") or []} | \
               {str(n.get("source")) for x in ficha.get("incidents") or [] for n in x.get("notifications") or []} | \
               {str(x.get("source")) for k in ("reviews", "tests", "reviewed") for x in ficha.get(k) or []}
-    for carpeta, que in (("70-incidentes", "es parte de un incidente; corre resilience-scan"), ("80-revisiones", "es la revisión de un incidente; corre resilience-scan"),
-                         ("90-continuidad", "es una prueba de continuidad o de restauración; corre resilience-scan")):
+    for carpeta, que in (("70-incidentes", tx('es parte de un incidente; corre resilience-scan')), ("80-revisiones", tx('es la revisión de un incidente; corre resilience-scan')),
+                         ("90-continuidad", tx('es una prueba de continuidad o de restauración; corre resilience-scan'))):
         problemas += _sin_ficha(docs, carpeta, citadas, excl, que)
 
     # Los incidentes de la ficha, con su severidad canónica.
@@ -1296,26 +1289,25 @@ def amparo(cfg: dict, periodo: str, hoy: dt.date) -> dict:
         cita = {"archivo": i["fuente"]}
         if limite is not None:
             if tomo is not None and tomo > limite:
-                al.append(alerta("incident_response_late", f"{i['id']}{' · ' + i['titulo'] if i['titulo'] else ''}: {i['sev']}, contenido en {tomo:g} horas y la política da {limite:g}",
+                al.append(alerta("incident_response_late", tx('{0}{1}: {2}, contenido en {3:g} horas y la política da {4:g}', i['id'], ' · ' + i['titulo'] if i['titulo'] else '', i['sev'], tomo, limite),
                                  cita, dias=None, clave=f"contencion:{i['id']}"))
             elif tomo is None and horas(i["det"], corte) > limite:
-                al.append(alerta("incident_response_late", f"{i['id']}{' · ' + i['titulo'] if i['titulo'] else ''}: {i['sev']}, detectado el {i['det'].isoformat(timespec='minutes')} "
-                                 f"y sin contención registrada; la política da {limite:g} horas", cita, clave=f"contencion:{i['id']}"))
+                al.append(alerta("incident_response_late", tx('{0}{1}: {2}, detectado el {3} y sin contención registrada; la política da {4:g} horas', i['id'], ' · ' + i['titulo'] if i['titulo'] else '', i['sev'], i['det'].isoformat(timespec='minutes'), limite), cita, clave=f"contencion:{i['id']}"))
         rdias = rev_sev.get(i["sev"]) if rev_sev else rev_dias
         if i["cerrado"] and rdias is not None:
             tope = N.dia_habil(i["cerrado"], int(rdias), feriados) if rev_habiles else i["cerrado"] + dt.timedelta(days=int(rdias))
-            unidad = f"{int(rdias)} días{' hábiles' if rev_habiles else ''}"
+            unidad = tx('{0} días{1}', int(rdias), ' hábiles' if rev_habiles else '')
             if not rv and tope < hoy:
-                al.append(alerta("incident_without_review", f"{i['id']}: cerrado el {iso(i['cerrado'])} y sin revisión posterior; la política da {unidad}",
+                al.append(alerta("incident_without_review", tx('{0}: cerrado el {1} y sin revisión posterior; la política da {2}', i['id'], iso(i['cerrado']), unidad),
                                  cita, dias=(hoy - tope).days, clave=f"revision:{i['id']}"))
             elif rv and rv[0]["fecha"] > tope:
-                al.append(alerta("incident_without_review", f"{i['id']}: cerrado el {iso(i['cerrado'])} y revisado el {iso(rv[0]['fecha'])}, fuera de los {unidad} de la política",
+                al.append(alerta("incident_without_review", tx('{0}: cerrado el {1} y revisado el {2}, fuera de los {3} de la política', i['id'], iso(i['cerrado']), iso(rv[0]['fecha']), unidad),
                                  [cita, {"archivo": rv[0]["fuente"]}], dias=(rv[0]["fecha"] - tope).days, clave=f"revision:{i['id']}"))
 
     # 2 · Las notificaciones de la matriz.
     notifs = []
     t = leer_tabla(docs, "00-referencia", ("matriz_notificaciones", "notificaciones", "matriz"), ["destinatario", "cuando"],
-                   ["plazo_horas", "plazo_dias_habiles", "norma", "categoria", "severidad"], ALIAS_MATRIZ, cols.get("notifications"), no_proc, "la matriz de notificaciones")
+                   ["plazo_horas", "plazo_dias_habiles", "norma", "categoria", "severidad"], ALIAS_MATRIZ, cols.get("notifications"), no_proc, tx('la matriz de notificaciones'))
     reglas = []
     feriados = set(cfg.get("holidays") or [])
     for x in t.filas if t else []:
@@ -1326,9 +1318,9 @@ def amparo(cfg: dict, periodo: str, hoy: dt.date) -> dict:
         if h is None and dh is None:
             h, dh = plazo_en_palabras(x.get("plazo_horas"))
         if not c or (h is None and dh is None):
-            no_proc.append({"archivo": rel(t.ruta, docs), "motivo": f"fila {x['_fila']}: " + (
-                f"«{x['cuando']}» no es todos, crítica, alta o más, datos personales ni clientes afectados" if not c else
-                f"el plazo «{str(x.get('plazo_horas') or x.get('plazo_dias_habiles') or '')[:60]}» no es un número de horas ni de días hábiles")})
+            no_proc.append({"archivo": rel(t.ruta, docs), "motivo": tx('fila {0}: ', x['_fila']) + (
+                tx('«{0}» no es todos, crítica, alta o más, datos personales ni clientes afectados', x['cuando']) if not c else
+                tx('el plazo «{0}» no es un número de horas ni de días hábiles', str(x.get('plazo_horas') or x.get('plazo_dias_habiles') or '')[:60]))})
             continue
         # «Supervisor financiero + CSIRT nacional»: cada destinatario es su propia notificación.
         for d_ in [z.strip() for z in re.split(r"\s+[+/]\s+|\s*;\s*", str(x["destinatario"])) if z.strip()]:
@@ -1336,7 +1328,7 @@ def amparo(cfg: dict, periodo: str, hoy: dt.date) -> dict:
                            "norma": x.get("norma") or "", "cita": t.cita(x, docs)})
 
     def plazo_de(r: dict) -> str:
-        return f"{r['horas']:g} horas" if r["horas"] is not None else f"{r['dias_habiles']} días hábiles"
+        return tx('{0:g} horas', r['horas']) if r["horas"] is not None else tx('{0} días hábiles', r['dias_habiles'])
     for i in sorted(incs, key=lambda x: (x["det"], x["id"])):
         for r in reglas:
             if not aplica(r["cuando"], i):
@@ -1357,16 +1349,13 @@ def amparo(cfg: dict, periodo: str, hoy: dt.date) -> dict:
                            "a_tiempo": bool(n and n["cuando"] <= tope)})
             k = f"notificacion:{i['id']}:{d}"
             if n and n["cuando"] > tope:
-                al.append(alerta("incident_notification_late", f"{i['id']} → {r['destinatario']}: notificado el {n['cuando'].isoformat(timespec='minutes')}, "
-                                 f"{horas(tope, n['cuando']):g} horas después del plazo de {plazo_de(r)}{' (' + r['norma'] + ')' if r['norma'] else ''}",
+                al.append(alerta("incident_notification_late", tx('{0} → {1}: notificado el {2}, {3:g} horas después del plazo de {4}{5}', i['id'], r['destinatario'], n['cuando'].isoformat(timespec='minutes'), horas(tope, n['cuando']), plazo_de(r), ' (' + r['norma'] + ')' if r['norma'] else ''),
                                  [r["cita"], {"archivo": n["fuente"]}], clave=k))
             elif not n and sin_hora and tope < corte:
-                al.append(alerta("incident_notification_late", f"{i['id']} → {r['destinatario']}: hay constancia de la notificación pero no dice la hora; "
-                                 f"el plazo de {plazo_de(r)}{' (' + r['norma'] + ')' if r['norma'] else ''} no se puede comprobar",
+                al.append(alerta("incident_notification_late", tx('{0} → {1}: hay constancia de la notificación pero no dice la hora; el plazo de {2}{3} no se puede comprobar', i['id'], r['destinatario'], plazo_de(r), ' (' + r['norma'] + ')' if r['norma'] else ''),
                                  [r["cita"], {"archivo": sin_hora[0]["fuente"]}], clave=k))
             elif not n and tope < corte:
-                al.append(alerta("incident_notification_late", f"{i['id']} → {r['destinatario']}: la matriz pide notificar en {plazo_de(r)}"
-                                 f"{' (' + r['norma'] + ')' if r['norma'] else ''} y la ficha no registra la notificación",
+                al.append(alerta("incident_notification_late", tx('{0} → {1}: la matriz pide notificar en {2}{3} y la ficha no registra la notificación', i['id'], r['destinatario'], plazo_de(r), ' (' + r['norma'] + ')' if r['norma'] else ''),
                                  [r["cita"], {"archivo": i["fuente"]}], clave=k))
 
     # 4 · Las pruebas de continuidad, de recuperación y de restauración.
@@ -1377,7 +1366,7 @@ def amparo(cfg: dict, periodo: str, hoy: dt.date) -> dict:
             hechas.setdefault(norm(x.get("test")), []).append({"fecha": d, "fuente": x.get("source"), "resultado": x.get("result")})
     pruebas = []
     t = leer_tabla(docs, "00-referencia", ("calendario",), ["prueba", "tipo", "frecuencia_dias"], ["sistema", "responsable"], ALIAS_CALENDARIO,
-                   cols.get("calendar"), [] if hallar(docs / "00-referencia", "matriz") else no_proc, "el calendario de continuidad")
+                   cols.get("calendar"), [] if hallar(docs / "00-referencia", "matriz") else no_proc, tx('el calendario de continuidad'))
     if t is None:
         # El calendario dentro de la matriz, con la fecha programada de cada prueba (CISO-19).
         pruebas += programadas(docs, cols, no_proc, hechas, hoy, al)
@@ -1392,8 +1381,8 @@ def amparo(cfg: dict, periodo: str, hoy: dt.date) -> dict:
                         "ultima": iso(ultima["fecha"]) if ultima else None, "resultado": ultima["resultado"] if ultima else None, "vence": iso(vence)})
         if not dias or (ultima and vence >= hoy):
             continue
-        detalle = (f"{x['prueba']}: ninguna prueba registrada; el calendario pide una cada {dias} días" if not ultima else
-                   f"{x['prueba']}: la última prueba es del {iso(ultima['fecha'])}; tocaba el {iso(vence)}")
+        detalle = (tx('{0}: ninguna prueba registrada; el calendario pide una cada {1} días', x['prueba'], dias) if not ultima else
+                   tx('{0}: la última prueba es del {1}; tocaba el {2}', x['prueba'], iso(ultima['fecha']), iso(vence)))
         kw = {"cita": t.cita(x, docs) if not ultima else [t.cita(x, docs), {"archivo": ultima["fuente"]}],
               "responsable": x.get("responsable") or None, "dias": (hoy - vence).days if ultima else None, "clave": f"prueba:{k}"}
         al.append(alerta("restore_test_overdue", detalle, **kw) if restaura else alerta("continuity_test_overdue", detalle, **kw))
@@ -1409,7 +1398,7 @@ def amparo(cfg: dict, periodo: str, hoy: dt.date) -> dict:
         "notifications": {"notificaciones": notifs},
         "continuity-tests": {"pruebas": pruebas},
     }
-    vence = sorted(({"fecha": p["vence"], "que": f"{p['prueba']} · prueba", "caso": p["prueba"], "estado": "pendiente", "comando": "continuity-tests"}
+    vence = sorted(({"fecha": p["vence"], "que": tx('{0} · prueba', p['prueba']), "caso": p["prueba"], "estado": "pendiente", "comando": "continuity-tests"}
                     for p in pruebas if p["vence"] and 0 <= (fecha(p["vence"]) - hoy).days <= 30), key=lambda v: (v["fecha"], v["que"]))
     return {"agente": "amparo", "entidad": cfg.get("entity"), "periodo": periodo, "corte": iso(hoy), "hoy": iso(hoy),
             "partes": partes, "alertas": ordenar(al), "no_procesado": no_proc, "record_issues": problemas,
@@ -1443,7 +1432,7 @@ SENALES_DE = {
 
 def reporte(r: dict, comando: str, version: str) -> str:
     return marco_reporte(r, comando, version, agente=NOMBRE.get(r.get("agente"), r.get("agente")), senales=SENALES_DE.get(comando),
-                         alcance=f"periodo {r['periodo']}", cuerpo=_cuerpo, familia="criterio-ciso")
+                         alcance=tx('periodo {0}', r['periodo']), cuerpo=_cuerpo, familia="criterio-ciso")
 
 
 def _si(b) -> str:
@@ -1454,106 +1443,105 @@ def _cuerpo(r: dict, comando: str, p: dict | None) -> list[str]:
     l: list[str] = []
     if comando == "exceptions-check" and p:
         if p["excepciones"]:
-            l += ["| Excepción | Control | Responsable | Aprobada por | Vence | Estado | Control compensatorio |", "|---|---|---|---|---|---|---|"]
-            l += [f"| {x['excepcion']} | {x['control']} | {x['responsable'] or '—'} | {x['aprobada_por'] or '—'} | {x['vence'] or '—'} | {x['estado']} | {x['compensatorio'] or '—'} |"
+            l += [tx('| Excepción | Control | Responsable | Aprobada por | Vence | Estado | Control compensatorio |'), "|---|---|---|---|---|---|---|"]
+            l += [f"| {x['excepcion']} | {x['control']} | {x['responsable'] or '—'} | {x['aprobada_por'] or '—'} | {x['vence'] or '—'} | {tv(x['estado'])} | {x['compensatorio'] or '—'} |"
                   for x in p["excepciones"]]
             return l + [""]
-        return l + ["No hay excepciones a los controles en `10-controles/`.", ""]
+        return l + [tx('No hay excepciones a los controles en `10-controles/`.'), ""]
     if comando == "pentest-check" and p:
         if p["hallazgos"]:
-            l += ["| Hallazgo | Prueba | Severidad | Informe | Estado | Vence | Retest |", "|---|---|---|---|---|---|---|"]
-            l += [f"| {x['hallazgo']} | {x['prueba'] or '—'} | {x['severidad']} | {x['informe'] or '—'} | {x['estado']} | {x['vence'] or '—'} | {x['retest'] or '—'} |" for x in p["hallazgos"]]
+            l += [tx('| Hallazgo | Prueba | Severidad | Informe | Estado | Vence | Retest |'), "|---|---|---|---|---|---|---|"]
+            l += [f"| {x['hallazgo']} | {x['prueba'] or '—'} | {tv(x['severidad'])} | {x['informe'] or '—'} | {tv(x['estado'])} | {x['vence'] or '—'} | {x['retest'] or '—'} |" for x in p["hallazgos"]]
             return l + [""]
-        return l + ["No hay hallazgos de pruebas de penetración en `60-remediacion/`.", ""]
+        return l + [tx('No hay hallazgos de pruebas de penetración en `60-remediacion/`.'), ""]
     if comando == "backup-check" and p:
         if p["sistemas"]:
-            l += ["| Sistema | RPO (horas) | Respaldos exitosos | Mayor brecha (horas) |", "|---|---|---|---|"]
+            l += [tx('| Sistema | RPO (horas) | Respaldos exitosos | Mayor brecha (horas) |'), "|---|---|---|---|"]
             l += [f"| {x['sistema']} | {x['rpo_horas']:g} | {x['respaldos_exitosos']} | {x['mayor_brecha_horas'] if x['mayor_brecha_horas'] is not None else '—'} |" for x in p["sistemas"]]
             return l + [""]
-        return l + ["No están el análisis de impacto y la bitácora de respaldos en `90-continuidad/`.", ""]
+        return l + [tx('No están el análisis de impacto y la bitácora de respaldos en `90-continuidad/`.'), ""]
     if not p:
         return l
     excl = p.get("excluidos") or []
     if comando == "security-scan":
-        l += [f"**En la ficha:** {p['evidencia']} evidencias de controles, {p['revisiones']} revisiones de acceso y {p['evaluaciones']} evaluaciones de terceros.", ""]
+        l += [tx('**En la ficha:** {0} evidencias de controles, {1} revisiones de acceso y {2} evaluaciones de terceros.', p['evidencia'], p['revisiones'], p['evaluaciones']), ""]
     elif comando == "soa-status":
-        l += ["| Control | Nombre | Aplicable | Estado | Responsable | Periodicidad |", "|---|---|---|---|---|---|"]
+        l += [tx('| Control | Nombre | Aplicable | Estado | Responsable | Periodicidad |'), "|---|---|---|---|---|---|"]
         l += [f"| {c['control']} | {c['nombre']} | {_si(c['aplicable'])} | {c['estado'] or '—'} | {c['responsable'] or '—'} | "
               f"{str(c['periodicidad_dias']) + ' días' if c['periodicidad_dias'] else '—'} |" for c in p["controles"]]
-        l += ["", "La declaración la aprueba una persona: aquí se dice qué control aplicable no tiene responsable.", ""]
+        l += ["", tx('La declaración la aprueba una persona: aquí se dice qué control aplicable no tiene responsable.'), ""]
     elif comando == "control-evidence":
-        l += ["| Control | Estado | Evidencias | La más reciente | Vence |", "|---|---|---|---|---|"]
+        l += [tx('| Control | Estado | Evidencias | La más reciente | Vence |'), "|---|---|---|---|---|"]
         l += [f"| {c['control']} · {c['nombre']} | {c['estado'] or '—'} | {c['evidencias']} | {c['ultima'] or '—'} | {c['vence'] or '—'} |" for c in p["controles"]]
-        l += ["", "Ningún control se declara cumplido aquí: se dice cuál no tiene evidencia de que operó.", ""]
+        l += ["", tx('Ningún control se declara cumplido aquí: se dice cuál no tiene evidencia de que operó.'), ""]
     elif comando == "access-reviews":
-        l += ["| Sistema | Cada | Última revisión | Tocaba | Responsable |", "|---|---|---|---|---|"]
-        l += [f"| {s['sistema']} | {s['cada_dias'] or '—'} días | {s['ultima'] or '—'} | {s['vence'] or '—'} | {s['responsable'] or '—'} |" for s in p["sistemas"]]
+        l += [tx('| Sistema | Cada | Última revisión | Tocaba | Responsable |'), "|---|---|---|---|---|"]
+        l += [tx('| {0} | {1} días | {2} | {3} | {4} |', s['sistema'], s['cada_dias'] or '—', s['ultima'] or '—', s['vence'] or '—', s['responsable'] or '—') for s in p["sistemas"]]
         l.append("")
         if p.get("cambios"):
-            l += ["| Sistema | Cuenta | Decisión | Revisión | Estado de la cuenta |", "|---|---|---|---|---|"]
-            l += [f"| {c['sistema']} | {c['usuario']} | {c['decision']} | {c['revision'] or '—'} | {c['estado'] or '—'} |" for c in p["cambios"]]
+            l += [tx('| Sistema | Cuenta | Decisión | Revisión | Estado de la cuenta |'), "|---|---|---|---|---|"]
+            l += [f"| {c['sistema']} | {c['usuario']} | {tv(c['decision'])} | {c['revision'] or '—'} | {c['estado'] or '—'} |" for c in p["cambios"]]
             l.append("")
     elif comando == "third-parties":
-        l += ["| Tercero | Servicio | Crítico | Cada | Última evaluación | Resultado | Tocaba |", "|---|---|---|---|---|---|---|"]
-        l += [f"| {t['tercero']} | {t['servicio'] or '—'} | {_si(t['critico'])} | {t['cada_dias'] or '—'} días | {t['ultima'] or '—'} | {t['resultado'] or '—'} | {t['vence'] or '—'} |"
+        l += [tx('| Tercero | Servicio | Crítico | Cada | Última evaluación | Resultado | Tocaba |'), "|---|---|---|---|---|---|---|"]
+        l += [tx('| {0} | {1} | {2} | {3} días | {4} | {5} | {6} |', t['tercero'], t['servicio'] or '—', _si(t['critico']), t['cada_dias'] or '—', t['ultima'] or '—', t['resultado'] or '—', t['vence'] or '—')
               for t in p["terceros"]]
         l.append("")
     elif comando == "risk-register":
-        l += ["| Riesgo | Decisión | Aceptado por | Revisión |", "|---|---|---|---|"]
-        l += [f"| {x['riesgo']} · {x['descripcion']} | {x['decision']} | {x['aceptado_por'] or '—'} | {x['revision'] or '—'} |" for x in p["riesgos"]]
-        l += ["", "Ningún riesgo lo acepta el agente: aquí se dice qué aceptación pasó su fecha de revisión.", ""]
+        l += [tx('| Riesgo | Decisión | Aceptado por | Revisión |'), "|---|---|---|---|"]
+        l += [f"| {x['riesgo']} · {x['descripcion']} | {tv(x['decision'])} | {x['aceptado_por'] or '—'} | {x['revision'] or '—'} |" for x in p["riesgos"]]
+        l += ["", tx('Ningún riesgo lo acepta el agente: aquí se dice qué aceptación pasó su fecha de revisión.'), ""]
     elif comando == "vuln-scan":
-        l += ["| Escaneo | Fecha | Activos | Hallazgos |", "|---|---|---|---|"]
+        l += [tx('| Escaneo | Fecha | Activos | Hallazgos |'), "|---|---|---|---|"]
         l += [f"| `{e['archivo']}` | {e['fecha']} | {e['activos']} | {e['hallazgos']} |" for e in p["escaneos"]]
-        l += ["", f"**Abiertas en el último escaneo de cada activo:** {p['abiertas']} · **Catálogo KEV:** "
-              f"{'`' + p['kev']['archivo'] + '`, ' + str(p['kev']['entradas']) + ' entradas' if p['kev']['archivo'] else 'no está'}.", ""]
+        l += ["", tx('**Abiertas en el último escaneo de cada activo:** {0} · **Catálogo KEV:** {1}.', p['abiertas'], '`' + p['kev']['archivo'] + '`, ' + str(p['kev']['entradas']) + ' entradas' if p['kev']['archivo'] else tx('no está')), ""]
     elif comando == "vuln-sla":
         pl = p["plazos"]
-        l += ["**Plazos de la política:** " + " · ".join(f"{s} {int(pl[s]) if pl[s] is not None else '—'} días" for s in SEVERIDADES), "",
-              "| Activo | Vulnerabilidad | Severidad | Abierta desde | Días | Plazo | Excepción hasta |", "|---|---|---|---|---|---|---|"]
-        l += [f"| {x['activo']} | {x['vulnerabilidad']}{' · ' + x['titulo'] if x['titulo'] else ''} | {x['severidad']} | {x['desde']} | {x['dias']} | "
+        l += [tx('**Plazos de la política:** ') + " · ".join(tx('{0} {1} días', s, int(pl[s]) if pl[s] is not None else '—') for s in SEVERIDADES), "",
+              tx('| Activo | Vulnerabilidad | Severidad | Abierta desde | Días | Plazo | Excepción hasta |'), "|---|---|---|---|---|---|---|"]
+        l += [f"| {x['activo']} | {x['vulnerabilidad']}{' · ' + x['titulo'] if x['titulo'] else ''} | {tv(x['severidad'])} | {x['desde']} | {x['dias']} | "
               f"{int(x['plazo']) if x['plazo'] is not None else '—'} | {x['excepcion'] or '—'} |" for x in p["abiertas"]]
         l.append("")
     elif comando == "kev-check":
-        l += [f"**Catálogo KEV:** {'`' + p['kev']['archivo'] + '`, ' + str(p['kev']['entradas']) + ' entradas' if p['kev']['archivo'] else 'no está'}.", "",
-              "| Activo | Vulnerabilidad | Severidad | Abierta desde | Corrección del catálogo |", "|---|---|---|---|---|"]
-        l += [f"| {x['activo']} | {', '.join(x['kev'])} | {x['severidad']} | {x['desde']} | {x['kev_vence'] or '—'} |" for x in p["en_kev"]]
-        l += ["", "La fecha de corrección es la que trae el catálogo de CISA (F-06); la directiva que la fija obliga a las agencias federales de los Estados Unidos, y el plazo de la organización es el de su política.", ""]
+        l += [tx('**Catálogo KEV:** {0}.', '`' + p['kev']['archivo'] + '`, ' + str(p['kev']['entradas']) + ' entradas' if p['kev']['archivo'] else tx('no está')), "",
+              tx('| Activo | Vulnerabilidad | Severidad | Abierta desde | Corrección del catálogo |'), "|---|---|---|---|---|"]
+        l += [f"| {x['activo']} | {', '.join(x['kev'])} | {tv(x['severidad'])} | {x['desde']} | {x['kev_vence'] or '—'} |" for x in p["en_kev"]]
+        l += ["", tx('La fecha de corrección es la que trae el catálogo de CISA (F-06); la directiva que la fija obliga a las agencias federales de los Estados Unidos, y el plazo de la organización es el de su política.'), ""]
     elif comando == "scan-coverage":
-        l += [f"**Ventana:** {p['ventana']} días.", "", "| Activo | Criticidad | Último escaneo | En la ventana |", "|---|---|---|---|"]
+        l += [tx('**Ventana:** {0} días.', p['ventana']), "", tx('| Activo | Criticidad | Último escaneo | En la ventana |'), "|---|---|---|---|"]
         l += [f"| {a['activo']} | {a['criticidad'] or '—'} | {a['ultimo_escaneo'] or '—'} | {_si(a['en_ventana'])} |" for a in p["activos"]]
         if p["fuera_de_inventario"]:
-            l += ["", "**Escaneados y fuera del inventario:** " + ", ".join(p["fuera_de_inventario"]) + "."]
-        l += ["", "| Ticket | Activo | Vulnerabilidad | Cerrada | Escaneo posterior | La sigue encontrando |", "|---|---|---|---|---|---|"]
+            l += ["", tx('**Escaneados y fuera del inventario:** ') + ", ".join(p["fuera_de_inventario"]) + "."]
+        l += ["", tx('| Ticket | Activo | Vulnerabilidad | Cerrada | Escaneo posterior | La sigue encontrando |'), "|---|---|---|---|---|---|"]
         l += [f"| {c['ticket'] or '—'} | {c['activo']} | {c['vulnerabilidad']} | {c['cerrada']} | {c['escaneo_posterior'] or '—'} | {c['sigue'] or 'no'} |" for c in p["cierres"]]
         l.append("")
     elif comando == "resilience-scan":
-        l += [f"**En la ficha:** {p['incidentes']} incidentes, {p['revisiones']} revisiones posteriores y {p['pruebas']} pruebas.", ""]
+        l += [tx('**En la ficha:** {0} incidentes, {1} revisiones posteriores y {2} pruebas.', p['incidentes'], p['revisiones'], p['pruebas']), ""]
     elif comando == "incident-timeline":
         pl = p["plazos"]
-        l += ["**Plazos de contención de la política:** " + " · ".join(f"{s} {pl[s]:g} h" if pl[s] is not None else f"{s} —" for s in SEVERIDADES)
-              + ((f" · **Revisión posterior:** " + (", ".join(f"{k} {int(v)}" for k, v in p["revision_dias"].items()) if isinstance(p["revision_dias"], dict)
-                                                    else str(int(p["revision_dias"]))) + f" días{' hábiles' if p.get('revision_habiles') else ''}")
+        l += [tx('**Plazos de contención de la política:** ') + " · ".join(f"{s} {pl[s]:g} h" if pl[s] is not None else f"{s} —" for s in SEVERIDADES)
+              + ((tx(' · **Revisión posterior:** ') + (", ".join(f"{k} {int(v)}" for k, v in p["revision_dias"].items()) if isinstance(p["revision_dias"], dict)
+                                                    else str(int(p["revision_dias"]))) + tx(' días{0}', ' hábiles' if p.get('revision_habiles') else ''))
                  if p["revision_dias"] not in (None, {}) else ""), "",
-              "| Incidente | Severidad | Detectado | Contenido | Horas | Plazo | Cerrado | Revisión |", "|---|---|---|---|---|---|---|---|"]
-        l += [f"| {i['id']}{' · ' + i['titulo'] if i['titulo'] else ''} | {i['severidad']} | {i['detectado']} | {i['contenido'] or '—'} | "
+              tx('| Incidente | Severidad | Detectado | Contenido | Horas | Plazo | Cerrado | Revisión |'), "|---|---|---|---|---|---|---|---|"]
+        l += [f"| {i['id']}{' · ' + i['titulo'] if i['titulo'] else ''} | {tv(i['severidad'])} | {i['detectado']} | {i['contenido'] or '—'} | "
               f"{_m(i['horas']) if i['horas'] is not None else '—'} | {_m(i['plazo_horas']) if i['plazo_horas'] is not None else '—'} | {i['cerrado'] or '—'} | {i['revision'] or '—'} |"
               for i in p["incidentes"]]
         l.append("")
     elif comando == "notifications":
-        l += ["| Incidente | Destinatario | Norma | Tope | Hecha | A tiempo |", "|---|---|---|---|---|---|"]
+        l += [tx('| Incidente | Destinatario | Norma | Tope | Hecha | A tiempo |'), "|---|---|---|---|---|---|"]
         l += [f"| {n['incidente']} | {n['destinatario']} | {n['norma'] or '—'} | {n['tope']} | {n['hecha'] or '—'} | {_si(n['a_tiempo'])} |" for n in p["notificaciones"]]
-        l += ["", "La matriz es de la organización: los destinatarios y los plazos que exige cada norma los fija ella. Ninguna notificación la hace el agente.", ""]
+        l += ["", tx('La matriz es de la organización: los destinatarios y los plazos que exige cada norma los fija ella. Ninguna notificación la hace el agente.'), ""]
     elif comando == "continuity-tests":
-        l += ["| Prueba | Tipo | Sistema | Cada | Última | Resultado | Tocaba |", "|---|---|---|---|---|---|---|"]
-        l += [f"| {x['prueba']} | {x['tipo']} | {x['sistema'] or '—'} | {x['cada_dias'] or '—'} días | {x['ultima'] or '—'} | {x['resultado'] or '—'} | {x['vence'] or '—'} |"
+        l += [tx('| Prueba | Tipo | Sistema | Cada | Última | Resultado | Tocaba |'), "|---|---|---|---|---|---|---|"]
+        l += [tx('| {0} | {1} | {2} | {3} días | {4} | {5} | {6} |', x['prueba'], x['tipo'], x['sistema'] or '—', x['cada_dias'] or '—', x['ultima'] or '—', x['resultado'] or '—', x['vence'] or '—')
               for x in p["pruebas"]]
         l.append("")
     if excl:
-        l += [f"**Excluidos por omisión:** {len(excl)} archivos —credenciales, llaves o respaldos— que el motor no abre: " + ", ".join(f"`{x['archivo']}`" for x in excl) + ".", ""]
+        l += [tx('**Excluidos por omisión:** {0} archivos —credenciales, llaves o respaldos— que el motor no abre: ', len(excl)) + ", ".join(f"`{x['archivo']}`" for x in excl) + ".", ""]
     if comando in ("vuln-scan", "vuln-sla", "kev-check", "scan-coverage"):
-        l += [("Se publica en Rostrum porque la configuración lo dice." if p.get("publicar") else
-               "No se publica en Rostrum: un informe de vulnerabilidades abiertas es un mapa para un atacante (ADR 0023)."), ""]
+        l += [(tx('Se publica en Rostrum porque la configuración lo dice.') if p.get("publicar") else
+               tx('No se publica en Rostrum: un informe de vulnerabilidades abiertas es un mapa para un atacante (ADR 0023).')), ""]
     return l
 
 
@@ -1565,7 +1553,7 @@ def despertar(cfg: dict, rol: str, hoy: dt.date) -> dict:
     periodo = cfg.get("period")
     toca, motivo = [], []
     if not periodo:
-        return {"toca": [], "motivo": ["falta el periodo en la configuración"], "hoy": iso(hoy), "callado": False}
+        return {"toca": [], "motivo": [tx('falta el periodo en la configuración')], "hoy": iso(hoy), "callado": False}
     docs = cfg["_docs"]
     nueva = lambda carpeta, desde: [p for p in (docs / carpeta).rglob("*") if p.is_file() and (not desde or dt.date.fromtimestamp(p.stat().st_mtime) >= desde)] if (docs / carpeta).is_dir() else []  # noqa: E731
     scan = {"alexis": "security-scan", "guillermo": "vuln-scan", "amparo": "resilience-scan"}[rol]
@@ -1574,12 +1562,12 @@ def despertar(cfg: dict, rol: str, hoy: dt.date) -> dict:
     u = ultima(scan)
     if not u or (hoy - u).days >= 7 or any(nueva(c, u) for c in carpetas) or nueva("00-referencia", u):
         toca.append(scan)
-        motivo.append("documentos nuevos o la revisión semanal")
+        motivo.append(tx('documentos nuevos o la revisión semanal'))
     r = {"alexis": alexis, "guillermo": guillermo, "amparo": amparo}[rol](cfg, periodo, hoy)
     for cmd, senales in SENALES_DE.items():
         if cmd in r["partes"] and any(a["signal"] in senales for a in r["alertas"]) and ultima(cmd) != hoy:
             toca.append(cmd)
-            motivo.append(f"{sum(1 for a in r['alertas'] if a['signal'] in senales)} señales abiertas en {N.nombre_comando(cmd).lower()}")
+            motivo.append(tx('{0} señales abiertas en {1}', sum(1 for a in r['alertas'] if a['signal'] in senales), N.nombre_comando(cmd).lower()))
     return {"toca": toca, "motivo": motivo, "hoy": iso(hoy), "callado": not toca}
 
 
@@ -1593,7 +1581,7 @@ def calcular(cfg: dict, rol: str, a) -> tuple[dict, Path]:
     hoy = _hoy(a)
     periodo = a.period or cfg.get("period")
     if not periodo:
-        raise SystemExit("falta el periodo: --period AAAA-MM o `period` en la configuración")
+        raise SystemExit(tx('falta el periodo: --period AAAA-MM o `period` en la configuración'))
     r = {"alexis": alexis, "guillermo": guillermo, "amparo": amparo}[rol](cfg, periodo, hoy)
     destino = cfg["_estado"] / SUB[rol] / periodo / "resultados.json"
     escribir_json(destino, r)
@@ -1601,7 +1589,7 @@ def calcular(cfg: dict, rol: str, a) -> tuple[dict, Path]:
 
 
 def main() -> int:
-    ap = N.argumentos("El motor de Alexis, Guillermo y Amparo.")
+    ap = N.argumentos(tx('El motor de Alexis, Guillermo y Amparo.'))
     ap.add_argument("action", choices=["init", "config", "terminos", "aceptar", "inventario", "convertir", "excluidos", "escaneo",
                                        "compute", "reporte", "despertar", "responder", "corrida", "buscar-raiz", "marcar-raiz", "arranque", "dejar-listo", "selftest"])
     a = ap.parse_args()
@@ -1629,8 +1617,7 @@ def main() -> int:
         salida = {"columnas": {k: t.cabecera[i] for k, i in t.mapa.items()} if t.mapa else {}, "faltan": t.faltan, "filas": len(t.filas),
                   "sin_severidad": sin_sev, "fecha_en_el_nombre": bool(FECHA_EN_NOMBRE.search(a.file.name))}
         if t.faltan:
-            salida["pregunta"] = (f"La exportación no trae una columna reconocible para {', '.join(t.faltan)}. Di cuál es, con su cabecera tal cual, "
-                                  f"en scanner.columns; sin ella no se procesa.")
+            salida["pregunta"] = (tx('La exportación no trae una columna reconocible para {0}. Di cuál es, con su cabecera tal cual, en scanner.columns; sin ella no se procesa.', ', '.join(t.faltan)))
         print(json.dumps(salida, ensure_ascii=False, indent=2))
         return 0 if not t.faltan else 1
     return N.despachar(a, ap, aqui=AQUI, rol=_rol(), estructura_json=ESTRUCTURA, subcarpetas=tuple(SUB.values()),

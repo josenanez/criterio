@@ -36,5 +36,44 @@
     "pattern-check": "Lo que se repite",
     "rcsa-check": "La autoevaluación",
     "events-wake": "Qué toca hoy"
+  },
+  "en": {
+    "senales": {
+      "limit_breached_without_plan": "An exposure exceeds its limit and has no action plan or approval of the breach",
+      "breach_plan_overdue": "An exposure is still in breach and the breach's action plan is past its date without closing",
+      "limit_without_owner": "A limit in the framework has no owner",
+      "limit_review_overdue": "A limit is past its review date",
+      "exposure_report_late": "An area reported its exposure after the deadline the framework sets",
+      "risk_without_limit": "A risk rated high or critical in the register has no limit or key indicator",
+      "appetite_statement_outdated": "The appetite statement has not had the board's review within the period the framework sets",
+      "model_validation_overdue": "A production model was never validated, or its last validation is past its risk's deadline",
+      "model_without_owner": "A production model has no owner",
+      "model_validation_not_independent": "A model was validated by whoever developed it",
+      "kri_alert_without_action": "A key indicator is at its alert or limit threshold and has no recorded action",
+      "kri_not_reported": "A key indicator has no value for the period",
+      "loss_event_incomplete": "A loss event has no cause, amount or process",
+      "loss_event_registered_late": "An event was registered after the policy's deadline from its discovery",
+      "loss_event_repeated": "The same type of event repeats in the same process within the policy's window",
+      "loss_event_risk_unmapped": "An event does not belong to any risk in the register",
+      "rcsa_effective_despite_losses": "A control rated effective had loss events afterwards",
+      "rcsa_risk_unassessed": "A risk with loss events is not in the self-assessment"
+    },
+    "comandos": {
+      "appetite-setup": "Setup",
+      "appetite-scan": "What changed in the appetite",
+      "limit-check": "Each exposure against its limit",
+      "framework-check": "The framework and the statement",
+      "coverage-check": "Each high risk with its limit",
+      "model-check": "Model inventory",
+      "appetite-wake": "What is due today",
+      "share-findings": "Share findings",
+      "events-setup": "Setup",
+      "events-scan": "What changed in events",
+      "kri-check": "Each indicator against its threshold",
+      "event-check": "Each event with its record",
+      "pattern-check": "What repeats",
+      "rcsa-check": "Self-assessment",
+      "events-wake": "What is due today"
+    }
   }
 }

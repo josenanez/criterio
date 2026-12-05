@@ -132,3 +132,7 @@ python3 "${CLAUDE_PLUGIN_ROOT}/scripts/tecnologia.py" corrida --config <config> 
     --caso <AAAA-MM> \
     --nota "cuántas preguntas hizo, qué encontró"
 ```
+
+## El idioma del informe
+
+El reporte sale en el idioma de `report.language`, `es` o `en`. Si la persona escribe en inglés o lo pide, deja `en` y sigue en inglés; si no, queda `es`. No es una pregunta más: se toma de la conversación y se dice en el resumen de lo que quedó configurado. Las señales, los montos y las claves son los mismos en los dos idiomas: un informe en inglés se compara con uno en español.

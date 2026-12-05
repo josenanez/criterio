@@ -31,5 +31,39 @@
     "won-to-invoice": "De lo ganado a la factura",
     "commission-check": "Las comisiones contra el plan",
     "revenue-wake": "Qué toca hoy"
+  },
+  "en": {
+    "senales": {
+      "stage_without_evidence": "An opportunity is in a stage and does not have the document that stage requires: the proposal sent, the purchase order",
+      "stalled_opportunity": "An open opportunity has no recorded activity within the configured days",
+      "close_date_slipped": "An opportunity's close date moved more times than configured",
+      "forecast_unsupported": "What was committed exceeds what the opportunities with evidence add up to, weighted by their stage, by more than the configured tolerance",
+      "target_vs_closed": "What closed at the cut-off departs from the period's target, prorated by the days elapsed, by more than the threshold",
+      "churned_account_in_pipeline": "A lost account still has open opportunities in the pipeline",
+      "churn_without_reason": "A lost account has no recorded reason",
+      "discount_outside_policy": "A discount exceeds its level's cap without the approval the matrix asks for, or no level covers it",
+      "won_without_contract": "A won opportunity has no signed contract in Fidel's record",
+      "signed_without_invoice": "A signed contract has no invoice in Clara's record within the invoicing period",
+      "commission_differs_from_plan": "The settled commission is not the one the plan gives on what was closed and invoiced",
+      "invoice_price_differs_from_list": "An invoice line has a price different from the list price less its discount",
+      "invoice_product_not_in_list": "An invoice line has a product not in the current price list"
+    },
+    "comandos": {
+      "sales-setup": "Setup",
+      "pipeline-scan": "What changed in the pipeline",
+      "pipeline-check": "The pipeline against its evidence",
+      "forecast-check": "The forecast against its backing",
+      "target-check": "The target against what closed",
+      "churn-check": "Lost accounts",
+      "sales-wake": "What is due today",
+      "share-findings": "Share findings",
+      "revenue-setup": "Setup",
+      "deal-scan": "What changed in what was sold",
+      "discount-check": "Discounts against their policy",
+      "price-list-check": "Price against list",
+      "won-to-invoice": "From won to invoiced",
+      "commission-check": "Commissions against the plan",
+      "revenue-wake": "What is due today"
+    }
   }
 }

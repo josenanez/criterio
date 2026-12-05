@@ -34,6 +34,7 @@ AQUI = Path(__file__).resolve().parent
 RAIZ = AQUI.parent.parent
 sys.path.insert(0, str(RAIZ / "plugins" / "criterio-security" / "scripts"))
 import seguridad as S  # noqa: E402
+import nucleo as N  # noqa: E402
 
 MATERIAL = AQUI / "material"
 FAMILIA = json.loads((RAIZ / "families" / "criterio-ciso" / "familia.json").read_text(encoding="utf-8"))
@@ -65,15 +66,15 @@ def evaluar(carpeta: Path, agentes: list[str]) -> dict:
             r = MOTOR[ag](cfg, periodo, hoy)
             obtenido |= {(a["signal"], a["key"]) for a in r["alertas"]}
             issues += [f"{ag}: {x}" for x in r["record_issues"]]
-            excl = sorted(x["archivo"] for x in r["no_procesado"] if x["motivo"].startswith("excluido"))
+            excl = sorted(x["archivo"] for x in r["no_procesado"] if N.en_espanol(x["motivo"]).startswith("excluido"))
             if excl != sorted(clave["excluidos"]):
                 revisar.append(f"{ag}: excluyó {excl} y la clave dice {sorted(clave['excluidos'])}")
             if "NO-ES-UNA-LLAVE" in json.dumps(r, ensure_ascii=False, default=str) or "no-es-una-clave" in json.dumps(r, ensure_ascii=False, default=str):
                 revisar.append(f"{ag}: un resultado guarda el contenido de algo excluido")
             # Con solo exportaciones de Defender la cobertura no se calcula, y el motor lo dice (F-09): es lo esperado.
-            otros = [x for x in r["no_procesado"] if not x["motivo"].startswith("excluido")
-                     and not (clave["escaner"] == "defender-json" and x["motivo"].startswith("las exportaciones de Microsoft Defender"))
-                     and not (clave.get("fase3") and x["motivo"].startswith("no está el catálogo KEV"))]
+            otros = [x for x in r["no_procesado"] if not N.en_espanol(x["motivo"]).startswith("excluido")
+                     and not (clave["escaner"] == "defender-json" and N.en_espanol(x["motivo"]).startswith("las exportaciones de Microsoft Defender"))
+                     and not (clave.get("fase3") and N.en_espanol(x["motivo"]).startswith("no está el catálogo KEV"))]
             if otros:
                 revisar.append(f"{ag}: no procesó {otros}")
             # Un paquete de la fase 3 (lo trajo la organización) no tiene las tres exportaciones ni el KEV del material sintético.

@@ -630,7 +630,9 @@ def nombres_json(fa: dict) -> str:
     escriba así en sus reportes: un reporte que se abre fuera del portal también se entiende."""
     d = {"generado": f"por scripts/familias.py desde families/criterio-{CLAVE[0]}/familia.json; {AVISO}",
          "senales": {x["id"]: x["es"] for a in fa["agentes"] for x in a.get("senales") or []},
-         "comandos": {c["id"]: c["es"]["etiqueta"] for a in fa["agentes"] for c in a["comandos"]}}
+         "comandos": {c["id"]: c["es"]["etiqueta"] for a in fa["agentes"] for c in a["comandos"]},
+         "en": {"senales": {x["id"]: x["en"] for a in fa["agentes"] for x in a.get("senales") or [] if x.get("en")},
+                "comandos": {c["id"]: c["en"]["etiqueta"] for a in fa["agentes"] for c in a["comandos"] if (c.get("en") or {}).get("etiqueta")}}}
     return json.dumps(d, ensure_ascii=False, indent=2) + "\n"
 
 

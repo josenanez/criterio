@@ -1,0 +1,39 @@
+{
+ "nota": "La traducción al inglés de los textos de producto.py. La plantilla es la española: el motor la busca aquí con el mismo texto. La revisa tests/idioma.py; no se agrega una sin su traducción.",
+ "mensajes": {
+  " · {0} hallazgos": " · {0} findings",
+  "# Corrida del {0} · {1}": "# Run of {0} · {1}",
+  "## Lo que produjo": "## What it produced",
+  "> El comando no entregó su resultado (`--salida`): la corrida registra las cifras, pero lo que dijo se quedó en la conversación.": "> The command did not hand over its result (`--salida`): the run records the figures, but what it said stayed in the conversation.",
+  "> El tiempo no se midió: faltó `corrida-inicio` al arrancar.": "> The time was not measured: `corrida-inicio` was missing at the start.",
+  "Antes de seguir: muestra a la persona el texto en_corto tal cual, con el enlace a la nota legal, y pide un sí explícito. Con el sí y su nombre, corre `producto.py aceptar --config <config> --por \"<nombre>\"` y vuelve a empezar el comando. Sin el sí, responde preguntas pero no produzcas análisis ni informe.": "Before continuing: show the person the en_corto text as is, with the link to the legal notice, and ask for an explicit yes. With the yes and their name, run `producto.py aceptar --config <config> --por \"<name>\"` and start the command again. Without the yes, answer questions but do not produce analysis or a report.",
+  "Contra la corrida del {0}: {1:+d} hallazgos.": "Against the run of {0}: {1:+d} findings.",
+  "JSON inválido: {0}": "invalid JSON: {0}",
+  "No hay ningún otro producto publicado a la vista. Sin eso, canibalización no es una pregunta que se pueda responder.": "There is no other published product in sight. Without that, cannibalization is not a question that can be answered.",
+  "Primera corrida: no hay una anterior contra la cual comparar.": "First run: there is no earlier one to compare against.",
+  "Si dos requerimientos escritos con palabras distintas son el mismo no se calcula aquí: eso se lee, con las dos listas a la vista.": "Whether two requirements written in different words are the same is not calculated here: that is processed by reading, with both lists in view.",
+  "cadencia desconocida: {0!r}. Las que `due` lee son {1}": "unknown cadence: {0!r}. The ones `due` reads are {1}",
+  "declarado por debajo": "declared below",
+  "declarado por encima": "declared above",
+  "el archivo entero": "the whole file",
+  "la ficha del proyecto dice otro producto": "the project record says another product",
+  "la ficha del proyecto no dice qué producto ejecuta": "the project record does not say which product it executes",
+  "no hay corrida anterior con la que comparar": "there is no earlier run to compare with",
+  "no hay ficha de ese proyecto": "there is no record of that project",
+  "no tocaba nada": "nothing was due",
+  "producto sin código": "product with no code",
+  "términos: {0}": "terms: {0}",
+  "{0} · {1} requerimientos": "{0} · {1} requirements",
+  "| Señal | Hallazgos |": "| Signal | Findings |"
+ },
+ "valores": {
+  "aceptado": "accepted",
+  "descartado": "discarded",
+  "en construcción": "under construction",
+  "entregado": "delivered",
+  "no se hace": "will not be done",
+  "priorizado": "prioritized",
+  "propuesto": "proposed",
+  "se hace": "will be done"
+ }
+}

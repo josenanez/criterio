@@ -12,6 +12,9 @@
     "state": "~/productos/pagos-qr-estado",
     "fichas": "~/PMO/estado/records"
   },
+  "report": {
+    "language": "es"
+  },
   "cycle": {
     "review": "monthly",
     "committee": "monthly",

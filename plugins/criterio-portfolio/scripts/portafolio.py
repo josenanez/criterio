@@ -43,6 +43,7 @@ from pathlib import Path
 # El núcleo común viaja junto a este archivo, como raiz.py: un plugin instalado tiene que correr solo.
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import nucleo as N  # noqa: E402
+from nucleo import tx, tv  # noqa: E402,F401
 
 # Cuánto puede costar una corrida. Es configuración de la organización, no del modelo:
 # un plan con ventana de cinco horas corre secuencial; una empresa que paga por token
@@ -296,8 +297,7 @@ def compute_record(rec: dict, today: dt.date, th: dict) -> dict:
     if isinstance(pm, dict) and (pm.get("commitments") or []) and not (rec.get("commitments") or []):
         out["record_issues"].append({
             "who": None, "what": None, "field": "commitments",
-            "fix": "la ficha del gerente trae compromisos y la tuya ninguno: sácalos tú de las "
-                   "minutas (commitment-tracking); la del gerente no reemplaza tu lectura"})
+            "fix": tx('la ficha del gerente trae compromisos y la tuya ninguno: sácalos tú de las minutas (commitment-tracking); la del gerente no reemplaza tu lectura')})
 
     # --- silence -------------------------------------------------------
     # El último documento lo sabe el script, no el agente: `sellar` deja en
@@ -506,7 +506,7 @@ def compute_record(rec: dict, today: dt.date, th: dict) -> dict:
                   {"vendor": fila["name"], "invoiced": facturado,
                    "accepted_amount": round(monto_aceptado, 2),
                    "difference": round(facturado - monto_aceptado, 2),
-                   "amounts_declared": f"{len(con_monto)} de {len(entregables)}"})
+                   "amounts_declared": tx('{0} de {1}', len(con_monto), len(entregables))})
     out["vendors"] = vendors
 
     # --- changes against the baseline ----------------------------------
@@ -978,7 +978,7 @@ def impacto(state: Path, codigo: str, dias: int, today: dt.date) -> dict:
 
     if codigo not in por_codigo:
         return {"project": codigo, "found": False,
-                "note": "no hay ficha de ese proyecto en el estado"}
+                "note": tx('no hay ficha de ese proyecto en el estado')}
 
     rec = por_codigo[codigo]
     fin = as_date((rec.get("plan") or {}).get("end_date"))
@@ -1051,9 +1051,7 @@ def impacto(state: Path, codigo: str, dias: int, today: dt.date) -> dict:
             "unconfirmed": sum(1 for a in alcanzados if not a["confirmed"]),
             "managers": sorted({a["manager"] for a in alcanzados if a["manager"]}),
         },
-        "note": ("Cuántos días se mueve cada uno no sale de aquí: eso necesita holgura "
-                 "por actividad, y la ficha de portafolio no la tiene. Los hitos que "
-                 "salen son por los que pasa el cambio, no los que se movieron."),
+        "note": (tx('Cuántos días se mueve cada uno no sale de aquí: eso necesita holgura por actividad, y la ficha de portafolio no la tiene. Los hitos que salen son por los que pasa el cambio, no los que se movieron.')),
     }
 
 
@@ -1207,7 +1205,7 @@ def responder_peticion(state: Path, ident: str, today: dt.date, respuesta: str |
     quien preguntó lo lea en Rostrum. Lo único que el agente le escribe."""
     f = state / "peticiones" / f"{ident}.json"
     if not f.exists():
-        raise SystemExit(f"no existe la petición {ident}")
+        raise SystemExit(tx('no existe la petición {0}', ident))
     r = json.loads(f.read_text(encoding="utf-8"))
     r["respondida"] = today.isoformat()
     if respuesta and respuesta.strip():
@@ -1226,8 +1224,7 @@ CONSTANCIAS = ("sweep", "report", "confirmation")
 def ran(state: Path, que: str, today: dt.date) -> dict:
     """Deja constancia de que algo se corrió hoy. Sin esto, `due` repite para siempre."""
     if que not in CONSTANCIAS:
-        raise ValueError(f"cadencia desconocida: {que!r}. "
-                         f"Las que `due` lee son {', '.join(CONSTANCIAS)}")
+        raise ValueError(tx('cadencia desconocida: {0!r}. Las que `due` lee son {1}', que, ', '.join(CONSTANCIAS)))
     f = state / "cadencia.json"
     registro = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
     registro[que] = today.isoformat()
@@ -1384,13 +1381,13 @@ def despertar_corto(config: Path, today: dt.date, que: str | None, calcular_due,
     import terminos
     state = estado_de(config)
     if state is None:
-        return {"ok": False, "motivo": f"{config} no dice dónde está el estado: corre el setup del agente"}
+        return {"ok": False, "motivo": tx('{0} no dice dónde está el estado: corre el setup del agente', config)}
     d = calcular_due(config, state, today)
     d["terminos_vigentes"] = bool(terminos.estado(config).get("vigente"))
     d["state"] = str(state)
     d["callado"] = bool(d.get("quiet")) and d["terminos_vigentes"]
     if d["callado"] and que:
-        d["linea"] = f"Nada que hacer hoy, {today.isoformat()}: no tocaba nada y nadie dejó peticiones."
+        d["linea"] = tx('Nada que hacer hoy, {0}: no tocaba nada y nadie dejó peticiones.', today.isoformat())
         salida = state / "corridas" / f"salida-{que}.md"
         salida.parent.mkdir(parents=True, exist_ok=True)
         salida.write_text(d["linea"] + "\n", encoding="utf-8")
@@ -1538,37 +1535,34 @@ def corrida(state: Path, que: str, today: dt.date, docs: Path = None,
     # Y la versión legible, que es la que se comparte con quien no abre un JSON.
     d = state / "corridas"
     d.mkdir(parents=True, exist_ok=True)
-    lineas = [f"# Corrida del {today.isoformat()} · {que}", "",
-              f"{len(fichas)} proyectos"
-              + (f" · {documentos} documentos" if documentos else "")
-              + (f", {relectura['releidos']} releídos y {relectura['sin_cambio']} sin cambio"
+    lineas = [tx('# Corrida del {0} · {1}', today.isoformat(), que), "",
+              tx('{0} proyectos', len(fichas))
+              + (tx(' · {0} documentos', documentos) if documentos else "")
+              + (tx(', {0} releídos y {1} sin cambio', relectura['releidos'], relectura['sin_cambio'])
                  if relectura and relectura.get("releidos") is not None else "")
               + (f" · {segundos} s" if segundos else "")
-              + f" · {sum(senales.values())} hallazgos", ""]
+              + tx(' · {0} hallazgos', sum(senales.values())), ""]
     if segundos is None:
-        lineas += ["> El tiempo no se midió: faltó `corrida-inicio` al arrancar. Un "
-                   "tiempo escrito a mano es un recuerdo, no una medición.", ""]
+        lineas += [tx('> El tiempo no se midió: faltó `corrida-inicio` al arrancar. Un tiempo escrito a mano es un recuerdo, no una medición.'), ""]
     if senales:
-        lineas += ["| Señal | Hallazgos |", "|---|---:|"]
+        lineas += [tx('| Señal | Hallazgos |'), "|---|---:|"]
         lineas += [f"| `{s}` | {n} |" for s, n in senales.most_common()]
         lineas.append("")
     if informe:
-        lineas += [f"El informe quedó en `{informe}`.", ""]
+        lineas += [tx('El informe quedó en `{0}`.', informe), ""]
     if nota:
         lineas += [nota, ""]
     anterior = previas[-2] if len(previas) > 1 else None
     if anterior:
         d_h = sum(senales.values()) - (anterior.get("hallazgos") or 0)
-        lineas += [f"Contra la corrida del {anterior['fecha']}: "
-                   f"{d_h:+d} hallazgos.", ""]
+        lineas += [tx('Contra la corrida del {0}: {1:+d} hallazgos.', anterior['fecha'], d_h), ""]
     else:
-        lineas += ["Primera corrida: no hay una anterior contra la cual comparar.", ""]
+        lineas += [tx('Primera corrida: no hay una anterior contra la cual comparar.'), ""]
     if texto_salida:
-        lineas += ["## Lo que produjo", "", texto_salida, ""]
+        lineas += [tx('## Lo que produjo'), "", texto_salida, ""]
     else:
-        lineas += ["## Lo que produjo", "",
-                   "> El comando no entregó su resultado (`--salida`): la corrida registra "
-                   "las cifras, pero lo que dijo se quedó en la conversación.", ""]
+        lineas += [tx('## Lo que produjo'), "",
+                   tx('> El comando no entregó su resultado (`--salida`): la corrida registra las cifras, pero lo que dijo se quedó en la conversación.'), ""]
     (d / f"{entrada['id']}.md").write_text("\n".join(lineas), encoding="utf-8")
     return entrada
 
@@ -1720,49 +1714,49 @@ def check_config(config: Path) -> dict:
     """Validate a configuration and return the effective settings."""
     problems = []
     if not config.exists():
-        return {"ok": False, "problems": [f"{config} does not exist — run the setup command"]}
+        return {"ok": False, "problems": [tx('{0} does not exist — run the setup command', config)]}
     try:
         cfg = json.loads(config.read_text(encoding="utf-8"))
     except json.JSONDecodeError as e:
-        return {"ok": False, "problems": [f"invalid JSON: {e}"]}
+        return {"ok": False, "problems": [tx('invalid JSON: {0}', e)]}
 
     for key in REQUIRED_CONFIG:
         if key not in cfg:
-            problems.append(f"missing section '{key}'")
+            problems.append(tx("missing section '{0}'", key))
 
     role = cfg.get("role")
     if role and role not in ROLES:
-        problems.append(f"role '{role}' is not valid (pmo | pm)")
+        problems.append(tx("role '{0}' is not valid (pmo | pm)", role))
 
     paths = cfg.get("paths", {})
     for key in ("documents", "state"):
         if not paths.get(key):
-            problems.append(f"paths.{key} is not set")
+            problems.append(tx('paths.{0} is not set', key))
         elif not Path(paths[key]).expanduser().exists():
-            problems.append(f"paths.{key} points at something that does not exist: {paths[key]}")
+            problems.append(tx('paths.{0} points at something that does not exist: {1}', key, paths[key]))
 
     accepted = cfg.get("terms_accepted") or {}
     if not accepted.get("version") or not accepted.get("date"):
-        problems.append("terms_accepted has no version or no date — the gate is not satisfied")
+        problems.append(tx('terms_accepted has no version or no date — the gate is not satisfied'))
     else:
         # Cada versión de la familia se acepta de nuevo, y la aceptación se amarra al texto
         # por su huella: el número solo no dice qué se aceptó (D019).
-        problems += [f"términos: {m}" for m in terminos_estado(config)["motivos"]]
+        problems += [tx('términos: {0}', m) for m in terminos_estado(config)["motivos"]]
 
     ex = cfg.get("execution") or {}
     for key in set(ex) - set(DEFAULT_EXECUTION):
-        problems.append(f"execution.{key} is not a setting this version knows")
+        problems.append(tx('execution.{0} is not a setting this version knows', key))
     for key in ("workers", "batch_projects", "max_documents_per_run"):
         if key in ex and (not isinstance(ex[key], int) or ex[key] < 1):
-            problems.append(f"execution.{key} must be a whole number of at least 1")
+            problems.append(tx('execution.{0} must be a whole number of at least 1', key))
     if "reread_unchanged" in ex and not isinstance(ex["reread_unchanged"], bool):
-        problems.append("execution.reread_unchanged must be true or false")
+        problems.append(tx('execution.reread_unchanged must be true or false'))
 
     th = dict(DEFAULT_THRESHOLDS)
     th.update(cfg.get("thresholds", {}))
     unknown = set(cfg.get("thresholds", {})) - set(DEFAULT_THRESHOLDS)
     for u in sorted(unknown):
-        problems.append(f"unknown threshold '{u}'")
+        problems.append(tx("unknown threshold '{0}'", u))
 
     return {"ok": not problems, "problems": problems, "role": role,
             "effective_thresholds": th,
@@ -1790,7 +1784,7 @@ def diff(state: Path, against: Path | None) -> dict:
     snaps = sorted((state / "snapshots").glob("*.json"))
     previous = against or (snaps[-1] if snaps else None)
     if previous is None:
-        return {"baseline_run": True, "note": "no previous snapshot: this is the starting point"}
+        return {"baseline_run": True, "note": tx('no previous snapshot: this is the starting point')}
 
     old = json.loads(Path(previous).read_text(encoding="utf-8"))
     new = {f.stem: flatten(json.loads(f.read_text(encoding="utf-8")))
@@ -2364,9 +2358,7 @@ def en_su_sitio(config: Path) -> str | None:
     """None si la configuración está donde los comandos la buscan; si no, el problema."""
     if UBICACION.search(str(config).replace("\\", "/")):
         return None
-    return ("la configuración va en .criterio/portafolio/config.json —o en "
-            ".criterio/proyecto/<código>/ o .criterio/producto/<código>/— dentro de la "
-            f"carpeta de la sesión; en {config} ningún comando la encuentra")
+    return (tx('la configuración va en .criterio/portafolio/config.json —o en .criterio/proyecto/<código>/ o .criterio/producto/<código>/— dentro de la carpeta de la sesión; en {0} ningún comando la encuentra', config))
 
 
 def arranque(desde: Path, idioma: str = "es") -> dict:
@@ -2404,23 +2396,22 @@ def dejar_listo(config: Path, revisar, iniciar, por: str | None, marcar: bool, e
     import raiz
     import terminos
     if not config.is_file():
-        return {"ok": False, "problemas": [f"no existe {config}: se escribe antes de dejar todo listo"]}
+        return {"ok": False, "problemas": [tx('no existe {0}: se escribe antes de dejar todo listo', config)]}
     try:
         cfg = json.loads(config.read_text(encoding="utf-8"))
     except json.JSONDecodeError as e:
-        return {"ok": False, "problemas": [f"la configuración no es JSON válido: {e}"]}
+        return {"ok": False, "problemas": [tx('la configuración no es JSON válido: {0}', e)]}
     paths = cfg.get("paths") or {}
     problemas = []
     sitio = en_su_sitio(config)
     if sitio:
         problemas.append(sitio)
     if ".criterio/" in str(paths.get("state") or "").replace("\\", "/") + "/":
-        problemas.append("el estado no va dentro de .criterio/: ahí vive la configuración, que se versiona, "
-                         "y las fichas llevan datos del cliente; va junto a la carpeta de documentos")
+        problemas.append(tx('el estado no va dentro de .criterio/: ahí vive la configuración, que se versiona, y las fichas llevan datos del cliente; va junto a la carpeta de documentos'))
     elif paths.get("state"):
         iniciar(Path(paths["state"]).expanduser())
     if paths.get("documents") and not Path(paths["documents"]).expanduser().is_dir():
-        problemas.append(f"la carpeta de documentos no existe: {paths['documents']}")
+        problemas.append(tx('la carpeta de documentos no existe: {0}', paths['documents']))
     def faltas(r: dict) -> list[str]:          # el portafolio dice `problems`; el producto, `missing`
         return list(r.get("problems") or r.get("missing") or ([r["error"]] if r.get("error") else []))
 
@@ -2485,7 +2476,7 @@ def plan(docs: Path, state: Path, execution: dict) -> dict:
         if not ruta.is_file() or ruta.name in IGNORAR or ruta.name.startswith("."):
             continue
         rel = ruta.relative_to(docs)
-        ext = ruta.suffix.lower() or "(sin extensión)"
+        ext = ruta.suffix.lower() or tx('(sin extensión)')
         formatos[ext] = formatos.get(ext, 0) + 1
         fecha = re.match(r"(\d{4}-\d{2}-\d{2})", ruta.name)
         if fecha:
@@ -2582,10 +2573,10 @@ def lineas_base_csv(carpeta: Path, docs: Path) -> list:
             elif m.group(3) == "xml":
                 # El cronograma de Project: sus hitos con la línea base que guardó el propio
                 # archivo y la fecha vigente, en las mismas columnas que el CSV.
-                tx = _texto()
-                if not tx or not tx.es_project(f):
+                txt_ = _texto()
+                if not txt_ or not txt_.es_project(f):
                     continue
-                filas = tx.hitos_project(tx.proyecto_mspdi(f))
+                filas = txt_.hitos_project(txt_.proyecto_mspdi(f))
             else:
                 # El cronograma en Excel, que es como llega casi siempre. La primera hoja,
                 # la primera fila como encabezado.
@@ -2649,9 +2640,9 @@ def sellar(docs: Path, state: Path, proyecto: str) -> dict:
                         if d.is_dir() and (d.name == proyecto or d.name.startswith(proyecto + "-"))),
                        None)
     if not f.is_file():
-        return {"ok": False, "problem": f"no hay ficha {f}"}
+        return {"ok": False, "problem": tx('no hay ficha {0}', f)}
     if carpeta is None:
-        return {"ok": False, "problem": f"no hay carpeta de {proyecto} bajo {docs}"}
+        return {"ok": False, "problem": tx('no hay carpeta de {0} bajo {1}', proyecto, docs)}
     # Sellar es declarar «esto ya se leyó». Solo vale para una ficha escrita en esta
     # corrida: en la primera prueba el agente selló las 51 fichas de una vez, sin
     # releerlas, y con eso la corrida siguiente habría dado «0 por leer» sobre fichas
@@ -2661,11 +2652,9 @@ def sellar(docs: Path, state: Path, proyecto: str) -> dict:
     except (OSError, json.JSONDecodeError):
         desde = None
     if not desde:
-        return {"ok": False, "problem": "no hay una corrida abierta: sellar va después de "
-                                        "corrida-inicio y de escribir la ficha"}
+        return {"ok": False, "problem": tx('no hay una corrida abierta: sellar va después de corrida-inicio y de escribir la ficha')}
     if f.stat().st_mtime < desde:
-        return {"ok": False, "problem": f"la ficha {f.name} no se escribió en esta corrida; "
-                                        "sellarla la daría por leída sin haberla leído"}
+        return {"ok": False, "problem": tx('la ficha {0} no se escribió en esta corrida; sellarla la daría por leída sin haberla leído', f.name)}
     vistos = []
     for ruta in sorted(carpeta.rglob("*")):
         if not ruta.is_file() or ruta.name in IGNORAR or ruta.name.startswith("."):
@@ -2679,8 +2668,7 @@ def sellar(docs: Path, state: Path, proyecto: str) -> dict:
         # Una cita es la ruta de un documento que existe, una por campo. En la ronda 2
         # (retail) una ficha juntó dos en un solo `source` —«contrato.md; factura: …»— y
         # nadie que abra la carpeta puede seguir esa cita. Sellar la daría por leída.
-        return {"ok": False, "problem": "citas a documentos que no existen; corrige la ficha "
-                                        "y vuelve a sellar (una ruta por `source`)",
+        return {"ok": False, "problem": tx('citas a documentos que no existen; corrige la ficha y vuelve a sellar (una ruta por `source`)'),
                 "broken": rotas}
     completado = []
     if proyecto != "producto":
@@ -2695,7 +2683,7 @@ def sellar(docs: Path, state: Path, proyecto: str) -> dict:
             if ultima["end_date"] and (value(fin.get("source_date")) or "") <= ultima["approved_on"]:
                 plan_["end_date"] = {"value": ultima["end_date"], "source": ultima["source"],
                                      "source_date": ultima["approved_on"], "state": "found"}
-            completado.append(f"{len(csvs)} línea(s) base desde los cronogramas")
+            completado.append(tx('{0} línea(s) base desde los cronogramas', len(csvs)))
     meta = rec.setdefault("meta", {})
     meta["documents_seen"] = vistos
     meta["record_updated"] = dt.date.today().isoformat()
@@ -2750,6 +2738,8 @@ def main() -> int:
                     help="due sin --state: si no toca nada, deja la corrida registrada (el camino corto del reloj)")
     ap.add_argument("--marcar", action="store_true", help="dejar-listo: marca la carpeta raíz con el sí de la persona")
     args = ap.parse_args()
+    if getattr(args, "config", None) and Path(args.config).exists():
+        N.idioma(json.loads(Path(args.config).read_text(encoding="utf-8")))
 
     if args.action == "selftest":
         return selftest()
@@ -2806,8 +2796,7 @@ def main() -> int:
         if ".criterio/" in estado.replace("\\", "/") + "/":
             result["ok"] = False
             result.setdefault("problems", []).append(
-                "el estado no va dentro de .criterio/: ahí vive la configuración, que se versiona, "
-                "y las fichas llevan datos del cliente; va junto a la carpeta de documentos")
+                tx('el estado no va dentro de .criterio/: ahí vive la configuración, que se versiona, y las fichas llevan datos del cliente; va junto a la carpeta de documentos'))
         print(json.dumps(result, ensure_ascii=False, indent=2))
         return 0 if result["ok"] else 1
 
@@ -2820,7 +2809,7 @@ def main() -> int:
     if args.action == "due" and not args.state and args.config:
         hoy_ = dt.date.fromisoformat(args.today) if args.today else dt.date.today()
         print(json.dumps(despertar_corto(args.config, hoy_, args.what, due,
-                                         lambda s, q, h, sal: corrida(s, q, h, salida=sal, nota="no tocaba nada").get("id")),
+                                         lambda s, q, h, sal: corrida(s, q, h, salida=sal, nota=tx('no tocaba nada')).get("id")),
                          ensure_ascii=False, indent=2))
         return 0
     if not args.state:
@@ -2842,10 +2831,7 @@ def main() -> int:
             t = terminos_estado(cfg)
             if not t["vigente"]:
                 print(json.dumps({"marcado": False, "terminos": t, "que_hacer": (
-                    "Antes de seguir: muestra a la persona el texto en_corto tal cual, con el enlace a la "
-                    "nota legal, y pide un sí explícito. Con el sí y su nombre, corre `portafolio.py aceptar "
-                    "--config <config> --por \"<nombre>\"` y vuelve a empezar el comando. Sin el sí, responde "
-                    "preguntas pero no produzcas análisis ni informe.")}, ensure_ascii=False, indent=2))
+                    tx('Antes de seguir: muestra a la persona el texto en_corto tal cual, con el enlace a la nota legal, y pide un sí explícito. Con el sí y su nombre, corre `portafolio.py aceptar --config <config> --por "<nombre>"` y vuelve a empezar el comando. Sin el sí, responde preguntas pero no produzcas análisis ni informe.'))}, ensure_ascii=False, indent=2))
                 return 3
         print(json.dumps(corrida_inicio(args.state), ensure_ascii=False))
     elif args.action == "corrida":

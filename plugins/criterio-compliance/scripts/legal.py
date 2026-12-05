@@ -51,6 +51,7 @@ from pathlib import Path
 AQUI = Path(__file__).resolve().parent
 sys.path.insert(0, str(AQUI))
 import nucleo as N  # noqa: E402
+from nucleo import tx, tv  # noqa: E402,F401
 from nucleo import (  # noqa: E402
     ALIAS, CRITICIDAD, Tabla, _PAIS, _csv, _hoy, _m, alerta, buscar, dia_habil, escribir_json, fecha,
     fin_de_mes, iso, leer_json, marco_reporte, mon, norm, numero, ordenar, redondo,
@@ -137,21 +138,21 @@ def revisar_config(cfg: dict, rol: str) -> list[str]:
     ent = cfg.get("entity") or {}
     for k in ("id", "name", "country"):
         if not ent.get(k):
-            p.append(f"entity.{k} vacío")
+            p.append(tx('entity.{0} vacío', k))
     p += N.revisar_pais(ent)
     for k, n in (("_docs", "documents"), ("_estado", "state")):
         if cfg.get(k) is None:
-            p.append(f"paths.{n} vacío")
+            p.append(tx('paths.{0} vacío', n))
     if cfg.get("_docs") and not cfg["_docs"].is_dir():
-        p.append(f"la carpeta de documentos {cfg['_docs']} no existe")
+        p.append(tx('la carpeta de documentos {0} no existe', cfg['_docs']))
     if cfg.get("_docs") and cfg.get("_estado"):
         try:
             cfg["_estado"].resolve().relative_to(cfg["_docs"].resolve())
-            p.append("el estado no puede vivir dentro de la carpeta de documentos: ahí lo tomaría por un documento")
+            p.append(tx('el estado no puede vivir dentro de la carpeta de documentos: ahí lo tomaría por un documento'))
         except ValueError:
             pass
     if rol == "constanza" and not cfg.get("period"):
-        p.append("period vacío: el periodo de cumplimiento que se evalúa")
+        p.append(tx('period vacío: el periodo de cumplimiento que se evalúa'))
     return p
 
 
@@ -188,27 +189,26 @@ def revisar_ficha_contrato(c: dict) -> list[str]:
     p, code = [], c.get("code") or "?"
     for k in ("code", "start", "end", "source"):
         if not c.get(k):
-            p.append(f"{code}: falta {k}")
+            p.append(tx('{0}: falta {1}', code, k))
     if numero(c.get("value")) is None:
-        p.append(f"{code}: value no es un número")
+        p.append(tx('{0}: value no es un número', code))
     if not isinstance(c.get("signed_by_both"), bool):
-        p.append(f"{code}: signed_by_both es verdadero o falso, según el documento")
+        p.append(tx('{0}: signed_by_both es verdadero o falso, según el documento', code))
     for k in ("start", "end", "signed_on"):
         if c.get(k) and not fecha(c[k]):
-            p.append(f"{code}: {k} no es una fecha; una fecha que nadie dijo se deja vacía")
+            p.append(tx('{0}: {1} no es una fecha; una fecha que nadie dijo se deja vacía', code, k))
     # Una obligación que vence en la terminación original cuando un otrosí la movió: si está atada
     # a la terminación —el informe final, el acta de liquidación—, vence en la vigente (CLO-10,
     # CLO-11). El motor no adivina cuál está atada; lo dice para que la ficha se corrija.
     fin_orig, fin_vig = fecha(c.get("end")), fin_documentado(c)
     for o in c.get("obligations") or []:
         if not o.get("id") or not o.get("source"):
-            p.append(f"{code}: cada obligación lleva id y source")
+            p.append(tx('{0}: cada obligación lleva id y source', code))
         if fin_orig and fin_vig and fin_vig != fin_orig and fecha(o.get("due")) == fin_orig:
-            p.append(f"{code}: {o.get('id') or '?'} vence en la terminación original ({fin_orig.isoformat()}) y un otrosí "
-                     f"la movió al {fin_vig.isoformat()}; si la obligación está atada a la terminación, vence en la vigente")
+            p.append(tx('{0}: {1} vence en la terminación original ({2}) y un otrosí la movió al {3}; si la obligación está atada a la terminación, vence en la vigente', code, o.get('id') or '?', fin_orig.isoformat(), fin_vig.isoformat()))
     for g in c.get("guarantees_required") or []:
         if not g.get("type") or not (g.get("until") or g.get("months_after_end") is not None):
-            p.append(f"{code}: cada garantía exigida lleva type y until o months_after_end")
+            p.append(tx('{0}: cada garantía exigida lleva type y until o months_after_end', code))
     return p
 
 
@@ -255,20 +255,20 @@ def fidel(cfg: dict, hoy: dt.date) -> dict:
     if rf:
         t = Tabla(rf[0], ["codigo", "valor", "terminacion", "estado"], ["contraparte", "objeto", "tipo", "inicio", "responsable"], cols.get("register"))
         if t.faltan:
-            no_proc.append({"archivo": rel(t.ruta, docs), "motivo": f"faltan las columnas {', '.join(t.faltan)}"})
+            no_proc.append({"archivo": rel(t.ruta, docs), "motivo": tx('faltan las columnas {0}', ', '.join(t.faltan))})
         else:
             for f in t.filas:
                 registro[str(f["codigo"]).strip().upper()] = dict(f, cita=t.cita(f, docs))
     else:
-        no_proc.append({"archivo": "10-registro/", "motivo": "no está el registro de contratos"})
+        no_proc.append({"archivo": "10-registro/", "motivo": tx('no está el registro de contratos')})
     filas_registro = []
     for code in sorted(set(carpetas) | set(registro)):
         en_carpeta = code in carpetas and any((carpetas[code] / "10-contrato").glob("*")) if code in carpetas else False
         if code in carpetas and code not in registro:
-            al.append(alerta("register_mismatch", f"{code}: el contrato está en la carpeta y no en el registro",
+            al.append(alerta("register_mismatch", tx('{0}: el contrato está en la carpeta y no en el registro', code),
                              {"archivo": rel(carpetas[code], docs) + "/"}, clave=f"carpeta:{code}"))
         if code in registro and not en_carpeta:
-            al.append(alerta("register_mismatch", f"{code}: está en el registro y no hay documento en contratos/{code}…/10-contrato/",
+            al.append(alerta("register_mismatch", tx('{0}: está en el registro y no hay documento en contratos/{1}…/10-contrato/', code, code),
                              registro[code]["cita"], clave=f"registro:{code}"))
         c, r = fichas.get(code), registro.get(code)
         fila = {"codigo": code, "contraparte": (r or {}).get("contraparte") or ((c or {}).get("counterparty") or {}).get("name"),
@@ -279,20 +279,20 @@ def fidel(cfg: dict, hoy: dt.date) -> dict:
             fila["terminacion"] = iso(fin_documentado(c))
         if c and r:
             if N.canon(r.get("estado")) in ("vigente", "activo", "en_ejecucion") and fila["estado_fechas"] == "terminado":
-                al.append(alerta("contract_expired_active", f"{code}: el registro lo reporta {r.get('estado')} y terminó el {fila['terminacion']}",
+                al.append(alerta("contract_expired_active", tx('{0}: el registro lo reporta {1} y terminó el {2}', code, r.get('estado'), fila['terminacion']),
                                  [r["cita"], {"archivo": c.get("source")}], clave=f"vigente:{code}"))
             vr, vf = numero(r.get("valor")), valor_total(c)
             if vr is not None and abs(vr - vf) > tol:
-                fila["diferencias"].append(f"valor {mon(vr)} en el registro y {mon(vf)} en el documento")
+                fila["diferencias"].append(tx('valor {0} en el registro y {1} en el documento', mon(vr), mon(vf)))
             tr, tf = fecha(r.get("terminacion")), fin_documentado(c)
             if tr and tf and tr != tf:
-                fila["diferencias"].append(f"terminación {iso(tr)} en el registro y {iso(tf)} en el documento")
+                fila["diferencias"].append(tx('terminación {0} en el registro y {1} en el documento', iso(tr), iso(tf)))
             if fila["diferencias"]:
                 al.append(alerta("register_differs_from_contract", f"{code}: " + "; ".join(fila["diferencias"]),
                                  [r["cita"], {"archivo": c.get("source")}], clave=f"difiere:{code}"))
         filas_registro.append(fila)
     for code in sorted(set(carpetas) - set(fichas)):
-        no_proc.append({"archivo": rel(carpetas[code], docs) + "/", "motivo": f"{code} no tiene ficha: corre contract-scan"})
+        no_proc.append({"archivo": rel(carpetas[code], docs) + "/", "motivo": tx('{0} no tiene ficha: corre contract-scan', code)})
 
     # Vencimientos, preavisos y obligaciones.
     calendario = []
@@ -304,25 +304,25 @@ def fidel(cfg: dict, hoy: dt.date) -> dict:
             calendario.append({"codigo": code, "que": "terminación", "fecha": iso(fin), "dias": (fin - hoy).days})
         if fin and c.get("auto_renewal"):
             limite = fin - dt.timedelta(days=int(c.get("notice_days") or 0))
-            calendario.append({"codigo": code, "que": "límite del preaviso", "fecha": iso(limite), "dias": (limite - hoy).days})
+            calendario.append({"codigo": code, "que": tx('límite del preaviso'), "fecha": iso(limite), "dias": (limite - hoy).days})
             if not dec:
                 if 0 <= (limite - hoy).days <= dias_p:
-                    al.append(alerta("notice_deadline_near", f"{code}: el preaviso de no renovación vence el {iso(limite)}, en {(limite - hoy).days} días, y nadie decidió",
+                    al.append(alerta("notice_deadline_near", tx('{0}: el preaviso de no renovación vence el {1}, en {2} días, y nadie decidió', code, iso(limite), (limite - hoy).days),
                                      cita, dias=(limite - hoy).days, clave=f"preaviso:{code}"))
                 elif limite < hoy <= fin:
-                    al.append(alerta("renewal_notice_missed", f"{code}: el preaviso venció el {iso(limite)} sin decisión; el contrato se prorroga en sus términos el {iso(fin)}",
+                    al.append(alerta("renewal_notice_missed", tx('{0}: el preaviso venció el {1} sin decisión; el contrato se prorroga en sus términos el {2}', code, iso(limite), iso(fin)),
                                      cita, dias=(hoy - limite).days, clave=f"preaviso:{code}"))
         elif fin and not dec and 0 <= (fin - hoy).days <= dias_v:
-            al.append(alerta("contract_expiring", f"{code}: vence el {iso(fin)}, en {(fin - hoy).days} días, sin decisión de renovar o terminar",
+            al.append(alerta("contract_expiring", tx('{0}: vence el {1}, en {2} días, sin decisión de renovar o terminar', code, iso(fin), (fin - hoy).days),
                              cita, valor_total(c), dias=(fin - hoy).days, clave=f"vence:{code}"))
         ejec = (carpetas[code] / "40-ejecucion") if code in carpetas else None
         for o in c.get("obligations") or []:
             d = fecha(o.get("due"))
             ev = _evidencia(ejec, o["id"], docs) if ejec else []
-            calendario.append({"codigo": code, "que": f"obligación {o['id']} · {o.get('what')}", "fecha": iso(d), "dias": (d - hoy).days if d else None,
+            calendario.append({"codigo": code, "que": tx('obligación {0} · {1}', o['id'], o.get('what')), "fecha": iso(d), "dias": (d - hoy).days if d else None,
                                "evidencia": ev})
             if d and d < hoy and not ev:
-                al.append(alerta("contract_obligation_overdue", f"{code} · {o['id']} · {o.get('what')}: venció el {iso(d)} y no hay evidencia en 40-ejecucion/",
+                al.append(alerta("contract_obligation_overdue", tx('{0} · {1} · {2}: venció el {3} y no hay evidencia en 40-ejecucion/', code, o['id'], o.get('what'), iso(d)),
                                  {"archivo": o.get("source")}, responsable=o.get("who"), dias=(hoy - d).days, clave=f"obl:{code}:{o['id']}"))
 
     # Firmas y facultades.
@@ -331,7 +331,7 @@ def fidel(cfg: dict, hoy: dt.date) -> dict:
     if mf:
         t = Tabla(mf[0], ["nombre", "monto_maximo"], ["cargo", "tipo", "desde", "hasta"], cols.get("authority"))
         if t.faltan:
-            no_proc.append({"archivo": rel(t.ruta, docs), "motivo": f"faltan las columnas {', '.join(t.faltan)}"})
+            no_proc.append({"archivo": rel(t.ruta, docs), "motivo": tx('faltan las columnas {0}', ', '.join(t.faltan))})
         else:
             matriz = [dict(f, cita=t.cita(f, docs)) for f in t.filas]
     firmas = []
@@ -357,24 +357,24 @@ def fidel(cfg: dict, hoy: dt.date) -> dict:
         firmas.append({"codigo": code, "firmantes": ", ".join(s.get("name") or "?" for s in propios) or "—", "monto": redondo(valor),
                        "con_facultad": bool(ok_), "firmado_por_las_dos": c.get("signed_by_both")})
         if matriz and propios and not ok_:
-            al.append(alerta("signed_without_authority", f"{code}: {', '.join(s.get('name') for s in propios)} firmó por {mon(valor)} y la matriz de atribuciones no le da facultad para ese tipo y monto",
+            al.append(alerta("signed_without_authority", tx('{0}: {1} firmó por {2} y la matriz de atribuciones no le da facultad para ese tipo y monto', code, ', '.join(s.get('name') for s in propios), mon(valor)),
                              [cita] + ([matriz[0]["cita"]] if matriz else []), valor, clave=f"firma:{code}"))
         acumulado = valor
         for o in sorted(c.get("amendments") or [], key=lambda x: x.get("date") or ""):
             acumulado += numero(o.get("added_value")) or 0.0
             if matriz and o.get("signed_by") and numero(o.get("added_value")) and not facultad(o["signed_by"], c.get("type"), acumulado, fecha(o.get("date"))):
-                al.append(alerta("signed_without_authority", f"{code} · {o.get('id')}: {o['signed_by']} firmó el otrosí que lleva el contrato a {mon(acumulado)} sin facultad para ese monto",
+                al.append(alerta("signed_without_authority", tx('{0} · {1}: {2} firmó el otrosí que lleva el contrato a {3} sin facultad para ese monto', code, o.get('id'), o['signed_by'], mon(acumulado)),
                                  {"archivo": o.get("source")}, numero(o.get("added_value")), clave=f"firma:{code}:{o.get('id')}"))
             if o.get("signed") is False and fecha(o.get("date")) and fecha(o["date"]) <= hoy:
-                al.append(alerta("unsigned_contract", f"{code} · {o.get('id')}: el otrosí no tiene la firma de las dos partes",
+                al.append(alerta("unsigned_contract", tx('{0} · {1}: el otrosí no tiene la firma de las dos partes', code, o.get('id')),
                                  {"archivo": o.get("source")}, clave=f"sinfirma:{code}:{o.get('id')}"))
         if c.get("signed_by_both") is False and inicio and inicio <= hoy:
-            al.append(alerta("unsigned_contract", f"{code}: el documento no tiene la firma de las dos partes y el contrato empezó el {iso(inicio)}",
+            al.append(alerta("unsigned_contract", tx('{0}: el documento no tiene la firma de las dos partes y el contrato empezó el {1}', code, iso(inicio)),
                              cita, valor, clave=f"sinfirma:{code}"))
         cert = c.get("counterparty_certificate") or {}
         ce = fecha(cert.get("issued_on"))
         if ce and firmado and (firmado - ce).days > umbral(cfg, "certificate_max_days"):
-            al.append(alerta("counterparty_certificate_stale", f"{code}: el certificado de la contraparte tenía {(firmado - ce).days} días cuando se firmó",
+            al.append(alerta("counterparty_certificate_stale", tx('{0}: el certificado de la contraparte tenía {1} días cuando se firmó', code, (firmado - ce).days),
                              {"archivo": cert.get("source")}, dias=(firmado - ce).days, clave=f"cert:{code}"))
 
     # Lo pagado y las garantías.
@@ -382,7 +382,7 @@ def fidel(cfg: dict, hoy: dt.date) -> dict:
     for pf in buscar(docs / "10-registro", "pagos"):
         t = Tabla(pf, ["contrato", "fecha", "valor"], ["documento"], cols.get("payments"))
         if t.faltan:
-            no_proc.append({"archivo": rel(t.ruta, docs), "motivo": f"faltan las columnas {', '.join(t.faltan)}"})
+            no_proc.append({"archivo": rel(t.ruta, docs), "motivo": tx('faltan las columnas {0}', ', '.join(t.faltan))})
             continue
         for f in t.filas:
             pagos.setdefault(str(f["contrato"]).strip().upper(), []).append({"fecha": fecha(f["fecha"]), "valor": numero(f["valor"]) or 0.0, "cita": t.cita(f, docs)})
@@ -394,11 +394,11 @@ def fidel(cfg: dict, hoy: dt.date) -> dict:
         ejecucion.append({"codigo": code, "valor": redondo(total), "pagado": redondo(pagado), "saldo": redondo(total - pagado),
                           "ultimo_pago": iso(max((p["fecha"] for p in ps if p["fecha"]), default=None))})
         if pagado > total + tol:
-            al.append(alerta("payments_over_value", f"{code}: pagado {mon(pagado)} contra un valor de {mon(total)} con sus otrosíes",
+            al.append(alerta("payments_over_value", tx('{0}: pagado {1} contra un valor de {2} con sus otrosíes', code, mon(pagado), mon(total)),
                              [p["cita"] for p in ps][-2:] + [{"archivo": c.get("source")}], pagado - total, clave=f"pagos:{code}"))
         tarde = [p for p in ps if p["fecha"] and fe and p["fecha"] > fe]
         if tarde:
-            al.append(alerta("payment_after_termination", f"{code}: {len(tarde)} pago(s) después de la terminación del {iso(fe)}, por {mon(sum(p['valor'] for p in tarde))}",
+            al.append(alerta("payment_after_termination", tx('{0}: {1} pago(s) después de la terminación del {2}, por {3}', code, len(tarde), iso(fe), mon(sum(p['valor'] for p in tarde))),
                              [p["cita"] for p in tarde][:3], sum(p["valor"] for p in tarde), clave=f"pagofuera:{code}"))
         aportadas = {N.canon(g.get("type")): g for g in c.get("guarantees_provided") or []}
         for g in c.get("guarantees_required") or []:
@@ -406,10 +406,10 @@ def fidel(cfg: dict, hoy: dt.date) -> dict:
             exigida = fecha(g.get("until")) or (sumar_meses(fin_documentado(c), int(g["months_after_end"])) if fin_documentado(c) and g.get("months_after_end") is not None else None)
             ap = aportadas.get(tipo)
             if not ap:
-                al.append(alerta("guarantee_missing", f"{code}: exige la garantía de {g.get('type')} y no hay póliza aportada en 20-garantias/",
+                al.append(alerta("guarantee_missing", tx('{0}: exige la garantía de {1} y no hay póliza aportada en 20-garantias/', code, g.get('type')),
                                  {"archivo": g.get("source") or c.get("source")}, clave=f"garantia:{code}:{tipo}"))
             elif exigida and fecha(ap.get("until")) and fecha(ap["until"]) < exigida:
-                al.append(alerta("guarantee_expires_early", f"{code}: la póliza de {g.get('type')} vence el {ap['until']} y el contrato la exige hasta el {iso(exigida)}",
+                al.append(alerta("guarantee_expires_early", tx('{0}: la póliza de {1} vence el {2} y el contrato la exige hasta el {3}', code, g.get('type'), ap['until'], iso(exigida)),
                                  {"archivo": ap.get("source")}, dias=(exigida - fecha(ap["until"])).days, clave=f"garantia:{code}:{tipo}"))
     publicos = contratacion_publica(cfg, fichas, hoy, al) if (cfg.get("public_procurement") or {}).get("public") else []
     partes = {
@@ -450,7 +450,7 @@ def procesos(cfg: dict, hoy: dt.date) -> dict:
     t = Tabla(f[0], ["radicado", "fecha_proxima"], ["despacho", "tipo", "etapa", "pretension", "calificacion", "provision", "proxima_actuacion", "responsable"],
               (cfg.get("columns") or {}).get("litigation"))
     if t.faltan:
-        out["no_procesado"].append({"archivo": rel(t.ruta, docs), "motivo": f"faltan las columnas {', '.join(t.faltan)}"})
+        out["no_procesado"].append({"archivo": rel(t.ruta, docs), "motivo": tx('faltan las columnas {0}', ', '.join(t.faltan))})
         return out
     aviso = umbral(cfg, "litigation_warning_days")
     provisionar = {N.canon(x) for x in ((cfg.get("litigation") or {}).get("provision_for") or ["probable"])}
@@ -467,16 +467,16 @@ def procesos(cfg: dict, hoy: dt.date) -> dict:
                                 "pretension": numero(x.get("pretension")), "calificacion": x.get("calificacion"), "provision": prov,
                                 "proxima": x.get("proxima_actuacion"), "fecha_proxima": iso(fp), "dias": dias, "responsable": x.get("responsable")})
         if dias is not None and dias < 0:
-            out["alertas"].append(alerta("litigation_deadline_missed", f"proceso {rad}: la actuación «{x.get('proxima_actuacion') or 'próxima'}» era el {iso(fp)} y el registro no se actualizó",
+            out["alertas"].append(alerta("litigation_deadline_missed", tx('proceso {0}: la actuación «{1}» era el {2} y el registro no se actualizó', rad, x.get('proxima_actuacion') or 'próxima', iso(fp)),
                                          cita, numero(x.get("pretension")), responsable=x.get("responsable") or None, dias=-dias, clave=f"proceso:{N.ident(rad)}:vencida"))
         elif dias is not None and dias <= aviso:
-            out["alertas"].append(alerta("litigation_deadline_near", f"proceso {rad}: «{x.get('proxima_actuacion') or 'próxima actuación'}» el {iso(fp)}, en {dias} días",
+            out["alertas"].append(alerta("litigation_deadline_near", tx('proceso {0}: «{1}» el {2}, en {3} días', rad, x.get('proxima_actuacion') or tx('próxima actuación'), iso(fp), dias),
                                          cita, numero(x.get("pretension")), responsable=x.get("responsable") or None, dias=dias, clave=f"proceso:{N.ident(rad)}:proxima"))
         if cal in provisionar and not prov:
-            out["alertas"].append(alerta("litigation_without_provision", f"proceso {rad}: calificado {x.get('calificacion')} y sin provisión registrada",
+            out["alertas"].append(alerta("litigation_without_provision", tx('proceso {0}: calificado {1} y sin provisión registrada', rad, x.get('calificacion')),
                                          cita, numero(x.get("pretension")), responsable=x.get("responsable") or None, clave=f"proceso:{N.ident(rad)}:provision"))
         if not (x.get("responsable") or "").strip():
-            out["alertas"].append(alerta("litigation_without_owner", f"proceso {rad}: no tiene abogado responsable en el registro", cita, clave=f"proceso:{N.ident(rad)}:responsable"))
+            out["alertas"].append(alerta("litigation_without_owner", tx('proceso {0}: no tiene abogado responsable en el registro', rad), cita, clave=f"proceso:{N.ident(rad)}:responsable"))
     return out
 
 
@@ -492,7 +492,7 @@ def actas(cfg: dict, hoy: dt.date) -> dict:
         return out
     t = Tabla(f[0], ["acta", "fecha"], ["organo", "quorum_requerido", "asistencia", "decision", "requiere_inscripcion", "inscrita"], (cfg.get("columns") or {}).get("minutes"))
     if t.faltan:
-        out["no_procesado"].append({"archivo": rel(t.ruta, docs), "motivo": f"faltan las columnas {', '.join(t.faltan)}"})
+        out["no_procesado"].append({"archivo": rel(t.ruta, docs), "motivo": tx('faltan las columnas {0}', ', '.join(t.faltan))})
         return out
     plazo = umbral(cfg, "registration_days")
     for x in t.filas:
@@ -504,10 +504,10 @@ def actas(cfg: dict, hoy: dt.date) -> dict:
         out["actas"].append({"acta": x["acta"], "organo": x.get("organo"), "fecha": iso(d), "quorum_requerido": req, "asistencia": asis,
                              "decision": x.get("decision"), "inscribe": inscribe, "inscrita": iso(ins)})
         if req is not None and asis is not None and asis < req:
-            out["alertas"].append(alerta("minutes_without_quorum", f"acta {x['acta']} ({x.get('organo') or 'órgano'}, {iso(d)}): asistió el {asis:g} % y los estatutos piden {req:g} %; decidió «{x.get('decision') or '—'}»",
+            out["alertas"].append(alerta("minutes_without_quorum", tx('acta {0} ({1}, {2}): asistió el {3:g} % y los estatutos piden {4:g} %; decidió «{5}»', x['acta'], x.get('organo') or 'órgano', iso(d), asis, req, x.get('decision') or '—'),
                                          cita, clave=f"acta:{N.ident(x['acta'])}:quorum"))
         if inscribe and not ins and d and (hoy - d).days > plazo:
-            out["alertas"].append(alerta("reform_not_registered", f"acta {x['acta']} del {iso(d)}: «{x.get('decision') or 'la reforma'}» se inscribe y no está inscrita después de {(hoy - d).days} días",
+            out["alertas"].append(alerta("reform_not_registered", tx('acta {0} del {1}: «{2}» se inscribe y no está inscrita después de {3} días', x['acta'], iso(d), x.get('decision') or tx('la reforma'), (hoy - d).days),
                                          cita, dias=(hoy - d).days - plazo, clave=f"acta:{N.ident(x['acta'])}:inscripcion"))
     return out
 
@@ -557,12 +557,12 @@ def diligencia(cfg: dict, hoy: dt.date) -> dict:
     if not carpeta.is_dir():
         return out
     if not (meses or dias_listas or dias_alerta):
-        out["no_procesado"].append({"archivo": "50-diligencia/", "motivo": "la configuración no trae los plazos de la debida diligencia (due_diligence): no se comparan"})
+        out["no_procesado"].append({"archivo": "50-diligencia/", "motivo": tx('la configuración no trae los plazos de la debida diligencia (due_diligence): no se comparan')})
     ft = buscar(carpeta, "terceros")
     if ft:
         t = Tabla(ft[0], ["tercero", "riesgo"], ["nombre", "tipo", "actualizacion", "consulta_listas", "pep", "aprobado_pep"], cols.get("due_diligence"))
         if t.faltan:
-            out["no_procesado"].append({"archivo": rel(t.ruta, docs), "motivo": f"faltan las columnas {', '.join(t.faltan)}"})
+            out["no_procesado"].append({"archivo": rel(t.ruta, docs), "motivo": tx('faltan las columnas {0}', ', '.join(t.faltan))})
         else:
             for x in t.filas:
                 out["terceros"] += 1
@@ -574,23 +574,23 @@ def diligencia(cfg: dict, hoy: dt.date) -> dict:
                 if m:
                     tope = sumar_meses(act, int(m)) if act else None
                     if not act or tope < hoy:
-                        out["alertas"].append(alerta("kyc_update_overdue", f"{quien} ({x['tercero']}), riesgo {x['riesgo']}: "
-                                                     + (f"la última actualización es del {iso(act)} y la política la pide cada {int(m)} meses" if act else "no tiene fecha de actualización"),
+                        out["alertas"].append(alerta("kyc_update_overdue", tx('{0} ({1}), riesgo {2}: ', quien, x['tercero'], x['riesgo'])
+                                                     + (tx('la última actualización es del {0} y la política la pide cada {1} meses', iso(act), int(m)) if act else tx('no tiene fecha de actualización')),
                                                      t.cita(x, docs), dias=(hoy - tope).days if tope else None, clave=f"actualizacion:{N.ident(x['tercero'])}"))
                 if dias_listas and (not lis or (hoy - lis).days > dias_listas):
                     out["alertas"].append(alerta("screening_overdue", f"{quien} ({x['tercero']}): "
-                                                 + (f"la última consulta en listas restrictivas es del {iso(lis)}, hace {(hoy - lis).days} días" if lis else "no tiene consulta en listas restrictivas"),
+                                                 + (tx('la última consulta en listas restrictivas es del {0}, hace {1} días', iso(lis), (hoy - lis).days) if lis else tx('no tiene consulta en listas restrictivas')),
                                                  t.cita(x, docs), dias=(hoy - lis).days if lis else None, clave=f"listas:{N.ident(x['tercero'])}"))
                 if N.canon(x.get("pep") or "") in SI:
                     out["pep"] += 1
                     if not (x.get("aprobado_pep") or "").strip():
-                        out["alertas"].append(alerta("pep_without_approval", f"{quien} ({x['tercero']}) es una persona expuesta políticamente y no tiene la aprobación que pide la política",
+                        out["alertas"].append(alerta("pep_without_approval", tx('{0} ({1}) es una persona expuesta políticamente y no tiene la aprobación que pide la política', quien, x['tercero']),
                                                      t.cita(x, docs), clave=f"pep:{N.ident(x['tercero'])}"))
     fa = buscar(carpeta, "alertas")
     if fa:
         t = Tabla(fa[0], ["id", "fecha"], ["tercero", "estado", "gestion"], cols.get("aml_alerts"))
         if t.faltan:
-            out["no_procesado"].append({"archivo": rel(t.ruta, docs), "motivo": f"faltan las columnas {', '.join(t.faltan)}"})
+            out["no_procesado"].append({"archivo": rel(t.ruta, docs), "motivo": tx('faltan las columnas {0}', ', '.join(t.faltan))})
         else:
             for x in t.filas:
                 if N.canon(x.get("estado") or "") in ("cerrada", "cerrado", "closed", "descartada", "reportada", "reportado", "fechada", "encerrada"):
@@ -598,7 +598,7 @@ def diligencia(cfg: dict, hoy: dt.date) -> dict:
                 out["alertas_abiertas"] += 1
                 d = fecha(x["fecha"])
                 if dias_alerta and d and (hoy - d).days > dias_alerta and not (x.get("gestion") or "").strip():
-                    out["alertas"].append(alerta("aml_alert_unattended", f"la alerta {x['id']}{' de ' + x['tercero'] if x.get('tercero') else ''} lleva {(hoy - d).days} días abierta sin gestión; la política da {int(dias_alerta)}",
+                    out["alertas"].append(alerta("aml_alert_unattended", tx('la alerta {0}{1} lleva {2} días abierta sin gestión; la política da {3}', x['id'], ' de ' + x['tercero'] if x.get('tercero') else '', (hoy - d).days, int(dias_alerta)),
                                                  t.cita(x, docs), dias=(hoy - d).days - int(dias_alerta), clave=f"alerta:{N.ident(x['id'])}"))
     return out
 
@@ -616,12 +616,12 @@ def constanza(cfg: dict, periodo: str, hoy: dt.date) -> dict:
     matriz_fuentes = []
     mf = buscar(docs / "00-referencia", "matriz-obligaciones")
     if not mf:
-        no_proc.append({"archivo": "00-referencia/", "motivo": "no está la matriz de obligaciones"})
+        no_proc.append({"archivo": "00-referencia/", "motivo": tx('no está la matriz de obligaciones')})
     else:
         t = Tabla(mf[0], ["id", "obligacion", "periodicidad", "dia_limite"], ["fuente", "tipo", "responsable", "evidencia_esperada", "criticidad", "estado"],
                   cols.get("obligations"))
         if t.faltan:
-            no_proc.append({"archivo": rel(t.ruta, docs), "motivo": f"faltan las columnas {', '.join(t.faltan)}"})
+            no_proc.append({"archivo": rel(t.ruta, docs), "motivo": tx('faltan las columnas {0}', ', '.join(t.faltan))})
         else:
             periodos = sorted({p.name[len("cumplimiento-"):] for p in docs.iterdir() if p.is_dir() and re.fullmatch(r"cumplimiento-\d{4}-\d{2}", p.name)})
             for f in t.filas:
@@ -650,24 +650,24 @@ def constanza(cfg: dict, periodo: str, hoy: dt.date) -> dict:
                 matriz_fuentes.append(str(f.get("fuente") or ""))
                 sev = CRITICIDAD.get(o["criticidad"], 2)
                 if o["estado"] == "vencida":
-                    al.append(alerta("compliance_obligation_overdue", f"{oid} · {f['obligacion']}: venció el {iso(lim)} y no hay evidencia en la ventana de su periodicidad",
+                    al.append(alerta("compliance_obligation_overdue", tx('{0} · {1}: venció el {2} y no hay evidencia en la ventana de su periodicidad', oid, f['obligacion'], iso(lim)),
                                      o["cita"], responsable=f.get("responsable"), dias=(hoy - lim).days, severidad=sev, clave=f"oblig:{oid}"))
                 if o["estado"] == "cumplida sin evidencia":
-                    al.append(alerta("compliance_done_without_evidence", f"{oid} · {f['obligacion']}: figura cumplida y no hay evidencia que empiece por {oid}",
+                    al.append(alerta("compliance_done_without_evidence", tx('{0} · {1}: figura cumplida y no hay evidencia que empiece por {2}', oid, f['obligacion'], oid),
                                      o["cita"], responsable=f.get("responsable"), clave=f"oblig:{oid}"))
                 if o["estado"] == "en plazo" and ventana and previas:
                     ultima = max(previas)
                     anterior = _periodos_hasta(periodo, 2 * ventana)[ventana:]
                     if ultima not in anterior:
-                        al.append(alerta("compliance_evidence_stale", f"{oid} · {f['obligacion']}: la última evidencia es de {ultima}; el ciclo anterior no tiene",
+                        al.append(alerta("compliance_evidence_stale", tx('{0} · {1}: la última evidencia es de {2}; el ciclo anterior no tiene', oid, f['obligacion'], ultima),
                                          o["cita"], responsable=f.get("responsable"), clave=f"stale:{oid}"))
                 elif o["estado"] == "en plazo" and ventana and not previas and en and len(en) > ventana:
-                    al.append(alerta("compliance_evidence_stale", f"{oid} · {f['obligacion']}: no hay evidencia en ningún periodo anterior",
+                    al.append(alerta("compliance_evidence_stale", tx('{0} · {1}: no hay evidencia en ningún periodo anterior', oid, f['obligacion']),
                                      o["cita"], responsable=f.get("responsable"), clave=f"stale:{oid}"))
                 if not str(f.get("responsable") or "").strip():
-                    al.append(alerta("obligation_without_owner", f"{oid} · {f['obligacion']}: no tiene responsable", o["cita"], clave=f"duenio:{oid}"))
+                    al.append(alerta("obligation_without_owner", tx('{0} · {1}: no tiene responsable', oid, f['obligacion']), o["cita"], clave=f"duenio:{oid}"))
                 if not str(f.get("fuente") or "").strip():
-                    al.append(alerta("obligation_without_source", f"{oid} · {f['obligacion']}: no cita la norma, el contrato o la política de la que sale", o["cita"], clave=f"fuente:{oid}"))
+                    al.append(alerta("obligation_without_source", tx('{0} · {1}: no cita la norma, el contrato o la política de la que sale', oid, f['obligacion']), o["cita"], clave=f"fuente:{oid}"))
     texto_matriz = norm(" ".join(matriz_fuentes))
 
     # Las obligaciones de cumplimiento de los contratos (fichas de Fidel).
@@ -687,7 +687,7 @@ def constanza(cfg: dict, periodo: str, hoy: dt.date) -> dict:
                 esta = norm(code) in texto_matriz and norm(o.get("id")) in texto_matriz
                 contratos.append({"contrato": code, "obligacion": o.get("id"), "que": o.get("what"), "en_matriz": esta})
                 if not esta:
-                    al.append(alerta("contract_obligation_not_in_matrix", f"{code} · {o.get('id')} · {o.get('what')}: obligación de cumplimiento del contrato que la matriz no tiene",
+                    al.append(alerta("contract_obligation_not_in_matrix", tx('{0} · {1} · {2}: obligación de cumplimiento del contrato que la matriz no tiene', code, o.get('id'), o.get('what')),
                                      {"archivo": o.get("source")}, clave=f"ctrobl:{code}:{o.get('id')}"))
 
     # Las políticas.
@@ -696,14 +696,14 @@ def constanza(cfg: dict, periodo: str, hoy: dt.date) -> dict:
     if pf:
         t = Tabla(pf[0], ["codigo", "politica", "proxima_revision"], ["version", "responsable", "aprobada"], cols.get("policies"))
         if t.faltan:
-            no_proc.append({"archivo": rel(t.ruta, docs), "motivo": f"faltan las columnas {', '.join(t.faltan)}"})
+            no_proc.append({"archivo": rel(t.ruta, docs), "motivo": tx('faltan las columnas {0}', ', '.join(t.faltan))})
         else:
             for f in t.filas:
                 rv = fecha(f["proxima_revision"])
                 politicas.append({"codigo": f["codigo"], "politica": f["politica"], "version": f.get("version"), "responsable": f.get("responsable"),
                                   "proxima_revision": iso(rv), "dias": (rv - hoy).days if rv else None})
                 if rv and rv < hoy:
-                    al.append(alerta("policy_review_overdue", f"{f['codigo']} · {f['politica']}: su revisión vencía el {iso(rv)}",
+                    al.append(alerta("policy_review_overdue", tx('{0} · {1}: su revisión vencía el {2}', f['codigo'], f['politica'], iso(rv)),
                                      t.cita(f, docs), responsable=f.get("responsable"), dias=(hoy - rv).days, clave=f"politica:{f['codigo']}"))
 
     # Las normas.
@@ -713,7 +713,7 @@ def constanza(cfg: dict, periodo: str, hoy: dt.date) -> dict:
     if nf:
         t = Tabla(nf[0], ["id", "norma", "registrada"], ["publicada", "aplica", "evaluacion", "responsable"], cols.get("regulatory"))
         if t.faltan:
-            no_proc.append({"archivo": rel(t.ruta, docs), "motivo": f"faltan las columnas {', '.join(t.faltan)}"})
+            no_proc.append({"archivo": rel(t.ruta, docs), "motivo": tx('faltan las columnas {0}', ', '.join(t.faltan))})
         else:
             filas_n = [dict(f, cita=t.cita(f, docs)) for f in t.filas]
     vistos = {str(f["id"]).strip() for f in filas_n}
@@ -726,10 +726,10 @@ def constanza(cfg: dict, periodo: str, hoy: dt.date) -> dict:
         nid = str(f["id"]).strip()
         normas.append({"id": nid, "norma": f["norma"], "registrada": iso(reg), "aplica": f.get("aplica"), "evaluada": bool(str(f.get("evaluacion") or "").strip())})
         if not str(f.get("evaluacion") or "").strip() and reg and (hoy - reg).days > umbral(cfg, "norm_assessment_days"):
-            al.append(alerta("regulatory_change_unassessed", f"{nid} · {f['norma']}: registrada el {iso(reg)}, lleva {(hoy - reg).days} días sin evaluación de impacto",
+            al.append(alerta("regulatory_change_unassessed", tx('{0} · {1}: registrada el {2}, lleva {3} días sin evaluación de impacto', nid, f['norma'], iso(reg), (hoy - reg).days),
                              f["cita"], responsable=f.get("responsable"), dias=(hoy - reg).days, clave=f"norma:{nid}"))
         if N.canon(f.get("aplica")) in SI and norm(nid) not in texto_matriz:
-            al.append(alerta("applicable_norm_not_in_matrix", f"{nid} · {f['norma']}: aplica y ninguna obligación de la matriz la cita",
+            al.append(alerta("applicable_norm_not_in_matrix", tx('{0} · {1}: aplica y ninguna obligación de la matriz la cita', nid, f['norma']),
                              f["cita"], clave=f"aplica:{nid}"))
 
     # El canal de denuncias: plazos, sin datos de quién denunció.
@@ -738,7 +738,7 @@ def constanza(cfg: dict, periodo: str, hoy: dt.date) -> dict:
     if cf:
         t = Tabla(cf[0], ["id", "recibido"], ["respondido", "tipo", "estado"], cols.get("cases"))
         if t.faltan:
-            no_proc.append({"archivo": rel(t.ruta, docs), "motivo": f"faltan las columnas {', '.join(t.faltan)}"})
+            no_proc.append({"archivo": rel(t.ruta, docs), "motivo": tx('faltan las columnas {0}', ', '.join(t.faltan))})
         else:
             plazo = umbral(cfg, "case_response_days")
             for f in t.filas:
@@ -746,11 +746,11 @@ def constanza(cfg: dict, periodo: str, hoy: dt.date) -> dict:
                 dias = ((res or hoy) - rec).days if rec else None
                 casos.append({"id": f["id"], "tipo": f.get("tipo"), "recibido": iso(rec), "respondido": iso(res), "dias": dias})
                 if rec and not res and dias > plazo:
-                    al.append(alerta("report_case_overdue", f"caso {f['id']}: recibido el {iso(rec)}, lleva {dias} días sin respuesta y el plazo es de {plazo}",
+                    al.append(alerta("report_case_overdue", tx('caso {0}: recibido el {1}, lleva {2} días sin respuesta y el plazo es de {3}', f['id'], iso(rec), dias, plazo),
                                      t.cita(f, docs), dias=dias, clave=f"caso:{f['id']}"))
     dec = ficha.get("declared") or {}
     if N.canon(dec.get("status")) in ("cumplido", "cumplida", "en_cumplimiento", "compliant", "sin_novedades") and al:
-        al.append(alerta("declared_compliance_vs_evidence", f"el informe declara el periodo {dec.get('status')} ({dec.get('source')}) y hay {len(al)} señales abiertas que ese estado no explica",
+        al.append(alerta("declared_compliance_vs_evidence", tx('el informe declara el periodo {0} ({1}) y hay {2} señales abiertas que ese estado no explica', dec.get('status'), dec.get('source'), len(al)),
                          {"archivo": dec.get("source")}, clave="cumplimiento"))
     # La debida diligencia va después del estado declarado: ese informe habla de las obligaciones del periodo.
     dil = diligencia(cfg, hoy)
@@ -772,10 +772,10 @@ def constanza(cfg: dict, periodo: str, hoy: dt.date) -> dict:
     vence = ([{"fecha": o["limite"], "que": f"{o['id']} · {o['obligacion']}", "caso": periodo, "estado": o["estado"],
                "responsable": o.get("responsable"), "comando": "compliance-status"}
               for o in obligaciones if o["limite"] and o["estado"] in ("vencida", "en plazo")]
-             + [{"fecha": x["proxima_revision"], "que": f"{x['codigo']} · revisión de {x['politica']}", "caso": periodo,
+             + [{"fecha": x["proxima_revision"], "que": tx('{0} · revisión de {1}', x['codigo'], x['politica']), "caso": periodo,
                  "estado": "vencida" if x["dias"] is not None and x["dias"] < 0 else "en plazo", "responsable": x.get("responsable"),
                  "comando": "policy-review"} for x in politicas if x["proxima_revision"] and x["dias"] is not None and x["dias"] <= 90]
-             + [{"fecha": iso(fecha(x["recibido"]) + dt.timedelta(days=plazo_casos)), "que": f"caso {x['id']} · plazo de respuesta",
+             + [{"fecha": iso(fecha(x["recibido"]) + dt.timedelta(days=plazo_casos)), "que": tx('caso {0} · plazo de respuesta', x['id']),
                  "caso": periodo, "estado": "vencida" if x["dias"] is not None and x["dias"] > plazo_casos else "en plazo",
                  "responsable": None, "comando": "reports-cases"} for x in casos if x["recibido"] and not x["respondido"]])
     return {"agente": "constanza", "entidad": cfg.get("entity"), "periodo": periodo, "corte": iso(fin_de_mes(periodo)), "hoy": iso(hoy),
@@ -787,13 +787,13 @@ def revisar_ficha_cumplimiento(f: dict) -> list[str]:
     p = []
     d = f.get("declared")
     if d is not None and (not isinstance(d, dict) or not d.get("status") or not d.get("source")):
-        p.append("declared: lleva status, source y date, o no va")
+        p.append(tx('declared: lleva status, source y date, o no va'))
     for i, x in enumerate(f.get("new_rules") or []):
         if not x.get("id") or not x.get("source"):
-            p.append(f"new_rules[{i}]: cada norma lleva id, rule, date y source")
+            p.append(tx('new_rules[{0}]: cada norma lleva id, rule, date y source', i))
     for i, q in enumerate(f.get("questions") or []):
         if not q.get("question") or "answer" not in q:
-            p.append(f"questions[{i}]: lleva question y answer")
+            p.append(tx('questions[{0}]: lleva question y answer', i))
     return p
 
 
@@ -828,10 +828,10 @@ def contratacion_publica(cfg: dict, fichas: dict, hoy: dt.date, al: list) -> lis
             publicado = fecha(p.get("published_on"))
             cita = {"archivo": p.get("source") or c.get("source")}
             if publicado and publicado > limite:
-                al.append(alerta("public_contract_not_published", f"{code}: se publicó en {fila['sistema']} el {iso(publicado)}, y la ley pide hacerlo a más tardar el {iso(limite)} ({plazo} días {'hábiles' if pub.get('dias') == 'habiles' else 'naturales'} desde la firma)",
+                al.append(alerta("public_contract_not_published", tx('{0}: se publicó en {1} el {2}, y la ley pide hacerlo a más tardar el {3} ({4} días {5} desde la firma)', code, fila['sistema'], iso(publicado), iso(limite), plazo, 'hábiles' if pub.get('dias') == 'habiles' else 'naturales'),
                                  cita, dias=(publicado - limite).days, clave=f"publicacion:{code}"))
             elif not publicado and hoy > limite:
-                al.append(alerta("public_contract_not_published", f"{code}: no hay constancia de publicación en {fila['sistema']}, y la ley pedía hacerlo a más tardar el {iso(limite)}",
+                al.append(alerta("public_contract_not_published", tx('{0}: no hay constancia de publicación en {1}, y la ley pedía hacerlo a más tardar el {2}', code, fila['sistema'], iso(limite)),
                                  cita, dias=(hoy - limite).days, clave=f"publicacion:{code}"))
         # La garantía de cumplimiento contra el mínimo, el tope o el plazo de entrega de la ley.
         g = next((x for x in c.get("guarantees_provided") or [] if N.canon(x.get("type")) in CUMPLIMIENTO), None)
@@ -842,28 +842,28 @@ def contratacion_publica(cfg: dict, fichas: dict, hoy: dt.date, al: list) -> lis
         aplica = not (gar.get("umbral") and umbral_gar is not None and base < umbral_gar)
         if gar.get("minimo") and aplica:
             minimo = base * gar["minimo"]
-            fila["regla_garantia"] = f"mínimo {gar['minimo'] * 100:g} % del valor: {mon(minimo)}"
+            fila["regla_garantia"] = tx('mínimo {0:g} % del valor: {1}', gar['minimo'] * 100, mon(minimo))
             if (monto or 0.0) < minimo - tol:
-                al.append(alerta("public_guarantee_below_law", f"{code}: la garantía de cumplimiento es de {mon(monto or 0.0)} y la ley pide al menos el {gar['minimo'] * 100:g} % del valor del contrato, {mon(minimo)}",
+                al.append(alerta("public_guarantee_below_law", tx('{0}: la garantía de cumplimiento es de {1} y la ley pide al menos el {2:g} % del valor del contrato, {3}', code, mon(monto or 0.0), gar['minimo'] * 100, mon(minimo)),
                                  cita_g, minimo - (monto or 0.0), clave=f"garantia-ley:{code}"))
         if gar.get("exigida_desde") and base > gar["exigida_desde"] and not monto:
-            fila["regla_garantia"] = f"exigida desde {mon(gar['exigida_desde'])}"
-            al.append(alerta("public_guarantee_below_law", f"{code}: no tiene garantía de cumplimiento, y la ley la exige en los contratos de más de {mon(gar['exigida_desde'])}",
+            fila["regla_garantia"] = tx('exigida desde {0}', mon(gar['exigida_desde']))
+            al.append(alerta("public_guarantee_below_law", tx('{0}: no tiene garantía de cumplimiento, y la ley la exige en los contratos de más de {1}', code, mon(gar['exigida_desde'])),
                              cita_g, base, clave=f"garantia-ley:{code}"))
         if gar.get("maximo") and monto is not None:
             tope = base * (gar["maximo_justificado"] if (g or {}).get("justified") and gar.get("maximo_justificado") else gar["maximo"])
-            fila["regla_garantia"] = f"tope {gar['maximo'] * 100:g} % del valor, {gar.get('maximo_justificado', gar['maximo']) * 100:g} % justificado: {mon(tope)}"
+            fila["regla_garantia"] = tx('tope {0:g} % del valor, {1:g} % justificado: {2}', gar['maximo'] * 100, gar.get('maximo_justificado', gar['maximo']) * 100, mon(tope))
             if monto > tope + tol:
-                al.append(alerta("public_guarantee_over_cap", f"{code}: la garantía exigida es de {mon(monto)} y la ley la limita a {mon(tope)}" + ("" if (g or {}).get("justified") else ", sin una justificación por la complejidad y los riesgos"),
+                al.append(alerta("public_guarantee_over_cap", tx('{0}: la garantía exigida es de {1} y la ley la limita a {2}', code, mon(monto), mon(tope)) + ("" if (g or {}).get("justified") else tx(', sin una justificación por la complejidad y los riesgos')),
                                  cita_g, monto - tope, clave=f"garantia-tope:{code}"))
         if gar.get("entrega") and firmado:
             habiles = gar.get("dias") == "habiles"
             limite_g = dia_habil(firmado, gar["entrega"], feriados) if habiles else firmado + dt.timedelta(days=gar["entrega"])
-            fila["regla_garantia"] = f"entregada a más tardar el {iso(limite_g)}"
+            fila["regla_garantia"] = tx('entregada a más tardar el {0}', iso(limite_g))
             entregada = fecha((g or {}).get("delivered_on"))
             if (entregada and entregada > limite_g) or (not entregada and hoy > limite_g):
-                al.append(alerta("public_guarantee_late", f"{code}: la garantía de cumplimiento " + (f"se entregó el {iso(entregada)}" if entregada else "no se ha entregado") +
-                                 f", y la ley pide entregarla a más tardar el {iso(limite_g)}, {gar['entrega']} días {'hábiles' if habiles else 'naturales'} después de la firma",
+                al.append(alerta("public_guarantee_late", tx('{0}: la garantía de cumplimiento ', code) + (tx('se entregó el {0}', iso(entregada)) if entregada else tx('no se ha entregado')) +
+                                 tx(', y la ley pide entregarla a más tardar el {0}, {1} días {2} después de la firma', iso(limite_g), gar['entrega'], 'hábiles' if habiles else 'naturales'),
                                  cita_g, dias=((entregada or hoy) - limite_g).days, clave=f"garantia-entrega:{code}"))
         out.append(fila)
     return out
@@ -891,7 +891,7 @@ SENALES_DE = {
 
 
 def reporte(r: dict, comando: str, version: str) -> str:
-    alcance = f"periodo {r['periodo']}" if r.get("periodo") else f"al {r.get('hoy')}"
+    alcance = tx('periodo {0}', r['periodo']) if r.get("periodo") else tx('al {0}', r.get('hoy'))
     return marco_reporte(r, comando, version, agente=NOMBRE.get(r.get("agente"), r.get("agente")), senales=SENALES_DE.get(comando),
                          alcance=alcance, cuerpo=_cuerpo, familia="criterio-clo")
 
@@ -901,60 +901,60 @@ def _cuerpo(r: dict, comando: str, p: dict | None) -> list[str]:
     if not p:
         return l
     if comando == "contract-register":
-        l += ["| Contrato | Contraparte | Estado en el registro | Estado según sus fechas | Diferencias |", "|---|---|---|---|---|"]
+        l += [tx('| Contrato | Contraparte | Estado en el registro | Estado según sus fechas | Diferencias |'), "|---|---|---|---|---|"]
         l += [f"| {c['codigo']} | {c.get('contraparte') or '—'} | {c.get('estado_declarado') or '—'} | {c.get('estado_fechas') or '—'} | {'; '.join(c['diferencias']) or '—'} |" for c in p["contratos"]]
         l.append("")
     elif comando == "obligations-calendar":
         prox = [x for x in p["calendario"] if x["dias"] is not None and -30 <= x["dias"] <= 90]
-        l += ["| Fecha | Contrato | Qué | Días | Evidencia |", "|---|---|---|---|---|"]
+        l += [tx('| Fecha | Contrato | Qué | Días | Evidencia |'), "|---|---|---|---|---|"]
         l += [f"| {x['fecha']} | {x['codigo']} | {x['que']} | {x['dias']} | {', '.join('`' + e + '`' for e in x.get('evidencia') or []) or '—'} |" for x in prox]
-        l += ["", "Entre 30 días atrás y 90 adelante. La decisión de renovar o terminar es de una persona.", ""]
+        l += ["", tx('Entre 30 días atrás y 90 adelante. La decisión de renovar o terminar es de una persona.'), ""]
     elif comando == "authority-check":
-        l += ["| Contrato | Firmó por la entidad | Monto | Con facultad | Firma de las dos partes |", "|---|---|---|---|---|"]
+        l += [tx('| Contrato | Firmó por la entidad | Monto | Con facultad | Firma de las dos partes |'), "|---|---|---|---|---|"]
         l += [f"| {f['codigo']} | {f['firmantes']} | {_m(f['monto'])} | {'sí' if f['con_facultad'] else 'no'} | {'sí' if f['firmado_por_las_dos'] else 'no'} |" for f in p["firmas"]]
-        l += ["", "Sin opinión sobre la validez del contrato ni de la firma: se compara con la matriz de atribuciones de la organización.", ""]
+        l += ["", tx('Sin opinión sobre la validez del contrato ni de la firma: se compara con la matriz de atribuciones de la organización.'), ""]
     elif comando == "contract-execution":
-        l += ["| Contrato | Valor con otrosíes | Pagado | Saldo | Último pago |", "|---|---|---|---|---|"]
+        l += [tx('| Contrato | Valor con otrosíes | Pagado | Saldo | Último pago |'), "|---|---|---|---|---|"]
         l += [f"| {c['codigo']} | {_m(c['valor'])} | {_m(c['pagado'])} | {_m(c['saldo'])} | {c['ultimo_pago'] or '—'} |" for c in p["contratos"]]
         l.append("")
     elif comando == "compliance-status":
         dec = p.get("declarado") or {}
-        l += [f"**Estado declarado:** {dec.get('status') or 'nadie lo ha declarado'}" + (f" (`{dec.get('source')}`)" if dec.get("source") else "") +
-              f" · **Avance con evidencia:** {_m(p.get('avance_con_evidencia_pct'))} % (ponderado por criticidad)", "",
-              "| Id | Obligación | Fuente | Responsable | Vence | Estado | Evidencia |", "|---|---|---|---|---|---|---|"]
-        l += [f"| {o['id']} | {o['obligacion']} | {o.get('fuente') or '—'} | {o.get('responsable') or '—'} | {o['limite'] or '—'} | {o['estado']} | {', '.join('`' + e + '`' for e in o['evidencia']) or '—'} |" for o in p["obligaciones"]]
+        l += [tx('**Estado declarado:** {0}', dec.get('status') or tx('nadie lo ha declarado')) + (f" (`{dec.get('source')}`)" if dec.get("source") else "") +
+              tx(' · **Avance con evidencia:** {0} % (ponderado por criticidad)', _m(p.get('avance_con_evidencia_pct'))), "",
+              tx('| Id | Obligación | Fuente | Responsable | Vence | Estado | Evidencia |'), "|---|---|---|---|---|---|---|"]
+        l += [f"| {o['id']} | {o['obligacion']} | {o.get('fuente') or '—'} | {o.get('responsable') or '—'} | {o['limite'] or '—'} | {tv(o['estado'])} | {', '.join('`' + e + '`' for e in o['evidencia']) or '—'} |" for o in p["obligaciones"]]
         l.append("")
     elif comando == "policy-review":
-        l += ["| Código | Política | Versión | Responsable | Próxima revisión | Días |", "|---|---|---|---|---|---|"]
+        l += [tx('| Código | Política | Versión | Responsable | Próxima revisión | Días |'), "|---|---|---|---|---|---|"]
         l += [f"| {x['codigo']} | {x['politica']} | {x.get('version') or '—'} | {x.get('responsable') or '—'} | {x['proxima_revision'] or '—'} | {x['dias'] if x['dias'] is not None else '—'} |" for x in p["politicas"]]
         l.append("")
     elif comando == "regulatory-watch":
-        l += ["| Id | Norma | Registrada | Aplica | Evaluada |", "|---|---|---|---|---|"]
-        l += [f"| {x['id']} | {x['norma']} | {x['registrada'] or '—'} | {x.get('aplica') or 'por evaluar'} | {'sí' if x['evaluada'] else 'no'} |" for x in p["normas"]]
-        l += ["", "Sin opinión sobre el alcance de ninguna norma: si aplica y qué exige lo decide la organización.", ""]
+        l += [tx('| Id | Norma | Registrada | Aplica | Evaluada |'), "|---|---|---|---|---|"]
+        l += [f"| {x['id']} | {x['norma']} | {x['registrada'] or '—'} | {x.get('aplica') or tx('por evaluar')} | {'sí' if x['evaluada'] else 'no'} |" for x in p["normas"]]
+        l += ["", tx('Sin opinión sobre el alcance de ninguna norma: si aplica y qué exige lo decide la organización.'), ""]
     elif comando == "litigation-watch":
         if p["procesos"]:
-            l += ["| Radicado | Despacho | Etapa | Calificación | Pretensión | Provisión | Próxima actuación | Fecha | Días | Responsable |", "|---|---|---|---|---|---|---|---|---|---|"]
+            l += [tx('| Radicado | Despacho | Etapa | Calificación | Pretensión | Provisión | Próxima actuación | Fecha | Días | Responsable |'), "|---|---|---|---|---|---|---|---|---|---|"]
             l += [f"| {x['radicado']} | {x['despacho'] or '—'} | {x['etapa'] or '—'} | {x['calificacion'] or '—'} | {_m(x['pretension'])} | {_m(x['provision'])} | {x['proxima'] or '—'} | {x['fecha_proxima'] or '—'} | {x['dias'] if x['dias'] is not None else '—'} | {x['responsable'] or '—'} |"
                   for x in sorted(p["procesos"], key=lambda x: (x["dias"] if x["dias"] is not None else 9999))]
-            l += ["", "Sin opinión jurídica: la calificación y la provisión son de quien lleva el proceso.", ""]
+            l += ["", tx('Sin opinión jurídica: la calificación y la provisión son de quien lleva el proceso.'), ""]
         else:
-            l += ["No hay procesos activos en `60-procesos/`.", ""]
+            l += [tx('No hay procesos activos en `60-procesos/`.'), ""]
     elif comando == "board-minutes":
         if p["actas"]:
-            l += ["| Acta | Órgano | Fecha | Quórum pedido | Asistencia | Decisión | Se inscribe | Inscrita |", "|---|---|---|---|---|---|---|---|"]
+            l += [tx('| Acta | Órgano | Fecha | Quórum pedido | Asistencia | Decisión | Se inscribe | Inscrita |'), "|---|---|---|---|---|---|---|---|"]
             l += [f"| {x['acta']} | {x['organo'] or '—'} | {x['fecha'] or '—'} | {_m(x['quorum_requerido'])} | {_m(x['asistencia'])} | {x['decision'] or '—'} | {'sí' if x['inscribe'] else 'no'} | {x['inscrita'] or '—'} |" for x in p["actas"]]
             l.append("")
         else:
-            l += ["No hay actas en `70-societario/`.", ""]
+            l += [tx('No hay actas en `70-societario/`.'), ""]
     elif comando == "due-diligence":
-        l += [f"**Terceros:** {p['terceros']}" + (" (" + ", ".join(f"{k}: {v}" for k, v in sorted(p["por_riesgo"].items())) + ")" if p["por_riesgo"] else "")
-              + f" · **Personas expuestas políticamente:** {p['pep']} · **Alertas abiertas:** {p['alertas_abiertas']}", "",
-              "Sin opinión jurídica ni calificación del tercero: los plazos son los que fijó la organización, y la decisión de vincular, mantener o reportar es de la persona.", ""]
+        l += [tx('**Terceros:** {0}', p['terceros']) + (" (" + ", ".join(f"{k}: {v}" for k, v in sorted(p["por_riesgo"].items())) + ")" if p["por_riesgo"] else "")
+              + tx(' · **Personas expuestas políticamente:** {0} · **Alertas abiertas:** {1}', p['pep'], p['alertas_abiertas']), "",
+              tx('Sin opinión jurídica ni calificación del tercero: los plazos son los que fijó la organización, y la decisión de vincular, mantener o reportar es de la persona.'), ""]
     elif comando == "reports-cases":
-        l += ["| Caso | Tipo | Recibido | Respondido | Días |", "|---|---|---|---|---|"]
+        l += [tx('| Caso | Tipo | Recibido | Respondido | Días |'), "|---|---|---|---|---|"]
         l += [f"| {x['id']} | {x.get('tipo') or '—'} | {x['recibido'] or '—'} | {x['respondido'] or 'abierto'} | {x['dias'] if x['dias'] is not None else '—'} |" for x in p["casos"]]
-        l += ["", f"Plazo de respuesta configurado: {p['plazo']} días. Sin datos de quién denunció.", ""]
+        l += ["", tx('Plazo de respuesta configurado: {0} días. Sin datos de quién denunció.', p['plazo']), ""]
     return l
 
 
@@ -969,22 +969,22 @@ def despertar(cfg: dict, rol: str, hoy: dt.date) -> dict:
         urgentes = [a for a in r["alertas"] if a["signal"] in ("notice_deadline_near", "renewal_notice_missed", "contract_expiring", "contract_obligation_overdue")]
         if urgentes and ultima("obligations-calendar") != hoy:
             toca.append("obligations-calendar")
-            motivo.append(f"{len(urgentes)} vencimientos, preavisos u obligaciones en la ventana")
+            motivo.append(tx('{0} vencimientos, preavisos u obligaciones en la ventana', len(urgentes)))
         u = ultima("contract-scan")
         if not u or (hoy - u).days >= 7:
             toca.insert(0, "contract-scan")
-            motivo.append("una vez por semana se procesan los contratos")
+            motivo.append(tx('una vez por semana se procesan los contratos'))
     else:
         periodo = cfg.get("period")
         r = constanza(cfg, periodo, hoy) if periodo else {"partes": {}}
         cerca = [o for o in (r["partes"].get("compliance-status") or {}).get("obligaciones", []) if o["estado"] in ("en plazo", "vencida") and o["limite"] and (fecha(o["limite"]) - hoy).days <= 7]
         if cerca and ultima("compliance-status") != hoy:
             toca.append("compliance-status")
-            motivo.append(f"{len(cerca)} obligaciones vencen en los próximos siete días o ya vencieron")
+            motivo.append(tx('{0} obligaciones vencen en los próximos siete días o ya vencieron', len(cerca)))
         u = ultima("compliance-scan")
         if not u or (hoy - u).days >= 7:
             toca.insert(0, "compliance-scan")
-            motivo.append("una vez por semana se procesa la carpeta")
+            motivo.append(tx('una vez por semana se procesa la carpeta'))
     return {"toca": toca, "motivo": motivo, "hoy": iso(hoy), "callado": not toca}
 
 
@@ -1002,7 +1002,7 @@ def calcular(cfg: dict, rol: str, a) -> tuple[dict, Path]:
     else:
         periodo = a.period or cfg.get("period")
         if not periodo:
-            raise SystemExit("falta el periodo: --period AAAA-MM o `period` en la configuración")
+            raise SystemExit(tx('falta el periodo: --period AAAA-MM o `period` en la configuración'))
         r = constanza(cfg, periodo, hoy)
         destino = cfg["_estado"] / "cumplimiento" / periodo / "resultados.json"
     escribir_json(destino, r)
@@ -1010,7 +1010,7 @@ def calcular(cfg: dict, rol: str, a) -> tuple[dict, Path]:
 
 
 def main() -> int:
-    ap = N.argumentos("El motor de Fidel y Constanza.")
+    ap = N.argumentos(tx('El motor de Fidel y Constanza.'))
     ap.add_argument("action", choices=["init", "config", "terminos", "aceptar", "inventario", "convertir",
                                        "compute", "reporte", "despertar", "responder", "corrida", "buscar-raiz", "marcar-raiz", "arranque", "dejar-listo", "selftest"])
     a = ap.parse_args()

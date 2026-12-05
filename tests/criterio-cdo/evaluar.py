@@ -31,6 +31,7 @@ AQUI = Path(__file__).resolve().parent
 RAIZ = AQUI.parent.parent
 sys.path.insert(0, str(RAIZ / "plugins" / "criterio-data-governance" / "scripts"))
 import datos as A  # noqa: E402
+_es = sys.modules["nucleo"].en_espanol  # el motivo en español, en cualquier idioma del informe
 
 MATERIAL = AQUI / "material"
 FAMILIA = json.loads((RAIZ / "families" / "criterio-cdo" / "familia.json").read_text(encoding="utf-8"))
@@ -63,7 +64,7 @@ def evaluar(carpeta: Path, agentes: list[str]) -> dict:
             obtenido |= {(a["signal"], a["key"]) for a in r["alertas"]}
             issues += [f"{ag}: {x}" for x in r["record_issues"]]
             # Un paquete de la fase 3 puede traer lo que su documento no dice (la fecha de revisión de la política): la clave lo declara.
-            np = [x for x in r["no_procesado"] if not any(t in x["motivo"] for t in clave.get("no_procesado_esperado") or [])]
+            np = [x for x in r["no_procesado"] if not any(t in _es(x["motivo"]) for t in clave.get("no_procesado_esperado") or [])]
             if np:
                 revisar.append(f"{ag}: no procesó {np}")
     esperado = {(x["signal"], x["key"]) for x in clave["esperado"] if any(x["signal"] in DE[a] for a in agentes)}

@@ -31,6 +31,77 @@ from pathlib import Path
 # Cada motor agrega aquí la importancia de sus señales: 1 es la más alta.
 SEVERIDAD: dict[str, int] = {}
 
+# ================================================================ el idioma del informe
+# El motor escribe en el idioma de `report.language`. Cada texto para personas pasa por `tx`, con su
+# plantilla en español; la traducción vive al lado del motor, en `<motor>.en.json`. Lo que se
+# compara —la señal, el monto, la clave— no cambia de idioma: la clave de una alerta sale siempre
+# del texto en español, así una corrida en inglés se califica contra la misma clave que en español.
+IDIOMAS = ("es", "en")
+IDIOMA = [(__import__("os").environ.get("CRITERIO_IDIOMA") or "es")[:2]]
+_EN: dict[str, str] = {}
+_ES_DE: dict[str, str] = {}
+_VAL: dict[str, str] = {}
+FALTAN: set[str] = set()
+
+
+def _catalogos() -> None:
+    for f in sorted(Path(__file__).resolve().parent.glob("*.en.json")):
+        try:
+            d = json.loads(f.read_text(encoding="utf-8"))
+            _EN.update(d.get("mensajes") or {})
+            _VAL.update(d.get("valores") or {})
+        except (OSError, ValueError):
+            pass
+
+
+_catalogos()
+
+
+def idioma(cfg: dict | str | None) -> str:
+    """Fija el idioma de lo que escribe el motor, de la configuración (`report.language`) o de un código.
+    CRITERIO_IDIOMA manda sobre la configuración: es como la puerta corre el material en los dos."""
+    v = cfg if isinstance(cfg, str) else ((cfg or {}).get("report") or {}).get("language")
+    import os
+    v = (os.environ.get("CRITERIO_IDIOMA") or v or "es")[:2].lower()
+    IDIOMA[0] = v if v in IDIOMAS + ("qa",) else "es"
+    return IDIOMA[0]
+
+
+def tx(plantilla: str, *args) -> str:
+    """Un texto para personas en el idioma del informe. La plantilla es la española, con {0}, {1}…"""
+    es = plantilla.format(*(_ES_DE.get(a, a) if isinstance(a, str) else a for a in args))
+    if IDIOMA[0] == "qa":
+        # La prueba del idioma: cada texto marcado, para que la puerta vea lo que depende de las palabras.
+        t = f"⟦{es}⟧"
+        _ES_DE[t] = es
+        return t
+    if IDIOMA[0] != "en":
+        return es
+    p = _EN.get(plantilla)
+    if p is None:
+        FALTAN.add(plantilla)
+        return es
+    # Un estado, un tipo o un nivel es un dato en español: se muestra traducido, se guarda como está.
+    t = p.format(*(_VAL.get(a, a) if isinstance(a, str) else a for a in args))
+    _ES_DE[t] = es
+    return t
+
+
+def tv(x):
+    """Un valor de lista cerrada —un estado, un tipo, un nivel— como se muestra en el idioma del informe."""
+    if not isinstance(x, str) or IDIOMA[0] == "es":
+        return x
+    if IDIOMA[0] == "qa":
+        return f"⟦{x}⟧" if x in _VAL else x
+    return _VAL.get(x, x)
+
+
+def en_espanol(t):
+    """El texto en español de lo que escribió `tx`: la clave de una alerta sale de aquí."""
+    return _ES_DE.get(t, t) if isinstance(t, str) else t
+
+# ================================================================ texto, números y fechas
+
 # ================================================================ texto, números y fechas
 
 
@@ -114,7 +185,7 @@ def revisar_pais(ent: dict) -> list[str]:
     c = (ent.get("country") or "").upper()
     if c in PAISES:
         return []
-    return [f"entity.country debe ser uno de {', '.join(PAISES)} en esta versión"]
+    return [tx('entity.country debe ser uno de {0} en esta versión', ', '.join(PAISES))]
 
 
 def mon(x) -> str:
@@ -185,7 +256,7 @@ def leer_json(p: Path, defecto=None):
     except FileNotFoundError:
         return defecto
     except json.JSONDecodeError as e:
-        raise SystemExit(f"{p}: JSON inválido: {e}")
+        raise SystemExit(tx('{0}: JSON inválido: {1}', p, e))
 
 
 def escribir_json(p: Path, d) -> None:
@@ -265,10 +336,10 @@ def pdf_filas(ruta: Path) -> list[list[str]]:
     import shutil
     import subprocess
     if not shutil.which("pdftotext"):
-        raise ValueError(f"{ruta.name}: para leer un PDF hace falta pdftotext (poppler); sin él, pide la exportación en Excel o CSV")
+        raise ValueError(tx('{0}: para leer un PDF hace falta pdftotext (poppler); sin él, pide la exportación en Excel o CSV', ruta.name))
     r = subprocess.run(["pdftotext", "-layout", str(ruta), "-"], capture_output=True, text=True, timeout=60)
     if r.returncode != 0:
-        raise ValueError(f"{ruta.name}: pdftotext terminó en {r.returncode}")
+        raise ValueError(tx('{0}: pdftotext terminó en {1}', ruta.name, r.returncode))
     nombres = {a for v in ALIAS.values() for a in v} | set(ALIAS)
     lineas = r.stdout.replace("\f", "\n").splitlines()
     cab, inicio = None, 0
@@ -278,7 +349,7 @@ def pdf_filas(ruta: Path) -> list[list[str]]:
             cab, inicio = c, i
             break
     if cab is None:
-        raise ValueError(f"{ruta.name}: el PDF no trae una tabla con texto (¿es un escaneo?); pide la exportación en Excel o CSV")
+        raise ValueError(tx('{0}: el PDF no trae una tabla con texto (¿es un escaneo?); pide la exportación en Excel o CSV', ruta.name))
     firma = [norm(x[2]) for x in cab]
     filas = [[x[2] for x in cab]]
     for l in lineas[inicio + 1:]:
@@ -304,7 +375,7 @@ def filas_de(ruta: Path) -> list[list[str]]:
         return csv_filas(ruta)
     if ext == ".pdf":
         return pdf_filas(ruta)
-    raise ValueError(f"{ruta.name}: una tabla llega en .csv, .xlsx o un PDF con texto, no en {ext}")
+    raise ValueError(tx('{0}: una tabla llega en .csv, .xlsx o un PDF con texto, no en {1}', ruta.name, ext))
 
 
 # Los nombres con que llega cada columna en las exportaciones, en español, portugués e inglés, y los que
@@ -495,7 +566,7 @@ def buscar(carpeta: Path, patron: str, pdf: bool = False) -> list[Path]:
 def cargar_config(ruta: Path) -> tuple[dict, Path]:
     cfg = leer_json(ruta)
     if cfg is None:
-        raise SystemExit(f"{ruta} no existe: corre el setup del agente")
+        raise SystemExit(tx('{0} no existe: corre el setup del agente', ruta))
     # Las rutas relativas se resuelven desde la carpeta donde vive `.criterio/`, no desde donde
     # esté parada la sesión: un `cd` previo dejaba el estado escrito en otra parte y levantaba
     # señales sobre una carpeta vacía.
@@ -510,6 +581,7 @@ def cargar_config(ruta: Path) -> tuple[dict, Path]:
         return p if p.is_absolute() else base / p
     cfg["_docs"], cfg["_estado"] = ruta_de("documents"), ruta_de("state")
     cfg["_raiz"] = base
+    idioma(cfg)
     return cfg, ruta
 
 
@@ -589,7 +661,7 @@ def inventario(docs: Path, estado: Path | None, est: dict) -> dict:
         if not cl["en_su_lugar"]:
             fuera.append({"archivo": r, "iria": cl["iria"]})
         if p.suffix.lower() not in legibles:
-            ilegibles.append({"archivo": r, "motivo": f"formato {p.suffix.lower() or 'sin extensión'} no soportado"})
+            ilegibles.append({"archivo": r, "motivo": tx('formato {0} no soportado', p.suffix.lower() or tx('sin extensión'))})
     borrados = sorted(set(previo.get("archivos", {})) - set(archivos))
     out = {"archivos": archivos, "total": len(archivos), "nuevos": nuevos, "cambiados": cambiados,
            "borrados": borrados, "fuera_de_lugar": fuera, "ilegibles": ilegibles,
@@ -608,7 +680,7 @@ def alerta(signal: str, detalle: str, cita: dict | list | None = None, monto: fl
            clave: str | None = None) -> dict:
     return {"signal": signal, "detail": detalle, "cite": cita, "amount": redondo(monto),
             "owner": responsable, "age_days": dias, "severity": severidad or SEVERIDAD.get(signal, 3),
-            "key": clave or detalle}
+            "key": clave or en_espanol(detalle)}
 
 
 def ordenar(alertas: list[dict]) -> list[dict]:
@@ -674,8 +746,7 @@ def compromisos(lista: list, hoy: dt.date, reprogramaciones: int) -> dict:
             veces -= 1
             arreglos.append({
                 "who": quien, "what": que, "field": "commitments.reschedules",
-                "fix": "la promesa no tenía fecha: la primera que se le puso va en "
-                       "original_due_date y sale de reschedules"})
+                "fix": tx('la promesa no tenía fecha: la primera que se le puso va en original_due_date y sale de reschedules')})
         # Un compromiso cumplido con acta ya no es un bloqueo: su historia queda en la ficha, pero
         # la señal es para lo que sigue abierto (ronda 5, minería).
         if veces >= reprogramaciones and st != "met":
@@ -703,12 +774,18 @@ NOMBRES = _nombres()
 
 def nombre_senal(s: str) -> str:
     """«Una tarea figura cumplida y ningún documento la sostiene (`close_task_done_without_evidence`)»."""
-    n = (NOMBRES.get("senales") or {}).get(s)
+    n = _nombres_en(NOMBRES).get("senales", {}).get(s) if IDIOMA[0] == "en" else None
+    n = n or (NOMBRES.get("senales") or {}).get(s)
     return f"{n} (`{s}`)" if n else f"`{s}`"
 
 
+def _nombres_en(d: dict) -> dict:
+    return d.get("en") or {}
+
+
 def nombre_comando(c: str) -> str:
-    return (NOMBRES.get("comandos") or {}).get(c) or c
+    n = _nombres_en(NOMBRES).get("comandos", {}).get(c) if IDIOMA[0] == "en" else None
+    return n or (NOMBRES.get("comandos") or {}).get(c) or c
 
 
 def _cita(c) -> str:
@@ -716,7 +793,7 @@ def _cita(c) -> str:
         return ""
     if isinstance(c, list):
         return " · ".join(_cita(x) for x in c if x)
-    return f"`{c.get('archivo')}`" + (f" fila {c['fila']}" if c.get("fila") else "")
+    return f"`{c.get('archivo')}`" + (tx(' fila {0}', c['fila']) if c.get("fila") else "")
 
 
 def marco_reporte(r: dict, comando: str, version: str, *, agente: str, senales: set | None, alcance: str,
@@ -730,29 +807,29 @@ def marco_reporte(r: dict, comando: str, version: str, *, agente: str, senales: 
     ident = f" ({ent['id']})" if ent.get("id") else ""
     alertas = [a for a in r["alertas"] if senales is None or a["signal"] in senales]
     l = [f"# {nombre_comando(comando)} · {ent.get('name')} · {alcance}", "",
-         f"**Entidad:** {ent.get('name')}{ident} · **Fecha de corte:** {r.get('corte')} · **Procesado:** {r.get('hoy')} · **Agente:** {agente}, versión {version}{extra} · **Comando:** `{comando}`", ""]
-    l += ["## Lo que hay que atender", ""]
+         tx('**Entidad:** {0}{1} · **Fecha de corte:** {2} · **Procesado:** {3} · **Agente:** {4}, versión {5}{6} · **Comando:** `{7}`', ent.get('name'), ident, r.get('corte'), r.get('hoy'), agente, version, extra, comando), ""]
+    l += [tx('## Lo que hay que atender'), ""]
     if alertas:
-        l += ["| # | Señal | Qué | Monto | Responsable | Días | Cita |", "|---|---|---|---|---|---|---|"]
+        l += [tx('| # | Señal | Qué | Monto | Responsable | Días | Cita |'), "|---|---|---|---|---|---|---|"]
         for i, a in enumerate(alertas, 1):
             l.append(f"| {i} | {nombre_senal(a['signal'])} | {a['detail'].replace('|', '/')} | {_m(a['amount'])} | {a['owner'] or '—'} | {a['age_days'] if a['age_days'] is not None else '—'} | {_cita(a['cite'])} |")
     else:
-        l.append("Nada abierto en lo que procesa este comando.")
-    l += ["", "## El resultado", ""]
+        l.append(tx('Nada abierto en lo que procesa este comando.'))
+    l += ["", tx('## El resultado'), ""]
     p = (r.get("partes") or {}).get(comando)
     # Un comando sin resultado propio —el barrido— lo dice, en lugar de dejar la sección vacía (CFO-16).
-    l += cuerpo(r, comando, p) or ["Este comando no tiene un resultado propio: lo que encontró está arriba, y cada revisión tiene su comando.", ""]
+    l += cuerpo(r, comando, p) or [tx('Este comando no tiene un resultado propio: lo que encontró está arriba, y cada revisión tiene su comando.'), ""]
     no = list(r.get("no_procesado") or []) + list((p or {}).get("no_procesado") or [])
-    l += ["## Lo que no se pudo procesar", ""]
-    l += [f"- `{x['archivo']}`: {x['motivo']}" for x in no] or ["Todo lo que llegó se procesó."]
-    l += ["", "## Las preguntas que hizo", ""]
-    l += [f"- {q['question']} → {q['answer']}" for q in (r.get("preguntas") or [])] or ["Ninguna en esta corrida."]
+    l += [tx('## Lo que no se pudo procesar'), ""]
+    l += [f"- `{x['archivo']}`: {x['motivo']}" for x in no] or [tx('Todo lo que llegó se procesó.')]
+    l += ["", tx('## Las preguntas que hizo'), ""]
+    l += [f"- {q['question']} → {q['answer']}" for q in (r.get("preguntas") or [])] or [tx('Ninguna en esta corrida.')]
     citas = sorted({c["archivo"] for a in alertas for c in (a["cite"] if isinstance(a["cite"], list) else [a["cite"]]) if c and c.get("archivo")})
     fuentes = sorted(set((p or {}).get("fuentes") or []))
-    l += ["", "## Fuentes", ""]
-    l += [f"- `{c}`" for c in citas] or ["- Sin documentos citados."]
+    l += ["", tx('## Fuentes'), ""]
+    l += [f"- `{c}`" for c in citas] or [tx('- Sin documentos citados.')]
     if fuentes:
-        l.append("- Fuentes técnicas: " + ", ".join(fuentes) + f" (families/{familia}/FUENTES.es.md)")
+        l.append(tx('- Fuentes técnicas: ') + ", ".join(fuentes) + tx(' (families/{0}/FUENTES.es.md)', familia))
     return "\n".join(l) + "\n"
 
 
@@ -798,13 +875,13 @@ def corrida(estado: Path, que: str, salida: Path | None, caso: str | None, nota:
                "hallazgos": len(alertas) if r is not None else None, "por_senal": dict(por_senal.most_common()),
                "por_caso": {k: sorted(v) for k, v in sorted(por_caso.items())}, "salida": bool(cuerpo),
                "escrita": time.time(), "nota": nota}
-    lineas = [f"# Corrida del {hoy.isoformat()} · {nombre_comando(que)}", "",
-              (f"Caso: {caso} · " if caso else "") + (f"{len(alertas)} hallazgos" if r is not None else "sin cálculo"), ""]
+    lineas = [tx('# Corrida del {0} · {1}', hoy.isoformat(), nombre_comando(que)), "",
+              (tx('Caso: {0} · ', caso) if caso else "") + (tx('{0} hallazgos', len(alertas)) if r is not None else tx('sin cálculo')), ""]
     if por_senal:
-        lineas += ["| Señal | Hallazgos |", "|---|---:|"] + [f"| {nombre_senal(s)} | {k} |" for s, k in por_senal.most_common()] + [""]
+        lineas += [tx('| Señal | Hallazgos |'), "|---|---:|"] + [f"| {nombre_senal(s)} | {k} |" for s, k in por_senal.most_common()] + [""]
     if nota:
         lineas += [nota, ""]
-    lineas += ["## Lo que produjo", "", cuerpo or "_(el comando no dejó su salida)_", ""]
+    lineas += [tx('## Lo que produjo'), "", cuerpo or tx('_(el comando no dejó su salida)_'), ""]
     (carpeta / f"{ident}.md").write_text("\n".join(lineas), encoding="utf-8")
     previas.append(entrada)
     escribir_json(f, previas)
@@ -831,7 +908,7 @@ def responder_peticion(estado: Path, ident: str, hoy: dt.date, respuesta: str | 
     f = estado / "peticiones" / f"{ident}.json"
     p = leer_json(f, None)
     if not isinstance(p, dict) or not re.fullmatch(r"[A-Za-z0-9._-]+", ident):
-        return {"ok": False, "motivo": f"no hay petición {ident}"}
+        return {"ok": False, "motivo": tx('no hay petición {0}', ident)}
     p["respondida"] = hoy.isoformat()
     if respuesta and respuesta.strip():
         p["respuesta"] = respuesta.strip()[:2000]
@@ -897,7 +974,7 @@ def _pdf_tabla(ruta: Path, titulo: list[str], filas: list[list], columnas: list[
         flujo += linea(f, y)
         y -= cuerpo + 5
     paginas.append(flujo)
-    objs = ["<< /Type /Catalog /Pages 2 0 R /Lang (es) >>", None,
+    objs = [tx('<< /Type /Catalog /Pages 2 0 R /Lang (es) >>'), None,
             "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>"]
     kids = []
     for pg in paginas:
@@ -962,11 +1039,11 @@ def _despertar_uno(ruta: Path, rol: str, despertar, hoy: dt.date, que: str | Non
     d["config"] = str(ruta)
     if d["callado"] and registrar and que:
         nombre = (cfg.get("entity") or {}).get("name") or ruta.parent.name
-        d["linea"] = f"Nada que hacer hoy, {hoy.isoformat()}, en {nombre}: no tocaba nada y nadie dejó peticiones."
-        salida = cfg["_estado"] / "corridas" / f"salida-{que}.md"
+        d["linea"] = tx('Nada que hacer hoy, {0}, en {1}: no tocaba nada y nadie dejó peticiones.', hoy.isoformat(), nombre)
+        salida = cfg["_estado"] / "corridas" / tx('salida-{0}.md', que)
         salida.parent.mkdir(parents=True, exist_ok=True)
         salida.write_text(d["linea"] + "\n", encoding="utf-8")
-        d["registrado"] = corrida(cfg["_estado"], que, salida, None, "no tocaba nada", hoy, None, plugin(aqui)["version"])["id"]
+        d["registrado"] = corrida(cfg["_estado"], que, salida, None, tx('no tocaba nada'), hoy, None, plugin(aqui)["version"])["id"]
     return d
 
 
@@ -1045,7 +1122,7 @@ def despachar(a, ap, *, aqui: Path, rol: str, estructura_json: Path, subcarpetas
         # llamada: el reloj pregunta una vez, no una por entidad.
         rutas = sorted((Path.cwd() / ".criterio" / (area or rol)).glob("*/config.json"))
         if not rutas:
-            print(json.dumps({"ok": False, "motivo": f"no hay ninguna configuración en .criterio/{area or rol}/: corre el setup del agente"},
+            print(json.dumps({"ok": False, "motivo": tx('no hay ninguna configuración en .criterio/{0}/: corre el setup del agente', area or rol)},
                              ensure_ascii=False))
             return 1
         ds = [_despertar_uno(r, rol, despertar, _hoy(a), a.what, a.registrar, aqui) for r in rutas]
@@ -1070,8 +1147,7 @@ def despachar(a, ap, *, aqui: Path, rol: str, estructura_json: Path, subcarpetas
         print(json.dumps(r, ensure_ascii=False, indent=2))
         return 0 if r["ok"] else 1
     if area and getattr(a, "config", None) and Path(a.config).resolve().parent.parent.name != area:
-        print(json.dumps({"ok": False, "motivo": f"{a.config} no es una configuración de este agente: la suya va en "
-                          f".criterio/{area}/<entidad>/config.json, aunque comparta el estado con otro agente"},
+        print(json.dumps({"ok": False, "motivo": tx('{0} no es una configuración de este agente: la suya va en .criterio/{1}/<entidad>/config.json, aunque comparta el estado con otro agente', a.config, area)},
                          ensure_ascii=False))
         return 1
     if a.action in ("terminos", "aceptar"):
@@ -1147,7 +1223,7 @@ def despachar(a, ap, *, aqui: Path, rol: str, estructura_json: Path, subcarpetas
             ap.error("--what es el comando cuyo reporte se escribe")
         r, destino = calcular(cfg, rol, a)
         md = reporte(r, a.what, plugin(aqui)["version"])
-        (destino.parent / f"reporte-{a.what}.md").write_text(md, encoding="utf-8")
+        (destino.parent / tx('reporte-{0}.md', a.what)).write_text(md, encoding="utf-8")
         print(md)
         return 0
     if a.action == "despertar":

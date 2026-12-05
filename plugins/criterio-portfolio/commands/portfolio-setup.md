@@ -202,3 +202,7 @@ python3 "${CLAUDE_PLUGIN_ROOT}/scripts/portafolio.py" corrida --state <estado> -
 ```
 
 Aquí no va `corrida-inicio`: el tiempo de este comando es el de una conversación, y lo que vale es la nota. La corrida deja `<estado>/corridas/<fecha>-portfolio-setup-<n>.md` y su HTML, que es la evidencia que el portal muestra.
+
+## El idioma del informe
+
+El reporte sale en el idioma de `report.language`, `es` o `en`. Si la persona escribe en inglés o lo pide, deja `en` y sigue en inglés; si no, queda `es`. No es una pregunta más: se toma de la conversación y se dice en el resumen de lo que quedó configurado. Las señales, los montos y las claves son los mismos en los dos idiomas: un informe en inglés se compara con uno en español.

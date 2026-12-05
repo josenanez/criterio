@@ -54,6 +54,7 @@ from pathlib import Path
 AQUI = Path(__file__).resolve().parent
 sys.path.insert(0, str(AQUI))
 import nucleo as N  # noqa: E402
+from nucleo import tx, tv  # noqa: E402,F401
 from nucleo import (  # noqa: E402
     ALIAS, Tabla, _PAIS, _csv, _hoy, _m, _xlsx, alerta, buscar, escribir_json, fecha, filas_de,
     fin_de_mes, ident, inicio_de_mes, iso, leer_json, marco_reporte, mon, norm, numero, ordenar,
@@ -244,12 +245,12 @@ def leer_exportacion(ruta: Path, cfg: dict) -> dict:
     crm = cfg.get("crm") or {}
     filas = filas_de(ruta)
     if not filas:
-        return {"ruta": ruta, "error": "la exportación está vacía"}
+        return {"ruta": ruta, "error": tx('la exportación está vacía')}
     i = _cabecera(filas)
     cab = [norm(x) for x in filas[i]]
     fmt = formato(cab)
     if crm.get("format") and fmt not in ("historia",) and crm["format"] != fmt and not (crm["format"] == "generico"):
-        return {"ruta": ruta, "error": f"la configuración dice {crm['format']} y las columnas son de {fmt}"}
+        return {"ruta": ruta, "error": tx('la configuración dice {0} y las columnas son de {1}', crm['format'], fmt)}
     mapa = _mapa(cab, fmt, crm.get("columns"))
     if fmt == "historia":
         faltan = [k for k in ("id", "campo", "anterior", "nuevo") if k not in mapa]
@@ -295,17 +296,17 @@ def exportaciones(cfg: dict) -> tuple[list[dict], list[dict], list[dict]]:
         if e.get("error"):
             no_proc.append({"archivo": rel(p, docs), "motivo": e["error"]})
         elif e["faltan"]:
-            no_proc.append({"archivo": rel(p, docs), "motivo": f"faltan las columnas {', '.join(e['faltan'])}: el mapeo de la configuración (`crm.columns`) dice cuál es cada una"})
+            no_proc.append({"archivo": rel(p, docs), "motivo": tx('faltan las columnas {0}: el mapeo de la configuración (`crm.columns`) dice cuál es cada una', ', '.join(e['faltan']))})
         elif e["formato"] == "historia":
             historia.append(e)
         elif not e["fecha"]:
-            no_proc.append({"archivo": rel(p, docs), "motivo": "sin la fecha de la exportación en el nombre (AAAA-MM-DD): sin ella no se sabe qué cambió"})
+            no_proc.append({"archivo": rel(p, docs), "motivo": tx('sin la fecha de la exportación en el nombre (AAAA-MM-DD): sin ella no se sabe qué cambió')})
         else:
             snaps.append(e)
     if not snaps and carpeta.is_dir():
-        no_proc.append({"archivo": "10-crm/", "motivo": "no hay una exportación de oportunidades con su fecha"})
+        no_proc.append({"archivo": "10-crm/", "motivo": tx('no hay una exportación de oportunidades con su fecha')})
     elif not carpeta.is_dir():
-        no_proc.append({"archivo": "10-crm/", "motivo": "no está la carpeta de las exportaciones del CRM"})
+        no_proc.append({"archivo": "10-crm/", "motivo": tx('no está la carpeta de las exportaciones del CRM')})
     return sorted(snaps, key=lambda e: e["fecha"]), historia, no_proc
 
 
@@ -364,11 +365,11 @@ def etapas(cfg: dict, no_proc: list) -> dict[str, dict]:
     docs = cfg["_docs"]
     f = buscar(docs / "00-referencia", "etapas")
     if not f:
-        no_proc.append({"archivo": "00-referencia/", "motivo": "no está la tabla de etapas"})
+        no_proc.append({"archivo": "00-referencia/", "motivo": tx('no está la tabla de etapas')})
         return {}
     t = Tabla(f[0], ["etapa", "orden", "probabilidad"], ["exige", "tipo_etapa"], (cfg.get("columns") or {}).get("stages"))
     if t.faltan:
-        no_proc.append({"archivo": rel(t.ruta, docs), "motivo": f"faltan las columnas {', '.join(t.faltan)}"})
+        no_proc.append({"archivo": rel(t.ruta, docs), "motivo": tx('faltan las columnas {0}', ', '.join(t.faltan))})
         return {}
     filas = sorted(t.filas, key=lambda x: numero(x["orden"]) or 0)
     out, acumulado = {}, []
@@ -389,11 +390,11 @@ def _cuentas(cfg: dict, no_proc: list) -> dict[str, str]:
     docs = cfg["_docs"]
     f = buscar(docs / "00-referencia", "cuentas")
     if not f:
-        no_proc.append({"archivo": "00-referencia/", "motivo": "no está la tabla de cuentas: sin ella no se cruza lo ganado con Fidel ni con Clara"})
+        no_proc.append({"archivo": "00-referencia/", "motivo": tx('no está la tabla de cuentas: sin ella no se cruza lo ganado con Fidel ni con Clara')})
         return {}
     t = Tabla(f[0], ["cuenta", "identificacion"], ["nombre_cuenta"], (cfg.get("columns") or {}).get("accounts"))
     if t.faltan:
-        no_proc.append({"archivo": rel(t.ruta, docs), "motivo": f"faltan las columnas {', '.join(t.faltan)}"})
+        no_proc.append({"archivo": rel(t.ruta, docs), "motivo": tx('faltan las columnas {0}', ', '.join(t.faltan))})
         return {}
     out = {}
     for x in t.filas:
@@ -442,7 +443,7 @@ def embudo(cfg: dict, no_proc: list) -> dict:
                        "actividad": "ultima_actividad" in s["columnas"]})
     desconocidas = sorted({o["etapa"] for c in cortes[-1:] for o in c["ops"].values() if not o["etapa_conocida"]} - {None, ""}) if et else []
     for x in desconocidas:
-        no_proc.append({"archivo": cortes[-1]["archivo"], "motivo": f"la etapa «{x}» no está en la tabla de etapas"})
+        no_proc.append({"archivo": cortes[-1]["archivo"], "motivo": tx('la etapa «{0}» no está en la tabla de etapas', x)})
     # Las veces que se corrió cada cierre, del historial si llega (F-03) o de un corte a otro.
     corridas: dict[str, list] = {}
     if historia:
@@ -485,38 +486,38 @@ def revisar_ficha_augusto(f: dict) -> list[str]:
     for i, e in enumerate(f.get("evidence") or []):
         for k in ("opportunity", "type", "source"):
             if not e.get(k):
-                p.append(f"evidence[{i}]: falta {k}")
+                p.append(tx('evidence[{0}]: falta {1}', i, k))
         if e.get("date") and not fecha(e["date"]):
-            p.append(f"evidence[{i}]: date no es una fecha; una fecha que nadie dijo se deja vacía")
+            p.append(tx('evidence[{0}]: date no es una fecha; una fecha que nadie dijo se deja vacía', i))
         if e.get("amount") not in (None, "") and numero(e.get("amount")) is None:
-            p.append(f"evidence[{i}]: amount no es un número")
+            p.append(tx('evidence[{0}]: amount no es un número', i))
         if _con_contacto(e):
-            p.append(f"evidence[{i}]: trae un correo o un teléfono; los datos de contacto de los clientes no entran a la ficha")
+            p.append(tx('evidence[{0}]: trae un correo o un teléfono; los datos de contacto de los clientes no entran a la ficha', i))
     d = f.get("declared_forecast")
     if d is not None and (not isinstance(d, dict) or numero(d.get("value")) is None or not d.get("source")):
-        p.append("declared_forecast: lleva value, source y date, o no va")
+        p.append(tx('declared_forecast: lleva value, source y date, o no va'))
     for i, q in enumerate(f.get("questions") or []):
         if not q.get("question") or "answer" not in q:
-            p.append(f"questions[{i}]: lleva question y answer")
+            p.append(tx('questions[{0}]: lleva question y answer', i))
     return p
 
 
 def revisar_ficha_valeria(f: dict) -> list[str]:
     p = []
     for i, q in enumerate(f.get("quotes") or []):
-        qid = q.get("id") or f"quotes[{i}]"
+        qid = q.get("id") or tx('quotes[{0}]', i)
         for k in ("id", "opportunity", "source"):
             if not q.get(k):
-                p.append(f"{qid}: falta {k}")
+                p.append(tx('{0}: falta {1}', qid, k))
         if numero(q.get("discount_pct")) is None:
-            p.append(f"{qid}: discount_pct no es un número; un descuento que el documento no trae es 0")
+            p.append(tx('{0}: discount_pct no es un número; un descuento que el documento no trae es 0', qid))
         if q.get("approved_on") and not fecha(q["approved_on"]):
-            p.append(f"{qid}: approved_on no es una fecha")
+            p.append(tx('{0}: approved_on no es una fecha', qid))
         if _con_contacto(q):
-            p.append(f"{qid}: trae un correo o un teléfono; los datos de contacto de los clientes no entran a la ficha")
+            p.append(tx('{0}: trae un correo o un teléfono; los datos de contacto de los clientes no entran a la ficha', qid))
     for i, q in enumerate(f.get("questions") or []):
         if not q.get("question") or "answer" not in q:
-            p.append(f"questions[{i}]: lleva question y answer")
+            p.append(tx('questions[{0}]: lleva question y answer', i))
     return p
 
 
@@ -556,33 +557,33 @@ def revisar_config(cfg: dict, rol: str) -> list[str]:
     ent = cfg.get("entity") or {}
     for k in ("id", "name", "country"):
         if not ent.get(k):
-            p.append(f"entity.{k} vacío")
+            p.append(tx('entity.{0} vacío', k))
     p += N.revisar_pais(ent)
     for k, n in (("_docs", "documents"), ("_estado", "state")):
         if cfg.get(k) is None:
-            p.append(f"paths.{n} vacío")
+            p.append(tx('paths.{0} vacío', n))
     if cfg.get("_docs") and not cfg["_docs"].is_dir():
-        p.append(f"la carpeta de documentos {cfg['_docs']} no existe")
+        p.append(tx('la carpeta de documentos {0} no existe', cfg['_docs']))
     if cfg.get("_docs") and cfg.get("_estado"):
         try:
             cfg["_estado"].resolve().relative_to(cfg["_docs"].resolve())
-            p.append("el estado no puede vivir dentro de la carpeta de documentos: ahí lo tomaría por un documento")
+            p.append(tx('el estado no puede vivir dentro de la carpeta de documentos: ahí lo tomaría por un documento'))
         except ValueError:
             pass
     if not re.fullmatch(r"\d{4}-\d{2}", str(cfg.get("period") or "")):
-        p.append("period vacío: el periodo comercial que se evalúa, AAAA-MM")
+        p.append(tx('period vacío: el periodo comercial que se evalúa, AAAA-MM'))
     fmt = (cfg.get("crm") or {}).get("format")
     if fmt not in (None, "salesforce", "hubspot", "dynamics", "zoho", "generico"):
-        p.append("crm.format es salesforce, hubspot, dynamics, zoho o generico")
+        p.append(tx('crm.format es salesforce, hubspot, dynamics, zoho o generico'))
     # En HubSpot la empresa asociada va en su propia columna, con un nombre que la exportación no
     # fija (F-05): sin decir cuál es, lo ganado no se cruza con lo facturado (CCO-3).
     if fmt == "hubspot" and not ((cfg.get("crm") or {}).get("columns") or {}).get("cuenta"):
-        p.append("crm.columns.cuenta vacío: en HubSpot la empresa asociada va en su propia columna; di cuál es con su cabecera tal cual")
+        p.append(tx('crm.columns.cuenta vacío: en HubSpot la empresa asociada va en su propia columna; di cuál es con su cabecera tal cual'))
     if rol == "valeria":
         rv = cfg.get("revenue") or {}
         for k in ("contract_records", "invoice_records"):
             if not rv.get(k):
-                p.append(f"revenue.{k} vacío: dónde están las fichas de {'Fidel' if k == 'contract_records' else 'Clara'}")
+                p.append(tx('revenue.{0} vacío: dónde están las fichas de {1}', k, 'Fidel' if k == 'contract_records' else 'Clara'))
     return p
 
 
@@ -614,7 +615,7 @@ def perdidos(cfg: dict, ops: dict, hoy: dt.date) -> dict:
         return out
     t = Tabla(f[0], ["cuenta", "fecha"], ["nombre", "motivo"], (cfg.get("columns") or {}).get("churn"))
     if t.faltan:
-        out["no_procesado"].append({"archivo": rel(t.ruta, docs), "motivo": f"faltan las columnas {', '.join(t.faltan)}"})
+        out["no_procesado"].append({"archivo": rel(t.ruta, docs), "motivo": tx('faltan las columnas {0}', ', '.join(t.faltan))})
         return out
     abiertas: dict[str, list] = {}
     for o in ops.values():
@@ -627,10 +628,9 @@ def perdidos(cfg: dict, ops: dict, hoy: dt.date) -> dict:
         out["clientes"].append({"cuenta": x["cuenta"], "nombre": x.get("nombre") or None, "fecha": iso(fp), "motivo": x.get("motivo") or None,
                                 "abiertas": [o["id"] for o in sigue]})
         if not (x.get("motivo") or "").strip():
-            out["alertas"].append(alerta("churn_without_reason", f"{nom}: se perdió el {iso(fp)} y no tiene un motivo registrado", cita, clave=f"perdido_sin_motivo:{k}"))
+            out["alertas"].append(alerta("churn_without_reason", tx('{0}: se perdió el {1} y no tiene un motivo registrado', nom, iso(fp)), cita, clave=f"perdido_sin_motivo:{k}"))
         if sigue:
-            out["alertas"].append(alerta("churned_account_in_pipeline", f"{nom}: se perdió el {iso(fp)} y sigue con {len(sigue)} oportunidad"
-                                         f"{'es' if len(sigue) != 1 else ''} abierta{'s' if len(sigue) != 1 else ''} en el embudo ({', '.join(o['id'] for o in sigue)})",
+            out["alertas"].append(alerta("churned_account_in_pipeline", tx('{0}: se perdió el {1} y sigue con {2} oportunidad{3} abierta{4} en el embudo ({5})', nom, iso(fp), len(sigue), 'es' if len(sigue) != 1 else '', 's' if len(sigue) != 1 else '', ', '.join(o['id'] for o in sigue)),
                                          cita, monto=sum(o.get("monto") or 0 for o in sigue), clave=f"perdido_en_embudo:{k}"))
     return out
 
@@ -657,7 +657,7 @@ def augusto(cfg: dict, periodo: str, hoy: dt.date) -> dict:
     for p in sorted(x for x in carpeta.rglob("*") if x.is_file() and not x.name.startswith(".")) if carpeta.is_dir() else []:
         r = rel(p, docs)
         if r not in en_ficha and any(norm(p.name).startswith(norm(k) + "_") for k in ops):
-            problemas.append(f"{r} es evidencia de una oportunidad del embudo y no está en la ficha: corre pipeline-scan")
+            problemas.append(tx('{0} es evidencia de una oportunidad del embudo y no está en la ficha: corre pipeline-scan', r))
 
     def con_evidencia(o: dict) -> list[str]:
         """Los documentos que exige su etapa y que la ficha no tiene."""
@@ -680,13 +680,13 @@ def augusto(cfg: dict, periodo: str, hoy: dt.date) -> dict:
                 "tipo": o["tipo"], "falta": faltan, "dias_sin_actividad": dias, "veces_corrido": len(veces)}
         filas.append(fila)
         if faltan and (o["tipo"] == ABIERTA or en_periodo):
-            al.append(alerta("stage_without_evidence", f"{k} · {o['nombre'] or ''}: está en «{o['etapa']}» y la ficha no tiene {', '.join(NOMBRE_DOC.get(f, f.replace('_', ' ')) for f in faltan)}",
+            al.append(alerta("stage_without_evidence", tx('{0} · {1}: está en «{2}» y la ficha no tiene {3}', k, o['nombre'] or '', o['etapa'], ', '.join(NOMBRE_DOC.get(f, f.replace('_', ' ')) for f in faltan)),
                              o["cita"], o["monto"], clave=f"etapa:{k}"))
         if o["tipo"] == ABIERTA and dias is not None and dias > dias_det:
-            al.append(alerta("stalled_opportunity", f"{k} · {o['nombre'] or ''}: abierta en «{o['etapa']}», sin actividad desde el {iso(ultima)} ({dias} días)",
+            al.append(alerta("stalled_opportunity", tx('{0} · {1}: abierta en «{2}», sin actividad desde el {3} ({4} días)', k, o['nombre'] or '', o['etapa'], iso(ultima), dias),
                              o["cita"], o["monto"], dias=dias, clave=f"detenida:{k}"))
         if o["tipo"] == ABIERTA and len(veces) > moves:
-            al.append(alerta("close_date_slipped", f"{k} · {o['nombre'] or ''}: la fecha de cierre se corrió {len(veces)} veces, de {veces[0]['de']} a {veces[-1]['a']}",
+            al.append(alerta("close_date_slipped", tx('{0} · {1}: la fecha de cierre se corrió {2} veces, de {3} a {4}', k, o['nombre'] or '', len(veces), veces[0]['de'], veces[-1]['a']),
                              [v["cita"] for v in veces][-3:], o["monto"], clave=f"corre:{k}"))
 
     # 4 · Pronóstico sin respaldo.
@@ -699,11 +699,11 @@ def augusto(cfg: dict, periodo: str, hoy: dt.date) -> dict:
     comprometido = numero(dec.get("value")) if dec else None
     tol = umbral(cfg, "forecast_tolerance_pct")
     if comprometido is not None and comprometido > respaldo * (1 + tol / 100) + 0.005:
-        al.append(alerta("forecast_unsupported", f"{periodo}: se comprometieron {mon(comprometido)} y lo cerrado más lo ponderado con evidencia suma {mon(respaldo)}; la tolerancia es {tol} %",
+        al.append(alerta("forecast_unsupported", tx('{0}: se comprometieron {1} y lo cerrado más lo ponderado con evidencia suma {2}; la tolerancia es {3} %', periodo, mon(comprometido), mon(respaldo), tol),
                          [{"archivo": dec.get("source")}] + ([{"archivo": ultimo["archivo"]}] if ultimo["archivo"] else []),
                          comprometido - respaldo, clave=f"pronostico:{periodo}"))
     elif comprometido is None:
-        no_proc.append({"archivo": "20-comite/", "motivo": f"la ficha no trae el pronóstico comprometido de {periodo}: sin él no se compara"})
+        no_proc.append({"archivo": "20-comite/", "motivo": tx('la ficha no trae el pronóstico comprometido de {0}: sin él no se compara', periodo)})
 
     # 5 · Meta contra lo cerrado, por línea si la meta la trae; nunca por persona.
     metas = []
@@ -711,7 +711,7 @@ def augusto(cfg: dict, periodo: str, hoy: dt.date) -> dict:
     if mf:
         t = Tabla(mf[0], ["periodo", "meta"], ["linea"], (cfg.get("columns") or {}).get("targets"))
         if t.faltan:
-            no_proc.append({"archivo": rel(t.ruta, docs), "motivo": f"faltan las columnas {', '.join(t.faltan)}"})
+            no_proc.append({"archivo": rel(t.ruta, docs), "motivo": tx('faltan las columnas {0}', ', '.join(t.faltan))})
         else:
             umb = umbral(cfg, "target_threshold_pct")
             for x in t.filas:
@@ -726,10 +726,10 @@ def augusto(cfg: dict, periodo: str, hoy: dt.date) -> dict:
                 metas.append({"linea": linea or "total", "meta": redondo(meta), "esperado": redondo(esperado), "cerrado": redondo(cer),
                               "desviacion_pct": redondo(desv)})
                 if desv is not None and abs(desv) > umb:
-                    al.append(alerta("target_vs_closed", f"{periodo}{' · ' + linea if linea else ''}: cerrado {mon(cer)} contra {mon(esperado)} esperado al corte ({pct(frac * 100)} % del periodo de una meta de {mon(meta)}): {pct(desv)} %",
+                    al.append(alerta("target_vs_closed", tx('{0}{1}: cerrado {2} contra {3} esperado al corte ({4} % del periodo de una meta de {5}): {6} %', periodo, ' · ' + linea if linea else '', mon(cer), mon(esperado), pct(frac * 100), mon(meta), pct(desv)),
                                      t.cita(x, docs), cer - esperado, clave=f"meta:{periodo}" + (f":{norm(linea)}" if linea else "")))
     else:
-        no_proc.append({"archivo": "00-referencia/", "motivo": "no está la tabla de metas"})
+        no_proc.append({"archivo": "00-referencia/", "motivo": tx('no está la tabla de metas')})
 
     # Qué cambió entre la exportación anterior y la última.
     cambios = {"nuevas": [], "ganadas": [], "perdidas": [], "etapa": [], "monto": [], "cierre": []}
@@ -743,7 +743,7 @@ def augusto(cfg: dict, periodo: str, hoy: dt.date) -> dict:
             if o["tipo"] != p["tipo"] and o["tipo"] in (GANADA, PERDIDA):
                 cambios["ganadas" if o["tipo"] == GANADA else "perdidas"].append(k)
             elif o["etapa"] != p["etapa"]:
-                cambios["etapa"].append(f"{k}: {p['etapa']} → {o['etapa']}")
+                cambios["etapa"].append(f"{k}: {tv(p['etapa'])} → {tv(o['etapa'])}")
             if o["monto"] != p["monto"]:
                 cambios["monto"].append(f"{k}: {mon(p['monto'])} → {mon(o['monto'])}")
             if o["cierre"] != p["cierre"]:
@@ -765,7 +765,7 @@ def augusto(cfg: dict, periodo: str, hoy: dt.date) -> dict:
         "target-check": {"metas": metas, "transcurrido_pct": redondo(frac * 100)},
     }
     # Lo que vence, para Rostrum: las oportunidades abiertas que cierran en los próximos 30 días sin su evidencia.
-    vence = sorted(({"fecha": iso(o["cierre"]), "que": f"{o['id']} · cierre esperado sin {', '.join(con_evidencia(o))}", "caso": periodo,
+    vence = sorted(({"fecha": iso(o["cierre"]), "que": tx('{0} · cierre esperado sin {1}', o['id'], ', '.join(con_evidencia(o))), "caso": periodo,
                      "estado": "pendiente", "comando": "pipeline-check"}
                     for o in ops.values() if o["tipo"] == ABIERTA and o["cierre"] and 0 <= (o["cierre"] - hoy).days <= 30 and con_evidencia(o)),
                    key=lambda v: (v["fecha"], v["que"]))
@@ -830,7 +830,7 @@ def precios_facturados(cfg: dict, periodo: str) -> dict:
     ti = Tabla(fi[0], ["factura", "producto", "precio_unitario"], ["fecha", "cliente", "cantidad", "descuento_pct"], (cfg.get("columns") or {}).get("invoice_lines"))
     for x in (tl, ti):
         if x.faltan:
-            out["no_procesado"].append({"archivo": rel(x.ruta, docs), "motivo": f"faltan las columnas {', '.join(x.faltan)}"})
+            out["no_procesado"].append({"archivo": rel(x.ruta, docs), "motivo": tx('faltan las columnas {0}', ', '.join(x.faltan))})
     if tl.faltan or ti.faltan:
         return out
     tol = umbral(cfg, "amount_tolerance") if "amount_tolerance" in DEFECTOS["thresholds"] else 0.01
@@ -844,7 +844,7 @@ def precios_facturados(cfg: dict, periodo: str) -> dict:
         pu = numero(x["precio_unitario"])
         if not vig:
             out["sin_lista"] += 1
-            out["alertas"].append(alerta("invoice_product_not_in_list", f"factura {x['factura']}: {x['producto']} no está en la lista de precios vigente el {iso(d)}",
+            out["alertas"].append(alerta("invoice_product_not_in_list", tx('factura {0}: {1} no está en la lista de precios vigente el {2}', x['factura'], x['producto'], iso(d)),
                                          ti.cita(x, docs), clave=f"lista:{ident(x['factura'])}:{norm(x['producto'])}"))
             continue
         lp = vig[-1][1]
@@ -853,8 +853,8 @@ def precios_facturados(cfg: dict, periodo: str) -> dict:
         if pu is not None and esperado is not None and abs(pu - esperado) > max(tol or 0.01, 0.01):
             out["distintas"] += 1
             cant = numero(x.get("cantidad")) or 1
-            out["alertas"].append(alerta("invoice_price_differs_from_list", f"factura {x['factura']}: {x['producto']} a {mon(pu)} y la lista dice {mon(lp)}"
-                                         + (f" menos {desc:g} % de descuento, {mon(esperado)}" if desc else ""),
+            out["alertas"].append(alerta("invoice_price_differs_from_list", tx('factura {0}: {1} a {2} y la lista dice {3}', x['factura'], x['producto'], mon(pu), mon(lp))
+                                         + (tx(' menos {0:g} % de descuento, {1}', desc, mon(esperado)) if desc else ""),
                                          [ti.cita(x, docs), tl.cita(vig[-1][2], docs)], (pu - esperado) * cant, clave=f"precio:{ident(x['factura'])}:{norm(x['producto'])}"))
     return out
 
@@ -878,13 +878,13 @@ def valeria(cfg: dict, periodo: str, hoy: dt.date) -> dict:
     if mf:
         t = Tabla(mf[0], ["nivel", "tope"], ["aprueba"], cols.get("discounts"))
         if t.faltan:
-            no_proc.append({"archivo": rel(t.ruta, docs), "motivo": f"faltan las columnas {', '.join(t.faltan)}"})
+            no_proc.append({"archivo": rel(t.ruta, docs), "motivo": tx('faltan las columnas {0}', ', '.join(t.faltan))})
         else:
             niveles = sorted(({"nivel": x["nivel"], "tope": numero(x["tope"]) or 0.0, "aprueba": norm(x.get("aprueba")),
                               "quien": str(x.get("aprueba") or "").strip(), "cita": t.cita(x, docs)} for x in t.filas),
                              key=lambda n: n["tope"])
     else:
-        no_proc.append({"archivo": "00-referencia/", "motivo": "no está la matriz de descuentos"})
+        no_proc.append({"archivo": "00-referencia/", "motivo": tx('no está la matriz de descuentos')})
     cotizaciones = []
     for q in ficha.get("quotes") or []:
         d = numero(q.get("discount_pct")) or 0.0
@@ -898,9 +898,9 @@ def valeria(cfg: dict, periodo: str, hoy: dt.date) -> dict:
         cotizaciones.append({"id": q.get("id"), "oportunidad": q.get("opportunity"), "descuento_pct": d, "nivel": nivel["nivel"] if nivel else None,
                              "pide": pide or None, "aprobo": q.get("approved_by"), "cargo": q.get("approver_role"), "dentro": ok_})
         if niveles and not ok_:
-            motivo = (f"ningún nivel de la matriz cubre un descuento de {pct(d)} %" if nivel is None else
-                      f"el {pct(d)} % cae en el nivel {nivel['nivel']}, que pide la aprobación de {nivel['quien'] or pide}, y " +
-                      (f"lo aprobó {q.get('approved_by')} como {q.get('approver_role')}" if q.get("approved_by") else "no tiene aprobación"))
+            motivo = (tx('ningún nivel de la matriz cubre un descuento de {0} %', pct(d)) if nivel is None else
+                      tx('el {0} % cae en el nivel {1}, que pide la aprobación de {2}, y ', pct(d), nivel['nivel'], nivel['quien'] or pide) +
+                      (tx('lo aprobó {0} como {1}', q.get('approved_by'), q.get('approver_role')) if q.get("approved_by") else tx('no tiene aprobación')))
             al.append(alerta("discount_outside_policy", f"{q.get('id')} · {q.get('opportunity')}: {motivo}",
                              [{"archivo": q.get("source")}] + ([nivel["cita"]] if nivel else []),
                              (lista or 0) * d / 100 if lista else None, clave=f"descuento:{q.get('id')}"))
@@ -911,9 +911,9 @@ def valeria(cfg: dict, periodo: str, hoy: dt.date) -> dict:
     fidel = fichas_fidel(_ruta(cfg, rv.get("contract_records")))
     emitidas, cubiertos = facturas_clara(_ruta(cfg, rv.get("invoice_records")))
     if rv.get("contract_records") and not fidel:
-        no_proc.append({"archivo": str(rv["contract_records"]), "motivo": "no hay fichas de contratos de Fidel ahí"})
+        no_proc.append({"archivo": str(rv["contract_records"]), "motivo": tx('no hay fichas de contratos de Fidel ahí')})
     if rv.get("invoice_records") and not cubiertos:
-        no_proc.append({"archivo": str(rv["invoice_records"]), "motivo": "no hay cierres de Clara con sus facturas emitidas ahí"})
+        no_proc.append({"archivo": str(rv["invoice_records"]), "motivo": tx('no hay cierres de Clara con sus facturas emitidas ahí')})
     por_cliente: dict[str, list] = {}
     for c in fidel.values():
         por_cliente.setdefault(ident((c.get("counterparty") or {}).get("id")), []).append(c)
@@ -936,19 +936,19 @@ def valeria(cfg: dict, periodo: str, hoy: dt.date) -> dict:
                 "contrato": None, "factura": None}
         ganadas.append(fila)
         if not tid:
-            sin_cuenta.add(str(o.get("cuenta") or "(sin cuenta)"))
+            sin_cuenta.add(str(o.get("cuenta") or tx('(sin cuenta)')))
             continue
         cs = [c for c in por_cliente.get(tid, []) if c.get("signed_by_both") is True and _firmado(c) and _firmado(c) <= hoy
               and (not fecha(c.get("end")) or fecha(c["end"]) >= o["cierre"])]
         if cs:
             fila["contrato"] = cs[0]["code"]
         elif fidel and (hoy - o["cierre"]).days > gracia:
-            al.append(alerta("won_without_contract", f"{k} · {o['nombre'] or ''}: ganada el {iso(o['cierre'])} por {mon(o['monto'])} y las fichas de Fidel no tienen un contrato firmado con el cliente {tid}",
+            al.append(alerta("won_without_contract", tx('{0} · {1}: ganada el {2} por {3} y las fichas de Fidel no tienen un contrato firmado con el cliente {4}', k, o['nombre'] or '', iso(o['cierre']), mon(o['monto']), tid),
                              o["cita"], o["monto"], dias=(hoy - o["cierre"]).days, clave=f"contrato:{k}"))
         fs = [x for x in fact_de.get(tid, []) if fecha(x.get("fecha")) and fecha(x["fecha"]) >= o["cierre"]]
         fila["factura"] = fs[0].get("numero") if fs else None
     for x in sorted(sin_cuenta):
-        no_proc.append({"archivo": "00-referencia/cuentas", "motivo": f"la cuenta «{x}» de una oportunidad ganada no está en la tabla de cuentas: sin su identificación no se cruza"})
+        no_proc.append({"archivo": "00-referencia/cuentas", "motivo": tx('la cuenta «{0}» de una oportunidad ganada no está en la tabla de cuentas: sin su identificación no se cruza', x)})
 
     # 8 · Firmado sin factura: los contratos con un cliente de la tabla de cuentas.
     clientes = set(cuentas.values())
@@ -966,10 +966,10 @@ def valeria(cfg: dict, periodo: str, hoy: dt.date) -> dict:
                 "estado": "facturado" if fs else ("vencido" if limite < hoy and cubierto else "en plazo" if limite >= hoy else "sin cierre de Clara")}
         contratos.append(fila)
         if not fs and limite < hoy and cubierto:
-            al.append(alerta("signed_without_invoice", f"{code}: firmado con el cliente {tid} el {iso(s)} y las fichas de Clara no tienen una factura emitida a ese cliente hasta el {iso(limite)}",
+            al.append(alerta("signed_without_invoice", tx('{0}: firmado con el cliente {1} el {2} y las fichas de Clara no tienen una factura emitida a ese cliente hasta el {3}', code, tid, iso(s), iso(limite)),
                              {"archivo": f"contratos/{c['_archivo']}"}, numero(c.get("value")), dias=(hoy - limite).days, clave=f"factura:{code}"))
         elif not fs and limite < hoy:
-            no_proc.append({"archivo": f"contratos/{c['_archivo']}", "motivo": f"el plazo de facturación venció el {iso(limite)} y Clara todavía no cerró ese periodo: no se da por ausente"})
+            no_proc.append({"archivo": f"contratos/{c['_archivo']}", "motivo": tx('el plazo de facturación venció el {0} y Clara todavía no cerró ese periodo: no se da por ausente', iso(limite))})
 
     # 9 · Comisión distinta del plan, sobre lo ganado en el periodo y ya facturado.
     plan, liquidacion, comisiones = {}, [], []
@@ -977,20 +977,20 @@ def valeria(cfg: dict, periodo: str, hoy: dt.date) -> dict:
     if pf:
         t = Tabla(pf[0], ["tasa"], ["linea"], cols.get("commission_plan"))
         if t.faltan:
-            no_proc.append({"archivo": rel(t.ruta, docs), "motivo": f"faltan las columnas {', '.join(t.faltan)}"})
+            no_proc.append({"archivo": rel(t.ruta, docs), "motivo": tx('faltan las columnas {0}', ', '.join(t.faltan))})
         else:
             plan = {norm(x.get("linea")) or "todas": numero(x["tasa"]) or 0.0 for x in t.filas}
     else:
-        no_proc.append({"archivo": "00-referencia/", "motivo": "no está el plan de comisiones"})
+        no_proc.append({"archivo": "00-referencia/", "motivo": tx('no está el plan de comisiones')})
     lf = buscar(docs / "50-comisiones", f"liquidacion-{periodo}") or buscar(docs / "50-comisiones", f"apuracao-de-comissoes-{periodo}")
     if lf and plan:
         t = Tabla(lf[0], ["responsable", "liquidado"], [], cols.get("commission_settlement"))
         if t.faltan:
-            no_proc.append({"archivo": rel(t.ruta, docs), "motivo": f"faltan las columnas {', '.join(t.faltan)}"})
+            no_proc.append({"archivo": rel(t.ruta, docs), "motivo": tx('faltan las columnas {0}', ', '.join(t.faltan))})
         else:
             liquidacion = [dict(x, cita=t.cita(x, docs)) for x in t.filas]
     elif plan:
-        no_proc.append({"archivo": "50-comisiones/", "motivo": f"no está la liquidación de {periodo}"})
+        no_proc.append({"archivo": "50-comisiones/", "motivo": tx('no está la liquidación de {0}', periodo)})
     if liquidacion:
         base: dict[str, dict] = {}
         for k, o in sorted(ops.items()):
@@ -1012,12 +1012,12 @@ def valeria(cfg: dict, periodo: str, hoy: dt.date) -> dict:
             comisiones.append({"responsable": x["responsable"], "esperado": redondo(esperado), "liquidado": redondo(liq), "diferencia": redondo(liq - esperado),
                                "oportunidades": base.get(r, {}).get("oportunidades", [])})
             if abs(liq - esperado) > tol:
-                al.append(alerta("commission_differs_from_plan", f"{periodo} · {x['responsable']}: se liquidaron {mon(liq)} y el plan da {mon(esperado)} sobre lo ganado y facturado ({', '.join(base.get(r, {}).get('oportunidades', [])) or 'nada'})",
+                al.append(alerta("commission_differs_from_plan", tx('{0} · {1}: se liquidaron {2} y el plan da {3} sobre lo ganado y facturado ({4})', periodo, x['responsable'], mon(liq), mon(esperado), ', '.join(base.get(r, {}).get('oportunidades', [])) or 'nada'),
                                  x["cita"], liq - esperado, clave=f"comision:{periodo}:{r}"))
         for r, b in sorted(base.items()):
             if r not in vistos and b["esperado"] > tol:
                 comisiones.append({"responsable": b["responsable"], "esperado": redondo(b["esperado"]), "liquidado": 0.0, "diferencia": redondo(-b["esperado"]), "oportunidades": b["oportunidades"]})
-                al.append(alerta("commission_differs_from_plan", f"{periodo} · {b['responsable']}: el plan da {mon(b['esperado'])} sobre lo ganado y facturado ({', '.join(b['oportunidades'])}) y la liquidación no lo trae",
+                al.append(alerta("commission_differs_from_plan", tx('{0} · {1}: el plan da {2} sobre lo ganado y facturado ({3}) y la liquidación no lo trae', periodo, b['responsable'], mon(b['esperado']), ', '.join(b['oportunidades'])),
                                  {"archivo": rel(lf[0], docs)}, -b["esperado"], clave=f"comision:{periodo}:{r}"))
     publicar = bool(rv.get("publish_commissions"))
     pf_ = precios_facturados(cfg, periodo)
@@ -1030,7 +1030,7 @@ def valeria(cfg: dict, periodo: str, hoy: dt.date) -> dict:
         "won-to-invoice": {"ganadas": ganadas, "contratos": contratos, "plazo": plazo},
         "commission-check": {"comisiones": comisiones, "plan": plan, "publicar": publicar},
     }
-    vence = sorted(({"fecha": x["limite"], "que": f"{x['codigo']} · plazo de facturación", "caso": periodo, "estado": "pendiente", "comando": "won-to-invoice"}
+    vence = sorted(({"fecha": x["limite"], "que": tx('{0} · plazo de facturación', x['codigo']), "caso": periodo, "estado": "pendiente", "comando": "won-to-invoice"}
                     for x in contratos if x["estado"] == "en plazo" and (fecha(x["limite"]) - hoy).days <= 30), key=lambda v: (v["fecha"], v["que"]))
     return {"agente": "valeria", "entidad": cfg.get("entity"), "periodo": periodo, "corte": iso(min(fin, hoy)), "hoy": iso(hoy),
             "partes": partes, "alertas": ordenar(al), "no_procesado": no_proc, "record_issues": problemas,
@@ -1054,7 +1054,7 @@ SENALES_DE = {
 
 def reporte(r: dict, comando: str, version: str) -> str:
     return marco_reporte(r, comando, version, agente=NOMBRE.get(r.get("agente"), r.get("agente")), senales=SENALES_DE.get(comando),
-                         alcance=f"periodo {r['periodo']}", cuerpo=_cuerpo, familia="criterio-cco")
+                         alcance=tx('periodo {0}', r['periodo']), cuerpo=_cuerpo, familia="criterio-cco")
 
 
 def _cuerpo(r: dict, comando: str, p: dict | None) -> list[str]:
@@ -1063,60 +1063,57 @@ def _cuerpo(r: dict, comando: str, p: dict | None) -> list[str]:
         return l
     if comando == "churn-check":
         if p["clientes"]:
-            l += ["| Cuenta | Nombre | Se perdió | Motivo | Oportunidades abiertas |", "|---|---|---|---|---|"]
+            l += [tx('| Cuenta | Nombre | Se perdió | Motivo | Oportunidades abiertas |'), "|---|---|---|---|---|"]
             l += [f"| {x['cuenta']} | {x['nombre'] or '—'} | {x['fecha'] or '—'} | {x['motivo'] or '—'} | {', '.join(x['abiertas']) or '—'} |" for x in p["clientes"]]
             l.append("")
         else:
-            l += ["No hay clientes perdidos registrados en `70-clientes/`.", ""]
+            l += [tx('No hay clientes perdidos registrados en `70-clientes/`.'), ""]
         return l
     if comando == "price-list-check":
-        return l + [f"**Líneas facturadas:** {p['lineas']} · **con un precio distinto de la lista:** {p['distintas']} · **con un producto fuera de la lista:** {p['sin_lista']}", "",
-                    "El descuento se compara contra la política en discount-check; aquí se compara el precio contra la lista y el descuento de la línea.", ""]
+        return l + [tx('**Líneas facturadas:** {0} · **con un precio distinto de la lista:** {1} · **con un producto fuera de la lista:** {2}', p['lineas'], p['distintas'], p['sin_lista']), "",
+                    tx('El descuento se compara contra la política en discount-check; aquí se compara el precio contra la lista y el descuento de la línea.'), ""]
     if comando == "pipeline-scan":
-        l += ["| Exportación | Fecha | Formato | Oportunidades |", "|---|---|---|---|"]
+        l += [tx('| Exportación | Fecha | Formato | Oportunidades |'), "|---|---|---|---|"]
         l += [f"| `{x['archivo']}` | {x['fecha']} | {x['formato']} | {x['oportunidades']} |" for x in p["exportaciones"]]
         c = p["cambios"]
-        l += ["", f"**Desde la exportación anterior:** {len(c['nuevas'])} nuevas, {len(c['ganadas'])} ganadas, {len(c['perdidas'])} perdidas, "
-              f"{len(c['etapa'])} cambios de etapa, {len(c['monto'])} de monto y {len(c['cierre'])} de fecha de cierre. "
-              f"**Evidencia en la ficha:** {p['evidencia']} documentos.", ""]
-        for k, t in (("etapa", "Etapa"), ("monto", "Monto"), ("cierre", "Fecha de cierre")):
+        l += ["", tx('**Desde la exportación anterior:** {0} nuevas, {1} ganadas, {2} perdidas, {3} cambios de etapa, {4} de monto y {5} de fecha de cierre. **Evidencia en la ficha:** {6} documentos.', len(c['nuevas']), len(c['ganadas']), len(c['perdidas']), len(c['etapa']), len(c['monto']), len(c['cierre']), p['evidencia']), ""]
+        for k, t in (("etapa", "Etapa"), ("monto", "Monto"), ("cierre", tx('Fecha de cierre'))):
             if c[k]:
                 l += [f"- **{t}:** " + "; ".join(c[k])]
         l.append("")
     elif comando == "pipeline-check":
-        l += ["| Oportunidad | Etapa | Monto | Cierre | Falta | Días sin actividad | Veces corrido |", "|---|---|---|---|---|---|---|"]
-        l += [f"| {o['id']} · {o['nombre'] or ''} | {o['etapa']} | {_m(o['monto'])} | {o['cierre'] or '—'} | {', '.join(x.replace('_', ' ') for x in o['falta']) or '—'} | "
+        l += [tx('| Oportunidad | Etapa | Monto | Cierre | Falta | Días sin actividad | Veces corrido |'), "|---|---|---|---|---|---|---|"]
+        l += [f"| {o['id']} · {o['nombre'] or ''} | {tv(o['etapa'])} | {_m(o['monto'])} | {o['cierre'] or '—'} | {', '.join(x.replace('_', ' ') for x in o['falta']) or '—'} | "
               f"{o['dias_sin_actividad'] if o['dias_sin_actividad'] is not None else '—'} | {o['veces_corrido']} |" for o in p["oportunidades"]]
-        l += ["", "Sin calificar a quien lleva cada oportunidad: la señal es de la oportunidad, no de la persona.", ""]
+        l += ["", tx('Sin calificar a quien lleva cada oportunidad: la señal es de la oportunidad, no de la persona.'), ""]
     elif comando == "forecast-check":
-        l += [f"**Comprometido:** {_m(p['comprometido'])}" + (f" (`{p['fuente']}`)" if p.get("fuente") else "") +
-              f" · **Cerrado:** {_m(p['cerrado'])} · **Ponderado con evidencia:** {_m(p['ponderado_con_evidencia'])} · "
-              f"**Ponderado sin evidencia:** {_m(p['ponderado_sin_evidencia'])} · **Respaldo:** {_m(p['respaldo'])} · **Diferencia:** {_m(p['diferencia'])}", "",
-              "| Oportunidad | Etapa | Monto | Probabilidad | Ponderado | Con evidencia | Cierre |", "|---|---|---|---|---|---|---|"]
-        l += [f"| {o['id']} · {o['nombre'] or ''} | {o['etapa']} | {_m(o['monto'])} | {_m(o['probabilidad'])} % | {_m(o['ponderado'])} | {'sí' if o['con_evidencia'] else 'no'} | {o['cierre']} |" for o in p["abiertas"]]
-        l += ["", "El pronóstico que se compromete es de una persona; aquí solo se dice qué lo sostiene.", ""]
+        l += [tx('**Comprometido:** {0}', _m(p['comprometido'])) + (f" (`{p['fuente']}`)" if p.get("fuente") else "") +
+              tx(' · **Cerrado:** {0} · **Ponderado con evidencia:** {1} · **Ponderado sin evidencia:** {2} · **Respaldo:** {3} · **Diferencia:** {4}', _m(p['cerrado']), _m(p['ponderado_con_evidencia']), _m(p['ponderado_sin_evidencia']), _m(p['respaldo']), _m(p['diferencia'])), "",
+              tx('| Oportunidad | Etapa | Monto | Probabilidad | Ponderado | Con evidencia | Cierre |'), "|---|---|---|---|---|---|---|"]
+        l += [f"| {o['id']} · {o['nombre'] or ''} | {tv(o['etapa'])} | {_m(o['monto'])} | {_m(o['probabilidad'])} % | {_m(o['ponderado'])} | {'sí' if o['con_evidencia'] else 'no'} | {o['cierre']} |" for o in p["abiertas"]]
+        l += ["", tx('El pronóstico que se compromete es de una persona; aquí solo se dice qué lo sostiene.'), ""]
     elif comando == "target-check":
-        l += [f"**Transcurrido del periodo:** {_m(p['transcurrido_pct'])} %", "",
-              "| Línea | Meta | Esperado al corte | Cerrado | Desviación |", "|---|---|---|---|---|"]
+        l += [tx('**Transcurrido del periodo:** {0} %', _m(p['transcurrido_pct'])), "",
+              tx('| Línea | Meta | Esperado al corte | Cerrado | Desviación |'), "|---|---|---|---|---|"]
         l += [f"| {x['linea']} | {_m(x['meta'])} | {_m(x['esperado'])} | {_m(x['cerrado'])} | {_m(x['desviacion_pct'])} % |" for x in p["metas"]]
-        l += ["", "Por línea, nunca por persona. La meta la fija una persona.", ""]
+        l += ["", tx('Por línea, nunca por persona. La meta la fija una persona.'), ""]
     elif comando == "deal-scan":
-        l += [f"**Cotizaciones en la ficha:** {p['cotizaciones']} · **Exportación:** `{p['exportacion'] or '—'}`", ""]
+        l += [tx('**Cotizaciones en la ficha:** {0} · **Exportación:** `{1}`', p['cotizaciones'], p['exportacion'] or '—'), ""]
     elif comando == "discount-check":
-        l += ["| Cotización | Oportunidad | Descuento | Nivel | Pide | Aprobó | Cargo | Dentro de la política |", "|---|---|---|---|---|---|---|---|"]
+        l += [tx('| Cotización | Oportunidad | Descuento | Nivel | Pide | Aprobó | Cargo | Dentro de la política |'), "|---|---|---|---|---|---|---|---|"]
         l += [f"| {q['id']} | {q['oportunidad']} | {_m(q['descuento_pct'])} % | {q['nivel'] or '—'} | {q['pide'] or '—'} | {q['aprobo'] or '—'} | {q['cargo'] or '—'} | {'sí' if q['dentro'] else 'no'} |" for q in p["cotizaciones"]]
-        l += ["", "Ningún descuento lo aprueba el agente: aquí se dice cuál no tiene la aprobación que pide la matriz.", ""]
+        l += ["", tx('Ningún descuento lo aprueba el agente: aquí se dice cuál no tiene la aprobación que pide la matriz.'), ""]
     elif comando == "won-to-invoice":
-        l += ["| Oportunidad ganada | Cuenta | Monto | Ganada | Contrato (Fidel) | Factura (Clara) |", "|---|---|---|---|---|---|"]
+        l += [tx('| Oportunidad ganada | Cuenta | Monto | Ganada | Contrato (Fidel) | Factura (Clara) |'), "|---|---|---|---|---|---|"]
         l += [f"| {g['id']} · {g['nombre'] or ''} | {g['cuenta'] or '—'} | {_m(g['monto'])} | {g['cierre']} | {g['contrato'] or '—'} | {g['factura'] or '—'} |" for g in p["ganadas"]]
-        l += ["", "| Contrato | Cliente | Firmado | Plazo de facturación | Factura | Estado |", "|---|---|---|---|---|---|"]
-        l += [f"| {c['codigo']} | {c['cliente']} | {c['firmado']} | {c['limite']} | {c['factura'] or '—'} | {c['estado']} |" for c in p["contratos"]]
-        l += ["", f"Plazo de facturación configurado: {p['plazo']} días. Los contratos y las facturas son los de las fichas de Fidel y de Clara: no se vuelven a procesar.", ""]
+        l += ["", tx('| Contrato | Cliente | Firmado | Plazo de facturación | Factura | Estado |'), "|---|---|---|---|---|---|"]
+        l += [f"| {c['codigo']} | {c['cliente']} | {c['firmado']} | {c['limite']} | {c['factura'] or '—'} | {tv(c['estado'])} |" for c in p["contratos"]]
+        l += ["", tx('Plazo de facturación configurado: {0} días. Los contratos y las facturas son los de las fichas de Fidel y de Clara: no se vuelven a procesar.', p['plazo']), ""]
     elif comando == "commission-check":
-        l += ["| Responsable | Da el plan | Liquidado | Diferencia | Base |", "|---|---|---|---|---|"]
+        l += [tx('| Responsable | Da el plan | Liquidado | Diferencia | Base |'), "|---|---|---|---|---|"]
         l += [f"| {c['responsable']} | {_m(c['esperado'])} | {_m(c['liquidado'])} | {_m(c['diferencia'])} | {', '.join(c['oportunidades']) or '—'} |" for c in p["comisiones"]]
-        l += ["", ("Se publica en Rostrum porque la configuración lo dice." if p.get("publicar") else
-                   "No se publica en Rostrum: son la remuneración de personas identificables (ADR 0019)."), ""]
+        l += ["", (tx('Se publica en Rostrum porque la configuración lo dice.') if p.get("publicar") else
+                   tx('No se publica en Rostrum: son la remuneración de personas identificables (ADR 0019).')), ""]
     return l
 
 
@@ -1128,33 +1125,33 @@ def despertar(cfg: dict, rol: str, hoy: dt.date) -> dict:
     periodo = cfg.get("period")
     toca, motivo = [], []
     if not periodo:
-        return {"toca": [], "motivo": ["falta el periodo en la configuración"], "hoy": iso(hoy), "callado": False}
+        return {"toca": [], "motivo": [tx('falta el periodo en la configuración')], "hoy": iso(hoy), "callado": False}
     docs = cfg["_docs"]
     nueva = lambda carpeta, desde: [p for p in (docs / carpeta).rglob("*") if p.is_file() and (not desde or dt.date.fromtimestamp(p.stat().st_mtime) >= desde)] if (docs / carpeta).is_dir() else []  # noqa: E731
     if rol == "augusto":
         u = ultima("pipeline-scan")
         if nueva("10-crm", u) or nueva("20-comite", u) or not u or (hoy - u).days >= 7:
             toca.append("pipeline-scan")
-            motivo.append("una exportación o un acta nueva, o la revisión semanal del embudo")
+            motivo.append(tx('una exportación o un acta nueva, o la revisión semanal del embudo'))
         r = augusto(cfg, periodo, hoy)
         if r["alertas"] and ultima("pipeline-check") != hoy:
             toca.append("pipeline-check")
-            motivo.append(f"{len(r['alertas'])} señales abiertas en el embudo")
+            motivo.append(tx('{0} señales abiertas en el embudo', len(r['alertas'])))
         if 0 <= (fin_de_mes(periodo) - hoy).days <= 7 and ultima("forecast-check") != hoy:
             toca.append("forecast-check")
-            motivo.append("el periodo cierra en los próximos siete días")
+            motivo.append(tx('el periodo cierra en los próximos siete días'))
     else:
         u = ultima("deal-scan")
         if nueva("40-cotizaciones", u) or not u or (hoy - u).days >= 7:
             toca.append("deal-scan")
-            motivo.append("cotizaciones nuevas, o la revisión semanal")
+            motivo.append(tx('cotizaciones nuevas, o la revisión semanal'))
         r = valeria(cfg, periodo, hoy)
         if any(a["signal"] in ("won_without_contract", "signed_without_invoice") for a in r["alertas"]) and ultima("won-to-invoice") != hoy:
             toca.append("won-to-invoice")
-            motivo.append("una venta ganada sin contrato o un contrato sin factura")
+            motivo.append(tx('una venta ganada sin contrato o un contrato sin factura'))
         if nueva("50-comisiones", ultima("commission-check")):
             toca.append("commission-check")
-            motivo.append("llegó la liquidación de comisiones")
+            motivo.append(tx('llegó la liquidación de comisiones'))
     return {"toca": toca, "motivo": motivo, "hoy": iso(hoy), "callado": not toca}
 
 
@@ -1168,7 +1165,7 @@ def calcular(cfg: dict, rol: str, a) -> tuple[dict, Path]:
     hoy = _hoy(a)
     periodo = a.period or cfg.get("period")
     if not periodo:
-        raise SystemExit("falta el periodo: --period AAAA-MM o `period` en la configuración")
+        raise SystemExit(tx('falta el periodo: --period AAAA-MM o `period` en la configuración'))
     r = (augusto if rol == "augusto" else valeria)(cfg, periodo, hoy)
     destino = cfg["_estado"] / ("comercial" if rol == "augusto" else "ingresos") / periodo / "resultados.json"
     escribir_json(destino, r)
@@ -1176,7 +1173,7 @@ def calcular(cfg: dict, rol: str, a) -> tuple[dict, Path]:
 
 
 def main() -> int:
-    ap = N.argumentos("El motor de Augusto y Valeria.")
+    ap = N.argumentos(tx('El motor de Augusto y Valeria.'))
     ap.add_argument("action", choices=["init", "config", "terminos", "aceptar", "inventario", "convertir", "exportacion",
                                        "compute", "reporte", "despertar", "responder", "corrida", "buscar-raiz", "marcar-raiz", "arranque", "dejar-listo", "selftest"])
     a = ap.parse_args()
@@ -1193,9 +1190,7 @@ def main() -> int:
                   "filas": len(e.get("filas") or [])}
         if e.get("actividad_sin_mapear"):
             col = e["actividad_sin_mapear"][0]
-            salida["pregunta"] = (f"La exportación trae «{col}» y la última actividad no está mapeada. Si es la fecha de la última "
-                                  f"gestión de cada oportunidad, regístrala en crm.columns.ultima_actividad; sin ella, una "
-                                  f"oportunidad que no cambió de un corte a otro se da por detenida aunque se gestione.")
+            salida["pregunta"] = (tx('La exportación trae «{0}» y la última actividad no está mapeada. Si es la fecha de la última gestión de cada oportunidad, regístrala en crm.columns.ultima_actividad; sin ella, una oportunidad que no cambió de un corte a otro se da por detenida aunque se gestione.', col))
         print(json.dumps(salida, ensure_ascii=False, indent=2))
         return 0 if not e.get("error") and not e.get("faltan") else 1
     return N.despachar(a, ap, aqui=AQUI, rol=_rol(), estructura_json=ESTRUCTURA, subcarpetas=("comercial", "ingresos"),

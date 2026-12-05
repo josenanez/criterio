@@ -33,5 +33,41 @@
     "result-check": "Cada resultado contra la plataforma",
     "attribution-check": "La atribución",
     "campaigns-wake": "Qué toca hoy"
+  },
+  "en": {
+    "senales": {
+      "claim_without_substantiation": "A claim in an approved piece has no substantiation in the substantiation folder",
+      "comparative_claim_without_source": "A comparative claim does not cite its source or date",
+      "promotion_terms_missing": "A promotion does not publish its dates or its terms of how and where",
+      "sponsored_content_unidentified": "A piece paid to an influencer is not identified as advertising",
+      "piece_published_unapproved": "A piece was published without the approval the policy requires, or before it",
+      "contact_base_without_consent": "A contact base used in a campaign has no marketing consent",
+      "published_price_differs": "A piece publishes a rate, cost or fee different from the one in force",
+      "published_price_without_rate": "A piece publishes an item the rate sheet does not have in force",
+      "campaign_over_budget": "A campaign's invoiced media exceeds its budget plus the policy's tolerance",
+      "media_invoice_unmatched": "A media invoice has no plan campaign or purchase order",
+      "campaign_without_goal": "A campaign has no goal or measurement indicator",
+      "result_differs_from_platform": "The reported result does not match the platform export for the same cut-off, beyond the tolerance",
+      "campaign_ran_past_end": "Media was invoiced after the campaign's end date",
+      "conversion_double_attributed": "A conversion is claimed by two or more campaigns",
+      "conversion_without_campaign": "A conversion has no campaign from the plan"
+    },
+    "comandos": {
+      "claims-setup": "Setup",
+      "claims-scan": "What changed in the pieces",
+      "claim-check": "Each claim with its substantiation",
+      "promo-check": "Each promotion with its terms",
+      "price-check": "Published prices",
+      "approval-check": "Approval and consent",
+      "claims-wake": "What is due today",
+      "share-findings": "Share findings",
+      "campaigns-setup": "Setup",
+      "campaigns-scan": "What changed in the campaigns",
+      "budget-check": "Each campaign against its budget",
+      "invoice-check": "Each invoice with its campaign",
+      "result-check": "Each result against the platform",
+      "attribution-check": "Attribution",
+      "campaigns-wake": "What is due today"
+    }
   }
 }

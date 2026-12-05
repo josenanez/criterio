@@ -336,8 +336,25 @@ def plantilla_con_familias(texto: str) -> str:
     return patron.sub(lambda m: m.group(1) + lineas, texto, count=1)
 
 
+def _con_traducciones(tabla: dict, fuente_dir: Path) -> None:
+    """Cada motor viaja con la traducción de sus textos: `<motor>.en.json` va adonde va `<motor>.py`.
+    El de nucleo sale de criterio-finance, que es su fuente, aunque la tabla lo copie de otro plugin."""
+    for archivos in tabla.values():
+        for nombre in list(archivos):
+            if not nombre.endswith(".py"):
+                continue
+            en = nombre[:-3] + ".en.json"
+            if (fuente_dir / en).exists() or (nombre == "nucleo.py" and (FUENTE_CFO / en).exists()):
+                archivos.setdefault(en, f"la traducción de los textos de {nombre}: viaja con el motor")
+
+
 def revisar(escribir: bool) -> int:
     estado = {"problemas": [], "tocados": [], "iguales": 0}
+    _con_traducciones(SCRIPTS, FUENTE)
+    for _d, _t in ((FUENTE_CFO, SCRIPTS_CFO), (FUENTE_CLO, SCRIPTS_CLO), (FUENTE_CCO, SCRIPTS_CCO), (FUENTE_CISO, SCRIPTS_CISO),
+                   (FUENTE_CHRO, SCRIPTS_CHRO), (FUENTE_CAE, SCRIPTS_CAE), (FUENTE_CDO, SCRIPTS_CDO), (FUENTE_CRO, SCRIPTS_CRO),
+                   (FUENTE_CMO, SCRIPTS_CMO), (FUENTE_CTO, SCRIPTS_CTO)):
+        _con_traducciones(_t, _d)
 
     for plugin, archivos in sorted(SCRIPTS.items()):
         for nombre, porque in sorted(archivos.items()):
@@ -345,8 +362,9 @@ def revisar(escribir: bool) -> int:
             if not origen.exists():
                 estado["problemas"].append(f"falta la fuente {origen.relative_to(RAIZ)}")
                 continue
+            texto = origen.read_text(encoding="utf-8")
             _comparar(RAIZ / "plugins" / plugin / "scripts" / nombre,
-                      con_cabecera(origen.read_text(encoding="utf-8"), nombre),
+                      texto if origen.suffix == ".json" else con_cabecera(texto, nombre),
                       f"{plugin}/scripts/{nombre}", porque, escribir,
                       origen.stat().st_mode, estado)
 

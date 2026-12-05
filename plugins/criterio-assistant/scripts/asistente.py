@@ -40,6 +40,7 @@ except ImportError:  # pragma: no cover
 AQUI = Path(__file__).resolve().parent
 sys.path.insert(0, str(AQUI))
 import nucleo as N  # noqa: E402
+from nucleo import tx, tv  # noqa: E402,F401
 import texto as T  # noqa: E402
 from nucleo import (  # noqa: E402
     _PAIS, _hoy, alerta, escribir_json, fecha, iso, leer_json, marco_reporte, norm, ordenar,
@@ -91,24 +92,24 @@ def revisar_config(cfg: dict, rol: str) -> list[str]:
     # La oficina se identifica por su ejecutivo, no por la identificación fiscal de la entidad:
     # ningún documento de la oficina la trae, y no se pide (EA-1).
     if not ent.get("name"):
-        p.append("entity.name vacío")
+        p.append(tx('entity.name vacío'))
     # Ofelia no procesa nada propio de un país —ni facturas ni normas—: el país de la oficina es un
     # dato, no un límite, y no tiene que estar en el registro de países de los demás motores.
     if ent.get("country") and not re.fullmatch(r"[A-Za-z]{2}", str(ent["country"])):
-        p.append("entity.country es el código de dos letras del país (ISO 3166), como CO")
+        p.append(tx('entity.country es el código de dos letras del país (ISO 3166), como CO'))
     if not (cfg.get("executive") or {}).get("name"):
-        p.append("executive.name vacío: el ejecutivo que se asiste")
+        p.append(tx('executive.name vacío: el ejecutivo que se asiste'))
     if zona(cfg) is None:
-        p.append(f"timezone {cfg.get('timezone')!r} no es una zona horaria IANA, como America/Bogota")
+        p.append(tx('timezone {0!r} no es una zona horaria IANA, como America/Bogota', cfg.get('timezone')))
     for k, n in (("_docs", "documents"), ("_estado", "state")):
         if cfg.get(k) is None:
-            p.append(f"paths.{n} vacío")
+            p.append(tx('paths.{0} vacío', n))
     if cfg.get("_docs") and not cfg["_docs"].is_dir():
-        p.append(f"la carpeta de documentos {cfg['_docs']} no existe")
+        p.append(tx('la carpeta de documentos {0} no existe', cfg['_docs']))
     if cfg.get("_docs") and cfg.get("_estado"):
         try:
             cfg["_estado"].resolve().relative_to(cfg["_docs"].resolve())
-            p.append("el estado no puede vivir dentro de la carpeta de documentos: ahí lo tomaría por un documento")
+            p.append(tx('el estado no puede vivir dentro de la carpeta de documentos: ahí lo tomaría por un documento'))
         except ValueError:
             pass
     return p
@@ -177,12 +178,12 @@ def _instante(valor: str, params: dict, tz_defecto) -> tuple[dt.datetime | dt.da
             return dt.date(int(v[:4]), int(v[4:6]), int(v[6:8])), None
         base = dt.datetime.strptime(v.rstrip("Z"), "%Y%m%dT%H%M%S")
     except ValueError:
-        return None, f"fecha ilegible: {valor}"
+        return None, tx('fecha ilegible: {0}', valor)
     if v.endswith("Z"):
         return base.replace(tzinfo=dt.timezone.utc), None
     if params.get("TZID"):
         z = _zona_de(params["TZID"])
-        return (base.replace(tzinfo=z), None) if z else (None, f"zona horaria desconocida: {params['TZID']}")
+        return (base.replace(tzinfo=z), None) if z else (None, tx('zona horaria desconocida: {0}', params['TZID']))
     return base.replace(tzinfo=tz_defecto), None
 
 
@@ -197,9 +198,9 @@ def _repeticiones(inicio: dt.datetime, regla: str, desde: dt.datetime, hasta: dt
     r = dict(x.split("=", 1) for x in regla.split(";") if "=" in x)
     freq = r.get("FREQ")
     if freq not in ("DAILY", "WEEKLY", "MONTHLY") or any(k in r for k in ("BYSETPOS", "BYMONTHDAY", "BYHOUR", "BYWEEKNO", "BYYEARDAY")):
-        return [], f"repetición no soportada: {regla}"
+        return [], tx('repetición no soportada: {0}', regla)
     if freq == "MONTHLY" and "BYDAY" in r:
-        return [], f"repetición no soportada: {regla}"
+        return [], tx('repetición no soportada: {0}', regla)
     paso = int(r.get("INTERVAL", "1"))
     cuenta = int(r["COUNT"]) if "COUNT" in r else None
     hasta_regla = None
@@ -281,7 +282,7 @@ def leer_ics(ruta: Path, tz_defecto, desde: dt.datetime, hasta: dt.datetime) -> 
                 rid, _ = _instante(p["RECURRENCE-ID"][1], p["RECURRENCE-ID"][0], tz_defecto)
                 canceladas.add((uid, rid))
             continue
-        ini, err = _instante(p["DTSTART"][1], p["DTSTART"][0], tz_defecto) if "DTSTART" in p else (None, "sin DTSTART")
+        ini, err = _instante(p["DTSTART"][1], p["DTSTART"][0], tz_defecto) if "DTSTART" in p else (None, tx('sin DTSTART'))
         if err or ini is None:
             ambiguos.append({"uid": uid, "resumen": resumen, "linea": e["linea"], "motivo": err})
             continue
@@ -308,7 +309,7 @@ def leer_ics(ruta: Path, tz_defecto, desde: dt.datetime, hasta: dt.datetime) -> 
             continue
         dur = (fin - ini) if isinstance(fin, dt.datetime) else dt.timedelta(0)
         if dur <= dt.timedelta(0):
-            ambiguos.append({"uid": uid, "resumen": resumen, "linea": e["linea"], "motivo": "sin hora de fin"})
+            ambiguos.append({"uid": uid, "resumen": resumen, "linea": e["linea"], "motivo": tx('sin hora de fin')})
             continue
         base[uid] = (ini, dur, ev)
         if "RRULE" in p:
@@ -409,25 +410,25 @@ def revisar_ficha_reunion(f: dict, docs: Path | None = None) -> list[str]:
     p = []
     k = f"{f.get('organ')}:{f.get('date')}"
     if not f.get("organ") or not fecha(f.get("date")):
-        p.append(f"{k}: la ficha lleva organ y date (AAAA-MM-DD)")
+        p.append(tx('{0}: la ficha lleva organ y date (AAAA-MM-DD)', k))
     for lista, campos in (("agreements", ("id", "what", "source")), ("commitments", ("id", "what", "source")), ("decisions", ("id", "decision", "source"))):
         for i, x in enumerate(f.get(lista) or []):
             falta = [c for c in campos if not x.get(c)]
             if falta:
-                p.append(f"{k}: {lista}[{i}] sin {', '.join(falta)}")
+                p.append(tx('{0}: {1}[{2}] sin {3}', k, lista, i, ', '.join(falta)))
     for i, d in enumerate(f.get("decisions") or []):
         for j, o in enumerate(d.get("options") or []):
             if not o.get("option") or not o.get("evidence"):
-                p.append(f"{k}: decisions[{i}].options[{j}] lleva option y evidence, con su cita")
+                p.append(tx('{0}: decisions[{1}].options[{2}] lleva option y evidence, con su cita', k, i, j))
             if "rank" in o or "recommended" in o:
-                p.append(f"{k}: decisions[{i}].options[{j}]: Ofelia no ordena ni recomienda opciones; quita rank o recommended")
+                p.append(tx('{0}: decisions[{1}].options[{2}]: Ofelia no ordena ni recomienda opciones; quita rank o recommended', k, i, j))
     # Cada cita, relativa a la carpeta de la oficina: una ruta que no existe ahí no la abre nadie (EA-6).
     if docs is not None:
         citas = [x.get("source") for lista in ("agreements", "commitments", "decisions") for x in f.get(lista) or []]
         citas += [r.get("source") for c in f.get("commitments") or [] for r in c.get("reschedules") or []]
         for c in sorted({_archivo_cita(x) for x in citas if x} - {""}):
             if not (docs / c).is_file():
-                p.append(f"{k}: la cita {c} no está en la carpeta de la oficina; las rutas van relativas a ella")
+                p.append(tx('{0}: la cita {1} no está en la carpeta de la oficina; las rutas van relativas a ella', k, c))
     return p
 
 
@@ -478,7 +479,7 @@ def fichas_viajes(estado: Path) -> tuple[list[dict], list[str]]:
         for v in f.get("flights") or []:
             sale, llega = _momento(v.get("depart")), _momento(v.get("arrive"))
             if not sale or not llega or llega <= sale or not _codigo(v.get("flight")):
-                problemas.append(f"viajes/{p.name}: el vuelo {v.get('flight') or '?'} necesita su número, y la salida y la llegada con fecha, hora y zona (AAAA-MM-DDTHH:MM-05:00)")
+                problemas.append(tx('viajes/{0}: el vuelo {1} necesita su número, y la salida y la llegada con fecha, hora y zona (AAAA-MM-DDTHH:MM-05:00)', p.name, v.get('flight') or '?'))
                 continue
             vuelos.append(dict(v, codigo=_codigo(v.get("flight")), sale=sale, llega=llega))
         if vuelos:
@@ -498,20 +499,20 @@ def gastos(cfg: dict) -> dict:
         return out
     t = N.Tabla(f[0], ["gasto", "concepto", "valor"], ["viaje", "fecha", "soporte"], (cfg.get("columns") or {}).get("expenses"))
     if t.faltan:
-        out["no_procesado"].append({"archivo": rel(t.ruta, docs), "motivo": f"faltan las columnas {', '.join(t.faltan)}"})
+        out["no_procesado"].append({"archivo": rel(t.ruta, docs), "motivo": tx('faltan las columnas {0}', ', '.join(t.faltan))})
         return out
     topes = {norm(k): N.numero(v) for k, v in ((cfg.get("expenses") or {}).get("limits") or {}).items() if N.numero(v) is not None}
     if not topes:
-        out["no_procesado"].append({"archivo": "30-viajes/", "motivo": "la configuración no trae los topes de la política de viajes (expenses.limits): los gastos no se comparan con ella"})
+        out["no_procesado"].append({"archivo": "30-viajes/", "motivo": tx('la configuración no trae los topes de la política de viajes (expenses.limits): los gastos no se comparan con ella')})
     for x in t.filas:
         v, tope, cita, k = N.numero(x["valor"]), topes.get(norm(x["concepto"])), t.cita(x, docs), norm(x["gasto"])
         out["gastos"].append({"gasto": x["gasto"], "viaje": x.get("viaje") or None, "fecha": iso(fecha(x.get("fecha"))), "concepto": x["concepto"],
                               "valor": v, "tope": tope, "soporte": x.get("soporte") or None})
         if v is not None and tope is not None and v > tope:
-            out["alertas"].append(alerta("expense_over_policy", f"{x['gasto']} · {x['concepto']}: {N.mon(v)} pasa el tope de la política, {N.mon(tope)}",
+            out["alertas"].append(alerta("expense_over_policy", tx('{0} · {1}: {2} pasa el tope de la política, {3}', x['gasto'], x['concepto'], N.mon(v), N.mon(tope)),
                                          cita, monto=v - tope, clave=f"gasto:{k}"))
         if not (x.get("soporte") or "").strip():
-            out["alertas"].append(alerta("expense_without_receipt", f"{x['gasto']} · {x['concepto']}: no tiene soporte", cita, monto=v, clave=f"soporte:{k}"))
+            out["alertas"].append(alerta("expense_without_receipt", tx('{0} · {1}: no tiene soporte', x['gasto'], x['concepto']), cita, monto=v, clave=f"soporte:{k}"))
     return out
 
 
@@ -535,12 +536,12 @@ def ofelia(cfg: dict, hoy: dt.date) -> dict:
     # El bloque de un vuelo en la agenda es el evento que lleva su número en el título.
     es_bloque = lambda o: any(v["codigo"] in _codigo(o["resumen"]) for vj in viajes for v in vj["vuelos"])  # noqa: E731
     if not ruta_ics:
-        no_proc.append({"archivo": "10-agenda/", "motivo": "no hay una exportación de la agenda en .ics"})
+        no_proc.append({"archivo": "10-agenda/", "motivo": tx('no hay una exportación de la agenda en .ics')})
     else:
         lei = leer_ics(ruta_ics, tz, desde, hasta)
         agenda["ambiguos"] = lei["ambiguos"]
         for a in lei["ambiguos"]:
-            no_proc.append({"archivo": f"{agenda['exportacion']}#L{a['linea']}", "motivo": f"«{a['resumen']}»: {a['motivo']}; se declara, no se adivina"})
+            no_proc.append({"archivo": f"{agenda['exportacion']}#L{a['linea']}", "motivo": tx('«{0}»: {1}; se declara, no se adivina', a['resumen'], a['motivo'])})
         ocur = sorted(lei["ocurrencias"], key=lambda o: (str(o["inicio"]), o["uid"]))
         for o in ocur:
             ini = o["inicio"].astimezone(tz) if isinstance(o["inicio"], dt.datetime) else o["inicio"]
@@ -551,7 +552,7 @@ def ofelia(cfg: dict, hoy: dt.date) -> dict:
         edad = (hoy - f_exp).days if f_exp else None
         if edad is not None and edad > umbral(cfg, "agenda_max_age_days"):
             agenda["vieja"] = True
-            avisos.append(f"la agenda exportada es del {iso(f_exp)}, de hace {edad} días: no se calculan cruces hasta que llegue una exportación de los últimos {umbral(cfg, 'agenda_max_age_days')} días")
+            avisos.append(tx('la agenda exportada es del {0}, de hace {1} días: no se calculan cruces hasta que llegue una exportación de los últimos {2} días', iso(f_exp), edad, umbral(cfg, 'agenda_max_age_days')))
         else:
             reales = [o for o in ocur if not o["todo_el_dia"] and not o["libre"]]
             for i, a in enumerate(reales):
@@ -565,9 +566,9 @@ def ofelia(cfg: dict, hoy: dt.date) -> dict:
                         par = sorted([a["uid"], b["uid"]])
                         hora = lambda x: x.astimezone(tz).strftime("%H:%M")  # noqa: E731
                         cruce = {"fecha": iso(dia), "a": a["resumen"], "b": b["resumen"],
-                                 "horas": f"{hora(a['inicio'])}–{hora(a['fin'])} y {hora(b['inicio'])}–{hora(b['fin'])}"}
+                                 "horas": tx('{0}–{1} y {2}–{3}', hora(a['inicio']), hora(a['fin']), hora(b['inicio']), hora(b['fin']))}
                         agenda["cruces"].append(cruce)
-                        al.append(alerta("meeting_conflict", f"{iso(dia)}: «{a['resumen']}» ({hora(a['inicio'])}–{hora(a['fin'])}) se cruza con «{b['resumen']}» ({hora(b['inicio'])}–{hora(b['fin'])})",
+                        al.append(alerta("meeting_conflict", tx('{0}: «{1}» ({2}–{3}) se cruza con «{4}» ({5}–{6})', iso(dia), a['resumen'], hora(a['inicio']), hora(a['fin']), b['resumen'], hora(b['inicio']), hora(b['fin'])),
                                          [{"archivo": agenda["exportacion"], "linea": a["linea"]}, {"archivo": agenda["exportacion"], "linea": b["linea"]}],
                                          clave=f"cruce:{iso(dia)}:{par[0]}|{par[1]}"))
 
@@ -588,11 +589,11 @@ def ofelia(cfg: dict, hoy: dt.date) -> dict:
                 continue
             cita = {"archivo": v.get("source") or vj["archivo"]}
             if not en_ag:
-                al.append(alerta("trip_not_in_agenda", f"el vuelo {v.get('flight')} ({v.get('from')} → {v.get('to')}) sale el {hora_l(v['sale'])} y no está en la agenda: ese tiempo se ve libre",
+                al.append(alerta("trip_not_in_agenda", tx('el vuelo {0} ({1} → {2}) sale el {3} y no está en la agenda: ese tiempo se ve libre', v.get('flight'), v.get('from'), v.get('to'), hora_l(v['sale'])),
                                  cita, clave=f"viaje-agenda:{v['codigo']}:{v['sale'].astimezone(tz).date().isoformat()}"))
             for o in reuniones_ag:
                 if o["inicio"] < v["llega"] and v["sale"] < o["fin"]:
-                    al.append(alerta("meeting_during_flight", f"«{o['resumen']}» ({hora_l(o['inicio'])}) cae durante el vuelo {v.get('flight')}, que sale a las {v['sale'].astimezone(tz).strftime('%H:%M')} y llega a las {v['llega'].astimezone(tz).strftime('%H:%M')}",
+                    al.append(alerta("meeting_during_flight", tx('«{0}» ({1}) cae durante el vuelo {2}, que sale a las {3} y llega a las {4}', o['resumen'], hora_l(o['inicio']), v.get('flight'), v['sale'].astimezone(tz).strftime('%H:%M'), v['llega'].astimezone(tz).strftime('%H:%M')),
                                      [cita, {"archivo": agenda["exportacion"], "linea": o["linea"]}], clave=f"vuelo:{v['codigo']}:{o['uid']}"))
         if fuera and ruta_ics and not agenda["vieja"]:
             for o in reuniones_ag:
@@ -600,7 +601,7 @@ def ofelia(cfg: dict, hoy: dt.date) -> dict:
                 presencial = lugar and not VIRTUAL.search(lugar) and any(c in norm(lugar) for c in _ciudad(casa))
                 en_vuelo = any(o["inicio"] < v["llega"] and v["sale"] < o["fin"] for v in vuelos)
                 if presencial and not en_vuelo and o["inicio"] < fuera[1] and fuera[0] < o["fin"] and desde <= o["inicio"] < hasta:
-                    al.append(alerta("meeting_while_away", f"«{o['resumen']}» ({hora_l(o['inicio'])}) es presencial en {casa} ({lugar}) y ese día el viaje a {vuelos[0].get('to')} sigue",
+                    al.append(alerta("meeting_while_away", tx('«{0}» ({1}) es presencial en {2} ({3}) y ese día el viaje a {4} sigue', o['resumen'], hora_l(o['inicio']), casa, lugar, vuelos[0].get('to')),
                                      [{"archivo": agenda["exportacion"], "linea": o["linea"]}, {"archivo": vj["archivo"]}],
                                      clave=f"fuera:{o['inicio'].astimezone(tz).date().isoformat()}:{o['uid']}"))
         filas_viajes.append(fila)
@@ -619,16 +620,16 @@ def ofelia(cfg: dict, hoy: dt.date) -> dict:
                 "convocatoria": bool(s["convocatoria"]), "ficha": k in fichas}
         filas_ses.append(fila)
         for b in s["borradores_en_acta"]:
-            no_proc.append({"archivo": b, "motivo": "un borrador en 40-acta/ no es el acta: el acta es la que se firma"})
+            no_proc.append({"archivo": b, "motivo": tx('un borrador en 40-acta/ no es el acta: el acta es la que se firma')})
         if 0 <= faltan <= dias_mat and not s["material"]:
-            al.append(alerta("meeting_without_material", f"{s['organo']} del {iso(s['fecha'])}: faltan {faltan} días y su material no está en 20-material/",
+            al.append(alerta("meeting_without_material", tx('{0} del {1}: faltan {2} días y su material no está en 20-material/', s['organo'], iso(s['fecha']), faltan),
                              {"archivo": s["carpeta"] + "/20-material/"}, dias=faltan, clave=f"material:{k}"))
         if faltan < -dias_acta and not s["acta"]:
-            al.append(alerta("meeting_without_minutes", f"{s['organo']} del {iso(s['fecha'])}: pasaron {-faltan} días y su acta firmada no está en 40-acta/"
-                             + (" (lo que hay es un borrador)" if s["borradores_en_acta"] else ""),
+            al.append(alerta("meeting_without_minutes", tx('{0} del {1}: pasaron {2} días y su acta firmada no está en 40-acta/', s['organo'], iso(s['fecha']), -faltan)
+                             + (tx(' (lo que hay es un borrador)') if s["borradores_en_acta"] else ""),
                              {"archivo": s["carpeta"] + "/40-acta/"}, dias=-faltan, clave=f"acta:{k}"))
         if s["fecha"] < hoy and k not in fichas and (s["acta"] or s["notas"]):
-            no_proc.append({"archivo": s["carpeta"] + "/", "motivo": f"{k} no tiene ficha: corre ea-scan"})
+            no_proc.append({"archivo": s["carpeta"] + "/", "motivo": tx('{0} no tiene ficha: corre ea-scan', k)})
 
     # Acuerdos, compromisos y decisiones de cada ficha.
     reprog = umbral(cfg, "reschedules")
@@ -640,24 +641,24 @@ def ofelia(cfg: dict, hoy: dt.date) -> dict:
             fila = {"organo": organo, "sesion": fecha_s, "id": x.get("id"), "que": x.get("what"), "quien": x.get("who"), "vence": x.get("due"), "cita": x.get("source")}
             acuerdos.append(fila)
             if not N.valor_campo(x.get("who")):
-                al.append(alerta("agreement_without_owner", f"{organo} del {fecha_s}, {x.get('id')}: «{x.get('what')}» no tiene responsable", cita,
+                al.append(alerta("agreement_without_owner", tx('{0} del {1}, {2}: «{3}» no tiene responsable', organo, fecha_s, x.get('id'), x.get('what')), cita,
                                  clave=f"acuerdo-responsable:{k}:{x.get('id')}"))
             if not N.valor_campo(x.get("due")):
-                al.append(alerta("agreement_without_date", f"{organo} del {fecha_s}, {x.get('id')}: «{x.get('what')}» no tiene fecha", cita,
+                al.append(alerta("agreement_without_date", tx('{0} del {1}, {2}: «{3}» no tiene fecha', organo, fecha_s, x.get('id'), x.get('what')), cita,
                                  clave=f"acuerdo-fecha:{k}:{x.get('id')}"))
         for c in f.get("commitments") or []:
             r = N.compromisos([c], hoy, reprog)
-            estado_c = "cumplido" if N.valor_campo(c.get("state")) == "met" else ("vencido" if r["vencidos"] else ("sin fecha" if r["sin_fecha"] else "abierto"))
+            estado_c = "cumplido" if N.valor_campo(c.get("state")) == "met" else ("vencido" if r["vencidos"] else (tx('sin fecha') if r["sin_fecha"] else "abierto"))
             fila = {"organo": organo, "sesion": fecha_s, "id": c.get("id"), "que": N.valor_campo(c.get("what")), "quien": N.valor_campo(c.get("who")),
                     "vence": N.valor_campo(c.get("due_date")), "veces": len(c.get("reschedules") or []), "estado": estado_c,
                     "evidencia": c.get("evidence"), "cita": c.get("source")}
             compromisos_.append(fila)
             cita = {"archivo": c.get("source")}
             for v in r["vencidos"]:
-                al.append(alerta("commitment_overdue", f"{organo} del {fecha_s}, {c.get('id')}: «{v['what']}» de {v['who'] or 'nadie'} venció el {v['due']} y ningún documento lo sostiene como cumplido",
+                al.append(alerta("commitment_overdue", tx('{0} del {1}, {2}: «{3}» de {4} venció el {5} y ningún documento lo sostiene como cumplido', organo, fecha_s, c.get('id'), v['what'], v['who'] or 'nadie', v['due']),
                                  cita, responsable=v["who"], dias=v["days"], clave=f"compromiso:{k}:{c.get('id')}"))
             for v in r["reprogramados"]:
-                al.append(alerta("commitment_rescheduled", f"{organo} del {fecha_s}, {c.get('id')}: «{v['what']}» se movió {v['times']} veces ({', '.join(str(d) for d in v['dates'])})",
+                al.append(alerta("commitment_rescheduled", tx('{0} del {1}, {2}: «{3}» se movió {4} veces ({5})', organo, fecha_s, c.get('id'), v['what'], v['times'], ', '.join(str(d) for d in v['dates'])),
                                  cita, responsable=v["who"], clave=f"reprogramado:{k}:{c.get('id')}"))
             problemas += [f"{k}: {a['field']}: {a['fix']}" for a in r["arreglos"]]
         for d in f.get("decisions") or []:
@@ -668,7 +669,7 @@ def ofelia(cfg: dict, hoy: dt.date) -> dict:
                     "pendiente": pendiente, "dias": (limite - hoy).days if limite else None, "cita": d.get("source")}
             decisiones.append(fila)
             if pendiente and limite and 0 <= (limite - hoy).days <= umbral(cfg, "decision_days"):
-                al.append(alerta("decision_deadline", f"{organo}, {d.get('id')}: «{d.get('decision')}» tiene plazo el {iso(limite)}, en {(limite - hoy).days} días, y sigue pendiente",
+                al.append(alerta("decision_deadline", tx('{0}, {1}: «{2}» tiene plazo el {3}, en {4} días, y sigue pendiente', organo, d.get('id'), d.get('decision'), iso(limite), (limite - hoy).days),
                                  [{"archivo": d.get("deadline_source") or d.get("source")}], dias=(limite - hoy).days, clave=f"decision:{k}:{d.get('id')}"))
 
     # Los compromisos de proyecto son de Samuel: se citan de su ficha y no se recalculan (ADR 0012).
@@ -682,7 +683,7 @@ def ofelia(cfg: dict, hoy: dt.date) -> dict:
             for c in ficha.get("commitments") or []:
                 de_proyecto.append({"proyecto": ficha.get("project_id") or p.stem, "que": N.valor_campo(c.get("what")),
                                     "quien": N.valor_campo(c.get("who")), "vence": N.valor_campo(c.get("due_date")),
-                                    "estado": N.valor_campo(c.get("state")), "cita": f"ficha de Samuel · {p.name}"})
+                                    "estado": N.valor_campo(c.get("state")), "cita": tx('ficha de Samuel · {0}', p.name)})
 
     # La correspondencia: lo que pide respuesta, contra las respuestas guardadas.
     correos, fichas_correo = {}, {}
@@ -693,7 +694,7 @@ def ofelia(cfg: dict, hoy: dt.date) -> dict:
         try:
             correos[rel(p, docs)] = leer_correo(p)
         except Exception as e:  # un correo ilegible se dice, no se salta en silencio
-            no_proc.append({"archivo": rel(p, docs), "motivo": f"correo ilegible: {e}"})
+            no_proc.append({"archivo": rel(p, docs), "motivo": tx('correo ilegible: {0}', e)})
     oficina = {x.lower() for x in cfg.get("office_emails") or []}
     respondidos = {r for c in correos.values() if c["de"] in oficina for r in c["responde_a"]}
     dc = estado / "correspondencia"
@@ -707,7 +708,7 @@ def ofelia(cfg: dict, hoy: dt.date) -> dict:
         if c["de"] in oficina:
             continue
         if f is None:
-            no_proc.append({"archivo": archivo, "motivo": "el correo no tiene ficha: corre ea-scan"})
+            no_proc.append({"archivo": archivo, "motivo": tx('el correo no tiene ficha: corre ea-scan')})
             continue
         respondido = bool(c["id"]) and c["id"] in respondidos
         limite = fecha(N.valor_campo(f.get("due")))
@@ -715,10 +716,10 @@ def ofelia(cfg: dict, hoy: dt.date) -> dict:
                 "que_pide": f.get("ask"), "plazo": iso(limite), "respondido": respondido, "rutinario": bool(f.get("routine"))}
         filas_correo.append(fila)
         if f.get("asks_reply") and limite and limite < hoy and not respondido:
-            al.append(alerta("correspondence_unanswered", f"{c['de']}: «{c['asunto']}» pidió respuesta para el {iso(limite)} y no hay una respuesta guardada",
+            al.append(alerta("correspondence_unanswered", tx('{0}: «{1}» pidió respuesta para el {2} y no hay una respuesta guardada', c['de'], c['asunto'], iso(limite)),
                              {"archivo": archivo}, dias=(hoy - limite).days, clave=f"correo:{Path(archivo).stem}"))
     for archivo in sorted(set(fichas_correo) - set(correos)):
-        no_proc.append({"archivo": archivo, "motivo": "la ficha cita un correo que no está en 20-correspondencia/"})
+        no_proc.append({"archivo": archivo, "motivo": tx('la ficha cita un correo que no está en 20-correspondencia/')})
 
     # La próxima sesión de cada órgano, para ea-prep: lo abierto de la anterior, el material y las decisiones.
     preparacion = []
@@ -738,7 +739,7 @@ def ofelia(cfg: dict, hoy: dt.date) -> dict:
     borradores = [rel(p, docs) for p in sorted((docs / "90-borradores").rglob("*")) if p.is_file()] if (docs / "90-borradores").is_dir() else []
     for b in borradores:
         if not _borrador(b):
-            no_proc.append({"archivo": b, "motivo": "un archivo en 90-borradores/ sin «BORRADOR» en el nombre"})
+            no_proc.append({"archivo": b, "motivo": tx('un archivo en 90-borradores/ sin «BORRADOR» en el nombre')})
     semana = hoy + dt.timedelta(days=7)
     vence = []
     for c in compromisos_:
@@ -746,10 +747,10 @@ def ofelia(cfg: dict, hoy: dt.date) -> dict:
             vence.append({"fecha": c["vence"], "que": f"{c['id']} · {c['que']}", "caso": c["organo"], "comando": "ea-commitments", "estado": "pendiente"})
     for d in decisiones:
         if d["pendiente"] and d["plazo"] and -30 <= d["dias"] <= 90:
-            vence.append({"fecha": d["plazo"], "que": f"{d['id']} · {d['decision']}", "caso": d["organo"], "comando": "ea-prep", "estado": "pendiente"})
+            vence.append({"fecha": d["plazo"], "que": f"{d['id']} · {tv(d['decision'])}", "caso": d["organo"], "comando": "ea-prep", "estado": "pendiente"})
     for x in filas_correo:
         if x["pide_respuesta"] and not x["respondido"] and x["plazo"]:
-            vence.append({"fecha": x["plazo"], "que": f"respuesta · {x['asunto']}", "caso": "correspondencia", "comando": "ea-mail", "estado": "pendiente"})
+            vence.append({"fecha": x["plazo"], "que": tx('respuesta · {0}', x['asunto']), "caso": "correspondencia", "comando": "ea-mail", "estado": "pendiente"})
     gs_ = gastos(cfg)
     al += gs_["alertas"]
     no_proc += gs_["no_procesado"]
@@ -788,7 +789,7 @@ SENALES_DE = {
 
 def reporte(r: dict, comando: str, version: str) -> str:
     ej = (r.get("ejecutivo") or {}).get("name")
-    alcance = f"al {r.get('hoy')}" + (f" · oficina de {ej}" if ej else "")
+    alcance = tx('al {0}', r.get('hoy')) + (tx(' · oficina de {0}', ej) if ej else "")
     return marco_reporte(r, comando, version, agente="Ofelia", senales=SENALES_DE.get(comando),
                          alcance=alcance, cuerpo=_cuerpo, familia="criterio-ea")
 
@@ -797,75 +798,75 @@ def _cuerpo(r: dict, comando: str, p: dict | None) -> list[str]:
     l: list[str] = []
     pie = []
     if r.get("excluidas"):
-        pie.append(f"Carpetas excluidas, que no se procesaron: {', '.join('`' + x + '`' for x in r['excluidas'])}.")
-    pie.append("Se publica en Rostrum." if r.get("publica_en_rostrum") else "No se publica en Rostrum: así lo dice la configuración.")
+        pie.append(tx('Carpetas excluidas, que no se procesaron: {0}.', ', '.join('`' + x + '`' for x in r['excluidas'])))
+    pie.append(tx('Se publica en Rostrum.') if r.get("publica_en_rostrum") else tx('No se publica en Rostrum: así lo dice la configuración.'))
     if not p:
         return l + pie + [""]
     if comando == "expense-check":
         if p["gastos"]:
-            l += ["| Gasto | Viaje | Fecha | Concepto | Valor | Tope de la política | Soporte |", "|---|---|---|---|---|---|---|"]
+            l += [tx('| Gasto | Viaje | Fecha | Concepto | Valor | Tope de la política | Soporte |'), "|---|---|---|---|---|---|---|"]
             l += [f"| {x['gasto']} | {x['viaje'] or '—'} | {x['fecha'] or '—'} | {x['concepto']} | {N.mon(x['valor'])} | {N.mon(x['tope'])} | {x['soporte'] or '—'} |"
                   for x in p["gastos"]]
             l.append("")
         else:
-            l.append("No hay gastos de viaje en `30-viajes/gastos`.")
+            l.append(tx('No hay gastos de viaje en `30-viajes/gastos`.'))
         return l + pie + [""]
     for a in p.get("avisos") or []:
         l += [f"> {a}", ""]
     if comando == "ea-agenda":
         ag = p["agenda"]
-        l += [f"Agenda exportada el {ag['fecha_exportacion'] or '—'} (`{ag['exportacion'] or '—'}`), del {ag['desde']} al {ag['hasta']}.", ""]
-        l += ["| Inicio | Fin | Reunión |", "|---|---|---|"]
-        l += [f"| {e['inicio'][:16].replace('T', ' ') if e['inicio'] else '—'} | {e['fin'][11:16] if e['fin'] and not e['todo_el_dia'] else 'todo el día'} | {e['resumen']}{' (libre)' if e['libre'] else ''} |" for e in ag["eventos"]]
-        l += ["", "| Órgano | Sesión | Días | Material | Acta |", "|---|---|---|---|---|"]
+        l += [tx('Agenda exportada el {0} (`{1}`), del {2} al {3}.', ag['fecha_exportacion'] or '—', ag['exportacion'] or '—', ag['desde'], ag['hasta']), ""]
+        l += [tx('| Inicio | Fin | Reunión |'), "|---|---|---|"]
+        l += [f"| {e['inicio'][:16].replace('T', ' ') if e['inicio'] else '—'} | {e['fin'][11:16] if e['fin'] and not e['todo_el_dia'] else tx('todo el día')} | {e['resumen']}{' (libre)' if e['libre'] else ''} |" for e in ag["eventos"]]
+        l += ["", tx('| Órgano | Sesión | Días | Material | Acta |'), "|---|---|---|---|---|"]
         l += [f"| {s['organo']} | {s['fecha']} | {s['dias']} | {s['material'] or 'no'} | {'sí' if s['acta'] else 'no'} |" for s in p["sesiones"]]
         if p.get("viajes"):
-            l += ["", "| Viaje | Vuelo | Ruta | Sale | Llega | En la agenda |", "|---|---|---|---|---|---|"]
+            l += ["", tx('| Viaje | Vuelo | Ruta | Sale | Llega | En la agenda |'), "|---|---|---|---|---|---|"]
             l += [f"| {vj['viaje']} | {v['vuelo']} | {v['de']} → {v['a']} | {v['sale']} | {v['llega'][11:]} | {'sí' if v['en_agenda'] else 'no'} |"
                   for vj in p["viajes"] for v in vj["vuelos"]]
         l.append("")
     elif comando == "ea-prep":
         def ficha_decision(d):
-            out = [f"**Decisión {d['id']}: {d['decision']}** — plazo {d['plazo'] or 'sin fecha'}" + (f" (`{d['plazo_fuente']}`)" if d.get("plazo_fuente") else ""), ""]
+            out = [tx('**Decisión {0}: {1}** — plazo {2}', d['id'], d['decision'], d['plazo'] or tx('sin fecha')) + (f" (`{d['plazo_fuente']}`)" if d.get("plazo_fuente") else ""), ""]
             for o in d["opciones"]:
                 ev = ", ".join("`" + (x.get("archivo") if isinstance(x, dict) else str(x)) + "`" for x in o.get("evidence") or [])
-                out.append(f"- {o.get('option')} — evidencia: {ev or 'ninguna'}")
+                out.append(tx('- {0} — evidencia: {1}', o.get('option'), ev or 'ninguna'))
             if d["falta_saber"]:
-                out.append(f"- Lo que falta saber: {'; '.join(d['falta_saber'])}")
+                out.append(tx('- Lo que falta saber: {0}', '; '.join(d['falta_saber'])))
             return out + [""]
         for s in p["sesiones"]:
             l += [f"### {s['organo']} · {s['fecha']}", "",
-                  f"**Material en la carpeta:** {len(s['material'])} archivo(s)" + ("" if s["material"] else " — falta"),
-                  f"**Lo que quedó abierto de la sesión del {s['anterior'] or '—'}:**", ""]
-            l += [f"- {c['id']} · {c['que']} — {c['quien'] or 'sin responsable'}, {c['vence'] or 'sin fecha'} ({c['estado']})" for c in s["abiertos"]] or ["- Nada abierto."]
+                  tx('**Material en la carpeta:** {0} archivo(s)', len(s['material'])) + ("" if s["material"] else tx(' — falta')),
+                  tx('**Lo que quedó abierto de la sesión del {0}:**', s['anterior'] or '—'), ""]
+            l += [f"- {c['id']} · {c['que']} — {c['quien'] or tx('sin responsable')}, {c['vence'] or tx('sin fecha')} ({tv(c['estado'])})" for c in s["abiertos"]] or [tx('- Nada abierto.')]
             l.append("")
             for d in s["decisiones"]:
                 l += ficha_decision(d)
         if p.get("sin_sesion"):
-            l += ["### Decisiones pendientes de un órgano sin sesión convocada", ""]
+            l += [tx('### Decisiones pendientes de un órgano sin sesión convocada'), ""]
             for d in p["sin_sesion"]:
-                l += [f"*{d['organo']}, de la sesión del {d['sesion']}*", ""] + ficha_decision(d)
-        l += ["Las opciones van en el orden en que las traen los documentos. Ofelia no las ordena ni dice cuál conviene: la decisión es del órgano.", ""]
+                l += [tx('*{0}, de la sesión del {1}*', d['organo'], d['sesion']), ""] + ficha_decision(d)
+        l += [tx('Las opciones van en el orden en que las traen los documentos. Ofelia no las ordena ni dice cuál conviene: la decisión es del órgano.'), ""]
     elif comando == "ea-minutes":
-        l += ["| Órgano | Sesión | Días | Notas | Acta |", "|---|---|---|---|---|"]
-        l += [f"| {s['organo']} | {s['fecha']} | {-s['dias']} | {'sí' if s['notas'] else 'no'} | no |" for s in p["pendientes"]]
-        l += ["", "**Borradores en 90-borradores/:** " + (", ".join("`" + b + "`" for b in p["borradores"]) or "ninguno"),
-              "", "Cada borrador lleva «BORRADOR» en el nombre y en el texto. El acta es la que se firma; Ofelia nunca la archiva en 40-acta/.", ""]
+        l += [tx('| Órgano | Sesión | Días | Notas | Acta |'), "|---|---|---|---|---|"]
+        l += [tx('| {0} | {1} | {2} | {3} | no |', s['organo'], s['fecha'], -s['dias'], 'sí' if s['notas'] else 'no') for s in p["pendientes"]]
+        l += ["", tx('**Borradores en 90-borradores/:** ') + (", ".join("`" + b + "`" for b in p["borradores"]) or "ninguno"),
+              "", tx('Cada borrador lleva «BORRADOR» en el nombre y en el texto. El acta es la que se firma; Ofelia nunca la archiva en 40-acta/.'), ""]
     elif comando == "ea-commitments":
-        l += ["| Órgano | Sesión | Id | Compromiso | Responsable | Vence | Veces movido | Estado |", "|---|---|---|---|---|---|---|---|"]
-        l += [f"| {c['organo']} | {c['sesion']} | {c['id']} | {c['que']} | {c['quien'] or '—'} | {c['vence'] or '—'} | {c['veces']} | {c['estado']} |" for c in p["compromisos"]]
+        l += [tx('| Órgano | Sesión | Id | Compromiso | Responsable | Vence | Veces movido | Estado |'), "|---|---|---|---|---|---|---|---|"]
+        l += [f"| {c['organo']} | {c['sesion']} | {c['id']} | {c['que']} | {c['quien'] or '—'} | {c['vence'] or '—'} | {c['veces']} | {tv(c['estado'])} |" for c in p["compromisos"]]
         if p["de_proyecto"]:
-            l += ["", "**De proyecto, citados de la ficha de Samuel y no recalculados:**", "", "| Proyecto | Compromiso | Responsable | Vence | Estado |", "|---|---|---|---|---|"]
+            l += ["", tx('**De proyecto, citados de la ficha de Samuel y no recalculados:**'), "", tx('| Proyecto | Compromiso | Responsable | Vence | Estado |'), "|---|---|---|---|---|"]
             l += [f"| {c['proyecto']} | {c['que']} | {c['quien'] or '—'} | {c['vence'] or '—'} | {c['estado'] or '—'} |" for c in p["de_proyecto"]]
-        l += ["", "Cada compromiso es del acta donde nació. Un compromiso solo se da por cumplido con un documento que lo sostenga.", ""]
+        l += ["", tx('Cada compromiso es del acta donde nació. Un compromiso solo se da por cumplido con un documento que lo sostenga.'), ""]
     elif comando == "ea-mail":
-        l += ["| Recibido | De | Asunto | Pide | Plazo | Respuesta guardada |", "|---|---|---|---|---|---|"]
+        l += [tx('| Recibido | De | Asunto | Pide | Plazo | Respuesta guardada |'), "|---|---|---|---|---|---|"]
         l += [f"| {c['recibido'] or '—'} | {c['de']} | {c['asunto']} | {c['que_pide'] or ('—' if not c['pide_respuesta'] else 'respuesta')} | {c['plazo'] or '—'} | {'sí' if c['respondido'] else 'no'} |" for c in p["correos"] if c["pide_respuesta"]]
-        l += ["", "Los borradores de las respuestas rutinarias quedan en 90-borradores/. Ofelia nunca envía.", ""]
+        l += ["", tx('Los borradores de las respuestas rutinarias quedan en 90-borradores/. Ofelia nunca envía.'), ""]
     elif comando == "ea-weekly":
-        l += [f"**Llegó esta semana:** {len(p['llego'])} correo(s). **Vence en los próximos siete días:** {len(p['vence'])}. **Por preparar:** {len(p['preparar'])} sesión(es).", ""]
+        l += [tx('**Llegó esta semana:** {0} correo(s). **Vence en los próximos siete días:** {1}. **Por preparar:** {2} sesión(es).', len(p['llego']), len(p['vence']), len(p['preparar'])), ""]
         l += [f"- {v['fecha']} · {v['que']} ({v['caso']})" for v in p["vence"]]
-        l += [f"- Preparar {s['organo']} del {s['fecha']}: {len(s['material'])} archivo(s) de material, {len(s['decisiones'])} decisión(es) pendiente(s)" for s in p["preparar"]]
+        l += [tx('- Preparar {0} del {1}: {2} archivo(s) de material, {3} decisión(es) pendiente(s)', s['organo'], s['fecha'], len(s['material']), len(s['decisiones'])) for s in p["preparar"]]
         l.append("")
     return l + pie + [""]
 
@@ -880,20 +881,20 @@ def despertar(cfg: dict, rol: str, hoy: dt.date) -> dict:
     u = ultima("ea-scan")
     if not u or (hoy - u).days >= 1:
         toca.append("ea-scan")
-        motivo.append("la agenda, las sesiones y la correspondencia se procesan cada día que corre")
+        motivo.append(tx('la agenda, las sesiones y la correspondencia se procesan cada día que corre'))
     if any(a["signal"] in ("meeting_without_material", "decision_deadline") for a in r["alertas"]) and ultima("ea-prep") != hoy:
         toca.append("ea-prep")
-        motivo.append("una sesión entra en la ventana de su material o una decisión en su plazo")
+        motivo.append(tx('una sesión entra en la ventana de su material o una decisión en su plazo'))
     if any(a["signal"] == "meeting_without_minutes" for a in r["alertas"]) and ultima("ea-minutes") != hoy:
         toca.append("ea-minutes")
-        motivo.append("hay actas pendientes")
+        motivo.append(tx('hay actas pendientes'))
     if any(a["signal"] == "correspondence_unanswered" for a in r["alertas"]) and ultima("ea-mail") != hoy:
         toca.append("ea-mail")
-        motivo.append("hay correspondencia con el plazo vencido")
+        motivo.append(tx('hay correspondencia con el plazo vencido'))
     w = ultima("ea-weekly")
     if not w or (hoy - w).days >= 7:
         toca.append("ea-weekly")
-        motivo.append("un solo resumen a la semana")
+        motivo.append(tx('un solo resumen a la semana'))
     callado = not r["alertas"] and toca == ["ea-scan"]
     return {"toca": toca, "motivo": motivo, "hoy": iso(hoy), "callado": callado}
 
@@ -908,7 +909,7 @@ def calcular(cfg: dict, rol: str, a) -> tuple[dict, Path]:
 
 
 def main() -> int:
-    ap = N.argumentos("El motor de Ofelia.")
+    ap = N.argumentos(tx('El motor de Ofelia.'))
     ap.add_argument("action", choices=["init", "config", "terminos", "aceptar", "inventario", "convertir", "agenda",
                                        "compute", "reporte", "despertar", "responder", "corrida", "buscar-raiz", "marcar-raiz", "arranque", "dejar-listo", "selftest"])
     a = ap.parse_args()
@@ -932,7 +933,7 @@ def ics(*eventos: str, tz: str = "") -> str:
 
 def vevent(uid: str, resumen: str, inicio: str, fin: str, *, tzid: str | None = None, extra: str = "") -> str:
     p = f";TZID={tzid}" if tzid else ""
-    return (f"BEGIN:VEVENT\r\nUID:{uid}\r\nSUMMARY:{resumen}\r\nDTSTART{p}:{inicio}\r\nDTEND{p}:{fin}\r\n{extra}END:VEVENT\r\n")
+    return (tx('BEGIN:VEVENT\r\nUID:{0}\r\nSUMMARY:{1}\r\nDTSTART{2}:{3}\r\nDTEND{4}:{5}\r\n{6}END:VEVENT\r\n', uid, resumen, p, inicio, p, fin, extra))
 
 
 def selftest() -> int:

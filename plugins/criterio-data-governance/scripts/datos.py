@@ -46,6 +46,7 @@ from pathlib import Path
 AQUI = Path(__file__).resolve().parent
 sys.path.insert(0, str(AQUI))
 import nucleo as N  # noqa: E402
+from nucleo import tx, tv  # noqa: E402,F401
 from nucleo import (  # noqa: E402
     _hoy, _xlsx, alerta, escribir_json, fecha, filas_de, iso, leer_json, marco_reporte, norm, numero, ordenar,
     registro_corridas, rel,
@@ -222,8 +223,7 @@ def tabla(cfg: dict, que: str, no_proc: list) -> Hoja | None:
         return None
     t = Hoja(rutas[-1], REQ[que], [c for c in ALIAS[que] if c not in REQ[que]], ALIAS[que], (cfg.get("columns") or {}).get(que))
     if t.faltan:
-        no_proc.append({"archivo": rel(t.ruta, docs), "motivo": f"{que}: no trae una columna reconocible para {', '.join(t.faltan)}; "
-                                                                f"di cuál es en la configuración (columns.{que})"})
+        no_proc.append({"archivo": rel(t.ruta, docs), "motivo": tx('{0}: no trae una columna reconocible para {1}; di cuál es en la configuración (columns.{2})', que, ', '.join(t.faltan), que)})
         return None
     return t
 
@@ -261,23 +261,23 @@ def revisar_config(cfg: dict, rol: str) -> list[str]:
     ent = cfg.get("entity") or {}
     for k in ("name", "country"):
         if not ent.get(k):
-            p.append(f"entity.{k} vacío")
+            p.append(tx('entity.{0} vacío', k))
     p += N.revisar_pais(ent)
     for k, n in (("_docs", "documents"), ("_estado", "state")):
         if cfg.get(k) is None:
-            p.append(f"paths.{n} vacío")
+            p.append(tx('paths.{0} vacío', n))
     if cfg.get("_docs") and not cfg["_docs"].is_dir():
-        p.append(f"la carpeta de documentos {cfg['_docs']} no existe")
+        p.append(tx('la carpeta de documentos {0} no existe', cfg['_docs']))
     if cfg.get("_docs") and cfg.get("_estado"):
         try:
             cfg["_estado"].resolve().relative_to(cfg["_docs"].resolve())
-            p.append("el estado no puede vivir dentro de la carpeta de documentos: ahí lo tomaría por un documento")
+            p.append(tx('el estado no puede vivir dentro de la carpeta de documentos: ahí lo tomaría por un documento'))
         except ValueError:
             pass
     if not re.fullmatch(r"\d{4}-\d{2}", str(cfg.get("period") or "")):
-        p.append("period vacío: el periodo que se evalúa, AAAA-MM")
+        p.append(tx('period vacío: el periodo que se evalúa, AAAA-MM'))
     if rol == "ariadna" and numero(metodologia(cfg).get("tolerance_pct")) is None:
-        p.append("methodology.tolerance_pct vacío: la diferencia, en porcentaje, que la política de datos tolera entre una cifra y su fuente")
+        p.append(tx('methodology.tolerance_pct vacío: la diferencia, en porcentaje, que la política de datos tolera entre una cifra y su fuente'))
     return p
 
 
@@ -307,7 +307,7 @@ def _sin_ficha(docs: Path, carpeta: str, citadas: set, aviso: str) -> list[str]:
         if p.suffix.lower() in (".csv", ".xlsx"):
             continue
         if rel(p, docs) not in citadas:
-            out.append(f"{rel(p, docs)} no está en la ficha: {aviso}")
+            out.append(tx('{0} no está en la ficha: {1}', rel(p, docs), aviso))
     return out
 
 
@@ -326,14 +326,14 @@ def custodia(cfg: dict, periodo: str, hoy: dt.date) -> dict:
     no_proc: list[dict] = []
     cat, reg, glo, ops, cons = (tabla(cfg, q, no_proc) for q in ("catalogo", "registro", "glosario", "operaciones", "conservacion"))
     if cat is None and not any(x["motivo"].startswith("catalogo") for x in no_proc):
-        no_proc.append({"archivo": "10-catalogo", "motivo": "no está la exportación del catálogo de datos: sin ella no se calcula el gobierno de los conjuntos"})
+        no_proc.append({"archivo": "10-catalogo", "motivo": tx('no está la exportación del catálogo de datos: sin ella no se calcula el gobierno de los conjuntos')})
     politicas, plazos, terminos = ficha.get("policies") or [], ficha.get("retention") or [], ficha.get("report_terms") or []
     citadas = {str(x.get("source")) for x in politicas + plazos + terminos} | {str(s) for s in ficha.get("reviewed") or []}
-    problemas = _sin_ficha(docs, "00-referencia", citadas, "es una política o un documento de referencia; corre governance-scan")
-    problemas += _sin_ficha(docs, "20-informes", citadas, "es un informe con términos que el glosario tiene que definir; corre governance-scan")
+    problemas = _sin_ficha(docs, "00-referencia", citadas, tx('es una política o un documento de referencia; corre governance-scan'))
+    problemas += _sin_ficha(docs, "20-informes", citadas, tx('es un informe con términos que el glosario tiene que definir; corre governance-scan'))
     for x in politicas:
         if not (x.get("name") and x.get("source")):
-            problemas.append(f"una política de la ficha no trae nombre o cita: {json.dumps(x, ensure_ascii=False)[:160]}")
+            problemas.append(tx('una política de la ficha no trae nombre o cita: {0}', json.dumps(x, ensure_ascii=False)[:160]))
     filas = cat.filas if cat else []
     conjuntos = []
     # 1 y 2 · Cada conjunto con su dueño y su clasificación.
@@ -343,14 +343,14 @@ def custodia(cfg: dict, periodo: str, hoy: dt.date) -> dict:
         conjuntos.append({"conjunto": cid, "nombre": x.get("nombre"), "dueno": x.get("dueno"), "clasificacion": x.get("clasificacion"),
                           "tipo": x.get("tipo"), "personales": _si(x.get("personales")), "antiguo": iso(fecha(x.get("antiguo")))})
         if not x.get("dueno"):
-            al.append(alerta("dataset_without_owner", f"{nom}: el catálogo no le asigna un dueño de negocio", cita, clave=f"dueno:{cid}"))
+            al.append(alerta("dataset_without_owner", tx('{0}: el catálogo no le asigna un dueño de negocio', nom), cita, clave=f"dueno:{cid}"))
         if not x.get("clasificacion"):
-            al.append(alerta("dataset_without_classification", f"{nom}: el catálogo no trae su clasificación de confidencialidad", cita,
+            al.append(alerta("dataset_without_classification", tx('{0}: el catálogo no trae su clasificación de confidencialidad', nom), cita,
                              responsable=x.get("dueno") or None, clave=f"clasificacion:{cid}"))
         # 2b · El registro del conjunto contra la periodicidad de revisión del catálogo que fija la política (requerimiento 6.2).
         rev, cada = fecha(x.get("revision")), numero(ficha.get("catalog_review_months"))
         if rev and cada and _meses_atras(hoy, cada) > rev:
-            al.append(alerta("catalog_review_overdue", f"{nom}: su registro en el catálogo se revisó el {iso(rev)} y la política pide revisarlo cada {int(cada)} meses",
+            al.append(alerta("catalog_review_overdue", tx('{0}: su registro en el catálogo se revisó el {1} y la política pide revisarlo cada {2} meses', nom, iso(rev), int(cada)),
                              [cita] + ([_cita(ficha.get("catalog_review_source"))] if ficha.get("catalog_review_source") else []),
                              responsable=x.get("dueno") or None, dias=(hoy - rev).days, clave=f"revision:{cid}"))
     # 3 · Cada política contra su fecha de revisión.
@@ -359,10 +359,10 @@ def custodia(cfg: dict, periodo: str, hoy: dt.date) -> dict:
         prox = fecha(x.get("next_review"))
         revisiones.append({"politica": x.get("name"), "aprobada": iso(fecha(x.get("approved"))), "revision": iso(prox), "fuente": _archivo(x.get("source"))})
         if prox and prox < hoy:
-            al.append(alerta("policy_review_overdue", f"{x.get('name')}: su revisión tocaba el {iso(prox)} y no hay una versión posterior", _cita(x.get("source")),
+            al.append(alerta("policy_review_overdue", tx('{0}: su revisión tocaba el {1} y no hay una versión posterior', x.get('name'), iso(prox)), _cita(x.get("source")),
                              dias=(hoy - prox).days, clave=f"politica:{norm(x.get('name'))}"))
         elif not prox:
-            no_proc.append({"archivo": _archivo(x.get("source")) or "ficha", "motivo": f"{x.get('name')}: la ficha no trae su fecha de revisión"})
+            no_proc.append({"archivo": _archivo(x.get("source")) or "ficha", "motivo": tx('{0}: la ficha no trae su fecha de revisión', x.get('name'))})
     # 4 · Lo que se conserva contra el plazo de la política.
     meses = {norm(x.get("type")): numero(x.get("months")) for x in plazos if numero(x.get("months")) is not None}
     fuente_plazo = {norm(x.get("type")): x.get("source") for x in plazos}
@@ -391,15 +391,14 @@ def custodia(cfg: dict, periodo: str, hoy: dt.date) -> dict:
         limite = _meses_atras(hoy, meses[tipo])
         conservacion.append({"conjunto": x["conjunto"], "tipo": x.get("tipo"), "meses": meses[tipo], "antiguo": iso(antiguo), "limite": iso(limite)})
         if antiguo < limite:
-            al.append(alerta("retention_exceeded", f"{x['conjunto']} · {x.get('nombre') or ''}: conserva registros desde el {iso(antiguo)}, y la política fija "
-                             f"{int(meses[tipo])} meses para «{x.get('tipo')}»: todo lo anterior al {iso(limite)} pasó su plazo",
+            al.append(alerta("retention_exceeded", tx('{0} · {1}: conserva registros desde el {2}, y la política fija {3} meses para «{4}»: todo lo anterior al {5} pasó su plazo', x['conjunto'], x.get('nombre') or '', iso(antiguo), int(meses[tipo]), x.get('tipo'), iso(limite)),
                              [cat.cita(x, docs)] + ([fuente_plazo[tipo] if isinstance(fuente_plazo[tipo], dict) else _cita(fuente_plazo[tipo])]
                                                    if fuente_plazo.get(tipo) else []),
                              responsable=x.get("dueno") or None, dias=(limite - antiguo).days, clave=f"conservacion:{x['conjunto']}"))
     # 5 · Cada término de los informes contra el glosario.
     glosario = {norm(x["termino"]) for x in (glo.filas if glo else [])}
     if terminos and glo is None:
-        no_proc.append({"archivo": "00-referencia", "motivo": "no está el glosario de negocio: sin él no se sabe qué término de los informes está definido"})
+        no_proc.append({"archivo": "00-referencia", "motivo": tx('no está el glosario de negocio: sin él no se sabe qué término de los informes está definido')})
     vistos = set()
     lista_terminos = []
     for x in terminos:
@@ -413,15 +412,15 @@ def custodia(cfg: dict, periodo: str, hoy: dt.date) -> dict:
         lista_terminos.append({"termino": x.get("term"), "informe": _archivo(x.get("source")), "definido": definido,
                                "en_glosario": x.get("glossary_term") or None})
         if glo is not None and not definido:
-            al.append(alerta("term_not_in_glossary", f"«{x.get('term')}»: el informe lo usa y el glosario de negocio no lo define", _cita(x.get("source")),
+            al.append(alerta("term_not_in_glossary", tx('«{0}»: el informe lo usa y el glosario de negocio no lo define', x.get('term')), _cita(x.get("source")),
                              clave=f"termino:{t}"))
     # 6 · Cada conjunto con datos personales contra el registro de bases de la organización.
     # Sin registro de bases, el de la organización es el de las operaciones de tratamiento (LGPD art. 37): un conjunto con datos
     # personales que ninguna operación trata no está registrado.
     registro = reg if reg is not None else ops
     registrados = {norm(x.get("conjunto")) for x in (registro.filas if registro else []) if x.get("conjunto")}
-    nombre_registro = ("registro de bases de datos personales de la organización" if reg is not None
-                       else "registro de las operaciones de tratamiento de la organización")
+    nombre_registro = (tx('registro de bases de datos personales de la organización') if reg is not None
+                       else tx('registro de las operaciones de tratamiento de la organización'))
     personales = []
     for x in filas:
         # Datos personales: lo dice la columna, o la clasificación (personal, sensible) (CDO-12).
@@ -432,8 +431,7 @@ def custodia(cfg: dict, periodo: str, hoy: dt.date) -> dict:
         if registro is None:
             continue
         if not dentro:
-            al.append(alerta("personal_data_unregistered", f"{x['conjunto']} · {x.get('nombre') or ''}: el catálogo dice que tiene datos personales y no está en el "
-                             f"{nombre_registro}", [cat.cita(x, docs), {"archivo": rel(registro.ruta, docs)}],
+            al.append(alerta("personal_data_unregistered", tx('{0} · {1}: el catálogo dice que tiene datos personales y no está en el {2}', x['conjunto'], x.get('nombre') or '', nombre_registro), [cat.cita(x, docs), {"archivo": rel(registro.ruta, docs)}],
                              responsable=x.get("dueno") or None, clave=f"personales:{x['conjunto']}"))
     # 7 · Cada operación de tratamiento con su base legal y su plazo de conservación.
     operaciones = []
@@ -444,18 +442,18 @@ def custodia(cfg: dict, periodo: str, hoy: dt.date) -> dict:
         operaciones.append({"operacion": oid, "proceso": x.get("proceso"), "conjunto": x.get("conjunto"), "finalidad": x.get("finalidad"),
                             "base": x.get("base") or None, "plazo": x.get("plazo") or None})
         if sin_base:
-            al.append(alerta("processing_without_legal_basis", f"{nom}: el registro de operaciones de tratamiento no le asigna una base legal"
-                             + (f" (dice «{x.get('base')}»)" if x.get("base") else ""), cita, clave=f"base:{oid}"))
+            al.append(alerta("processing_without_legal_basis", tx('{0}: el registro de operaciones de tratamiento no le asigna una base legal', nom)
+                             + (tx(' (dice «{0}»)', x.get('base')) if x.get("base") else ""), cita, clave=f"base:{oid}"))
         if sin_plazo:
-            al.append(alerta("processing_without_retention_term", f"{nom}: el registro de operaciones de tratamiento no fija cuánto se conservan sus datos"
-                             + (f" (dice «{x.get('plazo')}»)" if x.get("plazo") else ""), cita, clave=f"plazo_tratamiento:{oid}"))
+            al.append(alerta("processing_without_retention_term", tx('{0}: el registro de operaciones de tratamiento no fija cuánto se conservan sus datos', nom)
+                             + (tx(' (dice «{0}»)', x.get('plazo')) if x.get("plazo") else ""), cita, clave=f"plazo_tratamiento:{oid}"))
         rev, cada = fecha(x.get("revision")), numero(ficha.get("processing_review_months"))
         if rev and cada and _meses_atras(hoy, cada) > rev:
-            al.append(alerta("processing_review_overdue", f"{nom}: la operación se revisó el {iso(rev)} y la política pide revisar el registro cada {int(cada)} meses",
+            al.append(alerta("processing_review_overdue", tx('{0}: la operación se revisó el {1} y la política pide revisar el registro cada {2} meses', nom, iso(rev), int(cada)),
                              [cita] + ([_cita(ficha.get("processing_review_source"))] if ficha.get("processing_review_source") else []),
                              dias=(hoy - rev).days, clave=f"revision_operacion:{oid}"))
     if personales and registro is None:
-        no_proc.append({"archivo": "10-catalogo", "motivo": "no está el registro de bases de datos personales de la organización: sin él no se sabe qué base con datos personales falta"})
+        no_proc.append({"archivo": "10-catalogo", "motivo": tx('no está el registro de bases de datos personales de la organización: sin él no se sabe qué base con datos personales falta')})
     ia_ = usos_ia(cfg)
     al += ia_["alertas"]
     no_proc += ia_["no_procesado"]
@@ -468,7 +466,7 @@ def custodia(cfg: dict, periodo: str, hoy: dt.date) -> dict:
         "glossary-check": {"terminos": lista_terminos, "personales": personales, "operaciones": operaciones,
                            "registro": nombre_registro if registro is not None else None, "fuentes": ["F-01"]},
     }
-    vence = sorted(({"fecha": r["revision"], "que": f"{r['politica']} · revisión", "caso": r["politica"], "estado": "pendiente", "comando": "retention-check"}
+    vence = sorted(({"fecha": r["revision"], "que": tx('{0} · revisión', r['politica']), "caso": r["politica"], "estado": "pendiente", "comando": "retention-check"}
                     for r in revisiones if r["revision"] and 0 <= (fecha(r["revision"]) - hoy).days <= 30), key=lambda v: (v["fecha"], v["que"]))
     return {"agente": "custodia", "entidad": cfg.get("entity"), "periodo": periodo, "corte": iso(hoy), "hoy": iso(hoy), "partes": partes,
             "alertas": ordenar(al), "no_procesado": no_proc, "record_issues": problemas, "preguntas": ficha.get("questions") or [], "vence": vence}
@@ -496,7 +494,7 @@ def usos_ia(cfg: dict) -> dict:
         return out
     t = N.Tabla(f[0], ["uso", "datos_personales"], ["sistema", "datos", "base_legal", "evaluacion_impacto", "dueno"], (cfg.get("columns") or {}).get("ai_uses"))
     if t.faltan:
-        out["no_procesado"].append({"archivo": rel(t.ruta, docs), "motivo": f"faltan las columnas {', '.join(t.faltan)}"})
+        out["no_procesado"].append({"archivo": rel(t.ruta, docs), "motivo": tx('faltan las columnas {0}', ', '.join(t.faltan))})
         return out
     for x in t.filas:
         pers = norm(x["datos_personales"]) in SI
@@ -504,12 +502,12 @@ def usos_ia(cfg: dict) -> dict:
         out["usos"].append({"uso": x["uso"], "sistema": x.get("sistema") or None, "datos": x.get("datos") or None, "personales": pers,
                             "base_legal": x.get("base_legal") or None, "evaluacion_impacto": x.get("evaluacion_impacto") or None, "dueno": x.get("dueno") or None})
         if not (x.get("dueno") or "").strip():
-            out["alertas"].append(alerta("ai_use_without_owner", f"{x['uso']}: el uso de IA no tiene dueño", cita, clave=f"ia_dueno:{k}"))
+            out["alertas"].append(alerta("ai_use_without_owner", tx('{0}: el uso de IA no tiene dueño', x['uso']), cita, clave=f"ia_dueno:{k}"))
         if pers and not (x.get("base_legal") or "").strip():
-            out["alertas"].append(alerta("ai_use_personal_data_without_basis", f"{x['uso']}: procesa datos personales y el registro no le asigna una base legal",
+            out["alertas"].append(alerta("ai_use_personal_data_without_basis", tx('{0}: procesa datos personales y el registro no le asigna una base legal', x['uso']),
                                          cita, responsable=x.get("dueno") or None, clave=f"ia_base:{k}"))
         if pers and not (x.get("evaluacion_impacto") or "").strip():
-            out["alertas"].append(alerta("ai_use_without_impact_assessment", f"{x['uso']}: procesa datos personales y no tiene evaluación de impacto",
+            out["alertas"].append(alerta("ai_use_without_impact_assessment", tx('{0}: procesa datos personales y no tiene evaluación de impacto', x['uso']),
                                          cita, responsable=x.get("dueno") or None, clave=f"ia_impacto:{k}"))
     return out
 
@@ -528,27 +526,27 @@ def reportes_regulatorios(cfg: dict, hoy: dt.date, tol: float) -> dict:
     if fc:
         t = N.Tabla(fc[0], ["reporte", "fecha_limite"], ["supervisor", "transmitido", "responsable", "formato"], (cfg.get("columns") or {}).get("regulatory_calendar"))
         if t.faltan:
-            out["no_procesado"].append({"archivo": rel(t.ruta, docs), "motivo": f"faltan las columnas {', '.join(t.faltan)}"})
+            out["no_procesado"].append({"archivo": rel(t.ruta, docs), "motivo": tx('faltan las columnas {0}', ', '.join(t.faltan))})
         else:
             for x in t.filas:
-                lim, tx = fecha(x["fecha_limite"]), fecha(x.get("transmitido"))
+                lim, f_tx = fecha(x["fecha_limite"]), fecha(x.get("transmitido"))
                 cita = t.cita(x, docs)
                 quien = x.get("responsable") or None
-                out["reportes"].append({"reporte": x["reporte"], "supervisor": x.get("supervisor"), "limite": iso(lim), "transmitido": iso(tx), "responsable": quien})
-                if lim and tx and tx > lim:
-                    out["alertas"].append(alerta("regulatory_report_late", f"{x['reporte']} ({x.get('supervisor') or 'supervisor'}): se transmitió el {iso(tx)} y vencía el {iso(lim)}",
-                                                 cita, responsable=quien, dias=(tx - lim).days, clave=f"reporte:{norm(x['reporte'])}:{iso(lim)}"))
-                elif lim and not tx and lim < hoy:
-                    out["alertas"].append(alerta("regulatory_report_late", f"{x['reporte']} ({x.get('supervisor') or 'supervisor'}): vencía el {iso(lim)} y no tiene fecha de transmisión",
+                out["reportes"].append({"reporte": x["reporte"], "supervisor": x.get("supervisor"), "limite": iso(lim), "transmitido": iso(f_tx), "responsable": quien})
+                if lim and f_tx and f_tx > lim:
+                    out["alertas"].append(alerta("regulatory_report_late", tx('{0} ({1}): se transmitió el {2} y vencía el {3}', x['reporte'], x.get('supervisor') or 'supervisor', iso(f_tx), iso(lim)),
+                                                 cita, responsable=quien, dias=(f_tx - lim).days, clave=f"reporte:{norm(x['reporte'])}:{iso(lim)}"))
+                elif lim and not f_tx and lim < hoy:
+                    out["alertas"].append(alerta("regulatory_report_late", tx('{0} ({1}): vencía el {2} y no tiene fecha de transmisión', x['reporte'], x.get('supervisor') or 'supervisor', iso(lim)),
                                                  cita, responsable=quien, dias=(hoy - lim).days, clave=f"reporte:{norm(x['reporte'])}:{iso(lim)}"))
-                elif lim and not tx and (lim - hoy).days <= aviso:
-                    out["alertas"].append(alerta("regulatory_report_due", f"{x['reporte']} ({x.get('supervisor') or 'supervisor'}): vence el {iso(lim)}, en {(lim - hoy).days} días",
+                elif lim and not f_tx and (lim - hoy).days <= aviso:
+                    out["alertas"].append(alerta("regulatory_report_due", tx('{0} ({1}): vence el {2}, en {3} días', x['reporte'], x.get('supervisor') or 'supervisor', iso(lim), (lim - hoy).days),
                                                  cita, responsable=quien, dias=(lim - hoy).days, clave=f"reporte:{norm(x['reporte'])}:{iso(lim)}"))
     ff = N.buscar(carpeta, "cifras")
     if ff:
         t = N.Tabla(ff[0], ["reporte", "rubro", "valor_reportado", "valor_contable"], ["fuente"], (cfg.get("columns") or {}).get("regulatory_figures"))
         if t.faltan:
-            out["no_procesado"].append({"archivo": rel(t.ruta, docs), "motivo": f"faltan las columnas {', '.join(t.faltan)}"})
+            out["no_procesado"].append({"archivo": rel(t.ruta, docs), "motivo": tx('faltan las columnas {0}', ', '.join(t.faltan))})
         else:
             for x in t.filas:
                 out["cifras"] += 1
@@ -557,7 +555,7 @@ def reportes_regulatorios(cfg: dict, hoy: dt.date, tol: float) -> dict:
                     continue
                 dif_pct = abs(vr - vc) / abs(vc) * 100 if vc else (0.0 if vr == vc else 100.0)
                 if dif_pct > tol:
-                    out["alertas"].append(alerta("regulatory_figure_differs", f"{x['reporte']} · {x['rubro']}: se reportó {_n(vr)} y la contabilidad dice {_n(vc)} ({dif_pct:.2f} %, la tolerancia es {tol:g} %)",
+                    out["alertas"].append(alerta("regulatory_figure_differs", tx('{0} · {1}: se reportó {2} y la contabilidad dice {3} ({4:.2f} %, la tolerancia es {5:g} %)', x['reporte'], x['rubro'], _n(vr), _n(vc), dif_pct, tol),
                                                  t.cita(x, docs), vr - vc, clave=f"cifra:{norm(x['reporte'])}:{norm(x['rubro'])}"))
     return out
 
@@ -576,10 +574,10 @@ def ariadna(cfg: dict, periodo: str, hoy: dt.date) -> dict:
     res = res or tabla_en(cfg, "resultados", reglas)
     cifras = ficha.get("figures") or []
     citadas = {str(x.get("source")) for x in cifras} | {str(s) for s in ficha.get("reviewed") or []}
-    problemas = _sin_ficha(docs, "20-informes", citadas, "es un informe con cifras; corre lineage-scan")
+    problemas = _sin_ficha(docs, "20-informes", citadas, tx('es un informe con cifras; corre lineage-scan'))
     for x in cifras:
         if not (x.get("indicator") and x.get("source")) or numero(x.get("value")) is None:
-            problemas.append(f"una cifra de la ficha no trae indicador, valor o cita: {json.dumps(x, ensure_ascii=False)[:160]}")
+            problemas.append(tx('una cifra de la ficha no trae indicador, valor o cita: {0}', json.dumps(x, ensure_ascii=False)[:160]))
     pasos = {}
     for x in lin.filas if lin else []:
         pasos.setdefault(norm(x["indicador"]), []).append(x)
@@ -589,7 +587,7 @@ def ariadna(cfg: dict, periodo: str, hoy: dt.date) -> dict:
         if v is not None and c:
             valores.setdefault(norm(x["indicador"]), []).append((c, v, x))
     if cifras and lin is None and fue is None:
-        no_proc.append({"archivo": "30-calidad", "motivo": "no están el linaje ni las cifras de la fuente: sin ellos no se contrasta ninguna cifra"})
+        no_proc.append({"archivo": "30-calidad", "motivo": tx('no están el linaje ni las cifras de la fuente: sin ellos no se contrasta ninguna cifra')})
     # 1, 2 y 3 · Cada cifra del informe contra su fuente, su corte y su linaje.
     revisadas = []
     for x in cifras:
@@ -597,30 +595,29 @@ def ariadna(cfg: dict, periodo: str, hoy: dt.date) -> dict:
         if not ind or v is None:
             continue
         inf = _informe(x.get("source"))
-        nom = f"«{x.get('indicator')}» del informe {_archivo(x.get('source'))}"
+        nom = tx('«{0}» del informe {1}', x.get('indicator'), _archivo(x.get('source')))
         tiene = ind in pasos or ind in valores
         en_corte = next(((c, w, y) for c, w, y in valores.get(ind, []) if c == corte), None)
         otro = next(((c, w, y) for c, w, y in valores.get(ind, []) if c != corte and _iguales(v, w, tol)), None)
         estado = "coincide"
         if not tiene:
             estado = "sin fuente"
-            al.append(alerta("figure_without_source", f"{nom}: {_n(v)} no tiene fuente en el linaje ni en las cifras de la fuente exportadas", _cita(x.get("source")),
+            al.append(alerta("figure_without_source", tx('{0}: {1} no tiene fuente en el linaje ni en las cifras de la fuente exportadas', nom, _n(v)), _cita(x.get("source")),
                              monto=v, clave=f"fuente:{inf}:{ind}"))
         elif en_corte and _iguales(v, en_corte[1], tol):
             estado = "coincide"
         elif otro:
             estado = "otro corte"
-            al.append(alerta("cutoff_mismatch", f"{nom}: el informe declara el corte {iso(corte) or 'sin fecha'}, y su cifra, {_n(v)}, es la de la fuente al {iso(otro[0])}",
+            al.append(alerta("cutoff_mismatch", tx('{0}: el informe declara el corte {1}, y su cifra, {2}, es la de la fuente al {3}', nom, iso(corte) or tx('sin fecha'), _n(v), iso(otro[0])),
                              [_cita(x.get("source")), fue.cita(otro[2], docs)], monto=v, clave=f"corte:{inf}:{ind}"))
         elif en_corte:
             estado = "distinta"
             dif = v - en_corte[1]
-            al.append(alerta("figure_differs_from_source", f"{nom}: el informe trae {_n(v)} y la fuente {_n(en_corte[1])} al mismo corte, {iso(corte)}: "
-                             f"una diferencia de {_n(dif)}, más allá de la tolerancia del {tol:g} %", [_cita(x.get("source")), fue.cita(en_corte[2], docs)],
+            al.append(alerta("figure_differs_from_source", tx('{0}: el informe trae {1} y la fuente {2} al mismo corte, {3}: una diferencia de {4}, más allá de la tolerancia del {5:g} %', nom, _n(v), _n(en_corte[1]), iso(corte), _n(dif), tol), [_cita(x.get("source")), fue.cita(en_corte[2], docs)],
                              monto=abs(dif), clave=f"cifra:{inf}:{ind}"))
         else:
             estado = "sin cifra al corte"
-            no_proc.append({"archivo": _archivo(x.get("source")), "motivo": f"«{x.get('indicator')}»: las cifras de la fuente no traen su valor al corte {iso(corte) or 'sin fecha'}"})
+            no_proc.append({"archivo": _archivo(x.get("source")), "motivo": tx('«{0}»: las cifras de la fuente no traen su valor al corte {1}', x.get('indicator'), iso(corte) or tx('sin fecha'))})
         revisadas.append({"informe": _archivo(x.get("source")), "indicador": x.get("indicator"), "valor": v, "corte": iso(corte),
                           "fuente": en_corte[1] if en_corte else None, "estado": estado})
     # 4 · Cada paso del linaje con su sistema de origen.
@@ -630,8 +627,8 @@ def ariadna(cfg: dict, periodo: str, hoy: dt.date) -> dict:
         rotos = [p for p in ps if not (p.get("sistema") if "sistema" in lin.mapa else p.get("conjunto"))]
         linaje.append({"indicador": ps[0]["indicador"], "pasos": len(ps), "rotos": [p.get("paso") or str(p["_fila"]) for p in rotos]})
         for p in rotos:
-            al.append(alerta("lineage_broken", f"«{p['indicador']}»: el paso {p.get('paso') or '(sin número)'} del linaje no tiene su "
-                             + ("sistema" if "sistema" in lin.mapa else "conjunto") + " de origen", lin.cita(p, docs),
+            al.append(alerta("lineage_broken", tx('«{0}»: el paso {1} del linaje no tiene su ', p['indicador'], p.get('paso') or tx('(sin número)'))
+                             + ("sistema" if "sistema" in lin.mapa else "conjunto") + tx(' de origen'), lin.cita(p, docs),
                              clave=f"linaje:{ind}:{norm(p.get('paso') or p['_fila'])}"))
     # 5, 6 y 7 · Cada regla de calidad contra su umbral y su corrida, y cada dato crítico con su regla.
     criticos = {norm(x["dato"]): x for x in (crit.filas if crit else [])}
@@ -648,18 +645,18 @@ def ariadna(cfg: dict, periodo: str, hoy: dt.date) -> dict:
         lista_reglas.append({"regla": rid, "dato": x.get("dato"), "critico": critico, "umbral": umbral, "resultado": valor})
         if r is None:
             if critico:
-                al.append(alerta("quality_rule_not_run", f"{rid} sobre {x.get('dato')}, un dato crítico: no tiene resultado en el periodo {periodo}", reglas.cita(x, docs),
+                al.append(alerta("quality_rule_not_run", tx('{0} sobre {1}, un dato crítico: no tiene resultado en el periodo {2}', rid, x.get('dato'), periodo), reglas.cita(x, docs),
                                  responsable=criticos[norm(x.get("dato"))].get("dueno") or None, clave=f"corrida:{rid}"))
             continue
         if valor is not None and umbral is not None and valor < umbral:
-            al.append(alerta("quality_rule_below_threshold", f"{rid} sobre {x.get('dato')}: dio {valor:g} en el periodo y su umbral es {umbral:g}",
+            al.append(alerta("quality_rule_below_threshold", tx('{0} sobre {1}: dio {2:g} en el periodo y su umbral es {3:g}', rid, x.get('dato'), valor, umbral),
                              [reglas.cita(x, docs), res.cita(r, docs)], clave=f"umbral:{rid}"))
     con_regla = {norm(x.get("dato")) for x in (reglas.filas if reglas else [])}
     sin_regla = []
     for k, x in criticos.items():
         if reglas is not None and k not in con_regla:
             sin_regla.append(x["dato"])
-            al.append(alerta("critical_data_without_rule", f"{x['dato']}: está marcado como dato crítico y ninguna regla de calidad lo mide", crit.cita(x, docs),
+            al.append(alerta("critical_data_without_rule", tx('{0}: está marcado como dato crítico y ninguna regla de calidad lo mide', x['dato']), crit.cita(x, docs),
                              responsable=x.get("dueno") or None, clave=f"critico:{k}"))
     fuentes = ["F-01", "F-03"] + (["F-02"] if any(a["signal"] in ("figure_differs_from_source", "cutoff_mismatch", "figure_without_source") for a in al) else [])
     reg = reportes_regulatorios(cfg, hoy, tol)
@@ -692,7 +689,7 @@ SENALES_DE = {
 
 def reporte(r: dict, comando: str, version: str) -> str:
     return marco_reporte(r, comando, version, agente=NOMBRE.get(r.get("agente"), r.get("agente")), senales=SENALES_DE.get(comando),
-                         alcance=f"periodo {r['periodo']}", cuerpo=_cuerpo, familia="criterio-cdo")
+                         alcance=tx('periodo {0}', r['periodo']), cuerpo=_cuerpo, familia="criterio-cdo")
 
 
 def _sn(b) -> str:
@@ -710,70 +707,68 @@ def _cuerpo(r: dict, comando: str, p: dict | None) -> list[str]:
     l: list[str] = []
     if comando == "ai-use-check" and p:
         if p["usos"]:
-            l += ["| Uso | Sistema | Datos | Datos personales | Base legal | Evaluación de impacto | Dueño |", "|---|---|---|---|---|---|---|"]
+            l += [tx('| Uso | Sistema | Datos | Datos personales | Base legal | Evaluación de impacto | Dueño |'), "|---|---|---|---|---|---|---|"]
             l += [f"| {x['uso']} | {x['sistema'] or '—'} | {x['datos'] or '—'} | {'sí' if x['personales'] else 'no'} | {x['base_legal'] or '—'} | "
                   f"{x['evaluacion_impacto'] or '—'} | {x['dueno'] or '—'} |" for x in p["usos"]]
             l.append("")
         else:
-            l += ["No hay registro de usos de inteligencia artificial en `50-ia/`.", ""]
+            l += [tx('No hay registro de usos de inteligencia artificial en `50-ia/`.'), ""]
         return l
     if comando == "regulatory-reports" and p:
         if p["reportes"]:
-            l += ["| Reporte | Supervisor | Vence | Transmitido | Responsable |", "|---|---|---|---|---|"]
+            l += [tx('| Reporte | Supervisor | Vence | Transmitido | Responsable |'), "|---|---|---|---|---|"]
             l += [f"| {x['reporte']} | {x['supervisor'] or '—'} | {x['limite'] or '—'} | {x['transmitido'] or '—'} | {x['responsable'] or '—'} |" for x in sorted(p["reportes"], key=lambda x: x["limite"] or "9999")]
             l.append("")
-        l += [f"**Cifras reportadas cruzadas con la contabilidad:** {p['cifras']}", ""]
+        l += [tx('**Cifras reportadas cruzadas con la contabilidad:** {0}', p['cifras']), ""]
         return l
     if not p:
         return l
     if comando == "governance-scan":
-        l += [f"**Conjuntos en el catálogo:** {p['conjuntos']} · **Con datos personales:** {p['personales']} · **Políticas en la ficha:** {p['politicas']} · "
-              f"**Términos de los informes:** {p['terminos']}.", ""]
+        l += [tx('**Conjuntos en el catálogo:** {0} · **Con datos personales:** {1} · **Políticas en la ficha:** {2} · **Términos de los informes:** {3}.', p['conjuntos'], p['personales'], p['politicas'], p['terminos']), ""]
     elif comando == "catalog-check":
-        l += ["| Conjunto | Dueño | Clasificación | Tipo | Datos personales |", "|---|---|---|---|---|"]
+        l += [tx('| Conjunto | Dueño | Clasificación | Tipo | Datos personales |'), "|---|---|---|---|---|"]
         l += [f"| {x['conjunto']} · {x['nombre'] or ''} | {x['dueno'] or '—'} | {x['clasificacion'] or '—'} | {x['tipo'] or '—'} | {_sn(x['personales'])} |" for x in p["conjuntos"]]
-        l += ["", "El dueño y la clasificación los asigna el área: aquí se dice cuál falta.", ""]
+        l += ["", tx('El dueño y la clasificación los asigna el área: aquí se dice cuál falta.'), ""]
     elif comando == "retention-check":
-        l += ["| Política | Aprobada | Revisión | Documento |", "|---|---|---|---|"]
+        l += [tx('| Política | Aprobada | Revisión | Documento |'), "|---|---|---|---|"]
         l += [f"| {x['politica']} | {x['aprobada'] or '—'} | {x['revision'] or '—'} | `{x['fuente']}` |" for x in p["politicas"]]
         if p["conservacion"]:
-            l += ["", "| Conjunto | Tipo | Plazo | Registro más antiguo | Lo que vence antes del |", "|---|---|---|---|---|"]
-            l += [f"| {x['conjunto']} | {x['tipo']} | {int(x['meses'])} meses | {x['antiguo']} | {x['limite']} |" for x in p["conservacion"]]
+            l += ["", tx('| Conjunto | Tipo | Plazo | Registro más antiguo | Lo que vence antes del |'), "|---|---|---|---|---|"]
+            l += [tx('| {0} | {1} | {2} meses | {3} | {4} |', x['conjunto'], tv(x['tipo']), int(x['meses']), x['antiguo'], x['limite']) for x in p["conservacion"]]
         if p.get("operaciones"):
-            l += ["", "| Operación de tratamiento | Conjunto | Plazo de conservación |", "|---|---|---|"]
+            l += ["", tx('| Operación de tratamiento | Conjunto | Plazo de conservación |'), "|---|---|---|"]
             l += [f"| {x['operacion']} · {x['proceso'] or ''} | {x['conjunto'] or '—'} | {x['plazo'] or '—'} |" for x in p["operaciones"]]
-        l += ["", "Qué se borra o se archiva lo decide el dueño del dato con la política: aquí se dice qué pasó su plazo.", ""]
+        l += ["", tx('Qué se borra o se archiva lo decide el dueño del dato con la política: aquí se dice qué pasó su plazo.'), ""]
     elif comando == "glossary-check":
         if p["terminos"]:
-            l += ["| Término | Informe | En el glosario |", "|---|---|---|"] + [f"| {x['termino']} | `{x['informe']}` | {_sn(x['definido'])} |" for x in p["terminos"]]
+            l += [tx('| Término | Informe | En el glosario |'), "|---|---|---|"] + [f"| {x['termino']} | `{x['informe']}` | {_sn(x['definido'])} |" for x in p["terminos"]]
             l.append("")
         if p["personales"]:
-            col = "En el registro de operaciones" if (p.get("registro") or "").startswith("registro de las operaciones") else "En el registro de bases"
-            l += [f"| Conjunto con datos personales | {col} |", "|---|---|"] + [f"| {x['conjunto']} · {x['nombre'] or ''} | {_sn(x['registrado'])} |" for x in p["personales"]]
+            col = tx('En el registro de operaciones') if (p.get("registro") or "").startswith("registro de las operaciones") else tx('En el registro de bases')
+            l += [tx('| Conjunto con datos personales | {0} |', col), "|---|---|"] + [f"| {x['conjunto']} · {x['nombre'] or ''} | {_sn(x['registrado'])} |" for x in p["personales"]]
             l.append("")
         if p.get("operaciones"):
-            l += ["| Operación de tratamiento | Conjunto | Finalidad | Base legal |", "|---|---|---|---|"]
+            l += [tx('| Operación de tratamiento | Conjunto | Finalidad | Base legal |'), "|---|---|---|---|"]
             l += [f"| {x['operacion']} · {x['proceso'] or ''} | {x['conjunto'] or '—'} | {x['finalidad'] or '—'} | {x['base'] or '—'} |" for x in p["operaciones"]]
             l.append("")
-        l += ["Lo que exige la ley de cada país sobre el registro de bases de datos personales y sobre las bases legales lo confirma el área: aquí se compara "
-              "el catálogo con el registro de la organización y se dice qué operación no tiene base legal o plazo.", ""]
+        l += [tx('Lo que exige la ley de cada país sobre el registro de bases de datos personales y sobre las bases legales lo confirma el área: aquí se compara el catálogo con el registro de la organización y se dice qué operación no tiene base legal o plazo.'), ""]
     elif comando == "lineage-scan":
-        l += [f"**Cifras de los informes en la ficha:** {p['cifras']} · **Indicadores con linaje:** {p['indicadores']} · **Reglas de calidad:** {p['reglas']}.", ""]
+        l += [tx('**Cifras de los informes en la ficha:** {0} · **Indicadores con linaje:** {1} · **Reglas de calidad:** {2}.', p['cifras'], p['indicadores'], p['reglas']), ""]
     elif comando == "figure-check":
-        l += [f"**Tolerancia de la política de datos:** {p['tolerancia']:g} %.", "", "| Informe | Indicador | Corte | En el informe | En la fuente | Estado |", "|---|---|---|---|---|---|"]
-        l += [f"| `{x['informe']}` | {x['indicador']} | {x['corte'] or '—'} | {_n(x['valor'])} | {_n(x['fuente'])} | {x['estado']} |" for x in p["cifras"]]
-        l += ["", "Cuál cifra es la correcta lo decide quien firma el informe: aquí se dice cuál no coincide con su fuente.", ""]
+        l += [tx('**Tolerancia de la política de datos:** {0:g} %.', p['tolerancia']), "", tx('| Informe | Indicador | Corte | En el informe | En la fuente | Estado |'), "|---|---|---|---|---|---|"]
+        l += [f"| `{x['informe']}` | {x['indicador']} | {x['corte'] or '—'} | {_n(x['valor'])} | {_n(x['fuente'])} | {tv(x['estado'])} |" for x in p["cifras"]]
+        l += ["", tx('Cuál cifra es la correcta lo decide quien firma el informe: aquí se dice cuál no coincide con su fuente.'), ""]
     elif comando == "lineage-check":
-        l += ["| Indicador | Pasos | Pasos sin sistema de origen |", "|---|---|---|"]
+        l += [tx('| Indicador | Pasos | Pasos sin sistema de origen |'), "|---|---|---|"]
         l += [f"| {x['indicador']} | {x['pasos']} | {', '.join(x['rotos']) or '—'} |" for x in p["linaje"]]
         l.append("")
     elif comando == "rule-check":
-        l += ["| Regla | Dato | Crítico | Umbral | Resultado del periodo |", "|---|---|---|---|---|"]
+        l += [tx('| Regla | Dato | Crítico | Umbral | Resultado del periodo |'), "|---|---|---|---|---|"]
         g = lambda v, vacio: vacio if v is None else format(v, "g")  # noqa: E731
-        l += [f"| {x['regla']} | {x['dato'] or '—'} | {_sn(x['critico'])} | {g(x['umbral'], '—')} | {g(x['resultado'], 'sin corrida')} |" for x in p["reglas"]]
+        l += [f"| {tv(x['regla'])} | {x['dato'] or '—'} | {_sn(x['critico'])} | {g(x['umbral'], '—')} | {g(x['resultado'], tx('sin corrida'))} |" for x in p["reglas"]]
         if p["sin_regla"]:
-            l += ["", "**Datos críticos sin regla:** " + ", ".join(p["sin_regla"]) + "."]
-        l += ["", "Los umbrales los fija la política de datos de la organización.", ""]
+            l += ["", tx('**Datos críticos sin regla:** ') + ", ".join(p["sin_regla"]) + "."]
+        l += ["", tx('Los umbrales los fija la política de datos de la organización.'), ""]
     return l
 
 
@@ -785,7 +780,7 @@ def despertar(cfg: dict, rol: str, hoy: dt.date) -> dict:
     periodo = cfg.get("period")
     toca, motivo = [], []
     if not periodo:
-        return {"toca": [], "motivo": ["falta el periodo en la configuración"], "hoy": iso(hoy), "callado": False}
+        return {"toca": [], "motivo": [tx('falta el periodo en la configuración')], "hoy": iso(hoy), "callado": False}
     docs = cfg["_docs"]
     nueva = lambda carpeta, desde: [p for c in (carpeta,) + ALTERNAS.get(carpeta, ()) if (docs / c).is_dir() for p in (docs / c).rglob("*")
                                     if p.is_file() and (not desde or dt.date.fromtimestamp(p.stat().st_mtime) >= desde)]  # noqa: E731
@@ -794,12 +789,12 @@ def despertar(cfg: dict, rol: str, hoy: dt.date) -> dict:
     u = ultima(scan)
     if not u or (hoy - u).days >= 7 or any(nueva(c, u) for c in carpetas) or nueva("00-referencia", u):
         toca.append(scan)
-        motivo.append("documentos nuevos o la revisión semanal")
+        motivo.append(tx('documentos nuevos o la revisión semanal'))
     r = AGENTE[rol](cfg, periodo, hoy)
     for cmd, senales in SENALES_DE.items():
         if cmd in r["partes"] and any(a["signal"] in senales for a in r["alertas"]) and ultima(cmd) != hoy:
             toca.append(cmd)
-            motivo.append(f"{sum(1 for a in r['alertas'] if a['signal'] in senales)} señales abiertas en {N.nombre_comando(cmd).lower()}")
+            motivo.append(tx('{0} señales abiertas en {1}', sum(1 for a in r['alertas'] if a['signal'] in senales), N.nombre_comando(cmd).lower()))
     return {"toca": toca, "motivo": motivo, "hoy": iso(hoy), "callado": not toca}
 
 
@@ -816,7 +811,7 @@ def calcular(cfg: dict, rol: str, a) -> tuple[dict, Path]:
     hoy = _hoy(a)
     periodo = a.period or cfg.get("period")
     if not periodo:
-        raise SystemExit("falta el periodo: --period AAAA-MM o `period` en la configuración")
+        raise SystemExit(tx('falta el periodo: --period AAAA-MM o `period` en la configuración'))
     r = AGENTE[rol](cfg, periodo, hoy)
     destino = cfg["_estado"] / SUB[rol] / periodo / "resultados.json"
     escribir_json(destino, r)
@@ -824,7 +819,7 @@ def calcular(cfg: dict, rol: str, a) -> tuple[dict, Path]:
 
 
 def main() -> int:
-    ap = N.argumentos("El motor de Custodia y Ariadna.")
+    ap = N.argumentos(tx('El motor de Custodia y Ariadna.'))
     ap.add_argument("action", choices=["init", "config", "terminos", "aceptar", "inventario", "convertir", "compute", "reporte", "despertar",
                                        "responder", "corrida", "buscar-raiz", "marcar-raiz", "arranque", "dejar-listo", "selftest"])
     a = ap.parse_args()

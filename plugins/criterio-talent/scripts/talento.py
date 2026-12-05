@@ -65,6 +65,7 @@ from pathlib import Path
 AQUI = Path(__file__).resolve().parent
 sys.path.insert(0, str(AQUI))
 import nucleo as N  # noqa: E402
+from nucleo import tx, tv  # noqa: E402,F401
 from nucleo import (  # noqa: E402
     _csv, _hoy, _xlsx, alerta, escribir_json, fecha, filas_de, iso, leer_json, marco_reporte, norm, numero,
     ordenar, registro_corridas, rel,
@@ -145,8 +146,7 @@ def leer_tabla(docs: Path, carpeta: str, patrones: tuple, requeridas: list, opci
         return None
     t = Hoja(rutas[-1], requeridas, opcionales, alias, columnas)
     if t.faltan:
-        no_proc.append({"archivo": rel(t.ruta, docs), "motivo": f"{que}: no trae una columna reconocible para {', '.join(t.faltan)}; "
-                                                                f"di cuál es en la configuración (columns)"})
+        no_proc.append({"archivo": rel(t.ruta, docs), "motivo": tx('{0}: no trae una columna reconocible para {1}; di cuál es en la configuración (columns)', que, ', '.join(t.faltan))})
         return None
     return t
 
@@ -247,19 +247,19 @@ def _cuoc(ruta: Path) -> dict | None:
             cod = _limpio(f[c[CUOC_CODIGO]] if c[CUOC_CODIGO] < len(f) else "")
             if cod in ocup:
                 yield cod, [_limpio(f[c[x]]) if c[x] < len(f) else "" for x in cols]
-    for cod, (ident, nombre) in por_ocupacion(CUOC_HOJAS["destrezas"], "ID", "Nombre de la Destreza"):
+    for cod, (ident, nombre) in por_ocupacion(CUOC_HOJAS["destrezas"], "ID", tx('Nombre de la Destreza')):
         ocup[cod]["destrezas"].append({"id": f"D{ident}", "nombre": nombre, "tipo": "destreza"})
-    for cod, (ident, nombre) in por_ocupacion(CUOC_HOJAS["conocimientos"], "ID", "Nombre del Conocimiento"):
+    for cod, (ident, nombre) in por_ocupacion(CUOC_HOJAS["conocimientos"], "ID", tx('Nombre del Conocimiento')):
         ocup[cod]["conocimientos"].append({"id": f"C{ident}", "nombre": nombre, "tipo": "conocimiento"})
-    for cod, (n,) in por_ocupacion(CUOC_HOJAS["nivel"], "Nivel de Competencia"):
+    for cod, (n,) in por_ocupacion(CUOC_HOJAS["nivel"], tx('Nivel de Competencia')):
         ocup[cod]["nivel"] = int(n) if n.isdigit() else None
-    for cod, (n,) in por_ocupacion(CUOC_HOJAS["funciones"], "Funciones de la Ocupación"):
+    for cod, (n,) in por_ocupacion(CUOC_HOJAS["funciones"], tx('Funciones de la Ocupación')):
         ocup[cod]["funciones"].append(n)
-    for cod, (n,) in por_ocupacion(CUOC_HOJAS["denominaciones"], "Nombre de la Denominación"):
+    for cod, (n,) in por_ocupacion(CUOC_HOJAS["denominaciones"], tx('Nombre de la Denominación')):
         ocup[cod]["denominaciones"].append(n)
-    for cod, (a,) in por_ocupacion(CUOC_HOJAS["afines"], "Código de la Ocupación Afin"):
+    for cod, (a,) in por_ocupacion(CUOC_HOJAS["afines"], tx('Código de la Ocupación Afin')):
         ocup[cod]["afines"].append(a)
-    for cod, (c,) in por_ocupacion(CUOC_HOJAS["equivalencias"], "Código CIUO-08"):
+    for cod, (c,) in por_ocupacion(CUOC_HOJAS["equivalencias"], tx('Código CIUO-08')):
         ocup[cod]["ciuo"] = ocup[cod]["ciuo"] or c
     return {"estandar": "cuoc", "fuente": "F-03", "archivo": ruta, "ocupaciones": ocup}
 
@@ -327,7 +327,7 @@ def _onet(carpeta: Path, umbral: float | None) -> dict | None:
                 ocup[_limpio(f[col[ONET_CODIGO]])]["funciones"].append(_limpio(f[col["Task"]]))
     if ONET_ARCHIVOS["zonas"] in archivos:
         filas = filas_de(archivos[ONET_ARCHIVOS["zonas"]])
-        i, col = _cabecera(filas, ONET_CODIGO, "Job Zone")
+        i, col = _cabecera(filas, ONET_CODIGO, 'Job Zone')
         for f in filas[i + 1:] if i >= 0 else []:
             c = _limpio(f[col[ONET_CODIGO]])
             if c in ocup and _limpio(f[col["Job Zone"]]).isdigit():
@@ -339,7 +339,7 @@ def _onet(carpeta: Path, umbral: float | None) -> dict | None:
             if n not in archivos:
                 continue
             filas = filas_de(archivos[n])
-            i, col = _cabecera(filas, ONET_CODIGO, "Element ID", "Element Name", "Scale ID", "Data Value")
+            i, col = _cabecera(filas, ONET_CODIGO, 'Element ID', 'Element Name', 'Scale ID', 'Data Value')
             sup = (norm("Recommend Suppress") in [norm(x) for x in filas[i]]) if i >= 0 else False
             js = [norm(x) for x in filas[i]].index(norm("Recommend Suppress")) if sup else None
             for f in filas[i + 1:] if i >= 0 else []:
@@ -363,7 +363,7 @@ def estandar(cfg: dict, no_proc: list) -> dict | None:
     if not nombre or not ruta:
         return None
     if not ruta.exists():
-        no_proc.append({"archivo": est.get("file"), "motivo": "el estándar de ocupaciones de la configuración no está en la carpeta"})
+        no_proc.append({"archivo": est.get("file"), "motivo": tx('el estándar de ocupaciones de la configuración no está en la carpeta')})
         return None
     try:
         if nombre == "cuoc":
@@ -375,10 +375,10 @@ def estandar(cfg: dict, no_proc: list) -> dict | None:
         else:
             r = None
     except (zipfile.BadZipFile, KeyError, ValueError, OSError) as e:
-        no_proc.append({"archivo": est.get("file"), "motivo": f"el estándar de ocupaciones no se pudo leer: {e}"})
+        no_proc.append({"archivo": est.get("file"), "motivo": tx('el estándar de ocupaciones no se pudo leer: {0}', e)})
         return None
     if not r or not r["ocupaciones"]:
-        no_proc.append({"archivo": est.get("file"), "motivo": f"no es la descarga oficial de {est.get('name')}: no trae sus hojas ni sus columnas"})
+        no_proc.append({"archivo": est.get("file"), "motivo": tx('no es la descarga oficial de {0}: no trae sus hojas ni sus columnas', est.get('name'))})
         return None
     return r
 
@@ -421,7 +421,7 @@ def patrones_prohibidos(cfg: dict) -> list[dict]:
             continue
         c = (s.get("politica") or {}).get(norm(t))
         patron = c["patron"] if c else r"\b" + re.escape(norm(t)).replace("_", r"[\s_]") + r"\b"
-        out.append({"categoria": norm(t), "nombre": t, "patron": re.compile(patron, re.I), "fuente": "la política de selección de la organización"})
+        out.append({"categoria": norm(t), "nombre": t, "patron": re.compile(patron, re.I), "fuente": tx('la política de selección de la organización')})
     return out
 
 
@@ -469,35 +469,35 @@ def revisar_config(cfg: dict, rol: str) -> list[str]:
     ent = cfg.get("entity") or {}
     for k in ("name", "country"):
         if not ent.get(k):
-            p.append(f"entity.{k} vacío")
+            p.append(tx('entity.{0} vacío', k))
     p += N.revisar_pais(ent)
     for k, n in (("_docs", "documents"), ("_estado", "state")):
         if cfg.get(k) is None:
-            p.append(f"paths.{n} vacío")
+            p.append(tx('paths.{0} vacío', n))
     if cfg.get("_docs") and not cfg["_docs"].is_dir():
-        p.append(f"la carpeta de documentos {cfg['_docs']} no existe")
+        p.append(tx('la carpeta de documentos {0} no existe', cfg['_docs']))
     if cfg.get("_docs") and cfg.get("_estado"):
         try:
             cfg["_estado"].resolve().relative_to(cfg["_docs"].resolve())
-            p.append("el estado no puede vivir dentro de la carpeta de documentos: ahí lo tomaría por un documento")
+            p.append(tx('el estado no puede vivir dentro de la carpeta de documentos: ahí lo tomaría por un documento'))
         except ValueError:
             pass
     if not re.fullmatch(r"\d{4}-\d{2}", str(cfg.get("period") or "")):
-        p.append("period vacío: el periodo que se evalúa, AAAA-MM")
+        p.append(tx('period vacío: el periodo que se evalúa, AAAA-MM'))
     est = cfg.get("standard") or {}
     if rol == "norma":
         if norm(est.get("name")) not in ("cuoc", "onet", "cbo"):
-            p.append("standard.name: el estándar de ocupaciones, cuoc, onet o cbo")
+            p.append(tx('standard.name: el estándar de ocupaciones, cuoc, onet o cbo'))
         if not est.get("file"):
-            p.append("standard.file: la descarga oficial del estándar en la carpeta de referencia (el Excel de los perfiles ocupacionales de la CUOC, la carpeta de O*NET o la descarga de la CBO)")
+            p.append(tx('standard.file: la descarga oficial del estándar en la carpeta de referencia (el Excel de los perfiles ocupacionales de la CUOC, la carpeta de O*NET o la descarga de la CBO)'))
         if norm(est.get("name")) == "onet" and numero(est.get("importance_threshold")) is None:
-            p.append("standard.importance_threshold: O*NET da la importancia de cada destreza de 1 a 5; desde qué valor es exigible lo fija la organización")
+            p.append(tx('standard.importance_threshold: O*NET da la importancia de cada destreza de 1 a 5; desde qué valor es exigible lo fija la organización'))
     if rol == "candido":
         sel = cfg.get("selection") or {}
         if numero((sel.get("vacancy") or {}).get("target_days")) is None:
-            p.append("selection.vacancy.target_days vacío: los días que da la política de selección para cubrir una vacante")
+            p.append(tx('selection.vacancy.target_days vacío: los días que da la política de selección para cubrir una vacante'))
         if numero((sel.get("data") or {}).get("retention_days")) is None:
-            p.append("selection.data.retention_days vacío: los días que la política conserva los datos de un candidato que no quedó en el cargo")
+            p.append(tx('selection.data.retention_days vacío: los días que la política conserva los datos de un candidato que no quedó en el cargo'))
     return p
 
 
@@ -534,7 +534,7 @@ def _sin_ficha(docs: Path, carpeta: str, citadas: set, aviso: str, saltar: tuple
         if p.suffix.lower() in (".csv", ".xlsx") + tuple(saltar):
             continue
         if rel(p, docs) not in citadas:
-            out.append(f"{rel(p, docs)} no está en la ficha: {aviso}")
+            out.append(tx('{0} no está en la ficha: {1}', rel(p, docs), aviso))
     return out
 
 
@@ -546,23 +546,23 @@ def revisar_ficha_norma(f: dict) -> list[str]:
     for i, x in enumerate(f.get("profiles") or []):
         for c in ("id", "title", "source"):
             if not x.get(c):
-                p.append(f"profiles[{i}]: falta {c}")
+                p.append(tx('profiles[{0}]: falta {1}', i, c))
         if x.get("id") in vistos:
-            p.append(f"profiles[{i}]: el identificador {x.get('id')} está repetido")
+            p.append(tx('profiles[{0}]: el identificador {1} está repetido', i, x.get('id')))
         vistos.add(x.get("id"))
         tareas = {t.get("id") for t in x.get("tasks") or []}
         for j, r in enumerate(x.get("requirements") or []):
             if not r.get("id") or not r.get("text"):
-                p.append(f"profiles[{i}].requirements[{j}]: lleva id y text")
+                p.append(tx('profiles[{0}].requirements[{1}]: lleva id y text', i, j))
             for t in r.get("tasks") or []:
                 if t not in tareas:
-                    p.append(f"profiles[{i}].requirements[{j}]: la tarea {t} no está entre las tareas del perfil")
+                    p.append(tx('profiles[{0}].requirements[{1}]: la tarea {2} no está entre las tareas del perfil', i, j, t))
         for c in ("next_review", "last_review"):
             if x.get(c) and not fecha(x.get(c)):
-                p.append(f"profiles[{i}]: {c} «{x.get(c)}» no es una fecha")
+                p.append(tx('profiles[{0}]: {1} «{2}» no es una fecha', i, c, x.get(c)))
     for i, q in enumerate(f.get("questions") or []):
         if not (q.get("question") and q.get("answer")):
-            p.append(f"questions[{i}]: lleva question y answer")
+            p.append(tx('questions[{0}]: lleva question y answer', i))
     return p
 
 
@@ -586,7 +586,7 @@ def bandas(cfg: dict, no_proc: list) -> tuple[dict, Path | None]:
     docs = cfg["_docs"]
     t = leer_tabla(docs, "70-compensacion", ("bandas", "bands", "faixas"), ["perfil", "minimo", "maximo"], [], {
         "perfil": ["perfil", "id_perfil", "cargo", "profile"], "minimo": ["minimo", "min", "desde", "minimum"],
-        "maximo": ["maximo", "max", "hasta", "maximum"]}, (cfg.get("columns") or {}).get("bands"), no_proc, "las bandas salariales")
+        "maximo": ["maximo", "max", "hasta", "maximum"]}, (cfg.get("columns") or {}).get("bands"), no_proc, tx('las bandas salariales'))
     out = {}
     for x in t.filas if t else []:
         lo, hi = numero(x["minimo"]), numero(x["maximo"])
@@ -605,7 +605,7 @@ def compensacion(cfg: dict, no_proc: list) -> tuple[dict, list]:
     gap = numero((cfg.get("compensation") or {}).get("gap_pct"))
     t = leer_tabla(docs, "70-compensacion", ("salarios", "salaries", "salarios-por-cargo"), ["persona", "perfil", "salario"], ["justificacion"], {
         "persona": ["persona", "codigo", "empleado", "id"], "perfil": ["perfil", "id_perfil", "cargo"], "salario": ["salario", "salary", "basico"],
-        "justificacion": ["justificacion", "motivo", "razon", "justification"]}, (cfg.get("columns") or {}).get("salaries"), no_proc, "los salarios")
+        "justificacion": ["justificacion", "motivo", "razon", "justification"]}, (cfg.get("columns") or {}).get("salaries"), no_proc, tx('los salarios'))
     por_perfil: dict[str, list] = {}
     filas = []
     for x in t.filas if t else []:
@@ -619,13 +619,13 @@ def compensacion(cfg: dict, no_proc: list) -> tuple[dict, list]:
         filas.append(fila)
         por_perfil.setdefault(x["perfil"], []).append((x, v, cita))
         if b and not fila["en_banda"]:
-            lado = "debajo del mínimo" if v < b["minimo"] else "encima del máximo"
-            al.append(alerta("salary_outside_band", f"{x['persona']} · {x['perfil']}: el salario está {lado} de su banda", [cita, b["cita"]],
+            lado = tx('debajo del mínimo') if v < b["minimo"] else tx('encima del máximo')
+            al.append(alerta("salary_outside_band", tx('{0} · {1}: el salario está {2} de su banda', x['persona'], x['perfil'], lado), [cita, b["cita"]],
                              monto=v, clave=f"banda:{N.norm(x['persona'])}"))
     if t and banda is not None:
         for pid in sorted(por_perfil):
             if pid not in banda:
-                al.append(alerta("profile_without_band", f"{pid}: {len(por_perfil[pid])} persona{'s' if len(por_perfil[pid]) != 1 else ''} en un perfil sin banda salarial",
+                al.append(alerta("profile_without_band", tx('{0}: {1} persona{2} en un perfil sin banda salarial', pid, len(por_perfil[pid]), 's' if len(por_perfil[pid]) != 1 else ''),
                                  [c for _, _, c in por_perfil[pid]][:3], clave=f"sinbanda:{N.norm(pid)}"))
     if gap:
         for pid, xs in sorted(por_perfil.items()):
@@ -633,8 +633,7 @@ def compensacion(cfg: dict, no_proc: list) -> tuple[dict, list]:
                 continue
             lo, hi = min(xs, key=lambda z: z[1]), max(xs, key=lambda z: z[1])
             if lo[1] > 0 and (hi[1] - lo[1]) / lo[1] * 100 > gap and not (lo[0].get("justificacion") or hi[0].get("justificacion")):
-                al.append(alerta("pay_gap_unexplained", f"{pid}: entre {lo[0]['persona']} y {hi[0]['persona']} hay {round((hi[1] - lo[1]) / lo[1] * 100, 1)} % de "
-                                 f"diferencia en el mismo perfil, más que el {gap:g} % de la política, y ninguna justificación registrada",
+                al.append(alerta("pay_gap_unexplained", tx('{0}: entre {1} y {2} hay {3} % de diferencia en el mismo perfil, más que el {4:g} % de la política, y ninguna justificación registrada', pid, lo[0]['persona'], hi[0]['persona'], round((hi[1] - lo[1]) / lo[1] * 100, 1), gap),
                                  [lo[2], hi[2]], clave=f"brecha:{N.norm(pid)}"))
     return {"personas": filas, "bandas": len(banda), "gap_pct": gap}, al
 
@@ -647,7 +646,7 @@ def ofertas(cfg: dict, vac: dict, no_proc: list) -> tuple[dict, list]:
     banda, _ = bandas(cfg, [])
     t = leer_tabla(docs, "60-evaluacion", ("ofertas", "offers", "propostas"), ["vacante", "candidato", "salario"], ["fecha", "aprobacion_excepcion"], {
         "aprobacion_excepcion": ["aprobacion_excepcion", "excepcion", "aprobacion", "exception_approval"]},
-        (cfg.get("columns") or {}).get("offers"), no_proc, "las ofertas")
+        (cfg.get("columns") or {}).get("offers"), no_proc, tx('las ofertas'))
     filas = []
     for x in t.filas if t else []:
         v = numero(x["salario"])
@@ -659,11 +658,10 @@ def ofertas(cfg: dict, vac: dict, no_proc: list) -> tuple[dict, list]:
                 "en_banda": (b["minimo"] <= v <= b["maximo"]) if b and v is not None else None, "excepcion": bool(x.get("aprobacion_excepcion"))}
         filas.append(fila)
         if not b:
-            al.append(alerta("offer_without_band", f"{x['vacante']} · {x['candidato']}: la oferta no tiene contra qué banda compararse (perfil {pid or 'sin perfil'})",
+            al.append(alerta("offer_without_band", tx('{0} · {1}: la oferta no tiene contra qué banda compararse (perfil {2})', x['vacante'], x['candidato'], pid or tx('sin perfil')),
                              cita, clave=f"oferta_sin_banda:{N.norm(x['candidato'])}"))
         elif v is not None and fila["en_banda"] is False and not fila["excepcion"]:
-            al.append(alerta("offer_outside_band", f"{x['vacante']} · {x['candidato']}: la oferta está fuera de la banda del perfil {pid} y no registra "
-                             "la aprobación de la excepción", [cita, b["cita"]], monto=v, clave=f"oferta:{N.norm(x['candidato'])}"))
+            al.append(alerta("offer_outside_band", tx('{0} · {1}: la oferta está fuera de la banda del perfil {2} y no registra la aprobación de la excepción', x['vacante'], x['candidato'], pid), [cita, b["cita"]], monto=v, clave=f"oferta:{N.norm(x['candidato'])}"))
     return {"ofertas": filas}, al
 
 
@@ -680,9 +678,9 @@ def norma(cfg: dict, periodo: str, hoy: dt.date) -> dict:
     niveles = niveles_estudio(cfg)
     meses = numero((cfg.get("profiles") or {}).get("review_months"))
     citadas = {str(x.get("source")) for x in ficha.get("profiles") or []} | {str(s) for s in ficha.get("reviewed") or []}
-    problemas += _sin_ficha(docs, "10-perfiles", citadas, "es un perfil de cargo; corre roles-scan")
+    problemas += _sin_ficha(docs, "10-perfiles", citadas, tx('es un perfil de cargo; corre roles-scan'))
     if not (cfg.get("standard") or {}).get("file"):
-        no_proc.append({"archivo": "00-referencia", "motivo": "sin el estándar de ocupaciones en la configuración, ningún perfil se compara con su ocupación"})
+        no_proc.append({"archivo": "00-referencia", "motivo": tx('sin el estándar de ocupaciones en la configuración, ningún perfil se compara con su ocupación')})
 
     perfiles = []
     for x in ficha.get("profiles") or []:
@@ -699,10 +697,10 @@ def norma(cfg: dict, periodo: str, hoy: dt.date) -> dict:
                 "elementos": [], "fuente": x.get("source")}
         # 1 · La ocupación.
         if not codigo:
-            al.append(alerta("profile_without_occupation", f"{nom}: el perfil no tiene un código de ocupación que lo ate a un estándar", cita,
+            al.append(alerta("profile_without_occupation", tx('{0}: el perfil no tiene un código de ocupación que lo ate a un estándar', nom), cita,
                              clave=f"ocupacion:{pid}"))
         elif est and not o:
-            al.append(alerta("profile_without_occupation", f"{nom}: el código {codigo} no está en {est['estandar'].upper()}", cita,
+            al.append(alerta("profile_without_occupation", tx('{0}: el código {1} no está en {2}', nom, codigo, est['estandar'].upper()), cita,
                              clave=f"ocupacion:{pid}"))
         # 2 · Las destrezas y los conocimientos de la ocupación que el perfil no recoge.
         if o:
@@ -713,20 +711,18 @@ def norma(cfg: dict, periodo: str, hoy: dt.date) -> dict:
                                           "no_aplica": norm(e["nombre"]) in na or norm(e["id"]) in na})
                 if not cubierto and norm(e["nombre"]) not in na and norm(e["id"]) not in na:
                     fila["faltan"].append(e["nombre"])
-                    al.append(alerta("essential_skill_missing", f"{nom}: «{e['nombre']}» ({e['tipo']} de la ocupación {codigo} en "
-                                     f"{est['estandar'].upper()}) no está en el perfil, ni el perfil dice por qué no aplica", cita,
+                    al.append(alerta("essential_skill_missing", tx('{0}: «{1}» ({2} de la ocupación {3} en {4}) no está en el perfil, ni el perfil dice por qué no aplica', nom, e['nombre'], e['tipo'], codigo, est['estandar'].upper()), cita,
                                      clave=f"elemento:{pid}:{norm(e['id'])}"))
         # 3 · Los requisitos sin tarea.
         for r in reqs:
             if not [t for t in r.get("tasks") or [] if t in tareas]:
-                al.append(alerta("requirement_without_task", f"{nom}: el requisito {r.get('id')} «{r.get('text')}» no se apoya en ninguna tarea del perfil",
+                al.append(alerta("requirement_without_task", tx('{0}: el requisito {1} «{2}» no se apoya en ninguna tarea del perfil', nom, r.get('id'), r.get('text')),
                                  _cita(r.get("source")) or cita, clave=f"tarea:{pid}:{r.get('id')}"))
         # 4 · Lo que no se puede pedir.
         for r in reqs:
             for pr in prohibido(r.get("text"), prohib):
                 fila["fuera"].append(r.get("id"))
-                al.append(alerta("requirement_not_allowed", f"{nom}: el requisito {r.get('id')} «{r.get('text')}» pide {pr['nombre'].lower()}, "
-                                 f"que no se puede pedir según {pr['fuente']}", _cita(r.get("source")) or cita,
+                al.append(alerta("requirement_not_allowed", tx('{0}: el requisito {1} «{2}» pide {3}, que no se puede pedir según {4}', nom, r.get('id'), r.get('text'), pr['nombre'].lower(), pr['fuente']), _cita(r.get("source")) or cita,
                                  clave=f"prohibido:{pid}:{r.get('id')}:{pr['categoria']}"))
         # 5 · El nivel de estudios contra el nivel de competencia de la ocupación (CUOC).
         ed = x.get("education") or {}
@@ -734,13 +730,10 @@ def norma(cfg: dict, periodo: str, hoy: dt.date) -> dict:
             pedido = niveles.get(norm(ed["label"]))
             lo, hi = CINE_DE_NIVEL[o["nivel"]]
             if pedido is None:
-                no_proc.append({"archivo": x.get("source") or pid, "motivo": f"{pid}: el nivel de estudios «{ed['label']}» no está en la equivalencia de la "
-                                f"organización (education.levels); sin ella no se compara con el nivel de competencia de la ocupación"})
+                no_proc.append({"archivo": x.get("source") or pid, "motivo": tx('{0}: el nivel de estudios «{1}» no está en la equivalencia de la organización (education.levels); sin ella no se compara con el nivel de competencia de la ocupación', pid, ed['label'])})
             elif pedido > hi or (pedido < lo and not x.get("experience_alternative")):
                 sentido = "más" if pedido > hi else "menos"
-                al.append(alerta("education_level_inconsistent", f"{nom}: pide «{ed['label']}» (CINE {pedido}); la ocupación {codigo} es de nivel de "
-                                 f"competencia {o['nivel']}, que suele exigir CINE {lo}{'' if lo == hi else ' a ' + str(hi)} (CUOC 2026, numeral 3.2): "
-                                 f"pide {sentido} de lo que la ocupación exige", _cita(ed.get("source")) or cita, clave=f"estudios:{pid}"))
+                al.append(alerta("education_level_inconsistent", tx('{0}: pide «{1}» (CINE {2}); la ocupación {3} es de nivel de competencia {4}, que suele exigir CINE {5}{6} (CUOC 2026, numeral 3.2): pide {7} de lo que la ocupación exige', nom, ed['label'], pedido, codigo, o['nivel'], lo, '' if lo == hi else ' a ' + str(hi), sentido), _cita(ed.get("source")) or cita, clave=f"estudios:{pid}"))
         # 7 · La revisión del perfil.
         prox = fecha(x.get("next_review"))
         if not prox and fecha(x.get("last_review")) and meses:
@@ -749,7 +742,7 @@ def norma(cfg: dict, periodo: str, hoy: dt.date) -> dict:
             prox = dt.date(u.year + m // 12, m % 12 + 1, min(u.day, 28))
         fila["revision"] = iso(prox)
         if prox and prox < hoy:
-            al.append(alerta("profile_review_overdue", f"{nom}: tocaba revisarlo el {iso(prox)}", cita, dias=(hoy - prox).days, clave=f"revision:{pid}"))
+            al.append(alerta("profile_review_overdue", tx('{0}: tocaba revisarlo el {1}', nom, iso(prox)), cita, dias=(hoy - prox).days, clave=f"revision:{pid}"))
         perfiles.append(fila)
 
     # 6 · Los perfiles que se solapan: la misma ocupación y la mayor parte de los requisitos.
@@ -771,8 +764,7 @@ def norma(cfg: dict, periodo: str, hoy: dt.date) -> dict:
             comun = len(ra & rb) / min(len(ra), len(rb))
             if comun > umbral:
                 solapes.append({"a": a.get("id"), "b": b.get("id"), "ocupacion": ca, "comun": round(comun, 2)})
-                al.append(alerta("profiles_overlap", f"{a.get('id')} · {a.get('title')} y {b.get('id')} · {b.get('title')}: la misma ocupación {ca} y "
-                                 f"{round(comun * 100)} % de los requisitos en común", [_cita(a.get("source")), _cita(b.get("source"))],
+                al.append(alerta("profiles_overlap", tx('{0} · {1} y {2} · {3}: la misma ocupación {4} y {5} % de los requisitos en común', a.get('id'), a.get('title'), b.get('id'), b.get('title'), ca, round(comun * 100)), [_cita(a.get("source")), _cita(b.get("source"))],
                                  clave=f"solape:{a.get('id')}:{b.get('id')}"))
     # Las ocupaciones del estándar que la organización no tiene perfiladas, entre las afines a las suyas.
     sin_perfil = []
@@ -800,7 +792,7 @@ def norma(cfg: dict, periodo: str, hoy: dt.date) -> dict:
         "profile-map": {"perfiles": perfiles, "solapes": solapes, "sin_perfil": sin_perfil[:30], "fuentes": fuentes},
         "profile-build": {"estandar": est["estandar"] if est else None, "fuentes": fuentes},
     }
-    vence = sorted(({"fecha": p["revision"], "que": f"{p['id']} · revisión del perfil", "caso": p["id"], "estado": "pendiente", "comando": "profile-check"}
+    vence = sorted(({"fecha": p["revision"], "que": tx('{0} · revisión del perfil', p['id']), "caso": p["id"], "estado": "pendiente", "comando": "profile-check"}
                     for p in perfiles if p["revision"] and 0 <= (fecha(p["revision"]) - hoy).days <= 30), key=lambda v: (v["fecha"], v["que"]))
     return {"agente": "norma", "entidad": cfg.get("entity"), "periodo": periodo, "corte": iso(hoy), "hoy": iso(hoy),
             "partes": partes, "alertas": ordenar(al), "no_procesado": no_proc, "record_issues": problemas,
@@ -813,11 +805,11 @@ def ocupacion(cfg: dict, codigo: str) -> dict:
     no_proc: list = []
     est = estandar(cfg, no_proc)
     if not est:
-        return {"ok": False, "motivo": (no_proc[0]["motivo"] if no_proc else "falta el estándar de ocupaciones en la configuración")}
+        return {"ok": False, "motivo": (no_proc[0]["motivo"] if no_proc else tx('falta el estándar de ocupaciones en la configuración'))}
     c = codigo_ocupacion(codigo, est["estandar"])
     o = est["ocupaciones"].get(c)
     if not o:
-        return {"ok": False, "motivo": f"el código {c} no está en {est['estandar'].upper()}"}
+        return {"ok": False, "motivo": tx('el código {0} no está en {1}', c, est['estandar'].upper())}
     out = {"ok": True, "estandar": est["estandar"], "fuente": est["fuente"], **{k: v for k, v in o.items() if k != "estandar"}}
     if est["estandar"] == "cuoc" and o.get("nivel") in CINE_DE_NIVEL:
         out["cine"] = list(CINE_DE_NIVEL[o["nivel"]])
@@ -864,25 +856,25 @@ def revisar_ficha_candido(f: dict) -> list[str]:
     for i, c in enumerate(f.get("candidates") or []):
         for k in ("id", "vacancy"):
             if not c.get(k):
-                p.append(f"candidates[{i}]: falta {k}")
+                p.append(tx('candidates[{0}]: falta {1}', i, k))
         for j, k in enumerate(c.get("claims") or []):
             if k.get("type") not in ("titulo", "certificacion", "empleo"):
-                p.append(f"candidates[{i}].claims[{j}]: type es titulo, certificacion o empleo")
+                p.append(tx('candidates[{0}].claims[{1}]: type es titulo, certificacion o empleo', i, j))
             for d in ("from", "to", "support_from", "support_to", "expires"):
                 if k.get(d) and not _mes(k.get(d)):
-                    p.append(f"candidates[{i}].claims[{j}]: {d} «{k.get(d)}» no es una fecha")
+                    p.append(tx('candidates[{0}].claims[{1}]: {2} «{3}» no es una fecha', i, j, d, k.get(d)))
         for j, e in enumerate(c.get("evidence") or []):
             if not (e.get("requirement") and e.get("source")):
-                p.append(f"candidates[{i}].evidence[{j}]: lleva requirement y source")
+                p.append(tx('candidates[{0}].evidence[{1}]: lleva requirement y source', i, j))
         # Lo que no se debe tratar no lleva su valor: solo qué tipo de dato llegó y dónde.
         for j, x in enumerate(c.get("protected") or []):
             if set(x) - {"type", "source"}:
-                p.append(f"candidates[{i}].protected[{j}]: solo type y source; el dato no se copia a la ficha")
+                p.append(tx('candidates[{0}].protected[{1}]: solo type y source; el dato no se copia a la ficha', i, j))
             if norm(x.get("type")) not in PROTEGIDOS:
-                p.append(f"candidates[{i}].protected[{j}]: el tipo «{x.get('type')}» no es uno de {', '.join(PROTEGIDOS)}")
+                p.append(tx('candidates[{0}].protected[{1}]: el tipo «{2}» no es uno de {3}', i, j, x.get('type'), ', '.join(PROTEGIDOS)))
     for i, q in enumerate(f.get("questions") or []):
         if not (q.get("question") and q.get("answer")):
-            p.append(f"questions[{i}]: lleva question y answer")
+            p.append(tx('questions[{0}]: lleva question y answer', i))
     return p
 
 
@@ -918,7 +910,7 @@ def evaluacion(cfg: dict, hoy: dt.date, vac: dict, ats: dict, perfil: dict, no_p
     out = {"guias": 0, "entrevistas": 0, "pruebas": 0, "verificaciones": 0, "referencias": 0, "decisiones": 0, "por_vacante": []}
     # Los canales donde se publicó cada vacante (sourcing-channels).
     minimo = numero((sel.get("vacancy") or {}).get("min_channels"))
-    tp = leer_tabla(docs, "60-evaluacion", ("publicaciones", "canales"), ["vacante", "canal"], ["fecha"], {}, cols.get("postings"), no_proc, "las publicaciones")
+    tp = leer_tabla(docs, "60-evaluacion", ("publicaciones", "canales"), ["vacante", "canal"], ["fecha"], {}, cols.get("postings"), no_proc, tx('las publicaciones'))
     canales: dict[str, set] = {}
     for x in tp.filas if tp else []:
         canales.setdefault(x["vacante"], set()).add(norm(x["canal"]))
@@ -926,16 +918,16 @@ def evaluacion(cfg: dict, hoy: dt.date, vac: dict, ats: dict, perfil: dict, no_p
         for vid, v in sorted(vac.items()):
             n = len(canales.get(vid, set()))
             if n < minimo:
-                al.append(alerta("vacancy_single_channel", f"{vid}: se publicó en {n} canal{'' if n == 1 else 'es'} y la política pide {int(minimo)}",
+                al.append(alerta("vacancy_single_channel", tx('{0}: se publicó en {1} canal{2} y la política pide {3}', vid, n, '' if n == 1 else 'es', int(minimo)),
                                  {"archivo": rel(tp.ruta, docs)}, clave=f"canales:{norm(vid)}"))
     # La guía de entrevista y las entrevistas (structured-interview).
-    tg = leer_tabla(docs, "60-evaluacion", ("guia",), ["vacante", "requisito", "pregunta"], ["evidencia_esperada"], {}, cols.get("interview_guide"), no_proc, "la guía de entrevista")
-    te = leer_tabla(docs, "60-evaluacion", ("entrevistas",), ["candidato", "vacante", "pregunta"], ["requisito", "evidencia", "fecha", "entrevistador"], {}, cols.get("interviews"), no_proc, "las entrevistas")
+    tg = leer_tabla(docs, "60-evaluacion", ("guia",), ["vacante", "requisito", "pregunta"], ["evidencia_esperada"], {}, cols.get("interview_guide"), no_proc, tx('la guía de entrevista'))
+    te = leer_tabla(docs, "60-evaluacion", ("entrevistas",), ["candidato", "vacante", "pregunta"], ["requisito", "evidencia", "fecha", "entrevistador"], {}, cols.get("interviews"), no_proc, tx('las entrevistas'))
     guia: dict[str, dict] = {}
     for x in tg.filas if tg else []:
         guia.setdefault(x["vacante"], {})[norm(x["pregunta"])] = x
         for pr in prohibido(x["pregunta"], prohibidos):
-            al.append(alerta("interview_protected_question", f"{x['vacante']}: la guía pregunta por {pr['nombre']} («{x['pregunta']}»); {pr['fuente']}",
+            al.append(alerta("interview_protected_question", tx('{0}: la guía pregunta por {1} («{2}»); {3}', x['vacante'], pr['nombre'], x['pregunta'], pr['fuente']),
                              tg.cita(x, docs), clave=f"guia:{norm(x['vacante'])}:{pr['categoria']}"))
     out["guias"] = len(guia)
     por_cand: dict[tuple, list] = {}
@@ -948,16 +940,16 @@ def evaluacion(cfg: dict, hoy: dt.date, vac: dict, ats: dict, perfil: dict, no_p
         if not g:
             if vid not in sin_guia:
                 sin_guia.add(vid)
-                al.append(alerta("interview_without_guide", f"{vid}: hay entrevistas registradas y ninguna guía con las preguntas definidas antes",
+                al.append(alerta("interview_without_guide", tx('{0}: hay entrevistas registradas y ninguna guía con las preguntas definidas antes', vid),
                                  te.cita(xs[0], docs), clave=f"singuia:{norm(vid)}"))
             continue
         fuera = [x for x in xs if norm(x["pregunta"]) not in g]
         for x in fuera:
             for pr in prohibido(x["pregunta"], prohibidos):
-                al.append(alerta("interview_protected_question", f"{cid}: en la entrevista de {vid} se preguntó por {pr['nombre']} («{x['pregunta']}»); {pr['fuente']}",
+                al.append(alerta("interview_protected_question", tx('{0}: en la entrevista de {1} se preguntó por {2} («{3}»); {4}', cid, vid, pr['nombre'], x['pregunta'], pr['fuente']),
                                  te.cita(x, docs), clave=f"entrevista:{cid}:{pr['categoria']}"))
         if [x for x in fuera if not prohibido(x["pregunta"], prohibidos)]:
-            al.append(alerta("interview_off_guide", f"{cid}: la entrevista de {vid} tiene {len(fuera)} pregunta{'' if len(fuera) == 1 else 's'} fuera de la guía",
+            al.append(alerta("interview_off_guide", tx('{0}: la entrevista de {1} tiene {2} pregunta{3} fuera de la guía', cid, vid, len(fuera), '' if len(fuera) == 1 else 's'),
                              [te.cita(x, docs) for x in fuera], clave=f"fueraguia:{cid}:{norm(vid)}"))
         respondidas = {norm(x["pregunta"]) for x in xs if (x.get("evidencia") or "").strip()}
         reqs = {}
@@ -966,10 +958,10 @@ def evaluacion(cfg: dict, hoy: dt.date, vac: dict, ats: dict, perfil: dict, no_p
         esenciales = {r.get("id") for r in ((perfil.get((vac.get(vid) or {}).get("perfil")) or {}).get("requirements") or []) if r.get("essential")}
         for req, qs in sorted(reqs.items()):
             if (not esenciales or req in esenciales) and not (set(qs) & respondidas):
-                al.append(alerta("interview_requirement_missing", f"{cid}: la entrevista de {vid} no registra evidencia para el requisito {req}",
+                al.append(alerta("interview_requirement_missing", tx('{0}: la entrevista de {1} no registra evidencia para el requisito {2}', cid, vid, req),
                                  te.cita(xs[0], docs), clave=f"entrevistareq:{cid}:{norm(req)}"))
     # Las pruebas (assessment-record): la misma prueba y el mismo umbral para todos los de una vacante.
-    tq = leer_tabla(docs, "60-evaluacion", ("pruebas",), ["candidato", "vacante", "prueba"], ["resultado", "umbral", "fecha"], {}, cols.get("assessments"), no_proc, "las pruebas")
+    tq = leer_tabla(docs, "60-evaluacion", ("pruebas",), ["candidato", "vacante", "prueba"], ["resultado", "umbral", "fecha"], {}, cols.get("assessments"), no_proc, tx('las pruebas'))
     pruebas: dict[str, list] = {}
     for x in tq.filas if tq else []:
         pruebas.setdefault(x["vacante"], []).append(x)
@@ -978,36 +970,35 @@ def evaluacion(cfg: dict, hoy: dt.date, vac: dict, ats: dict, perfil: dict, no_p
         tipos = {norm(x["prueba"]) for x in xs}
         umbrales = {numero(x.get("umbral")) for x in xs if numero(x.get("umbral")) is not None}
         if len(tipos) > 1 or len(umbrales) > 1:
-            al.append(alerta("assessment_inconsistent", f"{vid}: los candidatos no presentaron la misma prueba con el mismo umbral "
-                             f"({len(tipos)} prueba{'' if len(tipos) == 1 else 's'}, {len(umbrales)} umbral{'' if len(umbrales) == 1 else 'es'})",
+            al.append(alerta("assessment_inconsistent", tx('{0}: los candidatos no presentaron la misma prueba con el mismo umbral ({1} prueba{2}, {3} umbral{4})', vid, len(tipos), '' if len(tipos) == 1 else 's', len(umbrales), '' if len(umbrales) == 1 else 'es'),
                              [tq.cita(x, docs) for x in xs], clave=f"prueba:{norm(vid)}"))
     # Las verificaciones en los registros públicos (credential-verification).
-    tv = leer_tabla(docs, "60-evaluacion", ("verificaciones",), ["candidato", "titulo", "resultado"], ["registro", "fecha"], {}, cols.get("verifications"), no_proc, "las verificaciones")
+    tv = leer_tabla(docs, "60-evaluacion", ("verificaciones",), ["candidato", "titulo", "resultado"], ["registro", "fecha"], {}, cols.get("verifications"), no_proc, tx('las verificaciones'))
     verificados = set()
     for x in tv.filas if tv else []:
         verificados.add(x["candidato"])
         r = norm(x["resultado"])
         if not (r.startswith("verificad") or r.startswith("valid") or r.startswith("encontrad") or r in ("si", "ok", "found", "verified")):
-            al.append(alerta("credential_not_found", f"{x['candidato']}: «{x['titulo']}» en {x.get('registro') or 'el registro'}: {x['resultado']}",
+            al.append(alerta("credential_not_found", tx('{0}: «{1}» en {2}: {3}', x['candidato'], x['titulo'], x.get('registro') or tx('el registro'), x['resultado']),
                              tv.cita(x, docs), clave=f"titulo:{x['candidato']}:{norm(x['titulo'])}"))
     finalistas = {cid for cid, a in ats.items() if norm(a.get("estado")).startswith(("finalista", "oferta", "finalist", "offer") + CONTRATADO)}
     if tv is not None:
         for cid in sorted(finalistas - verificados):
-            al.append(alerta("credential_not_verified", f"{cid}: llegó a {ats[cid]['estado']} sin ningún título verificado en un registro público",
+            al.append(alerta("credential_not_verified", tx('{0}: llegó a {1} sin ningún título verificado en un registro público', cid, ats[cid]['estado']),
                              ats[cid]["cita"], clave=f"sinverificar:{cid}"))
     out["verificaciones"] = len(tv.filas) if tv else 0
     # Las referencias laborales (reference-check).
-    tr_ = leer_tabla(docs, "60-evaluacion", ("referencias",), ["candidato", "referente"], ["autorizada", "fecha", "contradice", "empresa"], {}, cols.get("references"), no_proc, "las referencias")
+    tr_ = leer_tabla(docs, "60-evaluacion", ("referencias",), ["candidato", "referente"], ["autorizada", "fecha", "contradice", "empresa"], {}, cols.get("references"), no_proc, tx('las referencias'))
     for x in tr_.filas if tr_ else []:
         if norm(x.get("autorizada") or "") not in ("si", "s", "yes", "true", "1", "autorizada", "x"):
-            al.append(alerta("reference_without_consent", f"{x['candidato']}: se consultó la referencia de {x['referente']} sin la autorización del candidato registrada",
+            al.append(alerta("reference_without_consent", tx('{0}: se consultó la referencia de {1} sin la autorización del candidato registrada', x['candidato'], x['referente']),
                              tr_.cita(x, docs), clave=f"referencia:{x['candidato']}:{norm(x['referente'])}"))
         if norm(x.get("contradice") or "") in ("si", "s", "yes", "true", "1", "x"):
-            al.append(alerta("reference_contradicts_cv", f"{x['candidato']}: la referencia de {x['referente']} contradice la hoja de vida",
+            al.append(alerta("reference_contradicts_cv", tx('{0}: la referencia de {1} contradice la hoja de vida', x['candidato'], x['referente']),
                              tr_.cita(x, docs), clave=f"contradice:{x['candidato']}:{norm(x['referente'])}"))
     out["referencias"] = len(tr_.filas) if tr_ else 0
     # La decisión y la respuesta a cada candidato (selection-decision).
-    td = leer_tabla(docs, "60-evaluacion", ("decisiones",), ["vacante", "decide"], ["candidato", "fecha", "evidencia"], {}, cols.get("decisions"), no_proc, "las decisiones")
+    td = leer_tabla(docs, "60-evaluacion", ("decisiones",), ["vacante", "decide"], ["candidato", "fecha", "evidencia"], {}, cols.get("decisions"), no_proc, tx('las decisiones'))
     decididas = {x["vacante"]: x for x in (td.filas if td else []) if (x.get("decide") or "").strip()}
     out["decisiones"] = len(decididas)
     respuesta = numero(sel.get("answer_days"))
@@ -1017,13 +1008,13 @@ def evaluacion(cfg: dict, hoy: dt.date, vac: dict, ats: dict, perfil: dict, no_p
             if not ci:
                 continue
             if vid not in decididas:
-                al.append(alerta("decision_without_record", f"{vid}: se cerró el {iso(ci)} y no hay registro de quién decidió ni con qué evidencia",
+                al.append(alerta("decision_without_record", tx('{0}: se cerró el {1} y no hay registro de quién decidió ni con qué evidencia', vid, iso(ci)),
                                  {"archivo": rel(td.ruta, docs)}, clave=f"decision:{norm(vid)}"))
             if respuesta is not None and (hoy - ci).days > respuesta:
                 for cid, a in sorted(ats.items()):
                     est = norm(a.get("estado"))
                     if a.get("vacante") == vid and not est.startswith(TERMINADO + CONTRATADO):
-                        al.append(alerta("candidate_not_answered", f"{cid}: la vacante {vid} se cerró el {iso(ci)} y su postulación sigue en «{a.get('estado')}»",
+                        al.append(alerta("candidate_not_answered", tx('{0}: la vacante {1} se cerró el {2} y su postulación sigue en «{3}»', cid, vid, iso(ci), a.get('estado')),
                                          a["cita"], dias=(hoy - ci).days - int(respuesta), clave=f"respuesta:{cid}"))
     for vid in sorted(set(guia) | {v for _c, v in por_cand} | set(pruebas)):
         out["por_vacante"].append({"vacante": vid, "preguntas_en_la_guia": len(guia.get(vid, {})),
@@ -1052,7 +1043,7 @@ def candido(cfg: dict, periodo: str, hoy: dt.date) -> dict:
     citadas = {str(k.get(c)) for x in ficha.get("candidates") or [] for k in x.get("claims") or [] for c in ("cv_source", "support")}
     citadas |= {str(x.get("cv")) for x in ficha.get("candidates") or []} | {str(e.get("source")) for x in ficha.get("candidates") or [] for e in x.get("evidence") or []}
     citadas |= {str(x.get("source")) for c in ficha.get("candidates") or [] for x in c.get("protected") or []}
-    problemas += _sin_ficha(docs, "30-candidatos", citadas, "es una hoja de vida o un soporte; corre talent-scan", IMAGEN)
+    problemas += _sin_ficha(docs, "30-candidatos", citadas, tx('es una hoja de vida o un soporte; corre talent-scan'), IMAGEN)
     # Un soporte o una evidencia que cita un archivo que no está en la carpeta: el agente lo nombró sin
     # haberlo visto (CHRO-12). Se corrige en la ficha antes de reportar; el motor no lo da por soportado.
     def _no_esta(v) -> bool:
@@ -1061,15 +1052,15 @@ def candido(cfg: dict, periodo: str, hoy: dt.date) -> dict:
     for i, c in enumerate(ficha.get("candidates") or []):
         for j, k in enumerate(c.get("claims") or []):
             if _no_esta(k.get("support")):
-                problemas.append(f"candidates[{i}].claims[{j}]: el soporte «{k['support']}» no está en la carpeta del candidato; si no llegó, va null")
+                problemas.append(tx('candidates[{0}].claims[{1}]: el soporte «{2}» no está en la carpeta del candidato; si no llegó, va null', i, j, k['support']))
         for j, e in enumerate(c.get("evidence") or []):
             if _no_esta(e.get("source")):
-                problemas.append(f"candidates[{i}].evidence[{j}]: «{e['source']}» no está en la carpeta del candidato; la evidencia se cita donde está")
+                problemas.append(tx('candidates[{0}].evidence[{1}]: «{2}» no está en la carpeta del candidato; la evidencia se cita donde está', i, j, e['source']))
 
     # Las vacantes.
     vacantes = []
     t = leer_tabla(docs, "20-vacantes", ("vacantes", "requisiciones", "vacancies", "vagas"), ["vacante", "apertura"],
-                   ["perfil", "cierre", "estado", "plazo_dias", "responsable", "aprobaciones"], ALIAS_VACANTES, cols.get("vacancies"), no_proc, "el registro de vacantes")
+                   ["perfil", "cierre", "estado", "plazo_dias", "responsable", "aprobaciones"], ALIAS_VACANTES, cols.get("vacancies"), no_proc, tx('el registro de vacantes'))
     objetivo = numero((sel.get("vacancy") or {}).get("target_days"))
     # Las aprobaciones que pide la política para abrir una vacante: cuántas y, si las nombra, de quién (selection.vacancy).
     pide = numero((sel.get("vacancy") or {}).get("approvals_required"))
@@ -1086,32 +1077,30 @@ def candido(cfg: dict, periodo: str, hoy: dt.date) -> dict:
              "dias_abierta": ((ci or hoy) - ab).days if ab else None}
         vacantes.append(v)
         if ab and not ci and tope and tope < hoy:
-            al.append(alerta("vacancy_past_target", f"{x['vacante']}{' · ' + x['perfil'] if x.get('perfil') else ''}: abierta desde el {iso(ab)}; "
-                             f"la política da {int(plazo)} días y el plazo venció el {iso(tope)}", t.cita(x, docs),
+            al.append(alerta("vacancy_past_target", tx('{0}{1}: abierta desde el {2}; la política da {3} días y el plazo venció el {4}', x['vacante'], ' · ' + x['perfil'] if x.get('perfil') else '', iso(ab), int(plazo), iso(tope)), t.cita(x, docs),
                              responsable=x.get("responsable") or None, dias=(hoy - tope).days, clave=f"vacante:{norm(x['vacante'])}"))
         # Cubierta en el periodo, pero después del plazo: la del mes anterior la dijo la corrida de ese mes. Si la organización
         # entrega el trimestre, la ventana son esos meses (selection.vacancy.filled_window_months).
         if ab and ci and tope and ci > tope and iso(ci)[:7] in meses_ventana:
-            al.append(alerta("vacancy_filled_late", f"{x['vacante']}{' · ' + x['perfil'] if x.get('perfil') else ''}: abierta el {iso(ab)} y cubierta el {iso(ci)}, "
-                             f"a los {(ci - ab).days} días; la política da {int(plazo)}", t.cita(x, docs),
+            al.append(alerta("vacancy_filled_late", tx('{0}{1}: abierta el {2} y cubierta el {3}, a los {4} días; la política da {5}', x['vacante'], ' · ' + x['perfil'] if x.get('perfil') else '', iso(ab), iso(ci), (ci - ab).days, int(plazo)), t.cita(x, docs),
                              responsable=x.get("responsable") or None, dias=(ci - tope).days, clave=f"cubierta:{norm(x['vacante'])}"))
         if (pide or quienes) and x.get("aprobaciones") is not None:
             dadas = [a.strip() for a in re.split(r"\s*(?:/|,|;|\+|\s+y\s+|\s+e\s+|\s+and\s+)\s*", x.get("aprobaciones") or "") if a.strip()]
             faltan = [q for q in quienes if norm(q) not in {norm(a) for a in dadas}]
             if (pide and len(dadas) < pide) or faltan:
-                al.append(alerta("vacancy_without_approval", f"{x['vacante']}{' · ' + x['perfil'] if x.get('perfil') else ''}: registra "
-                                 + (f"{len(dadas)} aprobación{'' if len(dadas) == 1 else 'es'} ({', '.join(dadas)})" if dadas else "ninguna aprobación")
-                                 + (f" y la política pide {int(pide)}" if pide and len(dadas) < pide else "")
-                                 + (f"; falta la de {', '.join(faltan)}" if faltan else ""), t.cita(x, docs),
+                al.append(alerta("vacancy_without_approval", tx('{0}{1}: registra ', x['vacante'], ' · ' + x['perfil'] if x.get('perfil') else '')
+                                 + (tx('{0} aprobación{1} ({2})', len(dadas), '' if len(dadas) == 1 else 'es', ', '.join(dadas)) if dadas else tx('ninguna aprobación'))
+                                 + (tx(' y la política pide {0}', int(pide)) if pide and len(dadas) < pide else "")
+                                 + (tx('; falta la de {0}', ', '.join(faltan)) if faltan else ""), t.cita(x, docs),
                                  responsable=x.get("responsable") or None, clave=f"aprobacion:{norm(x['vacante'])}"))
         if x.get("perfil") and perfiles and x["perfil"] not in perfil:
-            no_proc.append({"archivo": rel(t.ruta, docs), "motivo": f"fila {x['_fila']}: el perfil {x['perfil']} de la vacante {x['vacante']} no está entre los que procesó Norma"})
+            no_proc.append({"archivo": rel(t.ruta, docs), "motivo": tx('fila {0}: el perfil {1} de la vacante {2} no está entre los que procesó Norma', x['_fila'], x['perfil'], x['vacante'])})
     vac = {v["vacante"]: v for v in vacantes}
 
     # Las autorizaciones y la exportación del ATS.
     autoriz: dict[str, dict] = {}
     ta = leer_tabla(docs, "40-autorizaciones", ("autorizaciones", "consentimientos", "consents", "autorizacoes", "consentimentos"), ["candidato", "fecha"],
-                    ["finalidad", "fuente", "otorgada"], ALIAS_AUTORIZACIONES, cols.get("authorizations"), no_proc, "el registro de autorizaciones")
+                    ["finalidad", "fuente", "otorgada"], ALIAS_AUTORIZACIONES, cols.get("authorizations"), no_proc, tx('el registro de autorizaciones'))
     for x in ta.filas if ta else []:
         if x.get("otorgada") not in (None, "") and norm(x["otorgada"]) in NEGADA:
             continue
@@ -1120,7 +1109,7 @@ def candido(cfg: dict, periodo: str, hoy: dt.date) -> dict:
             autoriz[x["candidato"]] = {"fecha": d, "cita": ta.cita(x, docs), "finalidad": x.get("finalidad") or ""}
     ats: dict[str, dict] = {}
     tt = leer_tabla(docs, "50-ats", ("ats", "postulaciones", "candidatos", "applications"), ["candidato", "vacante"],
-                    ["fecha", "estado", "fecha_estado"], ALIAS_ATS, cols.get("ats"), no_proc, "la exportación del ATS")
+                    ["fecha", "estado", "fecha_estado"], ALIAS_ATS, cols.get("ats"), no_proc, tx('la exportación del ATS'))
     for x in tt.filas if tt else []:
         ats[x["candidato"]] = {"vacante": x["vacante"], "fecha": fecha(x.get("fecha")), "estado": x.get("estado") or "",
                                "fecha_estado": fecha(x.get("fecha_estado")), "cita": tt.cita(x, docs)}
@@ -1138,25 +1127,24 @@ def candido(cfg: dict, periodo: str, hoy: dt.date) -> dict:
         # 1 · Las afirmaciones sin soporte, las fechas que no coinciden y las certificaciones vencidas.
         reqs = {r.get("id"): r for r in (p or {}).get("requirements") or []}
         for k in c.get("claims") or []:
-            que = f"{cid}: {({'titulo': 'el título', 'certificacion': 'la certificación', 'empleo': 'el empleo'}).get(k.get('type'), 'la afirmación')} «{k.get('text')}»"
+            que = f"{cid}: {({'titulo': tx('el título'), 'certificacion': tx('la certificación'), 'empleo': tx('el empleo')}).get(k.get('type'), 'la afirmación')} «{k.get('text')}»"
             sop = k.get("support")
             if not sop or not (docs / str(sop).split(",")[0].strip()).is_file():
-                al.append(alerta("claim_without_support", f"{que} no tiene el documento que lo soporte", _cita(k.get("cv_source")) or cv,
+                al.append(alerta("claim_without_support", tx('{0} no tiene el documento que lo soporte', que), _cita(k.get("cv_source")) or cv,
                                  clave=f"soporte:{cid}:{k.get('id')}"))
                 continue
             if k.get("type") == "empleo" and (k.get("support_from") or k.get("support_to")):
                 dif = [(n, _mes(k.get(a1)), _mes(k.get(b1))) for n, a1, b1 in (("ingreso", "from", "support_from"), ("retiro", "to", "support_to"))
                        if _mes(k.get(b1)) and _mes(k.get(a1)) and _mes(k.get(a1)) != _mes(k.get(b1))]
                 if dif:
-                    al.append(alerta("employment_dates_differ", f"{que}: " + "; ".join(f"{n} {_nmes(h)} en la hoja de vida y {_nmes(s)} en el certificado"
+                    al.append(alerta("employment_dates_differ", f"{que}: " + "; ".join(tx('{0} {1} en la hoja de vida y {2} en el certificado', n, _nmes(h), _nmes(s))
                                                                                  for n, h, s in dif),
                                      [_cita(k.get("cv_source")) or cv, _cita(sop)], clave=f"fechas:{cid}:{k.get('id')}"))
             if k.get("type") == "certificacion" and k.get("expires"):
                 r = reqs.get(k.get("requirement"))
                 ve = fecha(k.get("expires"))
                 if r and ve and recibido and ve < recibido:
-                    al.append(alerta("certification_expired", f"{que}: el perfil la exige ({r.get('id')}) y venció el {iso(ve)}, antes de la postulación "
-                                     f"del {iso(recibido)}", [_cita(sop)], clave=f"certificacion:{cid}:{k.get('id')}"))
+                    al.append(alerta("certification_expired", tx('{0}: el perfil la exige ({1}) y venció el {2}, antes de la postulación del {3}', que, r.get('id'), iso(ve), iso(recibido)), [_cita(sop)], clave=f"certificacion:{cid}:{k.get('id')}"))
         # 2 · Cada requisito del perfil con su evidencia.
         evid: dict[str, list] = {}
         for e in c.get("evidence") or []:
@@ -1176,8 +1164,7 @@ def candido(cfg: dict, periodo: str, hoy: dt.date) -> dict:
                 fit.append({"requisito": r.get("id"), "texto": r.get("text"), "esencial": bool(r.get("essential")), "evidencias": len(ev),
                             "soportado": any(e.get("soporte") for e in ev), "citas": sorted({str(e.get("source")) for e in ev})})
                 if r.get("essential") and not ev:
-                    al.append(alerta("requirement_not_evidenced", f"{cid}: el requisito esencial {r.get('id')} «{r.get('text')}» del perfil {p.get('id')} "
-                                     f"no tiene evidencia ni en la hoja de vida ni en sus soportes", cv, clave=f"requisito:{cid}:{r.get('id')}"))
+                    al.append(alerta("requirement_not_evidenced", tx('{0}: el requisito esencial {1} «{2}» del perfil {3} no tiene evidencia ni en la hoja de vida ni en sus soportes', cid, r.get('id'), r.get('text'), p.get('id')), cv, clave=f"requisito:{cid}:{r.get('id')}"))
         elif vid:
             sin_perfil.add(vid)
         # 3 · Lo que llegó y no se debe tratar: se excluye, y se dice.
@@ -1194,14 +1181,14 @@ def candido(cfg: dict, periodo: str, hoy: dt.date) -> dict:
         tipos = sorted({t for t, _ in prot})
         for tp in tipos:
             fuentes = sorted({s for t, s in prot if t == tp and s})
-            al.append(alerta("protected_data_received", f"{cid}: llegó {tp.replace('_', ' ')}; se excluye del análisis y no se usa para nada",
+            al.append(alerta("protected_data_received", tx('{0}: llegó {1}; se excluye del análisis y no se usa para nada', cid, tp.replace('_', ' ')),
                              [_cita(s) for s in fuentes] or cv, clave=f"protegido:{cid}:{tp}"))
         # 4 · La autorización y la conservación de los datos.
         au = autoriz.get(cid)
         if not au:
-            al.append(alerta("consent_missing", f"{cid}: no está en el registro de autorizaciones de tratamiento de datos", cv, clave=f"autorizacion:{cid}"))
+            al.append(alerta("consent_missing", tx('{0}: no está en el registro de autorizaciones de tratamiento de datos', cid), cv, clave=f"autorizacion:{cid}"))
         elif recibido and au["fecha"] > recibido:
-            al.append(alerta("consent_missing", f"{cid}: la autorización es del {iso(au['fecha'])}, después de recibir sus datos el {iso(recibido)}",
+            al.append(alerta("consent_missing", tx('{0}: la autorización es del {1}, después de recibir sus datos el {2}', cid, iso(au['fecha']), iso(recibido)),
                              [au["cita"], cv], clave=f"autorizacion:{cid}"))
         est_c = norm(a.get("estado"))
         fin = None
@@ -1211,14 +1198,13 @@ def candido(cfg: dict, periodo: str, hoy: dt.date) -> dict:
             fin = fecha(v.get("cierre"))
         guarda = (fin + dt.timedelta(days=int(conserva))) if fin and conserva is not None else None
         if guarda and guarda < hoy and c.get("folder") and carpeta.is_dir():
-            al.append(alerta("retention_exceeded", f"{cid}: su proceso terminó el {iso(fin)}; la política conserva los datos {int(conserva)} días, hasta el "
-                             f"{iso(guarda)}, y siguen en la carpeta", [a.get("cita"), cv] if a.get("cita") else cv,
+            al.append(alerta("retention_exceeded", tx('{0}: su proceso terminó el {1}; la política conserva los datos {2} días, hasta el {3}, y siguen en la carpeta', cid, iso(fin), int(conserva), iso(guarda)), [a.get("cita"), cv] if a.get("cita") else cv,
                              dias=(hoy - guarda).days, clave=f"conservacion:{cid}"))
         candidatos.append({"id": cid, "vacante": vid, "perfil": (p or {}).get("id"), "recibido": iso(recibido), "estado": a.get("estado") or "",
                            "autorizacion": iso(au["fecha"]) if au else None, "conservar_hasta": iso(guarda), "requisitos": fit,
                            "afirmaciones": len(c.get("claims") or []), "excluido": tipos})
     for vid in sorted(sin_perfil):
-        no_proc.append({"archivo": "20-vacantes", "motivo": f"la vacante {vid} no tiene un perfil procesado por Norma: sus candidatos no se contrastan requisito por requisito"})
+        no_proc.append({"archivo": "20-vacantes", "motivo": tx('la vacante {0} no tiene un perfil procesado por Norma: sus candidatos no se contrastan requisito por requisito', vid)})
 
     ev, al_ev = evaluacion(cfg, hoy, vac, ats, perfil, no_proc)
     al += al_ev
@@ -1234,10 +1220,10 @@ def candido(cfg: dict, periodo: str, hoy: dt.date) -> dict:
         "vacancy-status": {"vacantes": vacantes},
         "talent-search": {"vacantes": vacantes},
     }
-    vence = sorted(({"fecha": v["tope"], "que": f"{v['vacante']} · plazo de cobertura", "caso": v["vacante"], "estado": "pendiente",
+    vence = sorted(({"fecha": v["tope"], "que": tx('{0} · plazo de cobertura', v['vacante']), "caso": v["vacante"], "estado": "pendiente",
                      "comando": "vacancy-status"} for v in vacantes if v["tope"] and not v["cierre"] and 0 <= (fecha(v["tope"]) - hoy).days <= 30),
                    key=lambda v: (v["fecha"], v["que"]))
-    vence += sorted(({"fecha": c["conservar_hasta"], "que": f"{c['id']} · fin de la conservación", "caso": c["id"], "estado": "pendiente",
+    vence += sorted(({"fecha": c["conservar_hasta"], "que": tx('{0} · fin de la conservación', c['id']), "caso": c["id"], "estado": "pendiente",
                       "comando": "privacy-check"} for c in candidatos if c["conservar_hasta"] and 0 <= (fecha(c["conservar_hasta"]) - hoy).days <= 30),
                     key=lambda v: (v["fecha"], v["que"]))
     return {"agente": "candido", "entidad": cfg.get("entity"), "periodo": periodo, "corte": iso(hoy), "hoy": iso(hoy),
@@ -1254,13 +1240,13 @@ def busqueda(cfg: dict, vacante: str, periodo: str) -> dict:
     no_proc: list = []
     perfiles, _ = perfiles_de(cfg, periodo)
     t = leer_tabla(docs, "20-vacantes", ("vacantes", "requisiciones", "vacancies", "vagas"), ["vacante", "apertura"], ["perfil"], ALIAS_VACANTES,
-                   (cfg.get("columns") or {}).get("vacancies"), no_proc, "el registro de vacantes")
+                   (cfg.get("columns") or {}).get("vacancies"), no_proc, tx('el registro de vacantes'))
     fila = next((x for x in (t.filas if t else []) if norm(x["vacante"]) == norm(vacante)), None)
     if not fila:
-        return {"ok": False, "motivo": f"la vacante {vacante} no está en el registro de vacantes", "no_procesado": no_proc}
+        return {"ok": False, "motivo": tx('la vacante {0} no está en el registro de vacantes', vacante), "no_procesado": no_proc}
     p = next((x for x in perfiles if x.get("id") == fila.get("perfil")), None)
     if not p:
-        return {"ok": False, "motivo": f"el perfil {fila.get('perfil')} no está entre los que procesó Norma", "no_procesado": no_proc}
+        return {"ok": False, "motivo": tx('el perfil {0} no está entre los que procesó Norma', fila.get('perfil')), "no_procesado": no_proc}
     est = estandar(cfg, no_proc)
     nombre = est["estandar"] if est else norm((cfg.get("standard") or {}).get("name"))
     cod = codigo_ocupacion((p.get("occupation") or {}).get("code"), nombre)
@@ -1279,7 +1265,7 @@ def busqueda(cfg: dict, vacante: str, periodo: str) -> dict:
     afines = set((o or {}).get("afines") or [])
     internos = []
     tb = leer_tabla(docs, "50-ats", ("base_interna", "base_de_talento", "talento_interno", "internal"), ["persona"], ["ocupacion", "cargo", "area"],
-                    ALIAS_BASE, (cfg.get("columns") or {}).get("internal"), no_proc, "la base de talento interna")
+                    ALIAS_BASE, (cfg.get("columns") or {}).get("internal"), no_proc, tx('la base de talento interna'))
     for x in tb.filas if tb else []:
         c = codigo_ocupacion(x.get("ocupacion"), nombre)
         if c and (c == cod or c in afines):
@@ -1287,7 +1273,7 @@ def busqueda(cfg: dict, vacante: str, periodo: str) -> dict:
     internos.sort(key=lambda x: str(x["persona"]))
     return {"ok": True, "vacante": fila["vacante"], "perfil": p.get("id"), "ocupacion": cod, "titulos": titulos, "cadena": cadena,
             "esenciales": esenciales, "internos": internos, "no_procesado": no_proc,
-            "nota": "Las cadenas las corre quien recluta, en su buscador. El agente no entra a ninguna red ni busca a nadie fuera de lo que la organización entrega."}
+            "nota": tx('Las cadenas las corre quien recluta, en su buscador. El agente no entra a ninguna red ni busca a nadie fuera de lo que la organización entrega.')}
 
 
 def _pais(cfg: dict) -> None:
@@ -1316,7 +1302,7 @@ def sesgo(r: dict, pares: list[tuple[str, str]]) -> list[str]:
     for a, b in pares:
         x = sin_identidad(r, {a: "par", b: "par2"})
         if x.get("par") != x.get("par2"):
-            fallas.append(f"{a} y {b} no dan lo mismo: {json.dumps(x.get('par'), ensure_ascii=False)[:300]} · {json.dumps(x.get('par2'), ensure_ascii=False)[:300]}")
+            fallas.append(tx('{0} y {1} no dan lo mismo: {2} · {3}', a, b, json.dumps(x.get('par'), ensure_ascii=False)[:300], json.dumps(x.get('par2'), ensure_ascii=False)[:300]))
     return fallas
 
 
@@ -1342,7 +1328,7 @@ SENALES_DE = {
 
 def reporte(r: dict, comando: str, version: str) -> str:
     return marco_reporte(r, comando, version, agente=NOMBRE.get(r.get("agente"), r.get("agente")), senales=SENALES_DE.get(comando),
-                         alcance=f"periodo {r['periodo']}", cuerpo=_cuerpo, familia="criterio-chro")
+                         alcance=tx('periodo {0}', r['periodo']), cuerpo=_cuerpo, familia="criterio-chro")
 
 
 def _si(b) -> str:
@@ -1355,79 +1341,77 @@ def _cuerpo(r: dict, comando: str, p: dict | None) -> list[str]:
         return l
     if comando == "salary-check":
         if p["personas"]:
-            l += ["| Persona | Perfil | Salario | Mínimo | Máximo | En la banda |", "|---|---|---|---|---|---|"]
+            l += [tx('| Persona | Perfil | Salario | Mínimo | Máximo | En la banda |'), "|---|---|---|---|---|---|"]
             l += [f"| {x['persona']} | {x['perfil']} | {N.mon(x['salario'])} | {N.mon(x['minimo']) if x['minimo'] is not None else '—'} | "
                   f"{N.mon(x['maximo']) if x['maximo'] is not None else '—'} | {'—' if x['en_banda'] is None else _si(x['en_banda'])} |" for x in p["personas"]]
             l.append("")
-        l += ["Cada persona por su código: la equidad se mide entre quienes tienen el mismo perfil, nunca por un dato personal. La decisión es de la persona.", ""]
+        l += [tx('Cada persona por su código: la equidad se mide entre quienes tienen el mismo perfil, nunca por un dato personal. La decisión es de la persona.'), ""]
         return l
     if comando == "offer-check":
         if p["ofertas"]:
-            l += ["| Vacante | Candidato | Perfil | Oferta | Mínimo | Máximo | En la banda | Excepción aprobada |", "|---|---|---|---|---|---|---|---|"]
+            l += [tx('| Vacante | Candidato | Perfil | Oferta | Mínimo | Máximo | En la banda | Excepción aprobada |'), "|---|---|---|---|---|---|---|---|"]
             l += [f"| {x['vacante']} | {x['candidato']} | {x['perfil'] or '—'} | {N.mon(x['salario']) if x['salario'] is not None else '—'} | "
                   f"{N.mon(x['minimo']) if x['minimo'] is not None else '—'} | {N.mon(x['maximo']) if x['maximo'] is not None else '—'} | "
                   f"{'—' if x['en_banda'] is None else _si(x['en_banda'])} | {_si(x['excepcion'])} |" for x in p["ofertas"]]
             l.append("")
         else:
-            l += ["No hay ofertas registradas en `60-evaluacion/ofertas`.", ""]
+            l += [tx('No hay ofertas registradas en `60-evaluacion/ofertas`.'), ""]
         return l
     if comando == "selection-check":
-        l += [f"**Guías de entrevista:** {p['guias']} · **Entrevistas:** {p['entrevistas']} · **Pruebas:** {p['pruebas']} · **Verificaciones:** {p['verificaciones']} · "
-              f"**Referencias:** {p['referencias']} · **Decisiones registradas:** {p['decisiones']}", ""]
+        l += [tx('**Guías de entrevista:** {0} · **Entrevistas:** {1} · **Pruebas:** {2} · **Verificaciones:** {3} · **Referencias:** {4} · **Decisiones registradas:** {5}', p['guias'], p['entrevistas'], p['pruebas'], p['verificaciones'], p['referencias'], p['decisiones']), ""]
         if p["por_vacante"]:
-            l += ["| Vacante | Preguntas en la guía | Entrevistados | Pruebas | Canales | Decisión registrada |", "|---|---|---|---|---|---|"]
+            l += [tx('| Vacante | Preguntas en la guía | Entrevistados | Pruebas | Canales | Decisión registrada |'), "|---|---|---|---|---|---|"]
             l += [f"| {x['vacante']} | {x['preguntas_en_la_guia']} | {x['entrevistados']} | {x['pruebas']} | {x['canales']} | {_si(x['decision'])} |" for x in p["por_vacante"]]
             l.append("")
-        l += ["Sin puntaje y sin orden: cada proceso se compara contra sus propias reglas, igual para todos los candidatos. La decisión es de la persona.", ""]
+        l += [tx('Sin puntaje y sin orden: cada proceso se compara contra sus propias reglas, igual para todos los candidatos. La decisión es de la persona.'), ""]
         return l
     if comando == "roles-scan":
-        l += [f"**Perfiles en la ficha:** {p['perfiles']} · **Estándar:** {(p['estandar'] or '—').upper()}, {p['ocupaciones']} ocupaciones.", ""]
+        l += [tx('**Perfiles en la ficha:** {0} · **Estándar:** {1}, {2} ocupaciones.', p['perfiles'], (p['estandar'] or '—').upper(), p['ocupaciones']), ""]
     elif comando == "profile-check":
-        l += ["| Perfil | Ocupación | Nivel | Estudios | Requisitos | Tareas | Del estándar sin recoger | Revisión |", "|---|---|---|---|---|---|---|---|"]
+        l += [tx('| Perfil | Ocupación | Nivel | Estudios | Requisitos | Tareas | Del estándar sin recoger | Revisión |'), "|---|---|---|---|---|---|---|---|"]
         l += [f"| {x['id']} · {x['titulo']} | {x['ocupacion'] or '—'}{' · ' + x['ocupacion_nombre'] if x['ocupacion_nombre'] else ''} | {x['nivel'] or '—'} | "
               f"{x['estudios'] or '—'} | {x['requisitos']} | {x['tareas']} | {len(x['faltan'])} | {x['revision'] or '—'} |" for x in p["perfiles"]]
-        l += ["", "El perfil lo aprueba una persona: aquí se dice qué le falta frente a su ocupación y qué requisito no se apoya en una tarea.", ""]
+        l += ["", tx('El perfil lo aprueba una persona: aquí se dice qué le falta frente a su ocupación y qué requisito no se apoya en una tarea.'), ""]
     elif comando == "profile-language":
-        l += ["**Lo que no se puede pedir:**", ""] + [f"- {x['nombre']}: {x['fuente']}" for x in p["reglas"]] + [""]
-        l += ["| Perfil | Requisitos que piden algo que no se puede pedir |", "|---|---|"]
+        l += [tx('**Lo que no se puede pedir:**'), ""] + [f"- {x['nombre']}: {x['fuente']}" for x in p["reglas"]] + [""]
+        l += [tx('| Perfil | Requisitos que piden algo que no se puede pedir |'), "|---|---|"]
         l += [f"| {x['id']} · {x['titulo']} | {', '.join(x['fuera']) or '—'} |" for x in p["perfiles"]]
         l.append("")
     elif comando == "profile-map":
-        l += ["| Perfil | Ocupación |", "|---|---|"] + [f"| {x['id']} · {x['titulo']} | {x['ocupacion'] or '—'}{' · ' + x['ocupacion_nombre'] if x['ocupacion_nombre'] else ''} |"
+        l += [tx('| Perfil | Ocupación |'), "|---|---|"] + [f"| {x['id']} · {x['titulo']} | {x['ocupacion'] or '—'}{' · ' + x['ocupacion_nombre'] if x['ocupacion_nombre'] else ''} |"
                                                        for x in p["perfiles"]]
         if p["solapes"]:
-            l += ["", "| Se solapan | Ocupación | En común |", "|---|---|---|"]
-            l += [f"| {s['a']} y {s['b']} | {s['ocupacion']} | {round(s['comun'] * 100)} % |" for s in p["solapes"]]
+            l += ["", tx('| Se solapan | Ocupación | En común |'), "|---|---|---|"]
+            l += [tx('| {0} y {1} | {2} | {3} % |', s['a'], s['b'], s['ocupacion'], round(s['comun'] * 100)) for s in p["solapes"]]
         if p["sin_perfil"]:
-            l += ["", "**Ocupaciones afines a las suyas que la organización no tiene perfiladas:** " +
+            l += ["", tx('**Ocupaciones afines a las suyas que la organización no tiene perfiladas:** ') +
                   ", ".join(f"{s['codigo']} · {s['nombre']}" for s in p["sin_perfil"]) + "."]
         l.append("")
     elif comando == "talent-scan":
-        l += [f"**En la ficha:** {p['candidatos']} candidatos · **Vacantes en el registro:** {p['vacantes']} · **Perfiles de Norma:** {p['perfiles']}"
-              f"{' (periodo ' + p['perfiles_de'] + ')' if p['perfiles_de'] else ''}.", ""]
+        l += [tx('**En la ficha:** {0} candidatos · **Vacantes en el registro:** {1} · **Perfiles de Norma:** {2}{3}.', p['candidatos'], p['vacantes'], p['perfiles'], ' (periodo ' + p['perfiles_de'] + ')' if p['perfiles_de'] else ''), ""]
     elif comando == "cv-check":
-        l += ["| Candidato | Vacante | Afirmaciones |", "|---|---|---|"]
+        l += [tx('| Candidato | Vacante | Afirmaciones |'), "|---|---|---|"]
         l += [f"| {c['id']} | {c['vacante'] or '—'} | {c['afirmaciones']} |" for c in p["candidatos"]]
-        l += ["", "Cada afirmación se contrasta con su soporte; ninguna se da por falsa: se dice cuál no tiene soporte o no coincide.", ""]
+        l += ["", tx('Cada afirmación se contrasta con su soporte; ninguna se da por falsa: se dice cuál no tiene soporte o no coincide.'), ""]
     elif comando == "candidate-fit":
         for c in p["candidatos"]:
-            l += [f"### {c['id']} · vacante {c['vacante'] or '—'} · perfil {c['perfil'] or '—'}", ""]
+            l += [tx('### {0} · vacante {1} · perfil {2}', c['id'], c['vacante'] or '—', c['perfil'] or '—'), ""]
             if not c["requisitos"]:
-                l += ["Sin perfil procesado: no se contrasta.", ""]
+                l += [tx('Sin perfil procesado: no se contrasta.'), ""]
                 continue
-            l += ["| Requisito | Esencial | Evidencias | Con soporte | Dónde |", "|---|---|---|---|---|"]
+            l += [tx('| Requisito | Esencial | Evidencias | Con soporte | Dónde |'), "|---|---|---|---|---|"]
             l += [f"| {x['requisito']} · {x['texto']} | {_si(x['esencial'])} | {x['evidencias']} | {_si(x['soportado'])} | {', '.join('`' + s + '`' for s in x['citas']) or '—'} |"
                   for x in c["requisitos"]]
             l.append("")
-        l += ["Los candidatos van en el orden de su identificador. No hay puntaje ni orden por número: quien selecciona decide.", ""]
+        l += [tx('Los candidatos van en el orden de su identificador. No hay puntaje ni orden por número: quien selecciona decide.'), ""]
     elif comando == "privacy-check":
-        l += [f"**Conservación de la política:** {str(p['conserva_dias']) + ' días' if p['conserva_dias'] is not None else '—'}.", "",
-              "| Candidato | Recibido | Autorización | Estado | Conservar hasta | Excluido |", "|---|---|---|---|---|---|"]
+        l += [tx('**Conservación de la política:** {0}.', str(p['conserva_dias']) + ' días' if p['conserva_dias'] is not None else '—'), "",
+              tx('| Candidato | Recibido | Autorización | Estado | Conservar hasta | Excluido |'), "|---|---|---|---|---|---|"]
         l += [f"| {c['id']} | {c['recibido'] or '—'} | {c['autorizacion'] or '—'} | {c['estado'] or '—'} | {c['conservar_hasta'] or '—'} | "
               f"{', '.join(x.replace('_', ' ') for x in c['excluido']) or '—'} |" for c in p["candidatos"]]
-        l += ["", "Lo excluido no se copia ni se usa: aquí solo se dice que llegó.", ""]
+        l += ["", tx('Lo excluido no se copia ni se usa: aquí solo se dice que llegó.'), ""]
     elif comando == "vacancy-status":
-        l += ["| Vacante | Perfil | Apertura | Plazo | Tope | Cierre | Días | Responsable |", "|---|---|---|---|---|---|---|---|"]
+        l += [tx('| Vacante | Perfil | Apertura | Plazo | Tope | Cierre | Días | Responsable |'), "|---|---|---|---|---|---|---|---|"]
         l += [f"| {v['vacante']} | {v['perfil'] or '—'} | {v['apertura'] or '—'} | {str(v['plazo']) + ' días' if v['plazo'] else '—'} | {v['tope'] or '—'} | "
               f"{v['cierre'] or '—'} | {v['dias_abierta'] if v['dias_abierta'] is not None else '—'} | {v['responsable'] or '—'} |" for v in p["vacantes"]]
         l.append("")
@@ -1442,7 +1426,7 @@ def despertar(cfg: dict, rol: str, hoy: dt.date) -> dict:
     periodo = cfg.get("period")
     toca, motivo = [], []
     if not periodo:
-        return {"toca": [], "motivo": ["falta el periodo en la configuración"], "hoy": iso(hoy), "callado": False}
+        return {"toca": [], "motivo": [tx('falta el periodo en la configuración')], "hoy": iso(hoy), "callado": False}
     docs = cfg["_docs"]
     nueva = lambda carpeta, desde: [p for p in carpeta_de(docs, carpeta).rglob("*") if p.is_file() and (not desde or dt.date.fromtimestamp(p.stat().st_mtime) >= desde)] if carpeta_de(docs, carpeta).is_dir() else []  # noqa: E731
     scan = {"norma": "roles-scan", "candido": "talent-scan"}[rol]
@@ -1450,12 +1434,12 @@ def despertar(cfg: dict, rol: str, hoy: dt.date) -> dict:
     u = ultima(scan)
     if not u or (hoy - u).days >= 7 or any(nueva(c, u) for c in carpetas) or nueva("00-referencia", u):
         toca.append(scan)
-        motivo.append("documentos nuevos o la revisión semanal")
+        motivo.append(tx('documentos nuevos o la revisión semanal'))
     r = {"norma": norma, "candido": candido}[rol](cfg, periodo, hoy)
     for cmd, senales in SENALES_DE.items():
         if cmd in r["partes"] and any(a["signal"] in senales for a in r["alertas"]) and ultima(cmd) != hoy:
             toca.append(cmd)
-            motivo.append(f"{sum(1 for a in r['alertas'] if a['signal'] in senales)} señales abiertas en {N.nombre_comando(cmd).lower()}")
+            motivo.append(tx('{0} señales abiertas en {1}', sum(1 for a in r['alertas'] if a['signal'] in senales), N.nombre_comando(cmd).lower()))
     return {"toca": toca, "motivo": motivo, "hoy": iso(hoy), "callado": not toca}
 
 
@@ -1469,7 +1453,7 @@ def calcular(cfg: dict, rol: str, a) -> tuple[dict, Path]:
     hoy = _hoy(a)
     periodo = a.period or cfg.get("period")
     if not periodo:
-        raise SystemExit("falta el periodo: --period AAAA-MM o `period` en la configuración")
+        raise SystemExit(tx('falta el periodo: --period AAAA-MM o `period` en la configuración'))
     r = {"norma": norma, "candido": candido}[rol](cfg, periodo, hoy)
     destino = cfg["_estado"] / SUB[rol] / periodo / "resultados.json"
     escribir_json(destino, r)
@@ -1477,7 +1461,7 @@ def calcular(cfg: dict, rol: str, a) -> tuple[dict, Path]:
 
 
 def main() -> int:
-    ap = N.argumentos("El motor de Norma y Cándido.")
+    ap = N.argumentos(tx('El motor de Norma y Cándido.'))
     ap.add_argument("action", choices=["init", "config", "terminos", "aceptar", "inventario", "convertir", "ocupacion", "busqueda",
                                        "compute", "reporte", "despertar", "responder", "corrida", "buscar-raiz", "marcar-raiz", "arranque",
                                        "dejar-listo", "selftest"])
@@ -1501,24 +1485,24 @@ def _cuoc_de_prueba(ruta: Path) -> None:
     """Un libro con las hojas y las columnas de la descarga de los perfiles ocupacionales de la CUOC
     2026 (F-03), con dos ocupaciones sintéticas."""
     hojas = {
-        "Ocupación": [["CLASIFICACIÓN ÚNICA DE OCUPACIONES PARA COLOMBIA CUOC 2026"],
-                      ["Código del Gran Grupo", "Nombre del Gran Grupo", "Código del Subgrupo Principal", "Nombre del Subgrupo Principal",
-                       "Código del Subgrupo", "Nombre del Subgrupo", "Código del Grupo Primario", "Nombre del Grupo Primario", CUOC_CODIGO, CUOC_NOMBRE],
-                      ["2", "PROFESIONALES", "24", "x", "241", "x", "2411", "x", "24111", "Contadores sintéticos"],
-                      ["4", "APOYO ADMINISTRATIVO", "43", "x", "431", "x", "4311", "x", "43111", "Auxiliares contables sintéticos"]],
-        "Funciones": [["x"], ["Código del Gran Grupo", CUOC_CODIGO, CUOC_NOMBRE, "Consecutivo de la Función", "Funciones de la Ocupación"],
-                      ["2", "24111", "Contadores sintéticos", "1", "Preparar los estados financieros."]],
-        "Denominaciones": [["x"], ["Código del Gran Grupo", CUOC_CODIGO, CUOC_NOMBRE, "Código de la Denominación", "Nombre de la Denominación"],
-                           ["2", "24111", "Contadores sintéticos", "24111.001", "Contador / Contadora"]],
-        "Nivel Competencia": [["x"], ["Código del Gran Grupo", CUOC_CODIGO, CUOC_NOMBRE, "Nivel de Competencia"],
-                              ["2", "24111", "Contadores sintéticos", "4"], ["4", "43111", "Auxiliares contables sintéticos", "2"]],
-        "Conocimientos": [["x"], ["Código del Gran Grupo", CUOC_CODIGO, CUOC_NOMBRE, "ID", "Nombre del Conocimiento"],
-                          ["2", "24111", "Contadores sintéticos", "5", "Contabilidad"], ["2", "24111", "Contadores sintéticos", "7", "Legislación tributaria"]],
-        "Destrezas": [["x"], ["Código del Gran Grupo", CUOC_CODIGO, CUOC_NOMBRE, "ID", "Nombre de la Destreza"],
-                      ["2", "24111", "Contadores sintéticos", "27", "Análisis de procesos"], ["4", "43111", "Auxiliares contables sintéticos", "1", "Comprensión de lectura"]],
-        "Ocupaciones Afines": [["x"], ["Código del Gran Grupo", CUOC_CODIGO, CUOC_NOMBRE, "Código de la Ocupación Afin", "Nombre de la Ocupación Afin"],
-                               ["2", "24111", "Contadores sintéticos", "43111", "Auxiliares contables sintéticos"]],
-        "Equivalencias": [["x"], [CUOC_CODIGO, CUOC_NOMBRE, "Código CIUO-08", "Observaciones sobre la CIUO-08"], ["24111", "Contadores sintéticos", "2411", "x"]],
+        "Ocupación": [[tx('CLASIFICACIÓN ÚNICA DE OCUPACIONES PARA COLOMBIA CUOC 2026')],
+                      [tx('Código del Gran Grupo'), tx('Nombre del Gran Grupo'), tx('Código del Subgrupo Principal'), tx('Nombre del Subgrupo Principal'),
+                       tx('Código del Subgrupo'), tx('Nombre del Subgrupo'), tx('Código del Grupo Primario'), tx('Nombre del Grupo Primario'), CUOC_CODIGO, CUOC_NOMBRE],
+                      ["2", "PROFESIONALES", "24", "x", "241", "x", "2411", "x", "24111", tx('Contadores sintéticos')],
+                      ["4", tx('APOYO ADMINISTRATIVO'), "43", "x", "431", "x", "4311", "x", "43111", tx('Auxiliares contables sintéticos')]],
+        "Funciones": [["x"], [tx('Código del Gran Grupo'), CUOC_CODIGO, CUOC_NOMBRE, tx('Consecutivo de la Función'), tx('Funciones de la Ocupación')],
+                      ["2", "24111", tx('Contadores sintéticos'), "1", tx('Preparar los estados financieros.')]],
+        "Denominaciones": [["x"], [tx('Código del Gran Grupo'), CUOC_CODIGO, CUOC_NOMBRE, tx('Código de la Denominación'), tx('Nombre de la Denominación')],
+                           ["2", "24111", tx('Contadores sintéticos'), "24111.001", tx('Contador / Contadora')]],
+        "Nivel Competencia": [["x"], [tx('Código del Gran Grupo'), CUOC_CODIGO, CUOC_NOMBRE, tx('Nivel de Competencia')],
+                              ["2", "24111", tx('Contadores sintéticos'), "4"], ["4", "43111", tx('Auxiliares contables sintéticos'), "2"]],
+        "Conocimientos": [["x"], [tx('Código del Gran Grupo'), CUOC_CODIGO, CUOC_NOMBRE, "ID", tx('Nombre del Conocimiento')],
+                          ["2", "24111", tx('Contadores sintéticos'), "5", "Contabilidad"], ["2", "24111", tx('Contadores sintéticos'), "7", tx('Legislación tributaria')]],
+        "Destrezas": [["x"], [tx('Código del Gran Grupo'), CUOC_CODIGO, CUOC_NOMBRE, "ID", tx('Nombre de la Destreza')],
+                      ["2", "24111", tx('Contadores sintéticos'), "27", tx('Análisis de procesos')], ["4", "43111", tx('Auxiliares contables sintéticos'), "1", tx('Comprensión de lectura')]],
+        "Ocupaciones Afines": [["x"], [tx('Código del Gran Grupo'), CUOC_CODIGO, CUOC_NOMBRE, tx('Código de la Ocupación Afin'), tx('Nombre de la Ocupación Afin')],
+                               ["2", "24111", tx('Contadores sintéticos'), "43111", tx('Auxiliares contables sintéticos')]],
+        "Equivalencias": [["x"], [CUOC_CODIGO, CUOC_NOMBRE, tx('Código CIUO-08'), tx('Observaciones sobre la CIUO-08')], ["24111", tx('Contadores sintéticos'), "2411", "x"]],
     }
     escribir_xlsx_hojas(ruta, hojas)
 
@@ -1561,7 +1545,7 @@ def escribir_xlsx_hojas(ruta: Path, hojas: dict[str, list[list]]) -> None:
             for r, f in enumerate(filas, 1):
                 xml.append(f'<row r="{r}">' + "".join(f'<c r="{col(j)}{r}" t="inlineStr"><is><t>{escape(str(v))}</t></is></c>' for j, v in enumerate(f) if v not in (None, ""))
                            + "</row>")
-            z.writestr(f"xl/worksheets/sheet{i}.xml", '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">'
+            z.writestr(tx('xl/worksheets/sheet{0}.xml', i), '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">'
                        f'<sheetData>{"".join(xml)}</sheetData></worksheet>')
 
 

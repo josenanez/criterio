@@ -33,5 +33,41 @@
     "exit-check": "Los planes de salida",
     "cloud-check": "La nube contra su presupuesto",
     "assets-wake": "Qué toca hoy"
+  },
+  "en": {
+    "senales": {
+      "change_without_approval": "A normal change was implemented without its change authority's approval, or before it",
+      "emergency_change_without_review": "An emergency change has no post-implementation review within the policy's deadline",
+      "deployment_without_change": "A production deployment matches no registered change",
+      "failed_change_without_review": "A failed or rolled-back change has no post-implementation review",
+      "major_incident_without_problem": "A major incident has no problem record with its cause within the policy's deadline",
+      "service_below_level": "A service's availability in the period fell below the level agreed in the catalogue",
+      "recurring_incidents_without_problem": "A service has repeated incidents in the period and none linked to a problem",
+      "asset_without_owner": "An asset in the inventory has no owner",
+      "asset_out_of_support": "A production asset is past its manufacturer's end-of-support date with no current approved exception",
+      "license_shortfall": "A software's licences in use exceed those purchased",
+      "license_unused": "A software's unused paid licences exceed the policy's threshold",
+      "vendor_breach_without_credit": "A vendor fell below its service level and its invoice for the period does not carry the credit the contract sets",
+      "cloud_over_budget": "A cloud account's bill exceeds its budget plus the policy's tolerance",
+      "vendor_without_exit_plan": "A critical vendor has no exit plan, or has not tested it within the deadline"
+    },
+    "comandos": {
+      "changes-setup": "Setup",
+      "changes-scan": "What changed in the changes",
+      "change-check": "Each change with its approval",
+      "incident-check": "Each major incident with its cause",
+      "problem-check": "Recurring incidents",
+      "service-check": "Each service against its level",
+      "changes-wake": "What is due today",
+      "share-findings": "Share findings",
+      "assets-setup": "Setup",
+      "assets-scan": "What changed in the assets",
+      "asset-check": "Each asset with its owner and support",
+      "license-check": "Each licence against its use",
+      "vendor-check": "Each vendor against its level",
+      "exit-check": "Exit plans",
+      "cloud-check": "The cloud against its budget",
+      "assets-wake": "What is due today"
+    }
   }
 }

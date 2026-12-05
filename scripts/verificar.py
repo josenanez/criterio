@@ -237,6 +237,8 @@ PUERTAS = [
      "Que Fausto levante cada señal sembrada en los cambios, los incidentes y el servicio, y ninguna en los controles"),
     ("material", [sys.executable, str(RAIZ / "tests/criterio-cto/evaluar.py"), "--agente", "domingo"],
      "Que Domingo levante cada señal sembrada en los activos, las licencias, los proveedores y la nube, y ninguna en los controles"),
+    ("material", [sys.executable, str(RAIZ / "tests/idioma.py")],
+     "El informe en inglés: cada texto de cada motor con su traducción, y las once evaluaciones iguales en inglés que en español"),
     ("material", [sys.executable, str(RAIZ / "scripts/demo.py"), "--check"],
      "La demostración: una organización de prueba con los agentes ya corridos, la que sale del material y de los motores"),
     ("estructura", [sys.executable, str(RAIZ / "scripts/familias.py"), "--check"],
