@@ -1,0 +1,201 @@
+0:00  El código dejó de ser el cuello de botella.
+0:01  Fuente: Anthropic · The AI-Native SDLC Playbook.
+0:01  Antes
+0:01  Planear Diseñar Construir Probar Desplegar Mantener
+0:02  Con agentes
+0:03  Lo lento ahora es todo lo que rodea al código.
+0:04  Así se construye un agente que cubre el ciclo completo, archivo por archivo.
+0:09  José Ñáñez
+0:09  Cada etapa deja un archivo en git
+0:09  La siguiente etapa parte de él. La cadena completa es el rastro de auditoría.
+0:10  Planear intent.md ↓
+0:10  Diseñar spec.md ↓
+0:11  Construir plan.md ↓
+0:11  Probar código y pruebas ↓
+0:12  Desplegar PR revisado ↓
+0:12  Mantener nuevo intent.md ↺
+0:18  Capacidad · Intención
+0:18  La idea queda escrita, no en una reunión
+0:18  Quien tiene la idea la conversa con el agente y el resultado se guarda en git. El dueño del producto lo aprueba.
+0:19  intent/estado-credito/intent.md
+0:19  # Intención: estado de la solicitud de crédito
+0:19  Autor: M. Rojas (operaciones) · Estado: borrador
+0:19  ## Problema
+0:19  Los clientes llaman para saber cómo va su crédito.
+0:20  ## Resultado esperado
+0:20  Ver estado, siguiente paso y fecha en la app.
+0:20  ## Restricciones
+0:20  Sin datos personales nuevos en la sesión.
+0:20  ## Preguntas abiertas
+0:21  ¿Los asesores externos también lo ven?
+0:22  Legible para la persona y procesable por el agente.
+0:27  Capacidad · Conocimiento de la organización
+0:27  Requisitos y diseño en una sola sesión
+0:27  El agente toma el intent.md aprobado y escribe la especificación aplicando las skills de marca, seguridad y cumplimiento.
+0:28  intent/estado-credito/spec.md
+0:28  # Especificación (desde intent.md)
+0:28  Skills: marca · seguridad · cumplimiento
+0:28  ## Requisitos
+0:28  1. GET /solicitudes/{id}/estado
+0:29  2. Panel en la app con estado y fecha
+0:29  ## Diseño
+0:29  Reusa la autenticación actual; sin PII nueva
+0:29  ## Áreas de preocupación
+0:29  ! Cumplimiento exige guardar 5 años;
+0:30  UX propone borrar el historial a 90 días
+0:31  La política se aplica al escribir, no semanas después en una revisión.
+0:36  Capacidad · Plan antes de código
+0:36  Nada se implementa sin un plan aprobado
+0:36  En plan mode el agente recorre el código sin cambiar nada. Propone el plan, la persona lo corrige y se guarda.
+0:37  intent/estado-credito/plan.md
+0:37  # Plan (desde spec.md)
+0:37  ## Archivos que cambian
+0:37  api/rutas/estado.py · app/EstadoPanel.tsx
+0:37  api/pruebas/test_estado.py
+0:38  ## Orden
+0:38  1. Endpoint 2. Panel 3. Navegación
+0:38  ## Riesgos
+0:38  El core admite 50 consultas/s: usar caché
+0:38  ## Prueba
+0:39  test_estado.py cubre los cuatro estados
+0:40  El agente no edita un archivo hasta que la persona acepta el plan.
+0:45  Capacidad · Memoria
+0:45  Lo que sabe el equipo, en un archivo
+0:45  Lo que necesitaría alguien nuevo el primer día: comandos, convenciones y los errores que más se repiten.
+0:46  CLAUDE.md
+0:46  # Servicio de créditos
+0:46  ## Comandos
+0:46  - Probar: make test - Estilo: make lint
+0:46  ## Convenciones
+0:47  - El dinero es Decimal, nunca float.
+0:47  - Cada endpoint lleva prueba de integración.
+0:47  ## Lo que el agente hace mal
+0:47  - No subir versiones de dependencias.
+0:47  - El paquete v1/ está congelado; se cambia v2/.
+0:49  Si se equivoca dos veces en lo mismo, la corrección va aquí. Menos de una página.
+0:54  Capacidad · Conocimiento
+0:54  Las políticas, como skills
+0:54  Una carpeta con un SKILL.md: cuándo se activa y qué hacer. La firma quien es dueño de la política.
+0:55  .claude/skills/api-segura/SKILL.md
+0:55  ---
+0:55  name: api-segura
+0:55  description: Estándar de seguridad de APIs.
+0:55  Úsala al crear o cambiar un endpoint externo.
+0:56  1. Todo endpoint exige el token del gateway.
+0:56  2. Valida el cuerpo contra el esquema.
+0:56  3. Cada cambio de estado deja un evento de auditoría.
+0:56  4. Los campos pii nunca van a los logs.
+0:58  La skill aconseja: hace raras las violaciones. El hook las hace casi imposibles.
+1:03  Capacidad · Límites
+1:03  Los hooks: controles que obligan
+1:03  Un script corre antes de cada acción del agente y decide si la permite, la bloquea o pide aprobación.
+1:04  .claude/settings.json
+1:04  "PreToolUse": [{ "matcher": "Edit|Write",
+1:04  "hooks": [{ "type": "command",
+1:04  "command": ".claude/hooks/protegidos.sh" }]
+1:05  .claude/hooks/protegidos.sh
+1:05  ruta=$(jq -r .tool_input.file_path)
+1:05  if [[ $ruta == */v1/* ]]; then
+1:05  echo "v1 está congelado: cambia en v2/" >&2
+1:05  exit 2 # bloquea; el motivo llega al agente
+1:06  fi
+1:07  Rápidos y sobre el archivo que cambió. Lo pesado va al commit o al PR.
+1:13  Capacidad · Equipo
+1:13  Subagentes y sesiones en paralelo
+1:13  Un subagente tiene su propio contexto y sus propias herramientas. Cada sesión en paralelo trabaja en su propio worktree.
+1:14  .claude/agents/verificador.md
+1:14  name: verificador
+1:14  description: Ejecuta la app y comprueba el cambio
+1:14  tools: Bash, Read
+1:15  Arranca con make run. Prueba el cambio y los dos
+1:15  flujos vecinos. Reporta lo que no coincida con
+1:15  plan.md. No corrijas nada.
+1:16  terminal
+1:16  $ claude --worktree estado-credito
+1:16  $ claude --worktree limite-consultas
+1:17  Dos o tres sesiones para empezar. El límite es cuánto alcanza a revisar una persona.
+1:23  Capacidad · Verificación
+1:23  Que el agente compruebe su propio trabajo
+1:23  Pruebas, build o una captura de pantalla: el agente repite hasta que pasa, antes de que una persona lo vea.
+1:24  ## Verifica tu trabajo
+1:24  - make build (debe terminar en "Build OK")
+1:24  - make test (todo en verde)
+1:24  - make lint (cero advertencias)
+1:25  Córrelos antes de decir que terminaste
+1:25  y pega la salida.
+1:25  Si una prueba falla, arregla el código,
+1:25  no la prueba.
+1:26  Para un error, primero la prueba que falla. Un hook impide editar las pruebas durante el arreglo.
+1:32  Capacidad · Regresión
+1:32  Evals en CI para la configuración del agente
+1:32  Si cambia CLAUDE.md, una skill o un hook, se corren otra vez tareas reales para confirmar que el agente sigue cumpliendo.
+1:33  .github/workflows/evals.yml
+1:33  on:
+1:33  pull_request: { paths: ['CLAUDE.md', '.claude/**'] }
+1:33  schedule: [{ cron: '0 2 * * *' }]
+1:33  ...
+1:34  for e in evals/*.json; do
+1:34  claude -p "$(jq -r .prompt $e)" \
+1:34  --allowedTools "Read,Edit,Bash(make test)" \
+1:34  --output-format json > r.json
+1:34  ./evals/revisar.sh "$e" r.json
+1:35  done
+1:36  De 20 a 50 tareas reales para empezar. Cada incidente en producción se vuelve un eval.
+1:41  Capacidad · Revisión
+1:41  El agente revisa y es revisado
+1:41  Cada PR pasa por las mismas revisiones, con hallazgos por severidad. La persona juzga la intención y el riesgo.
+1:42  REVIEW.md
+1:42  # Instrucciones de revisión
+1:42  ## Pasadas
+1:42  - Errores: lógica, casos borde, regresiones
+1:42  - Seguridad: inyección, autenticación, PII en logs
+1:43  - Cumplimiento: coincide con spec.md y plan.md
+1:43  ## Qué es Importante
+1:43  Lo que rompe, filtra datos o viola una política.
+1:43  ## Detalles menores
+1:43  Máximo cinco por revisión; el resto, contados.
+1:45  El agente que escribió el código no puede aprobarlo. Aprueba una persona.
+1:50  Capacidad · Gobierno
+1:50  Reglas que nadie puede desactivar
+1:50  TI instala la configuración administrada. Ningún ingeniero, archivo ni comando puede ampliar los permisos.
+1:51  managed-settings.json
+1:51  "permissions": {
+1:51  "deny": ["Read(.env*)", "Read(./secrets/**)",
+1:51  "Bash(curl *)"],
+1:51  "allow": ["Bash(git *)", "Bash(make test)"] },
+1:52  "sandbox": { "enabled": true, "failIfUnavailable": true,
+1:52  "network": { "allowedDomains": ["git.banco.co"] } },
+1:52  "allowManagedHooksOnly": true,
+1:52  "allowManagedMcpServersOnly": true
+1:53  Desarrollo Despliega solo
+1:53  Pruebas Intermedio
+1:53  Producción Prepara; autoriza una persona
+1:53  El agente actúa hasta la puerta de producción y no la cruza.
+2:00  Capacidad · Autonomía
+2:00  El ciclo se cierra solo
+2:00  Un script vigila una métrica. Si sale de su banda, invoca al agente, y el nivel define qué puede hacer.
+2:01  bands.yaml
+2:01  metric: tasa_de_fallas_ci
+2:01  baseline: rolling_30d
+2:01  rules: western_electric
+2:01  tiers:
+2:02  1sigma: { action: log }
+2:02  2sigma: { action: diagnose, tools: "Read,Grep" }
+2:02  3sigma: { action: propose,
+2:02  routes: [pull_request, runbook:rollback] }
+2:03  La detección es código, sin modelo. Lo que encuentra vuelve al ciclo como un nuevo intent.md.
+2:09  Un agente completo, en archivos
+2:09  intent.md Intención
+2:09  spec.md Diseño
+2:10  plan.md Plan
+2:10  CLAUDE.md Memoria
+2:10  SKILL.md Conocimiento
+2:10  hooks Límites
+2:10  agents/ Equipo
+2:10  evals Regresión
+2:11  REVIEW.md Revisión
+2:11  managed settings Gobierno
+2:11  bands.yaml Autonomía
+2:12  El ciclo corre solo. La decisión sigue siendo de la persona.
+2:19  josenanez.com
+2:19  Criterio

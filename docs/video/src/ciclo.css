@@ -38,3 +38,29 @@
 .cc-resumen div { display: flex; justify-content: space-between; align-items: baseline; border-top: 1px solid #2b2b28; padding: 18px 0; }
 .cc-resumen b { font: 500 26px/1 ui-monospace, SFMono-Regular, Menlo, monospace; color: #fff; }
 .cc-resumen span { font: 500 24px/1 var(--font-inter-tight); color: var(--oro-claro); }
+
+/* En horizontal (?formato=16x9): 1920×1080, para YouTube. El archivo a la izquierda, ancho, y la regla al lado. */
+html.ancho, html.ancho body { width: 1920px; height: 1080px; }
+html.ancho .yt { width: 1920px; height: 1080px; }
+html.ancho .yt-escena { padding: 70px 120px 0; }
+html.ancho .yt-marca { left: 120px; bottom: 40px; }
+html.ancho .mt-gancho, html.ancho .mt-firma { height: 940px; }
+html.ancho .pc-fuente { left: 120px; right: 120px; bottom: 82px; }
+html.ancho .cc-titulo { font-size: 54px; margin-top: 10px; }
+html.ancho .cc-expl { font-size: 27px; max-width: 1500px; margin-top: 10px; }
+html.ancho .cc-dos { display: grid; grid-template-columns: 1040px 1fr; gap: 56px; align-items: start; margin-top: 8px; }
+html.ancho .cc-der .cc-panel:first-child { margin-top: 22px; }
+html.ancho .cc-izq { padding-top: 22px; }
+html.ancho .cc-izq .cc-regla { margin-top: 0; font-size: 34px; }
+html.ancho .cc-izq .cc-tiers { grid-template-columns: 1fr; margin: 0 0 26px; }
+html.ancho .cc-panel .pr-codigo { font-size: 21px; line-height: 1.42; }
+html.ancho .cc-h1 { font-size: 92px; }
+html.ancho .cc-barra i { height: 56px; }
+html.ancho .cc-cadena { grid-template-columns: 1fr 1fr; column-gap: 24px; margin-top: 34px; }
+html.ancho .cc-cadena div { padding: 16px 24px; }
+html.ancho .cc-resumen { grid-template-columns: 1fr 1fr 1fr; }
+html.ancho .pc-gancho { font-size: 54px; }
+html.ancho .cc-paso, html.ancho .mt-gancho { zoom: 1.22; }
+html.ancho .mt-gancho { height: 770px; }
+html.ancho .cc-dos { grid-template-columns: 820px 1fr; gap: 44px; }
+html.ancho .cc-paso .pc-fuente { position: static; margin-top: 18px; }

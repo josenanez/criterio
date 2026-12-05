@@ -13,6 +13,9 @@ import { CriterioLogo } from './portal/CriterioLogo';
    bancario), no copiados del documento; la fuente va en pantalla y Criterio solo en la firma. */
 
 const FUENTE = 'Anthropic · The AI-Native SDLC Playbook';
+// Con `?formato=16x9`, el mismo video en horizontal, 1920×1080, para YouTube: el texto a la izquierda y el archivo a la derecha.
+const ANCHO = new URLSearchParams(location.search).get('formato') === '16x9';
+if (ANCHO) document.documentElement.classList.add('ancho');
 const ETAPAS = { es: ['Planear', 'Diseñar', 'Construir', 'Probar', 'Desplegar', 'Mantener'], en: ['Plan', 'Design', 'Build', 'Test', 'Deploy', 'Maintain'] };
 
 const k = (t) => ({ t, c: 'k' });
@@ -163,21 +166,41 @@ function Panel({ ruta, lineas, lt, desde, paso = 0.2 }) {
 function Paso({ l, d, lt }) {
   const t = TEXTO[l];
   let desde = 1.1;
-  return (
-    <div className="cc-paso">
+  const paneles = d.paneles.map(([ruta, lineas]) => {
+    const el = <Panel key={ruta} ruta={ruta} lineas={lineas} lt={lt} desde={desde} />;
+    desde += lineas.length * 0.2 + 0.4;
+    return el;
+  });
+  const tiers = d.tiers ? (
+    <div className="cc-tiers" style={sube(lt, desde)}>{d.tiers.map(([a, b], n) => <div key={a} className={n === 2 ? 'oro' : ''}><b>{a}</b><span>{b}</span></div>)}</div>
+  ) : null;
+  const regla = <p className="cc-regla" style={sube(lt, desde + 0.5)}>{d.regla}</p>;
+  const cabeza = (
+    <>
       <Etapas l={l} e={d.e} lt={lt} />
       <p className="mt-k" style={{ ...sube(lt, 0.1), marginTop: 34 }}>{`${t.capacidad} · ${d.cap}`}</p>
       <p className="cc-titulo" style={sube(lt, 0.2)}>{d.titulo}</p>
       <p className="cc-expl" style={sube(lt, 0.5)}>{d.expl}</p>
-      {d.paneles.map(([ruta, lineas]) => {
-        const el = <Panel key={ruta} ruta={ruta} lineas={lineas} lt={lt} desde={desde} />;
-        desde += lineas.length * 0.2 + 0.4;
-        return el;
-      })}
-      {d.tiers ? (
-        <div className="cc-tiers" style={sube(lt, desde)}>{d.tiers.map(([a, b], n) => <div key={a} className={n === 2 ? 'oro' : ''}><b>{a}</b><span>{b}</span></div>)}</div>
-      ) : null}
-      <p className="cc-regla" style={sube(lt, desde + 0.5)}>{d.regla}</p>
+    </>
+  );
+  if (ANCHO) {
+    return (
+      <div className="cc-paso">
+        {cabeza}
+        <div className="cc-dos">
+          <div className="cc-der">{paneles}</div>
+          <div className="cc-izq">{tiers}{regla}</div>
+        </div>
+        <p className="pc-fuente" style={{ opacity: avance(lt, 1.0, 0.4) }}>{t.fuente}</p>
+      </div>
+    );
+  }
+  return (
+    <div className="cc-paso">
+      {cabeza}
+      {paneles}
+      {tiers}
+      {regla}
       <p className="pc-fuente" style={{ opacity: avance(lt, 1.0, 0.4) }}>{t.fuente}</p>
     </div>
   );

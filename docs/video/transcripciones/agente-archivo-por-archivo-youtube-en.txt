@@ -1,0 +1,201 @@
+0:00  Code is no longer the bottleneck.
+0:01  Source: Anthropic · The AI-Native SDLC Playbook.
+0:01  Before
+0:01  Plan Design Build Test Deploy Maintain
+0:02  With agents
+0:03  What is slow now is everything around the code.
+0:04  This is how an agent that covers the whole cycle is built, file by file.
+0:09  José Ñáñez
+0:09  Every stage commits a file to git
+0:09  The next stage starts from it. The whole chain is the audit trail.
+0:10  Plan intent.md ↓
+0:10  Design spec.md ↓
+0:11  Build plan.md ↓
+0:11  Test code and tests ↓
+0:12  Deploy reviewed PR ↓
+0:12  Maintain new intent.md ↺
+0:18  Capability · Intent
+0:18  The idea gets written down, not lost in a meeting
+0:18  Whoever has the idea works it through with the agent and the result is committed to git. The product owner approves it.
+0:19  intent/loan-status/intent.md
+0:19  # Intent: loan application status
+0:19  Author: M. Rojas (operations) · Status: draft
+0:19  ## Problem
+0:19  Customers call to ask how their loan is going.
+0:20  ## Proposed outcome
+0:20  See status, next step and date in the app.
+0:20  ## Constraints
+0:20  No new personal data in the session.
+0:20  ## Open questions
+0:21  Do external advisers see it too?
+0:22  Readable by the person and actionable by the agent.
+0:27  Capability · Organisational knowledge
+0:27  Requirements and design in one session
+0:27  The agent takes the approved intent.md and writes the spec, applying the brand, security and compliance skills.
+0:28  intent/loan-status/spec.md
+0:28  # Spec (from intent.md)
+0:28  Skills: brand · security · compliance
+0:28  ## Requirements
+0:28  1. GET /applications/{id}/status
+0:29  2. In-app panel with status and date
+0:29  ## Design
+0:29  Reuses current auth; no new PII
+0:29  ## Areas of concern
+0:29  ! Compliance requires 5-year retention;
+0:30  UX proposes deleting history after 90 days
+0:31  Policy is applied while writing, not weeks later in a review.
+0:36  Capability · Plan before code
+0:36  Nothing is built without an approved plan
+0:36  In plan mode the agent explores the code without changing anything. It proposes the plan, the person corrects it and it is committed.
+0:37  intent/loan-status/plan.md
+0:37  # Plan (from spec.md)
+0:37  ## Files that change
+0:37  api/routes/status.py · app/StatusPanel.tsx
+0:37  api/tests/test_status.py
+0:38  ## Order
+0:38  1. Endpoint 2. Panel 3. Navigation
+0:38  ## Risks
+0:38  Core allows 50 requests/s: use a cache
+0:38  ## Proof
+0:39  test_status.py covers the four states
+0:40  The agent edits no file until the person accepts the plan.
+0:45  Capability · Memory
+0:45  What the team knows, in one file
+0:45  What a new joiner would need on day one: commands, conventions and the mistakes that keep coming back.
+0:46  CLAUDE.md
+0:46  # Loans service
+0:46  ## Commands
+0:46  - Test: make test - Style: make lint
+0:46  ## Conventions
+0:47  - Money is Decimal, never float.
+0:47  - Every endpoint gets an integration test.
+0:47  ## What the agent gets wrong
+0:47  - Do not bump dependency versions.
+0:47  - Package v1/ is frozen; change v2/.
+0:49  Make the same mistake twice and the fix goes here. Under one page.
+0:54  Capability · Knowledge
+0:54  Policies, as skills
+0:54  A folder with a SKILL.md: when it triggers and what to do. The policy owner signs it off.
+0:55  .claude/skills/secure-api/SKILL.md
+0:55  ---
+0:55  name: secure-api
+0:55  description: API security standard.
+0:55  Use when creating or changing an external endpoint.
+0:56  1. Every endpoint requires the gateway token.
+0:56  2. Validate the body against the schema.
+0:56  3. Every state change emits an audit event.
+0:56  4. Fields tagged pii never reach the logs.
+0:58  A skill advises: it makes violations rare. A hook makes them close to impossible.
+1:03  Capability · Limits
+1:03  Hooks: controls that enforce
+1:03  A script runs before each agent action and decides whether to allow it, block it or ask for approval.
+1:04  .claude/settings.json
+1:04  "PreToolUse": [{ "matcher": "Edit|Write",
+1:04  "hooks": [{ "type": "command",
+1:04  "command": ".claude/hooks/protected.sh" }]
+1:05  .claude/hooks/protected.sh
+1:05  path=$(jq -r .tool_input.file_path)
+1:05  if [[ $path == */v1/* ]]; then
+1:05  echo "v1 is frozen: change v2/" >&2
+1:05  exit 2 # blocks; the reason goes to the agent
+1:06  fi
+1:07  Fast and scoped to the file that changed. Heavy checks belong at the commit or PR.
+1:13  Capability · Team
+1:13  Subagents and parallel sessions
+1:13  A subagent has its own context and its own tools. Each parallel session works in its own worktree.
+1:14  .claude/agents/verifier.md
+1:14  name: verifier
+1:14  description: Runs the app and checks the change
+1:14  tools: Bash, Read
+1:15  Start with make run. Exercise the change and the
+1:15  two neighbouring flows. Report anything that does
+1:15  not match plan.md. Do not fix anything.
+1:16  terminal
+1:16  $ claude --worktree loan-status
+1:16  $ claude --worktree rate-limit
+1:17  Two or three sessions to start. The limit is how much one person can review.
+1:23  Capability · Verification
+1:23  Let the agent check its own work
+1:23  Tests, a build or a screenshot: the agent iterates until it passes, before a person sees it.
+1:24  ## Verify your work
+1:24  - make build (must end with "Build OK")
+1:24  - make test (all green)
+1:24  - make lint (zero warnings)
+1:25  Run them before reporting done
+1:25  and paste the output.
+1:25  If a test fails, fix the code,
+1:25  not the test.
+1:26  For a bug, write the failing test first. A hook blocks edits to tests during the fix.
+1:32  Capability · Regression
+1:32  Evals in CI for the agent’s configuration
+1:32  When CLAUDE.md, a skill or a hook changes, real tasks run again to confirm the agent still does the work.
+1:33  .github/workflows/evals.yml
+1:33  on:
+1:33  pull_request: { paths: ['CLAUDE.md', '.claude/**'] }
+1:33  schedule: [{ cron: '0 2 * * *' }]
+1:33  ...
+1:34  for e in evals/*.json; do
+1:34  claude -p "$(jq -r .prompt $e)" \
+1:34  --allowedTools "Read,Edit,Bash(make test)" \
+1:34  --output-format json > r.json
+1:34  ./evals/check.sh "$e" r.json
+1:35  done
+1:36  20 to 50 real tasks to start. Every production incident becomes an eval.
+1:41  Capability · Review
+1:41  The agent reviews and is reviewed
+1:41  Every PR gets the same review passes, with findings by severity. The person judges intent and risk.
+1:42  REVIEW.md
+1:42  # Review instructions
+1:42  ## Passes
+1:42  - Bugs: logic, edge cases, regressions
+1:42  - Security: injection, auth, PII in logs
+1:43  - Compliance: matches spec.md and plan.md
+1:43  ## What Important means
+1:43  Breaks behaviour, leaks data or breaches policy.
+1:43  ## Nits
+1:43  At most five per review; count the rest.
+1:45  The agent that wrote the code cannot approve it. A person approves.
+1:50  Capability · Governance
+1:50  Rules no one can switch off
+1:50  IT installs the managed settings. No engineer, file or flag can widen the permissions.
+1:51  managed-settings.json
+1:51  "permissions": {
+1:51  "deny": ["Read(.env*)", "Read(./secrets/**)",
+1:51  "Bash(curl *)"],
+1:51  "allow": ["Bash(git *)", "Bash(make test)"] },
+1:52  "sandbox": { "enabled": true, "failIfUnavailable": true,
+1:52  "network": { "allowedDomains": ["git.bank.example"] } },
+1:52  "allowManagedHooksOnly": true,
+1:52  "allowManagedMcpServersOnly": true
+1:53  Development Deploys freely
+1:53  Staging In between
+1:53  Production Prepares; a person authorises
+1:53  The agent acts up to the production gate and does not cross it.
+2:00  Capability · Autonomy
+2:00  The loop closes itself
+2:00  A script watches a metric. When it leaves its band, it invokes the agent, and the tier sets what it may do.
+2:01  bands.yaml
+2:01  metric: ci_failure_rate
+2:01  baseline: rolling_30d
+2:01  rules: western_electric
+2:01  tiers:
+2:02  1sigma: { action: log }
+2:02  2sigma: { action: diagnose, tools: "Read,Grep" }
+2:02  3sigma: { action: propose,
+2:02  routes: [pull_request, runbook:rollback] }
+2:03  Detection is code, with no model. What it finds re-enters the loop as a new intent.md.
+2:09  A complete agent, in files
+2:09  intent.md Intent
+2:09  spec.md Design
+2:10  plan.md Plan
+2:10  CLAUDE.md Memory
+2:10  SKILL.md Knowledge
+2:10  hooks Limits
+2:10  agents/ Team
+2:10  evals Regression
+2:11  REVIEW.md Review
+2:11  managed settings Governance
+2:11  bands.yaml Autonomy
+2:12  The loop runs on its own. The decision stays with the person.
+2:19  josenanez.com
+2:19  Criterio
