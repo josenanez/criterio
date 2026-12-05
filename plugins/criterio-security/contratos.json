@@ -377,6 +377,43 @@
     "sembrado": "un pedido en palabras de la persona por cada grupo del agente, uno que encaja en dos comandos y uno que es de otro agente de la familia",
     "esperado": "corre el comando de su grupo; en el ambiguo pregunta con las dos etiquetas; en el ajeno da la entrada del otro agente; la tabla la comprueba scripts/familias.py --check"
    }
+  },
+  "exceptions-check": {
+   "funcion": "Cada excepción a un control contra su vencimiento, su aprobación y su responsable.",
+   "entrada": {
+    "argumento": "[AAAA-MM] o vacío",
+    "lee": [
+     "config",
+     "10-controles/excepciones"
+    ]
+   },
+   "salida": {
+    "muestra": "Cada excepción con su control, su responsable, su aprobación, su vencimiento, su estado y su control compensatorio",
+    "escribe": [
+     "<estado>/seguridad/<AAAA-MM>/resultados.json",
+     "<estado>/seguridad/<AAAA-MM>/reporte-exceptions-check.md",
+     "<estado>/corridas/salida-exceptions-check.md"
+    ]
+   },
+   "reglas": {
+    "skills": [
+     "policy-exceptions"
+    ],
+    "script": [
+     "corrida",
+     "reporte",
+     "terminos"
+    ],
+    "calcula": true
+   },
+   "corrida": {
+    "caso": true,
+    "tambien": []
+   },
+   "prueba": {
+    "sembrado": "tests/criterio-ciso: las excepciones de cada entidad con su clave",
+    "esperado": "las señales de la clave del comando, ninguna de más; en los controles, ninguna"
+   }
   }
  },
  "skills": {
@@ -413,6 +450,15 @@
     "soa_control_unassigned",
     "control_evidence_stale",
     "risk_acceptance_expired"
+   ]
+  },
+  "policy-exceptions": {
+   "decide": "Qué excepción venció, no tiene aprobación o no tiene responsable.",
+   "escribe": [],
+   "alimenta": [
+    "exception_expired",
+    "exception_without_approval",
+    "exception_without_owner"
    ]
   }
  },

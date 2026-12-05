@@ -51,6 +51,7 @@ periodo, un proyecto, una ruta—, lo pide el propio comando.
 | El gobierno y los controles · Las revisiones de acceso | `/criterio-security:access-reviews` | Cada sistema contra la frecuencia de su revisión de accesos: la vencida y la que nunca se hizo |
 | El gobierno y los controles · Los terceros críticos | `/criterio-security:third-parties` | Cada tercero crítico contra la frecuencia de su evaluación de seguridad: la vencida y la que nunca se hizo |
 | El gobierno y los controles · El registro de riesgos | `/criterio-security:risk-register` | Cada aceptación de riesgo contra su fecha de revisión: la que venció |
+| El gobierno y los controles · Las excepciones | `/criterio-security:exceptions-check` | Las excepciones a los controles vencidas, sin aprobación o sin responsable |
 | Compartir · Compartir hallazgos | `/criterio-security:share-findings` | Arma un resumen sin datos de lo que corrió este agente en esta carpeta y pregunta si quieres compartirlo; nada se envía |
 
 ## Los otros agentes de la familia

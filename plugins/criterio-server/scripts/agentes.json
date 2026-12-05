@@ -1268,6 +1268,10 @@
             {
               "id": "risk-register",
               "etiqueta": "El registro de riesgos"
+            },
+            {
+              "id": "exceptions-check",
+              "etiqueta": "Las excepciones"
             }
           ]
         },
@@ -2641,6 +2645,9 @@
     "employment_dates_differ": "Las fechas de un empleo en la hoja de vida no son las de su certificado laboral",
     "engagement_behind_schedule": "Un trabajo del plan pasó su fecha de inicio o de cierre sin estar en curso o terminado",
     "essential_skill_missing": "Una destreza o un conocimiento de la ocupación en el estándar no está en el perfil, ni el perfil dice por qué no aplica",
+    "exception_expired": "Una excepción a un control sigue vigente después de su vencimiento",
+    "exception_without_approval": "Una excepción a un control no registra quién la aprobó",
+    "exception_without_owner": "Una excepción a un control no tiene responsable",
     "exposure_report_late": "Un área reportó su exposición después del plazo que fija el marco",
     "external_assessment_overdue": "La última evaluación externa de calidad tiene más de cinco años (norma 8.4)",
     "external_finding_untracked": "Un hallazgo del revisor fiscal, del auditor externo o del supervisor no está en el registro con su plan",

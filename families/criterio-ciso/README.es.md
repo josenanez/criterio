@@ -152,7 +152,7 @@ estado-seguridad/
 | Carpeta | Qué va | Agente |
 |---|---|---|
 | `00-referencia/` | Las políticas —de seguridad, de gestión de vulnerabilidades y de respuesta a incidentes—, la declaración de aplicabilidad, la tabla de sistemas, el registro de terceros, el inventario de activos, la matriz de notificaciones y el calendario de continuidad | Alexis, Guillermo, Amparo |
-| `10-controles/` | La evidencia de cada control, con el número del control al inicio del nombre y el periodo que cubre: el informe, el registro, la captura o el acta que dice que el control operó | Alexis |
+| `10-controles/` | La evidencia de cada control, con el número del control al inicio del nombre y el periodo que cubre: el informe, el registro, la captura o el acta que dice que el control operó, y el registro de excepciones a los controles | Alexis |
 | `20-accesos/` | Las revisiones de acceso de cada sistema, con el sistema y la fecha en el nombre | Alexis |
 | `30-terceros/` | Las evaluaciones de seguridad de cada tercero: el cuestionario, el informe o la certificación que entregó, con su fecha | Alexis |
 | `40-riesgos/` | El registro de riesgos, con la decisión sobre cada uno, quién aceptó y hasta cuándo, y el documento de cada aceptación | Alexis |
@@ -205,7 +205,7 @@ agente se lee sola.**
 <!-- ciso:familia-agentes · generado por scripts/familias.py; no se edita a mano -->
 | | De qué responde | Lo que nunca hace | Su página | Sus pruebas |
 |---|---|---|---|---|
-| **Alexis** · el gobierno y los controles | La declaración de aplicabilidad contra la evidencia: cada control aplicable con su responsable y la evidencia de que operó en su periodicidad, las revisiones de acceso de cada sistema, las evaluaciones de cada tercero crítico y las aceptaciones de riesgo que pasaron su fecha | No acepta un riesgo, no declara cumplido un control, no califica la madurez de la organización ni la certifica contra la ISO/IEC 27001, y no abre credenciales, llaves ni respaldos | [criterio-security](../../plugins/criterio-security/README.es.md) · 10 comandos, 3 skills | [resultados](../../tests/criterio-security/RESULTADOS.md) |
+| **Alexis** · el gobierno y los controles | La declaración de aplicabilidad contra la evidencia: cada control aplicable con su responsable y la evidencia de que operó en su periodicidad, las revisiones de acceso de cada sistema, las evaluaciones de cada tercero crítico y las aceptaciones de riesgo que pasaron su fecha | No acepta un riesgo, no declara cumplido un control, no califica la madurez de la organización ni la certifica contra la ISO/IEC 27001, y no abre credenciales, llaves ni respaldos | [criterio-security](../../plugins/criterio-security/README.es.md) · 11 comandos, 4 skills | [resultados](../../tests/criterio-security/RESULTADOS.md) |
 | **Guillermo** · las vulnerabilidades | Cada vulnerabilidad de las exportaciones del escáner contra el plazo de su severidad en la política, el catálogo KEV, las excepciones aprobadas, los cierres que ningún escaneo prueba y los activos del inventario que ningún escaneo cubre | No corre un escaneo, no se conecta a un sistema ni a una consola, no aprueba una excepción y no publica en Rostrum las vulnerabilidades abiertas salvo que la configuración lo diga | [criterio-vulnerability](../../plugins/criterio-vulnerability/README.es.md) · 9 comandos, 4 skills | [resultados](../../tests/criterio-vulnerability/RESULTADOS.md) |
 | **Amparo** · la respuesta y la recuperación | Cada incidente contra los plazos de la política y la matriz de notificaciones: la contención de su severidad, cada notificación al supervisor, a la autoridad de datos o a los clientes, y su revisión posterior; y las pruebas de continuidad, de recuperación y de restauración contra su calendario | No notifica a nadie, no declara ni cierra un incidente, no ejecuta un plan de continuidad ni una restauración, y no abre respaldos | [criterio-resilience](../../plugins/criterio-resilience/README.es.md) · 9 comandos, 4 skills | [resultados](../../tests/criterio-resilience/RESULTADOS.md) |
 | **Rostrum** · el portal | Publicar lo que escriben los agentes donde el equipo lo vea, y recibir la pregunta de quien no abre una carpeta | **No escribe en el estado ni recalcula nada**, y no decide nada | [criterio-server](../../plugins/criterio-server/README.es.md) · 3 comandos, uno para todas las familias | [resultados](../../tests/criterio-server/RESULTADOS.md) |
@@ -294,13 +294,14 @@ La familia crece por incrementos. Cada uno es una versión con su prueba complet
 | 2.2.0 | Liberada | **Guatemala, Costa Rica, Paraguay y Honduras: las tablas del requerimiento de la fase 3**<br>· La revisión de accesos en tabla, con la señal nueva de la revocación o el cambio sin fecha de ejecución<br>· La lista de activos escaneados como cobertura: el activo que está sin hallazgos salió limpio; y la fila de una exportación prueba que su código se escaneó<br>· Las columnas del requerimiento: sistema_id, tercero_id, activo_id, en_alcance_escaneo y la severidad del escáner; material de prueba de un banco guatemalteco | Los paquetes de la fase 3 de los cuatro países, regenerados: 11 de 11 señales en cada uno contra la clave del analista escrita antes de correr, ninguna de más |
 | 2.2.1 | Liberada | **Los paquetes de la fase 3 de cinco países, publicados**<br>· Los paquetes de Argentina, Guatemala, Costa Rica, Paraguay y Honduras como material de prueba, con la configuración y las fichas de cada agente y la clave del analista | 11 de 11 señales en cada uno de los cinco países contra la clave del analista escrita antes de correr, ninguna de más |
 | 2.3.0 | Liberada | **Las pruebas de penetración y los respaldos**<br>· Guillermo sigue los hallazgos de las pruebas de penetración contra el plazo de su severidad y cada cierre contra su nueva prueba<br>· Amparo compara la bitácora de respaldos de cada sistema con el RPO de su análisis de impacto<br>· Los comandos pentest-check y backup-check, con sus skills pentest-record y backup-evidence | El motor contra la clave de las 21 entidades: 494 señales levantadas, ninguna sin levantar; falta la ronda con los agentes |
+| 2.4.0 | En curso | **Las excepciones a los controles**<br>· Alexis revisa cada excepción vigente a un control: vencida, sin quién la aprobó o sin responsable; una cerrada no es señal<br>· El comando exceptions-check, con su skill policy-exceptions, y el registro de excepciones en 10-controles | El motor contra la clave de las entidades del material, con las excepciones sembradas; ronda enfocada con los agentes |
 
 <!-- /hoja de ruta -->
 
-## Los nueve skills de la familia
+## Los diez skills de la familia
 
 <!-- ciso:skills-familia · generado por scripts/familias.py; no se edita a mano -->
-Nueve skills distintos entre los tres agentes. **Los que comparten son copias literales, no un módulo importado**: un plugin instalado tiene que correr solo. `scripts/sincronizar.py` las copia y `scripts/sincronizar.py --check` falla si se separan.
+Diez skills distintos entre los tres agentes. **Los que comparten son copias literales, no un módulo importado**: un plugin instalado tiene que correr solo. `scripts/sincronizar.py` las copia y `scripts/sincronizar.py --check` falla si se separan.
 
 | Skill | Alexis | Guillermo | Amparo |
 |---|:--:|:--:|:--:|
@@ -309,6 +310,7 @@ Nueve skills distintos entre los tres agentes. **Los que comparten son copias li
 | `control-evidence-record` | ● | · | · |
 | `incident-record` | · | · | ● |
 | `pentest-record` | · | ● | · |
+| `policy-exceptions` | ● | · | · |
 | `scanner-exports` | · | ● | · |
 | `security-intake` | ● | ● | ● |
 | `soa-and-risks` | ● | · | · |
@@ -325,7 +327,7 @@ material, con una clave que no ven: 148 señales y 80 datos, con un piso del 97,
 <!-- ciso:estado · generado por scripts/familias.py; no se edita a mano -->
 | Agente | Se instala | Su prueba |
 |---|---|---|
-| **Alexis** · El gobierno y los controles | `criterio-security` · 10 comandos, 3 skills | El motor, probado; una primera ronda con el agente; la completa, pendiente · [resultados](../../tests/criterio-security/RESULTADOS.md) |
+| **Alexis** · El gobierno y los controles | `criterio-security` · 11 comandos, 4 skills | El motor, probado; una primera ronda con el agente; la completa, pendiente · [resultados](../../tests/criterio-security/RESULTADOS.md) |
 | **Guillermo** · Las vulnerabilidades | `criterio-vulnerability` · 9 comandos, 4 skills | El motor, probado; una primera ronda con el agente; la completa, pendiente · [resultados](../../tests/criterio-vulnerability/RESULTADOS.md) |
 | **Amparo** · La respuesta y la recuperación | `criterio-resilience` · 9 comandos, 4 skills | El motor, probado; una primera ronda con el agente; la completa, pendiente · [resultados](../../tests/criterio-resilience/RESULTADOS.md) |
 | **Rostrum** · el portal | `criterio-server` · 3 comandos, para todas las familias | — |

@@ -227,6 +227,9 @@ RESPONSABLES = ("Jefe de seguridad de la información", "Gerente de tecnología"
 # Las pruebas de penetración (pentest-record) y los respaldos contra el RPO (backup-evidence).
 PENTEST = {"banca-co": ["pentest_vencido", "pentest_sin_retest"], "salud-pe": ["pentest_vencido"], "seguros-cl": ["pentest_sin_retest"],
            "banca-ec": ["pentest_vencido"], "banca-gt": ["pentest_sin_retest"], "telecomunicaciones-co": ["pentest_vencido"]}
+# Las excepciones a los controles (policy-exceptions).
+EXCEPCIONES = {"banca-co": ["vencida", "sin_aprobacion"], "retail-mx": ["sin_responsable"], "salud-pe": ["vencida"], "seguros-cl": ["sin_aprobacion", "sin_responsable"],
+               "banca-pa": ["vencida"], "energia-pe": ["sin_responsable"]}
 RESPALDOS = {"banca-co": ["brecha_respaldo"], "retail-mx": ["sistema_sin_respaldo"], "tecnologia-cl": ["brecha_respaldo"], "energia-pe": ["brecha_respaldo", "sistema_sin_respaldo"],
              "banca-pa": ["sistema_sin_respaldo"], "oil-gas-co": ["brecha_respaldo"], "logistica-co": ["sistema_sin_respaldo"]}
 
@@ -326,6 +329,22 @@ def alexis(e: dict, docs: Path) -> tuple[dict, list]:
         esperado.append(("risk_acceptance_expired", "riesgo:r_03"))
     tabla(docs / "40-riesgos" / "registro-riesgos", riesgos, not e["excel"])
     documento(docs / "40-riesgos" / "aceptacion-R-01.pdf", "# Aceptación del riesgo R-01\n\nEl Gerente general acepta el riesgo hasta el 31 de diciembre de 2026.\n")
+    if e["pais"] != "BR":
+        sx = EXCEPCIONES.get(e["carpeta"], [])
+        exc = [["excepcion", "control", "responsable", "aprobada_por", "vence", "estado", "compensatorio"],
+               ["EX-01", "A.8.5", "Infraestructura", "Jefe de seguridad de la información", "2026-12-31", "vigente", "Doble factor en la VPN"],
+               ["EX-02", "A.8.13", "Operaciones de TI", "Gerente de tecnología", "2027-01-31", "vigente", "Copia manual semanal"],
+               ["EX-03", "A.8.8", "Infraestructura", "Jefe de seguridad de la información", "2026-07-31", "cerrada", ""]]   # vencida pero cerrada: no es señal
+        if "vencida" in sx:
+            exc[1][4] = "2026-09-15"
+            esperado.append(("exception_expired", "excepcion:ex_01"))
+        if "sin_aprobacion" in sx:
+            exc[2][3] = ""
+            esperado.append(("exception_without_approval", "aprobacion:ex_02"))
+        if "sin_responsable" in sx:
+            exc.append(["EX-04", "A.5.15", "", "Gerente de tecnología", "2027-03-31", "vigente", ""])
+            esperado.append(("exception_without_owner", "responsable:ex_04"))
+        tabla(docs / "10-controles" / "excepciones", exc, not e["excel"])
     return ficha, esperado
 
 

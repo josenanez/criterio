@@ -225,6 +225,21 @@
         "senales": [
           "backup_gap_over_rpo"
         ]
+      },
+      {
+        "es": [
+          "Excepciones a los controles",
+          "Excepciones vencidas, sin aprobación o sin responsable"
+        ],
+        "en": [
+          "Control exceptions",
+          "Exceptions that expired, have no approval or no owner"
+        ],
+        "senales": [
+          "exception_expired",
+          "exception_without_approval",
+          "exception_without_owner"
+        ]
       }
     ]
   },
@@ -402,8 +417,26 @@
           }
         },
         {
-          "id": "security-wake",
+          "id": "exceptions-check",
           "n": 7,
+          "es": {
+            "etiqueta": "Las excepciones",
+            "entrada": "`10-controles/excepciones`: cada excepción con su control, responsable, aprobación y vencimiento",
+            "proceso": "Compara cada excepción vigente con su vencimiento y busca su aprobación y su responsable",
+            "reporte": "Cada excepción con su control, su estado y su control compensatorio",
+            "entrega": "Ninguna excepción vencida o sin dueño"
+          },
+          "en": {
+            "etiqueta": "Exceptions",
+            "entrada": "`10-controles/excepciones`: each exception with its control, owner, approval and expiry",
+            "proceso": "Compares each active exception with its expiry and looks for its approval and owner",
+            "reporte": "Each exception with its control, status and compensating control",
+            "entrega": "No expired or ownerless exception"
+          }
+        },
+        {
+          "id": "security-wake",
+          "n": 8,
           "es": {
             "etiqueta": "Qué toca hoy",
             "entrada": "El estado y los documentos nuevos",
@@ -421,6 +454,7 @@
         },
         {
           "id": "share-findings",
+          "n": 9,
           "es": {
             "etiqueta": "Compartir hallazgos",
             "entrada": "El rastro local de las corridas de este agente, en `.criterio/corridas/`",
@@ -434,8 +468,7 @@
             "proceso": "The code builds a summary with no data —the plugin and its version, each command with how many times it ran and its median duration, each signal by its code with how many times it came up— and always asks whether you want to share it; nothing is sent (decision 0025)",
             "reporte": "The summary as is and, with a yes, the link to the repository's finding template, which the person opens",
             "entrega": "A summary with no data to share, only if you say yes"
-          },
-          "n": 8
+          }
         }
       ],
       "senales": [
@@ -473,6 +506,21 @@
           "id": "risk_acceptance_expired",
           "es": "Una aceptación de riesgo pasó su fecha de revisión",
           "en": "A risk acceptance is past its review date"
+        },
+        {
+          "id": "exception_expired",
+          "es": "Una excepción a un control sigue vigente después de su vencimiento",
+          "en": "A control exception is still active after it expired"
+        },
+        {
+          "id": "exception_without_approval",
+          "es": "Una excepción a un control no registra quién la aprobó",
+          "en": "A control exception does not record who approved it"
+        },
+        {
+          "id": "exception_without_owner",
+          "es": "Una excepción a un control no tiene responsable",
+          "en": "A control exception has no owner"
         }
       ],
       "area": "seguridad",
@@ -961,6 +1009,10 @@
     "pentest-record": {
       "es": "Los hallazgos de las pruebas de penetración contra su plazo y su retest",
       "en": "Penetration test findings against their deadline and retest"
+    },
+    "policy-exceptions": {
+      "es": "Las excepciones a los controles contra su vencimiento, su aprobación y su responsable",
+      "en": "Control exceptions against their expiry, approval and owner"
     },
     "scanner-exports": {
       "es": "Las exportaciones del escáner y el catálogo KEV: las columnas que se reconocen, el mapeo para las demás, la severidad desde el puntaje CVSS (F-05) y qué es lo abierto",

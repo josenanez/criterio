@@ -2,7 +2,7 @@
 
 # criterio-ciso · the family design
 
-**Status: stable, launched (version 1.0.0).** The twenty-eight commands, the nine skills and the calculation
+**Status: stable, launched (version 1.0.0).** The twenty-nine commands, the ten skills and the calculation
 engine are built on the common core; the engine passes its deterministic test against the banking,
 retail, healthcare and technology material (`tests/criterio-ciso/`), and the first round with the agents,
 on all six entities, raises 100 of 100 signals and none extra. Scope in [ADR 0023](../../docs/decisions/0023-la-familia-ciso.md) (Spanish).
@@ -97,6 +97,9 @@ the engine lists them and every report says which it excluded.
 | `access_change_not_executed` | An access review decided to revoke or change an account and there is no date it was carried out |
 | `third_party_assessment_overdue` | A critical third party's security assessment is past its date, or there is none |
 | `risk_acceptance_expired` | A risk acceptance is past its review date |
+| `exception_expired` | A control exception is still active after it expired |
+| `exception_without_approval` | A control exception does not record who approved it |
+| `exception_without_owner` | A control exception has no owner |
 
 **Guillermo · Vulnerabilities**
 
@@ -154,8 +157,9 @@ does not open credentials, keys or backups.
 | 4 | `access-reviews` | The systems table in `00-referencia/` and the period record | Each system against how often its access must be reviewed: the latest review in the record and when the next one was due | The systems with an overdue review or none at all, with their citation |
 | 5 | `third-parties` | The third-party register in `00-referencia/` and the period record | Each critical third party against how often its security must be assessed: the latest assessment in the record, its result and when the next one was due | The critical third parties with an overdue assessment or none at all, with their citation |
 | 6 | `risk-register` | The risk register in `40-riesgos/` | Each risk with its decision; the accepted ones against their review date. The agent never accepts or closes a risk | The acceptances past their review date, with who accepted them and their row |
-| 7 | `security-wake` | The state and the new documents | If there are new documents or a week has passed, the full review; if there are open signals, their group's report; a question somebody left in Rostrum | What ran and why, or that nothing was due |
-| 8 | `share-findings` | The local trail of this agent's runs, in `.criterio/corridas/` | The code builds a summary with no data —the plugin and its version, each command with how many times it ran and its median duration, each signal by its code with how many times it came up— and always asks whether you want to share it; nothing is sent (decision 0025) | The summary as is and, with a yes, the link to the repository's finding template, which the person opens |
+| 7 | `exceptions-check` | `10-controles/excepciones`: each exception with its control, owner, approval and expiry | Compares each active exception with its expiry and looks for its approval and owner | Each exception with its control, status and compensating control |
+| 8 | `security-wake` | The state and the new documents | If there are new documents or a week has passed, the full review; if there are open signals, their group's report; a question somebody left in Rostrum | What ran and why, or that nothing was due |
+| 9 | `share-findings` | The local trail of this agent's runs, in `.criterio/corridas/` | The code builds a summary with no data —the plugin and its version, each command with how many times it ran and its median duration, each signal by its code with how many times it came up— and always asks whether you want to share it; nothing is sent (decision 0025) | The summary as is and, with a yes, the link to the repository's finding template, which the person opens |
 <!-- /ciso:comandos-alexis -->
 
 ## Guillermo's commands, in order of importance

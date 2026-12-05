@@ -499,6 +499,7 @@ SEVERIDAD = {
     "continuity_test_overdue": 2, "control_evidence_stale": 3, "soa_control_unassigned": 3, "asset_not_scanned": 3,
     "incident_without_review": 3,
     "backup_gap_over_rpo": 1, "pentest_finding_past_sla": 1, "pentest_closed_without_retest": 2,
+    "exception_expired": 1, "exception_without_approval": 2, "exception_without_owner": 3,
 }
 N.SEVERIDAD.update(SEVERIDAD)
 
@@ -791,6 +792,9 @@ def alexis(cfg: dict, periodo: str, hoy: dt.date) -> dict:
         elif acepta and not rev:
             no_proc.append({"archivo": rel(t.ruta, docs), "motivo": f"fila {x['_fila']}: el riesgo {x['riesgo']} está aceptado sin fecha de revisión"})
 
+    exc_ = excepciones(cfg, hoy)
+    al += exc_["alertas"]
+    no_proc += exc_["no_procesado"]
     partes = {
         "security-scan": {"evidencia": len(ficha.get("evidence") or []), "revisiones": len(ficha.get("access_reviews") or []),
                           "evaluaciones": len(ficha.get("third_party_assessments") or []), "excluidos": excl},
@@ -799,6 +803,7 @@ def alexis(cfg: dict, periodo: str, hoy: dt.date) -> dict:
         "access-reviews": {"sistemas": sistemas, "cambios": cambios},
         "third-parties": {"terceros": terceros},
         "risk-register": {"riesgos": riesgos},
+        "exceptions-check": {"excepciones": exc_["excepciones"]},
     }
     vence = sorted(({"fecha": c["vence"], "que": f"{c['control']} · la evidencia vence", "caso": c["control"], "estado": "pendiente", "comando": "control-evidence"}
                     for c in controles if c["vence"] and 0 <= (fecha(c["vence"]) - hoy).days <= 30)
@@ -826,6 +831,40 @@ ALIAS_EXCEPCIONES = {"vulnerabilidad": ALIAS_ESCANER["vulnerabilidad"], "activo"
                      # En una sola tabla de seguimiento y excepciones, la columna que dice si la fila tiene una.
                      "tiene_excepcion": ["tiene_excepcion", "con_excepcion", "excepcion", "has_exception"]}
 CERRADA = ("cerrada", "cerrado", "closed", "resuelta", "resuelto", "remediada", "remediado", "fixed", "corregida", "corregido")
+
+
+def excepciones(cfg: dict, hoy: dt.date) -> dict:
+    """Las excepciones a los controles (policy-exceptions), en `10-controles/excepciones.*`: excepción,
+    control, responsable, aprobada_por, vence, estado y control compensatorio. Una excepción vigente
+    más allá de su vencimiento, sin aprobación o sin responsable es una señal; una cerrada no."""
+    docs = cfg["_docs"]
+    out = {"excepciones": [], "alertas": [], "no_procesado": []}
+    f = N.buscar(docs / "10-controles", "excepciones")
+    if not f:
+        return out
+    t = N.Tabla(f[0], ["excepcion", "control"], ["responsable", "aprobada_por", "vence", "estado", "compensatorio"], (cfg.get("columns") or {}).get("exceptions"))
+    if t.faltan:
+        out["no_procesado"].append({"archivo": rel(t.ruta, docs), "motivo": f"faltan las columnas {', '.join(t.faltan)}"})
+        return out
+    for x in t.filas:
+        cerrada = norm(x.get("estado") or "").startswith(("cerrad", "closed", "retirad", "levantad", "encerrad"))
+        ve = fecha(x.get("vence"))
+        out["excepciones"].append({"excepcion": x["excepcion"], "control": x["control"], "responsable": x.get("responsable") or None,
+                                   "aprobada_por": x.get("aprobada_por") or None, "vence": iso(ve), "estado": "cerrada" if cerrada else "vigente",
+                                   "compensatorio": x.get("compensatorio") or None})
+        if cerrada:
+            continue
+        cita = t.cita(x, docs)
+        k = norm(x["excepcion"])
+        if ve and ve < hoy:
+            out["alertas"].append(alerta("exception_expired", f"{x['excepcion']} ({x['control']}): venció el {iso(ve)} y sigue vigente", cita,
+                                         responsable=x.get("responsable") or None, dias=(hoy - ve).days, clave=f"excepcion:{k}"))
+        if not (x.get("aprobada_por") or "").strip():
+            out["alertas"].append(alerta("exception_without_approval", f"{x['excepcion']} ({x['control']}): no registra quién la aprobó", cita,
+                                         responsable=x.get("responsable") or None, clave=f"aprobacion:{k}"))
+        if not (x.get("responsable") or "").strip():
+            out["alertas"].append(alerta("exception_without_owner", f"{x['excepcion']} ({x['control']}): no tiene responsable", cita, clave=f"responsable:{k}"))
+    return out
 
 
 def pentest(cfg: dict, hoy: dt.date) -> dict:
@@ -1397,6 +1436,7 @@ SENALES_DE = {
     "notifications": {"incident_notification_late"},
     "continuity-tests": {"continuity_test_overdue", "restore_test_overdue"},
     "pentest-check": {"pentest_finding_past_sla", "pentest_closed_without_retest"},
+    "exceptions-check": {"exception_expired", "exception_without_approval", "exception_without_owner"},
     "backup-check": {"backup_gap_over_rpo"},
 }
 
@@ -1412,6 +1452,13 @@ def _si(b) -> str:
 
 def _cuerpo(r: dict, comando: str, p: dict | None) -> list[str]:
     l: list[str] = []
+    if comando == "exceptions-check" and p:
+        if p["excepciones"]:
+            l += ["| Excepción | Control | Responsable | Aprobada por | Vence | Estado | Control compensatorio |", "|---|---|---|---|---|---|---|"]
+            l += [f"| {x['excepcion']} | {x['control']} | {x['responsable'] or '—'} | {x['aprobada_por'] or '—'} | {x['vence'] or '—'} | {x['estado']} | {x['compensatorio'] or '—'} |"
+                  for x in p["excepciones"]]
+            return l + [""]
+        return l + ["No hay excepciones a los controles en `10-controles/`.", ""]
     if comando == "pentest-check" and p:
         if p["hallazgos"]:
             l += ["| Hallazgo | Prueba | Severidad | Informe | Estado | Vence | Retest |", "|---|---|---|---|---|---|---|"]
@@ -1868,6 +1915,14 @@ def selftest() -> int:
         (ds / "60-remediacion" / "pentest.csv").write_text("hallazgo;prueba;severidad;informe;estado;cierre;retest\nPT-1;Externa 2026;crítica;2026-09-01;abierto;;\n"
                                                          "PT-2;Externa 2026;media;2026-09-01;abierto;;\nPT-3;Externa 2026;alta;2026-08-01;cerrado;2026-08-20;\n"
                                                          "PT-4;Externa 2026;alta;2026-08-01;cerrado;2026-08-20;2026-09-10\n", encoding="utf-8")
+        (ds / "10-controles").mkdir()
+        (ds / "10-controles" / "excepciones.csv").write_text("excepcion;control;responsable;aprobada_por;vence;estado;compensatorio\n"
+                                                             "EX-1;A.8.5;Infraestructura;CISO;2026-08-31;vigente;MFA en VPN\nEX-2;A.8.13;;CISO;2026-12-31;vigente;\n"
+                                                             "EX-3;A.5.15;Operaciones;;2026-12-31;vigente;\nEX-4;A.8.8;TI;CISO;2026-07-31;cerrada;\n", encoding="utf-8")
+        re_ = excepciones({"_docs": ds}, dt.date(2026, 10, 1))
+        ok("excepciones: la vencida, la que no tiene responsable y la que no tiene aprobación; la cerrada no",
+           sorted((a["signal"], a["key"]) for a in re_["alertas"]),
+           [("exception_expired", "excepcion:ex_1"), ("exception_without_approval", "aprobacion:ex_3"), ("exception_without_owner", "responsable:ex_2")])
         rp_ = pentest({"_docs": ds, "vulnerability": {"sla_days": {"critica": 15, "alta": 30, "media": 90}}}, dt.date(2026, 10, 1))
         ok("pentest: el crítico vencido y el cerrado sin retest", sorted((a["signal"], a["key"]) for a in rp_["alertas"]),
            [("pentest_closed_without_retest", "retest:pt_3"), ("pentest_finding_past_sla", "pentest:pt_1")])

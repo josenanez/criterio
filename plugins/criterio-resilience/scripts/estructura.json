@@ -26,7 +26,8 @@
           "carpeta": "10-controles",
           "patrones": [
             "^a_\\d",
-            "^\\d_\\d"
+            "^\\d_\\d",
+            "^excepciones"
           ]
         },
         {

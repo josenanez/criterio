@@ -1,6 +1,6 @@
 # Manual de los comandos de Criterio
 
-Los 156 comandos de las familias PMO, CFO, CLO, CCO, CISO y EA y de Rostrum. Primero la PMO, en el orden en que la usa: Alba define el producto, Samuel ejecuta un proyecto y Vera consolida el portafolio; después la CFO —Clara cierra los libros, Tomás lleva el presupuesto y Áurea la tesorería—, la CLO —Fidel lleva los contratos y Constanza el cumplimiento—, la CCO —Augusto el pronóstico y Valeria de la venta a la factura—, la CISO —Alexis el gobierno y los controles, Guillermo las vulnerabilidades y Amparo la respuesta y la recuperación— y la EA —Ofelia prepara la oficina del ejecutivo—; y al final Rostrum, que publica lo de todas. Cada comando se escribe con el prefijo de su plugin; el autocompletado hace el resto.
+Los 157 comandos de las familias PMO, CFO, CLO, CCO, CISO y EA y de Rostrum. Primero la PMO, en el orden en que la usa: Alba define el producto, Samuel ejecuta un proyecto y Vera consolida el portafolio; después la CFO —Clara cierra los libros, Tomás lleva el presupuesto y Áurea la tesorería—, la CLO —Fidel lleva los contratos y Constanza el cumplimiento—, la CCO —Augusto el pronóstico y Valeria de la venta a la factura—, la CISO —Alexis el gobierno y los controles, Guillermo las vulnerabilidades y Amparo la respuesta y la recuperación— y la EA —Ofelia prepara la oficina del ejecutivo—; y al final Rostrum, que publica lo de todas. Cada comando se escribe con el prefijo de su plugin; el autocompletado hace el resto.
 
 Este manual se genera con `scripts/manual.py` desde la tabla del README de cada plugin y su `contratos.json`, el mismo contrato que las pruebas comparan contra cada corrida. No se edita a mano.
 
@@ -1667,6 +1667,20 @@ Este manual se genera con `scripts/manual.py` desde la tabla del README de cada 
 **Escribe.** `<estado>/seguridad/<AAAA-MM>/resultados.json`; `<estado>/seguridad/<AAAA-MM>/reporte-risk-register.md`; `<estado>/corridas/salida-risk-register.md`
 
 **Skills.** **soa-and-risks**
+
+### `/criterio-security:exceptions-check`
+
+**Qué hace.** Ninguna excepción vencida o sin dueño
+
+**Argumento.** `[AAAA-MM] o vacío`
+
+**Procesa.** config; `10-controles/excepciones`
+
+**Muestra.** Cada excepción con su control, su responsable, su aprobación, su vencimiento, su estado y su control compensatorio
+
+**Escribe.** `<estado>/seguridad/<AAAA-MM>/resultados.json`; `<estado>/seguridad/<AAAA-MM>/reporte-exceptions-check.md`; `<estado>/corridas/salida-exceptions-check.md`
+
+**Skills.** **policy-exceptions**
 
 ### `/criterio-security:security-wake`
 

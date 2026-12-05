@@ -622,6 +622,11 @@
    [
     "ciso",
     "alexis",
+    "policy-exceptions"
+   ],
+   [
+    "ciso",
+    "alexis",
     "security-intake"
    ],
    [
@@ -936,7 +941,7 @@
    ]
   ],
   "agentes": 27,
-  "skills": 117,
+  "skills": 118,
   "compartidas": 24,
   "roles": 12
  },

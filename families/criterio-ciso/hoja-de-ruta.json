@@ -561,6 +561,29 @@
     ],
     "prueba": "The engine against the key for the 21 entities: 494 signals raised, none missed; the round with the agents is pending"
    }
+  },
+  {
+   "incremento": 18,
+   "version": "2.4.0",
+   "estado": "en curso",
+   "industrias": [],
+   "paises": [],
+   "es": {
+    "titulo": "Las excepciones a los controles",
+    "entra": [
+     "Alexis revisa cada excepción vigente a un control: vencida, sin quién la aprobó o sin responsable; una cerrada no es señal",
+     "El comando exceptions-check, con su skill policy-exceptions, y el registro de excepciones en 10-controles"
+    ],
+    "prueba": "El motor contra la clave de las entidades del material, con las excepciones sembradas; ronda enfocada con los agentes"
+   },
+   "en": {
+    "titulo": "Control exceptions",
+    "entra": [
+     "Alexis reviews each active control exception: expired, with no approver or with no owner; a closed one is not a signal",
+     "The exceptions-check command, with its policy-exceptions skill, and the exceptions register in 10-controles"
+    ],
+    "prueba": "The engine against the key of the material's entities, with seeded exceptions; focused round with the agents"
+   }
   }
  ]
 }

@@ -391,6 +391,10 @@
    "key": "riesgo:r_03"
   },
   {
+   "signal": "exception_expired",
+   "key": "excepcion:ex_01"
+  },
+  {
    "signal": "vuln_past_sla",
    "key": "sla:bcn_web_01:CVE-2099-12001"
   },

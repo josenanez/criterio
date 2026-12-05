@@ -36,7 +36,7 @@ Tú respondes por la seguridad de la información y por su sistema de gestión. 
 **Lo que puede responder que hoy cuesta días antes de una auditoría:** qué control figura implementado y no tiene ninguna evidencia, cuál la tiene vencida, qué sistema lleva meses sin revisión de accesos, qué tercero crítico no se ha evaluado y qué riesgo aceptado nadie volvió a mirar.
 
 <!-- ciso:comandos · generado por scripts/familias.py; no se edita a mano -->
-### Los diez comandos
+### Los once comandos
 
 > Se escriben con el prefijo del plugin: `/criterio-security:` y autocompletar hace el resto. Es la única forma que resuelve en una sesión de Claude Code.
 
@@ -50,6 +50,7 @@ Tú respondes por la seguridad de la información y por su sistema de gestión. 
 | `/criterio-security:access-reviews` | Cada sistema con su revisión de accesos al día o vencida |
 | `/criterio-security:third-parties` | Cada tercero crítico con su evaluación al día o vencida |
 | `/criterio-security:risk-register` | Cada aceptación de riesgo contra su fecha de revisión |
+| `/criterio-security:exceptions-check` | Ninguna excepción vencida o sin dueño |
 | `/criterio-security:security-wake` | Lo que tocaba hoy, corrido |
 | `/criterio-security:share-findings` | Un resumen sin datos para compartir, solo si dices que sí |
 <!-- /ciso:comandos -->
@@ -57,13 +58,14 @@ Tú respondes por la seguridad de la información y por su sistema de gestión. 
 `security-setup` va primero porque los demás lo necesitan, y `security-wake` es el que se le pone a un reloj. Entre los dos, los seis que preparan el trabajo: qué cambió, la declaración, los controles contra su evidencia, los accesos, los terceros y los riesgos.
 
 <!-- ciso:skills · generado por scripts/familias.py; no se edita a mano -->
-### Los tres skills
+### Los cuatro skills
 
 Se cargan solos cuando el tema aparece. Son el conocimiento que los comandos comparten, y se consultan como un manual.
 
 | Skill | Qué encapsula | De quién es |
 |---|---|---|
 | `control-evidence-record` | Cómo se lleva a la ficha la evidencia de un control, una revisión de accesos y la evaluación de un tercero: qué cuenta como evidencia, la fecha que cubre y la cita | Propio |
+| `policy-exceptions` | Las excepciones a los controles contra su vencimiento, su aprobación y su responsable | Propio |
 | `security-intake` | La estructura recomendada de la carpeta de seguridad, qué va en cada carpeta y qué agente la usa, cómo se nombran la evidencia y las exportaciones, y qué nunca se deja ahí | Propio · también en Guillermo y Amparo |
 | `soa-and-risks` | La declaración de aplicabilidad y el registro de riesgos: sus columnas, qué es un control aplicable e implementado, la periodicidad y qué es una aceptación de riesgo con su fecha de revisión | Propio |
 <!-- /ciso:skills -->

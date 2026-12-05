@@ -1,0 +1,5 @@
+excepcion;control;responsable;aprobada_por;vence;estado;compensatorio
+EX-01;A.8.5;Infraestructura;Jefe de seguridad de la información;2026-12-31;vigente;Doble factor en la VPN
+EX-02;A.8.13;Operaciones de TI;Gerente de tecnología;2027-01-31;vigente;Copia manual semanal
+EX-03;A.8.8;Infraestructura;Jefe de seguridad de la información;2026-07-31;cerrada;
+EX-04;A.5.15;;Gerente de tecnología;2027-03-31;vigente;

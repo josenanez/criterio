@@ -39,11 +39,12 @@
           "agentes": [
             "alexis"
           ],
-          "es": "La evidencia de cada control, con el número del control al inicio del nombre y el periodo que cubre: el informe, el registro, la captura o el acta que dice que el control operó",
-          "en": "Each control's evidence, with the control number at the start of the name and the period it covers: the report, log, screenshot or minutes that show the control operated",
+          "es": "La evidencia de cada control, con el número del control al inicio del nombre y el periodo que cubre: el informe, el registro, la captura o el acta que dice que el control operó, y el registro de excepciones a los controles",
+          "en": "Each control's evidence, with the control number at the start of the name and the period it covers: the report, log, screenshot or minutes that show the control operated, and the register of control exceptions",
           "patrones": [
             "^a_\\d",
-            "^\\d_\\d"
+            "^\\d_\\d",
+            "^excepciones"
           ]
         },
         {

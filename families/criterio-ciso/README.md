@@ -149,7 +149,7 @@ estado-seguridad/
 | Folder | What goes in | Agent |
 |---|---|---|
 | `00-referencia/` | The policies —security, vulnerability management and incident response—, the statement of applicability, the systems table, the third-party register, the asset inventory, the notification matrix and the continuity calendar | Alexis, Guillermo, Amparo |
-| `10-controles/` | Each control's evidence, with the control number at the start of the name and the period it covers: the report, log, screenshot or minutes that show the control operated | Alexis |
+| `10-controles/` | Each control's evidence, with the control number at the start of the name and the period it covers: the report, log, screenshot or minutes that show the control operated, and the register of control exceptions | Alexis |
 | `20-accesos/` | Each system's access reviews, with the system and the date in the name | Alexis |
 | `30-terceros/` | Each third party's security assessments: the questionnaire, report or attestation it delivered, with its date | Alexis |
 | `40-riesgos/` | The risk register, with the decision on each risk, who accepted it and until when, and each acceptance's document | Alexis |
@@ -202,7 +202,7 @@ agent page stands on its own.**
 <!-- ciso:familia-agentes · generado por scripts/familias.py; no se edita a mano -->
 | | What it answers for | What it never does | Its page | Its tests |
 |---|---|---|---|---|
-| **Alexis** · governance and controls | The statement of applicability against the evidence: every applicable control with its owner and the evidence that it operated within its frequency, each system's access reviews, each critical third party's assessments and the risk acceptances past their date | It does not accept a risk, does not declare a control met, does not rate the organisation's maturity or certify it against ISO/IEC 27001, and does not open credentials, keys or backups | [criterio-security](../../plugins/criterio-security/README.md) · 10 commands, 3 skills | [results](../../tests/criterio-security/RESULTADOS.md) |
+| **Alexis** · governance and controls | The statement of applicability against the evidence: every applicable control with its owner and the evidence that it operated within its frequency, each system's access reviews, each critical third party's assessments and the risk acceptances past their date | It does not accept a risk, does not declare a control met, does not rate the organisation's maturity or certify it against ISO/IEC 27001, and does not open credentials, keys or backups | [criterio-security](../../plugins/criterio-security/README.md) · 11 commands, 4 skills | [results](../../tests/criterio-security/RESULTADOS.md) |
 | **Guillermo** · vulnerabilities | Every vulnerability in the scanner exports against its severity's deadline in the policy, the KEV catalog, the approved exceptions, the closures no scan proves and the inventory assets no scan covers | It does not run a scan, does not connect to a system or a console, does not approve an exception and does not publish open vulnerabilities in Rostrum unless the configuration says so | [criterio-vulnerability](../../plugins/criterio-vulnerability/README.md) · 9 commands, 4 skills | [results](../../tests/criterio-vulnerability/RESULTADOS.md) |
 | **Amparo** · response and recovery | Every incident against the policy's deadlines and the notification matrix: its severity's containment, each notification to the supervisor, the data authority or the customers, and its post-incident review; and the continuity, recovery and restore tests against their calendar | It notifies no one, does not declare or close an incident, does not run a continuity plan or a restore, and does not open backups | [criterio-resilience](../../plugins/criterio-resilience/README.md) · 9 commands, 4 skills | [results](../../tests/criterio-resilience/RESULTADOS.md) |
 | **Rostrum** · the portal | Publishing what the agents write where the team will see it, and taking the question from whoever will not open a folder | **Never writes the state or recalculates anything**, and decides nothing | [criterio-server](../../plugins/criterio-server/README.md) · 3 commands, one for every family | [results](../../tests/criterio-server/RESULTADOS.md) |
@@ -290,13 +290,14 @@ The family grows in increments. Each one is a version with its full test and its
 | 2.2.0 | Released | **Guatemala, Costa Rica, Paraguay and Honduras: the phase-3 requirement's tables**<br>· The access review as a table, with the new signal for a revocation or change without an execution date<br>· The list of scanned assets as coverage: an asset in it without findings was scanned clean; and an export row proves its code was scanned<br>· The requirement's columns: sistema_id, tercero_id, activo_id, en_alcance_escaneo and the scanner's severity; test material for a Guatemalan bank | The four countries' regenerated phase-3 packages: 11 of 11 signals in each against the analyst's key written before running, none extra |
 | 2.2.1 | Released | **Five countries' phase-3 packages, published**<br>· The packages of Argentina, Guatemala, Costa Rica, Paraguay and Honduras as test material, with each agent's configuration and records and the analyst's key | 11 of 11 signals in each of the five countries against the analyst's key written before running, none extra |
 | 2.3.0 | Released | **Penetration tests and backups**<br>· Guillermo follows penetration test findings against their severity's deadline and every closure against its retest<br>· Amparo compares each system's backup log with the RPO in its business impact analysis<br>· The pentest-check and backup-check commands, with their skills pentest-record and backup-evidence | The engine against the key for the 21 entities: 494 signals raised, none missed; the round with the agents is pending |
+| 2.4.0 | In progress | **Control exceptions**<br>· Alexis reviews each active control exception: expired, with no approver or with no owner; a closed one is not a signal<br>· The exceptions-check command, with its policy-exceptions skill, and the exceptions register in 10-controles | The engine against the key of the material's entities, with seeded exceptions; focused round with the agents |
 
 <!-- /hoja de ruta -->
 
-## The family's nine skills
+## The family's ten skills
 
 <!-- ciso:skills-familia · generado por scripts/familias.py; no se edita a mano -->
-Nine distinct skills across the three agents. **The ones they share are literal copies, not an imported module**: an installed plugin has to run on its own. `scripts/sincronizar.py` copies them and `scripts/sincronizar.py --check` fails if they drift.
+Ten distinct skills across the three agents. **The ones they share are literal copies, not an imported module**: an installed plugin has to run on its own. `scripts/sincronizar.py` copies them and `scripts/sincronizar.py --check` fails if they drift.
 
 | Skill | Alexis | Guillermo | Amparo |
 |---|:--:|:--:|:--:|
@@ -305,6 +306,7 @@ Nine distinct skills across the three agents. **The ones they share are literal 
 | `control-evidence-record` | ● | · | · |
 | `incident-record` | · | · | ● |
 | `pentest-record` | · | ● | · |
+| `policy-exceptions` | ● | · | · |
 | `scanner-exports` | · | ● | · |
 | `security-intake` | ● | ● | ● |
 | `soa-and-risks` | ● | · | · |
@@ -321,7 +323,7 @@ signals and 95.4 % in the data. Laboratory or stable is said by the evidence (de
 <!-- ciso:estado · generado por scripts/familias.py; no se edita a mano -->
 | Agent | Installs as | Its test |
 |---|---|---|
-| **Alexis** · Governance and controls | `criterio-security` · 10 commands, 3 skills | The engine, tested; a first round with the agent; the full one, pending · [results](../../tests/criterio-security/RESULTADOS.md) |
+| **Alexis** · Governance and controls | `criterio-security` · 11 commands, 4 skills | The engine, tested; a first round with the agent; the full one, pending · [results](../../tests/criterio-security/RESULTADOS.md) |
 | **Guillermo** · Vulnerabilities | `criterio-vulnerability` · 9 commands, 4 skills | The engine, tested; a first round with the agent; the full one, pending · [results](../../tests/criterio-vulnerability/RESULTADOS.md) |
 | **Amparo** · Response and recovery | `criterio-resilience` · 9 commands, 4 skills | The engine, tested; a first round with the agent; the full one, pending · [results](../../tests/criterio-resilience/RESULTADOS.md) |
 | **Rostrum** · the portal | `criterio-server` · 3 commands, for every family | — |
