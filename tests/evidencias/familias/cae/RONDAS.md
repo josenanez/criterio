@@ -14,6 +14,7 @@ Cada fila es una entidad del material corrida por los agentes con `tests/ronda_f
 | ronda-10 | [banca-co](ronda-10/banca-co/) | banca · CO | prudencia, remedios · enfocada: supervisor-check, universe-check | 2 de 2 · 0 de más | 0 de 0 | 2.55 M |
 | ronda-10 | [control-pe](ronda-10/control-pe/) | control · PE | prudencia, remedios · enfocada: supervisor-check, universe-check | 0 de 0 · 0 de más | 0 de 0 | 2.83 M |
 | ronda-10 | [seguros-cl](ronda-10/seguros-cl/) | seguros · CL | prudencia, remedios · enfocada: supervisor-check, universe-check | 2 de 2 · 0 de más | 0 de 0 | 2.93 M |
+| ronda-11 | [banca-co-en](ronda-11/banca-co-en/) | banca · CO | prudencia · enfocada: plan-setup · en inglés: 1 de 1 reportes | 11 de 11 · 0 de más | 0 de 0 | 0.76 M |
 | ronda-2 | [banca-co](ronda-2/banca-co/) | banca · CO | justo, prudencia, remedios | 25 de 25 · 0 de más | 72 de 72 | 10.73 M |
 | ronda-2 | [control-co](ronda-2/control-co/) | control · CO | justo, prudencia, remedios | 0 de 0 · 0 de más | 68 de 68 | 11.08 M |
 | ronda-2 | [control-pe](ronda-2/control-pe/) | control · PE | justo, prudencia, remedios | 0 de 0 · 0 de más | 68 de 68 | 10.57 M |

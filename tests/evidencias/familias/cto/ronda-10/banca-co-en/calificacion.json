@@ -1,0 +1,29 @@
+{
+  "entidad": "Banco Meridiano Sintético",
+  "agentes": [
+    "fausto"
+  ],
+  "tokens": 955168,
+  "enfocada": [
+    "changes-setup"
+  ],
+  "senales": {
+    "esperadas": 19,
+    "acertadas": 19,
+    "de_mas": [],
+    "faltantes": []
+  },
+  "extraccion": {
+    "campos": 0,
+    "bien": 0,
+    "mal": []
+  },
+  "idioma": {
+    "pedido": "en",
+    "configuracion": [
+      "en"
+    ],
+    "reportes": 1,
+    "en_ingles": 1
+  }
+}

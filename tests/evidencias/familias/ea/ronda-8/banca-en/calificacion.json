@@ -1,0 +1,30 @@
+{
+  "entidad": "Banco Andino",
+  "agentes": [
+    "ofelia"
+  ],
+  "tokens": 1765295,
+  "enfocada": [
+    "ea-scan",
+    "ea-setup"
+  ],
+  "senales": {
+    "esperadas": 52,
+    "acertadas": 52,
+    "de_mas": [],
+    "faltantes": []
+  },
+  "extraccion": {
+    "campos": 0,
+    "bien": 0,
+    "mal": []
+  },
+  "idioma": {
+    "pedido": "en",
+    "configuracion": [
+      "en"
+    ],
+    "reportes": 2,
+    "en_ingles": 2
+  }
+}

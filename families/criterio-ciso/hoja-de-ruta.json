@@ -584,6 +584,29 @@
     ],
     "prueba": "The engine against the key of the material's entities, with seeded exceptions; focused round with the agents"
    }
+  },
+  {
+   "incremento": 19,
+   "version": "2.5.0",
+   "estado": "liberada",
+   "industrias": [],
+   "paises": [],
+   "es": {
+    "titulo": "El informe en inglés",
+    "entra": [
+     "Con report.language en en, el motor escribe el reporte en inglés: los textos, las tablas, los nombres de las señales y los estados. Las señales, los montos y las claves no cambian de idioma",
+     "El setup toma el idioma de la conversación y lo dice en el resumen; no es una pregunta más"
+    ],
+    "prueba": "Las evaluaciones del material en inglés, iguales que en español (tests/idioma.py), y una ronda con la sesión en inglés"
+   },
+   "en": {
+    "entra": [
+     "With report.language set to en, the engine writes the report in English: the text, the tables, the signal names and the statuses. Signals, amounts and keys do not change language",
+     "The setup takes the language from the conversation and states it in the summary; it is not one more question"
+    ],
+    "prueba": "The material evaluations in English, identical to Spanish (tests/idioma.py), and a round with the session in English",
+    "titulo": "The report in English"
+   }
   }
  ]
 }

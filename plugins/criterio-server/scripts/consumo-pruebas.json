@@ -148,13 +148,13 @@
      "modelo": "claude-opus-5-5"
     },
     "plan-setup": {
-     "corridas": 21,
-     "mediana": 854966,
+     "corridas": 22,
+     "mediana": 849413,
      "maximo": 1027455,
-     "mediana_salida": 10143,
+     "mediana_salida": 9968,
      "mediana_turnos": 21,
-     "mediana_segundos": 88,
-     "mediana_costo_usd": 0.7302,
+     "mediana_segundos": 85.5,
+     "mediana_costo_usd": 0.7229,
      "modelo": "claude-opus-5-5"
     },
     "plan-status": {
@@ -198,7 +198,7 @@
      "modelo": "claude-sonnet-5-5"
     }
    },
-   "pasada": 4137159,
+   "pasada": 4131606,
    "indicador": {
     "ronda": "ronda-2",
     "carpeta": "banca-co",
@@ -374,13 +374,13 @@
      "modelo": "claude-opus-5-5"
     },
     "sales-setup": {
-     "corridas": 27,
-     "mediana": 970740,
+     "corridas": 28,
+     "mediana": 975227,
      "maximo": 1231679,
-     "mediana_salida": 8797,
+     "mediana_salida": 8796,
      "mediana_turnos": 27,
-     "mediana_segundos": 72,
-     "mediana_costo_usd": 0.3611,
+     "mediana_segundos": 72.0,
+     "mediana_costo_usd": 0.359,
      "modelo": "claude-sonnet-5-5"
     },
     "sales-wake": {
@@ -404,7 +404,7 @@
      "modelo": "claude-sonnet-5-5"
     }
    },
-   "pasada": 3999290,
+   "pasada": 4003777,
    "indicador": {
     "ronda": "ronda-7",
     "carpeta": "telecomunicaciones-ec",
@@ -653,13 +653,13 @@
      "modelo": "claude-opus-5-5"
     },
     "governance-setup": {
-     "corridas": 26,
-     "mediana": 811261,
+     "corridas": 27,
+     "mediana": 817643,
      "maximo": 1149102,
-     "mediana_salida": 8964,
+     "mediana_salida": 8811,
      "mediana_turnos": 21,
-     "mediana_segundos": 74.5,
-     "mediana_costo_usd": 0.6542,
+     "mediana_segundos": 74,
+     "mediana_costo_usd": 0.6478,
      "modelo": "claude-opus-5-5"
     },
     "governance-wake": {
@@ -683,7 +683,7 @@
      "modelo": "claude-sonnet-5-5"
     }
    },
-   "pasada": 3637883,
+   "pasada": 3644265,
    "indicador": {
     "ronda": "ronda-2",
     "carpeta": "banca-co",
@@ -893,13 +893,13 @@
      "modelo": "claude-sonnet-5-5"
     },
     "finance-setup": {
-     "corridas": 62,
-     "mediana": 802814,
+     "corridas": 63,
+     "mediana": 805867,
      "maximo": 1689365,
-     "mediana_salida": 8292,
+     "mediana_salida": 8281,
      "mediana_turnos": 20,
-     "mediana_segundos": 76.0,
-     "mediana_costo_usd": 0.3194,
+     "mediana_segundos": 76,
+     "mediana_costo_usd": 0.322,
      "modelo": "claude-sonnet-5-5"
     },
     "finance-wake": {
@@ -933,7 +933,7 @@
      "modelo": "claude-sonnet-5-5"
     }
    },
-   "pasada": 5186825,
+   "pasada": 5189878,
    "indicador": {
     "ronda": "ronda-15",
     "carpeta": "bc-mx-eficiencia",
@@ -1266,13 +1266,13 @@
      "modelo": "claude-opus-5-5"
     },
     "roles-setup": {
-     "corridas": 25,
-     "mediana": 1015260,
+     "corridas": 26,
+     "mediana": 1027191,
      "maximo": 1422882,
-     "mediana_salida": 13331,
+     "mediana_salida": 13248,
      "mediana_turnos": 23,
-     "mediana_segundos": 109,
-     "mediana_costo_usd": 0.8608,
+     "mediana_segundos": 109.0,
+     "mediana_costo_usd": 0.8543,
      "modelo": "claude-opus-5-5"
     },
     "roles-wake": {
@@ -1296,7 +1296,7 @@
      "modelo": "claude-sonnet-5-5"
     }
    },
-   "pasada": 4531549,
+   "pasada": 4543480,
    "indicador": {
     "ronda": "ronda-4",
     "carpeta": "banca-co",
@@ -1379,13 +1379,13 @@
      "modelo": "claude-opus-5-5"
     },
     "security-setup": {
-     "corridas": 29,
-     "mediana": 1159084,
-     "maximo": 1550784,
-     "mediana_salida": 12309,
+     "corridas": 30,
+     "mediana": 1179499,
+     "maximo": 1583038,
+     "mediana_salida": 12284,
      "mediana_turnos": 30,
-     "mediana_segundos": 107,
-     "mediana_costo_usd": 0.805,
+     "mediana_segundos": 106.0,
+     "mediana_costo_usd": 0.8023,
      "modelo": "claude-opus-5-5"
     },
     "security-wake": {
@@ -1419,7 +1419,7 @@
      "modelo": "claude-sonnet-5-5"
     }
    },
-   "pasada": 4835350,
+   "pasada": 4855765,
    "indicador": {
     "ronda": "ronda-10",
     "carpeta": "fase3-ar",
@@ -1776,13 +1776,13 @@
      "modelo": "claude-sonnet-5-5"
     },
     "legal-setup": {
-     "corridas": 65,
-     "mediana": 1013952,
+     "corridas": 66,
+     "mediana": 1013326,
      "maximo": 1461632,
-     "mediana_salida": 10305,
+     "mediana_salida": 10238,
      "mediana_turnos": 21,
-     "mediana_segundos": 93,
-     "mediana_costo_usd": 0.3999,
+     "mediana_segundos": 92.5,
+     "mediana_costo_usd": 0.3989,
      "modelo": "claude-sonnet-5-5"
     },
     "legal-wake": {
@@ -1816,7 +1816,7 @@
      "modelo": "claude-sonnet-5-5"
     }
    },
-   "pasada": 4450258,
+   "pasada": 4449632,
    "indicador": {
     "ronda": "ronda-3",
     "carpeta": "control-co-verificacion",
@@ -1879,13 +1879,13 @@
      "modelo": "claude-opus-5-5"
     },
     "claims-setup": {
-     "corridas": 17,
-     "mediana": 973917,
+     "corridas": 18,
+     "mediana": 973757,
      "maximo": 1224815,
-     "mediana_salida": 10031,
+     "mediana_salida": 9893,
      "mediana_turnos": 23,
-     "mediana_segundos": 88,
-     "mediana_costo_usd": 0.7701,
+     "mediana_segundos": 87.5,
+     "mediana_costo_usd": 0.7549,
      "modelo": "claude-sonnet-5-5"
     },
     "claims-wake": {
@@ -1919,7 +1919,7 @@
      "modelo": "claude-sonnet-5-5"
     }
    },
-   "pasada": 4094793,
+   "pasada": 4094633,
    "indicador": {
     "ronda": "ronda-2",
     "carpeta": "banca-pe",
@@ -2168,13 +2168,13 @@
      "modelo": "claude-opus-5-5"
     },
     "appetite-setup": {
-     "corridas": 25,
-     "mediana": 826835,
+     "corridas": 26,
+     "mediana": 827853,
      "maximo": 1119847,
-     "mediana_salida": 9385,
-     "mediana_turnos": 19,
-     "mediana_segundos": 76,
-     "mediana_costo_usd": 0.6878,
+     "mediana_salida": 9290,
+     "mediana_turnos": 20,
+     "mediana_segundos": 75.5,
+     "mediana_costo_usd": 0.6835,
      "modelo": "claude-opus-5-5"
     },
     "appetite-wake": {
@@ -2228,7 +2228,7 @@
      "modelo": "claude-sonnet-5-5"
     }
    },
-   "pasada": 3820811,
+   "pasada": 3821829,
    "indicador": {
     "ronda": "ronda-2",
     "carpeta": "banca-co",
@@ -2379,13 +2379,13 @@
      "modelo": "claude-opus-5-5"
     },
     "changes-setup": {
-     "corridas": 20,
-     "mediana": 792932,
+     "corridas": 21,
+     "mediana": 807271,
      "maximo": 1010784,
-     "mediana_salida": 10462,
+     "mediana_salida": 10394,
      "mediana_turnos": 19,
-     "mediana_segundos": 87.0,
-     "mediana_costo_usd": 0.6996,
+     "mediana_segundos": 87,
+     "mediana_costo_usd": 0.6994,
      "modelo": "claude-sonnet-5-5"
     },
     "changes-wake": {
@@ -2429,7 +2429,7 @@
      "modelo": "claude-sonnet-5-5"
     }
    },
-   "pasada": 3646743,
+   "pasada": 3661082,
    "indicador": {
     "ronda": "ronda-8",
     "carpeta": "construccion-co",
@@ -2497,23 +2497,23 @@
      "modelo": "claude-opus-5-5"
     },
     "ea-scan": {
-     "corridas": 20,
-     "mediana": 996086,
+     "corridas": 21,
+     "mediana": 1001487,
      "maximo": 1514420,
-     "mediana_salida": 10773,
-     "mediana_turnos": 21,
-     "mediana_segundos": 93.5,
-     "mediana_costo_usd": 0.4625,
-     "modelo": "claude-opus-5-5"
+     "mediana_salida": 10869,
+     "mediana_turnos": 20,
+     "mediana_segundos": 94,
+     "mediana_costo_usd": 0.4677,
+     "modelo": "claude-sonnet-5-5"
     },
     "ea-setup": {
-     "corridas": 22,
-     "mediana": 722205,
+     "corridas": 24,
+     "mediana": 698766,
      "maximo": 1547664,
-     "mediana_salida": 8403,
+     "mediana_salida": 8062,
      "mediana_turnos": 18,
-     "mediana_segundos": 78.0,
-     "mediana_costo_usd": 0.2791,
+     "mediana_segundos": 73.0,
+     "mediana_costo_usd": 0.2696,
      "modelo": "claude-sonnet-5-5"
     },
     "ea-wake": {
@@ -2547,7 +2547,7 @@
      "modelo": "claude-sonnet-5-5"
     }
    },
-   "pasada": 5240936,
+   "pasada": 5222898,
    "indicador": {
     "ronda": "ronda-2",
     "carpeta": "banca",

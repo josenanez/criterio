@@ -22,6 +22,7 @@ Cada fila es una entidad del material corrida por los agentes con `tests/ronda_f
 | ronda-13 | [control-pe](ronda-13/control-pe/) | control · PE | candido, norma · enfocada: offer-check, salary-check | 0 de 0 · 0 de más | 0 de 0 | 2.98 M |
 | ronda-13 | [retail-mx](ronda-13/retail-mx/) | retail · MX | candido, norma · enfocada: offer-check, salary-check | 2 de 2 · 0 de más | 0 de 0 | 2.99 M |
 | ronda-13 | [salud-co](ronda-13/salud-co/) | salud · CO | candido, norma · enfocada: offer-check, salary-check | 2 de 2 · 0 de más | 0 de 0 | 3.26 M |
+| ronda-14 | [banca-co-en](ronda-14/banca-co-en/) | banca · CO | norma · enfocada: roles-setup · en inglés: 1 de 1 reportes | 16 de 16 · 0 de más | 0 de 0 | 1.18 M |
 | ronda-2 | [banca-co-verificacion](ronda-2/banca-co-verificacion/) | banca · CO | candido, norma | 29 de 29 · 0 de más | 2 de 2 | 8.79 M |
 | ronda-2 | [control-co-verificacion](ronda-2/control-co-verificacion/) | control · CO | candido, norma | 1 de 1 · 0 de más | 2 de 2 | 7.95 M |
 | ronda-3 | [control-pe](ronda-3/control-pe/) | control · PE | candido, norma | 1 de 1 · 0 de más | 210 de 265 | 4.70 M |

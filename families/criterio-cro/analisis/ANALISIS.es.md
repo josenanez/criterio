@@ -1,14 +1,14 @@
 # Análisis estadístico de las pruebas · familia CRO
 
-Generado por `scripts/analisis_familias.py` desde `tests/evidencias/familias/cro/` · ronda más reciente: 11 · [English](ANALISIS.md)
+Generado por `scripts/analisis_familias.py` desde `tests/evidencias/familias/cro/` · ronda más reciente: 12 · [English](ANALISIS.md)
 
 No se edita a mano: cada cifra sale de la evidencia y el análisis se regenera con cada ronda.
 
 ## En una mirada
 
-La ronda más reciente, la 11, parcial, sobre 2 de las 17 entidades del material: 2 de 2 señales sembradas encontradas (margen del 95 %: 34,2–100 %) y 0 de más; 0 de 0 datos extraídos bien (—, margen del 95 %: —); y 1 de 1 entidades de control sin ninguna señal.
+La ronda más reciente, la 12, parcial, sobre 1 de las 17 entidades del material: 18 de 18 señales sembradas encontradas (margen del 95 %: 82,4–100 %) y 0 de más; 0 de 0 datos extraídos bien (—, margen del 95 %: —); y 0 de 0 entidades de control sin ninguna señal.
 
-Sumando las rondas 1–11, 308 de 308 señales encontradas, 0 de más y 245 de 245 datos bien. Las rondas repiten el mismo material: no son muestras independientes, y el margen se calcula sobre los casos de cada una.
+Sumando las rondas 1–12, 326 de 326 señales encontradas, 0 de más y 245 de 245 datos bien. Las rondas repiten el mismo material: no son muestras independientes, y el margen se calcula sobre los casos de cada una.
 
 ## Qué se probó y cómo
 
@@ -18,19 +18,19 @@ Cobertura: de las señales sembradas, cuántas encontró. Precisión: de las que
 
 |   |   |
 |---|---|
-| Rondas | 11; la más reciente, la 11, es parcial |
-| Material | Banca · México |
-| Entidades de control | Control · Colombia |
-| Corridas de una entidad | 27 |
-| Señales sembradas | 308 |
+| Rondas | 12; la más reciente, la 12, es parcial |
+| Material | Banca · Colombia |
+| Entidades de control |  |
+| Corridas de una entidad | 28 |
+| Señales sembradas | 326 |
 | Datos calificados | 245 |
 
-## Resultados acumulados · rondas 1–11
+## Resultados acumulados · rondas 1–12
 
 | Métrica | Casos | Resultado | Margen del 95 % |
 |---|---|---|---|
-| Señales · cobertura | 308 de 308 | 100 % | 98,7–100 % |
-| Señales · precisión | 308 de 308 | 100 % | 98,7–100 % |
+| Señales · cobertura | 326 de 326 | 100 % | 98,8–100 % |
+| Señales · precisión | 326 de 326 | 100 % | 98,8–100 % |
 | Extracción · datos correctos | 245 de 245 | 100 % | 98,4–100 % |
 | Control · sin ninguna señal | 6 de 6 | 100 % | 60,9–100 % |
 
@@ -53,24 +53,24 @@ Una ronda que no corre todas las entidades es parcial: la primera, pequeña, ant
 | 9 | 5 | 100 % | 100 % | — | 0 de 0 | 35,1 M | 0 |
 | 10 | 3 | 100 % | 100 % | — | 1 de 1 | 4,1 M | 1 |
 | 11 | 2 | 100 % | 100 % | — | 1 de 1 | 2,4 M | 0 |
+| 12 | 1 | 100 % | 100 % | — | 0 de 0 | 0,9 M | 0 |
 
-## La ronda más reciente · ronda 11
+## La ronda más reciente · ronda 12
 
 | Métrica | Casos | Resultado | Margen del 95 % |
 |---|---|---|---|
-| Señales · cobertura | 2 de 2 | 100 % | 34,2–100 % |
-| Señales · precisión | 2 de 2 | 100 % | 34,2–100 % |
+| Señales · cobertura | 18 de 18 | 100 % | 82,4–100 % |
+| Señales · precisión | 18 de 18 | 100 % | 82,4–100 % |
 | Extracción · datos correctos | 0 de 0 | — | — |
-| Control · sin ninguna señal | 1 de 1 | 100 % | 20,6–100 % |
+| Control · sin ninguna señal | 0 de 0 | — | — |
 
-## Por industria y país · ronda 11
+## Por industria y país · ronda 12
 
 | Material | Agentes | Señales | De más | Extracción | Tokens |
 |---|---|---|---|---|---|
-| Banca · México | Casandra | 2 de 2 | 0 | 0 de 0 | 1,1 M |
-| Control · Colombia | Casandra | 0 de 0 | 0 | 0 de 0 | 1,2 M |
+| Banca · Colombia | Severo | 18 de 18 | 0 | 0 de 0 | 0,9 M |
 
-## Lo que falló, uno por uno · rondas 1–11
+## Lo que falló, uno por uno · rondas 1–12
 
 Ninguna falla.
 
@@ -93,7 +93,7 @@ Ninguna falla.
 
 ## Consumo y próximo paso
 
-Las 11 rondas usaron 156,4 millones de tokens: 155,2 millones en las corridas calificadas y 1,2 en las que se repitieron después de corregir un defecto. En promedio, 5,7 millones por entidad.
+Las 12 rondas usaron 157,3 millones de tokens: 156,1 millones en las corridas calificadas y 1,2 en las que se repitieron después de corregir un defecto. En promedio, 5,6 millones por entidad.
 
 El material es sintético. Si una versión es estable o de laboratorio lo dice esta evidencia, no su número: estable, con el piso del margen del 95 % en 95 % o más en señales y en datos sobre la corrida más reciente de cada entidad, y ninguna señal en los controles (decisión 0020).
 

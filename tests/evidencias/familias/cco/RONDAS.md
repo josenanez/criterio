@@ -16,6 +16,7 @@ Cada fila es una entidad del material corrida por los agentes con `tests/ronda_f
 | ronda-1 | [servicios-mx-2](ronda-1/servicios-mx-2/) | servicios · MX | augusto, valeria | 19 de 19 · 0 de más | 5 de 5 | 3.27 M |
 | ronda-1 | [tecnologia-co](ronda-1/tecnologia-co/) | tecnologia · CO | augusto, valeria | 16 de 20 · 0 de más | 5 de 5 | 3.46 M |
 | ronda-1 | [tecnologia-co-2](ronda-1/tecnologia-co-2/) | tecnologia · CO | augusto, valeria | 20 de 20 · 0 de más | 5 de 5 | 3.20 M |
+| ronda-10 | [tecnologia-co-en](ronda-10/tecnologia-co-en/) | tecnologia · CO | augusto · enfocada: sales-setup · en inglés: 1 de 1 reportes | 13 de 13 · 0 de más | 0 de 0 | 1.07 M |
 | ronda-2 | [control-cl](ronda-2/control-cl/) | control · CL | augusto, valeria | 0 de 0 · 0 de más | 5 de 5 | 2.60 M |
 | ronda-2 | [control-ec](ronda-2/control-ec/) | control · EC | augusto, valeria | 0 de 0 · 0 de más | 5 de 5 | 3.06 M |
 | ronda-2 | [control-pe](ronda-2/control-pe/) | control · PE | augusto, valeria | 0 de 0 · 1 de más | 5 de 5 | 2.93 M |

@@ -376,7 +376,7 @@ family, in [`docs/pruebas.md`](../../docs/pruebas.md).
 
 | Country | Since | Material entities | Rounds | Signals | Fields | The invoice and its tax |
 |---|---|---|---|---:|---:|---|
-| **Colombia** | round 1 | banking, retail, control | 1–4, 18–19 | 28 of 28 | 24 of 24 | DIAN · IVA at 19 % (F-01) |
+| **Colombia** | round 1 | banking, retail, control | 1–4, 18–20 | 28 of 28 | 24 of 24 | DIAN · IVA at 19 % (F-01) |
 | **Ecuador** | round 2 | cooperatives, mining, control | 2, 4, 18 | 28 of 28 | 25 of 25 | SRI · IVA at 15 % (F-04) |
 | **Peru** | round 3 | banking, mining, oil-gas, control | 3–4, 17–18 | 36 of 36 | 33 of 33 | SUNAT · IGV at 18 % (F-13) |
 | **Chile** | round 5 | retail, mining, control | 5 | 26 of 26 | 24 of 24 | SII · IVA at 19 % (F-16) |
@@ -416,6 +416,7 @@ The family grows in increments. Each one is a version with its full test and its
 | 1.9.0 | Released | **More industries: oil and gas, professional services, construction, logistics and energy**<br>· Test material for oil and gas in Argentina, oil and gas in Peru, professional services in Guatemala, construction in Argentina, logistics in Paraguay and energy in Costa Rica, with their documents, figures and situations | Áurea, Clara and Tomás on the 6 entities: every expected signal in each (14, 12, 11, 14, 10, 15), none extra |
 | 2.0.0 | Released | **Operational reconciliation and collections: core interfaces, suspense accounts, acquirers and receivables**<br>· Clara reconciles every core interface against what was posted, batch by batch: ACH, clearing, ATMs, banking agents or the card switch<br>· Suspense and unapplied accounts, with every item's age and every account's owner<br>· Card and gateway sales against the acquirer's settlement and its agreed rate<br>· Áurea matches every payment received with its application, receivables by age with the policy's limit and overdue days, and every collection action with its promise and the contact limits the organisation sets<br>· The ops-reconcile, acquirer-check and collections-check commands, with their skills operational-reconciliation, suspense-accounts, acquirer-settlement, collection-record, receivables-aging and collection-management | The engine against the key for all 43 entities: 431 signals raised, none extra and none in the controls; the round with the agents is pending |
 | 2.1.0 | Released | **The year's capex**<br>· Tomás compares each investment project's spend with the approved amount: overspend without minutes approving the difference, and spend with no approved amount<br>· The capex-check command, with its capex-record skill, and the budget's 50-inversion folder | The engine against the key of the material's entities, with seeded capex; focused round with the agents |
+| 2.2.0 | Released | **The report in English**<br>· With report.language set to en, the engine writes the report in English: the text, the tables, the signal names and the statuses. Signals, amounts and keys do not change language<br>· The setup takes the language from the conversation and states it in the summary; it is not one more question | The material evaluations in English, identical to Spanish (tests/idioma.py), and a round with the session in English |
 
 <!-- /hoja de ruta -->
 

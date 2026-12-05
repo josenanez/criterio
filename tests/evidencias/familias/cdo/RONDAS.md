@@ -18,6 +18,7 @@ Cada fila es una entidad del material corrida por los agentes con `tests/ronda_f
 | ronda-12 | [banca-cl](ronda-12/banca-cl/) | banca · CL | custodia · enfocada: ai-use-check | 2 de 2 · 0 de más | 0 de 0 | 1.22 M |
 | ronda-12 | [banca-co](ronda-12/banca-co/) | banca · CO | custodia · enfocada: ai-use-check | 2 de 2 · 0 de más | 0 de 0 | 1.55 M |
 | ronda-12 | [control-mx](ronda-12/control-mx/) | control · MX | custodia · enfocada: ai-use-check | 0 de 0 · 0 de más | 0 de 0 | 1.19 M |
+| ronda-13 | [banca-co-en](ronda-13/banca-co-en/) | banca · CO | custodia · enfocada: governance-setup · en inglés: 1 de 1 reportes | 21 de 21 · 0 de más | 0 de 0 | 0.92 M |
 | ronda-2 | [banca-co](ronda-2/banca-co/) | banca · CO | ariadna, custodia | 40 de 40 · 0 de más | 104 de 104 | 6.69 M |
 | ronda-2 | [control-co](ronda-2/control-co/) | control · CO | ariadna, custodia | 0 de 0 · 0 de más | 46 de 46 | 6.60 M |
 | ronda-2 | [control-mx](ronda-2/control-mx/) | control · MX | ariadna, custodia | 0 de 0 · 0 de más | 46 de 46 | 7.00 M |

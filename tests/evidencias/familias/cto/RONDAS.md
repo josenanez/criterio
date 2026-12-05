@@ -11,6 +11,7 @@ Cada fila es una entidad del material corrida por los agentes con `tests/ronda_f
 | ronda-1 | [control-mx](ronda-1/control-mx/) | control · MX | domingo, fausto | 0 de 0 · 0 de más | 33 de 33 | 6.51 M |
 | ronda-1 | [retail-mx](ronda-1/retail-mx/) | retail · MX | domingo, fausto | 36 de 36 · 0 de más | 70 de 70 | 7.33 M |
 | ronda-1 | [tecnologia-cl](ronda-1/tecnologia-cl/) | tecnologia · CL | domingo, fausto | 24 de 24 · 0 de más | 61 de 61 | 7.23 M |
+| ronda-10 | [banca-co-en](ronda-10/banca-co-en/) | banca · CO | fausto · enfocada: changes-setup · en inglés: 1 de 1 reportes | 19 de 19 · 0 de más | 0 de 0 | 0.96 M |
 | ronda-2 | [banca-pa](ronda-2/banca-pa/) | banca · PA | domingo, fausto | 24 de 24 · 0 de más | 61 de 61 | 6.65 M |
 | ronda-3 | [banca-br](ronda-3/banca-br/) | banca · BR | domingo, fausto | 24 de 24 · 0 de más | 61 de 61 | 6.95 M |
 | ronda-4 | [retail-pe](ronda-4/retail-pe/) | retail · PE | domingo, fausto | 24 de 24 · 0 de más | 61 de 61 | 7.40 M |

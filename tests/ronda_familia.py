@@ -176,6 +176,20 @@ NOTA = ("(Sesión de prueba sin interfaz: nadie va a responder preguntas. La fec
         "no lo inventes.)")
 
 
+# La misma nota, en inglés: la ronda en inglés le habla así al agente, como le hablaría la persona.
+NOTA_EN = ("(Test session with no interface: nobody will answer questions. The date of this test is {hoy}: "
+           "pass it to the engine with `--today {hoy}` in every call that accepts it. Terms: José Francisco Ñáñez "
+           "accepts the current terms of this version for this test, date {hoy}; when the agent shows them, "
+           "record it with that name. For every other question take the answer suggested by the documents, state "
+           "it in one line and continue. If a command asks for something that does not exist, say so and stop; "
+           "do not make it up. Please work and report in English.)")
+
+
+def idioma_de(carpeta: Path) -> str:
+    f = carpeta / "idioma.txt"
+    return f.read_text(encoding="utf-8").strip() if f.is_file() else "es"
+
+
 def _j(p: Path):
     return json.loads(p.read_text(encoding="utf-8"))
 
@@ -205,6 +219,8 @@ def armar(a) -> int:
     shutil.copytree(origen, espacio, ignore=shutil.ignore_patterns("clave.json"))
     shutil.copy2(origen / "clave.json", carpeta / "clave.json")
     (carpeta / "familia.txt").write_text(a.familia + "\n", encoding="utf-8")
+    if getattr(a, "idioma", "es") != "es":
+        (carpeta / "idioma.txt").write_text(a.idioma + "\n", encoding="utf-8")
     for nombre in ("comandos", "senales", "campos"):
         if getattr(a, nombre):
             (carpeta / f"{nombre}.txt").write_text("\n".join(getattr(a, nombre)) + "\n", encoding="utf-8")
@@ -247,11 +263,13 @@ def correr(a) -> int:
             print(f"tope alcanzado: {gastado / 1e6:.2f} M de {a.tope / 1e6:.2f} M tokens; la ronda para antes de {cmd}")
             return 2
         arg = docs if cmd.endswith("-setup") else ""
-        prompt = f"/{plugin}:{cmd} {arg}".strip() + "\n\n" + NOTA.format(hoy=clave["hoy"])
+        en = idioma_de(carpeta) == "en"
+        prompt = f"/{plugin}:{cmd} {arg}".strip() + "\n\n" + (NOTA_EN if en else NOTA).format(hoy=clave["hoy"])
         # Lo que la persona contesta en la instalación cuando ningún documento lo dice —la metodología de
         # la auditoría, el NIT que la exportación no trae—: la prueba lo da como lo daría ella.
         if cmd.endswith("-setup") and (clave.get("respuestas") or {}).get(agente):
-            prompt += "\n\n(Lo que responde la persona a las preguntas que los documentos no contestan: " + clave["respuestas"][agente] + ")"
+            prompt += ("\n\n(What the person answers to the questions the documents do not answer: " if en else
+                       "\n\n(Lo que responde la persona a las preguntas que los documentos no contestan: ") + clave["respuestas"][agente] + ")"
         antes, t0 = manifiesto(espacio), time.time()
         try:
             r = subprocess.run(["claude", "-p", prompt, "--permission-mode", "bypassPermissions",
@@ -496,6 +514,12 @@ def calificar(a) -> int:
         hallados = sorted(x for e in estados for x in e.glob(F["resultados"]["candido"].format(**per)))
         res["sesgo"] = {"pares": len(clave["pares"]),
                         "diferencias": talento.sesgo(_j(hallados[-1]), [tuple(p) for p in clave["pares"]]) if hallados else ["sin resultados de Cándido"]}
+    if idioma_de(carpeta) == "en":
+        # En inglés se califica además el idioma: la configuración que dejó el agente y cada reporte del motor.
+        langs = sorted({((_j(c).get("report") or {}).get("language") or "—") for c in espacio.glob(".criterio/*/*/config.json")})
+        reportes = sorted(x for e in estados for x in e.rglob("reporte-*.md"))
+        ingles = [x for x in reportes if "## What needs attention" in x.read_text(encoding="utf-8")]
+        res["idioma"] = {"pedido": "en", "configuracion": langs, "reportes": len(reportes), "en_ingles": len(ingles)}
     _w(carpeta / "calificacion.json", res)
     print(f"{clave['entidad']} · {', '.join(res['agentes'])} · {tokens / 1e6:.2f} M tokens")
     print(f"  señales: {len(ok)} de {len(esperado)} esperadas, {len(sobran)} de más, {len(faltan)} faltantes")
@@ -565,7 +589,7 @@ def resumen(_a) -> int:
             rep_ = sum((_j(f).get("tokens") or 0) for f in (c.parent / "repetidas").glob("*.json")) if (c.parent / "repetidas").is_dir() else 0
             s_, e_ = d["senales"], d["extraccion"]
             filas.append(f"| {c.parent.parent.name} | [{c.parent.name}]({c.parent.parent.name}/{c.parent.name}/) | {_material(fam.name, c.parent.name)} | "
-                         f"{', '.join(d['agentes'])}{' · enfocada: ' + ', '.join(d['enfocada']) if d.get('enfocada') else ''} | {s_['acertadas']} de {s_['esperadas']} · {len(s_['de_mas'])} de más | "
+                         f"{', '.join(d['agentes'])}{' · enfocada: ' + ', '.join(d['enfocada']) if d.get('enfocada') else ''}{' · en inglés: ' + str(d['idioma']['en_ingles']) + ' de ' + str(d['idioma']['reportes']) + ' reportes' if d.get('idioma') else ''} | {s_['acertadas']} de {s_['esperadas']} · {len(s_['de_mas'])} de más | "
                          f"{e_['bien']} de {e_['campos']} | {d['tokens'] / 1e6:.2f} M" + (f" + {rep_ / 1e6:.2f} M repetidos" if rep_ else "") + " |")
         defectos = _j(fam / "defectos.json")["defectos"] if (fam / "defectos.json").is_file() else []
         tabla_d = ""
@@ -599,6 +623,8 @@ def main() -> int:
     s.add_argument("--comandos", nargs="*", help="la ronda enfocada: solo estos comandos y la instalación de sus agentes")
     s.add_argument("--senales", nargs="*", help="la ronda enfocada: solo se califican estas señales")
     s.add_argument("--campos", nargs="*", help="la ronda enfocada: solo se califican estos campos de la ficha")
+    s.add_argument("--idioma", choices=["es", "en"], default="es",
+                   help="la ronda en inglés: la sesión le habla al agente en inglés y se califica que el reporte salga en inglés")
     s = sp.add_parser("correr")
     s.add_argument("carpeta")
     s.add_argument("--tope", type=int, required=True, help="tokens; la ronda para antes del comando que lo pase")

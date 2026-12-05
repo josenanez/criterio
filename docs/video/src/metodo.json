@@ -121,9 +121,9 @@
   },
   "liberar": {
    "ruta": "registro/versiones.json",
-   "version": "5.9.0",
+   "version": "6.0.0",
    "fecha": "2026-12-05",
-   "huella": "0d7a5d0b4e7dfcd5"
+   "huella": "12d6ae3771dfb64c"
   }
  },
  "nota": "Generado por docs/video/metodo_datos.py desde el repositorio; no se edita a mano.",
@@ -164,6 +164,11 @@
     "rondas": 8,
     "senales": 99,
     "datos": 99.6
+   },
+   {
+    "rondas": 9,
+    "senales": 98.9,
+    "datos": 99.5
    }
   ],
   "dias": 9,

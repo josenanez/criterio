@@ -16,6 +16,7 @@ Cada fila es una entidad del material corrida por los agentes con `tests/ronda_f
 | ronda-10 | [seguros-cl](ronda-10/seguros-cl/) | seguros · CL | severo · enfocada: model-check | 2 de 2 · 0 de más | 0 de 0 | 1.32 M |
 | ronda-11 | [banca-mx](ronda-11/banca-mx/) | banca · MX | casandra · enfocada: rcsa-check | 2 de 2 · 0 de más | 0 de 0 | 1.12 M |
 | ronda-11 | [control-co](ronda-11/control-co/) | control · CO | casandra · enfocada: rcsa-check | 0 de 0 · 0 de más | 0 de 0 | 1.24 M |
+| ronda-12 | [banca-co-en](ronda-12/banca-co-en/) | banca · CO | severo · enfocada: appetite-setup · en inglés: 1 de 1 reportes | 18 de 18 · 0 de más | 0 de 0 | 0.94 M |
 | ronda-2 | [banca-co](ronda-2/banca-co/) | banca · CO | casandra, severo | 34 de 34 · 0 de más | 17 de 17 | 6.66 M |
 | ronda-2 | [control-br](ronda-2/control-br/) | control · BR | casandra, severo | 0 de 0 · 0 de más | 20 de 20 | 6.66 M |
 | ronda-2 | [control-co](ronda-2/control-co/) | control · CO | casandra, severo | 0 de 0 · 0 de más | 20 de 20 | 6.70 M |

@@ -1,7 +1,7 @@
 {
  "meta": {
   "generado_desde": "tests/evidencias/familias/ea",
-  "ultima_ronda": 7,
+  "ultima_ronda": 8,
   "completa": false,
   "rondas": [
    1,
@@ -10,7 +10,8 @@
    4,
    5,
    6,
-   7
+   7,
+   8
   ]
  },
  "secciones": [
@@ -22,12 +23,12 @@
    },
    "parrafos": {
     "es": [
-     "La ronda más reciente, la 7, parcial, sobre 2 de las 10 entidades del material: 2 de 2 señales sembradas encontradas (margen del 95 %: 34,2–100 %) y 0 de más; 0 de 0 datos extraídos bien (—, margen del 95 %: —); y 1 de 1 entidades de control sin ninguna señal.",
-     "Sumando las rondas 1–7, 437 de 437 señales encontradas, 1 de más y 657 de 662 datos bien. Las rondas repiten el mismo material: no son muestras independientes, y el margen se calcula sobre los casos de cada una."
+     "La ronda más reciente, la 8, parcial, sobre 1 de las 10 entidades del material: 10 de 52 señales sembradas encontradas (margen del 95 %: 10,7–31,9 %) y 2 de más; 0 de 0 datos extraídos bien (—, margen del 95 %: —); y 0 de 0 entidades de control sin ninguna señal.",
+     "Sumando las rondas 1–8, 499 de 541 señales encontradas, 3 de más y 657 de 662 datos bien. Las rondas repiten el mismo material: no son muestras independientes, y el margen se calcula sobre los casos de cada una."
     ],
     "en": [
-     "The most recent round, round 7, partial, on 2 of the material's 10 entities: 2 of 2 seeded signals found (95% margin: 34.2–100%) and 0 extra; 0 of 0 data items extracted right (—, 95% margin: —); and 1 of 1 control entities with no signal at all.",
-     "Across rounds 1–7, 437 of 437 signals found, 1 extra and 657 of 662 data items right. The rounds repeat the same material: they are not independent samples, and the margin is computed over each round's cases."
+     "The most recent round, round 8, partial, on 1 of the material's 10 entities: 10 of 52 seeded signals found (95% margin: 10.7–31.9%) and 2 extra; 0 of 0 data items extracted right (—, 95% margin: —); and 0 of 0 control entities with no signal at all.",
+     "Across rounds 1–8, 499 of 541 signals found, 3 extra and 657 of 662 data items right. The rounds repeat the same material: they are not independent samples, and the margin is computed over each round's cases."
     ]
    }
   },
@@ -52,7 +53,7 @@
      "es": [
       [
        "Rondas",
-       "7; la más reciente, la 7, es parcial"
+       "8; la más reciente, la 8, es parcial"
       ],
       [
        "Material",
@@ -60,15 +61,15 @@
       ],
       [
        "Entidades de control",
-       "Control · México"
+       ""
       ],
       [
        "Corridas de una entidad",
-       "22"
+       "24"
       ],
       [
        "Señales sembradas",
-       "437"
+       "541"
       ],
       [
        "Datos calificados",
@@ -78,7 +79,7 @@
      "en": [
       [
        "Rounds",
-       "7; the most recent, round 7, is partial"
+       "8; the most recent, round 8, is partial"
       ],
       [
        "Material",
@@ -86,15 +87,15 @@
       ],
       [
        "Control entities",
-       "Control · Mexico"
+       ""
       ],
       [
        "Entity runs",
-       "22"
+       "24"
       ],
       [
        "Seeded signals",
-       "437"
+       "541"
       ],
       [
        "Data items graded",
@@ -117,8 +118,8 @@
   {
    "id": "acumulado",
    "titulo": {
-    "es": "Resultados acumulados · rondas 1–7",
-    "en": "Cumulative results · rounds 1–7"
+    "es": "Resultados acumulados · rondas 1–8",
+    "en": "Cumulative results · rounds 1–8"
    },
    "tabla": {
     "cab": {
@@ -139,15 +140,15 @@
      "es": [
       [
        "Señales · cobertura",
-       "437 de 437",
-       "100 %",
-       "99,1–100 %"
+       "499 de 541",
+       "92,2 %",
+       "89,6–94,3 %"
       ],
       [
        "Señales · precisión",
-       "437 de 438",
-       "99,8 %",
-       "98,7–100 %"
+       "499 de 502",
+       "99,4 %",
+       "98,2–99,8 %"
       ],
       [
        "Extracción · datos correctos",
@@ -165,15 +166,15 @@
      "en": [
       [
        "Signals · coverage",
-       "437 of 437",
-       "100%",
-       "99.1–100%"
+       "499 of 541",
+       "92.2%",
+       "89.6–94.3%"
       ],
       [
        "Signals · precision",
-       "437 of 438",
-       "99.8%",
-       "98.7–100%"
+       "499 of 502",
+       "99.4%",
+       "98.2–99.8%"
       ],
       [
        "Extraction · data right",
@@ -295,6 +296,16 @@
        "1 de 1",
        "1,9 M",
        "0"
+      ],
+      [
+       "8",
+       "2",
+       "59,6 %",
+       "96,9 %",
+       "—",
+       "0 de 0",
+       "2,4 M",
+       "0"
       ]
      ],
      "en": [
@@ -367,6 +378,16 @@
        "1 of 1",
        "1.9 M",
        "0"
+      ],
+      [
+       "8",
+       "2",
+       "59.6%",
+       "96.9%",
+       "—",
+       "0 of 0",
+       "2.4 M",
+       "0"
       ]
      ]
     }
@@ -383,8 +404,8 @@
   {
    "id": "ultima",
    "titulo": {
-    "es": "La ronda más reciente · ronda 7",
-    "en": "The most recent round · round 7"
+    "es": "La ronda más reciente · ronda 8",
+    "en": "The most recent round · round 8"
    },
    "tabla": {
     "cab": {
@@ -405,15 +426,15 @@
      "es": [
       [
        "Señales · cobertura",
-       "2 de 2",
-       "100 %",
-       "34,2–100 %"
+       "10 de 52",
+       "19,2 %",
+       "10,7–31,9 %"
       ],
       [
        "Señales · precisión",
-       "2 de 2",
-       "100 %",
-       "34,2–100 %"
+       "10 de 12",
+       "83,3 %",
+       "55,1–95,4 %"
       ],
       [
        "Extracción · datos correctos",
@@ -423,23 +444,23 @@
       ],
       [
        "Control · sin ninguna señal",
-       "1 de 1",
-       "100 %",
-       "20,6–100 %"
+       "0 de 0",
+       "—",
+       "—"
       ]
      ],
      "en": [
       [
        "Signals · coverage",
-       "2 of 2",
-       "100%",
-       "34.2–100%"
+       "10 of 52",
+       "19.2%",
+       "10.7–31.9%"
       ],
       [
        "Signals · precision",
-       "2 of 2",
-       "100%",
-       "34.2–100%"
+       "10 of 12",
+       "83.3%",
+       "55.1–95.4%"
       ],
       [
        "Extraction · data right",
@@ -449,9 +470,9 @@
       ],
       [
        "Control · with no signal",
-       "1 of 1",
-       "100%",
-       "20.6–100%"
+       "0 of 0",
+       "—",
+       "—"
       ]
      ]
     }
@@ -460,8 +481,8 @@
   {
    "id": "industrias",
    "titulo": {
-    "es": "Por industria y país · ronda 7",
-    "en": "By industry and country · round 7"
+    "es": "Por industria y país · ronda 8",
+    "en": "By industry and country · round 8"
    },
    "tabla": {
     "cab": {
@@ -487,36 +508,36 @@
       [
        "Banca · Colombia",
        "Ofelia",
-       "2 de 2",
+       "52 de 52",
        "0",
        "0 de 0",
-       "1 M"
+       "1,8 M"
       ],
       [
-       "Control · México",
+       "Banca · Colombia",
        "Ofelia",
+       "10 de 52",
+       "2",
        "0 de 0",
-       "0",
-       "0 de 0",
-       "0,9 M"
+       "0,6 M"
       ]
      ],
      "en": [
       [
        "Banking · Colombia",
        "Ofelia",
-       "2 of 2",
+       "52 of 52",
        "0",
        "0 of 0",
-       "1 M"
+       "1.8 M"
       ],
       [
-       "Control · Mexico",
+       "Banking · Colombia",
        "Ofelia",
+       "10 of 52",
+       "2",
        "0 of 0",
-       "0",
-       "0 of 0",
-       "0.9 M"
+       "0.6 M"
       ]
      ]
     }
@@ -525,15 +546,15 @@
   {
    "id": "senales",
    "titulo": {
-    "es": "Lo que falló, uno por uno · rondas 1–7",
-    "en": "What failed, one by one · rounds 1–7"
+    "es": "Lo que falló, uno por uno · rondas 1–8",
+    "en": "What failed, one by one · rounds 1–8"
    },
    "parrafos": {
     "es": [
-     "6 fallas en 22 corridas, cada una con el defecto que la explica: su origen dice si falló el agente o la prueba. Las cifras son las de la calificación original: 2 de esas fallas vinieron de la prueba —el arnés o la clave—, no del agente, y con la prueba corregida se califican como correctas."
+     "50 fallas en 24 corridas, cada una con el defecto que la explica: su origen dice si falló el agente o la prueba. Las cifras son las de la calificación original: 2 de esas fallas vinieron de la prueba —el arnés o la clave—, no del agente, y con la prueba corregida se califican como correctas."
     ],
     "en": [
-     "6 failures in 22 runs, each with the defect that explains it: its origin says whether the agent or the test failed. The figures are those of the original grading: 2 of those failures came from the test —the harness or the key—, not from the agent, and with the test fixed they grade as right."
+     "50 failures in 24 runs, each with the defect that explains it: its origin says whether the agent or the test failed. The figures are those of the original grading: 2 of those failures came from the test —the harness or the key—, not from the agent, and with the test fixed they grade as right."
     ]
    },
    "tabla": {
@@ -604,6 +625,358 @@
        "reuniones/comite-de-gerencia-2026-10-05 · decisions",
        "EA-9",
        "Material de prueba"
+      ],
+      [
+       "8",
+       "Banca · Colombia",
+       "Señal no encontrada",
+       "[\"agreement_without_date\", \"acuerdo-fecha:comite-de-presidencia:2026-10-05:A-10\"",
+       "—",
+       "—"
+      ],
+      [
+       "8",
+       "Banca · Colombia",
+       "Señal no encontrada",
+       "[\"agreement_without_date\", \"acuerdo-fecha:comite-de-presidencia:2026-10-05:A-11\"",
+       "—",
+       "—"
+      ],
+      [
+       "8",
+       "Banca · Colombia",
+       "Señal no encontrada",
+       "[\"agreement_without_date\", \"acuerdo-fecha:comite-de-presidencia:2026-10-05:A-7\"]",
+       "—",
+       "—"
+      ],
+      [
+       "8",
+       "Banca · Colombia",
+       "Señal no encontrada",
+       "[\"agreement_without_date\", \"acuerdo-fecha:comite-de-presidencia:2026-10-05:A-8\"]",
+       "—",
+       "—"
+      ],
+      [
+       "8",
+       "Banca · Colombia",
+       "Señal no encontrada",
+       "[\"agreement_without_date\", \"acuerdo-fecha:comite-de-presidencia:2026-10-05:A-9\"]",
+       "—",
+       "—"
+      ],
+      [
+       "8",
+       "Banca · Colombia",
+       "Señal no encontrada",
+       "[\"agreement_without_date\", \"acuerdo-fecha:junta-directiva:2026-09-24:A-3\"]",
+       "—",
+       "—"
+      ],
+      [
+       "8",
+       "Banca · Colombia",
+       "Señal no encontrada",
+       "[\"agreement_without_owner\", \"acuerdo-responsable:comite-de-presidencia:2026-10-0",
+       "—",
+       "—"
+      ],
+      [
+       "8",
+       "Banca · Colombia",
+       "Señal no encontrada",
+       "[\"agreement_without_owner\", \"acuerdo-responsable:comite-de-presidencia:2026-10-0",
+       "—",
+       "—"
+      ],
+      [
+       "8",
+       "Banca · Colombia",
+       "Señal no encontrada",
+       "[\"agreement_without_owner\", \"acuerdo-responsable:comite-de-presidencia:2026-10-0",
+       "—",
+       "—"
+      ],
+      [
+       "8",
+       "Banca · Colombia",
+       "Señal no encontrada",
+       "[\"agreement_without_owner\", \"acuerdo-responsable:comite-de-presidencia:2026-10-0",
+       "—",
+       "—"
+      ],
+      [
+       "8",
+       "Banca · Colombia",
+       "Señal no encontrada",
+       "[\"agreement_without_owner\", \"acuerdo-responsable:comite-de-presidencia:2026-10-0",
+       "—",
+       "—"
+      ],
+      [
+       "8",
+       "Banca · Colombia",
+       "Señal no encontrada",
+       "[\"agreement_without_owner\", \"acuerdo-responsable:comite-de-presidencia:2026-10-0",
+       "—",
+       "—"
+      ],
+      [
+       "8",
+       "Banca · Colombia",
+       "Señal no encontrada",
+       "[\"agreement_without_owner\", \"acuerdo-responsable:junta-directiva:2026-09-24:A-2\"",
+       "—",
+       "—"
+      ],
+      [
+       "8",
+       "Banca · Colombia",
+       "Señal no encontrada",
+       "[\"commitment_overdue\", \"compromiso:comite-de-presidencia:2026-10-05:C-1\"]",
+       "—",
+       "—"
+      ],
+      [
+       "8",
+       "Banca · Colombia",
+       "Señal no encontrada",
+       "[\"commitment_overdue\", \"compromiso:comite-de-presidencia:2026-10-05:C-2\"]",
+       "—",
+       "—"
+      ],
+      [
+       "8",
+       "Banca · Colombia",
+       "Señal no encontrada",
+       "[\"commitment_overdue\", \"compromiso:comite-de-presidencia:2026-10-05:C-3\"]",
+       "—",
+       "—"
+      ],
+      [
+       "8",
+       "Banca · Colombia",
+       "Señal no encontrada",
+       "[\"commitment_overdue\", \"compromiso:comite-de-presidencia:2026-10-05:C-4\"]",
+       "—",
+       "—"
+      ],
+      [
+       "8",
+       "Banca · Colombia",
+       "Señal no encontrada",
+       "[\"commitment_overdue\", \"compromiso:comite-de-presidencia:2026-10-05:C-5\"]",
+       "—",
+       "—"
+      ],
+      [
+       "8",
+       "Banca · Colombia",
+       "Señal no encontrada",
+       "[\"commitment_overdue\", \"compromiso:comite-de-presidencia:2026-10-05:C-6\"]",
+       "—",
+       "—"
+      ],
+      [
+       "8",
+       "Banca · Colombia",
+       "Señal no encontrada",
+       "[\"commitment_overdue\", \"compromiso:junta-directiva:2026-09-24:C-1\"]",
+       "—",
+       "—"
+      ],
+      [
+       "8",
+       "Banca · Colombia",
+       "Señal no encontrada",
+       "[\"commitment_rescheduled\", \"reprogramado:comite-de-presidencia:2026-10-05:C-7\"]",
+       "—",
+       "—"
+      ],
+      [
+       "8",
+       "Banca · Colombia",
+       "Señal no encontrada",
+       "[\"commitment_rescheduled\", \"reprogramado:comite-de-presidencia:2026-10-05:C-8\"]",
+       "—",
+       "—"
+      ],
+      [
+       "8",
+       "Banca · Colombia",
+       "Señal no encontrada",
+       "[\"commitment_rescheduled\", \"reprogramado:comite-de-presidencia:2026-10-05:C-9\"]",
+       "—",
+       "—"
+      ],
+      [
+       "8",
+       "Banca · Colombia",
+       "Señal no encontrada",
+       "[\"commitment_rescheduled\", \"reprogramado:junta-directiva:2026-09-24:C-2\"]",
+       "—",
+       "—"
+      ],
+      [
+       "8",
+       "Banca · Colombia",
+       "Señal no encontrada",
+       "[\"correspondence_unanswered\", \"correo:2026-10-08-supervisor\"]",
+       "—",
+       "—"
+      ],
+      [
+       "8",
+       "Banca · Colombia",
+       "Señal no encontrada",
+       "[\"correspondence_unanswered\", \"correo:2026-10-14-solicitud-1\"]",
+       "—",
+       "—"
+      ],
+      [
+       "8",
+       "Banca · Colombia",
+       "Señal no encontrada",
+       "[\"correspondence_unanswered\", \"correo:2026-10-15-solicitud-2\"]",
+       "—",
+       "—"
+      ],
+      [
+       "8",
+       "Banca · Colombia",
+       "Señal no encontrada",
+       "[\"correspondence_unanswered\", \"correo:2026-10-16-solicitud-3\"]",
+       "—",
+       "—"
+      ],
+      [
+       "8",
+       "Banca · Colombia",
+       "Señal no encontrada",
+       "[\"correspondence_unanswered\", \"correo:2026-10-17-solicitud-4\"]",
+       "—",
+       "—"
+      ],
+      [
+       "8",
+       "Banca · Colombia",
+       "Señal no encontrada",
+       "[\"correspondence_unanswered\", \"correo:2026-10-18-solicitud-5\"]",
+       "—",
+       "—"
+      ],
+      [
+       "8",
+       "Banca · Colombia",
+       "Señal no encontrada",
+       "[\"decision_deadline\", \"decision:comite-de-presidencia:2026-10-05:D-1\"]",
+       "—",
+       "—"
+      ],
+      [
+       "8",
+       "Banca · Colombia",
+       "Señal no encontrada",
+       "[\"decision_deadline\", \"decision:comite-de-presidencia:2026-10-05:D-2\"]",
+       "—",
+       "—"
+      ],
+      [
+       "8",
+       "Banca · Colombia",
+       "Señal no encontrada",
+       "[\"decision_deadline\", \"decision:junta-directiva:2026-09-24:D-1\"]",
+       "—",
+       "—"
+      ],
+      [
+       "8",
+       "Banca · Colombia",
+       "Señal no encontrada",
+       "[\"meeting_during_flight\", \"vuelo:AV9217:calificadora-1\"]",
+       "—",
+       "—"
+      ],
+      [
+       "8",
+       "Banca · Colombia",
+       "Señal no encontrada",
+       "[\"meeting_during_flight\", \"vuelo:AV9342:gremio-1\"]",
+       "—",
+       "—"
+      ],
+      [
+       "8",
+       "Banca · Colombia",
+       "Señal no encontrada",
+       "[\"meeting_while_away\", \"fuera:2026-10-27:sindicato-1\"]",
+       "—",
+       "—"
+      ],
+      [
+       "8",
+       "Banca · Colombia",
+       "Señal no encontrada",
+       "[\"meeting_while_away\", \"fuera:2026-10-28:principal-1\"]",
+       "—",
+       "—"
+      ],
+      [
+       "8",
+       "Banca · Colombia",
+       "Señal no encontrada",
+       "[\"meeting_while_away\", \"fuera:2026-11-04:riesgos-1\"]",
+       "—",
+       "—"
+      ],
+      [
+       "8",
+       "Banca · Colombia",
+       "Señal no encontrada",
+       "[\"trip_not_in_agenda\", \"viaje-agenda:AV9210:2026-10-27\"]",
+       "—",
+       "—"
+      ],
+      [
+       "8",
+       "Banca · Colombia",
+       "Señal no encontrada",
+       "[\"trip_not_in_agenda\", \"viaje-agenda:AV9341:2026-11-03\"]",
+       "—",
+       "—"
+      ],
+      [
+       "8",
+       "Banca · Colombia",
+       "Señal no encontrada",
+       "[\"trip_not_in_agenda\", \"viaje-agenda:AV9520:2026-10-28\"]",
+       "—",
+       "—"
+      ],
+      [
+       "8",
+       "Banca · Colombia",
+       "Señal no encontrada",
+       "[\"trip_not_in_agenda\", \"viaje-agenda:AV9527:2026-10-28\"]",
+       "—",
+       "—"
+      ],
+      [
+       "8",
+       "Banca · Colombia",
+       "Señal de más",
+       "[\"meeting_conflict\", \"cruce:2026-10-27:calificadora-1|vuelo-AV9217-1\"]",
+       "—",
+       "—"
+      ],
+      [
+       "8",
+       "Banca · Colombia",
+       "Señal de más",
+       "[\"meeting_conflict\", \"cruce:2026-11-05:gremio-1|vuelo-AV9342-1\"]",
+       "—",
+       "—"
       ]
      ],
      "en": [
@@ -654,6 +1027,358 @@
        "reuniones/comite-de-gerencia-2026-10-05 · decisions",
        "EA-9",
        "Test material"
+      ],
+      [
+       "8",
+       "Banking · Colombia",
+       "Signal missed",
+       "[\"agreement_without_date\", \"acuerdo-fecha:comite-de-presidencia:2026-10-05:A-10\"",
+       "—",
+       "—"
+      ],
+      [
+       "8",
+       "Banking · Colombia",
+       "Signal missed",
+       "[\"agreement_without_date\", \"acuerdo-fecha:comite-de-presidencia:2026-10-05:A-11\"",
+       "—",
+       "—"
+      ],
+      [
+       "8",
+       "Banking · Colombia",
+       "Signal missed",
+       "[\"agreement_without_date\", \"acuerdo-fecha:comite-de-presidencia:2026-10-05:A-7\"]",
+       "—",
+       "—"
+      ],
+      [
+       "8",
+       "Banking · Colombia",
+       "Signal missed",
+       "[\"agreement_without_date\", \"acuerdo-fecha:comite-de-presidencia:2026-10-05:A-8\"]",
+       "—",
+       "—"
+      ],
+      [
+       "8",
+       "Banking · Colombia",
+       "Signal missed",
+       "[\"agreement_without_date\", \"acuerdo-fecha:comite-de-presidencia:2026-10-05:A-9\"]",
+       "—",
+       "—"
+      ],
+      [
+       "8",
+       "Banking · Colombia",
+       "Signal missed",
+       "[\"agreement_without_date\", \"acuerdo-fecha:junta-directiva:2026-09-24:A-3\"]",
+       "—",
+       "—"
+      ],
+      [
+       "8",
+       "Banking · Colombia",
+       "Signal missed",
+       "[\"agreement_without_owner\", \"acuerdo-responsable:comite-de-presidencia:2026-10-0",
+       "—",
+       "—"
+      ],
+      [
+       "8",
+       "Banking · Colombia",
+       "Signal missed",
+       "[\"agreement_without_owner\", \"acuerdo-responsable:comite-de-presidencia:2026-10-0",
+       "—",
+       "—"
+      ],
+      [
+       "8",
+       "Banking · Colombia",
+       "Signal missed",
+       "[\"agreement_without_owner\", \"acuerdo-responsable:comite-de-presidencia:2026-10-0",
+       "—",
+       "—"
+      ],
+      [
+       "8",
+       "Banking · Colombia",
+       "Signal missed",
+       "[\"agreement_without_owner\", \"acuerdo-responsable:comite-de-presidencia:2026-10-0",
+       "—",
+       "—"
+      ],
+      [
+       "8",
+       "Banking · Colombia",
+       "Signal missed",
+       "[\"agreement_without_owner\", \"acuerdo-responsable:comite-de-presidencia:2026-10-0",
+       "—",
+       "—"
+      ],
+      [
+       "8",
+       "Banking · Colombia",
+       "Signal missed",
+       "[\"agreement_without_owner\", \"acuerdo-responsable:comite-de-presidencia:2026-10-0",
+       "—",
+       "—"
+      ],
+      [
+       "8",
+       "Banking · Colombia",
+       "Signal missed",
+       "[\"agreement_without_owner\", \"acuerdo-responsable:junta-directiva:2026-09-24:A-2\"",
+       "—",
+       "—"
+      ],
+      [
+       "8",
+       "Banking · Colombia",
+       "Signal missed",
+       "[\"commitment_overdue\", \"compromiso:comite-de-presidencia:2026-10-05:C-1\"]",
+       "—",
+       "—"
+      ],
+      [
+       "8",
+       "Banking · Colombia",
+       "Signal missed",
+       "[\"commitment_overdue\", \"compromiso:comite-de-presidencia:2026-10-05:C-2\"]",
+       "—",
+       "—"
+      ],
+      [
+       "8",
+       "Banking · Colombia",
+       "Signal missed",
+       "[\"commitment_overdue\", \"compromiso:comite-de-presidencia:2026-10-05:C-3\"]",
+       "—",
+       "—"
+      ],
+      [
+       "8",
+       "Banking · Colombia",
+       "Signal missed",
+       "[\"commitment_overdue\", \"compromiso:comite-de-presidencia:2026-10-05:C-4\"]",
+       "—",
+       "—"
+      ],
+      [
+       "8",
+       "Banking · Colombia",
+       "Signal missed",
+       "[\"commitment_overdue\", \"compromiso:comite-de-presidencia:2026-10-05:C-5\"]",
+       "—",
+       "—"
+      ],
+      [
+       "8",
+       "Banking · Colombia",
+       "Signal missed",
+       "[\"commitment_overdue\", \"compromiso:comite-de-presidencia:2026-10-05:C-6\"]",
+       "—",
+       "—"
+      ],
+      [
+       "8",
+       "Banking · Colombia",
+       "Signal missed",
+       "[\"commitment_overdue\", \"compromiso:junta-directiva:2026-09-24:C-1\"]",
+       "—",
+       "—"
+      ],
+      [
+       "8",
+       "Banking · Colombia",
+       "Signal missed",
+       "[\"commitment_rescheduled\", \"reprogramado:comite-de-presidencia:2026-10-05:C-7\"]",
+       "—",
+       "—"
+      ],
+      [
+       "8",
+       "Banking · Colombia",
+       "Signal missed",
+       "[\"commitment_rescheduled\", \"reprogramado:comite-de-presidencia:2026-10-05:C-8\"]",
+       "—",
+       "—"
+      ],
+      [
+       "8",
+       "Banking · Colombia",
+       "Signal missed",
+       "[\"commitment_rescheduled\", \"reprogramado:comite-de-presidencia:2026-10-05:C-9\"]",
+       "—",
+       "—"
+      ],
+      [
+       "8",
+       "Banking · Colombia",
+       "Signal missed",
+       "[\"commitment_rescheduled\", \"reprogramado:junta-directiva:2026-09-24:C-2\"]",
+       "—",
+       "—"
+      ],
+      [
+       "8",
+       "Banking · Colombia",
+       "Signal missed",
+       "[\"correspondence_unanswered\", \"correo:2026-10-08-supervisor\"]",
+       "—",
+       "—"
+      ],
+      [
+       "8",
+       "Banking · Colombia",
+       "Signal missed",
+       "[\"correspondence_unanswered\", \"correo:2026-10-14-solicitud-1\"]",
+       "—",
+       "—"
+      ],
+      [
+       "8",
+       "Banking · Colombia",
+       "Signal missed",
+       "[\"correspondence_unanswered\", \"correo:2026-10-15-solicitud-2\"]",
+       "—",
+       "—"
+      ],
+      [
+       "8",
+       "Banking · Colombia",
+       "Signal missed",
+       "[\"correspondence_unanswered\", \"correo:2026-10-16-solicitud-3\"]",
+       "—",
+       "—"
+      ],
+      [
+       "8",
+       "Banking · Colombia",
+       "Signal missed",
+       "[\"correspondence_unanswered\", \"correo:2026-10-17-solicitud-4\"]",
+       "—",
+       "—"
+      ],
+      [
+       "8",
+       "Banking · Colombia",
+       "Signal missed",
+       "[\"correspondence_unanswered\", \"correo:2026-10-18-solicitud-5\"]",
+       "—",
+       "—"
+      ],
+      [
+       "8",
+       "Banking · Colombia",
+       "Signal missed",
+       "[\"decision_deadline\", \"decision:comite-de-presidencia:2026-10-05:D-1\"]",
+       "—",
+       "—"
+      ],
+      [
+       "8",
+       "Banking · Colombia",
+       "Signal missed",
+       "[\"decision_deadline\", \"decision:comite-de-presidencia:2026-10-05:D-2\"]",
+       "—",
+       "—"
+      ],
+      [
+       "8",
+       "Banking · Colombia",
+       "Signal missed",
+       "[\"decision_deadline\", \"decision:junta-directiva:2026-09-24:D-1\"]",
+       "—",
+       "—"
+      ],
+      [
+       "8",
+       "Banking · Colombia",
+       "Signal missed",
+       "[\"meeting_during_flight\", \"vuelo:AV9217:calificadora-1\"]",
+       "—",
+       "—"
+      ],
+      [
+       "8",
+       "Banking · Colombia",
+       "Signal missed",
+       "[\"meeting_during_flight\", \"vuelo:AV9342:gremio-1\"]",
+       "—",
+       "—"
+      ],
+      [
+       "8",
+       "Banking · Colombia",
+       "Signal missed",
+       "[\"meeting_while_away\", \"fuera:2026-10-27:sindicato-1\"]",
+       "—",
+       "—"
+      ],
+      [
+       "8",
+       "Banking · Colombia",
+       "Signal missed",
+       "[\"meeting_while_away\", \"fuera:2026-10-28:principal-1\"]",
+       "—",
+       "—"
+      ],
+      [
+       "8",
+       "Banking · Colombia",
+       "Signal missed",
+       "[\"meeting_while_away\", \"fuera:2026-11-04:riesgos-1\"]",
+       "—",
+       "—"
+      ],
+      [
+       "8",
+       "Banking · Colombia",
+       "Signal missed",
+       "[\"trip_not_in_agenda\", \"viaje-agenda:AV9210:2026-10-27\"]",
+       "—",
+       "—"
+      ],
+      [
+       "8",
+       "Banking · Colombia",
+       "Signal missed",
+       "[\"trip_not_in_agenda\", \"viaje-agenda:AV9341:2026-11-03\"]",
+       "—",
+       "—"
+      ],
+      [
+       "8",
+       "Banking · Colombia",
+       "Signal missed",
+       "[\"trip_not_in_agenda\", \"viaje-agenda:AV9520:2026-10-28\"]",
+       "—",
+       "—"
+      ],
+      [
+       "8",
+       "Banking · Colombia",
+       "Signal missed",
+       "[\"trip_not_in_agenda\", \"viaje-agenda:AV9527:2026-10-28\"]",
+       "—",
+       "—"
+      ],
+      [
+       "8",
+       "Banking · Colombia",
+       "Extra signal",
+       "[\"meeting_conflict\", \"cruce:2026-10-27:calificadora-1|vuelo-AV9217-1\"]",
+       "—",
+       "—"
+      ],
+      [
+       "8",
+       "Banking · Colombia",
+       "Extra signal",
+       "[\"meeting_conflict\", \"cruce:2026-11-05:gremio-1|vuelo-AV9342-1\"]",
+       "—",
+       "—"
       ]
      ]
     }
@@ -770,11 +1495,11 @@
    },
    "parrafos": {
     "es": [
-     "Las 7 rondas usaron 63,4 millones de tokens: 62,1 millones en las corridas calificadas y 1,2 en las que se repitieron después de corregir un defecto. En promedio, 2,8 millones por entidad.",
+     "Las 8 rondas usaron 65,7 millones de tokens: 64,5 millones en las corridas calificadas y 1,2 en las que se repitieron después de corregir un defecto. En promedio, 2,7 millones por entidad.",
      "El material es sintético. Si una versión es estable o de laboratorio lo dice esta evidencia, no su número: estable, con el piso del margen del 95 % en 95 % o más en señales y en datos sobre la corrida más reciente de cada entidad, y ninguna señal en los controles (decisión 0020)."
     ],
     "en": [
-     "The 7 rounds used 63.4 million tokens: 62.1 million in the graded runs and 1.2 in the ones repeated after fixing a defect. On average, 2.8 million per entity.",
+     "The 8 rounds used 65.7 million tokens: 64.5 million in the graded runs and 1.2 in the ones repeated after fixing a defect. On average, 2.7 million per entity.",
      "The material is synthetic. Whether a version is stable or laboratory is said by this evidence, not its number: stable, with the floor of the 95% margin at 95% or more for signals and data over each entity's most recent run, and no signal in the controls (decision 0020)."
     ]
    }

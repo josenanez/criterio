@@ -1,14 +1,14 @@
 # Análisis estadístico de las pruebas · familia CMO
 
-Generado por `scripts/analisis_familias.py` desde `tests/evidencias/familias/cmo/` · ronda más reciente: 9 · [English](ANALISIS.md)
+Generado por `scripts/analisis_familias.py` desde `tests/evidencias/familias/cmo/` · ronda más reciente: 10 · [English](ANALISIS.md)
 
 No se edita a mano: cada cifra sale de la evidencia y el análisis se regenera con cada ronda.
 
 ## En una mirada
 
-La ronda más reciente, la 9, parcial, sobre 2 de las 10 entidades del material: 2 de 2 señales sembradas encontradas (margen del 95 %: 34,2–100 %) y 0 de más; 0 de 0 datos extraídos bien (—, margen del 95 %: —); y 1 de 1 entidades de control sin ninguna señal.
+La ronda más reciente, la 10, parcial, sobre 1 de las 10 entidades del material: 20 de 20 señales sembradas encontradas (margen del 95 %: 83,8–100 %) y 0 de más; 0 de 0 datos extraídos bien (—, margen del 95 %: —); y 0 de 0 entidades de control sin ninguna señal.
 
-Sumando las rondas 1–9, 224 de 224 señales encontradas, 0 de más y 785 de 785 datos bien. Las rondas repiten el mismo material: no son muestras independientes, y el margen se calcula sobre los casos de cada una.
+Sumando las rondas 1–10, 244 de 244 señales encontradas, 0 de más y 785 de 785 datos bien. Las rondas repiten el mismo material: no son muestras independientes, y el margen se calcula sobre los casos de cada una.
 
 ## Qué se probó y cómo
 
@@ -18,19 +18,19 @@ Cobertura: de las señales sembradas, cuántas encontró. Precisión: de las que
 
 |   |   |
 |---|---|
-| Rondas | 9; la más reciente, la 9, es parcial |
-| Material | Manufactura · México |
-| Entidades de control | Control · México |
-| Corridas de una entidad | 19 |
-| Señales sembradas | 224 |
+| Rondas | 10; la más reciente, la 10, es parcial |
+| Material | Banca · Perú |
+| Entidades de control |  |
+| Corridas de una entidad | 20 |
+| Señales sembradas | 244 |
 | Datos calificados | 785 |
 
-## Resultados acumulados · rondas 1–9
+## Resultados acumulados · rondas 1–10
 
 | Métrica | Casos | Resultado | Margen del 95 % |
 |---|---|---|---|
-| Señales · cobertura | 224 de 224 | 100 % | 98,3–100 % |
-| Señales · precisión | 224 de 224 | 100 % | 98,3–100 % |
+| Señales · cobertura | 244 de 244 | 100 % | 98,4–100 % |
+| Señales · precisión | 244 de 244 | 100 % | 98,4–100 % |
 | Extracción · datos correctos | 785 de 785 | 100 % | 99,5–100 % |
 | Control · sin ninguna señal | 6 de 6 | 100 % | 60,9–100 % |
 
@@ -51,24 +51,24 @@ Una ronda que no corre todas las entidades es parcial: la primera, pequeña, ant
 | 7 | 1 | 100 % | 100 % | 100 % | 0 de 0 | 7,1 M | 0 |
 | 8 | 2 | 100 % | 100 % | — | 1 de 1 | 2,9 M | 0 |
 | 9 | 2 | 100 % | 100 % | — | 1 de 1 | 2,5 M | 0 |
+| 10 | 1 | 100 % | 100 % | — | 0 de 0 | 1 M | 0 |
 
-## La ronda más reciente · ronda 9
+## La ronda más reciente · ronda 10
 
 | Métrica | Casos | Resultado | Margen del 95 % |
 |---|---|---|---|
-| Señales · cobertura | 2 de 2 | 100 % | 34,2–100 % |
-| Señales · precisión | 2 de 2 | 100 % | 34,2–100 % |
+| Señales · cobertura | 20 de 20 | 100 % | 83,8–100 % |
+| Señales · precisión | 20 de 20 | 100 % | 83,8–100 % |
 | Extracción · datos correctos | 0 de 0 | — | — |
-| Control · sin ninguna señal | 1 de 1 | 100 % | 20,6–100 % |
+| Control · sin ninguna señal | 0 de 0 | — | — |
 
-## Por industria y país · ronda 9
+## Por industria y país · ronda 10
 
 | Material | Agentes | Señales | De más | Extracción | Tokens |
 |---|---|---|---|---|---|
-| Manufactura · México | Próspero | 2 de 2 | 0 | 0 de 0 | 1,3 M |
-| Control · México | Próspero | 0 de 0 | 0 | 0 de 0 | 1,2 M |
+| Banca · Perú | Lucía | 20 de 20 | 0 | 0 de 0 | 1 M |
 
-## Lo que falló, uno por uno · rondas 1–9
+## Lo que falló, uno por uno · rondas 1–10
 
 Ninguna falla.
 
@@ -92,7 +92,7 @@ Ninguna falla.
 
 ## Consumo y próximo paso
 
-Las 9 rondas usaron 114,1 millones de tokens: 107,1 millones en las corridas calificadas y 7 en las que se repitieron después de corregir un defecto. En promedio, 5,6 millones por entidad.
+Las 10 rondas usaron 115,1 millones de tokens: 108,1 millones en las corridas calificadas y 7 en las que se repitieron después de corregir un defecto. En promedio, 5,4 millones por entidad.
 
 El material es sintético. Si una versión es estable o de laboratorio lo dice esta evidencia, no su número: estable, con el piso del margen del 95 % en 95 % o más en señales y en datos sobre la corrida más reciente de cada entidad, y ninguna señal en los controles (decisión 0020).
 

@@ -34,6 +34,7 @@ Cada fila es una entidad del material corrida por los agentes con `tests/ronda_f
 | ronda-18 | [cooperativas](ronda-18/cooperativas/) | cooperativas · EC | constanza, fidel · enfocada: board-minutes, due-diligence, litigation-watch | 3 de 3 · 0 de más | 0 de 0 | 3.33 M + 3.51 M repetidos |
 | ronda-18 | [oil-gas-ar](ronda-18/oil-gas-ar/) | oil-gas · AR | constanza, fidel · enfocada: board-minutes, due-diligence, litigation-watch | 2 de 2 · 0 de más | 0 de 0 | 2.66 M |
 | ronda-18 | [retail](ronda-18/retail/) | retail · CO | constanza, fidel · enfocada: board-minutes, due-diligence, litigation-watch | 2 de 2 · 0 de más | 0 de 0 | 2.88 M |
+| ronda-19 | [banca-en](ronda-19/banca-en/) | banca · CO | fidel · enfocada: legal-setup · en inglés: 1 de 1 reportes | 7 de 7 · 0 de más | 0 de 0 | 0.96 M |
 | ronda-2 | [banca](ronda-2/banca/) | banca · CO | constanza, fidel | 10 de 10 · 0 de más | 131 de 132 | 7.93 M |
 | ronda-2 | [control-co](ronda-2/control-co/) | control · CO | constanza, fidel | 0 de 0 · 0 de más | 128 de 132 | 5.30 M |
 | ronda-2 | [control-ec](ronda-2/control-ec/) | control · EC | constanza, fidel | 0 de 0 · 0 de más | 134 de 134 | 7.72 M |

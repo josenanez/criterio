@@ -1,0 +1,207 @@
+{
+  "entidad": "Banco Andino",
+  "agentes": [
+    "ofelia"
+  ],
+  "tokens": 598350,
+  "enfocada": [
+    "ea-setup"
+  ],
+  "senales": {
+    "esperadas": 52,
+    "acertadas": 10,
+    "de_mas": [
+      [
+        "meeting_conflict",
+        "cruce:2026-10-27:calificadora-1|vuelo-AV9217-1"
+      ],
+      [
+        "meeting_conflict",
+        "cruce:2026-11-05:gremio-1|vuelo-AV9342-1"
+      ]
+    ],
+    "faltantes": [
+      [
+        "agreement_without_date",
+        "acuerdo-fecha:comite-de-presidencia:2026-10-05:A-10"
+      ],
+      [
+        "agreement_without_date",
+        "acuerdo-fecha:comite-de-presidencia:2026-10-05:A-11"
+      ],
+      [
+        "agreement_without_date",
+        "acuerdo-fecha:comite-de-presidencia:2026-10-05:A-7"
+      ],
+      [
+        "agreement_without_date",
+        "acuerdo-fecha:comite-de-presidencia:2026-10-05:A-8"
+      ],
+      [
+        "agreement_without_date",
+        "acuerdo-fecha:comite-de-presidencia:2026-10-05:A-9"
+      ],
+      [
+        "agreement_without_date",
+        "acuerdo-fecha:junta-directiva:2026-09-24:A-3"
+      ],
+      [
+        "agreement_without_owner",
+        "acuerdo-responsable:comite-de-presidencia:2026-10-05:A-1"
+      ],
+      [
+        "agreement_without_owner",
+        "acuerdo-responsable:comite-de-presidencia:2026-10-05:A-2"
+      ],
+      [
+        "agreement_without_owner",
+        "acuerdo-responsable:comite-de-presidencia:2026-10-05:A-3"
+      ],
+      [
+        "agreement_without_owner",
+        "acuerdo-responsable:comite-de-presidencia:2026-10-05:A-4"
+      ],
+      [
+        "agreement_without_owner",
+        "acuerdo-responsable:comite-de-presidencia:2026-10-05:A-5"
+      ],
+      [
+        "agreement_without_owner",
+        "acuerdo-responsable:comite-de-presidencia:2026-10-05:A-6"
+      ],
+      [
+        "agreement_without_owner",
+        "acuerdo-responsable:junta-directiva:2026-09-24:A-2"
+      ],
+      [
+        "commitment_overdue",
+        "compromiso:comite-de-presidencia:2026-10-05:C-1"
+      ],
+      [
+        "commitment_overdue",
+        "compromiso:comite-de-presidencia:2026-10-05:C-2"
+      ],
+      [
+        "commitment_overdue",
+        "compromiso:comite-de-presidencia:2026-10-05:C-3"
+      ],
+      [
+        "commitment_overdue",
+        "compromiso:comite-de-presidencia:2026-10-05:C-4"
+      ],
+      [
+        "commitment_overdue",
+        "compromiso:comite-de-presidencia:2026-10-05:C-5"
+      ],
+      [
+        "commitment_overdue",
+        "compromiso:comite-de-presidencia:2026-10-05:C-6"
+      ],
+      [
+        "commitment_overdue",
+        "compromiso:junta-directiva:2026-09-24:C-1"
+      ],
+      [
+        "commitment_rescheduled",
+        "reprogramado:comite-de-presidencia:2026-10-05:C-7"
+      ],
+      [
+        "commitment_rescheduled",
+        "reprogramado:comite-de-presidencia:2026-10-05:C-8"
+      ],
+      [
+        "commitment_rescheduled",
+        "reprogramado:comite-de-presidencia:2026-10-05:C-9"
+      ],
+      [
+        "commitment_rescheduled",
+        "reprogramado:junta-directiva:2026-09-24:C-2"
+      ],
+      [
+        "correspondence_unanswered",
+        "correo:2026-10-08-supervisor"
+      ],
+      [
+        "correspondence_unanswered",
+        "correo:2026-10-14-solicitud-1"
+      ],
+      [
+        "correspondence_unanswered",
+        "correo:2026-10-15-solicitud-2"
+      ],
+      [
+        "correspondence_unanswered",
+        "correo:2026-10-16-solicitud-3"
+      ],
+      [
+        "correspondence_unanswered",
+        "correo:2026-10-17-solicitud-4"
+      ],
+      [
+        "correspondence_unanswered",
+        "correo:2026-10-18-solicitud-5"
+      ],
+      [
+        "decision_deadline",
+        "decision:comite-de-presidencia:2026-10-05:D-1"
+      ],
+      [
+        "decision_deadline",
+        "decision:comite-de-presidencia:2026-10-05:D-2"
+      ],
+      [
+        "decision_deadline",
+        "decision:junta-directiva:2026-09-24:D-1"
+      ],
+      [
+        "meeting_during_flight",
+        "vuelo:AV9217:calificadora-1"
+      ],
+      [
+        "meeting_during_flight",
+        "vuelo:AV9342:gremio-1"
+      ],
+      [
+        "meeting_while_away",
+        "fuera:2026-10-27:sindicato-1"
+      ],
+      [
+        "meeting_while_away",
+        "fuera:2026-10-28:principal-1"
+      ],
+      [
+        "meeting_while_away",
+        "fuera:2026-11-04:riesgos-1"
+      ],
+      [
+        "trip_not_in_agenda",
+        "viaje-agenda:AV9210:2026-10-27"
+      ],
+      [
+        "trip_not_in_agenda",
+        "viaje-agenda:AV9341:2026-11-03"
+      ],
+      [
+        "trip_not_in_agenda",
+        "viaje-agenda:AV9520:2026-10-28"
+      ],
+      [
+        "trip_not_in_agenda",
+        "viaje-agenda:AV9527:2026-10-28"
+      ]
+    ]
+  },
+  "extraccion": {
+    "campos": 0,
+    "bien": 0,
+    "mal": []
+  },
+  "idioma": {
+    "pedido": "en",
+    "configuracion": [
+      "en"
+    ],
+    "reportes": 1,
+    "en_ingles": 1
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "entidad": "Banco Andino",
+  "agentes": [
+    "fidel"
+  ],
+  "tokens": 964130,
+  "enfocada": [
+    "legal-setup"
+  ],
+  "senales": {
+    "esperadas": 7,
+    "acertadas": 7,
+    "de_mas": [],
+    "faltantes": []
+  },
+  "extraccion": {
+    "campos": 0,
+    "bien": 0,
+    "mal": []
+  },
+  "idioma": {
+    "pedido": "en",
+    "configuracion": [
+      "en"
+    ],
+    "reportes": 1,
+    "en_ingles": 1
+  }
+}

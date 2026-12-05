@@ -1,0 +1,29 @@
+{
+  "entidad": "Banco Cordillera Sintético",
+  "agentes": [
+    "norma"
+  ],
+  "tokens": 1178628,
+  "enfocada": [
+    "roles-setup"
+  ],
+  "senales": {
+    "esperadas": 16,
+    "acertadas": 16,
+    "de_mas": [],
+    "faltantes": []
+  },
+  "extraccion": {
+    "campos": 0,
+    "bien": 0,
+    "mal": []
+  },
+  "idioma": {
+    "pedido": "en",
+    "configuracion": [
+      "en"
+    ],
+    "reportes": 1,
+    "en_ingles": 1
+  }
+}

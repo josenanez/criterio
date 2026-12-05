@@ -1,0 +1,29 @@
+{
+  "entidad": "Soluciones Digitales Andinas",
+  "agentes": [
+    "augusto"
+  ],
+  "tokens": 1069759,
+  "enfocada": [
+    "sales-setup"
+  ],
+  "senales": {
+    "esperadas": 13,
+    "acertadas": 13,
+    "de_mas": [],
+    "faltantes": []
+  },
+  "extraccion": {
+    "campos": 0,
+    "bien": 0,
+    "mal": []
+  },
+  "idioma": {
+    "pedido": "en",
+    "configuracion": [
+      "en"
+    ],
+    "reportes": 1,
+    "en_ingles": 1
+  }
+}

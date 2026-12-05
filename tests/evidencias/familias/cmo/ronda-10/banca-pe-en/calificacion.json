@@ -1,0 +1,29 @@
+{
+  "entidad": "Banco Altiplano Sintético",
+  "agentes": [
+    "lucia"
+  ],
+  "tokens": 973597,
+  "enfocada": [
+    "claims-setup"
+  ],
+  "senales": {
+    "esperadas": 20,
+    "acertadas": 20,
+    "de_mas": [],
+    "faltantes": []
+  },
+  "extraccion": {
+    "campos": 0,
+    "bien": 0,
+    "mal": []
+  },
+  "idioma": {
+    "pedido": "en",
+    "configuracion": [
+      "en"
+    ],
+    "reportes": 1,
+    "en_ingles": 1
+  }
+}
