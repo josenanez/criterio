@@ -44,6 +44,7 @@ here: they come from [`familia.json`](familia.json), [`carpetas.json`](carpetas.
 | `plan_hours_exceed_capacity` | The plan's hours exceed the team's available hours in the period |
 | `topical_requirement_missing` | An assurance engagement on cybersecurity or third parties does not carry the topical requirement in force in its program |
 | `external_assessment_overdue` | The last external quality assessment is more than five years old (Standard 8.4) |
+| `risk_unit_not_in_universe` | A matrix risk sits in a unit the audit universe does not have |
 
 **Justo · Audit engagements**
 
@@ -72,6 +73,8 @@ here: they come from [`familia.json`](familia.json), [`carpetas.json`](carpetas.
 | `finding_repeated` | The same condition, in the same process, appears again after its finding was closed |
 | `risk_accepted_not_escalated` | Management accepted a risk above appetite and there is no record that it was discussed with senior management or, if unresolved, that it reached the board (Standard 11.5) |
 | `external_finding_untracked` | A finding from the statutory auditor, the external auditor or the supervisor is not in the register with its plan |
+| `supervisor_request_overdue` | A supervisor request is past its deadline with no answer |
+| `supervisor_response_late` | A supervisor request was answered after its deadline |
 <!-- /cae:senales -->
 
 ## Prudencia's commands, in order of importance
@@ -82,11 +85,12 @@ here: they come from [`familia.json`](familia.json), [`carpetas.json`](carpetas.
 | 0 | `plan-setup` | The root folder. Questions: entity and its tax ID, country, the period, the rotation cycle of each risk level, from which rating a risk is high, who approves the plan under the charter, the date of the last risk assessment and of the last external quality assessment | Inventory of what is there; processes the universe, the risk matrix and the plan in `10-plan/` and says how many rows it recognises; compares the folder with the recommended structure; creates, moves or renames nothing | Configuration saved; inventory by folder; the recognised tables; the period's first record |
 | 1 | `plan-scan` | The universe, the matrix, the plan, the minutes and the team's capacity in `10-plan/`, and the period's record | Brings each new set of minutes into the record —which engagement it adds, cancels or postpones and who approved it—, with its citation; recalculates the signals | What went into the record; the minutes not yet in it; the new signals; what could not be processed and why |
 | 2 | `plan-coverage` | The risk matrix, the audit universe and the plan in `10-plan/`, with the cycle in the configuration | Matches each high risk with the plan's engagements and each unit in the universe with its last engagement; checks that the plan considers IT governance, fraud and compliance and ethics, and that the risk assessment is under a year old | High risks with no engagement, units past their cycle, areas not considered and the age of the risk assessment |
-| 3 | `plan-status` | The plan in `10-plan/` and the minutes in the record | Each engagement against its start and close dates, and each change to the plan against the minutes that approve it | Late engagements and unapproved changes, each with its date and citation |
-| 4 | `plan-capacity` | The plan and the team's capacity in `10-plan/` | Adds up the plan's hours and the team's available hours in the period; checks that each assurance engagement on cybersecurity or third parties carries its topical requirement in force | Plan hours against available hours and the engagements without their topical requirement |
-| 5 | `quality-status` | The date of the last external quality assessment, from the configuration or `00-referencia/` | Counts the years since the last external assessment against the five that Standard 8.4 sets | The date of the last one, of the next one and how long is left or how long has passed |
-| 6 | `plan-wake` | The configuration and the run log | Decides whether the plan needs processing —new documents or the weekly review— or a report with open signals, and runs it; if nothing is due, it stays quiet | What ran and why, or nothing |
-| 7 | `share-findings` | The trail of this agent's runs in this folder | Builds a summary with no data —which commands ran, how many signals, what could not be processed— and asks whether to share it; nothing is sent on its own | The summary and the question |
+| 3 | `universe-check` | The audit universe and the risk matrix in `10-plan/` | Looks up each matrix unit in the universe, by code or name | The risks left outside the universe |
+| 4 | `plan-status` | The plan in `10-plan/` and the minutes in the record | Each engagement against its start and close dates, and each change to the plan against the minutes that approve it | Late engagements and unapproved changes, each with its date and citation |
+| 5 | `plan-capacity` | The plan and the team's capacity in `10-plan/` | Adds up the plan's hours and the team's available hours in the period; checks that each assurance engagement on cybersecurity or third parties carries its topical requirement in force | Plan hours against available hours and the engagements without their topical requirement |
+| 6 | `quality-status` | The date of the last external quality assessment, from the configuration or `00-referencia/` | Counts the years since the last external assessment against the five that Standard 8.4 sets | The date of the last one, of the next one and how long is left or how long has passed |
+| 7 | `plan-wake` | The configuration and the run log | Decides whether the plan needs processing —new documents or the weekly review— or a report with open signals, and runs it; if nothing is due, it stays quiet | What ran and why, or nothing |
+| 8 | `share-findings` | The trail of this agent's runs in this folder | Builds a summary with no data —which commands ran, how many signals, what could not be processed— and asks whether to share it; nothing is sent on its own | The summary and the question |
 <!-- /cae:comandos-prudencia -->
 
 ## Justo's commands, in order of importance
@@ -114,9 +118,10 @@ here: they come from [`familia.json`](familia.json), [`carpetas.json`](carpetas.
 | 1 | `remediation-scan` | The findings register, the evidence, the accepted risks and the external reports in `30-seguimiento/`, and the period's record | Brings each new piece of evidence and explanation of delay, and the findings of each external report, into the record, with their citation; recalculates the signals | What went into the record; the documents not yet in it; the new signals; what could not be processed and why |
 | 2 | `action-status` | The findings register in `30-seguimiento/` and the record | Each action plan against its owner, its date and its reschedules; the overdue ones, with their evidence or the documented explanation of the delay | Plans with no owner or date, the overdue ones and those pushed back more than the methodology allows, with the days |
 | 3 | `closure-check` | The findings register, the evidence in `30-seguimiento/` and the earlier findings | Checks that each closure has its evidence and its audit validation, and looks for the same condition in the same process among findings already closed | Closures with no evidence or validation and findings that come back, with both citations |
-| 4 | `committee-brief` | The findings register, the accepted-risk register and the external reports in `30-seguimiento/` | Gathers what is overdue, what repeats, the risks accepted above appetite that did not reach senior management or the board (Standard 11.5) and the external findings missing from the register | The brief for the committee, each point with its citation; no audit conclusion |
-| 5 | `remediation-wake` | The configuration and the run log | Decides whether follow-up needs processing —new documents or the weekly review— or a report with open signals, and runs it; if nothing is due, it stays quiet | What ran and why, or nothing |
-| 6 | `share-findings` | The trail of this agent's runs in this folder | Builds a summary with no data —which commands ran, how many signals, what could not be processed— and asks whether to share it; nothing is sent on its own | The summary and the question |
+| 4 | `supervisor-check` | `30-seguimiento/requerimientos`: each request with its deadline and answer | Compares each request's answer with its deadline | Each request with its deadline and answer |
+| 5 | `committee-brief` | The findings register, the accepted-risk register and the external reports in `30-seguimiento/` | Gathers what is overdue, what repeats, the risks accepted above appetite that did not reach senior management or the board (Standard 11.5) and the external findings missing from the register | The brief for the committee, each point with its citation; no audit conclusion |
+| 6 | `remediation-wake` | The configuration and the run log | Decides whether follow-up needs processing —new documents or the weekly review— or a report with open signals, and runs it; if nothing is due, it stays quiet | What ran and why, or nothing |
+| 7 | `share-findings` | The trail of this agent's runs in this folder | Builds a summary with no data —which commands ran, how many signals, what could not be processed— and asks whether to share it; nothing is sent on its own | The summary and the question |
 <!-- /cae:comandos-remedios -->
 
 ## Third-party figures

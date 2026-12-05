@@ -48,6 +48,7 @@ periodo, un proyecto, una ruta—, lo pide el propio comando.
 | El seguimiento de los hallazgos · Qué cambió en el seguimiento | `/criterio-remediation:remediation-scan` | Procesa lo que cambió en el seguimiento, lleva cada evidencia, explicación y hallazgo externo a la ficha del periodo y dice qué señales nuevas aparecieron |
 | El seguimiento de los hallazgos · Los planes contra su fecha | `/criterio-remediation:action-status` | Cada plan de acción contra su responsable, su fecha y sus reprogramaciones: los que no tienen plan, los vencidos y los que se corren una y otra vez |
 | El seguimiento de los hallazgos · Cada cierre contra su evidencia | `/criterio-remediation:closure-check` | Cada cierre contra su evidencia y su validación, y los hallazgos que vuelven en el mismo proceso |
+| El seguimiento de los hallazgos · Los requerimientos del supervisor | `/criterio-remediation:supervisor-check` | Los requerimientos del supervisor vencidos sin respuesta y los respondidos tarde |
 | El seguimiento de los hallazgos · Lo que el comité tiene que saber | `/criterio-remediation:committee-brief` | Lo que el comité de auditoría tiene que saber: lo vencido, lo repetido, los riesgos aceptados sin escalar y los hallazgos externos fuera del registro |
 | Compartir · Compartir hallazgos | `/criterio-remediation:share-findings` | Arma un resumen sin datos de lo que corrió este agente en esta carpeta y pregunta si quieres compartirlo; nada se envía |
 

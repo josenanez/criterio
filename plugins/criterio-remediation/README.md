@@ -36,7 +36,7 @@ You are responsible for following up findings. She comes with each action plan n
 **What it can answer:** which plan expired with no evidence, which was pushed back more than allowed, which closure has no evidence or validation, which finding repeats, which accepted risk was not escalated and which external finding is missing from the register.
 
 <!-- cae:comandos · generado por scripts/familias.py; no se edita a mano -->
-### The eight commands
+### The nine commands
 
 > They are typed with the plugin prefix: `/criterio-remediation:` and autocomplete does the rest. It is the only form that resolves in a Claude Code session.
 
@@ -47,6 +47,7 @@ You are responsible for following up findings. She comes with each action plan n
 | `/criterio-remediation:remediation-scan` | The period's record up to date |
 | `/criterio-remediation:action-status` | Which plan is overdue and since when |
 | `/criterio-remediation:closure-check` | Which closure does not hold and which finding repeats |
+| `/criterio-remediation:supervisor-check` | No supervisor request left unanswered on time |
 | `/criterio-remediation:committee-brief` | The committee material, for the chief audit executive to take |
 | `/criterio-remediation:remediation-wake` | Follow-up up to date without anyone remembering |
 | `/criterio-remediation:share-findings` | A summary with no data, only on a yes |
@@ -55,7 +56,7 @@ You are responsible for following up findings. She comes with each action plan n
 `remediation-setup` goes first because the others need it, and `remediation-wake` is the one you put on a clock.
 
 <!-- cae:skills · generado por scripts/familias.py; no se edita a mano -->
-### The three skills
+### The four skills
 
 They load on their own when the subject comes up. They are the knowledge the commands share, and they are consulted like a manual.
 
@@ -64,6 +65,7 @@ They load on their own when the subject comes up. They are the knowledge the com
 | `audit-intake` | The recommended structure of the audit folder, what goes in each folder and which agent uses it, how engagements are named and what to do with what does not fit | Copy of Prudencia's · also in Justo |
 | `audit-methodology` | The audit methodology in the configuration: the cycles by risk level, the priority scale with its impact and likelihood, who approves the plan, the program and the papers, and how many reschedules are allowed | Copy of Prudencia's · also in Justo |
 | `follow-up-record` | How each piece of implementation evidence, each explanation of delay and each finding in an external report goes into the record, with the citation | Own |
+| `regulator-requests` | Supervisor requests against their deadline | Own |
 <!-- /cae:skills -->
 
 ## What it costs today

@@ -429,6 +429,14 @@
       "key": "evaluacion_de_riesgos"
     },
     {
+      "signal": "supervisor_request_overdue",
+      "key": "requerimiento:rs_03"
+    },
+    {
+      "signal": "supervisor_response_late",
+      "key": "respuesta:rs_04"
+    },
+    {
       "signal": "topical_requirement_missing",
       "key": "tematico:TR-02:ciberseguridad"
     },

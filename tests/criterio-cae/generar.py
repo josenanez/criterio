@@ -276,6 +276,27 @@ def _hoja(h: dict) -> str:
     return f"\n## Hallazgo {h['id']}\n\n" + "\n".join(f"- {f}" for f in filas) + "\n"
 
 
+# Las unidades de la matriz que no están en el universo (audit-universe) y los requerimientos del supervisor.
+UNIVERSO_FUERA = {"banca-co", "cooperativa-pe", "seguros-cl", "manufactura-mx"}
+REQUERIMIENTOS = {"banca-co": ["vencido"], "banca-mx": ["tarde"], "cooperativa-ec": ["vencido", "tarde"], "seguros-cl": ["tarde"], "publica-co": ["vencido"]}
+
+
+def requerimientos_material(e: dict, docs: Path, esp) -> None:
+    if e["pais"] == "BR":
+        return
+    s = REQUERIMIENTOS.get(e["carpeta"], [])
+    filas = [["requerimiento", "supervisor", "tema", "recibido", "plazo", "respondido"],
+             ["RS-01", "Supervisor", "Gestión de riesgos", "2026-08-01", "2026-08-20", "2026-08-18"],
+             ["RS-02", "Supervisor", "Seguridad de la información", "2026-11-02", "2026-12-15", ""]]   # aún en plazo
+    if "vencido" in s:
+        filas.append(["RS-03", "Supervisor", "Cartera", "2026-09-15", "2026-10-15", ""])
+        esp("supervisor_request_overdue", "requerimiento:rs_03")
+    if "tarde" in s:
+        filas.append(["RS-04", "Supervisor", "Liquidez", "2026-09-01", "2026-09-20", "2026-09-29"])
+        esp("supervisor_response_late", "respuesta:rs_04")
+    _xlsx(filas, docs / "30-seguimiento" / "requerimientos.xlsx")
+
+
 # El muestreo (audit-sampling): las muestras de cada entidad y sus poblaciones.
 MUESTREO = {"banca-co": ["no_reproduce", "sin_semilla"], "cooperativa-pe": ["bajo_minimo"], "banca-mx": ["no_reproduce"], "seguros-cl": ["sin_semilla"],
             "banca-pa": ["bajo_minimo", "no_reproduce"], "mineria-pe": ["sin_semilla"], "publica-co": ["no_reproduce"]}
@@ -348,6 +369,9 @@ def construir(e: dict) -> dict:
                 ["U-05", "Cumplimiento", "Alto", "2025-12-01"],
                 ["U-06", "Proveedores", "Medio", "2025-01-15"],
                 ["U-10", "Canales físicos", "Bajo", "" if "unidad" in s and e["carpeta"] != "seguros-br" else "2024-05-01"]]
+    if control:
+        # En el control, los pagos a proveedores son su propia unidad, y está en el universo (audit-universe).
+        universo.append(["U-07", "Pagos a proveedores", "Alto", "2025-11-01"])
     if "unidad" in s:
         esp("auditable_unit_overdue", "unidad:U-03")
         if e["carpeta"] != "seguros-br":
@@ -360,8 +384,12 @@ def construir(e: dict) -> dict:
               ["R-04", "Lavado de activos", "Crítico", "U-05"],
               ["R-05", "Error en la liquidación de nómina", "Medio", "U-04"]]
     if "riesgo" in s:
-        matriz.append(["R-06", "Pérdida de información de clientes", "Crítico", "U-09"])
+        matriz.append(["R-06", "Pérdida de información de clientes", "Crítico", "U-10"])
         esp("high_risk_not_covered", "riesgo:R-06")
+    if e["carpeta"] in UNIVERSO_FUERA:
+        # Un riesgo medio en una unidad que el universo auditable no tiene (audit-universe).
+        matriz.append(["R-07", "Interrupción de la continuidad del negocio", "Medio", "U-11"])
+        esp("risk_unit_not_in_universe", "universo:R-07")
     _xlsx(matriz, docs / "10-plan" / "matriz_de_riesgos.xlsx")
 
     plan = [["Trabajo", "Nombre", "Unidad", "Riesgos", "Tipo", "Tema", "Inicio", "Cierre", "Estado", "Horas", "Requisito temático", "Cambio"],
@@ -536,6 +564,7 @@ def construir(e: dict) -> dict:
                                                  "source": "30-seguimiento/H-03/explicacion-del-atraso.pdf"}]
 
     con_muestras = muestras_material(e, docs, esp)
+    requerimientos_material(e, docs, esp)
 
     def cfg(rol: str) -> dict:
         return {"version": "0.1", "role": rol, "entity": {"id": e["id"], "name": e["nombre"], "country": e["pais"], "currency": e["moneda"]},

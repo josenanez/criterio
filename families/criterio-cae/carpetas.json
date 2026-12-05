@@ -73,8 +73,8 @@
           "agentes": [
             "remedios"
           ],
-          "es": "El registro de hallazgos y planes de acción, una carpeta por hallazgo con sus evidencias y explicaciones de atraso, el registro de riesgos aceptados y los informes del revisor fiscal, del auditor externo y del supervisor",
-          "en": "The findings and action-plan register, one folder per finding with its evidence and explanations of delay, the accepted-risk register and the reports of the statutory auditor, the external auditor and the supervisor",
+          "es": "El registro de hallazgos y planes de acción, una carpeta por hallazgo con sus evidencias y explicaciones de atraso, el registro de riesgos aceptados y los informes del revisor fiscal, del auditor externo y del supervisor, y los requerimientos del supervisor con su plazo",
+          "en": "The findings and action-plan register, one folder per finding with its evidence and explanations of delay, the accepted-risk register and the reports of the statutory auditor, the external auditor and the supervisor, and the supervisor requests with their deadline",
           "patrones": [
             "^registro_hallazgos",
             "^hallazgos",
@@ -86,7 +86,8 @@
             "^findings",
             "^informe_revisor",
             "^informe_auditor_externo",
-            "^informe_supervisor"
+            "^informe_supervisor",
+            "^requerimientos"
           ]
         }
       ]

@@ -36,7 +36,7 @@ You are responsible for the internal audit plan. She comes with the plan next to
 **What it can answer:** which high risk has no engagement, which unit has gone longer than its cycle allows without an audit, whether the plan considers IT governance, fraud and compliance, which added or cancelled engagement has no minutes, which engagement is late, whether the hours add up and when the external assessment is due.
 
 <!-- cae:comandos · generado por scripts/familias.py; no se edita a mano -->
-### The nine commands
+### The ten commands
 
 > They are typed with the plugin prefix: `/criterio-audit-plan:` and autocomplete does the rest. It is the only form that resolves in a Claude Code session.
 
@@ -46,6 +46,7 @@ You are responsible for the internal audit plan. She comes with the plan next to
 | `/criterio-audit-plan:prudencia` | Whatever you need, in your own words: Prudencia picks the command that does it and runs it |
 | `/criterio-audit-plan:plan-scan` | The period's record up to date |
 | `/criterio-audit-plan:plan-coverage` | Which risk and which unit are left uncovered, with their citation |
+| `/criterio-audit-plan:universe-check` | No risk outside every plan |
 | `/criterio-audit-plan:plan-status` | The plan's status for the committee |
 | `/criterio-audit-plan:plan-capacity` | Whether the hours add up, with the arithmetic |
 | `/criterio-audit-plan:quality-status` | When the next one is due |
@@ -56,7 +57,7 @@ You are responsible for the internal audit plan. She comes with the plan next to
 `plan-setup` goes first because the others need it, and `plan-wake` is the one you put on a clock.
 
 <!-- cae:skills · generado por scripts/familias.py; no se edita a mano -->
-### The three skills
+### The four skills
 
 They load on their own when the subject comes up. They are the knowledge the commands share, and they are consulted like a manual.
 
@@ -64,6 +65,7 @@ They load on their own when the subject comes up. They are the knowledge the com
 |---|---|---|
 | `audit-intake` | The recommended structure of the audit folder, what goes in each folder and which agent uses it, how engagements are named and what to do with what does not fit | Own · also in Justo and Remedios |
 | `audit-methodology` | The audit methodology in the configuration: the cycles by risk level, the priority scale with its impact and likelihood, who approves the plan, the program and the papers, and how many reschedules are allowed | Own · also in Justo and Remedios |
+| `audit-universe` | The audit universe against the risk matrix | Own |
 | `plan-record` | How each committee minute goes into the record: which engagement it adds, cancels or postpones, who approved it and the citation | Own |
 <!-- /cae:skills -->
 

@@ -433,6 +433,10 @@
       "key": "reproduce:at_2026_09:desembolsos"
     },
     {
+      "signal": "supervisor_response_late",
+      "key": "respuesta:rs_04"
+    },
+    {
       "signal": "topical_requirement_missing",
       "key": "tematico:TR-02:ciberseguridad"
     },

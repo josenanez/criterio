@@ -762,6 +762,11 @@
    [
     "cae",
     "prudencia",
+    "audit-universe"
+   ],
+   [
+    "cae",
+    "prudencia",
     "plan-record"
    ],
    [
@@ -798,6 +803,11 @@
     "cae",
     "remedios",
     "follow-up-record"
+   ],
+   [
+    "cae",
+    "remedios",
+    "regulator-requests"
    ],
    [
     "cdo",
@@ -961,7 +971,7 @@
    ]
   ],
   "agentes": 27,
-  "skills": 122,
+  "skills": 124,
   "compartidas": 24,
   "roles": 12
  },

@@ -1730,6 +1730,10 @@
               "etiqueta": "El plan contra los riesgos"
             },
             {
+              "id": "universe-check",
+              "etiqueta": "El universo auditable"
+            },
+            {
               "id": "plan-status",
               "etiqueta": "El avance y los cambios del plan"
             },
@@ -1892,6 +1896,10 @@
             {
               "id": "closure-check",
               "etiqueta": "Cada cierre contra su evidencia"
+            },
+            {
+              "id": "supervisor-check",
+              "etiqueta": "Los requerimientos del supervisor"
             },
             {
               "id": "committee-brief",
@@ -2802,6 +2810,7 @@
     "risk_acceptance_expired": "Una aceptación de riesgo pasó su fecha de revisión",
     "risk_accepted_not_escalated": "La gerencia aceptó un riesgo por encima del apetito y no hay constancia de que se discutiera con la alta dirección o, sin resolverse, de que llegara al consejo (norma 11.5)",
     "risk_assessment_outdated": "La evaluación de riesgos que sostiene el plan tiene más de un año (norma 9.4)",
+    "risk_unit_not_in_universe": "Un riesgo de la matriz está en una unidad que el universo auditable no tiene",
     "risk_without_limit": "Un riesgo calificado alto o crítico en la matriz no tiene límite ni indicador clave",
     "salary_outside_band": "Un salario está fuera de la banda de su perfil",
     "sale_unsettled": "Una venta con tarjeta o por pasarela no tiene liquidación después del plazo",
@@ -2819,6 +2828,8 @@
     "sponsored_content_unidentified": "Una pieza pagada a un influenciador no se identifica como publicidad",
     "stage_without_evidence": "Una oportunidad está en una etapa y no tiene el documento que esa etapa exige: la propuesta enviada, la orden de compra",
     "stalled_opportunity": "Una oportunidad abierta no tiene actividad registrada en los días configurados",
+    "supervisor_request_overdue": "Un requerimiento del supervisor venció sin respuesta",
+    "supervisor_response_late": "Un requerimiento del supervisor se respondió después de su plazo",
     "suspense_item_aged": "Una partida de una cuenta puente o por aplicar lleva más días de los configurados",
     "suspense_without_owner": "Una cuenta puente tiene partidas y ningún responsable",
     "target_vs_closed": "Lo cerrado al corte se aparta de la meta del periodo, prorrateada por los días transcurridos, más del umbral",

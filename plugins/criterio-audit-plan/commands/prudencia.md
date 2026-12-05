@@ -47,6 +47,7 @@ periodo, un proyecto, una ruta—, lo pide el propio comando.
 | Arranque y ritmo · Qué toca hoy | `/criterio-audit-plan:plan-wake` | Lo que toca hoy en el plan — actas nuevas o un reporte con señales abiertas — y si no toca nada, se calla |
 | El plan de auditoría · Qué cambió en el plan | `/criterio-audit-plan:plan-scan` | Procesa lo que cambió en el plan, lleva cada acta nueva a la ficha del periodo y dice qué señales nuevas aparecieron |
 | El plan de auditoría · El plan contra los riesgos | `/criterio-audit-plan:plan-coverage` | El plan contra la matriz de riesgos y el universo auditable: riesgos altos sin trabajo, unidades fuera de su ciclo, la evaluación de riesgos vencida y las áreas que el plan no considera |
+| El plan de auditoría · El universo auditable | `/criterio-audit-plan:universe-check` | Los riesgos de la matriz asignados a unidades que el universo auditable no tiene |
 | El plan de auditoría · El avance y los cambios del plan | `/criterio-audit-plan:plan-status` | Cada trabajo del plan contra sus fechas y cada cambio al plan contra el acta que lo aprueba |
 | El plan de auditoría · Las horas del plan | `/criterio-audit-plan:plan-capacity` | Las horas del plan contra la capacidad del equipo, y el requisito temático vigente de cada trabajo de aseguramiento |
 | El plan de auditoría · La evaluación externa de calidad | `/criterio-audit-plan:quality-status` | La última evaluación externa de calidad y cuándo toca la siguiente, contra los cinco años de la norma 8.4 |

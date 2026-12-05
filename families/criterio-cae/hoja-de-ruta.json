@@ -382,6 +382,31 @@
   },
   {
    "incremento": 11,
+   "version": "1.8.0",
+   "estado": "en curso",
+   "industrias": [],
+   "paises": [],
+   "es": {
+    "titulo": "El universo auditable y los requerimientos del supervisor",
+    "entra": [
+     "Prudencia cruza la matriz de riesgos con el universo auditable: un riesgo en una unidad que el universo no tiene queda fuera de cualquier plan",
+     "Remedios sigue los requerimientos del supervisor con el plazo que da cada uno: vencidos sin respuesta o respondidos tarde",
+     "Los comandos universe-check y supervisor-check, con sus skills audit-universe y regulator-requests"
+    ],
+    "prueba": "El motor contra la clave de las entidades del material, con el universo y los requerimientos sembrados; ronda enfocada con los agentes"
+   },
+   "en": {
+    "titulo": "The audit universe and supervisor requests",
+    "entra": [
+     "Prudencia matches the risk matrix with the audit universe: a risk in a unit the universe does not have falls outside every plan",
+     "Remedios tracks supervisor requests against the deadline each one gives: past due with no answer or answered late",
+     "The universe-check and supervisor-check commands, with their audit-universe and regulator-requests skills"
+    ],
+    "prueba": "The engine against the key of the material's entities, with the seeded universe and requests; focused round with the agents"
+   }
+  },
+  {
+   "incremento": 12,
    "version": null,
    "estado": "siguiente",
    "industrias": [],

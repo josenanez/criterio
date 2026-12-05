@@ -36,7 +36,7 @@ Tú respondes por el plan de auditoría interna. Ella llega con el plan al lado 
 **Lo que puede responder:** qué riesgo alto no tiene un trabajo, qué unidad lleva más tiempo del que permite su ciclo sin auditarse, si el plan considera el gobierno de TI, el fraude y el cumplimiento, qué trabajo agregado o cancelado no tiene acta, qué trabajo va atrasado, si las horas alcanzan y cuándo toca la evaluación externa.
 
 <!-- cae:comandos · generado por scripts/familias.py; no se edita a mano -->
-### Los nueve comandos
+### Los diez comandos
 
 > Se escriben con el prefijo del plugin: `/criterio-audit-plan:` y autocompletar hace el resto. Es la única forma que resuelve en una sesión de Claude Code.
 
@@ -46,6 +46,7 @@ Tú respondes por el plan de auditoría interna. Ella llega con el plan al lado 
 | `/criterio-audit-plan:prudencia` | Lo que necesites, en tus palabras: Prudencia elige el comando que lo resuelve y lo corre |
 | `/criterio-audit-plan:plan-scan` | La ficha del periodo al día |
 | `/criterio-audit-plan:plan-coverage` | Qué riesgo y qué unidad quedan sin cubrir, con su cita |
+| `/criterio-audit-plan:universe-check` | Ningún riesgo fuera de cualquier plan |
 | `/criterio-audit-plan:plan-status` | El estado del plan para el comité |
 | `/criterio-audit-plan:plan-capacity` | Si las horas alcanzan, con la cuenta |
 | `/criterio-audit-plan:quality-status` | Cuándo toca la siguiente |
@@ -56,7 +57,7 @@ Tú respondes por el plan de auditoría interna. Ella llega con el plan al lado 
 `plan-setup` va primero porque los demás lo necesitan, y `plan-wake` es el que se le pone a un reloj.
 
 <!-- cae:skills · generado por scripts/familias.py; no se edita a mano -->
-### Los tres skills
+### Los cuatro skills
 
 Se cargan solos cuando el tema aparece. Son el conocimiento que los comandos comparten, y se consultan como un manual.
 
@@ -64,6 +65,7 @@ Se cargan solos cuando el tema aparece. Son el conocimiento que los comandos com
 |---|---|---|
 | `audit-intake` | La estructura recomendada de la carpeta de auditoría, qué va en cada carpeta y qué agente la usa, cómo se nombran los trabajos y qué hacer con lo que no encaja | Propio · también en Justo y Remedios |
 | `audit-methodology` | La metodología de auditoría en la configuración: los ciclos por nivel de riesgo, la escala de prioridad con su impacto y su probabilidad, quién aprueba el plan, el programa y los papeles, y cuántas reprogramaciones se permiten | Propio · también en Justo y Remedios |
+| `audit-universe` | El universo auditable contra la matriz de riesgos | Propio |
 | `plan-record` | Cómo se lleva a la ficha cada acta del comité: qué trabajo agrega, cancela o aplaza, quién lo aprobó y la cita | Propio |
 <!-- /cae:skills -->
 

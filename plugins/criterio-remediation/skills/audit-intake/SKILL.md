@@ -59,7 +59,7 @@ estado-auditoria/
 | `00-referencia/` | El estatuto y la metodología de auditoría —los ciclos, la escala de prioridad, los plazos de seguimiento—, el informe de la última evaluación externa de calidad y el equipo: cada auditor con sus horas disponibles y los cargos que tuvo | Prudencia, Justo, Remedios |
 | `10-plan/` | El universo auditable, la matriz de riesgos de la segunda línea, el plan anual con sus trabajos y sus horas, y las actas del comité que lo aprueban y lo cambian | Prudencia |
 | `20-trabajos/` | Una carpeta por trabajo con su código: el programa de trabajo, el índice de papeles, los papeles de trabajo y el informe; `muestras` con el registro de cada muestra y las poblaciones de donde salen | Justo |
-| `30-seguimiento/` | El registro de hallazgos y planes de acción, una carpeta por hallazgo con sus evidencias y explicaciones de atraso, el registro de riesgos aceptados y los informes del revisor fiscal, del auditor externo y del supervisor | Remedios |
+| `30-seguimiento/` | El registro de hallazgos y planes de acción, una carpeta por hallazgo con sus evidencias y explicaciones de atraso, el registro de riesgos aceptados y los informes del revisor fiscal, del auditor externo y del supervisor, y los requerimientos del supervisor con su plazo | Remedios |
 
 **`estado-auditoria/`** · Lo que escriben Prudencia, Justo y Remedios: la configuración, la ficha de cada periodo, los informes y los índices. Ninguna persona lo edita, y ningún agente escribe fuera de aquí.
 <!-- /cae:intake -->

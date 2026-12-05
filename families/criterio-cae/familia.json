@@ -217,6 +217,33 @@
           "sample_below_minimum",
           "sample_without_seed"
         ]
+      },
+      {
+        "es": [
+          "Universo auditable",
+          "Riesgos de la matriz en unidades fuera del universo"
+        ],
+        "en": [
+          "Audit universe",
+          "Matrix risks in units outside the universe"
+        ],
+        "senales": [
+          "risk_unit_not_in_universe"
+        ]
+      },
+      {
+        "es": [
+          "Requerimientos del supervisor",
+          "Requerimientos vencidos sin respuesta o respondidos tarde"
+        ],
+        "en": [
+          "Supervisor requests",
+          "Requests past their deadline with no answer or answered late"
+        ],
+        "senales": [
+          "supervisor_request_overdue",
+          "supervisor_response_late"
+        ]
       }
     ]
   },
@@ -324,8 +351,26 @@
           }
         },
         {
-          "id": "plan-status",
+          "id": "universe-check",
           "n": 3,
+          "es": {
+            "etiqueta": "El universo auditable",
+            "entrada": "El universo auditable y la matriz de riesgos de `10-plan/`",
+            "proceso": "Busca cada unidad de la matriz en el universo, por su código o su nombre",
+            "reporte": "Los riesgos que quedan fuera del universo",
+            "entrega": "Ningún riesgo fuera de cualquier plan"
+          },
+          "en": {
+            "etiqueta": "Audit universe",
+            "entrada": "The audit universe and the risk matrix in `10-plan/`",
+            "proceso": "Looks up each matrix unit in the universe, by code or name",
+            "reporte": "The risks left outside the universe",
+            "entrega": "No risk outside every plan"
+          }
+        },
+        {
+          "id": "plan-status",
+          "n": 4,
           "es": {
             "etiqueta": "El avance y los cambios del plan",
             "entrada": "El plan de `10-plan/` y las actas de la ficha",
@@ -343,7 +388,7 @@
         },
         {
           "id": "plan-capacity",
-          "n": 4,
+          "n": 5,
           "es": {
             "etiqueta": "Las horas del plan",
             "entrada": "El plan y la capacidad del equipo de `10-plan/`",
@@ -361,7 +406,7 @@
         },
         {
           "id": "quality-status",
-          "n": 5,
+          "n": 6,
           "es": {
             "etiqueta": "La evaluación externa de calidad",
             "entrada": "La fecha de la última evaluación externa de calidad, de la configuración o de `00-referencia/`",
@@ -379,7 +424,7 @@
         },
         {
           "id": "plan-wake",
-          "n": 6,
+          "n": 7,
           "es": {
             "etiqueta": "Qué toca hoy",
             "entrada": "La configuración y el registro de corridas",
@@ -397,7 +442,7 @@
         },
         {
           "id": "share-findings",
-          "n": 7,
+          "n": 8,
           "es": {
             "etiqueta": "Compartir hallazgos",
             "entrada": "El rastro de las corridas de este agente en esta carpeta",
@@ -459,6 +504,11 @@
           "id": "external_assessment_overdue",
           "es": "La última evaluación externa de calidad tiene más de cinco años (norma 8.4)",
           "en": "The last external quality assessment is more than five years old (Standard 8.4)"
+        },
+        {
+          "id": "risk_unit_not_in_universe",
+          "es": "Un riesgo de la matriz está en una unidad que el universo auditable no tiene",
+          "en": "A matrix risk sits in a unit the audit universe does not have"
         }
       ]
     },
@@ -814,8 +864,26 @@
           }
         },
         {
-          "id": "committee-brief",
+          "id": "supervisor-check",
           "n": 4,
+          "es": {
+            "etiqueta": "Los requerimientos del supervisor",
+            "entrada": "`30-seguimiento/requerimientos`: cada requerimiento con su plazo y su respuesta",
+            "proceso": "Compara la respuesta de cada requerimiento con su plazo",
+            "reporte": "Cada requerimiento con su plazo y su respuesta",
+            "entrega": "Ningún requerimiento del supervisor sin respuesta a tiempo"
+          },
+          "en": {
+            "etiqueta": "Supervisor requests",
+            "entrada": "`30-seguimiento/requerimientos`: each request with its deadline and answer",
+            "proceso": "Compares each request's answer with its deadline",
+            "reporte": "Each request with its deadline and answer",
+            "entrega": "No supervisor request left unanswered on time"
+          }
+        },
+        {
+          "id": "committee-brief",
+          "n": 5,
           "es": {
             "etiqueta": "Lo que el comité tiene que saber",
             "entrada": "El registro de hallazgos, el de riesgos aceptados y los informes externos de `30-seguimiento/`",
@@ -833,7 +901,7 @@
         },
         {
           "id": "remediation-wake",
-          "n": 5,
+          "n": 6,
           "es": {
             "etiqueta": "Qué toca hoy",
             "entrada": "La configuración y el registro de corridas",
@@ -851,7 +919,7 @@
         },
         {
           "id": "share-findings",
-          "n": 6,
+          "n": 7,
           "es": {
             "etiqueta": "Compartir hallazgos",
             "entrada": "El rastro de las corridas de este agente en esta carpeta",
@@ -903,6 +971,16 @@
           "id": "external_finding_untracked",
           "es": "Un hallazgo del revisor fiscal, del auditor externo o del supervisor no está en el registro con su plan",
           "en": "A finding from the statutory auditor, the external auditor or the supervisor is not in the register with its plan"
+        },
+        {
+          "id": "supervisor_request_overdue",
+          "es": "Un requerimiento del supervisor venció sin respuesta",
+          "en": "A supervisor request is past its deadline with no answer"
+        },
+        {
+          "id": "supervisor_response_late",
+          "es": "Un requerimiento del supervisor se respondió después de su plazo",
+          "en": "A supervisor request was answered after its deadline"
         }
       ]
     }
@@ -920,6 +998,10 @@
       "es": "Las muestras de auditoría contra su semilla, su población y el mínimo de la metodología",
       "en": "Audit samples against their seed, population and the methodology's minimum"
     },
+    "audit-universe": {
+      "es": "El universo auditable contra la matriz de riesgos",
+      "en": "The audit universe against the risk matrix"
+    },
     "finding-record": {
       "es": "Cómo se lleva a la ficha cada hallazgo: su criterio, su condición, su causa o la razón por la que no se identificó, su efecto, su impacto, su probabilidad, su prioridad, los papeles que cita y lo que dice el informe, con la cita",
       "en": "How each finding goes into the record: its criteria, condition, cause or the reason it was not identified, effect, impact, likelihood, priority, the papers it cites and what the report says, with the citation"
@@ -931,6 +1013,10 @@
     "plan-record": {
       "es": "Cómo se lleva a la ficha cada acta del comité: qué trabajo agrega, cancela o aplaza, quién lo aprobó y la cita",
       "en": "How each committee minute goes into the record: which engagement it adds, cancels or postpones, who approved it and the citation"
+    },
+    "regulator-requests": {
+      "es": "Los requerimientos del supervisor contra su plazo",
+      "en": "Supervisor requests against their deadline"
     }
   },
   "impresora": {

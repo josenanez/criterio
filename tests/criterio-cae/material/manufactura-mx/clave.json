@@ -429,6 +429,10 @@
       "key": "evaluacion_de_riesgos"
     },
     {
+      "signal": "risk_unit_not_in_universe",
+      "key": "universo:R-07"
+    },
+    {
       "signal": "topical_requirement_missing",
       "key": "tematico:TR-02:ciberseguridad"
     },

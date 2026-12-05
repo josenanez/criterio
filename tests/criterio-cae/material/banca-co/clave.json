@@ -425,12 +425,20 @@
       "key": "evaluacion_de_riesgos"
     },
     {
+      "signal": "risk_unit_not_in_universe",
+      "key": "universo:R-07"
+    },
+    {
       "signal": "sample_not_reproducible",
       "key": "reproduce:at_2026_09:desembolsos"
     },
     {
       "signal": "sample_without_seed",
       "key": "semilla:at_2026_09:accesos_privilegiados"
+    },
+    {
+      "signal": "supervisor_request_overdue",
+      "key": "requerimiento:rs_03"
     },
     {
       "signal": "topical_requirement_missing",

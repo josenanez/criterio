@@ -44,6 +44,7 @@ salen de [`familia.json`](familia.json), [`carpetas.json`](carpetas.json) y [`fu
 | `plan_hours_exceed_capacity` | Las horas del plan superan las horas disponibles del equipo en el periodo |
 | `topical_requirement_missing` | Un trabajo de aseguramiento sobre ciberseguridad o terceros no lleva en su programa el requisito temático vigente |
 | `external_assessment_overdue` | La última evaluación externa de calidad tiene más de cinco años (norma 8.4) |
+| `risk_unit_not_in_universe` | Un riesgo de la matriz está en una unidad que el universo auditable no tiene |
 
 **Justo · Los trabajos de auditoría**
 
@@ -72,6 +73,8 @@ salen de [`familia.json`](familia.json), [`carpetas.json`](carpetas.json) y [`fu
 | `finding_repeated` | La misma condición, en el mismo proceso, vuelve a aparecer después de que su hallazgo se cerró |
 | `risk_accepted_not_escalated` | La gerencia aceptó un riesgo por encima del apetito y no hay constancia de que se discutiera con la alta dirección o, sin resolverse, de que llegara al consejo (norma 11.5) |
 | `external_finding_untracked` | Un hallazgo del revisor fiscal, del auditor externo o del supervisor no está en el registro con su plan |
+| `supervisor_request_overdue` | Un requerimiento del supervisor venció sin respuesta |
+| `supervisor_response_late` | Un requerimiento del supervisor se respondió después de su plazo |
 <!-- /cae:senales -->
 
 ## Los comandos de Prudencia, en orden de importancia
@@ -82,11 +85,12 @@ salen de [`familia.json`](familia.json), [`carpetas.json`](carpetas.json) y [`fu
 | 0 | `plan-setup` | La carpeta raíz. Preguntas: entidad y su identificación fiscal, país, el periodo, el ciclo de rotación de cada nivel de riesgo, desde qué calificación un riesgo es alto, quién aprueba el plan según el estatuto, la fecha de la última evaluación de riesgos y la de la última evaluación externa de calidad | Inventario de lo que hay; procesa el universo, la matriz de riesgos y el plan de `10-plan/` y dice cuántas filas reconoce; compara la carpeta con la estructura recomendada; no crea, mueve ni renombra nada | Configuración guardada; inventario por carpeta; las tablas reconocidas; la primera ficha del periodo |
 | 1 | `plan-scan` | El universo, la matriz, el plan, las actas y la capacidad del equipo en `10-plan/`, y la ficha del periodo | Lleva a la ficha cada acta nueva —qué trabajo agrega, cancela o aplaza y quién lo aprobó—, con la cita; recalcula las señales | Lo que entró a la ficha; las actas que todavía no están en ella; las señales nuevas; lo que no se pudo procesar y por qué |
 | 2 | `plan-coverage` | La matriz de riesgos, el universo auditable y el plan de `10-plan/`, con el ciclo de la configuración | Cruza cada riesgo alto con los trabajos del plan y cada unidad del universo con su último trabajo; comprueba que el plan considere el gobierno de TI, el fraude y el cumplimiento y ética, y que la evaluación de riesgos no tenga más de un año | Los riesgos altos sin trabajo, las unidades fuera de su ciclo, las áreas sin considerar y la edad de la evaluación de riesgos |
-| 3 | `plan-status` | El plan de `10-plan/` y las actas de la ficha | Cada trabajo contra su fecha de inicio y de cierre, y cada cambio al plan contra el acta que lo aprueba | Los trabajos atrasados y los cambios sin aprobación, cada uno con su fecha y su cita |
-| 4 | `plan-capacity` | El plan y la capacidad del equipo de `10-plan/` | Suma las horas del plan y las disponibles del equipo en el periodo; revisa que cada trabajo de aseguramiento sobre ciberseguridad o terceros lleve su requisito temático vigente | Horas del plan contra horas disponibles y los trabajos sin su requisito temático |
-| 5 | `quality-status` | La fecha de la última evaluación externa de calidad, de la configuración o de `00-referencia/` | Cuenta los años desde la última evaluación externa contra los cinco que fija la norma 8.4 | La fecha de la última, la de la siguiente y cuánto falta o cuánto pasó |
-| 6 | `plan-wake` | La configuración y el registro de corridas | Decide si toca procesar el plan —documentos nuevos o la revisión semanal— o un reporte con señales abiertas, y lo corre; si no toca nada, se calla | Lo que corrió y por qué, o nada |
-| 7 | `share-findings` | El rastro de las corridas de este agente en esta carpeta | Arma un resumen sin datos —qué comandos corrieron, cuántas señales, qué no se pudo procesar— y pregunta si se comparte; nada se envía solo | El resumen y la pregunta |
+| 3 | `universe-check` | El universo auditable y la matriz de riesgos de `10-plan/` | Busca cada unidad de la matriz en el universo, por su código o su nombre | Los riesgos que quedan fuera del universo |
+| 4 | `plan-status` | El plan de `10-plan/` y las actas de la ficha | Cada trabajo contra su fecha de inicio y de cierre, y cada cambio al plan contra el acta que lo aprueba | Los trabajos atrasados y los cambios sin aprobación, cada uno con su fecha y su cita |
+| 5 | `plan-capacity` | El plan y la capacidad del equipo de `10-plan/` | Suma las horas del plan y las disponibles del equipo en el periodo; revisa que cada trabajo de aseguramiento sobre ciberseguridad o terceros lleve su requisito temático vigente | Horas del plan contra horas disponibles y los trabajos sin su requisito temático |
+| 6 | `quality-status` | La fecha de la última evaluación externa de calidad, de la configuración o de `00-referencia/` | Cuenta los años desde la última evaluación externa contra los cinco que fija la norma 8.4 | La fecha de la última, la de la siguiente y cuánto falta o cuánto pasó |
+| 7 | `plan-wake` | La configuración y el registro de corridas | Decide si toca procesar el plan —documentos nuevos o la revisión semanal— o un reporte con señales abiertas, y lo corre; si no toca nada, se calla | Lo que corrió y por qué, o nada |
+| 8 | `share-findings` | El rastro de las corridas de este agente en esta carpeta | Arma un resumen sin datos —qué comandos corrieron, cuántas señales, qué no se pudo procesar— y pregunta si se comparte; nada se envía solo | El resumen y la pregunta |
 <!-- /cae:comandos-prudencia -->
 
 ## Los comandos de Justo, en orden de importancia
@@ -114,9 +118,10 @@ salen de [`familia.json`](familia.json), [`carpetas.json`](carpetas.json) y [`fu
 | 1 | `remediation-scan` | El registro de hallazgos, las evidencias, los riesgos aceptados y los informes externos de `30-seguimiento/`, y la ficha del periodo | Lleva a la ficha cada evidencia y cada explicación de atraso nuevas y los hallazgos de cada informe externo, con la cita; recalcula las señales | Lo que entró a la ficha; los documentos que todavía no están en ella; las señales nuevas; lo que no se pudo procesar y por qué |
 | 2 | `action-status` | El registro de hallazgos de `30-seguimiento/` y la ficha | Cada plan de acción contra su responsable, su fecha y sus reprogramaciones; los vencidos, con su evidencia o la explicación documentada del atraso | Los planes sin responsable o sin fecha, los vencidos y los que se corrieron más de lo que permite la metodología, con los días |
 | 3 | `closure-check` | El registro de hallazgos, las evidencias de `30-seguimiento/` y los hallazgos anteriores | Revisa que cada cierre tenga su evidencia y su validación de auditoría, y busca la misma condición en el mismo proceso entre los hallazgos ya cerrados | Los cierres sin evidencia o sin validación y los hallazgos que vuelven, con las dos citas |
-| 4 | `committee-brief` | El registro de hallazgos, el de riesgos aceptados y los informes externos de `30-seguimiento/` | Reúne lo vencido, lo repetido, los riesgos aceptados por encima del apetito que no llegaron a la alta dirección o al consejo (norma 11.5) y los hallazgos externos que no están en el registro | El resumen para el comité, cada punto con su cita; ninguna conclusión de auditoría |
-| 5 | `remediation-wake` | La configuración y el registro de corridas | Decide si toca procesar el seguimiento —documentos nuevos o la revisión semanal— o un reporte con señales abiertas, y lo corre; si no toca nada, se calla | Lo que corrió y por qué, o nada |
-| 6 | `share-findings` | El rastro de las corridas de este agente en esta carpeta | Arma un resumen sin datos —qué comandos corrieron, cuántas señales, qué no se pudo procesar— y pregunta si se comparte; nada se envía solo | El resumen y la pregunta |
+| 4 | `supervisor-check` | `30-seguimiento/requerimientos`: cada requerimiento con su plazo y su respuesta | Compara la respuesta de cada requerimiento con su plazo | Cada requerimiento con su plazo y su respuesta |
+| 5 | `committee-brief` | El registro de hallazgos, el de riesgos aceptados y los informes externos de `30-seguimiento/` | Reúne lo vencido, lo repetido, los riesgos aceptados por encima del apetito que no llegaron a la alta dirección o al consejo (norma 11.5) y los hallazgos externos que no están en el registro | El resumen para el comité, cada punto con su cita; ninguna conclusión de auditoría |
+| 6 | `remediation-wake` | La configuración y el registro de corridas | Decide si toca procesar el seguimiento —documentos nuevos o la revisión semanal— o un reporte con señales abiertas, y lo corre; si no toca nada, se calla | Lo que corrió y por qué, o nada |
+| 7 | `share-findings` | El rastro de las corridas de este agente en esta carpeta | Arma un resumen sin datos —qué comandos corrieron, cuántas señales, qué no se pudo procesar— y pregunta si se comparte; nada se envía solo | El resumen y la pregunta |
 <!-- /cae:comandos-remedios -->
 
 ## Cifras de terceros

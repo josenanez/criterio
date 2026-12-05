@@ -285,6 +285,43 @@
     "sembrado": "un rastro con el nombre, la identificación y una cifra de una entidad en el argumento, la nota y una llave de señal",
     "esperado": "compartir.py --selftest: el resumen cuenta comandos y señales y no lleva ninguno de esos valores"
    }
+  },
+  "supervisor-check": {
+   "funcion": "Cada requerimiento del supervisor contra su plazo.",
+   "entrada": {
+    "argumento": "[AAAA-MM] o vacío",
+    "lee": [
+     "config",
+     "30-seguimiento/requerimientos"
+    ]
+   },
+   "salida": {
+    "muestra": "Cada requerimiento con su supervisor, su tema, su plazo y su respuesta",
+    "escribe": [
+     "<estado>/seguimiento/<AAAA-MM>/resultados.json",
+     "<estado>/seguimiento/<AAAA-MM>/reporte-supervisor-check.md",
+     "<estado>/corridas/salida-supervisor-check.md"
+    ]
+   },
+   "reglas": {
+    "skills": [
+     "regulator-requests"
+    ],
+    "script": [
+     "corrida",
+     "reporte",
+     "terminos"
+    ],
+    "calcula": true
+   },
+   "corrida": {
+    "caso": true,
+    "tambien": []
+   },
+   "prueba": {
+    "sembrado": "tests/criterio-cae: los requerimientos de cada entidad con su clave",
+    "esperado": "las señales de la clave del comando, ninguna de más; en los controles, ninguna"
+   }
   }
  },
  "skills": {
@@ -328,6 +365,14 @@
     "finding_repeated",
     "risk_accepted_not_escalated",
     "external_finding_untracked"
+   ]
+  },
+  "regulator-requests": {
+   "decide": "Qué requerimiento del supervisor venció sin respuesta o se respondió tarde.",
+   "escribe": [],
+   "alimenta": [
+    "supervisor_request_overdue",
+    "supervisor_response_late"
    ]
   }
  }

@@ -295,6 +295,7 @@ SEVERIDAD = {
     "external_assessment_overdue": 3, "procedure_not_executed": 3, "workpaper_not_reviewed": 3, "rating_inconsistent": 3,
     "due_date_extended_repeatedly": 3,
     "sample_not_reproducible": 2, "sample_below_minimum": 2, "sample_without_seed": 3,
+    "risk_unit_not_in_universe": 2, "supervisor_request_overdue": 1, "supervisor_response_late": 2,
 }
 N.SEVERIDAD.update(SEVERIDAD)
 
@@ -424,6 +425,16 @@ def prudencia(cfg: dict, periodo: str, hoy: dt.date) -> dict:
         if cal in alto and not cubre:
             al.append(alerta("high_risk_not_covered", f"{r['riesgo']} · {r.get('descripcion') or ''}: calificado {r.get('calificacion')} en la matriz y "
                              f"ningún trabajo del plan lo cubre (norma 9.4)", matriz.cita(r, docs), clave=f"riesgo:{r['riesgo']}"))
+    # 1b · Cada riesgo de la matriz contra el universo auditable (audit-universe): una unidad que la matriz
+    # nombra y el universo no tiene queda fuera de cualquier plan.
+    fuera_universo = []
+    if matriz is not None and universo is not None:
+        en_universo = {norm(u["unidad"]) for u in universo.filas} | {norm(u.get("nombre")) for u in universo.filas if u.get("nombre")}
+        for r in matriz.filas:
+            if r.get("unidad") and norm(r["unidad"]) not in en_universo:
+                fuera_universo.append({"riesgo": r["riesgo"], "unidad": r["unidad"], "descripcion": r.get("descripcion")})
+                al.append(alerta("risk_unit_not_in_universe", f"{r['riesgo']} · {r.get('descripcion') or ''}: la matriz lo asigna a la unidad «{r['unidad']}», "
+                                 "que no está en el universo auditable", matriz.cita(r, docs), clave=f"universo:{r['riesgo']}"))
     # Sin matriz de riesgos, el riesgo de cada unidad es el que le da el universo (el riesgo inherente
     # de TeamMate+, de Ideagen): una unidad de riesgo alto sin trabajo en el plan (CAE-13).
     if matriz is None and universo is not None:
@@ -536,6 +547,7 @@ def prudencia(cfg: dict, periodo: str, hoy: dt.date) -> dict:
     partes = {
         "plan-scan": {"trabajos": len(activos), "riesgos": len(riesgos), "unidades": len(unidades), "aprobaciones": len(aprobaciones), "fuentes": fuentes},
         "plan-coverage": {"riesgos": riesgos, "unidades": unidades, "areas": areas, "evaluacion": iso(ev), "fuentes": ["F-01"]},
+        "universe-check": {"fuera": fuera_universo, "unidades": len(universo.filas) if universo else 0, "riesgos": len(matriz.filas) if matriz else 0, "fuentes": ["F-01"]},
         "plan-status": {"trabajos": trabajos, "cambios": cambios, "fuentes": ["F-01"]},
         "plan-capacity": {"horas_plan": horas_plan, "horas_equipo": horas_equipo if equipo else None, "trabajos": trabajos, "fuentes": fuentes},
         "quality-status": {"ultima": iso(ext), "siguiente": iso(siguiente), "fuentes": ["F-01"]},
@@ -760,6 +772,33 @@ def _palabras(s) -> set[str]:
     return {w for w in re.findall(r"[a-z0-9]+", norm(s).replace("_", " ")) if len(w) > 3}
 
 
+def requerimientos(cfg: dict, hoy: dt.date) -> dict:
+    """Los requerimientos del supervisor (regulator-requests), en `30-seguimiento/requerimientos.*`:
+    requerimiento, supervisor, recibido, plazo y respondido. Uno sin respuesta después de su plazo, o
+    respondido tarde, es una señal. El plazo lo da el supervisor en cada requerimiento."""
+    docs = cfg["_docs"]
+    out = {"requerimientos": [], "alertas": [], "no_procesado": []}
+    f = N.buscar(docs / "30-seguimiento", "requerimientos")
+    if not f:
+        return out
+    t = N.Tabla(f[0], ["requerimiento", "plazo"], ["supervisor", "recibido", "respondido", "tema"], (cfg.get("columns") or {}).get("requests"))
+    if t.faltan:
+        out["no_procesado"].append({"archivo": rel(t.ruta, docs), "motivo": f"faltan las columnas {', '.join(t.faltan)}"})
+        return out
+    for x in t.filas:
+        pl, resp, cita, k = fecha(x["plazo"]), fecha(x.get("respondido")), t.cita(x, docs), norm(x["requerimiento"])
+        out["requerimientos"].append({"requerimiento": x["requerimiento"], "supervisor": x.get("supervisor") or None, "tema": x.get("tema") or None,
+                                      "recibido": iso(fecha(x.get("recibido"))), "plazo": iso(pl), "respondido": iso(resp)})
+        quien = x.get("supervisor") or "el supervisor"
+        if pl and not resp and pl < hoy:
+            out["alertas"].append(alerta("supervisor_request_overdue", f"{x['requerimiento']} de {quien}: el plazo venció el {iso(pl)} y no tiene respuesta",
+                                         cita, dias=(hoy - pl).days, clave=f"requerimiento:{k}"))
+        elif pl and resp and resp > pl:
+            out["alertas"].append(alerta("supervisor_response_late", f"{x['requerimiento']} de {quien}: se respondió el {iso(resp)}, {(resp - pl).days} días después del plazo",
+                                         cita, dias=(resp - pl).days, clave=f"respuesta:{k}"))
+    return out
+
+
 def remedios(cfg: dict, periodo: str, hoy: dt.date) -> dict:
     N._PAIS[0] = N.pais_de(cfg)
     docs = cfg["_docs"]
@@ -858,8 +897,12 @@ def remedios(cfg: dict, periodo: str, hoy: dt.date) -> dict:
         if not dentro:
             al.append(alerta("external_finding_untracked", f"{x.get('id')} · {x.get('title') or ''}: hallazgo de {x.get('issuer') or 'un informe externo'} que no está en el registro con su plan",
                              _cita(x.get("source")), clave=f"externo:{x.get('id')}"))
+    sup_ = requerimientos(cfg, hoy)
+    al += sup_["alertas"]
+    no_proc += sup_["no_procesado"]
     abiertos = [p for p in planes if norm(p["estado"]) not in CERRADO]
     partes = {
+        "supervisor-check": {"requerimientos": sup_["requerimientos"], "fuentes": ["F-01"]},
         "remediation-scan": {"hallazgos": len(planes), "abiertos": len(abiertos), "evidencias": sum(len(v) for v in evid.values()), "fuentes": ["F-01"]},
         "action-status": {"planes": abiertos, "maximo": maximo, "fuentes": ["F-01"]},
         "closure-check": {"cerrados": [p for p in planes if norm(p["estado"]) in CERRADO], "repetidos": repetidos, "fuentes": ["F-01"]},
@@ -884,6 +927,8 @@ SENALES_DE = {
     "report-check": {"report_differs_from_workpapers"},
     "objectivity-check": {"auditor_reviews_own_work"},
     "sample-check": {"sample_not_reproducible", "sample_below_minimum", "sample_without_seed"},
+    "universe-check": {"risk_unit_not_in_universe"},
+    "supervisor-check": {"supervisor_request_overdue", "supervisor_response_late"},
     "action-status": {"action_plan_missing", "action_plan_overdue", "due_date_extended_repeatedly"},
     "closure-check": {"closure_without_evidence", "finding_repeated"},
     "committee-brief": {"action_plan_overdue", "finding_repeated", "risk_accepted_not_escalated", "external_finding_untracked"},
@@ -902,6 +947,22 @@ def _sn(b) -> str:
 def _cuerpo(r: dict, comando: str, p: dict | None) -> list[str]:
     l: list[str] = []
     if not p:
+        return l
+    if comando == "universe-check":
+        l += [f"**Unidades en el universo auditable:** {p['unidades']} · **Riesgos en la matriz:** {p['riesgos']}", ""]
+        if p["fuera"]:
+            l += ["| Riesgo | Descripción | Unidad que no está en el universo |", "|---|---|---|"]
+            l += [f"| {x['riesgo']} | {x['descripcion'] or '—'} | {x['unidad']} |" for x in p["fuera"]]
+            l.append("")
+        return l
+    if comando == "supervisor-check":
+        if p["requerimientos"]:
+            l += ["| Requerimiento | Supervisor | Tema | Recibido | Plazo | Respondido |", "|---|---|---|---|---|---|"]
+            l += [f"| {x['requerimiento']} | {x['supervisor'] or '—'} | {x['tema'] or '—'} | {x['recibido'] or '—'} | {x['plazo'] or '—'} | {x['respondido'] or '—'} |"
+                  for x in p["requerimientos"]]
+            l.append("")
+        else:
+            l += ["No hay requerimientos del supervisor en `30-seguimiento/`.", ""]
         return l
     if comando == "sample-check":
         if p["muestras"]:
@@ -1091,7 +1152,8 @@ def selftest() -> int:
             ("engagement_behind_schedule", "atraso:TR-03"), ("engagement_behind_schedule", "atraso:TR-04"),
             ("external_assessment_overdue", "evaluacion_externa"), ("high_risk_not_covered", "riesgo:R-02"),
             ("plan_change_unapproved", "cambio:TR-04"), ("plan_hours_exceed_capacity", "horas"),
-            ("risk_assessment_outdated", "evaluacion_de_riesgos"), ("topical_requirement_missing", "tematico:TR-02:ciberseguridad")])
+            ("risk_assessment_outdated", "evaluacion_de_riesgos"), ("risk_unit_not_in_universe", "universo:R-02"),
+            ("topical_requirement_missing", "tematico:TR-02:ciberseguridad")])
         ok("Prudencia: la ficha cita sus actas", r["record_issues"], [])
 
         tr = docs / "20-trabajos" / "TR-01_credito"
@@ -1164,6 +1226,15 @@ def selftest() -> int:
         ok("muestras: la que no se reproduce con su semilla, la aleatoria sin semilla y la que no llega al mínimo",
            sorted((a["signal"], a["key"]) for a in rj["alertas"]),
            [("sample_below_minimum", "tamano:at_2:accesos"), ("sample_not_reproducible", "reproduce:at_1:pagos_dos"), ("sample_without_seed", "semilla:at_2:accesos")])
+    # Los requerimientos del supervisor (regulator-requests).
+    with tempfile.TemporaryDirectory() as tq_:
+        dq = Path(tq_)
+        _csv(dq / "30-seguimiento" / "requerimientos.csv", [["requerimiento", "supervisor", "tema", "recibido", "plazo", "respondido"],
+             ["REQ-1", "SFC", "Cartera", "2026-09-01", "2026-09-15", ""], ["REQ-2", "SFC", "Liquidez", "2026-09-01", "2026-09-15", "2026-09-20"],
+             ["REQ-3", "SFC", "Gobierno", "2026-09-10", "2026-10-30", ""], ["REQ-4", "SFC", "Datos", "2026-08-01", "2026-08-15", "2026-08-14"]])
+        rq = requerimientos({"_docs": dq}, dt.date(2026, 10, 1))
+        ok("requerimientos: el vencido sin respuesta y el respondido tarde; el que aún está en plazo y el respondido a tiempo no",
+           sorted((a["signal"], a["key"]) for a in rq["alertas"]), [("supervisor_request_overdue", "requerimiento:req_1"), ("supervisor_response_late", "respuesta:req_2")])
     print(f"\n{'Todo bien' if not fallas else str(len(fallas)) + ' fallas'}.")
     return 1 if fallas else 0
 

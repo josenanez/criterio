@@ -59,7 +59,8 @@
             "^findings",
             "^informe_revisor",
             "^informe_auditor_externo",
-            "^informe_supervisor"
+            "^informe_supervisor",
+            "^requerimientos"
           ]
         }
       ]

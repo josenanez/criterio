@@ -10,6 +10,7 @@
     "plan_hours_exceed_capacity": "Las horas del plan superan las horas disponibles del equipo en el periodo",
     "topical_requirement_missing": "Un trabajo de aseguramiento sobre ciberseguridad o terceros no lleva en su programa el requisito temático vigente",
     "external_assessment_overdue": "La última evaluación externa de calidad tiene más de cinco años (norma 8.4)",
+    "risk_unit_not_in_universe": "Un riesgo de la matriz está en una unidad que el universo auditable no tiene",
     "work_program_not_approved": "El programa de trabajo no tiene la aprobación del responsable de auditoría antes de su primer papel (norma 13.6)",
     "finding_element_missing": "Un hallazgo no tiene su criterio, su condición, su efecto o su prioridad, o no tiene su causa raíz ni la razón por la que no se pudo identificar (normas 14.2 y 14.3)",
     "finding_without_workpaper": "Un hallazgo no cita un papel de trabajo, o cita uno que no existe (norma 14.6)",
@@ -27,12 +28,15 @@
     "closure_without_evidence": "Un plan se dio por cerrado sin la evidencia de su implementación o sin la validación de auditoría (norma 15.2)",
     "finding_repeated": "La misma condición, en el mismo proceso, vuelve a aparecer después de que su hallazgo se cerró",
     "risk_accepted_not_escalated": "La gerencia aceptó un riesgo por encima del apetito y no hay constancia de que se discutiera con la alta dirección o, sin resolverse, de que llegara al consejo (norma 11.5)",
-    "external_finding_untracked": "Un hallazgo del revisor fiscal, del auditor externo o del supervisor no está en el registro con su plan"
+    "external_finding_untracked": "Un hallazgo del revisor fiscal, del auditor externo o del supervisor no está en el registro con su plan",
+    "supervisor_request_overdue": "Un requerimiento del supervisor venció sin respuesta",
+    "supervisor_response_late": "Un requerimiento del supervisor se respondió después de su plazo"
   },
   "comandos": {
     "plan-setup": "Instalación",
     "plan-scan": "Qué cambió en el plan",
     "plan-coverage": "El plan contra los riesgos",
+    "universe-check": "El universo auditable",
     "plan-status": "El avance y los cambios del plan",
     "plan-capacity": "Las horas del plan",
     "quality-status": "La evaluación externa de calidad",
@@ -50,6 +54,7 @@
     "remediation-scan": "Qué cambió en el seguimiento",
     "action-status": "Los planes contra su fecha",
     "closure-check": "Cada cierre contra su evidencia",
+    "supervisor-check": "Los requerimientos del supervisor",
     "committee-brief": "Lo que el comité tiene que saber",
     "remediation-wake": "Qué toca hoy"
   }

@@ -36,7 +36,7 @@ Tú respondes por el seguimiento de los hallazgos. Ella llega con cada plan de a
 **Lo que puede responder:** qué plan venció sin evidencia, cuál se corrió más de lo permitido, qué cierre no tiene evidencia o validación, qué hallazgo se repite, qué riesgo aceptado no se escaló y qué hallazgo externo no está en el registro.
 
 <!-- cae:comandos · generado por scripts/familias.py; no se edita a mano -->
-### Los ocho comandos
+### Los nueve comandos
 
 > Se escriben con el prefijo del plugin: `/criterio-remediation:` y autocompletar hace el resto. Es la única forma que resuelve en una sesión de Claude Code.
 
@@ -47,6 +47,7 @@ Tú respondes por el seguimiento de los hallazgos. Ella llega con cada plan de a
 | `/criterio-remediation:remediation-scan` | La ficha del periodo al día |
 | `/criterio-remediation:action-status` | Qué plan está vencido y desde cuándo |
 | `/criterio-remediation:closure-check` | Qué cierre no se sostiene y qué hallazgo se repite |
+| `/criterio-remediation:supervisor-check` | Ningún requerimiento del supervisor sin respuesta a tiempo |
 | `/criterio-remediation:committee-brief` | El material del comité, para que lo lleve el responsable de auditoría |
 | `/criterio-remediation:remediation-wake` | El seguimiento al día sin que nadie se acuerde |
 | `/criterio-remediation:share-findings` | Un resumen sin datos, solo si se dice que sí |
@@ -55,7 +56,7 @@ Tú respondes por el seguimiento de los hallazgos. Ella llega con cada plan de a
 `remediation-setup` va primero porque los demás lo necesitan, y `remediation-wake` es el que se le pone a un reloj.
 
 <!-- cae:skills · generado por scripts/familias.py; no se edita a mano -->
-### Los tres skills
+### Los cuatro skills
 
 Se cargan solos cuando el tema aparece. Son el conocimiento que los comandos comparten, y se consultan como un manual.
 
@@ -64,6 +65,7 @@ Se cargan solos cuando el tema aparece. Son el conocimiento que los comandos com
 | `audit-intake` | La estructura recomendada de la carpeta de auditoría, qué va en cada carpeta y qué agente la usa, cómo se nombran los trabajos y qué hacer con lo que no encaja | Copia de Prudencia · también en Justo |
 | `audit-methodology` | La metodología de auditoría en la configuración: los ciclos por nivel de riesgo, la escala de prioridad con su impacto y su probabilidad, quién aprueba el plan, el programa y los papeles, y cuántas reprogramaciones se permiten | Copia de Prudencia · también en Justo |
 | `follow-up-record` | Cómo se lleva a la ficha cada evidencia de implementación, cada explicación de atraso y cada hallazgo de un informe externo, con la cita | Propio |
+| `regulator-requests` | Los requerimientos del supervisor contra su plazo | Propio |
 <!-- /cae:skills -->
 
 ## Lo que cuesta hoy
