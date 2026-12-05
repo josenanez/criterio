@@ -121,9 +121,9 @@
   },
   "liberar": {
    "ruta": "registro/versiones.json",
-   "version": "5.7.0",
-   "fecha": "2026-12-03",
-   "huella": "30844e02020bfea1"
+   "version": "5.8.0",
+   "fecha": "2026-12-04",
+   "huella": "d85478ec788aeaae"
   }
  },
  "nota": "Generado por docs/video/metodo_datos.py desde el repositorio; no se edita a mano.",
@@ -166,7 +166,7 @@
     "datos": 99.6
    }
   ],
-  "dias": 7,
+  "dias": 8,
   "skills": {
    "fausto": [
     "change-record",

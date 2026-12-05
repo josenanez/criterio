@@ -279,7 +279,7 @@ The family grows in increments. Each one is a version with its full test and its
 | 1.5.0 | Released | **Panama**<br>· An entity in retail in Panama, with every signal seeded, run by Augusto and Valeria | Round 4 in Panama: 18 of 18 signals and 5 of 5 data items |
 | 1.6.0 | Released | **Brazil, in Portuguese**<br>· A technology entity in Brazil, in Portuguese —reference tables, CRM stages, proposals, purchase orders and quotes—, with every signal seeded, run by Augusto and Valeria | Round 5 in Brazil, in Portuguese: 23 of 23 signals and 5 of 5 data items |
 | 1.7.0 | Released | **More industries: logistics and telecommunications**<br>· Test material for logistics in Panama and telecommunications in Ecuador, with their documents, figures and situations | Augusto and Valeria on the 2 entities: 18 of 18 signals in each, none extra |
-| 1.8.0 | In progress | **Price against list**<br>· Valeria compares every invoice line with the price list in force on the invoice date, with the line's discount<br>· The price-list-check command, with its price-list skill | The engine against the key for the entities: 282 signals raised, none extra and none missed; the round with the agent is pending |
+| 1.8.0 | Released | **Price against list**<br>· Valeria compares every invoice line with the price list in force on the invoice date, with the line's discount<br>· The price-list-check command, with its price-list skill | The engine against the key for the entities: 282 signals raised, none extra and none missed; the round with the agent is pending |
 
 <!-- /hoja de ruta -->
 

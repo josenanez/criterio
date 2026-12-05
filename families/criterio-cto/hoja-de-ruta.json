@@ -1,402 +1,402 @@
 {
-  "nota": "Fuente única de la hoja de ruta de la familia CTO: la escriben scripts/hoja.py en el README de la familia y, en josenanez.com, scripts/criterio-hoja-de-ruta.mjs del portal. Un incremento lleva versión cuando entra en una; «liberada» solo si esa versión está en registro/versiones.json. Los plazos, los niveles de servicio y los umbrales son los de la política de la organización.",
-  "incrementos": [
+ "nota": "Fuente única de la hoja de ruta de la familia CTO: la escriben scripts/hoja.py en el README de la familia y, en josenanez.com, scripts/criterio-hoja-de-ruta.mjs del portal. Un incremento lleva versión cuando entra en una; «liberada» solo si esa versión está en registro/versiones.json. Los plazos, los niveles de servicio y los umbrales son los de la política de la organización.",
+ "incrementos": [
+  {
+   "incremento": 1,
+   "version": "0.1.0",
+   "estado": "liberada",
+   "industrias": [],
+   "paises": [
     {
-      "incremento": 1,
-      "version": "0.1.0",
-      "estado": "liberada",
-      "industrias": [],
-      "paises": [
-        {
-          "codigo": "CO",
-          "nombre": {
-            "es": "Colombia",
-            "en": "Colombia"
-          }
-        },
-        {
-          "codigo": "MX",
-          "nombre": {
-            "es": "México",
-            "en": "Mexico"
-          }
-        },
-        {
-          "codigo": "CL",
-          "nombre": {
-            "es": "Chile",
-            "en": "Chile"
-          }
-        }
-      ],
-      "es": {
-        "titulo": "Fausto y Domingo, construidos, con el motor probado",
-        "entra": [
-          "Los comandos, sus cuatro skills y el motor, con las doce señales: cada cambio contra su aprobación y su revisión, cada incidente mayor contra su causa y cada servicio contra su nivel, de Fausto; cada activo contra su dueño y su soporte, cada licencia contra su uso, cada proveedor contra su nivel y la nube contra su presupuesto, de Domingo",
-          "ISO/IEC 20000-1 (F-01), ISO/IEC 19770-1 (F-02) y la Circular Externa 005 de 2019 de la Superintendencia Financiera (F-10)",
-          "Material de banca en Colombia, retail en México y tecnología en Chile, con dos entidades de control y cada defecto sembrado más de una vez"
-        ],
-        "prueba": "El motor contra la clave de todo el material, sin una alarma en los controles"
-      },
-      "en": {
-        "titulo": "Fausto and Domingo, built, with the engine tested",
-        "entra": [
-          "The commands, their four skills and the engine, with the twelve signals: Fausto's each change against its approval and review, each major incident against its cause and each service against its level; Domingo's each asset against its owner and support, each licence against its use, each vendor against its level and the cloud against its budget",
-          "ISO/IEC 20000-1 (F-01), ISO/IEC 19770-1 (F-02) and the Financial Superintendency's External Circular 005 of 2019 (F-10)",
-          "Banking material in Colombia, retail in Mexico and technology in Chile, with two control entities and each defect planted more than once"
-        ],
-        "prueba": "The engine against the key of all the material, with no alarm on the controls"
-      }
+     "codigo": "CO",
+     "nombre": {
+      "es": "Colombia",
+      "en": "Colombia"
+     }
     },
     {
-      "incremento": 2,
-      "version": "0.2.0",
-      "estado": "liberada",
-      "industrias": [],
-      "paises": [
-        {
-          "codigo": "CO",
-          "nombre": {
-            "es": "Colombia",
-            "en": "Colombia"
-          }
-        },
-        {
-          "codigo": "MX",
-          "nombre": {
-            "es": "México",
-            "en": "Mexico"
-          }
-        },
-        {
-          "codigo": "CL",
-          "nombre": {
-            "es": "Chile",
-            "en": "Chile"
-          }
-        }
-      ],
-      "es": {
-        "titulo": "La ronda con los dos agentes",
-        "entra": [
-          "Las rondas con Fausto y Domingo sobre todo el material, con una clave que no ven"
-        ],
-        "prueba": "La ronda 1 en Colombia, México y Chile: 96 de 96 señales, 264 de 267 datos y ningún control con una señal; los tres datos que faltaron, corregidos y verificados (CTO-1)"
-      },
-      "en": {
-        "titulo": "The round with the two agents",
-        "entra": [
-          "The rounds with Fausto and Domingo on all the material, with a key they never see"
-        ],
-        "prueba": "Round 1 in Colombia, Mexico and Chile: 96 of 96 signals, 264 of 267 data items and no control with a signal; the three missing items, corrected and verified (CTO-1)"
-      }
+     "codigo": "MX",
+     "nombre": {
+      "es": "México",
+      "en": "Mexico"
+     }
     },
     {
-      "incremento": 3,
-      "version": "0.3.0",
-      "estado": "liberada",
-      "industrias": [],
-      "paises": [
-        {
-          "codigo": "PA",
-          "nombre": {
-            "es": "Panamá",
-            "en": "Panama"
-          }
-        }
-      ],
-      "es": {
-        "titulo": "Panamá",
-        "entra": [
-          "Una entidad de la banca en Panamá, con todas las señales sembradas, corrida por Fausto y Domingo"
-        ],
-        "prueba": "La ronda 2 en Panamá: 24 de 24 señales y 61 de 61 datos"
-      },
-      "en": {
-        "titulo": "Panama",
-        "entra": [
-          "An entity in banking in Panama, with every signal seeded, run by Fausto and Domingo"
-        ],
-        "prueba": "Round 2 in Panama: 24 of 24 signals and 61 of 61 data items"
-      }
-    },
-    {
-      "incremento": 4,
-      "version": "0.4.0",
-      "estado": "liberada",
-      "industrias": [],
-      "paises": [
-        {
-          "codigo": "BR",
-          "nombre": {
-            "es": "Brasil",
-            "en": "Brazil"
-          }
-        }
-      ],
-      "es": {
-        "titulo": "Brasil, en portugués",
-        "entra": [
-          "Una entidad de la banca en Brasil, en portugués —las exportaciones con sus columnas brasileñas, las actas, la política y los contratos—, con todas las señales sembradas, corrida por Fausto y Domingo"
-        ],
-        "prueba": "La ronda 3 en Brasil, en portugués: 24 de 24 señales y 61 de 61 datos"
-      },
-      "en": {
-        "titulo": "Brazil, in Portuguese",
-        "entra": [
-          "A banking entity in Brazil, in Portuguese —exports with Brazilian column names, minutes, policy and contracts—, with every signal seeded, run by Fausto and Domingo"
-        ],
-        "prueba": "Round 3 in Brazil, in Portuguese: 24 of 24 signals and 61 of 61 data items"
-      }
-    },
-    {
-      "incremento": 5,
-      "version": "0.5.0",
-      "estado": "liberada",
-      "industrias": [],
-      "paises": [
-        {
-          "codigo": "PE",
-          "nombre": {
-            "es": "Perú",
-            "en": "Peru"
-          }
-        },
-        {
-          "codigo": "EC",
-          "nombre": {
-            "es": "Ecuador",
-            "en": "Ecuador"
-          }
-        }
-      ],
-      "es": {
-        "titulo": "Perú y Ecuador",
-        "entra": [
-          "Una entidad del retail en Perú, con todas las señales sembradas, corrida por Fausto y Domingo",
-          "Una entidad de la tecnología en Ecuador, con todas las señales sembradas, corrida por Fausto y Domingo"
-        ],
-        "prueba": "La ronda 4 en Perú y Ecuador: 48 de 48 señales y 122 de 122 datos"
-      },
-      "en": {
-        "titulo": "Peru and Ecuador",
-        "entra": [
-          "A retail entity in Peru, with every signal seeded, run by Fausto and Domingo",
-          "A technology entity in Ecuador, with every signal seeded, run by Fausto and Domingo"
-        ],
-        "prueba": "Round 4 in Peru and Ecuador: 48 of 48 signals and 122 of 122 data items"
-      }
-    },
-    {
-      "incremento": 6,
-      "version": "0.6.0",
-      "estado": "liberada",
-      "industrias": [],
-      "paises": [
-        {
-          "codigo": "MX",
-          "nombre": {
-            "es": "México",
-            "en": "Mexico"
-          }
-        }
-      ],
-      "es": {
-        "titulo": "Las telecomunicaciones",
-        "entra": [
-          "Una entidad de las telecomunicaciones en México, con todas las señales sembradas, corrida por Fausto y Domingo"
-        ],
-        "prueba": "La ronda 5 en México: 24 de 24 señales y 61 de 61 datos"
-      },
-      "en": {
-        "titulo": "Telecommunications",
-        "entra": [
-          "A telecommunications entity in Mexico, with every signal seeded, run by Fausto and Domingo"
-        ],
-        "prueba": "Round 5 in Mexico: 24 of 24 signals and 61 of 61 data items"
-      }
-    },
-    {
-      "incremento": 7,
-      "version": "0.7.0",
-      "estado": "liberada",
-      "industrias": [],
-      "paises": [
-        {
-          "codigo": "CO",
-          "nombre": {
-            "es": "Colombia",
-            "en": "Colombia"
-          }
-        },
-        {
-          "codigo": "MX",
-          "nombre": {
-            "es": "México",
-            "en": "Mexico"
-          }
-        },
-        {
-          "codigo": "CL",
-          "nombre": {
-            "es": "Chile",
-            "en": "Chile"
-          }
-        }
-      ],
-      "es": {
-        "titulo": "ServiceNow, Jira Service Management, Flexera y la facturación de AWS",
-        "entra": [
-          "Los cambios, los incidentes y la CMDB de ServiceNow, los cambios de Jira Service Management, el cumplimiento de licencias de Flexera y la facturación de AWS (CUR), desde exportaciones reales",
-          "La aprobación que registra el ITSM, con quién y cuándo, cuenta como la de su autoridad de cambio",
-          "Se leen todos los archivos de un tipo, no solo el último; una exportación de varios meses se evalúa en su periodo"
-        ],
-        "prueba": "Fausto y Domingo sobre un trimestre de ServiceNow y Jira: 10 cambios de emergencia de noviembre sin revisión, 3 licencias faltantes y 8 activos en producción sin soporte; exacto contra la clave del analista; la prueba de José con exportaciones reales sintetizadas (2026-12-01)"
-      },
-      "en": {
-        "titulo": "ServiceNow, Jira Service Management, Flexera and AWS billing",
-        "entra": [
-          "ServiceNow changes, incidents and CMDB, Jira Service Management changes, Flexera licence compliance and AWS billing (CUR), from real exports",
-          "The approval the ITSM records, with who and when, counts as the change authority's",
-          "Every file of a kind is read, not only the last; a multi-month export is assessed in its period"
-        ],
-        "prueba": "Fausto and Domingo on a quarter of ServiceNow and Jira: 10 November emergency changes without review, 3 licence shortfalls and 8 production assets out of support; exactly the analyst's key; José's test with synthesised real exports (2026-12-01)"
-      }
-    },
-    {
-      "incremento": 8,
-      "version": "0.8.0",
-      "estado": "liberada",
-      "industrias": [],
-      "paises": [
-        {
-          "codigo": "MX",
-          "nombre": {
-            "es": "México",
-            "en": "Mexico"
-          }
-        },
-        {
-          "codigo": "BR",
-          "nombre": {
-            "es": "Brasil",
-            "en": "Brazil"
-          }
-        },
-        {
-          "codigo": "CO",
-          "nombre": {
-            "es": "Colombia",
-            "en": "Colombia"
-          }
-        },
-        {
-          "codigo": "PA",
-          "nombre": {
-            "es": "Panamá",
-            "en": "Panama"
-          }
-        }
-      ],
-      "es": {
-        "titulo": "Más industrias: petróleo y gas, sector público, servicios profesionales, logística y energía",
-        "entra": [
-          "Material de prueba de petróleo y gas en México, petróleo y gas en Brasil, sector público en Colombia, servicios profesionales en Panamá, logística en Colombia y energía en Colombia, con sus documentos, sus cifras y sus situaciones",
-          "El material de Brasil, en portugués"
-        ],
-        "prueba": "Fausto y Domingo en las 6 entidades: 24 de 24 señales en cada una, ninguna de más"
-      },
-      "en": {
-        "titulo": "More industries: oil and gas, the public sector, professional services, logistics and energy",
-        "entra": [
-          "Test material for oil and gas in Mexico, oil and gas in Brazil, the public sector in Colombia, professional services in Panama, logistics in Colombia and energy in Colombia, with their documents, figures and situations",
-          "The Brazil material, in Portuguese"
-        ],
-        "prueba": "Fausto and Domingo on the 6 entities: 24 of 24 signals in each, none extra"
-      }
-    },
-    {
-      "incremento": 9,
-      "version": "0.9.0",
-      "estado": "liberada",
-      "industrias": [],
-      "paises": [
-        {
-          "codigo": "CO",
-          "nombre": {
-            "es": "Colombia",
-            "en": "Colombia"
-          }
-        },
-        {
-          "codigo": "PA",
-          "nombre": {
-            "es": "Panamá",
-            "en": "Panama"
-          }
-        }
-      ],
-      "es": {
-        "titulo": "Más industrias: la construcción y la salud",
-        "entra": [
-          "Material de prueba de una constructora en Colombia y una clínica en Panamá, con sus servicios, sus activos, su software, sus proveedores y sus cuentas"
-        ],
-        "prueba": "Domingo y Fausto en las 2 entidades: 24 de 24 señales en cada una, ninguna de más, y 61 de 61 campos"
-      },
-      "en": {
-        "titulo": "More industries: construction and healthcare",
-        "entra": [
-          "Test material for a construction company in Colombia and a clinic in Panama, with their services, assets, software, suppliers and accounts"
-        ],
-        "prueba": "Domingo and Fausto on the 2 entities: 24 of 24 signals in each, none extra, and 61 of 61 fields"
-      }
-    },
-    {
-      "incremento": 10,
-      "version": "0.10.0",
-      "estado": "en curso",
-      "industrias": [],
-      "paises": [],
-      "es": {
-        "titulo": "Los incidentes que se repiten y los planes de salida",
-        "entra": [
-          "Fausto señala el servicio que repite incidentes sin un problema que busque su causa, desde el número que fija la política",
-          "Domingo revisa que cada proveedor crítico tenga su plan de salida y que lo haya probado en el plazo de la política",
-          "Los comandos problem-check y exit-check, con sus skills problem-record y exit-plan"
-        ],
-        "prueba": "El motor contra la clave de las entidades: 419 señales levantadas, ninguna sin levantar; falta la ronda con los agentes"
-      },
-      "en": {
-        "titulo": "Recurring incidents and exit plans",
-        "entra": [
-          "Fausto flags the service that repeats incidents with no problem looking for the cause, from the number the policy sets",
-          "Domingo checks that every critical vendor has its exit plan and has tested it within the policy's deadline",
-          "The problem-check and exit-check commands, with their skills problem-record and exit-plan"
-        ],
-        "prueba": "The engine against the key for the entities: 419 signals raised, none missed; the round with the agents is pending"
-      }
-    },
-    {
-      "incremento": 11,
-      "version": null,
-      "estado": "siguiente",
-      "industrias": [],
-      "es": {
-        "titulo": "La norma de cada país y la nube completa",
-        "entra": [
-          "La guía de ITIL 4, los objetivos de COBIT 2019, la norma de la SBS y la Resolución CMN 4.893, verificadas",
-          "La facturación de Azure y de Google Cloud con su presupuesto, desde una exportación real"
-        ],
-        "prueba": "Cada exportación procesada contra su clave"
-      },
-      "en": {
-        "titulo": "Each country's standard and the full cloud",
-        "entra": [
-          "The ITIL 4 guidance, the COBIT 2019 objectives, the SBS rule and CMN Resolution 4,893, verified",
-          "Azure and Google Cloud billing with its budget, from a real export"
-        ],
-        "prueba": "Each export processed against its key"
-      }
+     "codigo": "CL",
+     "nombre": {
+      "es": "Chile",
+      "en": "Chile"
+     }
     }
-  ]
+   ],
+   "es": {
+    "titulo": "Fausto y Domingo, construidos, con el motor probado",
+    "entra": [
+     "Los comandos, sus cuatro skills y el motor, con las doce señales: cada cambio contra su aprobación y su revisión, cada incidente mayor contra su causa y cada servicio contra su nivel, de Fausto; cada activo contra su dueño y su soporte, cada licencia contra su uso, cada proveedor contra su nivel y la nube contra su presupuesto, de Domingo",
+     "ISO/IEC 20000-1 (F-01), ISO/IEC 19770-1 (F-02) y la Circular Externa 005 de 2019 de la Superintendencia Financiera (F-10)",
+     "Material de banca en Colombia, retail en México y tecnología en Chile, con dos entidades de control y cada defecto sembrado más de una vez"
+    ],
+    "prueba": "El motor contra la clave de todo el material, sin una alarma en los controles"
+   },
+   "en": {
+    "titulo": "Fausto and Domingo, built, with the engine tested",
+    "entra": [
+     "The commands, their four skills and the engine, with the twelve signals: Fausto's each change against its approval and review, each major incident against its cause and each service against its level; Domingo's each asset against its owner and support, each licence against its use, each vendor against its level and the cloud against its budget",
+     "ISO/IEC 20000-1 (F-01), ISO/IEC 19770-1 (F-02) and the Financial Superintendency's External Circular 005 of 2019 (F-10)",
+     "Banking material in Colombia, retail in Mexico and technology in Chile, with two control entities and each defect planted more than once"
+    ],
+    "prueba": "The engine against the key of all the material, with no alarm on the controls"
+   }
+  },
+  {
+   "incremento": 2,
+   "version": "0.2.0",
+   "estado": "liberada",
+   "industrias": [],
+   "paises": [
+    {
+     "codigo": "CO",
+     "nombre": {
+      "es": "Colombia",
+      "en": "Colombia"
+     }
+    },
+    {
+     "codigo": "MX",
+     "nombre": {
+      "es": "México",
+      "en": "Mexico"
+     }
+    },
+    {
+     "codigo": "CL",
+     "nombre": {
+      "es": "Chile",
+      "en": "Chile"
+     }
+    }
+   ],
+   "es": {
+    "titulo": "La ronda con los dos agentes",
+    "entra": [
+     "Las rondas con Fausto y Domingo sobre todo el material, con una clave que no ven"
+    ],
+    "prueba": "La ronda 1 en Colombia, México y Chile: 96 de 96 señales, 264 de 267 datos y ningún control con una señal; los tres datos que faltaron, corregidos y verificados (CTO-1)"
+   },
+   "en": {
+    "titulo": "The round with the two agents",
+    "entra": [
+     "The rounds with Fausto and Domingo on all the material, with a key they never see"
+    ],
+    "prueba": "Round 1 in Colombia, Mexico and Chile: 96 of 96 signals, 264 of 267 data items and no control with a signal; the three missing items, corrected and verified (CTO-1)"
+   }
+  },
+  {
+   "incremento": 3,
+   "version": "0.3.0",
+   "estado": "liberada",
+   "industrias": [],
+   "paises": [
+    {
+     "codigo": "PA",
+     "nombre": {
+      "es": "Panamá",
+      "en": "Panama"
+     }
+    }
+   ],
+   "es": {
+    "titulo": "Panamá",
+    "entra": [
+     "Una entidad de la banca en Panamá, con todas las señales sembradas, corrida por Fausto y Domingo"
+    ],
+    "prueba": "La ronda 2 en Panamá: 24 de 24 señales y 61 de 61 datos"
+   },
+   "en": {
+    "titulo": "Panama",
+    "entra": [
+     "An entity in banking in Panama, with every signal seeded, run by Fausto and Domingo"
+    ],
+    "prueba": "Round 2 in Panama: 24 of 24 signals and 61 of 61 data items"
+   }
+  },
+  {
+   "incremento": 4,
+   "version": "0.4.0",
+   "estado": "liberada",
+   "industrias": [],
+   "paises": [
+    {
+     "codigo": "BR",
+     "nombre": {
+      "es": "Brasil",
+      "en": "Brazil"
+     }
+    }
+   ],
+   "es": {
+    "titulo": "Brasil, en portugués",
+    "entra": [
+     "Una entidad de la banca en Brasil, en portugués —las exportaciones con sus columnas brasileñas, las actas, la política y los contratos—, con todas las señales sembradas, corrida por Fausto y Domingo"
+    ],
+    "prueba": "La ronda 3 en Brasil, en portugués: 24 de 24 señales y 61 de 61 datos"
+   },
+   "en": {
+    "titulo": "Brazil, in Portuguese",
+    "entra": [
+     "A banking entity in Brazil, in Portuguese —exports with Brazilian column names, minutes, policy and contracts—, with every signal seeded, run by Fausto and Domingo"
+    ],
+    "prueba": "Round 3 in Brazil, in Portuguese: 24 of 24 signals and 61 of 61 data items"
+   }
+  },
+  {
+   "incremento": 5,
+   "version": "0.5.0",
+   "estado": "liberada",
+   "industrias": [],
+   "paises": [
+    {
+     "codigo": "PE",
+     "nombre": {
+      "es": "Perú",
+      "en": "Peru"
+     }
+    },
+    {
+     "codigo": "EC",
+     "nombre": {
+      "es": "Ecuador",
+      "en": "Ecuador"
+     }
+    }
+   ],
+   "es": {
+    "titulo": "Perú y Ecuador",
+    "entra": [
+     "Una entidad del retail en Perú, con todas las señales sembradas, corrida por Fausto y Domingo",
+     "Una entidad de la tecnología en Ecuador, con todas las señales sembradas, corrida por Fausto y Domingo"
+    ],
+    "prueba": "La ronda 4 en Perú y Ecuador: 48 de 48 señales y 122 de 122 datos"
+   },
+   "en": {
+    "titulo": "Peru and Ecuador",
+    "entra": [
+     "A retail entity in Peru, with every signal seeded, run by Fausto and Domingo",
+     "A technology entity in Ecuador, with every signal seeded, run by Fausto and Domingo"
+    ],
+    "prueba": "Round 4 in Peru and Ecuador: 48 of 48 signals and 122 of 122 data items"
+   }
+  },
+  {
+   "incremento": 6,
+   "version": "0.6.0",
+   "estado": "liberada",
+   "industrias": [],
+   "paises": [
+    {
+     "codigo": "MX",
+     "nombre": {
+      "es": "México",
+      "en": "Mexico"
+     }
+    }
+   ],
+   "es": {
+    "titulo": "Las telecomunicaciones",
+    "entra": [
+     "Una entidad de las telecomunicaciones en México, con todas las señales sembradas, corrida por Fausto y Domingo"
+    ],
+    "prueba": "La ronda 5 en México: 24 de 24 señales y 61 de 61 datos"
+   },
+   "en": {
+    "titulo": "Telecommunications",
+    "entra": [
+     "A telecommunications entity in Mexico, with every signal seeded, run by Fausto and Domingo"
+    ],
+    "prueba": "Round 5 in Mexico: 24 of 24 signals and 61 of 61 data items"
+   }
+  },
+  {
+   "incremento": 7,
+   "version": "0.7.0",
+   "estado": "liberada",
+   "industrias": [],
+   "paises": [
+    {
+     "codigo": "CO",
+     "nombre": {
+      "es": "Colombia",
+      "en": "Colombia"
+     }
+    },
+    {
+     "codigo": "MX",
+     "nombre": {
+      "es": "México",
+      "en": "Mexico"
+     }
+    },
+    {
+     "codigo": "CL",
+     "nombre": {
+      "es": "Chile",
+      "en": "Chile"
+     }
+    }
+   ],
+   "es": {
+    "titulo": "ServiceNow, Jira Service Management, Flexera y la facturación de AWS",
+    "entra": [
+     "Los cambios, los incidentes y la CMDB de ServiceNow, los cambios de Jira Service Management, el cumplimiento de licencias de Flexera y la facturación de AWS (CUR), desde exportaciones reales",
+     "La aprobación que registra el ITSM, con quién y cuándo, cuenta como la de su autoridad de cambio",
+     "Se leen todos los archivos de un tipo, no solo el último; una exportación de varios meses se evalúa en su periodo"
+    ],
+    "prueba": "Fausto y Domingo sobre un trimestre de ServiceNow y Jira: 10 cambios de emergencia de noviembre sin revisión, 3 licencias faltantes y 8 activos en producción sin soporte; exacto contra la clave del analista; la prueba de José con exportaciones reales sintetizadas (2026-12-01)"
+   },
+   "en": {
+    "titulo": "ServiceNow, Jira Service Management, Flexera and AWS billing",
+    "entra": [
+     "ServiceNow changes, incidents and CMDB, Jira Service Management changes, Flexera licence compliance and AWS billing (CUR), from real exports",
+     "The approval the ITSM records, with who and when, counts as the change authority's",
+     "Every file of a kind is read, not only the last; a multi-month export is assessed in its period"
+    ],
+    "prueba": "Fausto and Domingo on a quarter of ServiceNow and Jira: 10 November emergency changes without review, 3 licence shortfalls and 8 production assets out of support; exactly the analyst's key; José's test with synthesised real exports (2026-12-01)"
+   }
+  },
+  {
+   "incremento": 8,
+   "version": "0.8.0",
+   "estado": "liberada",
+   "industrias": [],
+   "paises": [
+    {
+     "codigo": "MX",
+     "nombre": {
+      "es": "México",
+      "en": "Mexico"
+     }
+    },
+    {
+     "codigo": "BR",
+     "nombre": {
+      "es": "Brasil",
+      "en": "Brazil"
+     }
+    },
+    {
+     "codigo": "CO",
+     "nombre": {
+      "es": "Colombia",
+      "en": "Colombia"
+     }
+    },
+    {
+     "codigo": "PA",
+     "nombre": {
+      "es": "Panamá",
+      "en": "Panama"
+     }
+    }
+   ],
+   "es": {
+    "titulo": "Más industrias: petróleo y gas, sector público, servicios profesionales, logística y energía",
+    "entra": [
+     "Material de prueba de petróleo y gas en México, petróleo y gas en Brasil, sector público en Colombia, servicios profesionales en Panamá, logística en Colombia y energía en Colombia, con sus documentos, sus cifras y sus situaciones",
+     "El material de Brasil, en portugués"
+    ],
+    "prueba": "Fausto y Domingo en las 6 entidades: 24 de 24 señales en cada una, ninguna de más"
+   },
+   "en": {
+    "titulo": "More industries: oil and gas, the public sector, professional services, logistics and energy",
+    "entra": [
+     "Test material for oil and gas in Mexico, oil and gas in Brazil, the public sector in Colombia, professional services in Panama, logistics in Colombia and energy in Colombia, with their documents, figures and situations",
+     "The Brazil material, in Portuguese"
+    ],
+    "prueba": "Fausto and Domingo on the 6 entities: 24 of 24 signals in each, none extra"
+   }
+  },
+  {
+   "incremento": 9,
+   "version": "0.9.0",
+   "estado": "liberada",
+   "industrias": [],
+   "paises": [
+    {
+     "codigo": "CO",
+     "nombre": {
+      "es": "Colombia",
+      "en": "Colombia"
+     }
+    },
+    {
+     "codigo": "PA",
+     "nombre": {
+      "es": "Panamá",
+      "en": "Panama"
+     }
+    }
+   ],
+   "es": {
+    "titulo": "Más industrias: la construcción y la salud",
+    "entra": [
+     "Material de prueba de una constructora en Colombia y una clínica en Panamá, con sus servicios, sus activos, su software, sus proveedores y sus cuentas"
+    ],
+    "prueba": "Domingo y Fausto en las 2 entidades: 24 de 24 señales en cada una, ninguna de más, y 61 de 61 campos"
+   },
+   "en": {
+    "titulo": "More industries: construction and healthcare",
+    "entra": [
+     "Test material for a construction company in Colombia and a clinic in Panama, with their services, assets, software, suppliers and accounts"
+    ],
+    "prueba": "Domingo and Fausto on the 2 entities: 24 of 24 signals in each, none extra, and 61 of 61 fields"
+   }
+  },
+  {
+   "incremento": 10,
+   "version": "1.0.0",
+   "estado": "liberada",
+   "industrias": [],
+   "paises": [],
+   "es": {
+    "titulo": "Los incidentes que se repiten y los planes de salida",
+    "entra": [
+     "Fausto señala el servicio que repite incidentes sin un problema que busque su causa, desde el número que fija la política",
+     "Domingo revisa que cada proveedor crítico tenga su plan de salida y que lo haya probado en el plazo de la política",
+     "Los comandos problem-check y exit-check, con sus skills problem-record y exit-plan"
+    ],
+    "prueba": "El motor contra la clave de las entidades: 419 señales levantadas, ninguna sin levantar; falta la ronda con los agentes"
+   },
+   "en": {
+    "titulo": "Recurring incidents and exit plans",
+    "entra": [
+     "Fausto flags the service that repeats incidents with no problem looking for the cause, from the number the policy sets",
+     "Domingo checks that every critical vendor has its exit plan and has tested it within the policy's deadline",
+     "The problem-check and exit-check commands, with their skills problem-record and exit-plan"
+    ],
+    "prueba": "The engine against the key for the entities: 419 signals raised, none missed; the round with the agents is pending"
+   }
+  },
+  {
+   "incremento": 11,
+   "version": null,
+   "estado": "siguiente",
+   "industrias": [],
+   "es": {
+    "titulo": "La norma de cada país y la nube completa",
+    "entra": [
+     "La guía de ITIL 4, los objetivos de COBIT 2019, la norma de la SBS y la Resolución CMN 4.893, verificadas",
+     "La facturación de Azure y de Google Cloud con su presupuesto, desde una exportación real"
+    ],
+    "prueba": "Cada exportación procesada contra su clave"
+   },
+   "en": {
+    "titulo": "Each country's standard and the full cloud",
+    "entra": [
+     "The ITIL 4 guidance, the COBIT 2019 objectives, the SBS rule and CMN Resolution 4,893, verified",
+     "Azure and Google Cloud billing with its budget, from a real export"
+    ],
+    "prueba": "Each export processed against its key"
+   }
+  }
+ ]
 }

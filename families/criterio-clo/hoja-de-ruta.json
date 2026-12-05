@@ -1,471 +1,471 @@
 {
-  "nota": "Fuente única de la hoja de ruta de la familia CLO: la escriben scripts/hoja.py en DISENO.es.md y, en josenanez.com, scripts/criterio-hoja-de-ruta.mjs del portal. Un incremento lleva versión cuando entra en una; «liberada» solo si esa versión está en registro/versiones.json. Los países que siguen se nombran en `paises`, con su código y su nombre: entran al registro único de países cuando pasan su ronda.",
-  "incrementos": [
+ "nota": "Fuente única de la hoja de ruta de la familia CLO: la escriben scripts/hoja.py en DISENO.es.md y, en josenanez.com, scripts/criterio-hoja-de-ruta.mjs del portal. Un incremento lleva versión cuando entra en una; «liberada» solo si esa versión está en registro/versiones.json. Los países que siguen se nombran en `paises`, con su código y su nombre: entran al registro único de países cuando pasan su ronda.",
+ "incrementos": [
+  {
+   "incremento": 1,
+   "version": "0.8.0",
+   "estado": "liberada",
+   "industrias": [],
+   "es": {
+    "titulo": "Construida, con el motor probado y una primera ronda con el agente",
+    "entra": [
+     "Los comandos de Fidel y Constanza, sus skills y el motor de cálculo",
+     "Colombia y Ecuador, sin opinión jurídica: lo que exige una obligación lo define la organización en su matriz",
+     "La carpeta raíz que cada agente busca y, con permiso, marca",
+     "La familia en Rostrum, con lo que vence y dónde trabaja cada agente",
+     "La primera ronda con el agente: Fidel y Constanza sobre banca y el control de Colombia, con los defectos que encontró corregidos"
+    ],
+    "prueba": "El motor, contra 4 industrias y 2 entidades de control; el agente, sobre banca y el control de Colombia"
+   },
+   "en": {
+    "titulo": "Built, with the engine tested and a first round with the agent",
+    "entra": [
+     "Fidel and Constanza’s commands, their skills and the calculation engine",
+     "Colombia and Ecuador, with no legal opinion: what an obligation requires is defined by the organisation in its matrix",
+     "The root folder each agent searches for and, with permission, marks",
+     "The family in Rostrum, with what falls due and where each agent works",
+     "The first round with the agent: Fidel and Constanza on banking and the Colombian control, with the defects it found fixed"
+    ],
+    "prueba": "The engine, against 4 industries and 2 control entities; the agent, on banking and the Colombian control"
+   }
+  },
+  {
+   "incremento": 2,
+   "version": "0.9.0",
+   "estado": "liberada",
+   "industrias": [],
+   "es": {
+    "titulo": "La ronda completa con el agente",
+    "entra": [
+     "Fidel y Constanza corren sus comandos sobre el material de las cuatro industrias, como la PMO en cada ronda",
+     "Lo que solo trae cada contrato —partes, valor, fechas, renovación, preaviso, firmantes, otrosíes, garantías y obligaciones—, extraído y calificado contra la clave",
+     "Con la ronda completa, la familia se declara probada"
+    ],
+    "prueba": "4 industrias y 2 entidades de control, con la clave que el agente no ve"
+   },
+   "en": {
+    "titulo": "The full round with the agent",
+    "entra": [
+     "Fidel and Constanza run their commands on the material of the four industries, as the PMO does in every round",
+     "What only each contract carries —parties, value, dates, renewal, notice period, signatories, amendments, guarantees and obligations—, extracted and graded against the key",
+     "With a full round, the family is declared tested"
+    ],
+    "prueba": "4 industries and 2 control entities, with the key the agent never sees"
+   }
+  },
+  {
+   "incremento": 3,
+   "version": "0.11.0",
+   "estado": "liberada",
+   "industrias": [],
+   "paises": [
     {
-      "incremento": 1,
-      "version": "0.8.0",
-      "estado": "liberada",
-      "industrias": [],
-      "es": {
-        "titulo": "Construida, con el motor probado y una primera ronda con el agente",
-        "entra": [
-          "Los comandos de Fidel y Constanza, sus skills y el motor de cálculo",
-          "Colombia y Ecuador, sin opinión jurídica: lo que exige una obligación lo define la organización en su matriz",
-          "La carpeta raíz que cada agente busca y, con permiso, marca",
-          "La familia en Rostrum, con lo que vence y dónde trabaja cada agente",
-          "La primera ronda con el agente: Fidel y Constanza sobre banca y el control de Colombia, con los defectos que encontró corregidos"
-        ],
-        "prueba": "El motor, contra 4 industrias y 2 entidades de control; el agente, sobre banca y el control de Colombia"
-      },
-      "en": {
-        "titulo": "Built, with the engine tested and a first round with the agent",
-        "entra": [
-          "Fidel and Constanza’s commands, their skills and the calculation engine",
-          "Colombia and Ecuador, with no legal opinion: what an obligation requires is defined by the organisation in its matrix",
-          "The root folder each agent searches for and, with permission, marks",
-          "The family in Rostrum, with what falls due and where each agent works",
-          "The first round with the agent: Fidel and Constanza on banking and the Colombian control, with the defects it found fixed"
-        ],
-        "prueba": "The engine, against 4 industries and 2 control entities; the agent, on banking and the Colombian control"
-      }
+     "codigo": "PE",
+     "nombre": {
+      "es": "Perú",
+      "en": "Peru"
+     }
     },
     {
-      "incremento": 2,
-      "version": "0.9.0",
-      "estado": "liberada",
-      "industrias": [],
-      "es": {
-        "titulo": "La ronda completa con el agente",
-        "entra": [
-          "Fidel y Constanza corren sus comandos sobre el material de las cuatro industrias, como la PMO en cada ronda",
-          "Lo que solo trae cada contrato —partes, valor, fechas, renovación, preaviso, firmantes, otrosíes, garantías y obligaciones—, extraído y calificado contra la clave",
-          "Con la ronda completa, la familia se declara probada"
-        ],
-        "prueba": "4 industrias y 2 entidades de control, con la clave que el agente no ve"
-      },
-      "en": {
-        "titulo": "The full round with the agent",
-        "entra": [
-          "Fidel and Constanza run their commands on the material of the four industries, as the PMO does in every round",
-          "What only each contract carries —parties, value, dates, renewal, notice period, signatories, amendments, guarantees and obligations—, extracted and graded against the key",
-          "With a full round, the family is declared tested"
-        ],
-        "prueba": "4 industries and 2 control entities, with the key the agent never sees"
-      }
-    },
-    {
-      "incremento": 3,
-      "version": "0.11.0",
-      "estado": "liberada",
-      "industrias": [],
-      "paises": [
-        {
-          "codigo": "PE",
-          "nombre": {
-            "es": "Perú",
-            "en": "Peru"
-          }
-        },
-        {
-          "codigo": "CL",
-          "nombre": {
-            "es": "Chile",
-            "en": "Chile"
-          }
-        }
-      ],
-      "es": {
-        "titulo": "Perú y Chile",
-        "entra": [
-          "Material de banca, minería y control de Perú, y de retail, minería y control de Chile, con la identificación fiscal de cada país",
-          "Una obligación atada a la terminación vence en la terminación vigente, la del último otrosí (CLO-10)"
-        ],
-        "prueba": "La ronda 4: Fidel y Constanza sobre las seis entidades de Perú y Chile, 37 de 37 señales, ninguna de más y 812 de 813 datos; el que faltó, corregido y verificado"
-      },
-      "en": {
-        "titulo": "Peru and Chile",
-        "entra": [
-          "Material for banking, mining and control in Peru, and for retail, mining and control in Chile, with each country's tax ID",
-          "An obligation tied to termination falls due on the current end date, the one in the latest amendment (CLO-10)"
-        ],
-        "prueba": "Round 4: Fidel and Constanza on the six entities of Peru and Chile, 37 of 37 signals, none extra and 812 of 813 data points; the one missed, fixed and verified"
-      }
-    },
-    {
-      "incremento": 4,
-      "version": "0.12.0",
-      "estado": "liberada",
-      "industrias": [],
-      "paises": [
-        {
-          "codigo": "MX",
-          "nombre": {
-            "es": "México",
-            "en": "Mexico"
-          }
-        }
-      ],
-      "es": {
-        "titulo": "México",
-        "entra": [
-          "Material de banca, retail y control de México, con el RFC de cada contraparte",
-          "La fecha de una obligación atada a la terminación es la del último otrosí: lo dice la skill y el motor lo revisa en la ficha (CLO-11)"
-        ],
-        "prueba": "La ronda 5: Fidel y Constanza sobre las tres entidades de México, 20 de 20 señales, ninguna de más y 395 de 396 datos; el que faltó, corregido y verificado"
-      },
-      "en": {
-        "titulo": "Mexico",
-        "entra": [
-          "Material for banking, retail and control in Mexico, with each counterparty's RFC",
-          "The date of an obligation tied to termination is the latest amendment's: the skill says so and the engine checks it in the record (CLO-11)"
-        ],
-        "prueba": "Round 5: Fidel and Constanza on the three Mexican entities, 20 of 20 signals, none extra and 395 of 396 data points; the one missed, fixed and verified"
-      }
-    },
-    {
-      "incremento": 5,
-      "version": "1.0.0",
-      "estado": "liberada",
-      "industrias": [],
-      "paises": [
-        {
-          "codigo": "BR",
-          "nombre": {
-            "es": "Brasil",
-            "en": "Brazil"
-          }
-        }
-      ],
-      "es": {
-        "titulo": "Brasil",
-        "entra": [
-          "Sus fuentes legales verificadas y su material de prueba",
-          "Los documentos en portugués: el motor los procesa como los de los demás países"
-        ],
-        "prueba": "La ronda 6 con los dos agentes en Brasil, con los documentos en portugués: 20 de 20 señales, ninguna de más, y 395 de 396 datos; el defecto que encontró, en el arnés, con su corrección"
-      },
-      "en": {
-        "titulo": "Brazil",
-        "entra": [
-          "Its verified legal sources and its test material",
-          "Documents in Portuguese: the engine processes them like those of the other countries"
-        ],
-        "prueba": "Round 6 with both agents in Brazil, with the documents in Portuguese: 20 of 20 signals, none extra, and 395 of 396 data points; the defect it found, in the harness, with its fix"
-      }
-    },
-    {
-      "incremento": 6,
-      "version": "1.1.0",
-      "estado": "liberada",
-      "industrias": [],
-      "es": {
-        "titulo": "Los contratos públicos",
-        "entra": [
-          "Las reglas de publicación y de garantía de la ley de contratación pública de cada país del registro, cada una con su fuente: el plazo para publicar el contrato en el sistema nacional, el mínimo de la garantía de cumplimiento —su tope, en Brasil— y su entrega a tiempo, en México",
-          "Una entidad pública de prueba por país, con sus constancias de publicación y sus pólizas"
-        ],
-        "prueba": "La ronda 7 con Fidel sobre las seis entidades públicas, una por país: 19 de 19 señales, ninguna de más, y 909 de 912 datos; los dos defectos que encontró, en la clave y en las instrucciones, con su corrección y su verificación"
-      },
-      "en": {
-        "titulo": "Public contracts",
-        "entra": [
-          "The publication and guarantee rules of each registered country's public procurement law, each with its source: the deadline to publish the contract in the national system, the minimum performance guarantee —its cap, in Brazil— and its timely delivery, in Mexico",
-          "One public test entity per country, with its publication records and its guarantee policies"
-        ],
-        "prueba": "Round 7 with Fidel on the six public entities, one per country: 19 of 19 signals, none extra, and 909 of 912 data items; the two defects it found, in the key and in the instructions, with their fix and their verification"
-      }
-    },
-    {
-      "incremento": 7,
-      "version": "1.2.0",
-      "estado": "liberada",
-      "industrias": [],
-      "paises": [
-        {
-          "codigo": "AR",
-          "nombre": {
-            "es": "Argentina",
-            "en": "Argentina"
-          }
-        },
-        {
-          "codigo": "PA",
-          "nombre": {
-            "es": "Panamá",
-            "en": "Panama"
-          }
-        },
-        {
-          "codigo": "GT",
-          "nombre": {
-            "es": "Guatemala",
-            "en": "Guatemala"
-          }
-        },
-        {
-          "codigo": "CR",
-          "nombre": {
-            "es": "Costa Rica",
-            "en": "Costa Rica"
-          }
-        }
-      ],
-      "es": {
-        "titulo": "Argentina, Panamá, Guatemala y Costa Rica",
-        "entra": [
-          "Su entrada en el registro de países, con la identificación fiscal de cada contraparte",
-          "La regla de publicación y de garantía de la ley de contratación pública de Argentina, de Panamá y de Costa Rica, cada una con su fuente, y una entidad pública de prueba en cada uno",
-          "Tres entidades de prueba por país, una de ellas de control, sin defectos sembrados"
-        ],
-        "prueba": "Las rondas 8 a 11 con Fidel y Constanza, una por país"
-      },
-      "en": {
-        "titulo": "Argentina, Panama, Guatemala and Costa Rica",
-        "entra": [
-          "Their entry in the country registry, with each counterparty's tax ID",
-          "The publication and guarantee rule of the public procurement law of Argentina, Panama and Costa Rica, each with its source, and a public test entity in each",
-          "Three test entities per country, one of them a control with no seeded defects"
-        ],
-        "prueba": "Rounds 8 to 11 with Fidel and Constanza, one per country"
-      }
-    },
-    {
-      "incremento": 8,
-      "version": "1.3.0",
-      "estado": "liberada",
-      "industrias": [],
-      "paises": [
-        {
-          "codigo": "HN",
-          "nombre": {
-            "es": "Honduras",
-            "en": "Honduras"
-          }
-        }
-      ],
-      "es": {
-        "titulo": "Honduras",
-        "entra": [
-          "Su entrada en el registro de países, con el RTN de cada contraparte",
-          "La garantía de cumplimiento de la Ley de Contratación del Estado, del 15 % (Decreto 74-2001, art. 100), y una entidad pública de prueba",
-          "Tres entidades de prueba, una de ellas de control, sin defectos sembrados"
-        ],
-        "prueba": "La ronda 12 con Fidel y Constanza"
-      },
-      "en": {
-        "titulo": "Honduras",
-        "entra": [
-          "Its entry in the country registry, with each counterparty's RTN",
-          "The performance guarantee of the State Procurement Law, 15 % (Decree 74-2001, art. 100), and a public test entity",
-          "Three test entities, one of them a control with no seeded defects"
-        ],
-        "prueba": "Round 12 with Fidel and Constanza"
-      }
-    },
-    {
-      "incremento": 9,
-      "version": "1.4.0",
-      "estado": "liberada",
-      "industrias": [],
-      "paises": [
-        {
-          "codigo": "PY",
-          "nombre": {
-            "es": "Paraguay",
-            "en": "Paraguay"
-          }
-        }
-      ],
-      "es": {
-        "titulo": "Paraguay",
-        "entra": [
-          "Su entrada en el registro de países, con el RUC de cada contraparte",
-          "Sin entidad pública: la regla de la garantía de la ley de contrataciones públicas no está entre las fuentes verificadas",
-          "Tres entidades de prueba, una de ellas de control, sin defectos sembrados"
-        ],
-        "prueba": "La ronda 13 con Fidel y Constanza"
-      },
-      "en": {
-        "titulo": "Paraguay",
-        "entra": [
-          "Its entry in the country registry, with each counterparty's RUC",
-          "No public entity: the guarantee rule of the public procurement law is not among the verified sources",
-          "Three test entities, one of them a control with no seeded defects"
-        ],
-        "prueba": "Round 13 with Fidel and Constanza"
-      }
-    },
-    {
-      "incremento": 10,
-      "version": "1.5.0",
-      "estado": "liberada",
-      "industrias": [],
-      "es": {
-        "titulo": "La familia de una vez, y cada agente en palabras",
-        "entra": [
-          "La familia se instala con un solo plugin, criterio-clo, que trae a sus agentes y a Rostrum (decisión 0026)",
-          "Su setup configura a todos en una sola conversación, sin volver a preguntar lo que ya se respondió",
-          "A cada agente se le pide en palabras, por su nombre, y corre el comando que lo resuelve (decisión 0027)"
-        ],
-        "prueba": "La verificación completa; la elección del comando, en la prueba de las entradas"
-      },
-      "en": {
-        "titulo": "The family at once, and each agent in words",
-        "entra": [
-          "The family installs with a single plugin, criterio-clo, which brings its agents and Rostrum (decision 0026)",
-          "Its setup configures them all in one conversation, without asking again what was already answered",
-          "Each agent is asked in words, by name, and runs the command that does it (decision 0027)"
-        ],
-        "prueba": "The full verification; the choice of command, in the entry test"
-      }
-    },
-    {
-      "incremento": 11,
-      "version": "1.6.0",
-      "estado": "liberada",
-      "industrias": [],
-      "es": {
-        "titulo": "El reloj, con un sí",
-        "entra": [
-          "Al final del setup de la familia, una sola tarea programada que corre lo que toca hoy a cada agente, los días hábiles a las 7:00 como propuesta (decisión 0028)",
-          "En Cowork, una tarea de la app; en Claude Code, el programador del equipo; en los dos, solo con un sí explícito",
-          "La tarea solo procesa y escribe en el estado; no envía nada",
-          "El comando del reloj de cada agente, bien nombrado en la página de la familia: decía share-findings"
-        ],
-        "prueba": "La verificación completa; el reloj, en la prueba de la versión"
-      },
-      "en": {
-        "titulo": "The clock, with a yes",
-        "entra": [
-          "At the end of the family setup, a single scheduled task that runs what is due today for each agent, on weekdays at 7:00 as a proposal (decision 0028)",
-          "In Cowork, an app task; in Claude Code, the computer's scheduler; in both, only with an explicit yes",
-          "The task only processes and writes to the state; it sends nothing",
-          "Each agent's clock command, correctly named on the family page: it said share-findings"
-        ],
-        "prueba": "The full verification; the clock, in the version test"
-      }
-    },
-    {
-      "incremento": 12,
-      "version": "1.7.0",
-      "estado": "liberada",
-      "industrias": [],
-      "paises": [],
-      "es": {
-        "titulo": "La entidad pública de Paraguay",
-        "entra": [
-          "La garantía de cumplimiento de su ley de contrataciones públicas, entre el 5 % y el 10 % del contrato, desde su fuente verificada (F-15, Ley 7021/2022, art. 71)",
-          "Una entidad pública de prueba, con la garantía bajo el mínimo y sobre el tope sembradas: el motor levanta cada señal, ninguna de más",
-          "El reloj por el camino corto: si no toca nada, el motor deja la corrida registrada en una sola llamada (decisión 0032)",
-          "Los reportes que presentan lo que el motor ya calculó corren con un modelo más pequeño",
-          "Rostrum dice cuántos tokens usa cada agente, comando por comando: los de esta organización, solo con un sí, y los de las pruebas"
-        ],
-        "prueba": "La ronda 14 con Fidel y Constanza sobre la entidad pública de Paraguay: 3 de 3 señales y 156 de 156 datos, con su defecto corregido y verificado; y la ronda 15 con los dos agentes y todos sus comandos sobre retail de Paraguay: 10 de 10 señales y 132 de 132 datos, y sin pendientes el reloj de cada uno baja de unos 300 mil a 97 mil tokens"
-      },
-      "en": {
-        "titulo": "Paraguay's public entity",
-        "entra": [
-          "The performance guarantee of its public procurement law, between 5% and 10% of the contract, from its verified source (F-15, Law 7021/2022, art. 71)",
-          "A public test entity, with the guarantee seeded below the minimum and over the cap: the engine raises each signal, none extra",
-          "The clock by the short path: if nothing is due, the engine records the run in a single call (decision 0032)",
-          "The reports that present what the engine already calculated run on a smaller model",
-          "Rostrum says how many tokens each agent uses, command by command: this organisation's, only with a yes, and the tests'"
-        ],
-        "prueba": "Round 14 with Fidel and Constanza on Paraguay's public entity: 3 of 3 signals and 156 of 156 data points, with its defect fixed and verified; and round 15 with both agents and all their commands on Paraguayan retail: 10 of 10 signals and 132 of 132 data points, and with nothing due each one's clock drops from about 300 thousand to 97 thousand tokens"
-      }
-    },
-    {
-      "incremento": 13,
-      "version": "1.9.0",
-      "estado": "liberada",
-      "industrias": [],
-      "paises": [],
-      "es": {
-        "titulo": "La entidad pública de Guatemala",
-        "entra": [
-          "La garantía de cumplimiento de su ley de contrataciones del Estado, el 10 % del contrato y sin tope, desde su fuente verificada (F-16, AG 122-2016, art. 55)",
-          "Una entidad pública de prueba, con la garantía bajo el mínimo sembrada: el motor levanta cada señal, ninguna de más",
-          "El plazo de entrega de la garantía y el de publicación del contrato en GUATECOMPRAS, cuando estén entre las fuentes verificadas la regla de cómputo de los días y la ley con sus reformas del Decreto 9-2015"
-        ],
-        "prueba": "La ronda 16 con Fidel y Constanza sobre la entidad pública de Guatemala: 2 de 2 señales, ninguna de más, y 156 de 156 datos"
-      },
-      "en": {
-        "titulo": "Guatemala's public entity",
-        "entra": [
-          "The performance guarantee of its state procurement law, 10% of the contract and with no cap, from its verified source (F-16, Government Agreement 122-2016, art. 55)",
-          "A public test entity, with the guarantee seeded below the minimum: the engine raises each signal, none extra",
-          "The deadline to deliver the guarantee and to publish the contract on GUATECOMPRAS, once the day-counting rule and the law with its Decree 9-2015 amendments are among the verified sources"
-        ],
-        "prueba": "Round 16 with Fidel and Constanza on Guatemala's public entity: 2 of 2 signals, none extra, and 156 of 156 data points"
-      }
-    },
-    {
-      "incremento": 14,
-      "version": "2.0.0",
-      "estado": "liberada",
-      "industrias": [],
-      "paises": [
-        {
-          "codigo": "AR",
-          "nombre": {
-            "es": "Argentina",
-            "en": "Argentina"
-          }
-        },
-        {
-          "codigo": "CR",
-          "nombre": {
-            "es": "Costa Rica",
-            "en": "Costa Rica"
-          }
-        },
-        {
-          "codigo": "HN",
-          "nombre": {
-            "es": "Honduras",
-            "en": "Honduras"
-          }
-        }
-      ],
-      "es": {
-        "titulo": "Más industrias: petróleo y gas, salud y construcción",
-        "entra": [
-          "Material de prueba de petróleo y gas en Argentina, salud en Costa Rica y construcción en Honduras, con sus documentos, sus cifras y sus situaciones"
-        ],
-        "prueba": "Constanza y Fidel en las 3 entidades: 10 de 10 señales en cada una, ninguna de más"
-      },
-      "en": {
-        "titulo": "More industries: oil and gas, healthcare and construction",
-        "entra": [
-          "Test material for oil and gas in Argentina, healthcare in Costa Rica and construction in Honduras, with their documents, figures and situations"
-        ],
-        "prueba": "Constanza and Fidel on the 3 entities: 10 of 10 signals in each, none extra"
-      }
-    },
-    {
-      "incremento": 15,
-      "version": "2.1.0",
-      "estado": "en curso",
-      "industrias": [],
-      "paises": [],
-      "es": {
-        "titulo": "La debida diligencia, los procesos y los libros societarios",
-        "entra": [
-          "Constanza revisa la debida diligencia de clientes, proveedores y empleados: la actualización de cada tercero según su riesgo, la consulta en listas restrictivas, la aprobación de las personas expuestas políticamente y las alertas sin gestión, contra los plazos que fija la organización con la norma de su país",
-          "Fidel vigila los procesos judiciales y administrativos —la próxima actuación de cada uno, lo calificado contra lo provisionado y su abogado— y las actas de junta y asamblea contra el quórum de los estatutos y la inscripción de las reformas",
-          "Los comandos due-diligence, litigation-watch y board-minutes, con sus skills aml-due-diligence, litigation-record y corporate-books"
-        ],
-        "prueba": "El motor contra la clave de las 51 entidades: 332 señales levantadas, ninguna de más y ninguna sin levantar; falta la ronda con los agentes"
-      },
-      "en": {
-        "titulo": "Due diligence, litigation and corporate books",
-        "entra": [
-          "Constanza reviews the due diligence of customers, suppliers and employees: each third party's update by risk, sanctions screening, approval of politically exposed persons and alerts with no action, against the deadlines the organisation sets under its country's rules",
-          "Fidel watches court and administrative cases —each one's next step, the rating against the provision, and its lawyer— and board and shareholders' minutes against the bylaws' quorum and the registration of reforms",
-          "The due-diligence, litigation-watch and board-minutes commands, with their skills aml-due-diligence, litigation-record and corporate-books"
-        ],
-        "prueba": "The engine against the key for all 51 entities: 332 signals raised, none extra and none missed; the round with the agents is pending"
-      }
+     "codigo": "CL",
+     "nombre": {
+      "es": "Chile",
+      "en": "Chile"
+     }
     }
-  ]
+   ],
+   "es": {
+    "titulo": "Perú y Chile",
+    "entra": [
+     "Material de banca, minería y control de Perú, y de retail, minería y control de Chile, con la identificación fiscal de cada país",
+     "Una obligación atada a la terminación vence en la terminación vigente, la del último otrosí (CLO-10)"
+    ],
+    "prueba": "La ronda 4: Fidel y Constanza sobre las seis entidades de Perú y Chile, 37 de 37 señales, ninguna de más y 812 de 813 datos; el que faltó, corregido y verificado"
+   },
+   "en": {
+    "titulo": "Peru and Chile",
+    "entra": [
+     "Material for banking, mining and control in Peru, and for retail, mining and control in Chile, with each country's tax ID",
+     "An obligation tied to termination falls due on the current end date, the one in the latest amendment (CLO-10)"
+    ],
+    "prueba": "Round 4: Fidel and Constanza on the six entities of Peru and Chile, 37 of 37 signals, none extra and 812 of 813 data points; the one missed, fixed and verified"
+   }
+  },
+  {
+   "incremento": 4,
+   "version": "0.12.0",
+   "estado": "liberada",
+   "industrias": [],
+   "paises": [
+    {
+     "codigo": "MX",
+     "nombre": {
+      "es": "México",
+      "en": "Mexico"
+     }
+    }
+   ],
+   "es": {
+    "titulo": "México",
+    "entra": [
+     "Material de banca, retail y control de México, con el RFC de cada contraparte",
+     "La fecha de una obligación atada a la terminación es la del último otrosí: lo dice la skill y el motor lo revisa en la ficha (CLO-11)"
+    ],
+    "prueba": "La ronda 5: Fidel y Constanza sobre las tres entidades de México, 20 de 20 señales, ninguna de más y 395 de 396 datos; el que faltó, corregido y verificado"
+   },
+   "en": {
+    "titulo": "Mexico",
+    "entra": [
+     "Material for banking, retail and control in Mexico, with each counterparty's RFC",
+     "The date of an obligation tied to termination is the latest amendment's: the skill says so and the engine checks it in the record (CLO-11)"
+    ],
+    "prueba": "Round 5: Fidel and Constanza on the three Mexican entities, 20 of 20 signals, none extra and 395 of 396 data points; the one missed, fixed and verified"
+   }
+  },
+  {
+   "incremento": 5,
+   "version": "1.0.0",
+   "estado": "liberada",
+   "industrias": [],
+   "paises": [
+    {
+     "codigo": "BR",
+     "nombre": {
+      "es": "Brasil",
+      "en": "Brazil"
+     }
+    }
+   ],
+   "es": {
+    "titulo": "Brasil",
+    "entra": [
+     "Sus fuentes legales verificadas y su material de prueba",
+     "Los documentos en portugués: el motor los procesa como los de los demás países"
+    ],
+    "prueba": "La ronda 6 con los dos agentes en Brasil, con los documentos en portugués: 20 de 20 señales, ninguna de más, y 395 de 396 datos; el defecto que encontró, en el arnés, con su corrección"
+   },
+   "en": {
+    "titulo": "Brazil",
+    "entra": [
+     "Its verified legal sources and its test material",
+     "Documents in Portuguese: the engine processes them like those of the other countries"
+    ],
+    "prueba": "Round 6 with both agents in Brazil, with the documents in Portuguese: 20 of 20 signals, none extra, and 395 of 396 data points; the defect it found, in the harness, with its fix"
+   }
+  },
+  {
+   "incremento": 6,
+   "version": "1.1.0",
+   "estado": "liberada",
+   "industrias": [],
+   "es": {
+    "titulo": "Los contratos públicos",
+    "entra": [
+     "Las reglas de publicación y de garantía de la ley de contratación pública de cada país del registro, cada una con su fuente: el plazo para publicar el contrato en el sistema nacional, el mínimo de la garantía de cumplimiento —su tope, en Brasil— y su entrega a tiempo, en México",
+     "Una entidad pública de prueba por país, con sus constancias de publicación y sus pólizas"
+    ],
+    "prueba": "La ronda 7 con Fidel sobre las seis entidades públicas, una por país: 19 de 19 señales, ninguna de más, y 909 de 912 datos; los dos defectos que encontró, en la clave y en las instrucciones, con su corrección y su verificación"
+   },
+   "en": {
+    "titulo": "Public contracts",
+    "entra": [
+     "The publication and guarantee rules of each registered country's public procurement law, each with its source: the deadline to publish the contract in the national system, the minimum performance guarantee —its cap, in Brazil— and its timely delivery, in Mexico",
+     "One public test entity per country, with its publication records and its guarantee policies"
+    ],
+    "prueba": "Round 7 with Fidel on the six public entities, one per country: 19 of 19 signals, none extra, and 909 of 912 data items; the two defects it found, in the key and in the instructions, with their fix and their verification"
+   }
+  },
+  {
+   "incremento": 7,
+   "version": "1.2.0",
+   "estado": "liberada",
+   "industrias": [],
+   "paises": [
+    {
+     "codigo": "AR",
+     "nombre": {
+      "es": "Argentina",
+      "en": "Argentina"
+     }
+    },
+    {
+     "codigo": "PA",
+     "nombre": {
+      "es": "Panamá",
+      "en": "Panama"
+     }
+    },
+    {
+     "codigo": "GT",
+     "nombre": {
+      "es": "Guatemala",
+      "en": "Guatemala"
+     }
+    },
+    {
+     "codigo": "CR",
+     "nombre": {
+      "es": "Costa Rica",
+      "en": "Costa Rica"
+     }
+    }
+   ],
+   "es": {
+    "titulo": "Argentina, Panamá, Guatemala y Costa Rica",
+    "entra": [
+     "Su entrada en el registro de países, con la identificación fiscal de cada contraparte",
+     "La regla de publicación y de garantía de la ley de contratación pública de Argentina, de Panamá y de Costa Rica, cada una con su fuente, y una entidad pública de prueba en cada uno",
+     "Tres entidades de prueba por país, una de ellas de control, sin defectos sembrados"
+    ],
+    "prueba": "Las rondas 8 a 11 con Fidel y Constanza, una por país"
+   },
+   "en": {
+    "titulo": "Argentina, Panama, Guatemala and Costa Rica",
+    "entra": [
+     "Their entry in the country registry, with each counterparty's tax ID",
+     "The publication and guarantee rule of the public procurement law of Argentina, Panama and Costa Rica, each with its source, and a public test entity in each",
+     "Three test entities per country, one of them a control with no seeded defects"
+    ],
+    "prueba": "Rounds 8 to 11 with Fidel and Constanza, one per country"
+   }
+  },
+  {
+   "incremento": 8,
+   "version": "1.3.0",
+   "estado": "liberada",
+   "industrias": [],
+   "paises": [
+    {
+     "codigo": "HN",
+     "nombre": {
+      "es": "Honduras",
+      "en": "Honduras"
+     }
+    }
+   ],
+   "es": {
+    "titulo": "Honduras",
+    "entra": [
+     "Su entrada en el registro de países, con el RTN de cada contraparte",
+     "La garantía de cumplimiento de la Ley de Contratación del Estado, del 15 % (Decreto 74-2001, art. 100), y una entidad pública de prueba",
+     "Tres entidades de prueba, una de ellas de control, sin defectos sembrados"
+    ],
+    "prueba": "La ronda 12 con Fidel y Constanza"
+   },
+   "en": {
+    "titulo": "Honduras",
+    "entra": [
+     "Its entry in the country registry, with each counterparty's RTN",
+     "The performance guarantee of the State Procurement Law, 15 % (Decree 74-2001, art. 100), and a public test entity",
+     "Three test entities, one of them a control with no seeded defects"
+    ],
+    "prueba": "Round 12 with Fidel and Constanza"
+   }
+  },
+  {
+   "incremento": 9,
+   "version": "1.4.0",
+   "estado": "liberada",
+   "industrias": [],
+   "paises": [
+    {
+     "codigo": "PY",
+     "nombre": {
+      "es": "Paraguay",
+      "en": "Paraguay"
+     }
+    }
+   ],
+   "es": {
+    "titulo": "Paraguay",
+    "entra": [
+     "Su entrada en el registro de países, con el RUC de cada contraparte",
+     "Sin entidad pública: la regla de la garantía de la ley de contrataciones públicas no está entre las fuentes verificadas",
+     "Tres entidades de prueba, una de ellas de control, sin defectos sembrados"
+    ],
+    "prueba": "La ronda 13 con Fidel y Constanza"
+   },
+   "en": {
+    "titulo": "Paraguay",
+    "entra": [
+     "Its entry in the country registry, with each counterparty's RUC",
+     "No public entity: the guarantee rule of the public procurement law is not among the verified sources",
+     "Three test entities, one of them a control with no seeded defects"
+    ],
+    "prueba": "Round 13 with Fidel and Constanza"
+   }
+  },
+  {
+   "incremento": 10,
+   "version": "1.5.0",
+   "estado": "liberada",
+   "industrias": [],
+   "es": {
+    "titulo": "La familia de una vez, y cada agente en palabras",
+    "entra": [
+     "La familia se instala con un solo plugin, criterio-clo, que trae a sus agentes y a Rostrum (decisión 0026)",
+     "Su setup configura a todos en una sola conversación, sin volver a preguntar lo que ya se respondió",
+     "A cada agente se le pide en palabras, por su nombre, y corre el comando que lo resuelve (decisión 0027)"
+    ],
+    "prueba": "La verificación completa; la elección del comando, en la prueba de las entradas"
+   },
+   "en": {
+    "titulo": "The family at once, and each agent in words",
+    "entra": [
+     "The family installs with a single plugin, criterio-clo, which brings its agents and Rostrum (decision 0026)",
+     "Its setup configures them all in one conversation, without asking again what was already answered",
+     "Each agent is asked in words, by name, and runs the command that does it (decision 0027)"
+    ],
+    "prueba": "The full verification; the choice of command, in the entry test"
+   }
+  },
+  {
+   "incremento": 11,
+   "version": "1.6.0",
+   "estado": "liberada",
+   "industrias": [],
+   "es": {
+    "titulo": "El reloj, con un sí",
+    "entra": [
+     "Al final del setup de la familia, una sola tarea programada que corre lo que toca hoy a cada agente, los días hábiles a las 7:00 como propuesta (decisión 0028)",
+     "En Cowork, una tarea de la app; en Claude Code, el programador del equipo; en los dos, solo con un sí explícito",
+     "La tarea solo procesa y escribe en el estado; no envía nada",
+     "El comando del reloj de cada agente, bien nombrado en la página de la familia: decía share-findings"
+    ],
+    "prueba": "La verificación completa; el reloj, en la prueba de la versión"
+   },
+   "en": {
+    "titulo": "The clock, with a yes",
+    "entra": [
+     "At the end of the family setup, a single scheduled task that runs what is due today for each agent, on weekdays at 7:00 as a proposal (decision 0028)",
+     "In Cowork, an app task; in Claude Code, the computer's scheduler; in both, only with an explicit yes",
+     "The task only processes and writes to the state; it sends nothing",
+     "Each agent's clock command, correctly named on the family page: it said share-findings"
+    ],
+    "prueba": "The full verification; the clock, in the version test"
+   }
+  },
+  {
+   "incremento": 12,
+   "version": "1.7.0",
+   "estado": "liberada",
+   "industrias": [],
+   "paises": [],
+   "es": {
+    "titulo": "La entidad pública de Paraguay",
+    "entra": [
+     "La garantía de cumplimiento de su ley de contrataciones públicas, entre el 5 % y el 10 % del contrato, desde su fuente verificada (F-15, Ley 7021/2022, art. 71)",
+     "Una entidad pública de prueba, con la garantía bajo el mínimo y sobre el tope sembradas: el motor levanta cada señal, ninguna de más",
+     "El reloj por el camino corto: si no toca nada, el motor deja la corrida registrada en una sola llamada (decisión 0032)",
+     "Los reportes que presentan lo que el motor ya calculó corren con un modelo más pequeño",
+     "Rostrum dice cuántos tokens usa cada agente, comando por comando: los de esta organización, solo con un sí, y los de las pruebas"
+    ],
+    "prueba": "La ronda 14 con Fidel y Constanza sobre la entidad pública de Paraguay: 3 de 3 señales y 156 de 156 datos, con su defecto corregido y verificado; y la ronda 15 con los dos agentes y todos sus comandos sobre retail de Paraguay: 10 de 10 señales y 132 de 132 datos, y sin pendientes el reloj de cada uno baja de unos 300 mil a 97 mil tokens"
+   },
+   "en": {
+    "titulo": "Paraguay's public entity",
+    "entra": [
+     "The performance guarantee of its public procurement law, between 5% and 10% of the contract, from its verified source (F-15, Law 7021/2022, art. 71)",
+     "A public test entity, with the guarantee seeded below the minimum and over the cap: the engine raises each signal, none extra",
+     "The clock by the short path: if nothing is due, the engine records the run in a single call (decision 0032)",
+     "The reports that present what the engine already calculated run on a smaller model",
+     "Rostrum says how many tokens each agent uses, command by command: this organisation's, only with a yes, and the tests'"
+    ],
+    "prueba": "Round 14 with Fidel and Constanza on Paraguay's public entity: 3 of 3 signals and 156 of 156 data points, with its defect fixed and verified; and round 15 with both agents and all their commands on Paraguayan retail: 10 of 10 signals and 132 of 132 data points, and with nothing due each one's clock drops from about 300 thousand to 97 thousand tokens"
+   }
+  },
+  {
+   "incremento": 13,
+   "version": "1.9.0",
+   "estado": "liberada",
+   "industrias": [],
+   "paises": [],
+   "es": {
+    "titulo": "La entidad pública de Guatemala",
+    "entra": [
+     "La garantía de cumplimiento de su ley de contrataciones del Estado, el 10 % del contrato y sin tope, desde su fuente verificada (F-16, AG 122-2016, art. 55)",
+     "Una entidad pública de prueba, con la garantía bajo el mínimo sembrada: el motor levanta cada señal, ninguna de más",
+     "El plazo de entrega de la garantía y el de publicación del contrato en GUATECOMPRAS, cuando estén entre las fuentes verificadas la regla de cómputo de los días y la ley con sus reformas del Decreto 9-2015"
+    ],
+    "prueba": "La ronda 16 con Fidel y Constanza sobre la entidad pública de Guatemala: 2 de 2 señales, ninguna de más, y 156 de 156 datos"
+   },
+   "en": {
+    "titulo": "Guatemala's public entity",
+    "entra": [
+     "The performance guarantee of its state procurement law, 10% of the contract and with no cap, from its verified source (F-16, Government Agreement 122-2016, art. 55)",
+     "A public test entity, with the guarantee seeded below the minimum: the engine raises each signal, none extra",
+     "The deadline to deliver the guarantee and to publish the contract on GUATECOMPRAS, once the day-counting rule and the law with its Decree 9-2015 amendments are among the verified sources"
+    ],
+    "prueba": "Round 16 with Fidel and Constanza on Guatemala's public entity: 2 of 2 signals, none extra, and 156 of 156 data points"
+   }
+  },
+  {
+   "incremento": 14,
+   "version": "2.0.0",
+   "estado": "liberada",
+   "industrias": [],
+   "paises": [
+    {
+     "codigo": "AR",
+     "nombre": {
+      "es": "Argentina",
+      "en": "Argentina"
+     }
+    },
+    {
+     "codigo": "CR",
+     "nombre": {
+      "es": "Costa Rica",
+      "en": "Costa Rica"
+     }
+    },
+    {
+     "codigo": "HN",
+     "nombre": {
+      "es": "Honduras",
+      "en": "Honduras"
+     }
+    }
+   ],
+   "es": {
+    "titulo": "Más industrias: petróleo y gas, salud y construcción",
+    "entra": [
+     "Material de prueba de petróleo y gas en Argentina, salud en Costa Rica y construcción en Honduras, con sus documentos, sus cifras y sus situaciones"
+    ],
+    "prueba": "Constanza y Fidel en las 3 entidades: 10 de 10 señales en cada una, ninguna de más"
+   },
+   "en": {
+    "titulo": "More industries: oil and gas, healthcare and construction",
+    "entra": [
+     "Test material for oil and gas in Argentina, healthcare in Costa Rica and construction in Honduras, with their documents, figures and situations"
+    ],
+    "prueba": "Constanza and Fidel on the 3 entities: 10 of 10 signals in each, none extra"
+   }
+  },
+  {
+   "incremento": 15,
+   "version": "2.1.0",
+   "estado": "liberada",
+   "industrias": [],
+   "paises": [],
+   "es": {
+    "titulo": "La debida diligencia, los procesos y los libros societarios",
+    "entra": [
+     "Constanza revisa la debida diligencia de clientes, proveedores y empleados: la actualización de cada tercero según su riesgo, la consulta en listas restrictivas, la aprobación de las personas expuestas políticamente y las alertas sin gestión, contra los plazos que fija la organización con la norma de su país",
+     "Fidel vigila los procesos judiciales y administrativos —la próxima actuación de cada uno, lo calificado contra lo provisionado y su abogado— y las actas de junta y asamblea contra el quórum de los estatutos y la inscripción de las reformas",
+     "Los comandos due-diligence, litigation-watch y board-minutes, con sus skills aml-due-diligence, litigation-record y corporate-books"
+    ],
+    "prueba": "El motor contra la clave de las 51 entidades: 332 señales levantadas, ninguna de más y ninguna sin levantar; falta la ronda con los agentes"
+   },
+   "en": {
+    "titulo": "Due diligence, litigation and corporate books",
+    "entra": [
+     "Constanza reviews the due diligence of customers, suppliers and employees: each third party's update by risk, sanctions screening, approval of politically exposed persons and alerts with no action, against the deadlines the organisation sets under its country's rules",
+     "Fidel watches court and administrative cases —each one's next step, the rating against the provision, and its lawyer— and board and shareholders' minutes against the bylaws' quorum and the registration of reforms",
+     "The due-diligence, litigation-watch and board-minutes commands, with their skills aml-due-diligence, litigation-record and corporate-books"
+    ],
+    "prueba": "The engine against the key for all 51 entities: 332 signals raised, none extra and none missed; the round with the agents is pending"
+   }
+  }
+ ]
 }

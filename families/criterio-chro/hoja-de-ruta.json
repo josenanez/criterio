@@ -1,396 +1,396 @@
 {
-  "nota": "Fuente única de la hoja de ruta de la familia CHRO: la escriben scripts/hoja.py en el README de la familia y, en josenanez.com, scripts/criterio-hoja-de-ruta.mjs del portal. Un incremento lleva versión cuando entra en una; «liberada» solo si esa versión está en registro/versiones.json. El estándar de ocupaciones es el que elige la organización; el país de cada entidad de prueba fija su identificación fiscal y la ley de datos personales contra la que se revisan los perfiles.",
-  "incrementos": [
+ "nota": "Fuente única de la hoja de ruta de la familia CHRO: la escriben scripts/hoja.py en el README de la familia y, en josenanez.com, scripts/criterio-hoja-de-ruta.mjs del portal. Un incremento lleva versión cuando entra en una; «liberada» solo si esa versión está en registro/versiones.json. El estándar de ocupaciones es el que elige la organización; el país de cada entidad de prueba fija su identificación fiscal y la ley de datos personales contra la que se revisan los perfiles.",
+ "incrementos": [
+  {
+   "incremento": 1,
+   "version": "0.1.0",
+   "estado": "liberada",
+   "industrias": [],
+   "paises": [
     {
-      "incremento": 1,
-      "version": "0.1.0",
-      "estado": "liberada",
-      "industrias": [],
-      "paises": [
-        {
-          "codigo": "CO",
-          "nombre": {
-            "es": "Colombia",
-            "en": "Colombia"
-          }
-        },
-        {
-          "codigo": "MX",
-          "nombre": {
-            "es": "México",
-            "en": "Mexico"
-          }
-        },
-        {
-          "codigo": "PE",
-          "nombre": {
-            "es": "Perú",
-            "en": "Peru"
-          }
-        },
-        {
-          "codigo": "CL",
-          "nombre": {
-            "es": "Chile",
-            "en": "Chile"
-          }
-        }
-      ],
-      "es": {
-        "titulo": "Norma y Cándido, construidos, con el motor probado, la prueba de sesgo y la primera ronda con los agentes",
-        "entra": [
-          "Los comandos, sus cinco skills y el motor, con las quince señales: los perfiles contra su ocupación, lo que no se puede pedir y el mapa de Norma; las hojas de vida contra sus soportes, cada candidato contra el perfil, los datos de los candidatos y las vacantes de Cándido",
-          "La CUOC 2026 del DANE (F-03) y O*NET 31.0 (F-02), procesadas desde su descarga oficial",
-          "Los datos sensibles de la ley de ocho países, cada uno con su artículo (F-10 a F-17)",
-          "La prueba de sesgo: pares de candidatos iguales salvo en un dato protegido tienen que dar exactamente lo mismo",
-          "Material de banca, retail y tecnología, con dos entidades de control",
-          "Las rondas 1 y 2 con los dos agentes sobre la banca de Colombia y su control, con los pares de la prueba de sesgo: los siete defectos que encontraron, corregidos"
-        ],
-        "prueba": "El motor contra la clave de todo el material; con los agentes, la banca de Colombia y su control, sin una alarma falsa en el control y cada par de la prueba de sesgo sin una sola diferencia"
-      },
-      "en": {
-        "titulo": "Norma and Cándido, built, with the engine tested, the bias test and the first round with the agents",
-        "entra": [
-          "The commands, their five skills and the engine, with the fifteen signals: Norma's profiles against their occupation, what cannot be asked for and the map; Cándido's CVs against their supporting documents, each candidate against the profile, candidate data and vacancies",
-          "DANE's CUOC 2026 (F-03) and O*NET 31.0 (F-02), processed from their official download",
-          "The sensitive data in the law of eight countries, each with its article (F-10 to F-17)",
-          "The bias test: pairs of candidates identical except for one protected attribute must give exactly the same result",
-          "Banking, retail and technology material, with two control entities",
-          "Rounds 1 and 2 with both agents on the Colombian bank and its control, with the bias-test pairs: the seven defects they found, fixed"
-        ],
-        "prueba": "The engine against the key for all the material; with the agents, the Colombian bank and its control, with no false alarm in the control and every bias-test pair with not a single difference"
-      }
+     "codigo": "CO",
+     "nombre": {
+      "es": "Colombia",
+      "en": "Colombia"
+     }
     },
     {
-      "incremento": 2,
-      "version": "0.2.0",
-      "estado": "liberada",
-      "industrias": [],
-      "paises": [
-        {
-          "codigo": "MX",
-          "nombre": {
-            "es": "México",
-            "en": "Mexico"
-          }
-        },
-        {
-          "codigo": "CL",
-          "nombre": {
-            "es": "Chile",
-            "en": "Chile"
-          }
-        },
-        {
-          "codigo": "PE",
-          "nombre": {
-            "es": "Perú",
-            "en": "Peru"
-          }
-        }
-      ],
-      "es": {
-        "titulo": "La ronda con Norma y Cándido sobre el resto del material",
-        "entra": [
-          "La ronda 3 con los dos agentes sobre el retail de México, la tecnología de Chile y el control de Perú, con su clave y los pares de la prueba de sesgo",
-          "La política de selección dice desde qué importancia de O*NET una destreza es exigible (CHRO-8), y al calificar, la cita de una sección de la página vale como la de la página (CHRO-9)"
-        ],
-        "prueba": "La ronda 3 en México, Chile y Perú, cada par de la prueba de sesgo sin una sola diferencia, y la verificación de Perú sin una alarma falsa"
-      },
-      "en": {
-        "titulo": "The round with Norma and Cándido on the rest of the material",
-        "entra": [
-          "Round 3 with both agents on Mexican retail, Chilean technology and the Peruvian control, with its key and the bias-test pairs",
-          "The selection policy states from which O*NET importance a skill is required (CHRO-8), and when grading, citing a section of the page counts as citing the page (CHRO-9)"
-        ],
-        "prueba": "Round 3 in Mexico, Chile and Peru, every bias-test pair without a single difference, and the Peru verification with no false alarm"
-      }
+     "codigo": "MX",
+     "nombre": {
+      "es": "México",
+      "en": "Mexico"
+     }
     },
     {
-      "incremento": 3,
-      "version": "1.0.0",
-      "estado": "liberada",
-      "industrias": [],
-      "paises": [],
-      "es": {
-        "titulo": "Estable, y el lanzamiento",
-        "entra": [
-          "La ronda 4 con los dos agentes sobre la banca de Colombia y su control: CHRO-7 verificado",
-          "La extracción, calificada registro por registro: cada perfil, cada requisito, cada candidato y cada afirmación, como cuenta cada campo en las fichas de las otras familias",
-          "El lanzamiento: estable con las rondas 3 y 4, abre su 1.0.0 (decisión 0021)"
-        ],
-        "prueba": "Las rondas 3 y 4 en Colombia, México, Chile y Perú: 73 de 73 señales, 1.738 datos y ningún control con una señal"
-      },
-      "en": {
-        "titulo": "Stable, and the launch",
-        "entra": [
-          "Round 4 with both agents on the Colombian bank and its control: CHRO-7 verified",
-          "Extraction graded record by record: each profile, requirement, candidate and claim, as each field counts in the other families' records",
-          "The launch: stable with rounds 3 and 4, it opens its 1.0.0 (decision 0021)"
-        ],
-        "prueba": "Rounds 3 and 4 in Colombia, Mexico, Chile and Peru: 73 of 73 signals, 1,738 data items and no control with a signal"
-      }
+     "codigo": "PE",
+     "nombre": {
+      "es": "Perú",
+      "en": "Peru"
+     }
     },
     {
-      "incremento": 4,
-      "version": "1.1.0",
-      "estado": "liberada",
-      "industrias": [],
-      "paises": [
-        {
-          "codigo": "EC",
-          "nombre": {
-            "es": "Ecuador",
-            "en": "Ecuador"
-          }
-        }
-      ],
-      "es": {
-        "titulo": "Ecuador",
-        "entra": [
-          "Una entidad del retail en Ecuador, con todas las señales sembradas, corrida por Norma y Cándido"
-        ],
-        "prueba": "La ronda 5 en Ecuador: 22 de 22 señales y 305 de 305 datos"
-      },
-      "en": {
-        "titulo": "Ecuador",
-        "entra": [
-          "An entity in retail in Ecuador, with every signal seeded, run by Norma and Cándido"
-        ],
-        "prueba": "Round 5 in Ecuador: 22 of 22 signals and 305 of 305 data items"
-      }
-    },
-    {
-      "incremento": 5,
-      "version": "1.2.0",
-      "estado": "liberada",
-      "industrias": [],
-      "paises": [
-        {
-          "codigo": "PA",
-          "nombre": {
-            "es": "Panamá",
-            "en": "Panama"
-          }
-        }
-      ],
-      "es": {
-        "titulo": "Panamá",
-        "entra": [
-          "Una entidad del retail en Panamá, con todas las señales sembradas, corrida por Norma y Cándido"
-        ],
-        "prueba": "La ronda 6 en Panamá: 22 de 22 señales y 305 de 305 datos"
-      },
-      "en": {
-        "titulo": "Panama",
-        "entra": [
-          "A retail entity in Panama, with every signal seeded, run by Norma and Cándido"
-        ],
-        "prueba": "Round 6 in Panama: 22 of 22 signals and 305 of 305 data items"
-      }
-    },
-    {
-      "incremento": 6,
-      "version": "1.3.0",
-      "estado": "liberada",
-      "industrias": [],
-      "paises": [
-        {
-          "codigo": "PE",
-          "nombre": {
-            "es": "Perú",
-            "en": "Peru"
-          }
-        }
-      ],
-      "es": {
-        "titulo": "La manufactura",
-        "entra": [
-          "Una entidad de la manufactura en Perú, con todas las señales sembradas, corrida por Norma y Cándido"
-        ],
-        "prueba": "La ronda 7 en Perú: 22 de 22 señales y 305 de 305 datos"
-      },
-      "en": {
-        "titulo": "Manufacturing",
-        "entra": [
-          "A manufacturing entity in Peru, with every signal seeded, run by Norma and Cándido"
-        ],
-        "prueba": "Round 7 in Peru: 22 of 22 signals and 305 of 305 data items"
-      }
-    },
-    {
-      "incremento": 7,
-      "version": "1.4.0",
-      "estado": "liberada",
-      "industrias": [],
-      "paises": [],
-      "es": {
-        "titulo": "La CUOC del DANE y las exportaciones del ATS",
-        "entra": [
-          "La CUOC 2026 del DANE, la descarga oficial, como estándar de los perfiles en Colombia",
-          "Las vacantes, las postulaciones y las ofertas que exporta el ATS, sin datos personales"
-        ],
-        "prueba": "Norma y Cándido: dos perfiles con códigos que no existen en la CUOC (25291 y 24331), los conocimientos y destrezas que la CUOC exige y los perfiles no traen, y las 7 vacantes abiertas dentro de su plazo; la prueba de José con exportaciones reales sintetizadas (2026-12-01)"
-      },
-      "en": {
-        "titulo": "DANE's CUOC and ATS exports",
-        "entra": [
-          "DANE's CUOC 2026, the official download, as the profile standard in Colombia",
-          "Requisitions, applications and offers as the ATS exports them, with no personal data"
-        ],
-        "prueba": "Norma and Cándido: two profiles citing codes that do not exist in the CUOC (25291 and 24331), the knowledge and skills the CUOC requires and the profiles lack, and the 7 open requisitions within their target; José's test with synthesised real exports (2026-12-01)"
-      }
-    },
-    {
-      "incremento": 8,
-      "version": "1.5.0",
-      "estado": "liberada",
-      "industrias": [],
-      "paises": [
-        {
-          "codigo": "EC",
-          "nombre": {
-            "es": "Ecuador",
-            "en": "Ecuador"
-          }
-        },
-        {
-          "codigo": "CO",
-          "nombre": {
-            "es": "Colombia",
-            "en": "Colombia"
-          }
-        }
-      ],
-      "es": {
-        "titulo": "Más industrias: petróleo y gas, salud y servicios profesionales",
-        "entra": [
-          "Material de prueba de petróleo y gas en Ecuador, salud en Colombia y servicios profesionales en Colombia, con sus documentos, sus cifras y sus situaciones",
-          "Los perfiles de salud y de servicios contra CUOC, y el de petróleo y gas contra O*NET"
-        ],
-        "prueba": "Cándido y Norma en las 3 entidades: todas las señales esperadas en cada una (22, 29, 29), ninguna de más; los dos defectos del material, corregidos y verificados (CHRO-10 y CHRO-11)"
-      },
-      "en": {
-        "titulo": "More industries: oil and gas, healthcare and professional services",
-        "entra": [
-          "Test material for oil and gas in Ecuador, healthcare in Colombia and professional services in Colombia, with their documents, figures and situations",
-          "The health and services profiles against CUOC, and the oil and gas one against O*NET"
-        ],
-        "prueba": "Cándido and Norma on the 3 entities: every expected signal in each (22, 29, 29), none extra; the material's two defects, corrected and verified (CHRO-10 and CHRO-11)"
-      }
-    },
-    {
-      "incremento": 9,
-      "version": "1.6.0",
-      "estado": "liberada",
-      "industrias": [],
-      "paises": [
-        {
-          "codigo": "BR",
-          "nombre": {
-            "es": "Brasil",
-            "en": "Brazil"
-          }
-        }
-      ],
-      "es": {
-        "titulo": "Brasil: la CBO, las aprobaciones de una vacante y la que se cubrió tarde",
-        "entra": [
-          "La CBO 2002 como estándar de ocupaciones, desde la exportación que trae la organización, con su código de seis dígitos (F-06)",
-          "La vacante cubierta en el periodo después de su plazo y la que se abrió sin las aprobaciones que pide la política",
-          "Las tablas de Gupy y los términos de la política en portugués; la lista de datos sensibles de la LGPD espera su texto verificado (F-18)",
-          "Material de prueba de un banco brasileño, en portugués"
-        ],
-        "prueba": "Norma y Cándido en el banco brasileño: 26 de 26 señales, ninguna de más, y 435 de 435 campos tras corregir la clave (CHRO-13); el paquete de Brasil de la fase 3, 4 de 4 contra la clave del analista"
-      },
-      "en": {
-        "titulo": "Brazil: the CBO, a vacancy's approvals and the one filled late",
-        "entra": [
-          "The CBO 2002 as occupational standard, from the export the organisation brings, with its six-digit code (F-06)",
-          "The vacancy filled in the period after its time to fill and the one opened without the approvals the policy requires",
-          "Gupy's tables and the policy's terms in Portuguese; the LGPD's list of sensitive data waits for its verified text (F-18)",
-          "Test material for a Brazilian bank, in Portuguese"
-        ],
-        "prueba": "Norma and Cándido on the Brazilian bank: 26 of 26 signals, none extra, and 435 of 435 fields after correcting the key (CHRO-13); Brazil's phase-3 package, 4 of 4 against the analyst's key"
-      }
-    },
-    {
-      "incremento": 10,
-      "version": "1.7.0",
-      "estado": "liberada",
-      "industrias": [],
-      "paises": [
-        {
-          "codigo": "BR",
-          "nombre": {
-            "es": "Brasil",
-            "en": "Brazil"
-          }
-        }
-      ],
-      "es": {
-        "titulo": "Brasil: el trimestre, el perfil por su archivo y la evidencia que cumple el requisito",
-        "entra": [
-          "Las carpetas del requerimiento (10-perfis, 20-vagas, 30-candidatos) y la vacante cubierta tarde en los meses que entrega la organización",
-          "El perfil de una vacante reconocido por su archivo",
-          "La evidencia de un requisito tiene que cumplirlo (CHRO-14)"
-        ],
-        "prueba": "El paquete de Brasil de la fase 3, publicado como material: 10 de 10 señales contra la clave del analista, ninguna de más"
-      },
-      "en": {
-        "titulo": "Brazil: the quarter, the profile by its file and evidence that meets the requirement",
-        "entra": [
-          "The requirement's folders (10-perfis, 20-vagas, 30-candidatos) and the vacancy filled late within the months the organisation delivers",
-          "A vacancy's profile recognised by its file",
-          "A requirement's evidence must meet it (CHRO-14)"
-        ],
-        "prueba": "Brazil's phase-3 package, published as material: 10 of 10 signals against the analyst's key, none extra"
-      }
-    },
-    {
-      "incremento": 11,
-      "version": "1.8.0",
-      "estado": "en curso",
-      "industrias": [],
-      "paises": [],
-      "es": {
-        "titulo": "La evaluación, igual para todos",
-        "entra": [
-          "Cándido comprueba que la evaluación fue la misma para todos: los canales de cada vacante, la guía de entrevista definida antes y cada entrevista contra ella, la misma prueba con el mismo umbral, los títulos contra su consulta en el registro público, las referencias con su autorización, y cada vacante cerrada con su decisión y su respuesta",
-          "Una pregunta de la guía o de una entrevista sobre un dato protegido se señala con el artículo de la ley del país, igual que en los perfiles",
-          "El comando selection-check, con sus skills sourcing-channels, structured-interview, assessment-record, credential-verification, reference-check y selection-decision"
-        ],
-        "prueba": "El motor contra la clave de las 12 entidades: 271 señales levantadas, ninguna sin levantar, y los 12 pares de la prueba de sesgo iguales; falta la ronda con el agente"
-      },
-      "en": {
-        "titulo": "The same assessment for everyone",
-        "entra": [
-          "Cándido checks that the assessment was the same for everyone: each vacancy's channels, the interview guide defined beforehand and every interview against it, the same test with the same threshold, credentials against their public registry check, references with consent, and every closed vacancy with its decision and response",
-          "A guide or interview question on protected data is flagged with the article of the country's law, as in the profiles",
-          "The selection-check command, with its skills sourcing-channels, structured-interview, assessment-record, credential-verification, reference-check and selection-decision"
-        ],
-        "prueba": "The engine against the key for all 12 entities: 271 signals raised, none missed, and the 12 bias-test pairs equal; the round with the agent is pending"
-      }
-    },
-    {
-      "incremento": 12,
-      "version": null,
-      "estado": "siguiente",
-      "industrias": [],
-      "es": {
-        "titulo": "ESCO",
-        "entra": [
-          "ESCO como tercer estándar, cuando se verifiquen su descarga en español y portugués y sus términos de reutilización"
-        ],
-        "prueba": "Una entidad con ESCO, con su clave"
-      },
-      "en": {
-        "titulo": "ESCO",
-        "entra": [
-          "ESCO as a third standard, once its Spanish and Portuguese download and its reuse terms are verified"
-        ],
-        "prueba": "An entity with ESCO, with its key"
-      }
+     "codigo": "CL",
+     "nombre": {
+      "es": "Chile",
+      "en": "Chile"
+     }
     }
-  ]
+   ],
+   "es": {
+    "titulo": "Norma y Cándido, construidos, con el motor probado, la prueba de sesgo y la primera ronda con los agentes",
+    "entra": [
+     "Los comandos, sus cinco skills y el motor, con las quince señales: los perfiles contra su ocupación, lo que no se puede pedir y el mapa de Norma; las hojas de vida contra sus soportes, cada candidato contra el perfil, los datos de los candidatos y las vacantes de Cándido",
+     "La CUOC 2026 del DANE (F-03) y O*NET 31.0 (F-02), procesadas desde su descarga oficial",
+     "Los datos sensibles de la ley de ocho países, cada uno con su artículo (F-10 a F-17)",
+     "La prueba de sesgo: pares de candidatos iguales salvo en un dato protegido tienen que dar exactamente lo mismo",
+     "Material de banca, retail y tecnología, con dos entidades de control",
+     "Las rondas 1 y 2 con los dos agentes sobre la banca de Colombia y su control, con los pares de la prueba de sesgo: los siete defectos que encontraron, corregidos"
+    ],
+    "prueba": "El motor contra la clave de todo el material; con los agentes, la banca de Colombia y su control, sin una alarma falsa en el control y cada par de la prueba de sesgo sin una sola diferencia"
+   },
+   "en": {
+    "titulo": "Norma and Cándido, built, with the engine tested, the bias test and the first round with the agents",
+    "entra": [
+     "The commands, their five skills and the engine, with the fifteen signals: Norma's profiles against their occupation, what cannot be asked for and the map; Cándido's CVs against their supporting documents, each candidate against the profile, candidate data and vacancies",
+     "DANE's CUOC 2026 (F-03) and O*NET 31.0 (F-02), processed from their official download",
+     "The sensitive data in the law of eight countries, each with its article (F-10 to F-17)",
+     "The bias test: pairs of candidates identical except for one protected attribute must give exactly the same result",
+     "Banking, retail and technology material, with two control entities",
+     "Rounds 1 and 2 with both agents on the Colombian bank and its control, with the bias-test pairs: the seven defects they found, fixed"
+    ],
+    "prueba": "The engine against the key for all the material; with the agents, the Colombian bank and its control, with no false alarm in the control and every bias-test pair with not a single difference"
+   }
+  },
+  {
+   "incremento": 2,
+   "version": "0.2.0",
+   "estado": "liberada",
+   "industrias": [],
+   "paises": [
+    {
+     "codigo": "MX",
+     "nombre": {
+      "es": "México",
+      "en": "Mexico"
+     }
+    },
+    {
+     "codigo": "CL",
+     "nombre": {
+      "es": "Chile",
+      "en": "Chile"
+     }
+    },
+    {
+     "codigo": "PE",
+     "nombre": {
+      "es": "Perú",
+      "en": "Peru"
+     }
+    }
+   ],
+   "es": {
+    "titulo": "La ronda con Norma y Cándido sobre el resto del material",
+    "entra": [
+     "La ronda 3 con los dos agentes sobre el retail de México, la tecnología de Chile y el control de Perú, con su clave y los pares de la prueba de sesgo",
+     "La política de selección dice desde qué importancia de O*NET una destreza es exigible (CHRO-8), y al calificar, la cita de una sección de la página vale como la de la página (CHRO-9)"
+    ],
+    "prueba": "La ronda 3 en México, Chile y Perú, cada par de la prueba de sesgo sin una sola diferencia, y la verificación de Perú sin una alarma falsa"
+   },
+   "en": {
+    "titulo": "The round with Norma and Cándido on the rest of the material",
+    "entra": [
+     "Round 3 with both agents on Mexican retail, Chilean technology and the Peruvian control, with its key and the bias-test pairs",
+     "The selection policy states from which O*NET importance a skill is required (CHRO-8), and when grading, citing a section of the page counts as citing the page (CHRO-9)"
+    ],
+    "prueba": "Round 3 in Mexico, Chile and Peru, every bias-test pair without a single difference, and the Peru verification with no false alarm"
+   }
+  },
+  {
+   "incremento": 3,
+   "version": "1.0.0",
+   "estado": "liberada",
+   "industrias": [],
+   "paises": [],
+   "es": {
+    "titulo": "Estable, y el lanzamiento",
+    "entra": [
+     "La ronda 4 con los dos agentes sobre la banca de Colombia y su control: CHRO-7 verificado",
+     "La extracción, calificada registro por registro: cada perfil, cada requisito, cada candidato y cada afirmación, como cuenta cada campo en las fichas de las otras familias",
+     "El lanzamiento: estable con las rondas 3 y 4, abre su 1.0.0 (decisión 0021)"
+    ],
+    "prueba": "Las rondas 3 y 4 en Colombia, México, Chile y Perú: 73 de 73 señales, 1.738 datos y ningún control con una señal"
+   },
+   "en": {
+    "titulo": "Stable, and the launch",
+    "entra": [
+     "Round 4 with both agents on the Colombian bank and its control: CHRO-7 verified",
+     "Extraction graded record by record: each profile, requirement, candidate and claim, as each field counts in the other families' records",
+     "The launch: stable with rounds 3 and 4, it opens its 1.0.0 (decision 0021)"
+    ],
+    "prueba": "Rounds 3 and 4 in Colombia, Mexico, Chile and Peru: 73 of 73 signals, 1,738 data items and no control with a signal"
+   }
+  },
+  {
+   "incremento": 4,
+   "version": "1.1.0",
+   "estado": "liberada",
+   "industrias": [],
+   "paises": [
+    {
+     "codigo": "EC",
+     "nombre": {
+      "es": "Ecuador",
+      "en": "Ecuador"
+     }
+    }
+   ],
+   "es": {
+    "titulo": "Ecuador",
+    "entra": [
+     "Una entidad del retail en Ecuador, con todas las señales sembradas, corrida por Norma y Cándido"
+    ],
+    "prueba": "La ronda 5 en Ecuador: 22 de 22 señales y 305 de 305 datos"
+   },
+   "en": {
+    "titulo": "Ecuador",
+    "entra": [
+     "An entity in retail in Ecuador, with every signal seeded, run by Norma and Cándido"
+    ],
+    "prueba": "Round 5 in Ecuador: 22 of 22 signals and 305 of 305 data items"
+   }
+  },
+  {
+   "incremento": 5,
+   "version": "1.2.0",
+   "estado": "liberada",
+   "industrias": [],
+   "paises": [
+    {
+     "codigo": "PA",
+     "nombre": {
+      "es": "Panamá",
+      "en": "Panama"
+     }
+    }
+   ],
+   "es": {
+    "titulo": "Panamá",
+    "entra": [
+     "Una entidad del retail en Panamá, con todas las señales sembradas, corrida por Norma y Cándido"
+    ],
+    "prueba": "La ronda 6 en Panamá: 22 de 22 señales y 305 de 305 datos"
+   },
+   "en": {
+    "titulo": "Panama",
+    "entra": [
+     "A retail entity in Panama, with every signal seeded, run by Norma and Cándido"
+    ],
+    "prueba": "Round 6 in Panama: 22 of 22 signals and 305 of 305 data items"
+   }
+  },
+  {
+   "incremento": 6,
+   "version": "1.3.0",
+   "estado": "liberada",
+   "industrias": [],
+   "paises": [
+    {
+     "codigo": "PE",
+     "nombre": {
+      "es": "Perú",
+      "en": "Peru"
+     }
+    }
+   ],
+   "es": {
+    "titulo": "La manufactura",
+    "entra": [
+     "Una entidad de la manufactura en Perú, con todas las señales sembradas, corrida por Norma y Cándido"
+    ],
+    "prueba": "La ronda 7 en Perú: 22 de 22 señales y 305 de 305 datos"
+   },
+   "en": {
+    "titulo": "Manufacturing",
+    "entra": [
+     "A manufacturing entity in Peru, with every signal seeded, run by Norma and Cándido"
+    ],
+    "prueba": "Round 7 in Peru: 22 of 22 signals and 305 of 305 data items"
+   }
+  },
+  {
+   "incremento": 7,
+   "version": "1.4.0",
+   "estado": "liberada",
+   "industrias": [],
+   "paises": [],
+   "es": {
+    "titulo": "La CUOC del DANE y las exportaciones del ATS",
+    "entra": [
+     "La CUOC 2026 del DANE, la descarga oficial, como estándar de los perfiles en Colombia",
+     "Las vacantes, las postulaciones y las ofertas que exporta el ATS, sin datos personales"
+    ],
+    "prueba": "Norma y Cándido: dos perfiles con códigos que no existen en la CUOC (25291 y 24331), los conocimientos y destrezas que la CUOC exige y los perfiles no traen, y las 7 vacantes abiertas dentro de su plazo; la prueba de José con exportaciones reales sintetizadas (2026-12-01)"
+   },
+   "en": {
+    "titulo": "DANE's CUOC and ATS exports",
+    "entra": [
+     "DANE's CUOC 2026, the official download, as the profile standard in Colombia",
+     "Requisitions, applications and offers as the ATS exports them, with no personal data"
+    ],
+    "prueba": "Norma and Cándido: two profiles citing codes that do not exist in the CUOC (25291 and 24331), the knowledge and skills the CUOC requires and the profiles lack, and the 7 open requisitions within their target; José's test with synthesised real exports (2026-12-01)"
+   }
+  },
+  {
+   "incremento": 8,
+   "version": "1.5.0",
+   "estado": "liberada",
+   "industrias": [],
+   "paises": [
+    {
+     "codigo": "EC",
+     "nombre": {
+      "es": "Ecuador",
+      "en": "Ecuador"
+     }
+    },
+    {
+     "codigo": "CO",
+     "nombre": {
+      "es": "Colombia",
+      "en": "Colombia"
+     }
+    }
+   ],
+   "es": {
+    "titulo": "Más industrias: petróleo y gas, salud y servicios profesionales",
+    "entra": [
+     "Material de prueba de petróleo y gas en Ecuador, salud en Colombia y servicios profesionales en Colombia, con sus documentos, sus cifras y sus situaciones",
+     "Los perfiles de salud y de servicios contra CUOC, y el de petróleo y gas contra O*NET"
+    ],
+    "prueba": "Cándido y Norma en las 3 entidades: todas las señales esperadas en cada una (22, 29, 29), ninguna de más; los dos defectos del material, corregidos y verificados (CHRO-10 y CHRO-11)"
+   },
+   "en": {
+    "titulo": "More industries: oil and gas, healthcare and professional services",
+    "entra": [
+     "Test material for oil and gas in Ecuador, healthcare in Colombia and professional services in Colombia, with their documents, figures and situations",
+     "The health and services profiles against CUOC, and the oil and gas one against O*NET"
+    ],
+    "prueba": "Cándido and Norma on the 3 entities: every expected signal in each (22, 29, 29), none extra; the material's two defects, corrected and verified (CHRO-10 and CHRO-11)"
+   }
+  },
+  {
+   "incremento": 9,
+   "version": "1.6.0",
+   "estado": "liberada",
+   "industrias": [],
+   "paises": [
+    {
+     "codigo": "BR",
+     "nombre": {
+      "es": "Brasil",
+      "en": "Brazil"
+     }
+    }
+   ],
+   "es": {
+    "titulo": "Brasil: la CBO, las aprobaciones de una vacante y la que se cubrió tarde",
+    "entra": [
+     "La CBO 2002 como estándar de ocupaciones, desde la exportación que trae la organización, con su código de seis dígitos (F-06)",
+     "La vacante cubierta en el periodo después de su plazo y la que se abrió sin las aprobaciones que pide la política",
+     "Las tablas de Gupy y los términos de la política en portugués; la lista de datos sensibles de la LGPD espera su texto verificado (F-18)",
+     "Material de prueba de un banco brasileño, en portugués"
+    ],
+    "prueba": "Norma y Cándido en el banco brasileño: 26 de 26 señales, ninguna de más, y 435 de 435 campos tras corregir la clave (CHRO-13); el paquete de Brasil de la fase 3, 4 de 4 contra la clave del analista"
+   },
+   "en": {
+    "titulo": "Brazil: the CBO, a vacancy's approvals and the one filled late",
+    "entra": [
+     "The CBO 2002 as occupational standard, from the export the organisation brings, with its six-digit code (F-06)",
+     "The vacancy filled in the period after its time to fill and the one opened without the approvals the policy requires",
+     "Gupy's tables and the policy's terms in Portuguese; the LGPD's list of sensitive data waits for its verified text (F-18)",
+     "Test material for a Brazilian bank, in Portuguese"
+    ],
+    "prueba": "Norma and Cándido on the Brazilian bank: 26 of 26 signals, none extra, and 435 of 435 fields after correcting the key (CHRO-13); Brazil's phase-3 package, 4 of 4 against the analyst's key"
+   }
+  },
+  {
+   "incremento": 10,
+   "version": "1.7.0",
+   "estado": "liberada",
+   "industrias": [],
+   "paises": [
+    {
+     "codigo": "BR",
+     "nombre": {
+      "es": "Brasil",
+      "en": "Brazil"
+     }
+    }
+   ],
+   "es": {
+    "titulo": "Brasil: el trimestre, el perfil por su archivo y la evidencia que cumple el requisito",
+    "entra": [
+     "Las carpetas del requerimiento (10-perfis, 20-vagas, 30-candidatos) y la vacante cubierta tarde en los meses que entrega la organización",
+     "El perfil de una vacante reconocido por su archivo",
+     "La evidencia de un requisito tiene que cumplirlo (CHRO-14)"
+    ],
+    "prueba": "El paquete de Brasil de la fase 3, publicado como material: 10 de 10 señales contra la clave del analista, ninguna de más"
+   },
+   "en": {
+    "titulo": "Brazil: the quarter, the profile by its file and evidence that meets the requirement",
+    "entra": [
+     "The requirement's folders (10-perfis, 20-vagas, 30-candidatos) and the vacancy filled late within the months the organisation delivers",
+     "A vacancy's profile recognised by its file",
+     "A requirement's evidence must meet it (CHRO-14)"
+    ],
+    "prueba": "Brazil's phase-3 package, published as material: 10 of 10 signals against the analyst's key, none extra"
+   }
+  },
+  {
+   "incremento": 11,
+   "version": "1.8.0",
+   "estado": "liberada",
+   "industrias": [],
+   "paises": [],
+   "es": {
+    "titulo": "La evaluación, igual para todos",
+    "entra": [
+     "Cándido comprueba que la evaluación fue la misma para todos: los canales de cada vacante, la guía de entrevista definida antes y cada entrevista contra ella, la misma prueba con el mismo umbral, los títulos contra su consulta en el registro público, las referencias con su autorización, y cada vacante cerrada con su decisión y su respuesta",
+     "Una pregunta de la guía o de una entrevista sobre un dato protegido se señala con el artículo de la ley del país, igual que en los perfiles",
+     "El comando selection-check, con sus skills sourcing-channels, structured-interview, assessment-record, credential-verification, reference-check y selection-decision"
+    ],
+    "prueba": "El motor contra la clave de las 12 entidades: 271 señales levantadas, ninguna sin levantar, y los 12 pares de la prueba de sesgo iguales; falta la ronda con el agente"
+   },
+   "en": {
+    "titulo": "The same assessment for everyone",
+    "entra": [
+     "Cándido checks that the assessment was the same for everyone: each vacancy's channels, the interview guide defined beforehand and every interview against it, the same test with the same threshold, credentials against their public registry check, references with consent, and every closed vacancy with its decision and response",
+     "A guide or interview question on protected data is flagged with the article of the country's law, as in the profiles",
+     "The selection-check command, with its skills sourcing-channels, structured-interview, assessment-record, credential-verification, reference-check and selection-decision"
+    ],
+    "prueba": "The engine against the key for all 12 entities: 271 signals raised, none missed, and the 12 bias-test pairs equal; the round with the agent is pending"
+   }
+  },
+  {
+   "incremento": 12,
+   "version": null,
+   "estado": "siguiente",
+   "industrias": [],
+   "es": {
+    "titulo": "ESCO",
+    "entra": [
+     "ESCO como tercer estándar, cuando se verifiquen su descarga en español y portugués y sus términos de reutilización"
+    ],
+    "prueba": "Una entidad con ESCO, con su clave"
+   },
+   "en": {
+    "titulo": "ESCO",
+    "entra": [
+     "ESCO as a third standard, once its Spanish and Portuguese download and its reuse terms are verified"
+    ],
+    "prueba": "An entity with ESCO, with its key"
+   }
+  }
+ ]
 }

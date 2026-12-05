@@ -279,7 +279,7 @@ La familia crece por incrementos. Cada uno es una versión con su prueba complet
 | 1.5.0 | Liberada | **Panamá**<br>· Una entidad del retail en Panamá, con todas las señales sembradas, corrida por Augusto y Valeria | La ronda 4 en Panamá: 18 de 18 señales y 5 de 5 datos |
 | 1.6.0 | Liberada | **Brasil, en portugués**<br>· Una entidad de la tecnología en Brasil, en portugués —las tablas de referencia, las etapas del CRM, las propuestas, los pedidos de compra y las cotizaciones—, con todas las señales sembradas, corrida por Augusto y Valeria | La ronda 5 en Brasil, en portugués: 23 de 23 señales y 5 de 5 datos |
 | 1.7.0 | Liberada | **Más industrias: logística y telecomunicaciones**<br>· Material de prueba de logística en Panamá y telecomunicaciones en Ecuador, con sus documentos, sus cifras y sus situaciones | Augusto y Valeria en las 2 entidades: 18 de 18 señales en cada una, ninguna de más |
-| 1.8.0 | En curso | **El precio contra la lista**<br>· Valeria compara cada línea facturada con la lista de precios vigente en la fecha de la factura, con el descuento de la línea<br>· El comando price-list-check, con su skill price-list | El motor contra la clave de las entidades: 282 señales levantadas, ninguna de más y ninguna sin levantar; falta la ronda con el agente |
+| 1.8.0 | Liberada | **El precio contra la lista**<br>· Valeria compara cada línea facturada con la lista de precios vigente en la fecha de la factura, con el descuento de la línea<br>· El comando price-list-check, con su skill price-list | El motor contra la clave de las entidades: 282 señales levantadas, ninguna de más y ninguna sin levantar; falta la ronda con el agente |
 
 <!-- /hoja de ruta -->
 

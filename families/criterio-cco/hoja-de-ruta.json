@@ -1,328 +1,328 @@
 {
-  "nota": "Fuente única de la hoja de ruta de la familia CCO: la escriben scripts/hoja.py en el README de la familia y, en josenanez.com, scripts/criterio-hoja-de-ruta.mjs del portal. Un incremento lleva versión cuando entra en una; «liberada» solo si esa versión está en registro/versiones.json. Los países que siguen se nombran en `paises`, con su código y su nombre: entran al mapa cuando pasan su ronda.",
-  "incrementos": [
+ "nota": "Fuente única de la hoja de ruta de la familia CCO: la escriben scripts/hoja.py en el README de la familia y, en josenanez.com, scripts/criterio-hoja-de-ruta.mjs del portal. Un incremento lleva versión cuando entra en una; «liberada» solo si esa versión está en registro/versiones.json. Los países que siguen se nombran en `paises`, con su código y su nombre: entran al mapa cuando pasan su ronda.",
+ "incrementos": [
+  {
+   "incremento": 1,
+   "version": "0.1.0",
+   "estado": "liberada",
+   "industrias": [],
+   "paises": [
     {
-      "incremento": 1,
-      "version": "0.1.0",
-      "estado": "liberada",
-      "industrias": [],
-      "paises": [
-        {
-          "codigo": "CO",
-          "nombre": {
-            "es": "Colombia",
-            "en": "Colombia"
-          }
-        },
-        {
-          "codigo": "MX",
-          "nombre": {
-            "es": "México",
-            "en": "Mexico"
-          }
-        }
-      ],
-      "es": {
-        "titulo": "Augusto y Valeria, construidos, con el motor probado",
-        "entra": [
-          "Los comandos, sus skills y el motor, con las nueve señales: el embudo, el pronóstico y la meta de Augusto; el descuento, el contrato, la factura y la comisión de Valeria",
-          "Las exportaciones de Salesforce y de HubSpot, y cualquier CSV o Excel con su mapeo de columnas",
-          "Lo ganado contra los contratos de Fidel y lo firmado contra las facturas de Clara, por sus fichas",
-          "Colombia y México, con entidades de control"
-        ],
-        "prueba": "El motor contra la clave de todo el material: seis entidades de Colombia y México, con sus controles"
-      },
-      "en": {
-        "titulo": "Augusto and Valeria, built, with the engine tested",
-        "entra": [
-          "The commands, their skills and the engine, with the nine signals: Augusto's pipeline, forecast and target; Valeria's discount, contract, invoice and commission",
-          "Salesforce and HubSpot exports, and any CSV or Excel with its column mapping",
-          "What was won against Fidel's contracts and what was signed against Clara's invoices, through their records",
-          "Colombia and Mexico, with control entities"
-        ],
-        "prueba": "The engine against the key of all the material: six entities from Colombia and Mexico, with their controls"
-      }
+     "codigo": "CO",
+     "nombre": {
+      "es": "Colombia",
+      "en": "Colombia"
+     }
     },
     {
-      "incremento": 2,
-      "version": "0.2.0",
-      "estado": "liberada",
-      "industrias": [],
-      "paises": [],
-      "es": {
-        "titulo": "La ronda completa con los agentes",
-        "entra": [
-          "Augusto y Valeria corren sus comandos sobre todas las entidades del material, con una clave que no ven",
-          "El material siembra al menos 73 señales: lo que pide un piso del 95 % sin fallas (decisión 0020)",
-          "Cada defecto que encuentre la ronda, con su corrección y su verificación"
-        ],
-        "prueba": "La ronda 1 con los dos agentes sobre las seis entidades del material: 72 de 80 señales sembradas y 30 de 30 datos en la primera corrida, con dos señales de más en un control, y 80 de 80 sin ninguna de más después de verificar las correcciones; los tres defectos que encontró, con su corrección y su verificación"
-      },
-      "en": {
-        "titulo": "The full round with the agents",
-        "entra": [
-          "Augusto and Valeria run their commands on every entity in the material, with a key they never see",
-          "The material seeds at least 73 signals: what a 95% floor with no misses needs (decision 0020)",
-          "Every defect the round finds, with its fix and its verification"
-        ],
-        "prueba": "Round 1 with both agents on the material's six entities: 72 of 80 seeded signals and 30 of 30 data points on the first run, with two extra signals in a control, and 80 of 80 with none extra after verifying the fixes; the three defects it found, with their fix and their verification"
-      }
-    },
-    {
-      "incremento": 3,
-      "version": "0.3.0",
-      "estado": "liberada",
-      "industrias": [],
-      "paises": [
-        {
-          "codigo": "EC",
-          "nombre": {
-            "es": "Ecuador",
-            "en": "Ecuador"
-          }
-        },
-        {
-          "codigo": "PE",
-          "nombre": {
-            "es": "Perú",
-            "en": "Peru"
-          }
-        },
-        {
-          "codigo": "CL",
-          "nombre": {
-            "es": "Chile",
-            "en": "Chile"
-          }
-        }
-      ],
-      "es": {
-        "titulo": "Ecuador, Perú y Chile, y Microsoft Dynamics y Zoho",
-        "entra": [
-          "Los tres países que ya están en el registro de países, con su material y su ronda",
-          "Las exportaciones de Microsoft Dynamics y de Zoho, cada una desde su fuente verificada"
-        ],
-        "prueba": "La ronda 2 con los dos agentes sobre las nueve entidades de Ecuador, Perú y Chile, tres con Dynamics y tres con Zoho: 117 de 117 señales sembradas y 45 de 45 datos en la primera corrida, con una señal de más en un control; el defecto que encontró, en las instrucciones, con su corrección y su verificación"
-      },
-      "en": {
-        "titulo": "Ecuador, Peru and Chile, and Microsoft Dynamics and Zoho",
-        "entra": [
-          "The three countries already in the country registry, with their material and their round",
-          "The Microsoft Dynamics and Zoho exports, each from its verified source"
-        ],
-        "prueba": "Round 2 with both agents on the nine entities of Ecuador, Peru and Chile, three on Dynamics and three on Zoho: 117 of 117 seeded signals and 45 of 45 data items on the first run, with one extra signal in a control; the defect it found, in the instructions, with its fix and its verification"
-      }
-    },
-    {
-      "incremento": 4,
-      "version": "1.0.0",
-      "estado": "liberada",
-      "industrias": [],
-      "es": {
-        "titulo": "El lanzamiento: la 1.0.0",
-        "entra": [
-          "La familia se lanza estable, con sus rondas 1 y 2: la semana de su lanzamiento su versión es la 1.0.0 (decisión 0021)"
-        ],
-        "prueba": "Las rondas 1 y 2 con los dos agentes: 197 señales y 75 datos, con un piso del 98,0 % en las señales y del 95,1 % en los datos"
-      },
-      "en": {
-        "titulo": "The launch: 1.0.0",
-        "entra": [
-          "The family launches stable, with its rounds 1 and 2: in its launch week its version is 1.0.0 (decision 0021)"
-        ],
-        "prueba": "Rounds 1 and 2 with both agents: 197 signals and 75 data items, with a floor of 98.0 % in the signals and 95.1 % in the data"
-      }
-    },
-    {
-      "incremento": 5,
-      "version": "1.1.0",
-      "estado": "liberada",
-      "industrias": [],
-      "es": {
-        "titulo": "La familia de una vez, y cada agente en palabras",
-        "entra": [
-          "La familia se instala con un solo plugin, criterio-cco, que trae a sus agentes y a Rostrum (decisión 0026)",
-          "Su setup configura a todos en una sola conversación, sin volver a preguntar lo que ya se respondió",
-          "A cada agente se le pide en palabras, por su nombre, y corre el comando que lo resuelve (decisión 0027)"
-        ],
-        "prueba": "La verificación completa; la elección del comando, en la prueba de las entradas"
-      },
-      "en": {
-        "titulo": "The family at once, and each agent in words",
-        "entra": [
-          "The family installs with a single plugin, criterio-cco, which brings its agents and Rostrum (decision 0026)",
-          "Its setup configures them all in one conversation, without asking again what was already answered",
-          "Each agent is asked in words, by name, and runs the command that does it (decision 0027)"
-        ],
-        "prueba": "The full verification; the choice of command, in the entry test"
-      }
-    },
-    {
-      "incremento": 6,
-      "version": "1.2.0",
-      "estado": "liberada",
-      "industrias": [],
-      "es": {
-        "titulo": "El reloj, con un sí",
-        "entra": [
-          "Al final del setup de la familia, una sola tarea programada que corre lo que toca hoy a cada agente, los días hábiles a las 7:00 como propuesta (decisión 0028)",
-          "En Cowork, una tarea de la app; en Claude Code, el programador del equipo; en los dos, solo con un sí explícito",
-          "La tarea solo procesa y escribe en el estado; no envía nada",
-          "El comando del reloj de cada agente, bien nombrado en la página de la familia: decía share-findings"
-        ],
-        "prueba": "La verificación completa; el reloj, en la prueba de la versión"
-      },
-      "en": {
-        "titulo": "The clock, with a yes",
-        "entra": [
-          "At the end of the family setup, a single scheduled task that runs what is due today for each agent, on weekdays at 7:00 as a proposal (decision 0028)",
-          "In Cowork, an app task; in Claude Code, the computer's scheduler; in both, only with an explicit yes",
-          "The task only processes and writes to the state; it sends nothing",
-          "Each agent's clock command, correctly named on the family page: it said share-findings"
-        ],
-        "prueba": "The full verification; the clock, in the version test"
-      }
-    },
-    {
-      "incremento": 7,
-      "version": "1.3.0",
-      "estado": "liberada",
-      "industrias": [],
-      "es": {
-        "titulo": "Más rápida y más liviana",
-        "entra": [
-          "El reloj por el camino corto: si no toca nada, el motor deja la corrida registrada en una sola llamada (decisión 0032)",
-          "Los reportes que presentan lo que el motor ya calculó corren con un modelo más pequeño",
-          "Rostrum dice cuántos tokens usa cada agente, comando por comando: los de esta organización, solo con un sí, y los de las pruebas"
-        ],
-        "prueba": "La ronda 3 con Augusto y Valeria y todos sus comandos sobre manufactura de México: 20 de 20 señales y 5 de 5 datos, ninguna de más"
-      },
-      "en": {
-        "titulo": "Faster and lighter",
-        "entra": [
-          "The clock by the short path: if nothing is due, the engine records the run in a single call (decision 0032)",
-          "The reports that present what the engine already calculated run on a smaller model",
-          "Rostrum says how many tokens each agent uses, command by command: this organisation's, only with a yes, and the tests'"
-        ],
-        "prueba": "Round 3 with Augusto and Valeria and all their commands on Mexican manufacturing: 20 of 20 signals and 5 of 5 data points, none extra"
-      }
-    },
-    {
-      "incremento": 8,
-      "version": "1.5.0",
-      "estado": "liberada",
-      "industrias": [],
-      "paises": [
-        {
-          "codigo": "PA",
-          "nombre": {
-            "es": "Panamá",
-            "en": "Panama"
-          }
-        }
-      ],
-      "es": {
-        "titulo": "Panamá",
-        "entra": [
-          "Una entidad del retail en Panamá, con todas las señales sembradas, corrida por Augusto y Valeria"
-        ],
-        "prueba": "La ronda 4 en Panamá: 18 de 18 señales y 5 de 5 datos"
-      },
-      "en": {
-        "titulo": "Panama",
-        "entra": [
-          "An entity in retail in Panama, with every signal seeded, run by Augusto and Valeria"
-        ],
-        "prueba": "Round 4 in Panama: 18 of 18 signals and 5 of 5 data items"
-      }
-    },
-    {
-      "incremento": 9,
-      "version": "1.6.0",
-      "estado": "liberada",
-      "industrias": [],
-      "paises": [
-        {
-          "codigo": "BR",
-          "nombre": {
-            "es": "Brasil",
-            "en": "Brazil"
-          }
-        }
-      ],
-      "es": {
-        "titulo": "Brasil, en portugués",
-        "entra": [
-          "Una entidad de la tecnología en Brasil, en portugués —las tablas de referencia, las etapas del CRM, las propuestas, los pedidos de compra y las cotizaciones—, con todas las señales sembradas, corrida por Augusto y Valeria"
-        ],
-        "prueba": "La ronda 5 en Brasil, en portugués: 23 de 23 señales y 5 de 5 datos"
-      },
-      "en": {
-        "titulo": "Brazil, in Portuguese",
-        "entra": [
-          "A technology entity in Brazil, in Portuguese —reference tables, CRM stages, proposals, purchase orders and quotes—, with every signal seeded, run by Augusto and Valeria"
-        ],
-        "prueba": "Round 5 in Brazil, in Portuguese: 23 of 23 signals and 5 of 5 data items"
-      }
-    },
-    {
-      "incremento": 10,
-      "version": "1.7.0",
-      "estado": "liberada",
-      "industrias": [],
-      "paises": [
-        {
-          "codigo": "PA",
-          "nombre": {
-            "es": "Panamá",
-            "en": "Panama"
-          }
-        },
-        {
-          "codigo": "EC",
-          "nombre": {
-            "es": "Ecuador",
-            "en": "Ecuador"
-          }
-        }
-      ],
-      "es": {
-        "titulo": "Más industrias: logística y telecomunicaciones",
-        "entra": [
-          "Material de prueba de logística en Panamá y telecomunicaciones en Ecuador, con sus documentos, sus cifras y sus situaciones"
-        ],
-        "prueba": "Augusto y Valeria en las 2 entidades: 18 de 18 señales en cada una, ninguna de más"
-      },
-      "en": {
-        "titulo": "More industries: logistics and telecommunications",
-        "entra": [
-          "Test material for logistics in Panama and telecommunications in Ecuador, with their documents, figures and situations"
-        ],
-        "prueba": "Augusto and Valeria on the 2 entities: 18 of 18 signals in each, none extra"
-      }
-    },
-    {
-      "incremento": 11,
-      "version": "1.8.0",
-      "estado": "en curso",
-      "industrias": [],
-      "paises": [],
-      "es": {
-        "titulo": "El precio contra la lista",
-        "entra": [
-          "Valeria compara cada línea facturada con la lista de precios vigente en la fecha de la factura, con el descuento de la línea",
-          "El comando price-list-check, con su skill price-list"
-        ],
-        "prueba": "El motor contra la clave de las entidades: 282 señales levantadas, ninguna de más y ninguna sin levantar; falta la ronda con el agente"
-      },
-      "en": {
-        "titulo": "Price against list",
-        "entra": [
-          "Valeria compares every invoice line with the price list in force on the invoice date, with the line's discount",
-          "The price-list-check command, with its price-list skill"
-        ],
-        "prueba": "The engine against the key for the entities: 282 signals raised, none extra and none missed; the round with the agent is pending"
-      }
+     "codigo": "MX",
+     "nombre": {
+      "es": "México",
+      "en": "Mexico"
+     }
     }
-  ]
+   ],
+   "es": {
+    "titulo": "Augusto y Valeria, construidos, con el motor probado",
+    "entra": [
+     "Los comandos, sus skills y el motor, con las nueve señales: el embudo, el pronóstico y la meta de Augusto; el descuento, el contrato, la factura y la comisión de Valeria",
+     "Las exportaciones de Salesforce y de HubSpot, y cualquier CSV o Excel con su mapeo de columnas",
+     "Lo ganado contra los contratos de Fidel y lo firmado contra las facturas de Clara, por sus fichas",
+     "Colombia y México, con entidades de control"
+    ],
+    "prueba": "El motor contra la clave de todo el material: seis entidades de Colombia y México, con sus controles"
+   },
+   "en": {
+    "titulo": "Augusto and Valeria, built, with the engine tested",
+    "entra": [
+     "The commands, their skills and the engine, with the nine signals: Augusto's pipeline, forecast and target; Valeria's discount, contract, invoice and commission",
+     "Salesforce and HubSpot exports, and any CSV or Excel with its column mapping",
+     "What was won against Fidel's contracts and what was signed against Clara's invoices, through their records",
+     "Colombia and Mexico, with control entities"
+    ],
+    "prueba": "The engine against the key of all the material: six entities from Colombia and Mexico, with their controls"
+   }
+  },
+  {
+   "incremento": 2,
+   "version": "0.2.0",
+   "estado": "liberada",
+   "industrias": [],
+   "paises": [],
+   "es": {
+    "titulo": "La ronda completa con los agentes",
+    "entra": [
+     "Augusto y Valeria corren sus comandos sobre todas las entidades del material, con una clave que no ven",
+     "El material siembra al menos 73 señales: lo que pide un piso del 95 % sin fallas (decisión 0020)",
+     "Cada defecto que encuentre la ronda, con su corrección y su verificación"
+    ],
+    "prueba": "La ronda 1 con los dos agentes sobre las seis entidades del material: 72 de 80 señales sembradas y 30 de 30 datos en la primera corrida, con dos señales de más en un control, y 80 de 80 sin ninguna de más después de verificar las correcciones; los tres defectos que encontró, con su corrección y su verificación"
+   },
+   "en": {
+    "titulo": "The full round with the agents",
+    "entra": [
+     "Augusto and Valeria run their commands on every entity in the material, with a key they never see",
+     "The material seeds at least 73 signals: what a 95% floor with no misses needs (decision 0020)",
+     "Every defect the round finds, with its fix and its verification"
+    ],
+    "prueba": "Round 1 with both agents on the material's six entities: 72 of 80 seeded signals and 30 of 30 data points on the first run, with two extra signals in a control, and 80 of 80 with none extra after verifying the fixes; the three defects it found, with their fix and their verification"
+   }
+  },
+  {
+   "incremento": 3,
+   "version": "0.3.0",
+   "estado": "liberada",
+   "industrias": [],
+   "paises": [
+    {
+     "codigo": "EC",
+     "nombre": {
+      "es": "Ecuador",
+      "en": "Ecuador"
+     }
+    },
+    {
+     "codigo": "PE",
+     "nombre": {
+      "es": "Perú",
+      "en": "Peru"
+     }
+    },
+    {
+     "codigo": "CL",
+     "nombre": {
+      "es": "Chile",
+      "en": "Chile"
+     }
+    }
+   ],
+   "es": {
+    "titulo": "Ecuador, Perú y Chile, y Microsoft Dynamics y Zoho",
+    "entra": [
+     "Los tres países que ya están en el registro de países, con su material y su ronda",
+     "Las exportaciones de Microsoft Dynamics y de Zoho, cada una desde su fuente verificada"
+    ],
+    "prueba": "La ronda 2 con los dos agentes sobre las nueve entidades de Ecuador, Perú y Chile, tres con Dynamics y tres con Zoho: 117 de 117 señales sembradas y 45 de 45 datos en la primera corrida, con una señal de más en un control; el defecto que encontró, en las instrucciones, con su corrección y su verificación"
+   },
+   "en": {
+    "titulo": "Ecuador, Peru and Chile, and Microsoft Dynamics and Zoho",
+    "entra": [
+     "The three countries already in the country registry, with their material and their round",
+     "The Microsoft Dynamics and Zoho exports, each from its verified source"
+    ],
+    "prueba": "Round 2 with both agents on the nine entities of Ecuador, Peru and Chile, three on Dynamics and three on Zoho: 117 of 117 seeded signals and 45 of 45 data items on the first run, with one extra signal in a control; the defect it found, in the instructions, with its fix and its verification"
+   }
+  },
+  {
+   "incremento": 4,
+   "version": "1.0.0",
+   "estado": "liberada",
+   "industrias": [],
+   "es": {
+    "titulo": "El lanzamiento: la 1.0.0",
+    "entra": [
+     "La familia se lanza estable, con sus rondas 1 y 2: la semana de su lanzamiento su versión es la 1.0.0 (decisión 0021)"
+    ],
+    "prueba": "Las rondas 1 y 2 con los dos agentes: 197 señales y 75 datos, con un piso del 98,0 % en las señales y del 95,1 % en los datos"
+   },
+   "en": {
+    "titulo": "The launch: 1.0.0",
+    "entra": [
+     "The family launches stable, with its rounds 1 and 2: in its launch week its version is 1.0.0 (decision 0021)"
+    ],
+    "prueba": "Rounds 1 and 2 with both agents: 197 signals and 75 data items, with a floor of 98.0 % in the signals and 95.1 % in the data"
+   }
+  },
+  {
+   "incremento": 5,
+   "version": "1.1.0",
+   "estado": "liberada",
+   "industrias": [],
+   "es": {
+    "titulo": "La familia de una vez, y cada agente en palabras",
+    "entra": [
+     "La familia se instala con un solo plugin, criterio-cco, que trae a sus agentes y a Rostrum (decisión 0026)",
+     "Su setup configura a todos en una sola conversación, sin volver a preguntar lo que ya se respondió",
+     "A cada agente se le pide en palabras, por su nombre, y corre el comando que lo resuelve (decisión 0027)"
+    ],
+    "prueba": "La verificación completa; la elección del comando, en la prueba de las entradas"
+   },
+   "en": {
+    "titulo": "The family at once, and each agent in words",
+    "entra": [
+     "The family installs with a single plugin, criterio-cco, which brings its agents and Rostrum (decision 0026)",
+     "Its setup configures them all in one conversation, without asking again what was already answered",
+     "Each agent is asked in words, by name, and runs the command that does it (decision 0027)"
+    ],
+    "prueba": "The full verification; the choice of command, in the entry test"
+   }
+  },
+  {
+   "incremento": 6,
+   "version": "1.2.0",
+   "estado": "liberada",
+   "industrias": [],
+   "es": {
+    "titulo": "El reloj, con un sí",
+    "entra": [
+     "Al final del setup de la familia, una sola tarea programada que corre lo que toca hoy a cada agente, los días hábiles a las 7:00 como propuesta (decisión 0028)",
+     "En Cowork, una tarea de la app; en Claude Code, el programador del equipo; en los dos, solo con un sí explícito",
+     "La tarea solo procesa y escribe en el estado; no envía nada",
+     "El comando del reloj de cada agente, bien nombrado en la página de la familia: decía share-findings"
+    ],
+    "prueba": "La verificación completa; el reloj, en la prueba de la versión"
+   },
+   "en": {
+    "titulo": "The clock, with a yes",
+    "entra": [
+     "At the end of the family setup, a single scheduled task that runs what is due today for each agent, on weekdays at 7:00 as a proposal (decision 0028)",
+     "In Cowork, an app task; in Claude Code, the computer's scheduler; in both, only with an explicit yes",
+     "The task only processes and writes to the state; it sends nothing",
+     "Each agent's clock command, correctly named on the family page: it said share-findings"
+    ],
+    "prueba": "The full verification; the clock, in the version test"
+   }
+  },
+  {
+   "incremento": 7,
+   "version": "1.3.0",
+   "estado": "liberada",
+   "industrias": [],
+   "es": {
+    "titulo": "Más rápida y más liviana",
+    "entra": [
+     "El reloj por el camino corto: si no toca nada, el motor deja la corrida registrada en una sola llamada (decisión 0032)",
+     "Los reportes que presentan lo que el motor ya calculó corren con un modelo más pequeño",
+     "Rostrum dice cuántos tokens usa cada agente, comando por comando: los de esta organización, solo con un sí, y los de las pruebas"
+    ],
+    "prueba": "La ronda 3 con Augusto y Valeria y todos sus comandos sobre manufactura de México: 20 de 20 señales y 5 de 5 datos, ninguna de más"
+   },
+   "en": {
+    "titulo": "Faster and lighter",
+    "entra": [
+     "The clock by the short path: if nothing is due, the engine records the run in a single call (decision 0032)",
+     "The reports that present what the engine already calculated run on a smaller model",
+     "Rostrum says how many tokens each agent uses, command by command: this organisation's, only with a yes, and the tests'"
+    ],
+    "prueba": "Round 3 with Augusto and Valeria and all their commands on Mexican manufacturing: 20 of 20 signals and 5 of 5 data points, none extra"
+   }
+  },
+  {
+   "incremento": 8,
+   "version": "1.5.0",
+   "estado": "liberada",
+   "industrias": [],
+   "paises": [
+    {
+     "codigo": "PA",
+     "nombre": {
+      "es": "Panamá",
+      "en": "Panama"
+     }
+    }
+   ],
+   "es": {
+    "titulo": "Panamá",
+    "entra": [
+     "Una entidad del retail en Panamá, con todas las señales sembradas, corrida por Augusto y Valeria"
+    ],
+    "prueba": "La ronda 4 en Panamá: 18 de 18 señales y 5 de 5 datos"
+   },
+   "en": {
+    "titulo": "Panama",
+    "entra": [
+     "An entity in retail in Panama, with every signal seeded, run by Augusto and Valeria"
+    ],
+    "prueba": "Round 4 in Panama: 18 of 18 signals and 5 of 5 data items"
+   }
+  },
+  {
+   "incremento": 9,
+   "version": "1.6.0",
+   "estado": "liberada",
+   "industrias": [],
+   "paises": [
+    {
+     "codigo": "BR",
+     "nombre": {
+      "es": "Brasil",
+      "en": "Brazil"
+     }
+    }
+   ],
+   "es": {
+    "titulo": "Brasil, en portugués",
+    "entra": [
+     "Una entidad de la tecnología en Brasil, en portugués —las tablas de referencia, las etapas del CRM, las propuestas, los pedidos de compra y las cotizaciones—, con todas las señales sembradas, corrida por Augusto y Valeria"
+    ],
+    "prueba": "La ronda 5 en Brasil, en portugués: 23 de 23 señales y 5 de 5 datos"
+   },
+   "en": {
+    "titulo": "Brazil, in Portuguese",
+    "entra": [
+     "A technology entity in Brazil, in Portuguese —reference tables, CRM stages, proposals, purchase orders and quotes—, with every signal seeded, run by Augusto and Valeria"
+    ],
+    "prueba": "Round 5 in Brazil, in Portuguese: 23 of 23 signals and 5 of 5 data items"
+   }
+  },
+  {
+   "incremento": 10,
+   "version": "1.7.0",
+   "estado": "liberada",
+   "industrias": [],
+   "paises": [
+    {
+     "codigo": "PA",
+     "nombre": {
+      "es": "Panamá",
+      "en": "Panama"
+     }
+    },
+    {
+     "codigo": "EC",
+     "nombre": {
+      "es": "Ecuador",
+      "en": "Ecuador"
+     }
+    }
+   ],
+   "es": {
+    "titulo": "Más industrias: logística y telecomunicaciones",
+    "entra": [
+     "Material de prueba de logística en Panamá y telecomunicaciones en Ecuador, con sus documentos, sus cifras y sus situaciones"
+    ],
+    "prueba": "Augusto y Valeria en las 2 entidades: 18 de 18 señales en cada una, ninguna de más"
+   },
+   "en": {
+    "titulo": "More industries: logistics and telecommunications",
+    "entra": [
+     "Test material for logistics in Panama and telecommunications in Ecuador, with their documents, figures and situations"
+    ],
+    "prueba": "Augusto and Valeria on the 2 entities: 18 of 18 signals in each, none extra"
+   }
+  },
+  {
+   "incremento": 11,
+   "version": "1.8.0",
+   "estado": "liberada",
+   "industrias": [],
+   "paises": [],
+   "es": {
+    "titulo": "El precio contra la lista",
+    "entra": [
+     "Valeria compara cada línea facturada con la lista de precios vigente en la fecha de la factura, con el descuento de la línea",
+     "El comando price-list-check, con su skill price-list"
+    ],
+    "prueba": "El motor contra la clave de las entidades: 282 señales levantadas, ninguna de más y ninguna sin levantar; falta la ronda con el agente"
+   },
+   "en": {
+    "titulo": "Price against list",
+    "entra": [
+     "Valeria compares every invoice line with the price list in force on the invoice date, with the line's discount",
+     "The price-list-check command, with its price-list skill"
+    ],
+    "prueba": "The engine against the key for the entities: 282 signals raised, none extra and none missed; the round with the agent is pending"
+   }
+  }
+ ]
 }

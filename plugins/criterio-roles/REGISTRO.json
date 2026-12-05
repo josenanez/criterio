@@ -10745,6 +10745,469 @@
       "aceptacion": "una aceptación mientras los términos no cambien, con comprobante en Markdown y PDF, huella SHA-256 de los términos y del comprobante, y bitácora encadenada",
       "anterior": "b93af19845ea34c71269c3aa4eb340d52667cd63789e856c11e1add1821457cd",
       "sha256": "30844e02020bfea1d1250d85d62137cfe8c071efbf64f70e2e4daf9b8b2537ae"
+    },
+    {
+      "version": "5.8.0",
+      "fecha": "2026-12-04",
+      "commit": null,
+      "base": "92fe69f2",
+      "etiqueta": "v5.8.0",
+      "familias": {
+        "cae": "1.7.0",
+        "cco": "1.8.0",
+        "cdo": "1.8.0",
+        "cfo": "2.0.0",
+        "chro": "1.8.0",
+        "ciso": "2.3.0",
+        "clo": "2.1.0",
+        "cmo": "1.7.0",
+        "cro": "1.9.0",
+        "cto": "1.0.0",
+        "ea": "1.7.0",
+        "pmo": "1.5.0",
+        "rostrum": "1.7.0"
+      },
+      "liberadas": [
+        "cae",
+        "cco",
+        "cdo",
+        "cfo",
+        "chro",
+        "ciso",
+        "clo",
+        "cmo",
+        "cro",
+        "cto",
+        "pmo"
+      ],
+      "versiones": {
+        "criterio-audit-plan": "1.7.0",
+        "criterio-audit-work": "1.7.0",
+        "criterio-cae": "1.7.0",
+        "criterio-remediation": "1.7.0",
+        "criterio-cco": "1.8.0",
+        "criterio-revenue": "1.8.0",
+        "criterio-sales": "1.8.0",
+        "criterio-cdo": "1.8.0",
+        "criterio-data-governance": "1.8.0",
+        "criterio-data-quality": "1.8.0",
+        "criterio-budget": "2.0.0",
+        "criterio-cfo": "2.0.0",
+        "criterio-finance": "2.0.0",
+        "criterio-treasury": "2.0.0",
+        "criterio-chro": "1.8.0",
+        "criterio-roles": "1.8.0",
+        "criterio-talent": "1.8.0",
+        "criterio-ciso": "2.3.0",
+        "criterio-resilience": "2.3.0",
+        "criterio-security": "2.3.0",
+        "criterio-vulnerability": "2.3.0",
+        "criterio-clo": "2.1.0",
+        "criterio-compliance": "2.1.0",
+        "criterio-legal": "2.1.0",
+        "criterio-campaigns": "1.7.0",
+        "criterio-claims": "1.7.0",
+        "criterio-cmo": "1.7.0",
+        "criterio-cro": "1.9.0",
+        "criterio-risk-appetite": "1.9.0",
+        "criterio-risk-events": "1.9.0",
+        "criterio-assets": "1.0.0",
+        "criterio-changes": "1.0.0",
+        "criterio-cto": "1.0.0",
+        "criterio-assistant": "1.7.0",
+        "criterio-ea": "1.7.0",
+        "criterio-pmo": "1.5.0",
+        "criterio-portfolio": "1.5.0",
+        "criterio-product": "1.5.0",
+        "criterio-project": "1.5.0",
+        "criterio-server": "1.7.0"
+      },
+      "calidad": {
+        "cae": {
+          "etiqueta": "estable",
+          "ronda": 9,
+          "rondas": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "casos": {
+            "señales": 237,
+            "datos": 716
+          },
+          "version_medida": null,
+          "pisos": {
+            "Señales · cobertura": 98.4,
+            "Datos extraídos": 99.4
+          },
+          "motivo": [],
+          "umbral": 95,
+          "casos_minimos": 73
+        },
+        "cco": {
+          "etiqueta": "estable",
+          "ronda": 8,
+          "rondas": [
+            1,
+            2,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "casos": {
+            "señales": 256,
+            "datos": 592
+          },
+          "version_medida": null,
+          "pisos": {
+            "Señales · cobertura": 98.5,
+            "Datos extraídos": 99.3
+          },
+          "motivo": [],
+          "umbral": 95,
+          "casos_minimos": 73
+        },
+        "cdo": {
+          "etiqueta": "estable",
+          "ronda": 11,
+          "rondas": [
+            2,
+            3,
+            4,
+            6,
+            7,
+            9,
+            10,
+            11
+          ],
+          "casos": {
+            "señales": 314,
+            "datos": 882
+          },
+          "version_medida": null,
+          "pisos": {
+            "Señales · cobertura": 98.7,
+            "Datos extraídos": 99.5
+          },
+          "motivo": [],
+          "umbral": 95,
+          "casos_minimos": 73
+        },
+        "cfo": {
+          "etiqueta": "estable",
+          "ronda": 18,
+          "rondas": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            15,
+            16,
+            17,
+            18
+          ],
+          "casos": {
+            "señales": 337,
+            "datos": 895
+          },
+          "version_medida": null,
+          "pisos": {
+            "Señales · cobertura": 98.8,
+            "Datos extraídos": 99.3
+          },
+          "motivo": [],
+          "umbral": 95,
+          "casos_minimos": 73
+        },
+        "chro": {
+          "etiqueta": "estable",
+          "ronda": 12,
+          "rondas": [
+            3,
+            4,
+            6,
+            9,
+            12
+          ],
+          "casos": {
+            "señales": 79,
+            "datos": 1297
+          },
+          "version_medida": null,
+          "pisos": {
+            "Señales · cobertura": 95.3,
+            "Datos extraídos": 99.7
+          },
+          "motivo": [],
+          "umbral": 95,
+          "casos_minimos": 73
+        },
+        "ciso": {
+          "etiqueta": "estable",
+          "ronda": 11,
+          "rondas": [
+            1,
+            2,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "casos": {
+            "señales": 431,
+            "datos": 1341
+          },
+          "version_medida": null,
+          "pisos": {
+            "Señales · cobertura": 99.1,
+            "Datos extraídos": 99.7
+          },
+          "motivo": [],
+          "umbral": 95,
+          "casos_minimos": 73
+        },
+        "clo": {
+          "etiqueta": "estable",
+          "ronda": 18,
+          "rondas": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18
+          ],
+          "casos": {
+            "señales": 270,
+            "datos": 6394
+          },
+          "version_medida": null,
+          "pisos": {
+            "Señales · cobertura": 98.5,
+            "Datos extraídos": 99.9
+          },
+          "motivo": [],
+          "umbral": 95,
+          "casos_minimos": 73
+        },
+        "cmo": {
+          "etiqueta": "estable",
+          "ronda": 8,
+          "rondas": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "casos": {
+            "señales": 167,
+            "datos": 608
+          },
+          "version_medida": null,
+          "pisos": {
+            "Señales · cobertura": 97.7,
+            "Datos extraídos": 99.3
+          },
+          "motivo": [],
+          "umbral": 95,
+          "casos_minimos": 73
+        },
+        "cro": {
+          "etiqueta": "estable",
+          "ronda": 10,
+          "rondas": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "casos": {
+            "señales": 225,
+            "datos": 156
+          },
+          "version_medida": null,
+          "pisos": {
+            "Señales · cobertura": 98.3,
+            "Datos extraídos": 97.5
+          },
+          "motivo": [],
+          "umbral": 95,
+          "casos_minimos": 73
+        },
+        "cto": {
+          "etiqueta": "estable",
+          "ronda": 9,
+          "rondas": [
+            1,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "casos": {
+            "señales": 386,
+            "datos": 966
+          },
+          "version_medida": null,
+          "pisos": {
+            "Señales · cobertura": 99,
+            "Datos extraídos": 99.6
+          },
+          "motivo": [],
+          "umbral": 95,
+          "casos_minimos": 73
+        },
+        "pmo": {
+          "etiqueta": "estable",
+          "ronda": 12,
+          "rondas": [
+            11,
+            12
+          ],
+          "casos": {
+            "señales": 500,
+            "datos": 481
+          },
+          "version_medida": "1.0.0",
+          "pisos": {
+            "Vera · precisión": 99.2,
+            "Vera · cobertura": 99.2,
+            "Samuel · compromisos": 98.2,
+            "Alba · cobertura": 98.5
+          },
+          "motivo": [],
+          "umbral": 95,
+          "casos_minimos": 73
+        }
+      },
+      "terminos": {
+        "version": "1.6",
+        "fecha": "2026-11-16",
+        "sha256": {
+          "es": "9926ba27f936402177da9036b3eb64878c262183c0775b193061b22a8ded1561",
+          "en": "a4a1df234745cd8fe495e179cc081712ab709cd51684699df5baa5ba960f4fd6"
+        }
+      },
+      "plugins": {
+        "criterio-assets": "daf67948a3758d08b9657d0dd1e9225a69fef59d945ee83c8dcc856484095f57",
+        "criterio-assistant": "e4894234451e477526bd1a7a98a98bd00c5063b960f186066744388421bb7db6",
+        "criterio-audit-plan": "1c3863561c15c6a55764850271464637f843f924cf5881e6720d07420ed871ec",
+        "criterio-audit-work": "6936d85b674415e15691d464ac56d170aad20cea98b88b24b8dee81f0c4389ba",
+        "criterio-budget": "83c4f0308bab0db1feadecb598644a47109e9e44a989fd5e3c48e182682b982c",
+        "criterio-cae": "f6ba48fbf09ca919fc9f016e6f146e02c7ac220bac022b7e5ac6c40b42cd1a0c",
+        "criterio-campaigns": "756ecf9f7220673a31dbd45d7552536678d5c01f2d8e50ab24a13df6660fc3cc",
+        "criterio-cco": "78b9d3ac008f039ba81f864c056c792032a14cd047b02989faf44627ed276912",
+        "criterio-cdo": "74ece1c05ed7af024567ffa1640fd8bcfb1adc98f56f7d2d689ce07173db3c7c",
+        "criterio-cfo": "b705f670cd8faec87ee4d78481e781f6807a7d9a6b795869c34c27d0a3c382f9",
+        "criterio-changes": "13a381e2d7447b6fe926590168e30989d2e438e924f7086087bc8ce4363e30fc",
+        "criterio-chro": "fbd1a3b70dd6e57d81a9f399da45396b502e62b7df4cd9eaa5489f453b803d68",
+        "criterio-ciso": "d5f1fc52fa42c2eda082ec14d82e9f75464eec67a73a94af2992fcf9c4ce4165",
+        "criterio-claims": "7987ec0a4f2557c403134150f44e1e69f682ff41abc7a29a1c6803ecf54d4d52",
+        "criterio-clo": "e7aa47dd5070042939df9b9c7a771a6fcfb937ec76772a583b3946bedf20e28b",
+        "criterio-cmo": "293ae3ac20aa14ae401f6cf7417a8df28a299d657577528dc39b9a9e25db3f5b",
+        "criterio-compliance": "8130fcbcb24ee55138cbe26663ab0bacbf4c5997a26182f8445fa0afa51e65b7",
+        "criterio-cro": "4d2cbe26e135ce4d5cc89c969d8de715e3e30bd21e92ea743e1fa88c0a87a917",
+        "criterio-cto": "fdab5b72621cdf1e1f59108e017a1eac0cd2cb235743b480e7fe1cba15cff003",
+        "criterio-data-governance": "f6c7548b6f71a397eeff867d1010aa05900459fc846a304d284692ea1fa84d50",
+        "criterio-data-quality": "b77bc51ad5f737767481f2a2e9571fdc9b39a3c198158dc820e1f766f79af0ce",
+        "criterio-finance": "c1d245e887ede60990f6f4245956344c6544de2ef107e7a86c58f00dba8ecca9",
+        "criterio-legal": "a8e2224c1cb48ebd6918cae21280735b0e904afa7d1b71e2017f805847eb960f",
+        "criterio-pmo": "ee7b5ff1468c4fc3057e612856e67bb5fda44c64762ad299f61ca91a9cd37fe3",
+        "criterio-portfolio": "700aa671967f11907942e322d8d4675abc6ed62bef9b60a07ce184a79d42dd4b",
+        "criterio-product": "e78c8fad885988fae2c1a418c4b92a09daaf965c4c8258e9f6be923faef64c23",
+        "criterio-project": "a85095749089e72d30f4fe00da0745e390a4d30150ae756e8d80dad3ee355233",
+        "criterio-remediation": "eaf0d4b989a38207c6022deac29937eff647678663af5e3aaba87e634a000966",
+        "criterio-resilience": "536c58efe98166a215ea525a567c76f610e6a9f98a74e8017d9cb54e4e669e68",
+        "criterio-revenue": "af9320fad80c780aae507c7230aacd06edbd441a5ba47d448309434bee1cb566",
+        "criterio-risk-appetite": "009ac19642fb5a3e7463976bef404b0486b08dd91b9c64c7cb4bbb1c252be62d",
+        "criterio-risk-events": "a75e8a70abfff9cebee5401b6240e54275575e1cba372884018014184d720586",
+        "criterio-roles": "681787b44cf34d8c3ddbbe6febcd187ee9b5812f8b34ba1e28d6efd849de67a6",
+        "criterio-sales": "7c40f19a6e4ab449e74e9e51c9e5421408f506619cda7cb8b81250c634b5d811",
+        "criterio-security": "47e7cb7358f45071dc8a9604637e327f17550a6ffe6464e66b9e888d9c8040f0",
+        "criterio-server": "6aeae4b456217b566550ce7c8da2a46e778b5c29e513383b657373fc4517a79b",
+        "criterio-talent": "1de540a7b0f9234c376046b8226ee45cfd97ba4f5401d62c57ffd2d67006781a",
+        "criterio-treasury": "009a392efb8f9cd9a7e4a92db9a37abd067e72aa4a0197c273bf53be126e2e89",
+        "criterio-vulnerability": "6e4acb2fe95d3877d209ba73d876972d997e15c932f64d017f2152520f7b00ff"
+      },
+      "destacados": [
+        "cfo",
+        "chro",
+        "clo"
+      ],
+      "cambios": [
+        "Video: «An agent is not a prompt», the method in ten layers with the CTO as the example",
+        "The method video's data gate gets its owner on the results page",
+        "Add the agent-building practices video and the process video",
+        "Add the file-by-file agent video from the AI-Native SDLC Playbook",
+        "CFO: operational reconciliation, suspense accounts and acquirer settlements",
+        "CFO: collections, receivables and collection management for Áurea",
+        "CHRO: the same assessment for everyone (Cándido selection-check)",
+        "CLO: due diligence for Constanza (SARLAFT and equivalents)",
+        "CLO: litigation and corporate books for Fidel",
+        "CDO: supervisory reports for Ariadna",
+        "CRO: model inventory for Severo, AI models included",
+        "CTO: recurring incidents for Fausto and exit plans for Domingo",
+        "CISO: penetration test findings for Guillermo and backups against RPO for Amparo",
+        "CMO and CCO: published prices for Lucía, price list for Valeria",
+        "CAE: audit sampling for Justo",
+        "Regenerate derived docs after the CTO, CISO, CMO, CCO and CAE increments",
+        "CISO roadmap: drop a skill count from the 0.1.0 entry that no longer holds",
+        "PMO: benefits realization for Vera and the intent-spec-plan chain for Alba",
+        "PMO: wire benefits and the intent chain into the report, skills and checks",
+        "Video: the file-by-file agent video in 16:9 for YouTube, with its transcripts",
+        "YouTube: the file-by-file agent video goes up with its own metadata",
+        "Videos de YouTube: nMvMvYMtCm4, CBvr832Yfy8",
+        "Move the build-cycle video content to ciclo.json",
+        "Add the build-cycle video to the YouTube playlists",
+        "Focused rounds for new capabilities; state two thresholds in the material",
+        "Setup asks for the recurrence count and the minimum sample size",
+        "Thresholds of the new capabilities, in the policies and the setups",
+        "Suspense accounts in the CFO setup; the intent files in the product material",
+        "Take each suspense account by its code",
+        "Focused round of the 21 new capabilities, published"
+      ],
+      "aceptacion": "una aceptación mientras los términos no cambien, con comprobante en Markdown y PDF, huella SHA-256 de los términos y del comprobante, y bitácora encadenada",
+      "anterior": "30844e02020bfea1d1250d85d62137cfe8c071efbf64f70e2e4daf9b8b2537ae",
+      "sha256": "d85478ec788aeaae868fd9887e6ad1a077cc6d2d9282d9db7ddaa0508cb2ee2d"
     }
   ]
 }
