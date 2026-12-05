@@ -60,7 +60,7 @@ estado-mercadeo/
 | `20-soportes/` | The substantiation for each claim: studies, measurements, certificates and comparisons | Lucía |
 | `30-promociones/` | Each promotion's terms, with its dates and its terms of how and where | Lucía |
 | `40-bases/` | The contact base register: each base with its records, its marketing consent and its date. Never a person's data | Lucía |
-| `50-campanas/` | The marketing plan with each campaign's budget, goal and base; the media invoices; the platform export and the results report | Próspero, Lucía |
+| `50-campanas/` | The marketing plan with each campaign's budget, goal and base; the media invoices; the platform export and the results report, and the conversions with their campaign | Próspero, Lucía |
 
 **`estado-mercadeo/`** · What Lucía and Próspero write: the configuration, each period's record, the reports and the indexes. No person edits it, and no agent writes anywhere else.
 <!-- /cmo:carpetas -->
@@ -91,7 +91,7 @@ Then you ask each agent in your own words, without knowing each command's name:
 | | What it answers for | What it never does | Its page | Its tests |
 |---|---|---|---|---|
 | **Lucía** · what is advertised | Each approved piece against its substantiation, each promotion against its published terms and each contact base against its consent: a claim with no substantiation, a comparison with no source, a promotion with no dates or terms, a piece paid to an influencer not identified as advertising, a piece published without legal's approval and a base used without marketing consent | It does not approve a piece, judge the creative, say whether a claim is true, process a person's data or connect to a platform | [criterio-claims](../../plugins/criterio-claims/README.md) · 9 commands, 4 skills | [results](../../tests/criterio-claims/RESULTADOS.md) |
-| **Próspero** · what is invested | Each campaign's budget against the media invoiced and against its measured result: a campaign over budget, a media invoice with no campaign or order, a campaign with no goal or indicator, a reported result that does not match the platform and media invoiced after the end date | It does not approve a budget, judge a campaign, decide which figure is right or connect to an ad or analytics platform | [criterio-campaigns](../../plugins/criterio-campaigns/README.md) · 8 commands, 3 skills | [results](../../tests/criterio-campaigns/RESULTADOS.md) |
+| **Próspero** · what is invested | Each campaign's budget against the media invoiced and against its measured result: a campaign over budget, a media invoice with no campaign or order, a campaign with no goal or indicator, a reported result that does not match the platform and media invoiced after the end date | It does not approve a budget, judge a campaign, decide which figure is right or connect to an ad or analytics platform | [criterio-campaigns](../../plugins/criterio-campaigns/README.md) · 9 commands, 4 skills | [results](../../tests/criterio-campaigns/RESULTADOS.md) |
 | **Rostrum** · the portal | Publishing what the agents write where the team will see it, and taking the question from whoever will not open a folder | **Never writes the state or recalculates anything**, and decides nothing | [criterio-server](../../plugins/criterio-server/README.md) · 3 commands, one for every family | [results](../../tests/criterio-server/RESULTADOS.md) |
 <!-- /cmo:familia-agentes -->
 
@@ -135,10 +135,11 @@ many counts the same as one too few.** What is planted and what the material doe
 ## The family's skills
 
 <!-- cmo:skills-familia · generado por scripts/familias.py; no se edita a mano -->
-Five distinct skills across the two agents. **The ones they share are literal copies, not an imported module**: an installed plugin has to run on its own. `scripts/sincronizar.py` copies them and `scripts/sincronizar.py --check` fails if they drift.
+Six distinct skills across the two agents. **The ones they share are literal copies, not an imported module**: an installed plugin has to run on its own. `scripts/sincronizar.py` copies them and `scripts/sincronizar.py --check` fails if they drift.
 
 | Skill | Lucía | Próspero |
 |---|:--:|:--:|
+| `attribution-record` | · | ● |
 | `claim-record` | ● | · |
 | `marketing-intake` | ● | ● |
 | `marketing-policy` | ● | ● |
@@ -152,7 +153,7 @@ Five distinct skills across the two agents. **The ones they share are literal co
 | Agent | Installs as | Its test |
 |---|---|---|
 | **Lucía** · What is advertised | `criterio-claims` · 9 commands, 4 skills | The engine, tested; with the agent, every entitie in the material, up to round 7 · [results](../../tests/criterio-claims/RESULTADOS.md) |
-| **Próspero** · What is invested | `criterio-campaigns` · 8 commands, 3 skills | The engine, tested; with the agent, every entitie in the material, up to round 7 · [results](../../tests/criterio-campaigns/RESULTADOS.md) |
+| **Próspero** · What is invested | `criterio-campaigns` · 9 commands, 4 skills | The engine, tested; with the agent, every entitie in the material, up to round 7 · [results](../../tests/criterio-campaigns/RESULTADOS.md) |
 | **Rostrum** · the portal | `criterio-server` · 3 commands, for every family | — |
 
 Tests use synthetic material built on real company information, anonymised before processing: no name, identifier, figure or personal data that could identify a company or a person is kept or published. What is published from each test is its results, without data.

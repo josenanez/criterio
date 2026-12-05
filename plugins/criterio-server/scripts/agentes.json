@@ -2356,6 +2356,10 @@
             {
               "id": "result-check",
               "etiqueta": "Cada resultado contra la plataforma"
+            },
+            {
+              "id": "attribution-check",
+              "etiqueta": "La atribución"
             }
           ]
         },
@@ -2630,6 +2634,8 @@
     "contract_obligation_overdue": "Una obligación del contrato pasó su fecha sin evidencia",
     "control_evidence_stale": "La evidencia más reciente de un control periódico es anterior a su periodicidad",
     "control_without_evidence": "Un control aplicable de la declaración figura implementado y no tiene ninguna evidencia de que operó",
+    "conversion_double_attributed": "Una conversión la cuentan como suya dos o más campañas",
+    "conversion_without_campaign": "Una conversión no tiene una campaña del plan",
     "correspondence_unanswered": "Un correo guardado pide respuesta y su plazo venció sin una respuesta guardada",
     "counterparty_certificate_stale": "El certificado de la contraparte tenía más días de los configurados cuando se firmó",
     "covenant_at_risk": "Un indicador de un contrato de deuda, calculado desde el balance que cierra Clara, cruza su límite o queda a menos del margen de él",

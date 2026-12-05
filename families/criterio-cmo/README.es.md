@@ -60,7 +60,7 @@ estado-mercadeo/
 | `20-soportes/` | Los soportes de cada afirmación: estudios, mediciones, certificados y comparativos | Lucía |
 | `30-promociones/` | Las bases de cada promoción, con su vigencia y sus condiciones de modo y lugar | Lucía |
 | `40-bases/` | El registro de bases de contactos: cada base con sus registros, su autorización para mercadeo y su fecha. Nunca los datos de una persona | Lucía |
-| `50-campanas/` | El plan de mercadeo con el presupuesto, la meta y la base de cada campaña; las facturas de pauta; la exportación de la plataforma y el informe de resultados | Próspero, Lucía |
+| `50-campanas/` | El plan de mercadeo con el presupuesto, la meta y la base de cada campaña; las facturas de pauta; la exportación de la plataforma y el informe de resultados, y las conversiones con su campaña | Próspero, Lucía |
 
 **`estado-mercadeo/`** · Lo que escriben Lucía y Próspero: la configuración, la ficha de cada periodo, los informes y los índices. Ninguna persona lo edita, y ningún agente escribe fuera de aquí.
 <!-- /cmo:carpetas -->
@@ -91,7 +91,7 @@ Después, a cada agente se le pide en tus palabras, sin saber cómo se llama cad
 | | De qué responde | Lo que nunca hace | Su página | Sus pruebas |
 |---|---|---|---|---|
 | **Lucía** · lo que se anuncia | Cada pieza aprobada contra su soporte, cada promoción contra sus condiciones publicadas y cada base de contactos contra su autorización: la afirmación sin soporte, la comparativa sin fuente, la promoción sin vigencia o sin condiciones, la pieza pagada a un influenciador sin identificarse como publicidad, la pieza publicada sin la aprobación de legal y la base usada sin autorización para mercadeo | No aprueba una pieza, no juzga la creatividad, no dice si una afirmación es verdadera, no procesa los datos de una persona y no se conecta a una plataforma | [criterio-claims](../../plugins/criterio-claims/README.es.md) · 9 comandos, 4 skills | [resultados](../../tests/criterio-claims/RESULTADOS.md) |
-| **Próspero** · lo que se invierte | El presupuesto de cada campaña contra la pauta facturada y contra su resultado medido: la campaña que pasó su presupuesto, la factura de pauta sin campaña ni orden, la campaña sin meta ni indicador, el resultado reportado que no coincide con la plataforma y la pauta facturada después de la fecha de fin | No aprueba un presupuesto, no juzga una campaña, no decide cuál cifra es la correcta y no se conecta a una plataforma de pauta ni de analítica | [criterio-campaigns](../../plugins/criterio-campaigns/README.es.md) · 8 comandos, 3 skills | [resultados](../../tests/criterio-campaigns/RESULTADOS.md) |
+| **Próspero** · lo que se invierte | El presupuesto de cada campaña contra la pauta facturada y contra su resultado medido: la campaña que pasó su presupuesto, la factura de pauta sin campaña ni orden, la campaña sin meta ni indicador, el resultado reportado que no coincide con la plataforma y la pauta facturada después de la fecha de fin | No aprueba un presupuesto, no juzga una campaña, no decide cuál cifra es la correcta y no se conecta a una plataforma de pauta ni de analítica | [criterio-campaigns](../../plugins/criterio-campaigns/README.es.md) · 9 comandos, 4 skills | [resultados](../../tests/criterio-campaigns/RESULTADOS.md) |
 | **Rostrum** · el portal | Publicar lo que escriben los agentes donde el equipo lo vea, y recibir la pregunta de quien no abre una carpeta | **No escribe en el estado ni recalcula nada**, y no decide nada | [criterio-server](../../plugins/criterio-server/README.es.md) · 3 comandos, uno para todas las familias | [resultados](../../tests/criterio-server/RESULTADOS.md) |
 <!-- /cmo:familia-agentes -->
 
@@ -135,10 +135,11 @@ de más cuenta igual que una de menos.** Qué se siembra y qué no prueba el mat
 ## Los skills de la familia
 
 <!-- cmo:skills-familia · generado por scripts/familias.py; no se edita a mano -->
-Cinco skills distintos entre los dos agentes. **Los que comparten son copias literales, no un módulo importado**: un plugin instalado tiene que correr solo. `scripts/sincronizar.py` las copia y `scripts/sincronizar.py --check` falla si se separan.
+Seis skills distintos entre los dos agentes. **Los que comparten son copias literales, no un módulo importado**: un plugin instalado tiene que correr solo. `scripts/sincronizar.py` las copia y `scripts/sincronizar.py --check` falla si se separan.
 
 | Skill | Lucía | Próspero |
 |---|:--:|:--:|
+| `attribution-record` | · | ● |
 | `claim-record` | ● | · |
 | `marketing-intake` | ● | ● |
 | `marketing-policy` | ● | ● |
@@ -152,7 +153,7 @@ Cinco skills distintos entre los dos agentes. **Los que comparten son copias lit
 | Agente | Se instala | Su prueba |
 |---|---|---|
 | **Lucía** · Lo que se anuncia | `criterio-claims` · 9 comandos, 4 skills | El motor, probado; con el agente, todas las entidades del material, hasta la ronda 7 · [resultados](../../tests/criterio-claims/RESULTADOS.md) |
-| **Próspero** · Lo que se invierte | `criterio-campaigns` · 8 comandos, 3 skills | El motor, probado; con el agente, todas las entidades del material, hasta la ronda 7 · [resultados](../../tests/criterio-campaigns/RESULTADOS.md) |
+| **Próspero** · Lo que se invierte | `criterio-campaigns` · 9 comandos, 4 skills | El motor, probado; con el agente, todas las entidades del material, hasta la ronda 7 · [resultados](../../tests/criterio-campaigns/RESULTADOS.md) |
 | **Rostrum** · el portal | `criterio-server` · 3 comandos, para todas las familias | — |
 
 Las pruebas usan material sintético construido sobre información real de empresas, anonimizada antes de procesarse: ningún nombre, identificación, cifra ni dato personal que permita reconocer a una empresa o a una persona se conserva ni se publica. Lo que se publica de cada prueba son sus resultados, sin datos.

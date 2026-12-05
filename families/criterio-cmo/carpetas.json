@@ -85,15 +85,16 @@
             "prospero",
             "lucia"
           ],
-          "es": "El plan de mercadeo con el presupuesto, la meta y la base de cada campaña; las facturas de pauta; la exportación de la plataforma y el informe de resultados",
-          "en": "The marketing plan with each campaign's budget, goal and base; the media invoices; the platform export and the results report",
+          "es": "El plan de mercadeo con el presupuesto, la meta y la base de cada campaña; las facturas de pauta; la exportación de la plataforma y el informe de resultados, y las conversiones con su campaña",
+          "en": "The marketing plan with each campaign's budget, goal and base; the media invoices; the platform export and the results report, and the conversions with their campaign",
           "patrones": [
             "^plan",
             "^facturas",
             "^resultados",
             "^informe",
             "^marketing_plan",
-            "^media"
+            "^media",
+            "^conversiones"
           ]
         }
       ]

@@ -49,6 +49,7 @@ periodo, un proyecto, una ruta—, lo pide el propio comando.
 | Lo que se invierte · Cada campaña contra su presupuesto | `/criterio-campaigns:budget-check` | Cada campaña contra su presupuesto, su meta y su fecha de fin: las que se pasaron, las que siguieron y las que no miden nada |
 | Lo que se invierte · Cada factura con su campaña | `/criterio-campaigns:invoice-check` | Cada factura de pauta con su campaña y su orden de compra: la pauta facturada sin campaña ni orden |
 | Lo que se invierte · Cada resultado contra la plataforma | `/criterio-campaigns:result-check` | Cada resultado del informe de mercadeo contra la exportación de la plataforma al mismo corte: el que no se sostiene |
+| Lo que se invierte · La atribución | `/criterio-campaigns:attribution-check` | Las conversiones que dos campañas cuentan como suyas y las que no tienen campaña, con las conversiones atribuidas a cada campaña |
 | Compartir · Compartir hallazgos | `/criterio-campaigns:share-findings` | Arma un resumen sin datos de lo que corrió este agente en esta carpeta y pregunta si quieres compartirlo; nada se envía |
 
 ## Los otros agentes de la familia

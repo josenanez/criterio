@@ -189,6 +189,20 @@
           "published_price_differs",
           "published_price_without_rate"
         ]
+      },
+      {
+        "es": [
+          "Atribución",
+          "Conversiones contadas por dos campañas o sin campaña"
+        ],
+        "en": [
+          "Attribution",
+          "Conversions claimed by two campaigns or with no campaign"
+        ],
+        "senales": [
+          "conversion_double_attributed",
+          "conversion_without_campaign"
+        ]
       }
     ]
   },
@@ -546,8 +560,26 @@
           }
         },
         {
-          "id": "campaigns-wake",
+          "id": "attribution-check",
           "n": 5,
+          "es": {
+            "etiqueta": "La atribución",
+            "entrada": "`50-campanas/conversiones` y el plan de mercadeo; la regla en `attribution.rule`",
+            "proceso": "Atribuye cada conversión a una sola campaña y busca las que dos campañas cuentan",
+            "reporte": "Cada campaña con sus conversiones atribuidas",
+            "entrega": "Un resultado por campaña sin conversiones contadas dos veces"
+          },
+          "en": {
+            "etiqueta": "Attribution",
+            "entrada": "`50-campanas/conversiones` and the marketing plan; the rule in `attribution.rule`",
+            "proceso": "Attributes each conversion to a single campaign and finds those two campaigns claim",
+            "reporte": "Each campaign with its attributed conversions",
+            "entrega": "Per-campaign results with no conversion counted twice"
+          }
+        },
+        {
+          "id": "campaigns-wake",
+          "n": 6,
           "es": {
             "etiqueta": "Qué toca hoy",
             "entrada": "La configuración y el registro de corridas",
@@ -565,7 +597,7 @@
         },
         {
           "id": "share-findings",
-          "n": 6,
+          "n": 7,
           "es": {
             "etiqueta": "Compartir hallazgos",
             "entrada": "El rastro de las corridas de este agente en esta carpeta",
@@ -607,11 +639,25 @@
           "id": "campaign_ran_past_end",
           "es": "Hay pauta facturada después de la fecha de fin de la campaña",
           "en": "Media was invoiced after the campaign's end date"
+        },
+        {
+          "id": "conversion_double_attributed",
+          "es": "Una conversión la cuentan como suya dos o más campañas",
+          "en": "A conversion is claimed by two or more campaigns"
+        },
+        {
+          "id": "conversion_without_campaign",
+          "es": "Una conversión no tiene una campaña del plan",
+          "en": "A conversion has no campaign from the plan"
         }
       ]
     }
   ],
   "skills": {
+    "attribution-record": {
+      "es": "Cada conversión atribuida a una sola campaña con la regla de la organización",
+      "en": "Each conversion attributed to a single campaign under the organisation's rule"
+    },
     "claim-record": {
       "es": "Cómo se lleva a la ficha cada afirmación de una pieza con su soporte y cada promoción con sus condiciones, con la cita",
       "en": "How each claim in a piece with its substantiation and each promotion with its terms go into the record, with their citation"

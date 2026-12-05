@@ -36,7 +36,7 @@ Tú respondes por la inversión en las campañas. Él llega con cada campaña al
 **Lo que puede responder:** qué campaña pasó su presupuesto, qué factura de pauta no tiene campaña ni orden, qué campaña no tiene meta ni indicador, cuál siguió después de su fin y qué resultado del informe no coincide con la plataforma.
 
 <!-- cmo:comandos · generado por scripts/familias.py; no se edita a mano -->
-### Los ocho comandos
+### Los nueve comandos
 
 > Se escriben con el prefijo del plugin: `/criterio-campaigns:` y autocompletar hace el resto. Es la única forma que resuelve en una sesión de Claude Code.
 
@@ -48,6 +48,7 @@ Tú respondes por la inversión en las campañas. Él llega con cada campaña al
 | `/criterio-campaigns:budget-check` | Qué campaña se pasó, siguió o no mide nada |
 | `/criterio-campaigns:invoice-check` | Qué pauta se facturó sin campaña ni orden |
 | `/criterio-campaigns:result-check` | Qué resultado del informe no se sostiene en la plataforma |
+| `/criterio-campaigns:attribution-check` | Un resultado por campaña sin conversiones contadas dos veces |
 | `/criterio-campaigns:campaigns-wake` | Las campañas al día sin que nadie se acuerde |
 | `/criterio-campaigns:share-findings` | Un resumen sin datos, solo si se dice que sí |
 <!-- /cmo:comandos -->
@@ -55,12 +56,13 @@ Tú respondes por la inversión en las campañas. Él llega con cada campaña al
 `campaigns-setup` va primero porque los demás lo necesitan, y `campaigns-wake` es el que se le pone a un reloj.
 
 <!-- cmo:skills · generado por scripts/familias.py; no se edita a mano -->
-### Los tres skills
+### Los cuatro skills
 
 Se cargan solos cuando el tema aparece. Son el conocimiento que los comandos comparten, y se consultan como un manual.
 
 | Skill | Qué encapsula | De quién es |
 |---|---|---|
+| `attribution-record` | Cada conversión atribuida a una sola campaña con la regla de la organización | Propio |
 | `marketing-intake` | La estructura recomendada de la carpeta de mercadeo, qué va en cada carpeta y qué agente la usa | Copia de Lucía |
 | `marketing-policy` | La política de publicidad en la configuración: las tolerancias, quién aprueba y lo que nunca se decide | Copia de Lucía |
 | `result-record` | Cómo se lleva a la ficha cada resultado del informe de mercadeo: su campaña, su indicador, su valor y su corte, con la cita | Propio |

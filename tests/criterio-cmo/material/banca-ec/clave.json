@@ -53,6 +53,9 @@
         "result_tolerance_pct": 2
       },
       "columns": {},
+      "attribution": {
+        "rule": "ultima"
+      },
       "report": {
         "language": "es"
       },

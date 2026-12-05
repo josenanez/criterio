@@ -23,5 +23,8 @@
   },
   "execution": {
     "workers": 1
+  },
+  "attribution": {
+    "rule": "ultima"
   }
 }

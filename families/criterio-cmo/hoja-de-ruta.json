@@ -355,6 +355,29 @@
   },
   {
    "incremento": 11,
+   "version": "1.8.0",
+   "estado": "en curso",
+   "industrias": [],
+   "paises": [],
+   "es": {
+    "titulo": "La atribución de las conversiones",
+    "entra": [
+     "Próspero atribuye cada conversión a una sola campaña con la regla de la política —la última o la primera interacción— y señala la conversión que dos campañas cuentan como suya y la que no tiene campaña del plan",
+     "El comando attribution-check, con su skill attribution-record; campaigns-setup pide la regla"
+    ],
+    "prueba": "El motor contra la clave de las entidades del material, con las conversiones sembradas; ronda enfocada con los agentes"
+   },
+   "en": {
+    "titulo": "Conversion attribution",
+    "entra": [
+     "Próspero attributes each conversion to a single campaign under the policy's rule —last or first touch— and flags a conversion two campaigns claim and one with no campaign from the plan",
+     "The attribution-check command, with its attribution-record skill; campaigns-setup asks for the rule"
+    ],
+    "prueba": "The engine against the key of the material's entities, with seeded conversions; focused round with the agents"
+   }
+  },
+  {
+   "incremento": 12,
    "version": null,
    "estado": "siguiente",
    "industrias": [],

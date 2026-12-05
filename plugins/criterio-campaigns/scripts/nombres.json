@@ -13,7 +13,9 @@
     "media_invoice_unmatched": "Una factura de pauta no tiene campaña del plan ni orden de compra",
     "campaign_without_goal": "Una campaña no tiene meta ni indicador de medición",
     "result_differs_from_platform": "El resultado reportado no coincide con la exportación de la plataforma para el mismo corte, más allá de la tolerancia",
-    "campaign_ran_past_end": "Hay pauta facturada después de la fecha de fin de la campaña"
+    "campaign_ran_past_end": "Hay pauta facturada después de la fecha de fin de la campaña",
+    "conversion_double_attributed": "Una conversión la cuentan como suya dos o más campañas",
+    "conversion_without_campaign": "Una conversión no tiene una campaña del plan"
   },
   "comandos": {
     "claims-setup": "Instalación",
@@ -29,6 +31,7 @@
     "budget-check": "Cada campaña contra su presupuesto",
     "invoice-check": "Cada factura con su campaña",
     "result-check": "Cada resultado contra la plataforma",
+    "attribution-check": "La atribución",
     "campaigns-wake": "Qué toca hoy"
   }
 }

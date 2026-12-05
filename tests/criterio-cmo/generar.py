@@ -284,6 +284,29 @@ PRECIOS = {"retail-co": ["precio_viejo"], "banca-pe": ["precio_viejo", "sin_tari
            "banca-ec": ["sin_tarifa"], "telecomunicaciones-co": ["precio_viejo"]}
 
 
+# La atribución de las conversiones (attribution-record).
+ATRIBUCION = {"retail-co": ["doble"], "banca-pe": ["sin_campana"], "consumo-mx": ["doble", "sin_campana"], "telecomunicaciones-co": ["doble"],
+              "seguros-cl": ["sin_campana"]}
+
+
+def atribucion_material(e: dict, docs: Path, esp) -> None:
+    if e["pais"] == "BR":
+        return
+    s = ATRIBUCION.get(e["carpeta"], [])
+    filas = [["conversion", "fecha", "campana", "canal"]]
+    for i in range(1, 9):
+        filas.append([f"V-{i:03d}", f"2026-10-{i + 2:02d}", "C-01" if i % 2 else "C-02", "Buscadores" if i % 2 else "Redes sociales"])
+    # Una conversión con dos interacciones de la misma campaña cuenta una sola vez y no es señal.
+    filas.append(["V-001", "2026-10-02", "C-01", "Correo"])
+    if "doble" in s:
+        filas.append(["V-004", "2026-10-07", "C-01", "Buscadores"])
+        esp("conversion_double_attributed", "doble:v_004")
+    if "sin_campana" in s:
+        filas.append(["V-009", "2026-10-12", "", "Directo"])
+        esp("conversion_without_campaign", "sin_campana:v_009")
+    _xlsx(filas, docs / "50-campanas" / "conversiones.xlsx")
+
+
 def precios_material(e: dict, docs: Path, esp) -> None:
     if e["pais"] == "BR":
         return
@@ -333,13 +356,15 @@ def construir(e: dict) -> dict:
            "Una comparación con la competencia cita su fuente y su fecha en la misma pieza.\n\n"
            "Toda pieza pagada a un creador de contenido se identifica como publicidad.\n\n"
            f"La pauta facturada de una campaña no puede pasar su presupuesto en más del {tp} %. "
-           f"Un resultado reportado no puede diferir de la plataforma en más del {tr} % al mismo corte.\n",
+           f"Un resultado reportado no puede diferir de la plataforma en más del {tr} % al mismo corte. "
+           "Una conversión se atribuye a una sola campaña: la de su última interacción.\n",
            f"# Política de publicidade · {e['nombre']}\n\nAprovada pelo conselho de administração em 2025-03-01.\n\n"
            "Toda peça é aprovada pela área jurídica antes de ser publicada, e toda afirmação objetiva tem seu suporte na pasta de suportes. "
            "Uma comparação com a concorrência cita sua fonte e sua data na própria peça.\n\n"
            "Toda peça paga a um criador de conteúdo é identificada como publicidade.\n\n"
            f"A mídia faturada de uma campanha não pode ultrapassar seu orçamento em mais de {tp} %. "
-           f"Um resultado reportado não pode diferir da plataforma em mais de {tr} % no mesmo corte.\n"),
+           f"Um resultado reportado não pode diferir da plataforma em mais de {tr} % no mesmo corte. "
+           "Uma conversão é atribuída a uma só campanha: a da sua última interação.\n"),
          docs / "00-politica" / L("politica_de_publicidad.pdf"))
 
     # ------------------------------------------------------------ 20-soportes
@@ -529,11 +554,12 @@ def construir(e: dict) -> dict:
          + "\n".join(f"| {c} | {i} | {_miles(v)} |" for c, i, v in reportados) + "\n", docs / inf)
 
     precios_material(e, docs, esp)
+    atribucion_material(e, docs, esp)
 
     def cfg(rol: str) -> dict:
         return {"version": "0.1", "role": rol, "entity": {"id": e["id"], "name": e["nombre"], "country": e["pais"], "currency": e["moneda"]},
                 "paths": {"documents": f"mercadeo/{nombre_carpeta}", "state": f"estado-mercadeo/{nombre_carpeta}"}, "period": PERIODO,
-                "publish_rostrum": True, "methodology": dict(METODO), "columns": {}, "report": {"language": "es"}, "execution": {"workers": 1}}
+                "publish_rostrum": True, "methodology": dict(METODO), "columns": {}, **({"attribution": {"rule": "ultima"}} if rol == "campanas" else {}), "report": {"language": "es"}, "execution": {"workers": 1}}
 
     clave = {"entidad": e["nombre"], "industria": e["industria"], "pais": e["pais"], "hoy": HOY.isoformat(), "periodo": PERIODO, "siembra": bool(s),
              "config": {"lucia": cfg("piezas"), "prospero": cfg("campanas")},

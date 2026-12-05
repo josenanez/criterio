@@ -284,6 +284,44 @@
         "sembrado": "un rastro con el nombre, la identificación y una cifra de una entidad en el argumento, la nota y una llave de señal",
         "esperado": "compartir.py --selftest: el resumen cuenta comandos y señales y no lleva ninguno de esos valores"
       }
+    },
+    "attribution-check": {
+      "funcion": "Cada conversión atribuida a una sola campaña con la regla de la organización.",
+      "entrada": {
+        "argumento": "[AAAA-MM] o vacío",
+        "lee": [
+          "config",
+          "50-campanas/conversiones",
+          "el plan de mercadeo"
+        ]
+      },
+      "salida": {
+        "muestra": "Cada campaña con sus conversiones atribuidas y la regla con que se atribuyeron",
+        "escribe": [
+          "<estado>/campanas/<AAAA-MM>/resultados.json",
+          "<estado>/campanas/<AAAA-MM>/reporte-attribution-check.md",
+          "<estado>/corridas/salida-attribution-check.md"
+        ]
+      },
+      "reglas": {
+        "skills": [
+          "attribution-record"
+        ],
+        "script": [
+          "corrida",
+          "reporte",
+          "terminos"
+        ],
+        "calcula": true
+      },
+      "corrida": {
+        "caso": true,
+        "tambien": []
+      },
+      "prueba": {
+        "sembrado": "tests/criterio-cmo: las conversiones de cada entidad con su clave",
+        "esperado": "las señales de la clave del comando, ninguna de más; en los controles, ninguna"
+      }
     }
   },
   "skills": {
@@ -293,6 +331,14 @@
       ],
       "alimenta": [
         "result_differs_from_platform"
+      ]
+    },
+    "attribution-record": {
+      "decide": "Qué conversión cuentan dos campañas y cuál no tiene campaña.",
+      "escribe": [],
+      "alimenta": [
+        "conversion_double_attributed",
+        "conversion_without_campaign"
       ]
     }
   }

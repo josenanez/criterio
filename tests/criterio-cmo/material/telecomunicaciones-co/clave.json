@@ -53,6 +53,9 @@
         "result_tolerance_pct": 2
       },
       "columns": {},
+      "attribution": {
+        "rule": "ultima"
+      },
       "report": {
         "language": "es"
       },
@@ -231,6 +234,10 @@
     {
       "signal": "contact_base_without_consent",
       "key": "base:B-12"
+    },
+    {
+      "signal": "conversion_double_attributed",
+      "key": "doble:v_004"
     },
     {
       "signal": "media_invoice_unmatched",

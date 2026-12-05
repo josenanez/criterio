@@ -897,6 +897,11 @@
    [
     "cmo",
     "prospero",
+    "attribution-record"
+   ],
+   [
+    "cmo",
+    "prospero",
     "marketing-intake"
    ],
    [
@@ -951,7 +956,7 @@
    ]
   ],
   "agentes": 27,
-  "skills": 120,
+  "skills": 121,
   "compartidas": 24,
   "roles": 12
  },

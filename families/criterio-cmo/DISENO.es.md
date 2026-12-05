@@ -52,6 +52,8 @@ salen de [`familia.json`](familia.json), [`carpetas.json`](carpetas.json) y [`fu
 | `campaign_without_goal` | Una campaña no tiene meta ni indicador de medición |
 | `result_differs_from_platform` | El resultado reportado no coincide con la exportación de la plataforma para el mismo corte, más allá de la tolerancia |
 | `campaign_ran_past_end` | Hay pauta facturada después de la fecha de fin de la campaña |
+| `conversion_double_attributed` | Una conversión la cuentan como suya dos o más campañas |
+| `conversion_without_campaign` | Una conversión no tiene una campaña del plan |
 <!-- /cmo:senales -->
 
 ## Los comandos de Lucía, en orden de importancia
@@ -79,8 +81,9 @@ salen de [`familia.json`](familia.json), [`carpetas.json`](carpetas.json) y [`fu
 | 2 | `budget-check` | El plan de mercadeo y las facturas de pauta de `50-campanas/` | La pauta facturada de cada campaña contra su presupuesto y la tolerancia de la política; cada campaña contra su meta y su indicador; la pauta contra la fecha de fin | Las campañas que pasaron su presupuesto, las que no tienen meta y las que siguieron después de su fin, con la diferencia y los días |
 | 3 | `invoice-check` | Las facturas de pauta y el plan de mercadeo de `50-campanas/` | Cada factura de pauta contra la campaña del plan a la que pertenece y su orden de compra | Las facturas sin campaña, con una campaña que no está en el plan o sin orden de compra |
 | 4 | `result-check` | La ficha —los resultados del informe— y la exportación de la plataforma de `50-campanas/` | Cada resultado reportado contra el valor de la plataforma para la misma campaña, el mismo indicador y el mismo corte, con la tolerancia de la política | Los resultados que no coinciden con la plataforma, con la diferencia |
-| 5 | `campaigns-wake` | La configuración y el registro de corridas | Decide si toca procesar las campañas —documentos nuevos o la revisión semanal— o un reporte con señales abiertas, y lo corre; si no toca nada, se calla | Lo que corrió y por qué, o nada |
-| 6 | `share-findings` | El rastro de las corridas de este agente en esta carpeta | Arma un resumen sin datos —qué comandos corrieron, cuántas señales, qué no se pudo procesar— y pregunta si se comparte; nada se envía solo | El resumen y la pregunta |
+| 5 | `attribution-check` | `50-campanas/conversiones` y el plan de mercadeo; la regla en `attribution.rule` | Atribuye cada conversión a una sola campaña y busca las que dos campañas cuentan | Cada campaña con sus conversiones atribuidas |
+| 6 | `campaigns-wake` | La configuración y el registro de corridas | Decide si toca procesar las campañas —documentos nuevos o la revisión semanal— o un reporte con señales abiertas, y lo corre; si no toca nada, se calla | Lo que corrió y por qué, o nada |
+| 7 | `share-findings` | El rastro de las corridas de este agente en esta carpeta | Arma un resumen sin datos —qué comandos corrieron, cuántas señales, qué no se pudo procesar— y pregunta si se comparte; nada se envía solo | El resumen y la pregunta |
 <!-- /cmo:comandos-prospero -->
 
 ## Cifras de terceros

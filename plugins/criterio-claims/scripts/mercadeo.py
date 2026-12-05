@@ -177,6 +177,7 @@ SEVERIDAD = {
     "media_invoice_unmatched": 2, "result_differs_from_platform": 2, "campaign_ran_past_end": 2,
     "campaign_without_goal": 3,
     "published_price_differs": 1, "published_price_without_rate": 2,
+    "conversion_double_attributed": 2, "conversion_without_campaign": 3,
 }
 N.SEVERIDAD.update(SEVERIDAD)
 PARAMETROS = {
@@ -446,6 +447,44 @@ def plataforma_ancha(cfg: dict, periodo: str, no_proc: list) -> dict:
     return {"campanas": out, "citas": citas, "leidas": leidas}
 
 
+def atribucion(cfg: dict, campanas_plan: set) -> dict:
+    """La atribución de las conversiones (attribution-record), en `50-campanas/conversiones.*`: conversion,
+    fecha, campana y canal. Una conversión que dos campañas cuentan como suya infla el resultado de las dos;
+    una sin campaña del plan no tiene a quién atribuirse. Cada campaña cuenta una conversión una sola vez,
+    con la regla que fija la organización en `attribution.rule` (última o primera interacción)."""
+    docs = cfg["_docs"]
+    out = {"campanas": [], "regla": None, "alertas": [], "no_procesado": []}
+    f = hallar(docs / "50-campanas", "conversiones", "conversions", "conversoes")
+    if not f:
+        return out
+    t = Hoja(f[-1], ["conversion"], ["campana", "fecha", "canal"], {"conversion": ["conversion", "id_conversion", "venta", "conversion_id", "conversao"],
+             "campana": ["campana", "campaign", "campanha"], "fecha": ["fecha", "date", "data"], "canal": ["canal", "channel"]}, (cfg.get("columns") or {}).get("conversions"))
+    if t.faltan:
+        out["no_procesado"].append({"archivo": rel(t.ruta, docs), "motivo": f"faltan las columnas {', '.join(t.faltan)}"})
+        return out
+    regla = norm((cfg.get("attribution") or {}).get("rule") or "ultima")
+    out["regla"] = "primera interacción" if regla.startswith(("primer", "first")) else "última interacción"
+    por_conv: dict[str, list] = {}
+    for x in t.filas:
+        por_conv.setdefault(norm(x["conversion"]), []).append(x)
+    cuenta: dict[str, int] = {}
+    for k, xs in sorted(por_conv.items()):
+        camps = sorted({norm(x["campana"]) for x in xs if x.get("campana")})
+        if len(camps) > 1:
+            out["alertas"].append(alerta("conversion_double_attributed", f"{xs[0]['conversion']}: la cuentan como suya {len(camps)} campañas "
+                                         f"({', '.join(sorted({x['campana'] for x in xs}))})", [t.cita(x, docs) for x in xs], clave=f"doble:{k}"))
+        sin = [x for x in xs if not x.get("campana") or norm(x["campana"]) not in campanas_plan]
+        if sin and len(sin) == len(xs):
+            out["alertas"].append(alerta("conversion_without_campaign", f"{xs[0]['conversion']}: no tiene una campaña del plan a la cual atribuirse",
+                                         t.cita(sin[0], docs), clave=f"sin_campana:{k}"))
+        validas = sorted((x for x in xs if x.get("campana") and norm(x["campana"]) in campanas_plan), key=lambda x: fecha(x.get("fecha")) or dt.date.min)
+        if validas:
+            g = validas[0] if out["regla"].startswith("primera") else validas[-1]
+            cuenta[g["campana"]] = cuenta.get(g["campana"], 0) + 1
+    out["campanas"] = [{"campana": c, "conversiones": n} for c, n in sorted(cuenta.items())]
+    return out
+
+
 def prospero(cfg: dict, periodo: str, hoy: dt.date) -> dict:
     N._PAIS[0] = N.pais_de(cfg)
     docs = cfg["_docs"]
@@ -554,7 +593,11 @@ def prospero(cfg: dict, periodo: str, hoy: dt.date) -> dict:
             al.append(alerta("result_differs_from_platform", f"{x.get('campaign')} · {x.get('indicator')}: el informe reporta {_num(v)} y la plataforma {_num(w)} "
                              f"al {corte}; la política tolera un {tol_r:g} %", [_cita(x.get("source")), pta.cita(r, docs)],
                              monto=abs(v - w), clave=f"resultado:{x.get('campaign')}:{norm(x.get('indicator'))}"))
+    at_ = atribucion(cfg, set(plan))
+    al += at_["alertas"]
+    no_proc += at_["no_procesado"]
     partes = {
+        "attribution-check": {"campanas": at_["campanas"], "regla": at_["regla"], "fuentes": ["F-02"]},
         "campaigns-scan": {"campanas": len(campanas), "facturas": len(lista_fac), "resultados": len(resultados), "fuentes": ["F-02"]},
         "budget-check": {"campanas": campanas, "tolerancia": tol_p, "fuentes": ["F-02"]},
         "invoice-check": {"facturas": lista_fac, "fuentes": ["F-02"]},
@@ -576,6 +619,7 @@ SENALES_DE = {
     "budget-check": {"campaign_over_budget", "campaign_without_goal", "campaign_ran_past_end"},
     "invoice-check": {"media_invoice_unmatched"},
     "result-check": {"result_differs_from_platform"},
+    "attribution-check": {"conversion_double_attributed", "conversion_without_campaign"},
 }
 
 
@@ -631,6 +675,13 @@ def _cuerpo(r: dict, comando: str, p: dict | None) -> list[str]:
         l += [f"| {x['factura']} | {x['proveedor'] or '—'} | {x['campana'] or '—'} | {x['orden'] or '—'} | {_num(x['valor'])} | {_sn(x['en_plan'])} |"
               for x in p["facturas"]]
         l.append("")
+    elif comando == "attribution-check":
+        if p["campanas"]:
+            l += [f"**Regla de atribución:** {p['regla']}. Cada conversión cuenta una sola vez.", "", "| Campaña | Conversiones atribuidas |", "|---|---|"]
+            l += [f"| {x['campana']} | {x['conversiones']} |" for x in p["campanas"]]
+            l.append("")
+        else:
+            l += ["No hay conversiones registradas en `50-campanas/conversiones`.", ""]
     elif comando == "result-check":
         l += [f"**Tolerancia de la política entre el informe y la plataforma:** {p['tolerancia']:g} %.", "",
               "| Campaña | Indicador | Corte | Reportado | Plataforma | Estado |", "|---|---|---|---|---|---|"]
@@ -785,6 +836,13 @@ def selftest() -> int:
         rl = precios_publicados({"_docs": dl}, dt.date(2026, 10, 1))
         ok("precios publicados: la tasa vieja y el concepto que no está en el tarifario", sorted(a["key"] for a in rl["alertas"]),
            ["precio:p_1:tasa_efectiva_anual", "tarifa:p_3:seguro"])
+        (dl / "50-campanas").mkdir()
+        (dl / "50-campanas" / "conversiones.csv").write_text("conversion;fecha;campana;canal\nV-1;2026-09-02;CAM-01;Buscadores\nV-2;2026-09-03;CAM-01;Buscadores\n"
+                                                             "V-2;2026-09-04;CAM-02;Redes\nV-3;2026-09-05;;Directo\nV-4;2026-09-06;CAM-02;Redes\n", encoding="utf-8")
+        ra = atribucion({"_docs": dl, "attribution": {"rule": "ultima"}}, {"cam_01", "cam_02"})
+        ok("atribución: la conversión que cuentan dos campañas y la que no tiene campaña", sorted((a["signal"], a["key"]) for a in ra["alertas"]),
+           [("conversion_double_attributed", "doble:v_2"), ("conversion_without_campaign", "sin_campana:v_3")])
+        ok("atribución: cada conversión cuenta una vez, con la última interacción", ra["campanas"], [{"campana": "CAM-01", "conversiones": 1}, {"campana": "CAM-02", "conversiones": 2}])
     print(f"\n{'Todo bien' if not fallas else str(len(fallas)) + ' fallas'}.")
     return 1 if fallas else 0
 

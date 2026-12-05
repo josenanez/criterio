@@ -36,7 +36,7 @@ You are responsible for the investment in campaigns. He comes with each campaign
 **What it can answer:** which campaign went over budget, which media invoice has no campaign or order, which campaign has no goal or indicator, which ran past its end and which report result does not match the platform.
 
 <!-- cmo:comandos · generado por scripts/familias.py; no se edita a mano -->
-### The eight commands
+### The nine commands
 
 > They are typed with the plugin prefix: `/criterio-campaigns:` and autocomplete does the rest. It is the only form that resolves in a Claude Code session.
 
@@ -48,6 +48,7 @@ You are responsible for the investment in campaigns. He comes with each campaign
 | `/criterio-campaigns:budget-check` | Which campaign overspent, overran or measures nothing |
 | `/criterio-campaigns:invoice-check` | Which media was invoiced with no campaign or order |
 | `/criterio-campaigns:result-check` | Which report result does not hold up against the platform |
+| `/criterio-campaigns:attribution-check` | Per-campaign results with no conversion counted twice |
 | `/criterio-campaigns:campaigns-wake` | The campaigns up to date without anyone having to remember |
 | `/criterio-campaigns:share-findings` | A summary with no data, only if the answer is yes |
 <!-- /cmo:comandos -->
@@ -55,12 +56,13 @@ You are responsible for the investment in campaigns. He comes with each campaign
 `campaigns-setup` goes first because the others need it, and `campaigns-wake` is the one you put on a clock.
 
 <!-- cmo:skills · generado por scripts/familias.py; no se edita a mano -->
-### The three skills
+### The four skills
 
 They load on their own when the subject comes up. They are the knowledge the commands share, and they are consulted like a manual.
 
 | Skill | What it encapsulates | Whose it is |
 |---|---|---|
+| `attribution-record` | Each conversion attributed to a single campaign under the organisation's rule | Own |
 | `marketing-intake` | The recommended structure of the marketing folder, what goes in each folder and which agent uses it | Copy of Lucía's |
 | `marketing-policy` | The advertising policy in the configuration: the tolerances, who approves and what is never decided | Copy of Lucía's |
 | `result-record` | How each result in the marketing report goes into the record: its campaign, indicator, value and cut-off, with its citation | Own |

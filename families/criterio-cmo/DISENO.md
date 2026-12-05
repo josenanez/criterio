@@ -52,6 +52,8 @@ here: they come from [`familia.json`](familia.json), [`carpetas.json`](carpetas.
 | `campaign_without_goal` | A campaign has no goal or measurement indicator |
 | `result_differs_from_platform` | The reported result does not match the platform export for the same cut-off, beyond the tolerance |
 | `campaign_ran_past_end` | Media was invoiced after the campaign's end date |
+| `conversion_double_attributed` | A conversion is claimed by two or more campaigns |
+| `conversion_without_campaign` | A conversion has no campaign from the plan |
 <!-- /cmo:senales -->
 
 ## Lucía's commands, in order of importance
@@ -79,8 +81,9 @@ here: they come from [`familia.json`](familia.json), [`carpetas.json`](carpetas.
 | 2 | `budget-check` | The marketing plan and the media invoices in `50-campanas/` | Each campaign's invoiced media against its budget and the policy's tolerance; each campaign against its goal and indicator; the media against the end date | The campaigns over budget, those with no goal and those that ran past their end, with the difference and the days |
 | 3 | `invoice-check` | The media invoices and the marketing plan in `50-campanas/` | Each media invoice against the plan campaign it belongs to and its purchase order | The invoices with no campaign, with a campaign not in the plan or with no purchase order |
 | 4 | `result-check` | The record —the report's results— and the platform export in `50-campanas/` | Each reported result against the platform's value for the same campaign, indicator and cut-off, with the policy's tolerance | The results that do not match the platform, with the difference |
-| 5 | `campaigns-wake` | The configuration and the run log | Decides whether the campaigns need processing —new documents or the weekly review— or a report with open signals, and runs it; if nothing is due, it stays quiet | What ran and why, or nothing |
-| 6 | `share-findings` | The trail of this agent's runs in this folder | Builds a summary with no data —which commands ran, how many signals, what could not be processed— and asks whether to share it; nothing is sent on its own | The summary and the question |
+| 5 | `attribution-check` | `50-campanas/conversiones` and the marketing plan; the rule in `attribution.rule` | Attributes each conversion to a single campaign and finds those two campaigns claim | Each campaign with its attributed conversions |
+| 6 | `campaigns-wake` | The configuration and the run log | Decides whether the campaigns need processing —new documents or the weekly review— or a report with open signals, and runs it; if nothing is due, it stays quiet | What ran and why, or nothing |
+| 7 | `share-findings` | The trail of this agent's runs in this folder | Builds a summary with no data —which commands ran, how many signals, what could not be processed— and asks whether to share it; nothing is sent on its own | The summary and the question |
 <!-- /cmo:comandos-prospero -->
 
 ## Third-party figures

@@ -56,7 +56,8 @@
             "^resultados",
             "^informe",
             "^marketing_plan",
-            "^media"
+            "^media",
+            "^conversiones"
           ]
         }
       ]
