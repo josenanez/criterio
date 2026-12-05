@@ -25,7 +25,7 @@ python3 "${CLAUDE_PLUGIN_ROOT}/scripts/finanzas.py" reporte --config <config> --
 
 **El reporte lo escribe el motor**, en el formato común, y queda en `<estado>/cierre/<AAAA-MM>/reporte-ops-reconcile.md`. Muéstralo tal cual. Lo que agregues va antes del encabezado, en dos o tres líneas, y no lleva cifras que el reporte no traiga.
 
-Si `accounts.suspense` está vacía, pregunta a la persona qué cuentas son puente, transitorias o por aplicar y regístralas en la configuración; no las deduzcas del nombre. Si el motor dice que faltan columnas, pregunta cómo se llaman en su exportación y regístralo en `columns`.
+Si `accounts.suspense` está vacía, pregunta a la persona qué cuentas son puente, transitorias o por aplicar: propón las que el balance o un auxiliar nombran así y regístralas en la configuración solo con su confirmación. Si el motor dice que faltan columnas, pregunta cómo se llaman en su exportación y regístralo en `columns`.
 
 ## Deja la corrida registrada
 

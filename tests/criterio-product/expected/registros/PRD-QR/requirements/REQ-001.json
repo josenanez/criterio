@@ -45,11 +45,11 @@
   },
   "artifacts": {
     "intent": {
-      "source": "intent/REQ-001/intent.md",
+      "source": "intent/REQ-001-intent.md",
       "date": "2026-09-12"
     },
     "spec": {
-      "source": "intent/REQ-001/spec.md",
+      "source": "intent/REQ-001-spec.md",
       "date": "2026-09-10"
     }
   }

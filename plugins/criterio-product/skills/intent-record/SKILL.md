@@ -13,7 +13,7 @@ En la ficha del requerimiento, `artifacts` lleva un objeto por cada archivo que 
 | `spec` | `spec.md` | Requisitos y diseño, con las áreas de preocupación |
 | `plan` | `plan.md` | Los archivos que cambian, el orden y las pruebas |
 
-Un archivo que no existe no se escribe: su ausencia es lo que el motor compara.
+Cada requerimiento tiene los suyos en `intent/`, en una carpeta con su código (`intent/REQ-001/intent.md`) o con su código al frente del nombre (`intent/REQ-001-intent.md`); el documento dice a qué requerimiento pertenece. Un archivo que no existe no se escribe: su ausencia es lo que el motor compara.
 
 | Lo que encuentra | Señal |
 |---|---|

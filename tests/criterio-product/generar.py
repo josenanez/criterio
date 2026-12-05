@@ -66,6 +66,42 @@ def json_a(ruta: Path, dato) -> None:
 
 # ══════════════════════════════════ PRD-QR ══════════════════════════════════
 
+INTENT_REQ001 = """# Intención · REQ-001 · Confirmar el pago sin llamar a la línea de atención
+
+**Producto:** PRD-QR · Pagos QR
+**Autora:** Marcela Ruiz, gerente de producto
+**Fecha:** 12 de septiembre de 2026
+**Estado:** revisada después de las entrevistas
+
+## Problema
+
+El comercio no sabe si un pago por QR entró hasta el extracto del día siguiente y llama a la línea de atención.
+
+## Resultado esperado
+
+El comercio ve la confirmación del pago en la app en menos de diez segundos, y también la recibe por SMS.
+
+## Restricciones
+
+Sin datos personales nuevos del cliente en la confirmación.
+"""
+
+SPEC_REQ001 = """# Especificación · REQ-001 · Confirmar el pago sin llamar a la línea de atención
+
+**Producto:** PRD-QR · Pagos QR
+**Fecha:** 10 de septiembre de 2026
+**Parte de:** intent/REQ-001-intent.md
+
+## Requisitos
+
+1. La app del comercio muestra la confirmación del pago en menos de diez segundos.
+2. La confirmación trae el valor, la hora y los cuatro últimos dígitos de la referencia.
+
+## Diseño
+
+Reusa el canal de notificaciones de la app. Sin datos personales nuevos del cliente.
+"""
+
 QR = INPUT / "PRD-QR"
 
 CASO_QR = """
@@ -229,6 +265,10 @@ def qr() -> tuple[dict, dict, list]:
     escribir(QR / "00-definicion" / "2026-03-04-caso-de-negocio.md", CASO_QR)
     escribir(QR / "10-descubrimiento" / "2026-05-02-notas-visita-comercios.md", VISITA_QR)
     escribir(QR / "10-descubrimiento" / "2026-09-01-entrevistas-comercios.md", ENTREVISTAS_QR)
+    # La cadena del AI-Native SDLC Playbook para REQ-001: la especificación es del 10 de septiembre y la
+    # intención se reescribió el 12; no hay plan.md.
+    escribir(QR / "intent" / "REQ-001-spec.md", SPEC_REQ001)
+    escribir(QR / "intent" / "REQ-001-intent.md", INTENT_REQ001)
     escribir(QR / "10-descubrimiento" / "2025-06-10-ticket-4471-conciliacion.md", TICKET_QR)
     escribir(QR / "20-metricas" / "2026-09-01-tablero-transaccional.md", TABLERO_QR)
     escribir(QR / "30-decisiones" / "2026-10-08-comite-producto.md", COMITE_QR)
@@ -311,8 +351,8 @@ def qr() -> tuple[dict, dict, list]:
          "traces": {"project": "PRY-101", "deliverables": []},
          # La cadena del AI-Native SDLC Playbook: la intención cambió dos días después de su
          # especificación, y el proyecto ya construye sin un plan aprobado.
-         "artifacts": {"intent": {"source": "intent/REQ-001/intent.md", "date": "2026-09-12"},
-                       "spec": {"source": "intent/REQ-001/spec.md", "date": "2026-09-10"}}},
+         "artifacts": {"intent": {"source": "intent/REQ-001-intent.md", "date": "2026-09-12"},
+                       "spec": {"source": "intent/REQ-001-spec.md", "date": "2026-09-10"}}},
 
         # Aceptado y nadie lo pidió, y sin proyecto. Las dos cosas están en el acta.
         {"id": "REQ-002",
