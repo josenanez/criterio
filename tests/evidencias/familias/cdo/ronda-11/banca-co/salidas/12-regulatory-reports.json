@@ -1,0 +1,28 @@
+{
+  "n": 12,
+  "agente": "ariadna",
+  "comando": "regulatory-reports",
+  "argumento": "",
+  "inicio": "2026-12-05T02:50:56",
+  "estado": "success",
+  "error": false,
+  "segundos": 21,
+  "turnos": 9,
+  "tokens": 402513,
+  "tokens_salida": 3019,
+  "costo_usd": 0.15345040000000001,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-datos/901555777-banco-cordillera-sintetico/calidad/2026-11/reporte-regulatory-reports.md",
+      "estado-datos/901555777-banco-cordillera-sintetico/corridas/2026-11-25-regulatory-reports-1.md",
+      "estado-datos/901555777-banco-cordillera-sintetico/corridas/salida-regulatory-reports.md"
+    ],
+    "modificados": [
+      ".criterio/rastro-errores.log",
+      "estado-datos/901555777-banco-cordillera-sintetico/corridas.json"
+    ],
+    "borrados": []
+  }
+}

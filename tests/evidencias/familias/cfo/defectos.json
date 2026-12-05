@@ -272,6 +272,58 @@
       "fallas": [],
       "verificacion": "retail-hn",
       "ronda_verificacion": 12
+    },
+    {
+      "id": "CFO-13",
+      "ronda": 18,
+      "carpeta": "cooperativas",
+      "agentes": [
+        "clara"
+      ],
+      "origen": "instrucciones",
+      "commit": "00045852",
+      "estado": "verificado",
+      "es": {
+        "que": "finance-setup no preguntaba por las cuentas puente o por aplicar, y ops-reconcile pedía no deducirlas del nombre: sin nadie que respondiera, Clara cerró sin accounts.suspense y no revisó la 2905.",
+        "correccion": "finance-setup pregunta por accounts.suspense, propuesta desde el balance o el auxiliar y registrada con la confirmación de la persona. La corrida siguiente reveló CFO-14."
+      },
+      "en": {
+        "que": "finance-setup did not ask for the suspense or unapplied accounts, and ops-reconcile said not to infer them from the name: with nobody to answer, Clara closed without accounts.suspense and did not review 2905.",
+        "correccion": "finance-setup asks for accounts.suspense, proposed from the trial balance or the auxiliary and registered with the person's confirmation. The next run revealed CFO-14."
+      },
+      "fallas": [
+        [
+          18,
+          "cooperativas",
+          "suspense_without_owner · puente:2905"
+        ]
+      ]
+    },
+    {
+      "id": "CFO-14",
+      "ronda": 18,
+      "carpeta": "cooperativas",
+      "agentes": [
+        "clara"
+      ],
+      "origen": "codigo",
+      "commit": "f4eab63f",
+      "estado": "verificado",
+      "es": {
+        "que": "Clara registró la cuenta puente con el nombre de su auxiliar, «2905-por-aplicar», y el motor buscaba la cuenta por ese texto completo: no encontró el auxiliar.",
+        "correccion": "El motor toma cada cuenta por su código («2905-por-aplicar» es la 2905), y finance-setup pide registrarla así. Corrido otra vez, 4 de 4."
+      },
+      "en": {
+        "que": "Clara registered the suspense account with its auxiliary's name, «2905-por-aplicar», and the engine looked for the account by that whole text: it did not find the auxiliary.",
+        "correccion": "The engine takes each account by its code («2905-por-aplicar» is 2905), and finance-setup asks to register it that way. Run again, 4 of 4."
+      },
+      "fallas": [
+        [
+          18,
+          "cooperativas",
+          "suspense_without_owner · puente:2905"
+        ]
+      ]
     }
   ]
 }

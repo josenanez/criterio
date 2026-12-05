@@ -1,0 +1,21 @@
+{
+  "entidad": "Cooperativa de Ahorro Tungurahua Sintética",
+  "agentes": [
+    "ariadna"
+  ],
+  "tokens": 1047834,
+  "enfocada": [
+    "regulatory-reports"
+  ],
+  "senales": {
+    "esperadas": 2,
+    "acertadas": 2,
+    "de_mas": [],
+    "faltantes": []
+  },
+  "extraccion": {
+    "campos": 0,
+    "bien": 0,
+    "mal": []
+  }
+}

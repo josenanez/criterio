@@ -431,7 +431,7 @@
       ],
       "origen": "instrucciones",
       "commit": "3d01cebe",
-      "estado": "corregido",
+      "estado": "por-verificar",
       "es": {
         "que": "Cándido registró como evidencia del requisito R2 de CND-032 una experiencia de 2 años y 4 meses, cuando el perfil pide 3: cv-record no decía que la evidencia tiene que cumplir el requisito. No cambió ninguna señal, porque el perfil no marca R2 como obligatorio.",
         "correccion": "cv-record dice que un requisito no tiene evidencia cuando la hoja de vida dice menos de lo que el perfil pide. Se verifica en la siguiente ronda de Brasil."

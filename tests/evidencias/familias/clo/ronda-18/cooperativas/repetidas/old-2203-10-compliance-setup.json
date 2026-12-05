@@ -1,0 +1,39 @@
+{
+  "n": 10,
+  "agente": "constanza",
+  "comando": "compliance-setup",
+  "argumento": "legal/1790012345001-cooperativa-sierra-alta",
+  "inicio": "2026-12-05T03:02:13",
+  "estado": "success",
+  "error": false,
+  "segundos": 43,
+  "turnos": 19,
+  "tokens": 890795,
+  "tokens_salida": 5951,
+  "costo_usd": 0.30148909999999995,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/corridas/cumplimiento/2026-12-04-compliance-setup-1.html",
+      ".criterio/corridas/cumplimiento/2026-12-04-compliance-setup-1.md",
+      ".criterio/corridas/cumplimiento/corridas.json",
+      ".criterio/cumplimiento/1790012345001/config.json",
+      ".criterio/en-curso/<sesion>.json",
+      ".criterio/terminos/aceptacion-criterio-compliance-2.0.0-2026-10-06.md",
+      ".criterio/terminos/aceptacion-criterio-compliance-2.0.0-2026-10-06.pdf",
+      ".criterio/terminos/aceptacion-criterio-compliance-2.0.0-2026-10-06.sha256",
+      "estado-legal/1790012345001-cooperativa-sierra-alta/cache/cumplimiento-2026-09/20-reportes/informe-cumplimiento-2026-09.md.md",
+      "estado-legal/1790012345001-cooperativa-sierra-alta/corridas/2026-10-06-compliance-setup-1.md",
+      "estado-legal/1790012345001-cooperativa-sierra-alta/corridas/salida-compliance-setup.md",
+      "estado-legal/1790012345001-cooperativa-sierra-alta/cumplimiento/2026-09/ficha.json",
+      "estado-legal/1790012345001-cooperativa-sierra-alta/cumplimiento/2026-09/reporte-compliance-status.md",
+      "estado-legal/1790012345001-cooperativa-sierra-alta/cumplimiento/2026-09/resultados.json"
+    ],
+    "modificados": [
+      ".criterio/terminos/aceptaciones.json",
+      "estado-legal/1790012345001-cooperativa-sierra-alta/cache/manifest.json",
+      "estado-legal/1790012345001-cooperativa-sierra-alta/corridas.json"
+    ],
+    "borrados": []
+  }
+}

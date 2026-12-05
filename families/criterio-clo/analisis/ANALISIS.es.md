@@ -1,14 +1,14 @@
 # Análisis estadístico de las pruebas · familia CLO
 
-Generado por `scripts/analisis_familias.py` desde `tests/evidencias/familias/clo/` · ronda más reciente: 17 · [English](ANALISIS.md)
+Generado por `scripts/analisis_familias.py` desde `tests/evidencias/familias/clo/` · ronda más reciente: 18 · [English](ANALISIS.md)
 
 No se edita a mano: cada cifra sale de la evidencia y el análisis se regenera con cada ronda.
 
 ## En una mirada
 
-La ronda más reciente, la 17, parcial, sobre 3 de las 51 entidades del material: 30 de 30 señales sembradas encontradas (margen del 95 %: 88,6–100 %) y 0 de más; 396 de 396 datos extraídos bien (100 %, margen del 95 %: 99–100 %); y 0 de 0 entidades de control sin ninguna señal.
+La ronda más reciente, la 18, parcial, sobre 5 de las 51 entidades del material: 11 de 11 señales sembradas encontradas (margen del 95 %: 74,1–100 %) y 0 de más; 0 de 0 datos extraídos bien (—, margen del 95 %: —); y 1 de 1 entidades de control sin ninguna señal.
 
-Sumando las rondas 1–17, 330 de 330 señales encontradas, 0 de más y 8260 de 8279 datos bien. Las rondas repiten el mismo material: no son muestras independientes, y el margen se calcula sobre los casos de cada una.
+Sumando las rondas 1–18, 341 de 341 señales encontradas, 0 de más y 8260 de 8279 datos bien. Las rondas repiten el mismo material: no son muestras independientes, y el margen se calcula sobre los casos de cada una.
 
 ## Qué se probó y cómo
 
@@ -18,21 +18,21 @@ Cobertura: de las señales sembradas, cuántas encontró. Precisión: de las que
 
 |   |   |
 |---|---|
-| Rondas | 17; la más reciente, la 17, es parcial |
-| Material | construccion · Honduras, oil-gas · Argentina, salud · Costa Rica |
-| Entidades de control |  |
-| Corridas de una entidad | 60 |
-| Señales sembradas | 330 |
+| Rondas | 18; la más reciente, la 18, es parcial |
+| Material | Banca · Colombia, Cooperativas · Ecuador, Retail · Colombia, oil-gas · Argentina |
+| Entidades de control | Control · Colombia |
+| Corridas de una entidad | 65 |
+| Señales sembradas | 341 |
 | Datos calificados | 8279 |
 
-## Resultados acumulados · rondas 1–17
+## Resultados acumulados · rondas 1–18
 
 | Métrica | Casos | Resultado | Margen del 95 % |
 |---|---|---|---|
-| Señales · cobertura | 330 de 330 | 100 % | 98,8–100 % |
-| Señales · precisión | 330 de 330 | 100 % | 98,8–100 % |
+| Señales · cobertura | 341 de 341 | 100 % | 98,8–100 % |
+| Señales · precisión | 341 de 341 | 100 % | 98,8–100 % |
 | Extracción · datos correctos | 8260 de 8279 | 99,8 % | 99,6–99,9 % |
-| Control · sin ninguna señal | 17 de 17 | 100 % | 81,5–100 % |
+| Control · sin ninguna señal | 18 de 18 | 100 % | 82,4–100 % |
 
 ## Evolución por ronda
 
@@ -59,27 +59,30 @@ Una ronda que no corre todas las entidades es parcial: la primera, pequeña, ant
 | 15 | 1 | 100 % | 100 % | 100 % | 0 de 0 | 6,7 M | 0 |
 | 16 | 1 | 100 % | 100 % | 100 % | 0 de 0 | 6,8 M | 0 |
 | 17 | 3 | 100 % | 100 % | 100 % | 0 de 0 | 20,1 M | 0 |
+| 18 | 5 | 100 % | 100 % | — | 1 de 1 | 15,2 M | 1 |
 
-## La ronda más reciente · ronda 17
+## La ronda más reciente · ronda 18
 
 | Métrica | Casos | Resultado | Margen del 95 % |
 |---|---|---|---|
-| Señales · cobertura | 30 de 30 | 100 % | 88,6–100 % |
-| Señales · precisión | 30 de 30 | 100 % | 88,6–100 % |
-| Extracción · datos correctos | 396 de 396 | 100 % | 99–100 % |
-| Control · sin ninguna señal | 0 de 0 | — | — |
+| Señales · cobertura | 11 de 11 | 100 % | 74,1–100 % |
+| Señales · precisión | 11 de 11 | 100 % | 74,1–100 % |
+| Extracción · datos correctos | 0 de 0 | — | — |
+| Control · sin ninguna señal | 1 de 1 | 100 % | 20,6–100 % |
 
-## Por industria y país · ronda 17
+## Por industria y país · ronda 18
 
 | Material | Agentes | Señales | De más | Extracción | Tokens |
 |---|---|---|---|---|---|
-| construccion · Honduras | Constanza, Fidel | 10 de 10 | 0 | 132 de 132 | 6,6 M |
-| oil-gas · Argentina | Constanza, Fidel | 10 de 10 | 0 | 132 de 132 | 6,7 M |
-| salud · Costa Rica | Constanza, Fidel | 10 de 10 | 0 | 132 de 132 | 6,8 M |
+| Banca · Colombia | Constanza, Fidel | 4 de 4 | 0 | 0 de 0 | 3,2 M |
+| Cooperativas · Ecuador | Constanza, Fidel | 3 de 3 | 0 | 0 de 0 | 3,3 M |
+| Retail · Colombia | Constanza, Fidel | 2 de 2 | 0 | 0 de 0 | 2,9 M |
+| oil-gas · Argentina | Constanza, Fidel | 2 de 2 | 0 | 0 de 0 | 2,7 M |
+| Control · Colombia | Constanza, Fidel | 0 de 0 | 0 | 0 de 0 | 3,1 M |
 
-## Lo que falló, uno por uno · rondas 1–17
+## Lo que falló, uno por uno · rondas 1–18
 
-19 fallas en 60 corridas, cada una con el defecto que la explica: su origen dice si falló el agente o la prueba. Las cifras son las de la calificación original: 4 de esas fallas vinieron de la prueba —el arnés o la clave—, no del agente, y con la prueba corregida se califican como correctas.
+19 fallas en 65 corridas, cada una con el defecto que la explica: su origen dice si falló el agente o la prueba. Las cifras son las de la calificación original: 4 de esas fallas vinieron de la prueba —el arnés o la clave—, no del agente, y con la prueba corregida se califican como correctas.
 
 | Ronda | Material | Qué | Dónde | Defecto | Origen |
 |---|---|---|---|---|---|
@@ -107,7 +110,7 @@ Una ronda que no corre todas las entidades es parcial: la primera, pequeña, ant
 
 ![Defectos](defectos-es.svg)
 
-15 defectos registrados, cada uno con su origen, su corrección y la corrida que la verificó: 15 verificados y 0 por verificar. 6 vinieron del material, la clave o el arnés de pruebas, no de los agentes.
+16 defectos registrados, cada uno con su origen, su corrección y la corrida que la verificó: 16 verificados y 0 por verificar. 7 vinieron del material, la clave o el arnés de pruebas, no de los agentes.
 
 | Origen | Defectos |
 |---|---|
@@ -115,16 +118,17 @@ Una ronda que no corre todas las entidades es parcial: la primera, pequeña, ant
 | Arnés de pruebas | 4 |
 | Código | 2 |
 | Clave de calificación | 2 |
+| Material de prueba | 1 |
 
 | Agente | Defectos |
 |---|---|
 | Fidel | 8 |
-| Constanza | 6 |
+| Constanza | 7 |
 | Ninguno | 1 |
 
 ## Consumo y próximo paso
 
-Las 17 rondas usaron 242 millones de tokens: 239 millones en las corridas calificadas y 3 en las que se repitieron después de corregir un defecto. En promedio, 4 millones por entidad.
+Las 18 rondas usaron 263,8 millones de tokens: 254,2 millones en las corridas calificadas y 9,6 en las que se repitieron después de corregir un defecto. En promedio, 3,9 millones por entidad.
 
 El material es sintético. Si una versión es estable o de laboratorio lo dice esta evidencia, no su número: estable, con el piso del margen del 95 % en 95 % o más en señales y en datos sobre la corrida más reciente de cada entidad, y ninguna señal en los controles (decisión 0020).
 

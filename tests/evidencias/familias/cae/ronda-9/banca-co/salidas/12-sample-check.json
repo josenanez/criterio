@@ -1,0 +1,28 @@
+{
+  "n": 12,
+  "agente": "justo",
+  "comando": "sample-check",
+  "argumento": "",
+  "inicio": "2026-12-05T02:48:47",
+  "estado": "success",
+  "error": false,
+  "segundos": 21,
+  "turnos": 9,
+  "tokens": 405877,
+  "tokens_salida": 3019,
+  "costo_usd": 0.1414706,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-auditoria/901777321-banco-andino-sintetico/corridas/2026-11-24-sample-check-1.md",
+      "estado-auditoria/901777321-banco-andino-sintetico/corridas/salida-sample-check.md",
+      "estado-auditoria/901777321-banco-andino-sintetico/trabajos/2026-11/reporte-sample-check.md"
+    ],
+    "modificados": [
+      ".criterio/rastro-errores.log",
+      "estado-auditoria/901777321-banco-andino-sintetico/corridas.json"
+    ],
+    "borrados": []
+  }
+}

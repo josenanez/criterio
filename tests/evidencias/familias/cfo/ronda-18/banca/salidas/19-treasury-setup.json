@@ -1,0 +1,36 @@
+{
+  "n": 19,
+  "agente": "aurea",
+  "comando": "treasury-setup",
+  "argumento": "finanzas/900123456-banco-andino",
+  "inicio": "2026-12-05T03:24:12",
+  "estado": "success",
+  "error": false,
+  "segundos": 33,
+  "turnos": 12,
+  "tokens": 607178,
+  "tokens_salida": 4658,
+  "costo_usd": 0.2380777,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/corridas/tesoreria/2026-12-04-treasury-setup-1.html",
+      ".criterio/corridas/tesoreria/2026-12-04-treasury-setup-1.md",
+      ".criterio/corridas/tesoreria/corridas.json",
+      ".criterio/en-curso/<sesion>.json",
+      ".criterio/terminos/aceptacion-criterio-treasury-1.9.0-2026-10-06.md",
+      ".criterio/terminos/aceptacion-criterio-treasury-1.9.0-2026-10-06.pdf",
+      ".criterio/terminos/aceptacion-criterio-treasury-1.9.0-2026-10-06.sha256",
+      ".criterio/tesoreria/900123456/config.json",
+      "estado-finanzas/900123456-banco-andino/corridas/2026-10-06-treasury-setup-1.md",
+      "estado-finanzas/900123456-banco-andino/corridas/salida-treasury-setup.md",
+      "estado-finanzas/900123456-banco-andino/tesoreria/2026-09/reporte-cash-position.md",
+      "estado-finanzas/900123456-banco-andino/tesoreria/2026-09/resultados.json"
+    ],
+    "modificados": [
+      ".criterio/terminos/aceptaciones.json",
+      "estado-finanzas/900123456-banco-andino/corridas.json"
+    ],
+    "borrados": []
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "n": 8,
+  "agente": "fidel",
+  "comando": "board-minutes",
+  "argumento": "",
+  "inicio": "2026-12-05T03:15:45",
+  "estado": "success",
+  "error": false,
+  "segundos": 16,
+  "turnos": 7,
+  "tokens": 349660,
+  "tokens_salida": 2004,
+  "costo_usd": 0.12060960000000001,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/corridas/legal/2026-12-04-board-minutes-1.html",
+      ".criterio/corridas/legal/2026-12-04-board-minutes-1.md",
+      ".criterio/en-curso/<sesion>.json",
+      "estado-legal/900765432-almacenes-caribe/contratos/reporte-board-minutes.md",
+      "estado-legal/900765432-almacenes-caribe/corridas/2026-10-06-board-minutes-1.md",
+      "estado-legal/900765432-almacenes-caribe/corridas/salida-board-minutes.md"
+    ],
+    "modificados": [
+      ".criterio/corridas/legal/corridas.json",
+      "estado-legal/900765432-almacenes-caribe/corridas.json"
+    ],
+    "borrados": []
+  }
+}

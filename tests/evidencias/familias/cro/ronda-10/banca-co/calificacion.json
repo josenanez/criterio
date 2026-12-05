@@ -1,0 +1,21 @@
+{
+  "entidad": "Banco Andino Sintético",
+  "agentes": [
+    "severo"
+  ],
+  "tokens": 1394729,
+  "enfocada": [
+    "model-check"
+  ],
+  "senales": {
+    "esperadas": 2,
+    "acertadas": 2,
+    "de_mas": [],
+    "faltantes": []
+  },
+  "extraccion": {
+    "campos": 0,
+    "bien": 0,
+    "mal": []
+  }
+}

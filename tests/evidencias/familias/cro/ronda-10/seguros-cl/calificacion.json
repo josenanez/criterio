@@ -1,0 +1,21 @@
+{
+  "entidad": "Aseguradora de los Andes Sintética",
+  "agentes": [
+    "severo"
+  ],
+  "tokens": 1319726,
+  "enfocada": [
+    "model-check"
+  ],
+  "senales": {
+    "esperadas": 2,
+    "acertadas": 2,
+    "de_mas": [],
+    "faltantes": []
+  },
+  "extraccion": {
+    "campos": 0,
+    "bien": 0,
+    "mal": []
+  }
+}

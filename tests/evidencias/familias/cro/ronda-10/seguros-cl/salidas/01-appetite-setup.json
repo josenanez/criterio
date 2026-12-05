@@ -1,0 +1,42 @@
+{
+  "n": 1,
+  "agente": "severo",
+  "comando": "appetite-setup",
+  "argumento": "riesgos/96845678-0-aseguradora-de-los-andes-sintetica",
+  "inicio": "2026-12-05T02:54:15",
+  "estado": "success",
+  "error": false,
+  "segundos": 54,
+  "turnos": 18,
+  "tokens": 850228,
+  "tokens_salida": 8710,
+  "costo_usd": 0.3377141,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/apetito/96845678-0/config.json",
+      ".criterio/en-curso/<sesion>.json",
+      ".criterio/rastro-errores.log",
+      ".criterio/terminos/aceptacion-criterio-risk-appetite-1.8.1-2026-11-25.md",
+      ".criterio/terminos/aceptacion-criterio-risk-appetite-1.8.1-2026-11-25.pdf",
+      ".criterio/terminos/aceptacion-criterio-risk-appetite-1.8.1-2026-11-25.sha256",
+      ".criterio/terminos/aceptaciones.json",
+      "estado-riesgos/96845678-0-aseguradora-de-los-andes-sintetica/apetito/2026-10/ficha.json",
+      "estado-riesgos/96845678-0-aseguradora-de-los-andes-sintetica/apetito/2026-10/reporte-limit-check.md",
+      "estado-riesgos/96845678-0-aseguradora-de-los-andes-sintetica/apetito/2026-10/resultados.json",
+      "estado-riesgos/96845678-0-aseguradora-de-los-andes-sintetica/cache/00-marco/declaracion_de_apetito.pdf.md",
+      "estado-riesgos/96845678-0-aseguradora-de-los-andes-sintetica/cache/00-marco/indicadores_clave.xlsx.md",
+      "estado-riesgos/96845678-0-aseguradora-de-los-andes-sintetica/cache/00-marco/limites.xlsx.md",
+      "estado-riesgos/96845678-0-aseguradora-de-los-andes-sintetica/cache/00-marco/matriz_de_riesgos.xlsx.md",
+      "estado-riesgos/96845678-0-aseguradora-de-los-andes-sintetica/cache/00-marco/politica_de_riesgo_operacional.pdf.md",
+      "estado-riesgos/96845678-0-aseguradora-de-los-andes-sintetica/cache/40-actas/acta_comite_riesgos_2026-10.pdf.md",
+      "estado-riesgos/96845678-0-aseguradora-de-los-andes-sintetica/cache/manifest.json",
+      "estado-riesgos/96845678-0-aseguradora-de-los-andes-sintetica/corridas.json",
+      "estado-riesgos/96845678-0-aseguradora-de-los-andes-sintetica/corridas/2026-11-25-appetite-setup-1.md",
+      "estado-riesgos/96845678-0-aseguradora-de-los-andes-sintetica/corridas/salida-appetite-setup.md",
+      "riesgos/96845678-0-aseguradora-de-los-andes-sintetica/_CRITERIO_RIESGOS.txt"
+    ],
+    "modificados": [],
+    "borrados": []
+  }
+}

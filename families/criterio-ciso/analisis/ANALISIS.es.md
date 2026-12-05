@@ -1,14 +1,14 @@
 # Análisis estadístico de las pruebas · familia CISO
 
-Generado por `scripts/analisis_familias.py` desde `tests/evidencias/familias/ciso/` · ronda más reciente: 10 · [English](ANALISIS.md)
+Generado por `scripts/analisis_familias.py` desde `tests/evidencias/familias/ciso/` · ronda más reciente: 11 · [English](ANALISIS.md)
 
 No se edita a mano: cada cifra sale de la evidencia y el análisis se regenera con cada ronda.
 
 ## En una mirada
 
-La ronda más reciente, la 10, parcial, sobre 5 de las 26 entidades del material: 55 de 55 señales sembradas encontradas (margen del 95 %: 93,4–100 %) y 0 de más; 0 de 0 datos extraídos bien (—, margen del 95 %: —); y 0 de 0 entidades de control sin ninguna señal.
+La ronda más reciente, la 11, parcial, sobre 2 de las 26 entidades del material: 3 de 3 señales sembradas encontradas (margen del 95 %: 43,8–100 %) y 0 de más; 0 de 0 datos extraídos bien (—, margen del 95 %: —); y 1 de 1 entidades de control sin ninguna señal.
 
-Sumando las rondas 1–10, 478 de 478 señales encontradas, 0 de más y 1365 de 1365 datos bien. Las rondas repiten el mismo material: no son muestras independientes, y el margen se calcula sobre los casos de cada una.
+Sumando las rondas 1–11, 481 de 481 señales encontradas, 0 de más y 1365 de 1365 datos bien. Las rondas repiten el mismo material: no son muestras independientes, y el margen se calcula sobre los casos de cada una.
 
 ## Qué se probó y cómo
 
@@ -18,21 +18,21 @@ Cobertura: de las señales sembradas, cuántas encontró. Precisión: de las que
 
 |   |   |
 |---|---|
-| Rondas | 10; la más reciente, la 10, es parcial |
-| Material | Banca · Argentina, Banca · Costa Rica, Banca · Guatemala, Banca · Honduras, Banca · Paraguay |
-| Entidades de control |  |
-| Corridas de una entidad | 26 |
-| Señales sembradas | 478 |
+| Rondas | 11; la más reciente, la 11, es parcial |
+| Material | Banca · Colombia |
+| Entidades de control | Control · Colombia |
+| Corridas de una entidad | 28 |
+| Señales sembradas | 481 |
 | Datos calificados | 1365 |
 
-## Resultados acumulados · rondas 1–10
+## Resultados acumulados · rondas 1–11
 
 | Métrica | Casos | Resultado | Margen del 95 % |
 |---|---|---|---|
-| Señales · cobertura | 478 de 478 | 100 % | 99,2–100 % |
-| Señales · precisión | 478 de 478 | 100 % | 99,2–100 % |
+| Señales · cobertura | 481 de 481 | 100 % | 99,2–100 % |
+| Señales · precisión | 481 de 481 | 100 % | 99,2–100 % |
 | Extracción · datos correctos | 1365 de 1365 | 100 % | 99,7–100 % |
-| Control · sin ninguna señal | 4 de 4 | 100 % | 51–100 % |
+| Control · sin ninguna señal | 5 de 5 | 100 % | 56,5–100 % |
 
 ## Evolución por ronda
 
@@ -52,27 +52,25 @@ Una ronda que no corre todas las entidades es parcial: la primera, pequeña, ant
 | 8 | 2 | 100 % | 100 % | 100 % | 0 de 0 | 22,3 M | 0 |
 | 9 | 4 | 100 % | 100 % | 100 % | 0 de 0 | 45,1 M | 0 |
 | 10 | 5 | 100 % | 100 % | — | 0 de 0 | 59,8 M | 1 |
+| 11 | 2 | 100 % | 100 % | — | 1 de 1 | 4,9 M | 0 |
 
-## La ronda más reciente · ronda 10
+## La ronda más reciente · ronda 11
 
 | Métrica | Casos | Resultado | Margen del 95 % |
 |---|---|---|---|
-| Señales · cobertura | 55 de 55 | 100 % | 93,4–100 % |
-| Señales · precisión | 55 de 55 | 100 % | 93,4–100 % |
+| Señales · cobertura | 3 de 3 | 100 % | 43,8–100 % |
+| Señales · precisión | 3 de 3 | 100 % | 43,8–100 % |
 | Extracción · datos correctos | 0 de 0 | — | — |
-| Control · sin ninguna señal | 0 de 0 | — | — |
+| Control · sin ninguna señal | 1 de 1 | 100 % | 20,6–100 % |
 
-## Por industria y país · ronda 10
+## Por industria y país · ronda 11
 
 | Material | Agentes | Señales | De más | Extracción | Tokens |
 |---|---|---|---|---|---|
-| Banca · Argentina | Alexis, Amparo, Guillermo | 11 de 11 | 0 | 0 de 0 | 11,6 M |
-| Banca · Costa Rica | Alexis, Amparo, Guillermo | 11 de 11 | 0 | 0 de 0 | 11,8 M |
-| Banca · Guatemala | Alexis, Amparo, Guillermo | 11 de 11 | 0 | 0 de 0 | 12,2 M |
-| Banca · Honduras | Alexis, Amparo, Guillermo | 11 de 11 | 0 | 0 de 0 | 11,5 M |
-| Banca · Paraguay | Alexis, Amparo, Guillermo | 11 de 11 | 0 | 0 de 0 | 12,7 M |
+| Banca · Colombia | Amparo, Guillermo | 3 de 3 | 0 | 0 de 0 | 2,5 M |
+| Control · Colombia | Amparo, Guillermo | 0 de 0 | 0 | 0 de 0 | 2,4 M |
 
-## Lo que falló, uno por uno · rondas 1–10
+## Lo que falló, uno por uno · rondas 1–11
 
 Ninguna falla.
 
@@ -100,7 +98,7 @@ Ninguna falla.
 
 ## Consumo y próximo paso
 
-Las 10 rondas usaron 236,6 millones de tokens: 236,6 millones en las corridas calificadas y 0 en las que se repitieron después de corregir un defecto. En promedio, 9,1 millones por entidad.
+Las 11 rondas usaron 241,6 millones de tokens: 241,6 millones en las corridas calificadas y 0 en las que se repitieron después de corregir un defecto. En promedio, 8,6 millones por entidad.
 
 El material es sintético. Si una versión es estable o de laboratorio lo dice esta evidencia, no su número: estable, con el piso del margen del 95 % en 95 % o más en señales y en datos sobre la corrida más reciente de cada entidad, y ninguna señal en los controles (decisión 0020).
 

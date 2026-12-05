@@ -1,0 +1,28 @@
+{
+  "n": 13,
+  "agente": "domingo",
+  "comando": "exit-check",
+  "argumento": "",
+  "inicio": "2026-12-05T02:44:24",
+  "estado": "success",
+  "error": false,
+  "segundos": 17,
+  "turnos": 7,
+  "tokens": 352418,
+  "tokens_salida": 2302,
+  "costo_usd": 0.1280593,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-tecnologia/155612345-2-2019-banco-del-istmo-sintetico/activos/2026-10/reporte-exit-check.md",
+      "estado-tecnologia/155612345-2-2019-banco-del-istmo-sintetico/corridas/2026-11-25-exit-check-1.md",
+      "estado-tecnologia/155612345-2-2019-banco-del-istmo-sintetico/corridas/salida-exit-check.md"
+    ],
+    "modificados": [
+      ".criterio/rastro-errores.log",
+      "estado-tecnologia/155612345-2-2019-banco-del-istmo-sintetico/corridas.json"
+    ],
+    "borrados": []
+  }
+}

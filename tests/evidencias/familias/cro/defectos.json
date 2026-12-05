@@ -1,4 +1,31 @@
 {
   "nota": "Los defectos que encontraron las rondas con los agentes de la familia CRO, con su origen y el commit que los corrige. Un defecto se da por verificado solo cuando una corrida posterior a la corrección da lo esperado. tests/ronda_familia.py resumen los lleva a RONDAS.md y el portal los publica. Cada defecto lista en «fallas» los datos calificados como mal que explica: ronda, carpeta y ficha · campo.",
-  "defectos": []
+  "defectos": [
+    {
+      "id": "CRO-1",
+      "ronda": 10,
+      "carpeta": "banca-co",
+      "agentes": [
+        "severo"
+      ],
+      "origen": "material",
+      "commit": "2460c5ad",
+      "estado": "verificado",
+      "es": {
+        "que": "Los meses de validación de un modelo según su riesgo estaban solo en la clave, y appetite-setup no los pedía. Severo no comparó las fechas de validación.",
+        "correccion": "Una política de riesgo de modelo en el material dice los plazos, y appetite-setup pide models.validation_months. Corrido otra vez, 2 de 2."
+      },
+      "en": {
+        "que": "The validation months by model risk were only in the answer key, and appetite-setup did not ask for them. Severo did not compare the validation dates.",
+        "correccion": "A model risk policy in the material states the periods, and appetite-setup asks for models.validation_months. Run again, 2 of 2."
+      },
+      "fallas": [
+        [
+          10,
+          "banca-co",
+          "model_validation_overdue · modelo:scoring_de_originacion:validacion"
+        ]
+      ]
+    }
+  ]
 }

@@ -11,6 +11,10 @@ Cada fila es una entidad del material corrida por los agentes con `tests/ronda_f
 | ronda-1 | [control-mx](ronda-1/control-mx/) | control · MX | ariadna, custodia | 0 de 0 · 0 de más | 6 de 6 | 6.26 M |
 | ronda-1 | [retail-mx](ronda-1/retail-mx/) | retail · MX | ariadna, custodia | 8 de 8 · 0 de más | 6 de 6 | 6.28 M |
 | ronda-1 | [seguros-pe](ronda-1/seguros-pe/) | seguros · PE | ariadna, custodia | 6 de 6 · 0 de más | 6 de 6 | 6.68 M |
+| ronda-10 | [fase3-br](ronda-10/fase3-br/) | banca · BR | ariadna, custodia | 13 de 13 · 0 de más | 0 de 0 | 6.91 M |
+| ronda-11 | [banca-co](ronda-11/banca-co/) | banca · CO | ariadna · enfocada: regulatory-reports | 2 de 2 · 0 de más | 0 de 0 | 1.12 M |
+| ronda-11 | [control-co](ronda-11/control-co/) | control · CO | ariadna · enfocada: regulatory-reports | 0 de 0 · 0 de más | 0 de 0 | 1.18 M |
+| ronda-11 | [cooperativa-ec](ronda-11/cooperativa-ec/) | cooperativas · EC | ariadna · enfocada: regulatory-reports | 2 de 2 · 0 de más | 0 de 0 | 1.05 M |
 | ronda-2 | [banca-co](ronda-2/banca-co/) | banca · CO | ariadna, custodia | 40 de 40 · 0 de más | 104 de 104 | 6.69 M |
 | ronda-2 | [control-co](ronda-2/control-co/) | control · CO | ariadna, custodia | 0 de 0 · 0 de más | 46 de 46 | 6.60 M |
 | ronda-2 | [control-mx](ronda-2/control-mx/) | control · MX | ariadna, custodia | 0 de 0 · 0 de más | 46 de 46 | 7.00 M |
@@ -24,6 +28,10 @@ Cada fila es una entidad del material corrida por los agentes con `tests/ronda_f
 | ronda-6 | [salud-pa-verificacion](ronda-6/salud-pa-verificacion/) | salud · PA | ariadna, custodia | 27 de 27 · 0 de más | 76 de 76 | 6.53 M |
 | ronda-7 | [oil-gas-co](ronda-7/oil-gas-co/) | oil-gas · CO | ariadna, custodia | 27 de 27 · 0 de más | 76 de 76 | 6.27 M |
 | ronda-7 | [telecomunicaciones-cl](ronda-7/telecomunicaciones-cl/) | telecomunicaciones · CL | ariadna, custodia | 27 de 27 · 0 de más | 76 de 76 | 6.77 M |
+| ronda-8 | [banca-br](ronda-8/banca-br/) | banca · BR | ariadna, custodia | 31 de 31 · 0 de más | 76 de 76 | 6.69 M |
+| ronda-9 | [construccion-co](ronda-9/construccion-co/) | construccion · CO | ariadna, custodia | 27 de 27 · 0 de más | 76 de 76 | 6.14 M |
+| ronda-9 | [logistica-pa](ronda-9/logistica-pa/) | logistica · PA | ariadna, custodia | 27 de 27 · 0 de más | 76 de 76 | 7.03 M |
+| ronda-9 | [servicios-co](ronda-9/servicios-co/) | servicios · CO | ariadna, custodia | 27 de 27 · 0 de más | 76 de 76 | 6.75 M |
 
 ## Los defectos que encontraron
 

@@ -22,6 +22,10 @@ Cada fila es una entidad del material corrida por los agentes con `tests/ronda_f
 | ronda-7 | [energia-co](ronda-7/energia-co/) | energia · CO | domingo, fausto | 24 de 24 · 0 de más | 61 de 61 | 6.40 M |
 | ronda-7 | [oil-gas-br](ronda-7/oil-gas-br/) | oil-gas · BR | domingo, fausto | 24 de 24 · 0 de más | 61 de 61 | 7.16 M |
 | ronda-7 | [oil-gas-mx](ronda-7/oil-gas-mx/) | oil-gas · MX | domingo, fausto | 24 de 24 · 0 de más | 61 de 61 | 7.14 M |
+| ronda-8 | [construccion-co](ronda-8/construccion-co/) | construccion · CO | domingo, fausto | 24 de 24 · 0 de más | 61 de 61 | 7.32 M |
+| ronda-8 | [salud-pa](ronda-8/salud-pa/) | salud · PA | domingo, fausto | 24 de 24 · 0 de más | 61 de 61 | 7.14 M |
+| ronda-9 | [banca-pa](ronda-9/banca-pa/) | banca · PA | domingo, fausto · enfocada: exit-check, problem-check | 2 de 2 · 0 de más | 0 de 0 | 2.24 M + 7.71 M repetidos |
+| ronda-9 | [control-mx](ronda-9/control-mx/) | control · MX | domingo, fausto · enfocada: exit-check, problem-check | 0 de 0 · 0 de más | 0 de 0 | 2.29 M |
 
 ## Los defectos que encontraron
 
@@ -30,3 +34,5 @@ Cada uno con su origen y el commit que lo corrige, desde `defectos.json`. Se da 
 | Id | Ronda | Carpeta | Origen | Qué pasó | Corrección | Commit | Estado |
 |---|---|---|---|---|---|---|---|
 | CTO-1 | 1 | control-co | las instrucciones del agente | El acta del comité de cambios decía «el comité lo aprueba», y change-record pedía la autoridad «en las palabras del acta»: Fausto la registró como «el comité» en tres aprobaciones, en lugar de «Comité de cambios». | change-record pide la autoridad por su nombre: si el acta dice «el comité», es el comité del título del acta. El escaneo de cambios, corrido otra vez con la instrucción corregida, da los 33 datos bien. | 7c512b56 | corregido y verificado |
+| CTO-2 | 9 | banca-pa | los datos de prueba | La política de cambios no decía desde cuántos incidentes de un servicio se abre un problema: el umbral estaba solo en la clave. Fausto no lo supuso y no comparó. | La política del material dice el umbral, como lo diría la de una organización. La ronda siguiente reveló un segundo defecto (CTO-3). | 32b40768 | corregido y verificado |
+| CTO-3 | 9 | banca-pa | las instrucciones del agente | Con la política corregida, changes-setup pedía solo los dos plazos que nombraba y dejó fuera recurrence_count: problem-check siguió sin umbral. | changes-setup, technology-policy y la configuración de ejemplo nombran recurrence_count; assets-setup nombra también exit_test_months. Corrido otra vez, 2 de 2. | 37cb546e | corregido y verificado |

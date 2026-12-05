@@ -1,0 +1,30 @@
+{
+  "n": 6,
+  "agente": "clara",
+  "comando": "ops-reconcile",
+  "argumento": "",
+  "inicio": "2026-12-05T03:25:55",
+  "estado": "success",
+  "error": false,
+  "segundos": 26,
+  "turnos": 9,
+  "tokens": 414696,
+  "tokens_salida": 3805,
+  "costo_usd": 0.15851500000000002,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/corridas/finanzas/2026-12-04-ops-reconcile-1.html",
+      ".criterio/corridas/finanzas/2026-12-04-ops-reconcile-1.md",
+      ".criterio/en-curso/<sesion>.json",
+      "estado-finanzas/900765432-almacenes-caribe/cierre/2026-09/reporte-ops-reconcile.md",
+      "estado-finanzas/900765432-almacenes-caribe/corridas/2026-10-06-ops-reconcile-1.md",
+      "estado-finanzas/900765432-almacenes-caribe/corridas/salida-ops-reconcile.md"
+    ],
+    "modificados": [
+      ".criterio/corridas/finanzas/corridas.json",
+      "estado-finanzas/900765432-almacenes-caribe/corridas.json"
+    ],
+    "borrados": []
+  }
+}

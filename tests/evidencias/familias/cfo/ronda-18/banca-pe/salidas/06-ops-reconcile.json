@@ -1,0 +1,32 @@
+{
+  "n": 6,
+  "agente": "clara",
+  "comando": "ops-reconcile",
+  "argumento": "",
+  "inicio": "2026-12-05T03:31:39",
+  "estado": "success",
+  "error": false,
+  "segundos": 43,
+  "turnos": 16,
+  "tokens": 884892,
+  "tokens_salida": 6061,
+  "costo_usd": 0.2769927,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/corridas/finanzas/2026-12-04-ops-reconcile-1.html",
+      ".criterio/corridas/finanzas/2026-12-04-ops-reconcile-1.md",
+      ".criterio/en-curso/<sesion>.json",
+      "estado-finanzas/20710000019-banco-ribera/cierre/2026-09/reporte-ops-reconcile.md",
+      "estado-finanzas/20710000019-banco-ribera/corridas/2026-10-06-ops-reconcile-1.md",
+      "estado-finanzas/20710000019-banco-ribera/corridas/salida-ops-reconcile.md"
+    ],
+    "modificados": [
+      ".criterio/corridas/finanzas/corridas.json",
+      ".criterio/finanzas/20710000019/config.json",
+      "estado-finanzas/20710000019-banco-ribera/cierre/2026-09/resultados.json",
+      "estado-finanzas/20710000019-banco-ribera/corridas.json"
+    ],
+    "borrados": []
+  }
+}

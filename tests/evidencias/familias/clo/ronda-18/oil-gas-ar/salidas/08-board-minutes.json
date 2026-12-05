@@ -1,0 +1,30 @@
+{
+  "n": 8,
+  "agente": "fidel",
+  "comando": "board-minutes",
+  "argumento": "",
+  "inicio": "2026-12-05T03:18:21",
+  "estado": "success",
+  "error": false,
+  "segundos": 20,
+  "turnos": 7,
+  "tokens": 352368,
+  "tokens_salida": 2984,
+  "costo_usd": 0.13375700000000001,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/corridas/legal/2026-12-04-board-minutes-1.html",
+      ".criterio/corridas/legal/2026-12-04-board-minutes-1.md",
+      ".criterio/en-curso/<sesion>.json",
+      "estado-legal/30716882043-petrolera-de-la-cuenca-neuquina-sintetic/contratos/reporte-board-minutes.md",
+      "estado-legal/30716882043-petrolera-de-la-cuenca-neuquina-sintetic/corridas/2026-10-06-board-minutes-1.md",
+      "estado-legal/30716882043-petrolera-de-la-cuenca-neuquina-sintetic/corridas/salida-board-minutes.md"
+    ],
+    "modificados": [
+      ".criterio/corridas/legal/corridas.json",
+      "estado-legal/30716882043-petrolera-de-la-cuenca-neuquina-sintetic/corridas.json"
+    ],
+    "borrados": []
+  }
+}

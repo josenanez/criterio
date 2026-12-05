@@ -1,0 +1,28 @@
+{
+  "n": 12,
+  "agente": "ariadna",
+  "comando": "regulatory-reports",
+  "argumento": "",
+  "inicio": "2026-12-05T02:52:51",
+  "estado": "success",
+  "error": false,
+  "segundos": 19,
+  "turnos": 9,
+  "tokens": 402819,
+  "tokens_salida": 2490,
+  "costo_usd": 0.13492150000000003,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-datos/901666888-banco-control-de-datos-sintetico/calidad/2026-11/reporte-regulatory-reports.md",
+      "estado-datos/901666888-banco-control-de-datos-sintetico/corridas/2026-11-25-regulatory-reports-1.md",
+      "estado-datos/901666888-banco-control-de-datos-sintetico/corridas/salida-regulatory-reports.md"
+    ],
+    "modificados": [
+      ".criterio/rastro-errores.log",
+      "estado-datos/901666888-banco-control-de-datos-sintetico/corridas.json"
+    ],
+    "borrados": []
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "entidad": "Banco Cordillera Sintético",
+  "agentes": [
+    "ariadna"
+  ],
+  "tokens": 1123140,
+  "enfocada": [
+    "regulatory-reports"
+  ],
+  "senales": {
+    "esperadas": 2,
+    "acertadas": 2,
+    "de_mas": [],
+    "faltantes": []
+  },
+  "extraccion": {
+    "campos": 0,
+    "bien": 0,
+    "mal": []
+  }
+}

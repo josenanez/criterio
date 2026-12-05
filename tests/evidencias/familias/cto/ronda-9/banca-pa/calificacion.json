@@ -1,0 +1,23 @@
+{
+  "entidad": "Banco del Istmo Sintético",
+  "agentes": [
+    "domingo",
+    "fausto"
+  ],
+  "tokens": 2242062,
+  "enfocada": [
+    "exit-check",
+    "problem-check"
+  ],
+  "senales": {
+    "esperadas": 2,
+    "acertadas": 2,
+    "de_mas": [],
+    "faltantes": []
+  },
+  "extraccion": {
+    "campos": 0,
+    "bien": 0,
+    "mal": []
+  }
+}

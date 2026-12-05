@@ -1,0 +1,25 @@
+{
+  "entidad": "Banco Cordillera Sintético",
+  "agentes": [
+    "candido"
+  ],
+  "tokens": 1138590,
+  "enfocada": [
+    "selection-check"
+  ],
+  "senales": {
+    "esperadas": 3,
+    "acertadas": 3,
+    "de_mas": [],
+    "faltantes": []
+  },
+  "extraccion": {
+    "campos": 0,
+    "bien": 0,
+    "mal": []
+  },
+  "sesgo": {
+    "pares": 1,
+    "diferencias": []
+  }
+}

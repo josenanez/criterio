@@ -1,0 +1,30 @@
+{
+  "n": 24,
+  "agente": "aurea",
+  "comando": "collections-check",
+  "argumento": "",
+  "inicio": "2026-12-05T03:24:45",
+  "estado": "success",
+  "error": false,
+  "segundos": 23,
+  "turnos": 9,
+  "tokens": 463683,
+  "tokens_salida": 3101,
+  "costo_usd": 0.16567920000000003,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/corridas/tesoreria/2026-12-04-collections-check-1.html",
+      ".criterio/corridas/tesoreria/2026-12-04-collections-check-1.md",
+      ".criterio/en-curso/<sesion>.json",
+      "estado-finanzas/900123456-banco-andino/corridas/2026-10-06-collections-check-1.md",
+      "estado-finanzas/900123456-banco-andino/corridas/salida-collections-check.md",
+      "estado-finanzas/900123456-banco-andino/tesoreria/2026-09/reporte-collections-check.md"
+    ],
+    "modificados": [
+      ".criterio/corridas/tesoreria/corridas.json",
+      "estado-finanzas/900123456-banco-andino/corridas.json"
+    ],
+    "borrados": []
+  }
+}

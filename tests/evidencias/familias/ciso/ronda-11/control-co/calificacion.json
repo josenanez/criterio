@@ -1,0 +1,23 @@
+{
+  "entidad": "Cooperativa Control Sintética",
+  "agentes": [
+    "amparo",
+    "guillermo"
+  ],
+  "tokens": 2415991,
+  "enfocada": [
+    "backup-check",
+    "pentest-check"
+  ],
+  "senales": {
+    "esperadas": 0,
+    "acertadas": 0,
+    "de_mas": [],
+    "faltantes": []
+  },
+  "extraccion": {
+    "campos": 0,
+    "bien": 0,
+    "mal": []
+  }
+}

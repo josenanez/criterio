@@ -1,0 +1,28 @@
+{
+  "n": 5,
+  "agente": "lucia",
+  "comando": "price-check",
+  "argumento": "",
+  "inicio": "2026-12-05T02:19:44",
+  "estado": "success",
+  "error": false,
+  "segundos": 20,
+  "turnos": 10,
+  "tokens": 459859,
+  "tokens_salida": 2481,
+  "costo_usd": 0.14352760000000003,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      ".criterio/rastro-errores.log",
+      "estado-mercadeo/ccm220101zz9-consumo-control-de-mercadeo-sintetico/corridas/2026-11-25-price-check-1.md",
+      "estado-mercadeo/ccm220101zz9-consumo-control-de-mercadeo-sintetico/corridas/salida-price-check.md",
+      "estado-mercadeo/ccm220101zz9-consumo-control-de-mercadeo-sintetico/piezas/2026-10/reporte-price-check.md"
+    ],
+    "modificados": [
+      "estado-mercadeo/ccm220101zz9-consumo-control-de-mercadeo-sintetico/corridas.json"
+    ],
+    "borrados": []
+  }
+}

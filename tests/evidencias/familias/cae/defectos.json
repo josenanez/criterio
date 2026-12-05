@@ -156,6 +156,32 @@
       ],
       "verificacion": "control-co",
       "ronda_verificacion": 1
+    },
+    {
+      "id": "CAE-6",
+      "ronda": 9,
+      "carpeta": "banca-pa",
+      "agentes": [
+        "justo"
+      ],
+      "origen": "material",
+      "commit": "37cb546e",
+      "estado": "verificado",
+      "es": {
+        "que": "El tamaño mínimo de una muestra estaba solo en la clave, y la metodología del material, al agregarlo, lo limitaba a las muestras estadísticas; work-setup tampoco lo pedía. Justo no comparó una muestra de juicio de 12.",
+        "correccion": "La metodología dice que ninguna muestra, aleatoria o de juicio, baja de 25, y work-setup y audit-methodology piden sampling.min_size. Corrido otra vez, 2 de 2."
+      },
+      "en": {
+        "que": "The minimum sample size was only in the answer key, and when the methodology in the material added it, it covered statistical samples only; work-setup did not ask for it either. Justo did not compare a judgmental sample of 12.",
+        "correccion": "The methodology says no sample, random or judgmental, goes below 25, and work-setup and audit-methodology ask for sampling.min_size. Run again, 2 of 2."
+      },
+      "fallas": [
+        [
+          9,
+          "banca-pa",
+          "sample_below_minimum · tamano:at_2026_10:conciliaciones"
+        ]
+      ]
     }
   ]
 }

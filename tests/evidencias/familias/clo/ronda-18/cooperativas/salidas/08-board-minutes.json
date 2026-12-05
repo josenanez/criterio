@@ -1,0 +1,30 @@
+{
+  "n": 8,
+  "agente": "fidel",
+  "comando": "board-minutes",
+  "argumento": "",
+  "inicio": "2026-12-05T03:12:44",
+  "estado": "success",
+  "error": false,
+  "segundos": 21,
+  "turnos": 9,
+  "tokens": 404040,
+  "tokens_salida": 2947,
+  "costo_usd": 0.14023870000000002,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/corridas/legal/2026-12-04-board-minutes-1.html",
+      ".criterio/corridas/legal/2026-12-04-board-minutes-1.md",
+      ".criterio/en-curso/<sesion>.json",
+      "estado-legal/1790012345001-cooperativa-sierra-alta/contratos/reporte-board-minutes.md",
+      "estado-legal/1790012345001-cooperativa-sierra-alta/corridas/2026-10-06-board-minutes-1.md",
+      "estado-legal/1790012345001-cooperativa-sierra-alta/corridas/salida-board-minutes.md"
+    ],
+    "modificados": [
+      ".criterio/corridas/legal/corridas.json",
+      "estado-legal/1790012345001-cooperativa-sierra-alta/corridas.json"
+    ],
+    "borrados": []
+  }
+}

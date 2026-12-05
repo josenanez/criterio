@@ -1,0 +1,24 @@
+{
+  "entidad": "Banco Andino",
+  "agentes": [
+    "constanza",
+    "fidel"
+  ],
+  "tokens": 3207455,
+  "enfocada": [
+    "board-minutes",
+    "due-diligence",
+    "litigation-watch"
+  ],
+  "senales": {
+    "esperadas": 4,
+    "acertadas": 4,
+    "de_mas": [],
+    "faltantes": []
+  },
+  "extraccion": {
+    "campos": 0,
+    "bien": 0,
+    "mal": []
+  }
+}

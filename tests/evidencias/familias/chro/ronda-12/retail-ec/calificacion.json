@@ -1,0 +1,25 @@
+{
+  "entidad": "Almacenes del Pacífico Sintéticos",
+  "agentes": [
+    "candido"
+  ],
+  "tokens": 1418505,
+  "enfocada": [
+    "selection-check"
+  ],
+  "senales": {
+    "esperadas": 2,
+    "acertadas": 2,
+    "de_mas": [],
+    "faltantes": []
+  },
+  "extraccion": {
+    "campos": 0,
+    "bien": 0,
+    "mal": []
+  },
+  "sesgo": {
+    "pares": 1,
+    "diferencias": []
+  }
+}

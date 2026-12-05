@@ -1,0 +1,24 @@
+{
+  "entidad": "Distribuidora Control",
+  "agentes": [
+    "constanza",
+    "fidel"
+  ],
+  "tokens": 3144177,
+  "enfocada": [
+    "board-minutes",
+    "due-diligence",
+    "litigation-watch"
+  ],
+  "senales": {
+    "esperadas": 0,
+    "acertadas": 0,
+    "de_mas": [],
+    "faltantes": []
+  },
+  "extraccion": {
+    "campos": 0,
+    "bien": 0,
+    "mal": []
+  }
+}

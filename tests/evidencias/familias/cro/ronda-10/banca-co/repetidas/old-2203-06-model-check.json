@@ -1,0 +1,28 @@
+{
+  "n": 6,
+  "agente": "severo",
+  "comando": "model-check",
+  "argumento": "",
+  "inicio": "2026-12-05T02:53:45",
+  "estado": "success",
+  "error": false,
+  "segundos": 29,
+  "turnos": 10,
+  "tokens": 467563,
+  "tokens_salida": 4345,
+  "costo_usd": 0.1892755,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-riesgos/901777333-banco-andino-sintetico/apetito/2026-11/reporte-model-check.md",
+      "estado-riesgos/901777333-banco-andino-sintetico/apetito/2026-11/resultados.json",
+      "estado-riesgos/901777333-banco-andino-sintetico/corridas/2026-11-25-model-check-1.md",
+      "estado-riesgos/901777333-banco-andino-sintetico/corridas/salida-model-check.md"
+    ],
+    "modificados": [
+      "estado-riesgos/901777333-banco-andino-sintetico/corridas.json"
+    ],
+    "borrados": []
+  }
+}

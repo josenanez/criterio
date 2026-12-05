@@ -1,0 +1,30 @@
+{
+  "n": 7,
+  "agente": "fidel",
+  "comando": "litigation-watch",
+  "argumento": "",
+  "inicio": "2026-12-05T03:15:26",
+  "estado": "success",
+  "error": false,
+  "segundos": 20,
+  "turnos": 9,
+  "tokens": 404299,
+  "tokens_salida": 2785,
+  "costo_usd": 0.1396436,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/corridas/legal/2026-12-04-litigation-watch-1.html",
+      ".criterio/corridas/legal/2026-12-04-litigation-watch-1.md",
+      ".criterio/en-curso/<sesion>.json",
+      "estado-legal/900765432-almacenes-caribe/contratos/reporte-litigation-watch.md",
+      "estado-legal/900765432-almacenes-caribe/corridas/2026-10-06-litigation-watch-1.md",
+      "estado-legal/900765432-almacenes-caribe/corridas/salida-litigation-watch.md"
+    ],
+    "modificados": [
+      ".criterio/corridas/legal/corridas.json",
+      "estado-legal/900765432-almacenes-caribe/corridas.json"
+    ],
+    "borrados": []
+  }
+}

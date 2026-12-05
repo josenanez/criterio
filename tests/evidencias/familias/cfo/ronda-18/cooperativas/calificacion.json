@@ -1,0 +1,24 @@
+{
+  "entidad": "Cooperativa Sierra Alta",
+  "agentes": [
+    "aurea",
+    "clara"
+  ],
+  "tokens": 2827039,
+  "enfocada": [
+    "acquirer-check",
+    "collections-check",
+    "ops-reconcile"
+  ],
+  "senales": {
+    "esperadas": 4,
+    "acertadas": 4,
+    "de_mas": [],
+    "faltantes": []
+  },
+  "extraccion": {
+    "campos": 0,
+    "bien": 0,
+    "mal": []
+  }
+}

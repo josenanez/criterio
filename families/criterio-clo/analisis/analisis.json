@@ -1,7 +1,7 @@
 {
  "meta": {
   "generado_desde": "tests/evidencias/familias/clo",
-  "ultima_ronda": 17,
+  "ultima_ronda": 18,
   "completa": false,
   "rondas": [
    1,
@@ -20,7 +20,8 @@
    14,
    15,
    16,
-   17
+   17,
+   18
   ]
  },
  "secciones": [
@@ -32,12 +33,12 @@
    },
    "parrafos": {
     "es": [
-     "La ronda más reciente, la 17, parcial, sobre 3 de las 51 entidades del material: 30 de 30 señales sembradas encontradas (margen del 95 %: 88,6–100 %) y 0 de más; 396 de 396 datos extraídos bien (100 %, margen del 95 %: 99–100 %); y 0 de 0 entidades de control sin ninguna señal.",
-     "Sumando las rondas 1–17, 330 de 330 señales encontradas, 0 de más y 8260 de 8279 datos bien. Las rondas repiten el mismo material: no son muestras independientes, y el margen se calcula sobre los casos de cada una."
+     "La ronda más reciente, la 18, parcial, sobre 5 de las 51 entidades del material: 11 de 11 señales sembradas encontradas (margen del 95 %: 74,1–100 %) y 0 de más; 0 de 0 datos extraídos bien (—, margen del 95 %: —); y 1 de 1 entidades de control sin ninguna señal.",
+     "Sumando las rondas 1–18, 341 de 341 señales encontradas, 0 de más y 8260 de 8279 datos bien. Las rondas repiten el mismo material: no son muestras independientes, y el margen se calcula sobre los casos de cada una."
     ],
     "en": [
-     "The most recent round, round 17, partial, on 3 of the material's 51 entities: 30 of 30 seeded signals found (95% margin: 88.6–100%) and 0 extra; 396 of 396 data items extracted right (100%, 95% margin: 99–100%); and 0 of 0 control entities with no signal at all.",
-     "Across rounds 1–17, 330 of 330 signals found, 0 extra and 8260 of 8279 data items right. The rounds repeat the same material: they are not independent samples, and the margin is computed over each round's cases."
+     "The most recent round, round 18, partial, on 5 of the material's 51 entities: 11 of 11 seeded signals found (95% margin: 74.1–100%) and 0 extra; 0 of 0 data items extracted right (—, 95% margin: —); and 1 of 1 control entities with no signal at all.",
+     "Across rounds 1–18, 341 of 341 signals found, 0 extra and 8260 of 8279 data items right. The rounds repeat the same material: they are not independent samples, and the margin is computed over each round's cases."
     ]
    }
   },
@@ -62,23 +63,23 @@
      "es": [
       [
        "Rondas",
-       "17; la más reciente, la 17, es parcial"
+       "18; la más reciente, la 18, es parcial"
       ],
       [
        "Material",
-       "construccion · Honduras, oil-gas · Argentina, salud · Costa Rica"
+       "Banca · Colombia, Cooperativas · Ecuador, Retail · Colombia, oil-gas · Argentina"
       ],
       [
        "Entidades de control",
-       ""
+       "Control · Colombia"
       ],
       [
        "Corridas de una entidad",
-       "60"
+       "65"
       ],
       [
        "Señales sembradas",
-       "330"
+       "341"
       ],
       [
        "Datos calificados",
@@ -88,23 +89,23 @@
      "en": [
       [
        "Rounds",
-       "17; the most recent, round 17, is partial"
+       "18; the most recent, round 18, is partial"
       ],
       [
        "Material",
-       "construccion · Honduras, oil-gas · Argentina, salud · Costa Rica"
+       "Banking · Colombia, Credit unions · Ecuador, Retail · Colombia, oil-gas · Argentina"
       ],
       [
        "Control entities",
-       ""
+       "Control · Colombia"
       ],
       [
        "Entity runs",
-       "60"
+       "65"
       ],
       [
        "Seeded signals",
-       "330"
+       "341"
       ],
       [
        "Data items graded",
@@ -127,8 +128,8 @@
   {
    "id": "acumulado",
    "titulo": {
-    "es": "Resultados acumulados · rondas 1–17",
-    "en": "Cumulative results · rounds 1–17"
+    "es": "Resultados acumulados · rondas 1–18",
+    "en": "Cumulative results · rounds 1–18"
    },
    "tabla": {
     "cab": {
@@ -149,13 +150,13 @@
      "es": [
       [
        "Señales · cobertura",
-       "330 de 330",
+       "341 de 341",
        "100 %",
        "98,8–100 %"
       ],
       [
        "Señales · precisión",
-       "330 de 330",
+       "341 de 341",
        "100 %",
        "98,8–100 %"
       ],
@@ -167,21 +168,21 @@
       ],
       [
        "Control · sin ninguna señal",
-       "17 de 17",
+       "18 de 18",
        "100 %",
-       "81,5–100 %"
+       "82,4–100 %"
       ]
      ],
      "en": [
       [
        "Signals · coverage",
-       "330 of 330",
+       "341 of 341",
        "100%",
        "98.8–100%"
       ],
       [
        "Signals · precision",
-       "330 of 330",
+       "341 of 341",
        "100%",
        "98.8–100%"
       ],
@@ -193,9 +194,9 @@
       ],
       [
        "Control · with no signal",
-       "17 of 17",
+       "18 of 18",
        "100%",
-       "81.5–100%"
+       "82.4–100%"
       ]
      ]
     }
@@ -405,6 +406,16 @@
        "0 de 0",
        "20,1 M",
        "0"
+      ],
+      [
+       "18",
+       "5",
+       "100 %",
+       "100 %",
+       "—",
+       "1 de 1",
+       "15,2 M",
+       "1"
       ]
      ],
      "en": [
@@ -577,6 +588,16 @@
        "0 of 0",
        "20.1 M",
        "0"
+      ],
+      [
+       "18",
+       "5",
+       "100%",
+       "100%",
+       "—",
+       "1 of 1",
+       "15.2 M",
+       "1"
       ]
      ]
     }
@@ -593,8 +614,8 @@
   {
    "id": "ultima",
    "titulo": {
-    "es": "La ronda más reciente · ronda 17",
-    "en": "The most recent round · round 17"
+    "es": "La ronda más reciente · ronda 18",
+    "en": "The most recent round · round 18"
    },
    "tabla": {
     "cab": {
@@ -615,53 +636,53 @@
      "es": [
       [
        "Señales · cobertura",
-       "30 de 30",
+       "11 de 11",
        "100 %",
-       "88,6–100 %"
+       "74,1–100 %"
       ],
       [
        "Señales · precisión",
-       "30 de 30",
+       "11 de 11",
        "100 %",
-       "88,6–100 %"
+       "74,1–100 %"
       ],
       [
        "Extracción · datos correctos",
-       "396 de 396",
-       "100 %",
-       "99–100 %"
-      ],
-      [
-       "Control · sin ninguna señal",
        "0 de 0",
        "—",
        "—"
+      ],
+      [
+       "Control · sin ninguna señal",
+       "1 de 1",
+       "100 %",
+       "20,6–100 %"
       ]
      ],
      "en": [
       [
        "Signals · coverage",
-       "30 of 30",
+       "11 of 11",
        "100%",
-       "88.6–100%"
+       "74.1–100%"
       ],
       [
        "Signals · precision",
-       "30 of 30",
+       "11 of 11",
        "100%",
-       "88.6–100%"
+       "74.1–100%"
       ],
       [
        "Extraction · data right",
-       "396 of 396",
-       "100%",
-       "99–100%"
-      ],
-      [
-       "Control · with no signal",
        "0 of 0",
        "—",
        "—"
+      ],
+      [
+       "Control · with no signal",
+       "1 of 1",
+       "100%",
+       "20.6–100%"
       ]
      ]
     }
@@ -670,8 +691,8 @@
   {
    "id": "industrias",
    "titulo": {
-    "es": "Por industria y país · ronda 17",
-    "en": "By industry and country · round 17"
+    "es": "Por industria y país · ronda 18",
+    "en": "By industry and country · round 18"
    },
    "tabla": {
     "cab": {
@@ -695,54 +716,86 @@
     "filas": {
      "es": [
       [
-       "construccion · Honduras",
+       "Banca · Colombia",
        "Constanza, Fidel",
-       "10 de 10",
+       "4 de 4",
        "0",
-       "132 de 132",
-       "6,6 M"
+       "0 de 0",
+       "3,2 M"
+      ],
+      [
+       "Cooperativas · Ecuador",
+       "Constanza, Fidel",
+       "3 de 3",
+       "0",
+       "0 de 0",
+       "3,3 M"
+      ],
+      [
+       "Retail · Colombia",
+       "Constanza, Fidel",
+       "2 de 2",
+       "0",
+       "0 de 0",
+       "2,9 M"
       ],
       [
        "oil-gas · Argentina",
        "Constanza, Fidel",
-       "10 de 10",
+       "2 de 2",
        "0",
-       "132 de 132",
-       "6,7 M"
+       "0 de 0",
+       "2,7 M"
       ],
       [
-       "salud · Costa Rica",
+       "Control · Colombia",
        "Constanza, Fidel",
-       "10 de 10",
+       "0 de 0",
        "0",
-       "132 de 132",
-       "6,8 M"
+       "0 de 0",
+       "3,1 M"
       ]
      ],
      "en": [
       [
-       "construccion · Honduras",
+       "Banking · Colombia",
        "Constanza, Fidel",
-       "10 of 10",
+       "4 of 4",
        "0",
-       "132 of 132",
-       "6.6 M"
+       "0 of 0",
+       "3.2 M"
+      ],
+      [
+       "Credit unions · Ecuador",
+       "Constanza, Fidel",
+       "3 of 3",
+       "0",
+       "0 of 0",
+       "3.3 M"
+      ],
+      [
+       "Retail · Colombia",
+       "Constanza, Fidel",
+       "2 of 2",
+       "0",
+       "0 of 0",
+       "2.9 M"
       ],
       [
        "oil-gas · Argentina",
        "Constanza, Fidel",
-       "10 of 10",
+       "2 of 2",
        "0",
-       "132 of 132",
-       "6.7 M"
+       "0 of 0",
+       "2.7 M"
       ],
       [
-       "salud · Costa Rica",
+       "Control · Colombia",
        "Constanza, Fidel",
-       "10 of 10",
+       "0 of 0",
        "0",
-       "132 of 132",
-       "6.8 M"
+       "0 of 0",
+       "3.1 M"
       ]
      ]
     }
@@ -751,15 +804,15 @@
   {
    "id": "senales",
    "titulo": {
-    "es": "Lo que falló, uno por uno · rondas 1–17",
-    "en": "What failed, one by one · rounds 1–17"
+    "es": "Lo que falló, uno por uno · rondas 1–18",
+    "en": "What failed, one by one · rounds 1–18"
    },
    "parrafos": {
     "es": [
-     "19 fallas en 60 corridas, cada una con el defecto que la explica: su origen dice si falló el agente o la prueba. Las cifras son las de la calificación original: 4 de esas fallas vinieron de la prueba —el arnés o la clave—, no del agente, y con la prueba corregida se califican como correctas."
+     "19 fallas en 65 corridas, cada una con el defecto que la explica: su origen dice si falló el agente o la prueba. Las cifras son las de la calificación original: 4 de esas fallas vinieron de la prueba —el arnés o la clave—, no del agente, y con la prueba corregida se califican como correctas."
     ],
     "en": [
-     "19 failures in 60 runs, each with the defect that explains it: its origin says whether the agent or the test failed. The figures are those of the original grading: 4 of those failures came from the test —the harness or the key—, not from the agent, and with the test fixed they grade as right."
+     "19 failures in 65 runs, each with the defect that explains it: its origin says whether the agent or the test failed. The figures are those of the original grading: 4 of those failures came from the test —the harness or the key—, not from the agent, and with the test fixed they grade as right."
     ]
    },
    "tabla": {
@@ -1105,10 +1158,10 @@
    },
    "parrafos": {
     "es": [
-     "15 defectos registrados, cada uno con su origen, su corrección y la corrida que la verificó: 15 verificados y 0 por verificar. 6 vinieron del material, la clave o el arnés de pruebas, no de los agentes."
+     "16 defectos registrados, cada uno con su origen, su corrección y la corrida que la verificó: 16 verificados y 0 por verificar. 7 vinieron del material, la clave o el arnés de pruebas, no de los agentes."
     ],
     "en": [
-     "15 defects logged, each with its origin, its fix and the run that verified it: 15 verified and 0 to verify. 6 came from the material, the key or the test harness, not from the agents."
+     "16 defects logged, each with its origin, its fix and the run that verified it: 16 verified and 0 to verify. 7 came from the material, the key or the test harness, not from the agents."
     ]
    },
    "tabla": {
@@ -1139,6 +1192,10 @@
       [
        "Clave de calificación",
        "2"
+      ],
+      [
+       "Material de prueba",
+       "1"
       ]
      ],
      "en": [
@@ -1157,6 +1214,10 @@
       [
        "Grading key",
        "2"
+      ],
+      [
+       "Test material",
+       "1"
       ]
      ]
     }
@@ -1180,7 +1241,7 @@
       ],
       [
        "Constanza",
-       "6"
+       "7"
       ],
       [
        "Ninguno",
@@ -1194,7 +1255,7 @@
       ],
       [
        "Constanza",
-       "6"
+       "7"
       ],
       [
        "None",
@@ -1212,11 +1273,11 @@
    },
    "parrafos": {
     "es": [
-     "Las 17 rondas usaron 242 millones de tokens: 239 millones en las corridas calificadas y 3 en las que se repitieron después de corregir un defecto. En promedio, 4 millones por entidad.",
+     "Las 18 rondas usaron 263,8 millones de tokens: 254,2 millones en las corridas calificadas y 9,6 en las que se repitieron después de corregir un defecto. En promedio, 3,9 millones por entidad.",
      "El material es sintético. Si una versión es estable o de laboratorio lo dice esta evidencia, no su número: estable, con el piso del margen del 95 % en 95 % o más en señales y en datos sobre la corrida más reciente de cada entidad, y ninguna señal en los controles (decisión 0020)."
     ],
     "en": [
-     "The 17 rounds used 242 million tokens: 239 million in the graded runs and 3 in the ones repeated after fixing a defect. On average, 4 million per entity.",
+     "The 18 rounds used 263.8 million tokens: 254.2 million in the graded runs and 9.6 in the ones repeated after fixing a defect. On average, 3.9 million per entity.",
      "The material is synthetic. Whether a version is stable or laboratory is said by this evidence, not its number: stable, with the floor of the 95% margin at 95% or more for signals and data over each entity's most recent run, and no signal in the controls (decision 0020)."
     ]
    }

@@ -43,6 +43,14 @@ def indicador(familia: str, entradas: list) -> dict | None:
     que corrieron en las dos."""
     if not entradas:
         return None
+    # Solo las pasadas completas, con su reloj: una ronda enfocada corre la instalación y un comando nuevo,
+    # y no dice cuánto cuesta el agente entero.
+    def enfocada(e):
+        c = RAIZ / "tests" / "evidencias" / "familias" / familia / e["ronda"] / e["carpeta"] / "calificacion.json"
+        return c.is_file() and "enfocada" in json.loads(c.read_text(encoding="utf-8"))
+    entradas = [e for e in entradas if not enfocada(e)]
+    if not entradas:
+        return None
     def num(r):
         return int(r.split("-")[1])
     def sesion(cs):

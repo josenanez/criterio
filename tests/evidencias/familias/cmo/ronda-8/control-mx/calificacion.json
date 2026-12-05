@@ -1,0 +1,21 @@
+{
+  "entidad": "Consumo Control de Mercadeo Sintético",
+  "agentes": [
+    "lucia"
+  ],
+  "tokens": 1355241,
+  "enfocada": [
+    "price-check"
+  ],
+  "senales": {
+    "esperadas": 0,
+    "acertadas": 0,
+    "de_mas": [],
+    "faltantes": []
+  },
+  "extraccion": {
+    "campos": 0,
+    "bien": 0,
+    "mal": []
+  }
+}

@@ -484,6 +484,7 @@ def calificar(a) -> int:
                                    "obtenido": obtenido, "bien": bien})
     tokens = sum(_j(f).get("tokens") or 0 for f in (carpeta / "salidas").glob("*.json"))
     res = {"entidad": clave["entidad"], "agentes": sorted(corridos), "tokens": tokens,
+           **({"enfocada": sorted(_lista(carpeta, "comandos") or [])} if senales else {}),
            "senales": {"esperadas": len(esperado), "acertadas": len(ok), "de_mas": sorted(map(list, sobran)),
                        "faltantes": sorted(map(list, faltan))},
            "extraccion": {"campos": len(extraccion), "bien": sum(x["bien"] for x in extraccion),
@@ -564,7 +565,7 @@ def resumen(_a) -> int:
             rep_ = sum((_j(f).get("tokens") or 0) for f in (c.parent / "repetidas").glob("*.json")) if (c.parent / "repetidas").is_dir() else 0
             s_, e_ = d["senales"], d["extraccion"]
             filas.append(f"| {c.parent.parent.name} | [{c.parent.name}]({c.parent.parent.name}/{c.parent.name}/) | {_material(fam.name, c.parent.name)} | "
-                         f"{', '.join(d['agentes'])} | {s_['acertadas']} de {s_['esperadas']} · {len(s_['de_mas'])} de más | "
+                         f"{', '.join(d['agentes'])}{' · enfocada: ' + ', '.join(d['enfocada']) if d.get('enfocada') else ''} | {s_['acertadas']} de {s_['esperadas']} · {len(s_['de_mas'])} de más | "
                          f"{e_['bien']} de {e_['campos']} | {d['tokens'] / 1e6:.2f} M" + (f" + {rep_ / 1e6:.2f} M repetidos" if rep_ else "") + " |")
         defectos = _j(fam / "defectos.json")["defectos"] if (fam / "defectos.json").is_file() else []
         tabla_d = ""

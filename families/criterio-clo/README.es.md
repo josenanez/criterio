@@ -377,13 +377,13 @@ señal que tiene que levantar, con el mismo detalle, **y qué no prueba el mater
 
 | País | Desde | Entidades del material | Rondas | Señales | Datos | La contratación pública |
 |---|---|---|---|---:|---:|---|
-| **Colombia** | ronda 1 | banca, retail, entidad pública, control | 1–3, 7 | 24 de 24 | 545 de 548 | SECOP II · publicación en 3 días hábiles · garantía mínima del 10 % (F-03, F-04) |
-| **Ecuador** | ronda 2 | cooperativas, minería, entidad pública, control | 2–3, 7 | 20 de 20 | 569 de 571 | SOCE · COMPRASPÚBLICAS · garantía mínima del 5 %, sobre el umbral de la política (F-05) |
+| **Colombia** | ronda 1 | banca, retail, entidad pública, control | 1–3, 7, 18 | 11 de 11 | 151 de 152 | SECOP II · publicación en 3 días hábiles · garantía mínima del 10 % (F-03, F-04) |
+| **Ecuador** | ronda 2 | cooperativas, minería, entidad pública, control | 2–3, 7, 18 | 14 de 14 | 416 de 418 | SOCE · COMPRASPÚBLICAS · garantía mínima del 5 %, sobre el umbral de la política (F-05) |
 | **Perú** | ronda 4 | banca, minería, entidad pública, control | 4, 7 | 21 de 21 | 568 de 569 | SEACE · garantía mínima del 10 % (F-06) |
 | **Chile** | ronda 4 | retail, minería, entidad pública, control | 4, 7 | 21 de 21 | 548 de 548 | Mercado Público · publicación en 1 días naturales · garantía mínima del 5 %, sobre el umbral de la política (F-07, F-08) |
 | **México** | ronda 5 | banca, retail, entidad pública, control | 5, 7 | 23 de 23 | 547 de 548 | Compras MX · garantía entregada en 10 días naturales (F-09) |
 | **Brasil** | ronda 6 | banca, retail, entidad pública, control | 6–7 | 24 de 24 | 548 de 548 | PNCP · publicación en 20 días hábiles (10 en la directa) · garantía hasta el 5 %, hasta el 10 % justificada (F-10) |
-| **Argentina** | ronda 8 | banca, retail, entidad pública, oil-gas, control | 8, 17 | 35 de 35 | 680 de 680 | COMPR.AR · garantía mínima del 10 % · garantía entregada en 5 días hábiles (F-11) |
+| **Argentina** | ronda 8 | banca, retail, entidad pública, oil-gas, control | 8, 17–18 | 27 de 27 | 548 de 548 | COMPR.AR · garantía mínima del 10 % · garantía entregada en 5 días hábiles (F-11) |
 | **Panamá** | ronda 9 | banca, retail, entidad pública, control | 9 | 24 de 24 | 569 de 569 | PanamaCompra · garantía exigida desde 50 000 (F-12) |
 | **Guatemala** | ronda 10 | banca, retail, entidad pública, control | 10, 16 | 22 de 22 | 552 de 552 | GUATECOMPRAS · garantía mínima del 10 % (F-16) |
 | **Costa Rica** | ronda 11 | banca, retail, entidad pública, salud, control | 11, 17 | 33 de 33 | 701 de 701 | SICOP · garantía mínima del 5 % · garantía hasta el 10 % (F-13) |

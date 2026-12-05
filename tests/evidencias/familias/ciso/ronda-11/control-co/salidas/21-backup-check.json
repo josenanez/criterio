@@ -1,0 +1,30 @@
+{
+  "n": 21,
+  "agente": "amparo",
+  "comando": "backup-check",
+  "argumento": "",
+  "inicio": "2026-12-05T02:17:16",
+  "estado": "success",
+  "error": false,
+  "segundos": 17,
+  "turnos": 7,
+  "tokens": 350963,
+  "tokens_salida": 2063,
+  "costo_usd": 0.12151510000000001,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/corridas/resiliencia/2026-12-04-backup-check-1.html",
+      ".criterio/corridas/resiliencia/2026-12-04-backup-check-1.md",
+      ".criterio/en-curso/<sesion>.json",
+      "estado-seguridad/900777888-cooperativa-control-sintetica/corridas/2026-10-15-backup-check-1.md",
+      "estado-seguridad/900777888-cooperativa-control-sintetica/corridas/salida-backup-check.md",
+      "estado-seguridad/900777888-cooperativa-control-sintetica/resiliencia/2026-10/reporte-backup-check.md"
+    ],
+    "modificados": [
+      ".criterio/corridas/resiliencia/corridas.json",
+      "estado-seguridad/900777888-cooperativa-control-sintetica/corridas.json"
+    ],
+    "borrados": []
+  }
+}

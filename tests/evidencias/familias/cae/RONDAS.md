@@ -24,6 +24,9 @@ Cada fila es una entidad del material corrida por los agentes con `tests/ronda_f
 | ronda-7 | [publica-co](ronda-7/publica-co/) | publica · CO | justo, prudencia, remedios | 26 de 26 · 0 de más | 72 de 72 | 10.54 M |
 | ronda-8 | [energia-pa](ronda-8/energia-pa/) | energia · PA | justo, prudencia, remedios | 26 de 26 · 0 de más | 72 de 72 | 10.59 M |
 | ronda-8 | [mineria-pe](ronda-8/mineria-pe/) | mineria · PE | justo, prudencia, remedios | 26 de 26 · 0 de más | 72 de 72 | 7.79 M |
+| ronda-9 | [banca-co](ronda-9/banca-co/) | banca · CO | justo · enfocada: sample-check | 2 de 2 · 0 de más | 0 de 0 | 1.19 M |
+| ronda-9 | [banca-pa](ronda-9/banca-pa/) | banca · PA | justo · enfocada: sample-check | 2 de 2 · 0 de más | 0 de 0 | 1.20 M + 1.35 M repetidos |
+| ronda-9 | [control-pe](ronda-9/control-pe/) | control · PE | justo · enfocada: sample-check | 0 de 0 · 0 de más | 0 de 0 | 1.45 M |
 
 ## Los defectos que encontraron
 
@@ -36,3 +39,4 @@ Cada uno con su origen y el commit que lo corrige, desde `defectos.json`. Se da 
 | CAE-3 | 1 | banca-co | la clave de respuestas | La clave esperaba el título del hallazgo del revisor fiscal acortado, «Horas extra sin aprobación»; el informe dice «horas extra pagadas sin aprobación», y así lo registró Remedios. | La clave toma el título como lo dice el informe. | 4d4b99a1 | corregido y verificado |
 | CAE-4 | 1 | banca-co | las instrucciones del agente | Las instrucciones de Justo y de Remedios no decían qué va en `reviewed`, y los dos listaron ahí todos los documentos que procesaron, también los citados en otro campo. | Las dos instrucciones dicen que `reviewed` lleva solo los documentos procesados que no traen nada para la ficha, y que un documento citado en otro campo no va ahí. | 4d4b99a1 | corregido y verificado |
 | CAE-5 | 1 | seguros-br | las instrucciones del agente | Prudencia listó en `reviewed` las tablas del plan —el universo, la matriz de riesgos y el plan anual—, que procesa el motor y no pasan por la ficha. La instrucción decía «los documentos que se procesaron» sin distinguirlas. | La instrucción de cada uno de los tres agentes nombra las tablas que procesa el motor y dice que no van en `reviewed`. | 24f39616 | corregido y verificado |
+| CAE-6 | 9 | banca-pa | los datos de prueba | El tamaño mínimo de una muestra estaba solo en la clave, y la metodología del material, al agregarlo, lo limitaba a las muestras estadísticas; work-setup tampoco lo pedía. Justo no comparó una muestra de juicio de 12. | La metodología dice que ninguna muestra, aleatoria o de juicio, baja de 25, y work-setup y audit-methodology piden sampling.min_size. Corrido otra vez, 2 de 2. | 37cb546e | corregido y verificado |

@@ -1,0 +1,24 @@
+{
+  "entidad": "Banco Ribera",
+  "agentes": [
+    "aurea",
+    "clara"
+  ],
+  "tokens": 3351440,
+  "enfocada": [
+    "acquirer-check",
+    "collections-check",
+    "ops-reconcile"
+  ],
+  "senales": {
+    "esperadas": 3,
+    "acertadas": 3,
+    "de_mas": [],
+    "faltantes": []
+  },
+  "extraccion": {
+    "campos": 0,
+    "bien": 0,
+    "mal": []
+  }
+}

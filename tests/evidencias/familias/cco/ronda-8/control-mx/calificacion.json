@@ -1,0 +1,21 @@
+{
+  "entidad": "Comercial Control de México",
+  "agentes": [
+    "valeria"
+  ],
+  "tokens": 1335056,
+  "enfocada": [
+    "price-list-check"
+  ],
+  "senales": {
+    "esperadas": 0,
+    "acertadas": 0,
+    "de_mas": [],
+    "faltantes": []
+  },
+  "extraccion": {
+    "campos": 0,
+    "bien": 0,
+    "mal": []
+  }
+}

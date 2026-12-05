@@ -375,13 +375,13 @@ every family, in [`docs/pruebas.md`](../../docs/pruebas.md).
 
 | Country | Since | Material entities | Rounds | Signals | Fields | Public procurement |
 |---|---|---|---|---:|---:|---|
-| **Colombia** | round 1 | banking, retail, public entity, control | 1–3, 7 | 24 of 24 | 545 of 548 | SECOP II · published within 3 business days · minimum guarantee of 10 % (F-03, F-04) |
-| **Ecuador** | round 2 | cooperatives, mining, public entity, control | 2–3, 7 | 20 of 20 | 569 of 571 | SOCE · COMPRASPÚBLICAS · minimum guarantee of 5 %, above the policy threshold (F-05) |
+| **Colombia** | round 1 | banking, retail, public entity, control | 1–3, 7, 18 | 11 of 11 | 151 of 152 | SECOP II · published within 3 business days · minimum guarantee of 10 % (F-03, F-04) |
+| **Ecuador** | round 2 | cooperatives, mining, public entity, control | 2–3, 7, 18 | 14 of 14 | 416 of 418 | SOCE · COMPRASPÚBLICAS · minimum guarantee of 5 %, above the policy threshold (F-05) |
 | **Peru** | round 4 | banking, mining, public entity, control | 4, 7 | 21 of 21 | 568 of 569 | SEACE · minimum guarantee of 10 % (F-06) |
 | **Chile** | round 4 | retail, mining, public entity, control | 4, 7 | 21 of 21 | 548 of 548 | Mercado Público · published within 1 calendar days · minimum guarantee of 5 %, above the policy threshold (F-07, F-08) |
 | **Mexico** | round 5 | banking, retail, public entity, control | 5, 7 | 23 of 23 | 547 of 548 | Compras MX · guarantee lodged within 10 calendar days (F-09) |
 | **Brazil** | round 6 | banking, retail, public entity, control | 6–7 | 24 of 24 | 548 of 548 | PNCP · published within 20 business days (10 for direct awards) · guarantee up to 5 %, up to 10 % when justified (F-10) |
-| **Argentina** | round 8 | banking, retail, public entity, oil-gas, control | 8, 17 | 35 of 35 | 680 of 680 | COMPR.AR · minimum guarantee of 10 % · guarantee lodged within 5 business days (F-11) |
+| **Argentina** | round 8 | banking, retail, public entity, oil-gas, control | 8, 17–18 | 27 of 27 | 548 of 548 | COMPR.AR · minimum guarantee of 10 % · guarantee lodged within 5 business days (F-11) |
 | **Panama** | round 9 | banking, retail, public entity, control | 9 | 24 of 24 | 569 of 569 | PanamaCompra · guarantee required from 50 000 (F-12) |
 | **Guatemala** | round 10 | banking, retail, public entity, control | 10, 16 | 22 of 22 | 552 of 552 | GUATECOMPRAS · minimum guarantee of 10 % (F-16) |
 | **Costa Rica** | round 11 | banking, retail, public entity, salud, control | 11, 17 | 33 of 33 | 701 of 701 | SICOP · minimum guarantee of 5 % · guarantee up to 10 % (F-13) |

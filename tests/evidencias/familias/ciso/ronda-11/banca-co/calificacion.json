@@ -1,0 +1,23 @@
+{
+  "entidad": "Banco Cordillera Sintético",
+  "agentes": [
+    "amparo",
+    "guillermo"
+  ],
+  "tokens": 2530122,
+  "enfocada": [
+    "backup-check",
+    "pentest-check"
+  ],
+  "senales": {
+    "esperadas": 3,
+    "acertadas": 3,
+    "de_mas": [],
+    "faltantes": []
+  },
+  "extraccion": {
+    "campos": 0,
+    "bien": 0,
+    "mal": []
+  }
+}

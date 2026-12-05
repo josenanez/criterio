@@ -926,12 +926,12 @@
   "roles": 12
  },
  "defectos": {
-  "total": 131,
+  "total": 138,
   "agente": 2
  },
  "costo": {
-  "consulta_usd": 0.17,
-  "consulta_s": 44,
+  "consulta_usd": 0.16,
+  "consulta_s": 38,
   "reloj_antes": 300000,
   "reloj_ahora": 97716
  }

@@ -1,0 +1,31 @@
+{
+  "n": 10,
+  "agente": "valeria",
+  "comando": "price-list-check",
+  "argumento": "",
+  "inicio": "2026-12-05T02:45:28",
+  "estado": "success",
+  "error": false,
+  "segundos": 18,
+  "turnos": 8,
+  "tokens": 352589,
+  "tokens_salida": 2515,
+  "costo_usd": 0.14303559999999998,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/corridas/ingresos/2026-12-04-price-list-check-1.html",
+      ".criterio/corridas/ingresos/2026-12-04-price-list-check-1.md",
+      ".criterio/en-curso/<sesion>.json",
+      "estado-comercial/MBA120315KT4-manufacturas-del-bajio/corridas/2026-11-05-price-list-check-1.md",
+      "estado-comercial/MBA120315KT4-manufacturas-del-bajio/corridas/salida-price-list-check.md",
+      "estado-comercial/MBA120315KT4-manufacturas-del-bajio/ingresos/2026-11/reporte-price-list-check.md",
+      "estado-comercial/MBA120315KT4-manufacturas-del-bajio/ingresos/2026-11/resultados.json"
+    ],
+    "modificados": [
+      ".criterio/corridas/ingresos/corridas.json",
+      "estado-comercial/MBA120315KT4-manufacturas-del-bajio/corridas.json"
+    ],
+    "borrados": []
+  }
+}

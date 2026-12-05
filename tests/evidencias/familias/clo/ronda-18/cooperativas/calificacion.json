@@ -1,0 +1,24 @@
+{
+  "entidad": "Cooperativa Sierra Alta",
+  "agentes": [
+    "constanza",
+    "fidel"
+  ],
+  "tokens": 3325754,
+  "enfocada": [
+    "board-minutes",
+    "due-diligence",
+    "litigation-watch"
+  ],
+  "senales": {
+    "esperadas": 3,
+    "acertadas": 3,
+    "de_mas": [],
+    "faltantes": []
+  },
+  "extraccion": {
+    "campos": 0,
+    "bien": 0,
+    "mal": []
+  }
+}

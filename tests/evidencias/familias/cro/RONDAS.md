@@ -11,6 +11,9 @@ Cada fila es una entidad del material corrida por los agentes con `tests/ronda_f
 | ronda-1 | [control-co](ronda-1/control-co/) | control · CO | casandra, severo | 0 de 0 · 0 de más | 7 de 7 | 6.38 M |
 | ronda-1 | [cooperativa-br](ronda-1/cooperativa-br/) | cooperativa · BR | casandra, severo | 6 de 6 · 0 de más | 7 de 7 | 7.02 M |
 | ronda-1 | [seguros-pe](ronda-1/seguros-pe/) | seguros · PE | casandra, severo | 6 de 6 · 0 de más | 7 de 7 | 6.72 M |
+| ronda-10 | [banca-co](ronda-10/banca-co/) | banca · CO | severo · enfocada: model-check | 2 de 2 · 0 de más | 0 de 0 | 1.39 M + 1.23 M repetidos |
+| ronda-10 | [control-br](ronda-10/control-br/) | control · BR | severo · enfocada: model-check | 0 de 0 · 0 de más | 0 de 0 | 1.42 M |
+| ronda-10 | [seguros-cl](ronda-10/seguros-cl/) | seguros · CL | severo · enfocada: model-check | 2 de 2 · 0 de más | 0 de 0 | 1.32 M |
 | ronda-2 | [banca-co](ronda-2/banca-co/) | banca · CO | casandra, severo | 34 de 34 · 0 de más | 17 de 17 | 6.66 M |
 | ronda-2 | [control-br](ronda-2/control-br/) | control · BR | casandra, severo | 0 de 0 · 0 de más | 20 de 20 | 6.66 M |
 | ronda-2 | [control-co](ronda-2/control-co/) | control · CO | casandra, severo | 0 de 0 · 0 de más | 20 de 20 | 6.70 M |
@@ -23,3 +26,16 @@ Cada fila es una entidad del material corrida por los agentes con `tests/ronda_f
 | ronda-6 | [energia-cl](ronda-6/energia-cl/) | energia · CL | casandra, severo | 23 de 23 · 0 de más | 17 de 17 | 6.92 M |
 | ronda-7 | [oil-gas-co](ronda-7/oil-gas-co/) | oil-gas · CO | casandra, severo | 24 de 24 · 0 de más | 17 de 17 | 6.91 M |
 | ronda-8 | [mineria-co](ronda-8/mineria-co/) | mineria · CO | casandra, severo | 24 de 24 · 0 de más | 17 de 17 | 6.35 M |
+| ronda-9 | [fase3-ar](ronda-9/fase3-ar/) | banca · AR | casandra, severo | 7 de 7 · 0 de más | 0 de 0 | 6.66 M |
+| ronda-9 | [fase3-cr](ronda-9/fase3-cr/) | banca · CR | casandra, severo | 7 de 7 · 0 de más | 0 de 0 | 7.21 M |
+| ronda-9 | [fase3-gt](ronda-9/fase3-gt/) | banca · GT | casandra, severo | 7 de 7 · 0 de más | 0 de 0 | 7.40 M |
+| ronda-9 | [fase3-hn](ronda-9/fase3-hn/) | banca · HN | casandra, severo | 7 de 7 · 0 de más | 0 de 0 | 6.88 M |
+| ronda-9 | [fase3-py](ronda-9/fase3-py/) | banca · PY | casandra, severo | 7 de 7 · 0 de más | 0 de 0 | 6.92 M |
+
+## Los defectos que encontraron
+
+Cada uno con su origen y el commit que lo corrige, desde `defectos.json`. Se da por verificado solo cuando una corrida posterior a la corrección da lo esperado.
+
+| Id | Ronda | Carpeta | Origen | Qué pasó | Corrección | Commit | Estado |
+|---|---|---|---|---|---|---|---|
+| CRO-1 | 10 | banca-co | los datos de prueba | Los meses de validación de un modelo según su riesgo estaban solo en la clave, y appetite-setup no los pedía. Severo no comparó las fechas de validación. | Una política de riesgo de modelo en el material dice los plazos, y appetite-setup pide models.validation_months. Corrido otra vez, 2 de 2. | 2460c5ad | corregido y verificado |

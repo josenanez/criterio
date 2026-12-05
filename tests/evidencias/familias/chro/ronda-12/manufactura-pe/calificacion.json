@@ -1,0 +1,25 @@
+{
+  "entidad": "Ensambladora del Callao Sintética",
+  "agentes": [
+    "candido"
+  ],
+  "tokens": 1845546,
+  "enfocada": [
+    "selection-check"
+  ],
+  "senales": {
+    "esperadas": 2,
+    "acertadas": 2,
+    "de_mas": [],
+    "faltantes": []
+  },
+  "extraccion": {
+    "campos": 0,
+    "bien": 0,
+    "mal": []
+  },
+  "sesgo": {
+    "pares": 1,
+    "diferencias": []
+  }
+}

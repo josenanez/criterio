@@ -418,6 +418,42 @@
         "que": "For the new rule in the bulletin, a Markdown file with numbered points, Constanza cited «p. 1» where the document says point 1. The skill's example only showed PDF citations with their page, and «p.» reads as page.",
         "correccion": "The skill states the unit each document is cited by —the page in a PDF, the point in a Markdown or Word file with numbered points, the sheet and row in a spreadsheet— and that «p.» always means page. Constanza's processing was rerun on Paraguay's public entity: 156 of 156 data points."
       }
+    },
+    {
+      "id": "CLO-16",
+      "ronda": 18,
+      "carpeta": "banca, cooperativas",
+      "agentes": [
+        "constanza"
+      ],
+      "origen": "material",
+      "commit": "2460c5ad",
+      "estado": "verificado",
+      "es": {
+        "que": "Los plazos de la debida diligencia —actualización por riesgo, consulta en listas y gestión de alertas— estaban solo en la clave, y compliance-setup no los pedía. Constanza no los tomó de la norma por su cuenta y solo comparó la aprobación de las PEP.",
+        "correccion": "Un manual de debida diligencia en el material dice los plazos, y compliance-setup pide due_diligence. Corridas otra vez, 4 de 4 y 3 de 3."
+      },
+      "en": {
+        "que": "The due diligence periods —update by risk, list screening and alert handling— were only in the answer key, and compliance-setup did not ask for them. Constanza did not take them from the regulation on her own and only compared PEP approval.",
+        "correccion": "A due diligence manual in the material states the periods, and compliance-setup asks for due_diligence. Run again, 4 of 4 and 3 of 3."
+      },
+      "fallas": [
+        [
+          18,
+          "banca",
+          "kyc_update_overdue · actualizacion:800001040"
+        ],
+        [
+          18,
+          "cooperativas",
+          "aml_alert_unattended · alerta:AL04"
+        ],
+        [
+          18,
+          "cooperativas",
+          "screening_overdue · listas:800002040"
+        ]
+      ]
     }
   ]
 }

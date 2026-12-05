@@ -1,0 +1,24 @@
+{
+  "entidad": "Petrolera de la Cuenca Neuquina Sintética",
+  "agentes": [
+    "constanza",
+    "fidel"
+  ],
+  "tokens": 2657097,
+  "enfocada": [
+    "board-minutes",
+    "due-diligence",
+    "litigation-watch"
+  ],
+  "senales": {
+    "esperadas": 2,
+    "acertadas": 2,
+    "de_mas": [],
+    "faltantes": []
+  },
+  "extraccion": {
+    "campos": 0,
+    "bien": 0,
+    "mal": []
+  }
+}

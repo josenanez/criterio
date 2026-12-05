@@ -1,0 +1,36 @@
+{
+  "n": 7,
+  "agente": "ariadna",
+  "comando": "lineage-setup",
+  "argumento": "datos/901666888-banco-control-de-datos-sintetico",
+  "inicio": "2026-12-05T02:52:14",
+  "estado": "success",
+  "error": false,
+  "segundos": 36,
+  "turnos": 16,
+  "tokens": 775198,
+  "tokens_salida": 4952,
+  "costo_usd": 0.25581260000000006,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/calidad/901666888/config.json",
+      ".criterio/en-curso/<sesion>.json",
+      ".criterio/rastro-errores.log",
+      ".criterio/terminos/aceptacion-criterio-data-quality-1.7.0-2026-11-25.md",
+      ".criterio/terminos/aceptacion-criterio-data-quality-1.7.0-2026-11-25.pdf",
+      ".criterio/terminos/aceptacion-criterio-data-quality-1.7.0-2026-11-25.sha256",
+      ".criterio/terminos/aceptaciones.json",
+      "estado-datos/901666888-banco-control-de-datos-sintetico/cache/20-informes/informe_junta_2026-10.pdf.md",
+      "estado-datos/901666888-banco-control-de-datos-sintetico/cache/manifest.json",
+      "estado-datos/901666888-banco-control-de-datos-sintetico/calidad/2026-11/ficha.json",
+      "estado-datos/901666888-banco-control-de-datos-sintetico/calidad/2026-11/reporte-figure-check.md",
+      "estado-datos/901666888-banco-control-de-datos-sintetico/calidad/2026-11/resultados.json",
+      "estado-datos/901666888-banco-control-de-datos-sintetico/corridas.json",
+      "estado-datos/901666888-banco-control-de-datos-sintetico/corridas/2026-11-25-lineage-setup-1.md",
+      "estado-datos/901666888-banco-control-de-datos-sintetico/corridas/salida-lineage-setup.md"
+    ],
+    "modificados": [],
+    "borrados": []
+  }
+}

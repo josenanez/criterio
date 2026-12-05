@@ -1,0 +1,21 @@
+{
+  "entidad": "Banco Altiplano Sintético",
+  "agentes": [
+    "lucia"
+  ],
+  "tokens": 1577380,
+  "enfocada": [
+    "price-check"
+  ],
+  "senales": {
+    "esperadas": 2,
+    "acertadas": 2,
+    "de_mas": [],
+    "faltantes": []
+  },
+  "extraccion": {
+    "campos": 0,
+    "bien": 0,
+    "mal": []
+  }
+}

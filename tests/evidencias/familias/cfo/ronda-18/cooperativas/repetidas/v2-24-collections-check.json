@@ -1,0 +1,30 @@
+{
+  "n": 24,
+  "agente": "aurea",
+  "comando": "collections-check",
+  "argumento": "",
+  "inicio": "2026-12-05T03:50:57",
+  "estado": "success",
+  "error": false,
+  "segundos": 23,
+  "turnos": 8,
+  "tokens": 359172,
+  "tokens_salida": 3439,
+  "costo_usd": 0.1439963,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/corridas/tesoreria/2026-12-04-collections-check-1.html",
+      ".criterio/corridas/tesoreria/2026-12-04-collections-check-1.md",
+      ".criterio/corridas/tesoreria/corridas.json",
+      ".criterio/en-curso/<sesion>.json",
+      "estado-finanzas/1790012345001-cooperativa-sierra-alta/corridas/2026-10-06-collections-check-1.md",
+      "estado-finanzas/1790012345001-cooperativa-sierra-alta/corridas/salida-collections-check.md",
+      "estado-finanzas/1790012345001-cooperativa-sierra-alta/tesoreria/2026-09/reporte-collections-check.md"
+    ],
+    "modificados": [
+      "estado-finanzas/1790012345001-cooperativa-sierra-alta/corridas.json"
+    ],
+    "borrados": []
+  }
+}

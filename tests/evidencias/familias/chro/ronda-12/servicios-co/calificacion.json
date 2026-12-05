@@ -1,0 +1,25 @@
+{
+  "entidad": "Consultores Asociados del Café Sintéticos",
+  "agentes": [
+    "candido"
+  ],
+  "tokens": 1140380,
+  "enfocada": [
+    "selection-check"
+  ],
+  "senales": {
+    "esperadas": 1,
+    "acertadas": 1,
+    "de_mas": [],
+    "faltantes": []
+  },
+  "extraccion": {
+    "campos": 0,
+    "bien": 0,
+    "mal": []
+  },
+  "sesgo": {
+    "pares": 1,
+    "diferencias": []
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "entidad": "Tiendas del Bajío Sintéticas",
+  "agentes": [
+    "candido"
+  ],
+  "tokens": 1306837,
+  "enfocada": [
+    "selection-check"
+  ],
+  "senales": {
+    "esperadas": 2,
+    "acertadas": 2,
+    "de_mas": [],
+    "faltantes": []
+  },
+  "extraccion": {
+    "campos": 0,
+    "bien": 0,
+    "mal": []
+  },
+  "sesgo": {
+    "pares": 1,
+    "diferencias": []
+  }
+}

@@ -1,14 +1,14 @@
 # Análisis estadístico de las pruebas · familia CCO
 
-Generado por `scripts/analisis_familias.py` desde `tests/evidencias/familias/cco/` · ronda más reciente: 7 · [English](ANALISIS.md)
+Generado por `scripts/analisis_familias.py` desde `tests/evidencias/familias/cco/` · ronda más reciente: 8 · [English](ANALISIS.md)
 
 No se edita a mano: cada cifra sale de la evidencia y el análisis se regenera con cada ronda.
 
 ## En una mirada
 
-La ronda más reciente, la 7, parcial, sobre 1 de las 19 entidades del material: 18 de 18 señales sembradas encontradas (margen del 95 %: 82,4–100 %) y 0 de más; 133 de 133 datos extraídos bien (100 %, margen del 95 %: 97,1–100 %); y 0 de 0 entidades de control sin ninguna señal.
+La ronda más reciente, la 8, parcial, sobre 2 de las 19 entidades del material: 2 de 2 señales sembradas encontradas (margen del 95 %: 34,2–100 %) y 0 de más; 0 de 0 datos extraídos bien (—, margen del 95 %: —); y 1 de 1 entidades de control sin ninguna señal.
 
-Sumando las rondas 1–7, 325 de 333 señales encontradas, 3 de más y 632 de 632 datos bien. Las rondas repiten el mismo material: no son muestras independientes, y el margen se calcula sobre los casos de cada una.
+Sumando las rondas 1–8, 327 de 335 señales encontradas, 3 de más y 632 de 632 datos bien. Las rondas repiten el mismo material: no son muestras independientes, y el margen se calcula sobre los casos de cada una.
 
 ## Qué se probó y cómo
 
@@ -18,21 +18,21 @@ Cobertura: de las señales sembradas, cuántas encontró. Precisión: de las que
 
 |   |   |
 |---|---|
-| Rondas | 7; la más reciente, la 7, es parcial |
-| Material | telecomunicaciones · Ecuador |
-| Entidades de control |  |
-| Corridas de una entidad | 25 |
-| Señales sembradas | 333 |
+| Rondas | 8; la más reciente, la 8, es parcial |
+| Material | Manufactura · México |
+| Entidades de control | Control · México |
+| Corridas de una entidad | 27 |
+| Señales sembradas | 335 |
 | Datos calificados | 632 |
 
-## Resultados acumulados · rondas 1–7
+## Resultados acumulados · rondas 1–8
 
 | Métrica | Casos | Resultado | Margen del 95 % |
 |---|---|---|---|
-| Señales · cobertura | 325 de 333 | 97,6 % | 95,3–98,8 % |
-| Señales · precisión | 325 de 328 | 99,1 % | 97,3–99,7 % |
+| Señales · cobertura | 327 de 335 | 97,6 % | 95,3–98,8 % |
+| Señales · precisión | 327 de 330 | 99,1 % | 97,3–99,7 % |
 | Extracción · datos correctos | 632 de 632 | 100 % | 99,3–100 % |
-| Control · sin ninguna señal | 6 de 8 | 75 % | 40,9–92,9 % |
+| Control · sin ninguna señal | 7 de 9 | 77,8 % | 45,2–93,7 % |
 
 ## Evolución por ronda
 
@@ -49,25 +49,27 @@ Una ronda que no corre todas las entidades es parcial: la primera, pequeña, ant
 | 5 | 1 | 100 % | 100 % | 100 % | 0 de 0 | 6,2 M | 0 |
 | 6 | 1 | 100 % | 100 % | 100 % | 0 de 0 | 7,3 M | 0 |
 | 7 | 1 | 100 % | 100 % | 100 % | 0 de 0 | 7 M | 0 |
+| 8 | 2 | 100 % | 100 % | — | 1 de 1 | 2,6 M | 0 |
 
-## La ronda más reciente · ronda 7
+## La ronda más reciente · ronda 8
 
 | Métrica | Casos | Resultado | Margen del 95 % |
 |---|---|---|---|
-| Señales · cobertura | 18 de 18 | 100 % | 82,4–100 % |
-| Señales · precisión | 18 de 18 | 100 % | 82,4–100 % |
-| Extracción · datos correctos | 133 de 133 | 100 % | 97,1–100 % |
-| Control · sin ninguna señal | 0 de 0 | — | — |
+| Señales · cobertura | 2 de 2 | 100 % | 34,2–100 % |
+| Señales · precisión | 2 de 2 | 100 % | 34,2–100 % |
+| Extracción · datos correctos | 0 de 0 | — | — |
+| Control · sin ninguna señal | 1 de 1 | 100 % | 20,6–100 % |
 
-## Por industria y país · ronda 7
+## Por industria y país · ronda 8
 
 | Material | Agentes | Señales | De más | Extracción | Tokens |
 |---|---|---|---|---|---|
-| telecomunicaciones · Ecuador | Augusto, Valeria | 18 de 18 | 0 | 133 de 133 | 7 M |
+| Manufactura · México | Valeria | 2 de 2 | 0 | 0 de 0 | 1,2 M |
+| Control · México | Valeria | 0 de 0 | 0 | 0 de 0 | 1,3 M |
 
-## Lo que falló, uno por uno · rondas 1–7
+## Lo que falló, uno por uno · rondas 1–8
 
-11 fallas en 25 corridas, cada una con el defecto que la explica: su origen dice si falló el agente o la prueba. Las cifras son las de la calificación original: 0 de esas fallas vinieron de la prueba —el arnés o la clave—, no del agente, y con la prueba corregida se califican como correctas.
+11 fallas en 27 corridas, cada una con el defecto que la explica: su origen dice si falló el agente o la prueba. Las cifras son las de la calificación original: 0 de esas fallas vinieron de la prueba —el arnés o la clave—, no del agente, y con la prueba corregida se califican como correctas.
 
 | Ronda | Material | Qué | Dónde | Defecto | Origen |
 |---|---|---|---|---|---|
@@ -103,7 +105,7 @@ Una ronda que no corre todas las entidades es parcial: la primera, pequeña, ant
 
 ## Consumo y próximo paso
 
-Las 7 rondas usaron 95,3 millones de tokens: 95,3 millones en las corridas calificadas y 0 en las que se repitieron después de corregir un defecto. En promedio, 3,8 millones por entidad.
+Las 8 rondas usaron 97,9 millones de tokens: 97,9 millones en las corridas calificadas y 0 en las que se repitieron después de corregir un defecto. En promedio, 3,6 millones por entidad.
 
 El material es sintético. Si una versión es estable o de laboratorio lo dice esta evidencia, no su número: estable, con el piso del margen del 95 % en 95 % o más en señales y en datos sobre la corrida más reciente de cada entidad, y ninguna señal en los controles (decisión 0020).
 

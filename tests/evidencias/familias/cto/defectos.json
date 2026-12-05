@@ -36,6 +36,58 @@
           "cambios · approvals[CHG-104].authority"
         ]
       ]
+    },
+    {
+      "id": "CTO-2",
+      "ronda": 9,
+      "carpeta": "banca-pa",
+      "agentes": [
+        "fausto"
+      ],
+      "origen": "material",
+      "commit": "32b40768",
+      "estado": "verificado",
+      "es": {
+        "que": "La política de cambios no decía desde cuántos incidentes de un servicio se abre un problema: el umbral estaba solo en la clave. Fausto no lo supuso y no comparó.",
+        "correccion": "La política del material dice el umbral, como lo diría la de una organización. La ronda siguiente reveló un segundo defecto (CTO-3)."
+      },
+      "en": {
+        "que": "The change policy did not say from how many incidents of one service a problem is opened: the threshold was only in the answer key. Fausto did not guess it and compared nothing.",
+        "correccion": "The policy in the material states the threshold, as an organisation's would. The next run revealed a second defect (CTO-3)."
+      },
+      "fallas": [
+        [
+          9,
+          "banca-pa",
+          "recurring_incidents_without_problem · recurrente:s_04"
+        ]
+      ]
+    },
+    {
+      "id": "CTO-3",
+      "ronda": 9,
+      "carpeta": "banca-pa",
+      "agentes": [
+        "fausto"
+      ],
+      "origen": "instrucciones",
+      "commit": "37cb546e",
+      "estado": "verificado",
+      "es": {
+        "que": "Con la política corregida, changes-setup pedía solo los dos plazos que nombraba y dejó fuera recurrence_count: problem-check siguió sin umbral.",
+        "correccion": "changes-setup, technology-policy y la configuración de ejemplo nombran recurrence_count; assets-setup nombra también exit_test_months. Corrido otra vez, 2 de 2."
+      },
+      "en": {
+        "que": "With the policy fixed, changes-setup still asked only for the two periods it named and left recurrence_count out: problem-check still had no threshold.",
+        "correccion": "changes-setup, technology-policy and the example configuration name recurrence_count; assets-setup also names exit_test_months. Run again, 2 of 2."
+      },
+      "fallas": [
+        [
+          9,
+          "banca-pa",
+          "recurring_incidents_without_problem · recurrente:s_04"
+        ]
+      ]
     }
   ]
 }

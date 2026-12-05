@@ -1,0 +1,21 @@
+{
+  "entidad": "Manufacturas del Bajío",
+  "agentes": [
+    "valeria"
+  ],
+  "tokens": 1218879,
+  "enfocada": [
+    "price-list-check"
+  ],
+  "senales": {
+    "esperadas": 2,
+    "acertadas": 2,
+    "de_mas": [],
+    "faltantes": []
+  },
+  "extraccion": {
+    "campos": 0,
+    "bien": 0,
+    "mal": []
+  }
+}

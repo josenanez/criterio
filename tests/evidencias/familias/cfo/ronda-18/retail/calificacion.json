@@ -1,0 +1,24 @@
+{
+  "entidad": "Almacenes Caribe",
+  "agentes": [
+    "aurea",
+    "clara"
+  ],
+  "tokens": 2692024,
+  "enfocada": [
+    "acquirer-check",
+    "collections-check",
+    "ops-reconcile"
+  ],
+  "senales": {
+    "esperadas": 5,
+    "acertadas": 5,
+    "de_mas": [],
+    "faltantes": []
+  },
+  "extraccion": {
+    "campos": 0,
+    "bien": 0,
+    "mal": []
+  }
+}
