@@ -240,6 +240,10 @@ Claude outputs/
 .criterio/en-curso/
 .criterio/rastro-errores.log
 
+# Las fuentes que se bajan para verificar una norma (.criterio/fuentes-<país>/) son copias de
+# trabajo: la fuente que se cita es su enlace oficial, en FUENTES de cada familia.
+.criterio/fuentes-*/
+
 # La configuración con que se prueba este repositorio es de la máquina que prueba: apunta
 # a .pruebas/, que tampoco se publica. Quien instala Criterio escribe la suya con el setup.
 .criterio/portafolio/
