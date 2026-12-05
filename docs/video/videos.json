@@ -281,5 +281,17 @@
    "transcripcion": "criterio-mapa-youtube-en.txt",
    "duracion": 50.2
   }
+ },
+ "ciclo": {
+  "id": "nMvMvYMtCm4",
+  "titulo": "Cómo se construye un agente, archivo por archivo · The AI-Native SDLC Playbook",
+  "transcripcion": "agente-archivo-por-archivo-youtube-es.txt",
+  "duracion": 144.0,
+  "en": {
+   "id": "CBvr832Yfy8",
+   "titulo": "How an agent is built, file by file · The AI-Native SDLC Playbook",
+   "transcripcion": "agente-archivo-por-archivo-youtube-en.txt",
+   "duracion": 144.0
+  }
  }
 }

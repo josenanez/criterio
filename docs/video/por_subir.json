@@ -1,21 +1,4 @@
 {
  "nota": "Los videos grabados que todavía no están en YouTube: cada uno con su archivo, su título y su transcripción. docs/video/sync_youtube.py --subir los sube, anota su identificador en videos.json y los quita de aquí. Lo escribe quien graba el video; no lleva identificadores.",
- "videos": [
-  {
-   "familia": "criterio",
-   "tipo": "ciclo",
-   "es": {
-    "archivo": "agente-archivo-por-archivo-youtube-es.mp4",
-    "titulo": "Cómo se construye un agente, archivo por archivo · The AI-Native SDLC Playbook",
-    "transcripcion": "agente-archivo-por-archivo-youtube-es.txt",
-    "duracion": 144.0
-   },
-   "en": {
-    "archivo": "agente-archivo-por-archivo-youtube-en.mp4",
-    "titulo": "How an agent is built, file by file · The AI-Native SDLC Playbook",
-    "transcripcion": "agente-archivo-por-archivo-youtube-en.txt",
-    "duracion": 144.0
-   }
-  }
- ]
+ "videos": []
 }

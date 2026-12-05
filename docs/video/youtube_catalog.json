@@ -141,6 +141,144 @@
     }
    ]
   },
+  "nMvMvYMtCm4": {
+   "video": "ciclo",
+   "idioma": "es",
+   "localizaciones": [
+    "es"
+   ],
+   "es": {
+    "title": "Cómo se construye un agente, archivo por archivo · The AI-Native SDLC Playbook",
+    "description": "El código dejó de ser el cuello de botella. Lo lento ahora es todo lo que rodea al código. Este video recorre las seis etapas del ciclo de desarrollo con agentes y, en cada una, la capacidad del agente con el archivo que la hace posible: intent.md, spec.md, plan.md, CLAUDE.md, SKILL.md, hooks, subagentes, evals, REVIEW.md, managed settings y bands.yaml.\n\nEl ciclo corre solo. La decisión sigue siendo de la persona.\n\nFuente: Anthropic, The AI-Native SDLC Playbook. Los ejemplos de archivo son propios, de un caso bancario.\n\nEl mismo recorrido, por escrito: https://www.josenanez.com/es/agents/metodo\nEn inglés: https://youtu.be/CBvr832Yfy8\n\nCapítulos\n0:00 El código dejó de ser el cuello de botella\n0:18 Planear y diseñar: intent.md y spec.md\n0:36 Construir: plan, CLAUDE.md, skills, hooks y subagentes\n1:23 Probar: verificación y evals\n1:41 Desplegar: revisión y gobierno\n2:00 Mantener: el ciclo se cierra\n\nJosé Ñáñez · josenanez.com\n\n#AgentesDeIA #ClaudeCode #DesarrolloDeSoftware"
+   },
+   "en": {
+    "title": "How an agent is built, file by file · The AI-Native SDLC Playbook",
+    "description": "On-screen text in Spanish.\nCode is no longer the bottleneck. What is slow now is everything around the code. This video walks through the six stages of the development lifecycle with agents and, in each one, the agent capability and the file that makes it possible: intent.md, spec.md, plan.md, CLAUDE.md, SKILL.md, hooks, subagents, evals, REVIEW.md, managed settings and bands.yaml.\n\nThe loop runs on its own. The decision stays with the person.\n\nSource: Anthropic, The AI-Native SDLC Playbook. The file examples are my own, from a banking case.\n\nThe same walkthrough, in writing: https://www.josenanez.com/agents/metodo\nIn English: https://youtu.be/CBvr832Yfy8\n\nChapters\n0:00 Code is no longer the bottleneck\n0:18 Plan and design: intent.md and spec.md\n0:36 Build: plan, CLAUDE.md, skills, hooks and subagents\n1:23 Test: verification and evals\n1:41 Deploy: review and governance\n2:00 Maintain: the loop closes\n\nJosé Ñáñez · josenanez.com\n\n#AIAgents #ClaudeCode #SoftwareDevelopment"
+   },
+   "tags": [
+    "agentes de IA",
+    "AI agents",
+    "Claude Code",
+    "AI-Native SDLC",
+    "Anthropic",
+    "SDLC",
+    "ciclo de desarrollo",
+    "software development lifecycle",
+    "CLAUDE.md",
+    "skills",
+    "hooks",
+    "subagentes",
+    "subagents",
+    "evals",
+    "plan mode",
+    "intent.md",
+    "spec.md",
+    "plan.md",
+    "gobierno de IA",
+    "AI governance"
+   ],
+   "chapters": [
+    {
+     "t": "0:00",
+     "es": "El código dejó de ser el cuello de botella",
+     "en": "Code is no longer the bottleneck"
+    },
+    {
+     "t": "0:18",
+     "es": "Planear y diseñar: intent.md y spec.md",
+     "en": "Plan and design: intent.md and spec.md"
+    },
+    {
+     "t": "0:36",
+     "es": "Construir: plan, CLAUDE.md, skills, hooks y subagentes",
+     "en": "Build: plan, CLAUDE.md, skills, hooks and subagents"
+    },
+    {
+     "t": "1:23",
+     "es": "Probar: verificación y evals",
+     "en": "Test: verification and evals"
+    },
+    {
+     "t": "1:41",
+     "es": "Desplegar: revisión y gobierno",
+     "en": "Deploy: review and governance"
+    },
+    {
+     "t": "2:00",
+     "es": "Mantener: el ciclo se cierra",
+     "en": "Maintain: the loop closes"
+    }
+   ]
+  },
+  "CBvr832Yfy8": {
+   "video": "ciclo/en",
+   "idioma": "en",
+   "localizaciones": [
+    "en"
+   ],
+   "es": {
+    "title": "Cómo se construye un agente, archivo por archivo · The AI-Native SDLC Playbook",
+    "description": "Texto en pantalla en inglés.\nEl código dejó de ser el cuello de botella. Lo lento ahora es todo lo que rodea al código. Este video recorre las seis etapas del ciclo de desarrollo con agentes y, en cada una, la capacidad del agente con el archivo que la hace posible: intent.md, spec.md, plan.md, CLAUDE.md, SKILL.md, hooks, subagentes, evals, REVIEW.md, managed settings y bands.yaml.\n\nEl ciclo corre solo. La decisión sigue siendo de la persona.\n\nFuente: Anthropic, The AI-Native SDLC Playbook. Los ejemplos de archivo son propios, de un caso bancario.\n\nEl mismo recorrido, por escrito: https://www.josenanez.com/es/agents/metodo\nEn español: https://youtu.be/nMvMvYMtCm4\n\nCapítulos\n0:00 El código dejó de ser el cuello de botella\n0:18 Planear y diseñar: intent.md y spec.md\n0:36 Construir: plan, CLAUDE.md, skills, hooks y subagentes\n1:23 Probar: verificación y evals\n1:41 Desplegar: revisión y gobierno\n2:00 Mantener: el ciclo se cierra\n\nJosé Ñáñez · josenanez.com\n\n#AgentesDeIA #ClaudeCode #DesarrolloDeSoftware"
+   },
+   "en": {
+    "title": "How an agent is built, file by file · The AI-Native SDLC Playbook",
+    "description": "Code is no longer the bottleneck. What is slow now is everything around the code. This video walks through the six stages of the development lifecycle with agents and, in each one, the agent capability and the file that makes it possible: intent.md, spec.md, plan.md, CLAUDE.md, SKILL.md, hooks, subagents, evals, REVIEW.md, managed settings and bands.yaml.\n\nThe loop runs on its own. The decision stays with the person.\n\nSource: Anthropic, The AI-Native SDLC Playbook. The file examples are my own, from a banking case.\n\nThe same walkthrough, in writing: https://www.josenanez.com/agents/metodo\nIn Spanish: https://youtu.be/nMvMvYMtCm4\n\nChapters\n0:00 Code is no longer the bottleneck\n0:18 Plan and design: intent.md and spec.md\n0:36 Build: plan, CLAUDE.md, skills, hooks and subagents\n1:23 Test: verification and evals\n1:41 Deploy: review and governance\n2:00 Maintain: the loop closes\n\nJosé Ñáñez · josenanez.com\n\n#AIAgents #ClaudeCode #SoftwareDevelopment"
+   },
+   "tags": [
+    "agentes de IA",
+    "AI agents",
+    "Claude Code",
+    "AI-Native SDLC",
+    "Anthropic",
+    "SDLC",
+    "ciclo de desarrollo",
+    "software development lifecycle",
+    "CLAUDE.md",
+    "skills",
+    "hooks",
+    "subagentes",
+    "subagents",
+    "evals",
+    "plan mode",
+    "intent.md",
+    "spec.md",
+    "plan.md",
+    "gobierno de IA",
+    "AI governance"
+   ],
+   "chapters": [
+    {
+     "t": "0:00",
+     "es": "El código dejó de ser el cuello de botella",
+     "en": "Code is no longer the bottleneck"
+    },
+    {
+     "t": "0:18",
+     "es": "Planear y diseñar: intent.md y spec.md",
+     "en": "Plan and design: intent.md and spec.md"
+    },
+    {
+     "t": "0:36",
+     "es": "Construir: plan, CLAUDE.md, skills, hooks y subagentes",
+     "en": "Build: plan, CLAUDE.md, skills, hooks and subagents"
+    },
+    {
+     "t": "1:23",
+     "es": "Probar: verificación y evals",
+     "en": "Test: verification and evals"
+    },
+    {
+     "t": "1:41",
+     "es": "Desplegar: revisión y gobierno",
+     "en": "Deploy: review and governance"
+    },
+    {
+     "t": "2:00",
+     "es": "Mantener: el ciclo se cierra",
+     "en": "Maintain: the loop closes"
+    }
+   ]
+  },
   "6IWK2XlaPKI": {
    "video": "criterio",
    "idioma": "es",
