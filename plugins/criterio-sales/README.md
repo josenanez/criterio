@@ -15,7 +15,7 @@ it and the target against what closed.
 
 [Español](README.es.md) · `criterio-sales` · Apache 2.0 · One instance per entity
 
-**Status: stable, launched.** The eight commands, the four skills and the
+**Status: stable, launched.** The nine commands, the five skills and the
 calculation engine, tested against synthetic material from Colombia, Mexico, Ecuador, Peru and Chile
 —with Salesforce, HubSpot, Dynamics 365, Zoho and any CRM with its mapping— with a key the agent never
 sees and one control entity per country. It passed its two rounds with the agents: across all of them,
@@ -48,7 +48,7 @@ how much of what was committed is backed by documents and how what closed is doi
 cut-off.
 
 <!-- cco:comandos · generado por scripts/familias.py; no se edita a mano -->
-### The eight commands
+### The nine commands
 
 > They are typed with the plugin prefix: `/criterio-sales:` and autocomplete does the rest. It is the only form that resolves in a Claude Code session.
 
@@ -60,6 +60,7 @@ cut-off.
 | `/criterio-sales:pipeline-check` | Every opportunity against its evidence: the one without it, the stalled one and the one whose close date slips |
 | `/criterio-sales:forecast-check` | The committed forecast against what backs it, opportunity by opportunity |
 | `/criterio-sales:target-check` | The period's target against what closed at the cut-off, by line |
+| `/criterio-sales:churn-check` | A forecast without accounts that already left |
 | `/criterio-sales:sales-wake` | What is due today in the pipeline; if nothing is due, it stays quiet |
 | `/criterio-sales:share-findings` | A summary with no data to share, only if you say yes |
 <!-- /cco:comandos -->
@@ -69,12 +70,13 @@ Between them, the four that prepare the work: what changed in the pipeline, the 
 evidence, the forecast against its backing and the target against what closed.
 
 <!-- cco:skills · generado por scripts/familias.py; no se edita a mano -->
-### The four skills
+### The five skills
 
 They load on their own when the subject comes up. They are the knowledge the commands share, and they are consulted like a manual.
 
 | Skill | What it encapsulates | Whose it is |
 |---|---|---|
+| `churn-record` | Lost accounts with their reason, against the pipeline | Own |
 | `crm-exports` | How each CRM export is processed: Salesforce by its field names or labels, HubSpot by its properties, Dynamics 365 and Zoho by their columns, and any CSV or Excel with its column mapping; the stage table and the close-date history | Own · also in Valeria |
 | `forecast-backing` | The stage-weighted forecast with and without evidence, the target prorated by the days in the period, and why people are never compared | Own |
 | `pipeline-record` | Augusto's period record: every evidence document with its opportunity, type, amount and date, and the committed forecast from the committee minutes, every data point with its citation | Own |

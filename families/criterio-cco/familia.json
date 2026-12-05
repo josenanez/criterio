@@ -177,6 +177,20 @@
           "invoice_price_differs_from_list",
           "invoice_product_not_in_list"
         ]
+      },
+      {
+        "es": [
+          "Clientes perdidos",
+          "Clientes perdidos sin motivo o que siguen en el embudo"
+        ],
+        "en": [
+          "Lost accounts",
+          "Lost accounts with no reason or still in the pipeline"
+        ],
+        "senales": [
+          "churned_account_in_pipeline",
+          "churn_without_reason"
+        ]
       }
     ]
   },
@@ -324,8 +338,26 @@
           }
         },
         {
-          "id": "sales-wake",
+          "id": "churn-check",
           "n": 5,
+          "es": {
+            "etiqueta": "Los clientes perdidos",
+            "entrada": "`70-clientes/clientes-perdidos` y la última exportación del CRM",
+            "proceso": "Cruza cada cliente perdido con las oportunidades abiertas de su cuenta y busca su motivo",
+            "reporte": "Cada cliente perdido con su motivo y sus oportunidades abiertas",
+            "entrega": "Un pronóstico sin clientes que ya se fueron"
+          },
+          "en": {
+            "etiqueta": "Lost accounts",
+            "entrada": "`70-clientes/clientes-perdidos` and the latest CRM export",
+            "proceso": "Matches each lost account with its open opportunities and looks for its reason",
+            "reporte": "Each lost account with its reason and open opportunities",
+            "entrega": "A forecast without accounts that already left"
+          }
+        },
+        {
+          "id": "sales-wake",
+          "n": 6,
           "es": {
             "etiqueta": "Qué toca hoy",
             "entrada": "La configuración y la ficha",
@@ -343,6 +375,7 @@
         },
         {
           "id": "share-findings",
+          "n": 7,
           "es": {
             "etiqueta": "Compartir hallazgos",
             "entrada": "El rastro local de las corridas de este agente, en `.criterio/corridas/`",
@@ -356,8 +389,7 @@
             "proceso": "The code builds a summary with no data —the plugin and its version, each command with how many times it ran and its median duration, each signal by its code with how many times it came up— and always asks whether you want to share it; nothing is sent (decision 0025)",
             "reporte": "The summary as is and, with a yes, the link to the repository's finding template, which the person opens",
             "entrega": "A summary with no data to share, only if you say yes"
-          },
-          "n": 6
+          }
         }
       ],
       "senales": [
@@ -385,6 +417,16 @@
           "id": "target_vs_closed",
           "es": "Lo cerrado al corte se aparta de la meta del periodo, prorrateada por los días transcurridos, más del umbral",
           "en": "What closed at the cut-off departs from the period's target, prorated by the days elapsed, by more than the threshold"
+        },
+        {
+          "id": "churned_account_in_pipeline",
+          "es": "Un cliente perdido sigue con oportunidades abiertas en el embudo",
+          "en": "A lost account still has open opportunities in the pipeline"
+        },
+        {
+          "id": "churn_without_reason",
+          "es": "Un cliente perdido no tiene motivo registrado",
+          "en": "A lost account has no recorded reason"
         }
       ],
       "area": "comercial",
@@ -615,6 +657,10 @@
     }
   ],
   "skills": {
+    "churn-record": {
+      "es": "Los clientes perdidos con su motivo, contra el embudo",
+      "en": "Lost accounts with their reason, against the pipeline"
+    },
     "commission-plan": {
       "es": "Cómo se calcula la comisión que da el plan sobre lo ganado y facturado, y por qué no se publica en Rostrum por omisión",
       "en": "How the commission the plan gives on what was won and invoiced is calculated, and why it is not published in Rostrum by default"

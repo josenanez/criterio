@@ -141,7 +141,8 @@ comercial/
     ├── 30-evidencia/
     ├── 40-cotizaciones/
     ├── 50-comisiones/
-    └── 60-facturacion/
+    ├── 60-facturacion/
+    └── 70-clientes/
 estado-comercial/
 ```
 
@@ -156,6 +157,7 @@ estado-comercial/
 | `40-cotizaciones/` | Las cotizaciones y los pedidos con su precio, su descuento y su aprobación, con el id de la cotización al inicio del nombre | Valeria |
 | `50-comisiones/` | La liquidación de comisiones de cada periodo, con el periodo en el nombre | Valeria |
 | `60-facturacion/` | Las líneas facturadas del periodo, con producto, cantidad, precio unitario y descuento | Valeria |
+| `70-clientes/` | Los clientes perdidos: cada cuenta con la fecha en que se perdió y su motivo | Augusto |
 
 **`estado-comercial/`** · Lo que escriben Augusto y Valeria: la configuración, la ficha de cada periodo, los informes y los índices. Ninguna persona lo edita, y ningún agente escribe fuera de aquí.
 <!-- /cco:carpetas -->
@@ -199,7 +201,7 @@ de agente se lee sola.**
 <!-- cco:familia-agentes · generado por scripts/familias.py; no se edita a mano -->
 | | De qué responde | Lo que nunca hace | Su página | Sus pruebas |
 |---|---|---|---|---|
-| **Augusto** · el pronóstico | El embudo contra su evidencia y el pronóstico contra lo que lo sostiene: cada oportunidad contra el documento que exige su etapa, las detenidas, los cierres que se corren, lo comprometido contra lo ponderado con evidencia y la meta contra lo cerrado | No escribe en el CRM, no contacta a un cliente, no fija ni cambia una meta y no califica a las personas del equipo: dice qué oportunidad no tiene evidencia, no quién vende mejor | [criterio-sales](../../plugins/criterio-sales/README.es.md) · 8 comandos, 4 skills | [resultados](../../tests/criterio-sales/RESULTADOS.md) |
+| **Augusto** · el pronóstico | El embudo contra su evidencia y el pronóstico contra lo que lo sostiene: cada oportunidad contra el documento que exige su etapa, las detenidas, los cierres que se corren, lo comprometido contra lo ponderado con evidencia y la meta contra lo cerrado | No escribe en el CRM, no contacta a un cliente, no fija ni cambia una meta y no califica a las personas del equipo: dice qué oportunidad no tiene evidencia, no quién vende mejor | [criterio-sales](../../plugins/criterio-sales/README.es.md) · 9 comandos, 5 skills | [resultados](../../tests/criterio-sales/RESULTADOS.md) |
 | **Valeria** · de la venta a la factura | El precio y el descuento contra su política, y lo ganado contra lo firmado y lo facturado: cada descuento contra el nivel que lo aprueba, cada venta ganada contra su contrato en las fichas de Fidel, cada contrato firmado contra su factura en las de Clara, y cada comisión contra el plan | No escribe en el CRM, no aprueba un descuento ni una excepción de precio y no liquida ni corrige una comisión: dice dónde la liquidación no es la del plan | [criterio-revenue](../../plugins/criterio-revenue/README.es.md) · 9 comandos, 7 skills | [resultados](../../tests/criterio-revenue/RESULTADOS.md) |
 | **Rostrum** · el portal | Publicar lo que escriben los agentes donde el equipo lo vea, y recibir la pregunta de quien no abre una carpeta | **No escribe en el estado ni recalcula nada**, y no decide nada | [criterio-server](../../plugins/criterio-server/README.es.md) · 3 comandos, uno para todas las familias | [resultados](../../tests/criterio-server/RESULTADOS.md) |
 <!-- /cco:familia-agentes -->
@@ -280,16 +282,18 @@ La familia crece por incrementos. Cada uno es una versión con su prueba complet
 | 1.6.0 | Liberada | **Brasil, en portugués**<br>· Una entidad de la tecnología en Brasil, en portugués —las tablas de referencia, las etapas del CRM, las propuestas, los pedidos de compra y las cotizaciones—, con todas las señales sembradas, corrida por Augusto y Valeria | La ronda 5 en Brasil, en portugués: 23 de 23 señales y 5 de 5 datos |
 | 1.7.0 | Liberada | **Más industrias: logística y telecomunicaciones**<br>· Material de prueba de logística en Panamá y telecomunicaciones en Ecuador, con sus documentos, sus cifras y sus situaciones | Augusto y Valeria en las 2 entidades: 18 de 18 señales en cada una, ninguna de más |
 | 1.8.0 | Liberada | **El precio contra la lista**<br>· Valeria compara cada línea facturada con la lista de precios vigente en la fecha de la factura, con el descuento de la línea<br>· El comando price-list-check, con su skill price-list | El motor contra la clave de las entidades: 282 señales levantadas, ninguna de más y ninguna sin levantar; falta la ronda con el agente |
+| 1.9.0 | En curso | **Los clientes perdidos**<br>· Augusto cruza los clientes perdidos con el embudo: el cliente perdido que sigue con oportunidades abiertas, que el pronóstico cuenta, y el que no tiene motivo registrado<br>· El comando churn-check, con su skill churn-record, y la carpeta 70-clientes | El motor contra la clave de las entidades del material, con los clientes perdidos sembrados; ronda enfocada con los agentes |
 
 <!-- /hoja de ruta -->
 
-## Los nueve skills de la familia
+## Los diez skills de la familia
 
 <!-- cco:skills-familia · generado por scripts/familias.py; no se edita a mano -->
-Nueve skills distintos entre los dos agentes. **Los que comparten son copias literales, no un módulo importado**: un plugin instalado tiene que correr solo. `scripts/sincronizar.py` las copia y `scripts/sincronizar.py --check` falla si se separan.
+Diez skills distintos entre los dos agentes. **Los que comparten son copias literales, no un módulo importado**: un plugin instalado tiene que correr solo. `scripts/sincronizar.py` las copia y `scripts/sincronizar.py --check` falla si se separan.
 
 | Skill | Augusto | Valeria |
 |---|:--:|:--:|
+| `churn-record` | ● | · |
 | `commission-plan` | · | ● |
 | `crm-exports` | ● | ● |
 | `deal-record` | · | ● |
@@ -311,7 +315,7 @@ Laboratorio o estable lo dice la evidencia (decisión 0020).
 <!-- cco:estado · generado por scripts/familias.py; no se edita a mano -->
 | Agente | Se instala | Su prueba |
 |---|---|---|
-| **Augusto** · El pronóstico | `criterio-sales` · 8 comandos, 4 skills | El motor, probado; con el agente, todas las entidades del material, hasta la ronda 7 · [resultados](../../tests/criterio-sales/RESULTADOS.md) |
+| **Augusto** · El pronóstico | `criterio-sales` · 9 comandos, 5 skills | El motor, probado; con el agente, todas las entidades del material, hasta la ronda 7 · [resultados](../../tests/criterio-sales/RESULTADOS.md) |
 | **Valeria** · De la venta a la factura | `criterio-revenue` · 9 comandos, 7 skills | El motor, probado; con la agente, todas las entidades del material, hasta la ronda 7 · [resultados](../../tests/criterio-revenue/RESULTADOS.md) |
 | **Rostrum** · el portal | `criterio-server` · 3 comandos, para todas las familias | — |
 

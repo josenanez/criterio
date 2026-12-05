@@ -562,6 +562,11 @@
    [
     "cco",
     "augusto",
+    "churn-record"
+   ],
+   [
+    "cco",
+    "augusto",
     "crm-exports"
    ],
    [
@@ -956,7 +961,7 @@
    ]
   ],
   "agentes": 27,
-  "skills": 121,
+  "skills": 122,
   "compartidas": 24,
   "roles": 12
  },

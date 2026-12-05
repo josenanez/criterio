@@ -593,6 +593,28 @@ LISTA = {"retail-co": ["precio_distinto"], "tecnologia-co": ["fuera_de_lista"], 
          "retail-ec": ["precio_distinto"], "servicios-pe": ["fuera_de_lista"], "tecnologia-cl": ["precio_distinto"], "logistica-pa": ["precio_distinto"]}
 
 
+# Los clientes perdidos (churn-record).
+PERDIDOS = {"retail-co": ["en_embudo"], "tecnologia-co": ["sin_motivo"], "manufactura-mx": ["en_embudo", "sin_motivo"], "servicios-pe": ["en_embudo"],
+            "logistica-pa": ["sin_motivo"]}
+
+
+def perdidos_material(e: dict, esc: dict, docs: Path, esperado: list) -> None:
+    if e.get("lengua") == "pt":
+        return
+    s = PERDIDOS.get(e["carpeta"], [])
+    filas = [["cuenta", "nombre", "fecha", "motivo"], ["X-901", "Distribuidora del Norte", "2026-07-20", "Precio"],
+             ["X-902", "Comercial del Sur", "2026-08-11", "Cambio de proveedor"]]
+    if "en_embudo" in s:
+        abiertas = sorted({o["c"] for o in esc["ops"] if o["cortes"][-1][0] not in ("Ganada", "Perdida")})
+        c = abiertas[0]
+        filas.append([cuenta_crm(e, c), e["clientes"][c], "2026-09-30", "Cierre de la operación en el país"])
+        esperado.append(("churned_account_in_pipeline", f"perdido_en_embudo:{N.norm(cuenta_crm(e, c))}"))
+    if "sin_motivo" in s:
+        filas.append(["X-903", "Servicios Integrales", "2026-09-12", ""])
+        esperado.append(("churn_without_reason", "perdido_sin_motivo:x_903"))
+    _csv(docs / "70-clientes" / "clientes-perdidos.csv", filas)
+
+
 def lista_material(e: dict, docs: Path, esperado: list) -> None:
     if e.get("lengua") == "pt":
         return
@@ -758,6 +780,7 @@ todas las negociaciones abiertas, es de {mon(esc['comite']['mejor'], e)}; no se 
         N.escribir_json(fin / per / "resultados.json", {"agente": "clara", "periodo": per,
                                                         "partes": {"einvoice-check": {"periodo": per, "emitidas": emitidas}}})
     lista_material(e, docs, esc["esperado"])
+    perdidos_material(e, esc, docs, esc["esperado"])
     ent = {"id": e["id"], "name": e["nombre"], "country": e["pais"], "currency": e["moneda"]}
     paths = {"documents": f"comercial/{nombre_dir}", "state": f"estado-comercial/{nombre_dir}"}
     fmt = next((x for x in ("salesforce", "hubspot", "dynamics", "zoho") if e["crm"].startswith(x)), "generico")

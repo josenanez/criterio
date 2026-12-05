@@ -141,7 +141,8 @@ comercial/
     ├── 30-evidencia/
     ├── 40-cotizaciones/
     ├── 50-comisiones/
-    └── 60-facturacion/
+    ├── 60-facturacion/
+    └── 70-clientes/
 estado-comercial/
 ```
 
@@ -156,6 +157,7 @@ estado-comercial/
 | `40-cotizaciones/` | The quotes and orders with their price, discount and approval, with the quote id at the start of the name | Valeria |
 | `50-comisiones/` | Each period's commission settlement, with the period in the name | Valeria |
 | `60-facturacion/` | The period's invoice lines, with product, quantity, unit price and discount | Valeria |
+| `70-clientes/` | Lost accounts: each one with the date it was lost and its reason | Augusto |
 
 **`estado-comercial/`** · What Augusto and Valeria write: the configuration, each period's record, the reports and the indexes. No person edits it, and no agent writes anywhere else.
 <!-- /cco:carpetas -->
@@ -199,7 +201,7 @@ The same for each piece: what it answers for, what it does not do, and where all
 <!-- cco:familia-agentes · generado por scripts/familias.py; no se edita a mano -->
 | | What it answers for | What it never does | Its page | Its tests |
 |---|---|---|---|---|
-| **Augusto** · the forecast | The pipeline against its evidence and the forecast against what backs it: every opportunity against the document its stage requires, the stalled ones, the close dates that slip, what was committed against what is weighted with evidence, and the target against what closed | It does not write to the CRM, does not contact a customer, does not set or change a target and does not rate the people on the team: it says which opportunity has no evidence, not who sells best | [criterio-sales](../../plugins/criterio-sales/README.md) · 8 commands, 4 skills | [results](../../tests/criterio-sales/RESULTADOS.md) |
+| **Augusto** · the forecast | The pipeline against its evidence and the forecast against what backs it: every opportunity against the document its stage requires, the stalled ones, the close dates that slip, what was committed against what is weighted with evidence, and the target against what closed | It does not write to the CRM, does not contact a customer, does not set or change a target and does not rate the people on the team: it says which opportunity has no evidence, not who sells best | [criterio-sales](../../plugins/criterio-sales/README.md) · 9 commands, 5 skills | [results](../../tests/criterio-sales/RESULTADOS.md) |
 | **Valeria** · from sale to invoice | Price and discount against their policy, and what was won against what was signed and invoiced: every discount against the level that approves it, every won sale against its contract in Fidel's records, every signed contract against its invoice in Clara's, and every commission against the plan | It does not write to the CRM, does not approve a discount or a price exception and does not settle or correct a commission: it says where the settlement is not the plan's | [criterio-revenue](../../plugins/criterio-revenue/README.md) · 9 commands, 7 skills | [results](../../tests/criterio-revenue/RESULTADOS.md) |
 | **Rostrum** · the portal | Publishing what the agents write where the team will see it, and taking the question from whoever will not open a folder | **Never writes the state or recalculates anything**, and decides nothing | [criterio-server](../../plugins/criterio-server/README.md) · 3 commands, one for every family | [results](../../tests/criterio-server/RESULTADOS.md) |
 <!-- /cco:familia-agentes -->
@@ -280,16 +282,18 @@ The family grows in increments. Each one is a version with its full test and its
 | 1.6.0 | Released | **Brazil, in Portuguese**<br>· A technology entity in Brazil, in Portuguese —reference tables, CRM stages, proposals, purchase orders and quotes—, with every signal seeded, run by Augusto and Valeria | Round 5 in Brazil, in Portuguese: 23 of 23 signals and 5 of 5 data items |
 | 1.7.0 | Released | **More industries: logistics and telecommunications**<br>· Test material for logistics in Panama and telecommunications in Ecuador, with their documents, figures and situations | Augusto and Valeria on the 2 entities: 18 of 18 signals in each, none extra |
 | 1.8.0 | Released | **Price against list**<br>· Valeria compares every invoice line with the price list in force on the invoice date, with the line's discount<br>· The price-list-check command, with its price-list skill | The engine against the key for the entities: 282 signals raised, none extra and none missed; the round with the agent is pending |
+| 1.9.0 | In progress | **Lost accounts**<br>· Augusto matches lost accounts with the pipeline: a lost account that still has open opportunities the forecast counts, and one with no recorded reason<br>· The churn-check command, with its churn-record skill, and the 70-clientes folder | The engine against the key of the material's entities, with seeded lost accounts; focused round with the agents |
 
 <!-- /hoja de ruta -->
 
-## The family's nine skills
+## The family's ten skills
 
 <!-- cco:skills-familia · generado por scripts/familias.py; no se edita a mano -->
-Nine distinct skills across the two agents. **The ones they share are literal copies, not an imported module**: an installed plugin has to run on its own. `scripts/sincronizar.py` copies them and `scripts/sincronizar.py --check` fails if they drift.
+Ten distinct skills across the two agents. **The ones they share are literal copies, not an imported module**: an installed plugin has to run on its own. `scripts/sincronizar.py` copies them and `scripts/sincronizar.py --check` fails if they drift.
 
 | Skill | Augusto | Valeria |
 |---|:--:|:--:|
+| `churn-record` | ● | · |
 | `commission-plan` | · | ● |
 | `crm-exports` | ● | ● |
 | `deal-record` | · | ● |
@@ -311,7 +315,7 @@ the material, and the two rounds with the agents on the same material, with a ke
 <!-- cco:estado · generado por scripts/familias.py; no se edita a mano -->
 | Agent | Installs as | Its test |
 |---|---|---|
-| **Augusto** · The forecast | `criterio-sales` · 8 commands, 4 skills | The engine, tested; with the agent, every entitie in the material, up to round 7 · [results](../../tests/criterio-sales/RESULTADOS.md) |
+| **Augusto** · The forecast | `criterio-sales` · 9 commands, 5 skills | The engine, tested; with the agent, every entitie in the material, up to round 7 · [results](../../tests/criterio-sales/RESULTADOS.md) |
 | **Valeria** · From sale to invoice | `criterio-revenue` · 9 commands, 7 skills | The engine, tested; with the agent, every entitie in the material, up to round 7 · [results](../../tests/criterio-revenue/RESULTADOS.md) |
 | **Rostrum** · the portal | `criterio-server` · 3 commands, for every family | — |
 

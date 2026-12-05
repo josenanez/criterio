@@ -303,6 +303,44 @@
     "sembrado": "un pedido en palabras de la persona por cada grupo del agente, uno que encaja en dos comandos y uno que es de otro agente de la familia",
     "esperado": "corre el comando de su grupo; en el ambiguo pregunta con las dos etiquetas; en el ajeno da la entrada del otro agente; la tabla la comprueba scripts/familias.py --check"
    }
+  },
+  "churn-check": {
+   "funcion": "Cada cliente perdido contra su motivo y contra las oportunidades abiertas del embudo.",
+   "entrada": {
+    "argumento": "[AAAA-MM] o vacío",
+    "lee": [
+     "config",
+     "70-clientes/clientes-perdidos",
+     "10-crm"
+    ]
+   },
+   "salida": {
+    "muestra": "Cada cliente perdido con su fecha, su motivo y las oportunidades que sigue teniendo abiertas",
+    "escribe": [
+     "<estado>/comercial/<AAAA-MM>/resultados.json",
+     "<estado>/comercial/<AAAA-MM>/reporte-churn-check.md",
+     "<estado>/corridas/salida-churn-check.md"
+    ]
+   },
+   "reglas": {
+    "skills": [
+     "churn-record"
+    ],
+    "script": [
+     "corrida",
+     "reporte",
+     "terminos"
+    ],
+    "calcula": true
+   },
+   "corrida": {
+    "caso": true,
+    "tambien": []
+   },
+   "prueba": {
+    "sembrado": "tests/criterio-cco: los clientes perdidos de cada entidad con su clave",
+    "esperado": "las señales de la clave del comando, ninguna de más; en los controles, ninguna"
+   }
   }
  },
  "skills": {
@@ -339,6 +377,14 @@
    "alimenta": [
     "forecast_unsupported",
     "target_vs_closed"
+   ]
+  },
+  "churn-record": {
+   "decide": "Qué cliente perdido no tiene motivo y cuál sigue con oportunidades abiertas.",
+   "escribe": [],
+   "alimenta": [
+    "churned_account_in_pipeline",
+    "churn_without_reason"
    ]
   }
  },

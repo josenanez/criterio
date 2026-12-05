@@ -245,6 +245,14 @@
   },
   "esperado": [
     {
+      "signal": "churn_without_reason",
+      "key": "perdido_sin_motivo:x_903"
+    },
+    {
+      "signal": "churned_account_in_pipeline",
+      "key": "perdido_en_embudo:001a0000140000aaqz"
+    },
+    {
       "signal": "discount_outside_policy",
       "key": "descuento:COT-1403"
     },

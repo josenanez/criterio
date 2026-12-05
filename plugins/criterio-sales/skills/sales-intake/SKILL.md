@@ -48,7 +48,8 @@ comercial/
     ├── 30-evidencia/
     ├── 40-cotizaciones/
     ├── 50-comisiones/
-    └── 60-facturacion/
+    ├── 60-facturacion/
+    └── 70-clientes/
 estado-comercial/
 ```
 
@@ -63,6 +64,7 @@ estado-comercial/
 | `40-cotizaciones/` | Las cotizaciones y los pedidos con su precio, su descuento y su aprobación, con el id de la cotización al inicio del nombre | Valeria |
 | `50-comisiones/` | La liquidación de comisiones de cada periodo, con el periodo en el nombre | Valeria |
 | `60-facturacion/` | Las líneas facturadas del periodo, con producto, cantidad, precio unitario y descuento | Valeria |
+| `70-clientes/` | Los clientes perdidos: cada cuenta con la fecha en que se perdió y su motivo | Augusto |
 
 **`estado-comercial/`** · Lo que escriben Augusto y Valeria: la configuración, la ficha de cada periodo, los informes y los índices. Ninguna persona lo edita, y ningún agente escribe fuera de aquí.
 <!-- /cco:intake -->

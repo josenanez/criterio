@@ -323,6 +323,29 @@
     ],
     "prueba": "The engine against the key for the entities: 282 signals raised, none extra and none missed; the round with the agent is pending"
    }
+  },
+  {
+   "incremento": 12,
+   "version": "1.9.0",
+   "estado": "en curso",
+   "industrias": [],
+   "paises": [],
+   "es": {
+    "titulo": "Los clientes perdidos",
+    "entra": [
+     "Augusto cruza los clientes perdidos con el embudo: el cliente perdido que sigue con oportunidades abiertas, que el pronóstico cuenta, y el que no tiene motivo registrado",
+     "El comando churn-check, con su skill churn-record, y la carpeta 70-clientes"
+    ],
+    "prueba": "El motor contra la clave de las entidades del material, con los clientes perdidos sembrados; ronda enfocada con los agentes"
+   },
+   "en": {
+    "titulo": "Lost accounts",
+    "entra": [
+     "Augusto matches lost accounts with the pipeline: a lost account that still has open opportunities the forecast counts, and one with no recorded reason",
+     "The churn-check command, with its churn-record skill, and the 70-clientes folder"
+    ],
+    "prueba": "The engine against the key of the material's entities, with seeded lost accounts; focused round with the agents"
+   }
   }
  ]
 }

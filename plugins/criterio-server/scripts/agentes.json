@@ -1101,6 +1101,10 @@
             {
               "id": "target-check",
               "etiqueta": "La meta contra lo cerrado"
+            },
+            {
+              "id": "churn-check",
+              "etiqueta": "Los clientes perdidos"
             }
           ]
         },
@@ -2608,6 +2612,8 @@
     "catalog_review_overdue": "El registro de un conjunto en el catálogo pasó la periodicidad de revisión que fija la política",
     "certification_expired": "Una certificación que el perfil exige venció antes de la postulación",
     "change_without_approval": "Un cambio normal se implementó sin la aprobación de su autoridad de cambio, o antes de ella",
+    "churn_without_reason": "Un cliente perdido no tiene motivo registrado",
+    "churned_account_in_pipeline": "Un cliente perdido sigue con oportunidades abiertas en el embudo",
     "claim_without_substantiation": "Una afirmación de una pieza aprobada no tiene un soporte en la carpeta de soportes",
     "claim_without_support": "La hoja de vida afirma un título, una certificación o un empleo sin el documento que lo soporte",
     "close_date_slipped": "La fecha de cierre de una oportunidad se movió más veces de las configuradas",

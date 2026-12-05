@@ -17,7 +17,7 @@ Todas las familias en un solo documento. Se genera con `scripts/hoja.py` desde l
 | Criterio CFO · El área financiera | Clara, Tomás, Áurea | 2.0.0 | Estable | 2.1.0 · La inversión del año |
 | Criterio CLO · Contratos y cumplimiento | Fidel, Constanza | 2.1.0 | Estable | — |
 | Criterio EA · Dirección | Ofelia | 1.7.0 | Estable | Incremento 9 · Las juntas en Claude Meetings |
-| Criterio CCO · El área comercial | Augusto, Valeria | 1.8.0 | Estable | — |
+| Criterio CCO · El área comercial | Augusto, Valeria | 1.8.0 | Estable | 1.9.0 · Los clientes perdidos |
 | Criterio CISO · La seguridad de la información | Alexis, Guillermo, Amparo | 2.3.0 | Estable | 2.4.0 · Las excepciones a los controles |
 | Rostrum · el portal de todas las familias | — | 1.7.0 | — | — |
 
@@ -108,6 +108,7 @@ Todas las familias en un solo documento. Se genera con `scripts/hoja.py` desde l
 | 1.6.0 | Liberada | **Brasil, en portugués**<br>· Una entidad de la tecnología en Brasil, en portugués —las tablas de referencia, las etapas del CRM, las propuestas, los pedidos de compra y las cotizaciones—, con todas las señales sembradas, corrida por Augusto y Valeria | La ronda 5 en Brasil, en portugués: 23 de 23 señales y 5 de 5 datos |
 | 1.7.0 | Liberada | **Más industrias: logística y telecomunicaciones**<br>· Material de prueba de logística en Panamá y telecomunicaciones en Ecuador, con sus documentos, sus cifras y sus situaciones | Augusto y Valeria en las 2 entidades: 18 de 18 señales en cada una, ninguna de más |
 | 1.8.0 | Liberada | **El precio contra la lista**<br>· Valeria compara cada línea facturada con la lista de precios vigente en la fecha de la factura, con el descuento de la línea<br>· El comando price-list-check, con su skill price-list | El motor contra la clave de las entidades: 282 señales levantadas, ninguna de más y ninguna sin levantar; falta la ronda con el agente |
+| 1.9.0 | En curso | **Los clientes perdidos**<br>· Augusto cruza los clientes perdidos con el embudo: el cliente perdido que sigue con oportunidades abiertas, que el pronóstico cuenta, y el que no tiene motivo registrado<br>· El comando churn-check, con su skill churn-record, y la carpeta 70-clientes | El motor contra la clave de las entidades del material, con los clientes perdidos sembrados; ronda enfocada con los agentes |
 
 ### Criterio CISO · La seguridad de la información
 

@@ -2,7 +2,7 @@
 
 # criterio-cco · el diseño de la familia
 
-**Estado: estable, lanzada (versión 1.0.0).** Los diecisiete comandos, los nueve skills y el motor de
+**Estado: estable, lanzada (versión 1.0.0).** Los dieciocho comandos, los diez skills y el motor de
 cálculo se construyen sobre el núcleo común; el motor pasa su prueba determinista contra el material de
 Colombia, México, Ecuador, Perú y Chile (`tests/criterio-cco/`), y los dos agentes pasaron sus dos
 rondas: el piso del margen del 95 % es 98,0 % en señales y 95,1 % en datos. Alcance en
@@ -93,6 +93,8 @@ cada cuenta del CRM.
 | `close_date_slipped` | La fecha de cierre de una oportunidad se movió más veces de las configuradas |
 | `forecast_unsupported` | Lo comprometido supera lo que suman las oportunidades con evidencia, ponderadas por su etapa, más de la tolerancia configurada |
 | `target_vs_closed` | Lo cerrado al corte se aparta de la meta del periodo, prorrateada por los días transcurridos, más del umbral |
+| `churned_account_in_pipeline` | Un cliente perdido sigue con oportunidades abiertas en el embudo |
+| `churn_without_reason` | Un cliente perdido no tiene motivo registrado |
 
 **Valeria · De la venta a la factura**
 
@@ -136,8 +138,9 @@ comisión; no califica ni compara a las personas del equipo.
 | 2 | `pipeline-check` | La última exportación de `10-crm/`, las anteriores, la tabla de etapas de `00-referencia/` y la ficha del periodo | Cada oportunidad abierta contra el documento que exige su etapa; los días desde su última actividad; las veces que su fecha de cierre se corrió entre una exportación y otra, o en el historial de campos si llega | Las oportunidades sin el documento de su etapa, las detenidas y las que corrieron su cierre, cada una con su cita; sin calificar a quien la lleva |
 | 3 | `forecast-check` | El pronóstico comprometido de la ficha, la última exportación de `10-crm/` y la tabla de etapas de `00-referencia/` | Lo cerrado del periodo más las oportunidades abiertas que cierran en él con la evidencia de su etapa, cada una por su monto y la probabilidad de su etapa, contra lo comprometido; la diferencia contra la tolerancia configurada | Lo comprometido, lo cerrado, lo ponderado con evidencia y lo ponderado sin ella; la diferencia; las oportunidades que lo sostienen y las que no |
 | 4 | `target-check` | Las metas de `00-referencia/` y la última exportación de `10-crm/` | Lo ganado con cierre en el periodo hasta la fecha de corte contra la meta del periodo prorrateada por los días transcurridos, por línea si la meta la trae; la diferencia contra el umbral configurado | La meta, lo esperado al corte, lo cerrado y la diferencia por línea; nunca por persona |
-| 5 | `sales-wake` | La configuración y la ficha | Decide qué toca: una exportación nueva en `10-crm/`, un acta nueva del comité, el cierre del periodo que se acerca y una revisión semanal | Lo que corrió y lo que encontró; si no toca nada, se calla |
-| 6 | `share-findings` | El rastro local de las corridas de este agente, en `.criterio/corridas/` | El código arma un resumen sin datos —el plugin y su versión, cada comando con cuántas veces corrió y su duración mediana, cada señal por su código con cuántas veces salió— y pregunta siempre si se quiere compartir; nada se envía (decisión 0025) | El resumen tal cual y, con un sí, el enlace a la plantilla de hallazgo del repositorio, que abre la persona |
+| 5 | `churn-check` | `70-clientes/clientes-perdidos` y la última exportación del CRM | Cruza cada cliente perdido con las oportunidades abiertas de su cuenta y busca su motivo | Cada cliente perdido con su motivo y sus oportunidades abiertas |
+| 6 | `sales-wake` | La configuración y la ficha | Decide qué toca: una exportación nueva en `10-crm/`, un acta nueva del comité, el cierre del periodo que se acerca y una revisión semanal | Lo que corrió y lo que encontró; si no toca nada, se calla |
+| 7 | `share-findings` | El rastro local de las corridas de este agente, en `.criterio/corridas/` | El código arma un resumen sin datos —el plugin y su versión, cada comando con cuántas veces corrió y su duración mediana, cada señal por su código con cuántas veces salió— y pregunta siempre si se quiere compartir; nada se envía (decisión 0025) | El resumen tal cual y, con un sí, el enlace a la plantilla de hallazgo del repositorio, que abre la persona |
 <!-- /cco:comandos-augusto -->
 
 ## Los comandos de Valeria, en orden de importancia

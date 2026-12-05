@@ -239,6 +239,10 @@
   },
   "esperado": [
     {
+      "signal": "churn_without_reason",
+      "key": "perdido_sin_motivo:x_903"
+    },
+    {
       "signal": "close_date_slipped",
       "key": "corre:OPP-1204"
     },

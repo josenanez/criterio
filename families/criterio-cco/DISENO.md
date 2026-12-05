@@ -2,7 +2,7 @@
 
 # criterio-cco · the family's design
 
-**Status: stable, launched (version 1.0.0).** The seventeen commands, the nine skills and the
+**Status: stable, launched (version 1.0.0).** The eighteen commands, the ten skills and the
 calculation engine are built on the common core; the engine passes its deterministic test against the
 material from Colombia, Mexico, Ecuador, Peru and Chile (`tests/criterio-cco/`), and the two agents
 passed their two rounds: the 95% confidence floor is 98.0% on signals and 95.1% on data. Scope in
@@ -91,6 +91,8 @@ to each CRM account.
 | `close_date_slipped` | An opportunity's close date moved more times than configured |
 | `forecast_unsupported` | What was committed exceeds what the opportunities with evidence add up to, weighted by their stage, by more than the configured tolerance |
 | `target_vs_closed` | What closed at the cut-off departs from the period's target, prorated by the days elapsed, by more than the threshold |
+| `churned_account_in_pipeline` | A lost account still has open opportunities in the pipeline |
+| `churn_without_reason` | A lost account has no recorded reason |
 
 **Valeria · From sale to invoice**
 
@@ -134,8 +136,9 @@ it does not settle or correct a commission; it does not rate or compare the peop
 | 2 | `pipeline-check` | The latest export in `10-crm/`, the earlier ones, the stage table in `00-referencia/` and the period record | Every open opportunity against the document its stage requires; the days since its last activity; the times its close date slipped from one export to the next, or in the field history if it arrives | The opportunities without their stage's document, the stalled ones and the ones whose close date slipped, each with its citation; without rating whoever owns it |
 | 3 | `forecast-check` | The committed forecast in the record, the latest export in `10-crm/` and the stage table in `00-referencia/` | What closed in the period plus the open opportunities closing in it with their stage's evidence, each at its amount and its stage's probability, against what was committed; the difference against the configured tolerance | What was committed, what closed, what is weighted with evidence and what is weighted without it; the difference; the opportunities that back it and those that do not |
 | 4 | `target-check` | The targets in `00-referencia/` and the latest export in `10-crm/` | What was won with a close date in the period up to the cut-off date against the period's target prorated by the days elapsed, by line if the target has one; the difference against the configured threshold | The target, what was expected at the cut-off, what closed and the difference by line; never by person |
-| 5 | `sales-wake` | The configuration and the record | Decides what is due: a new export in `10-crm/`, new committee minutes, the period's end coming up and a weekly review | What ran and what it found; if nothing is due, it stays quiet |
-| 6 | `share-findings` | The local trail of this agent's runs, in `.criterio/corridas/` | The code builds a summary with no data —the plugin and its version, each command with how many times it ran and its median duration, each signal by its code with how many times it came up— and always asks whether you want to share it; nothing is sent (decision 0025) | The summary as is and, with a yes, the link to the repository's finding template, which the person opens |
+| 5 | `churn-check` | `70-clientes/clientes-perdidos` and the latest CRM export | Matches each lost account with its open opportunities and looks for its reason | Each lost account with its reason and open opportunities |
+| 6 | `sales-wake` | The configuration and the record | Decides what is due: a new export in `10-crm/`, new committee minutes, the period's end coming up and a weekly review | What ran and what it found; if nothing is due, it stays quiet |
+| 7 | `share-findings` | The local trail of this agent's runs, in `.criterio/corridas/` | The code builds a summary with no data —the plugin and its version, each command with how many times it ran and its median duration, each signal by its code with how many times it came up— and always asks whether you want to share it; nothing is sent (decision 0025) | The summary as is and, with a yes, the link to the repository's finding template, which the person opens |
 <!-- /cco:comandos-augusto -->
 
 ## Valeria's commands, in order of importance

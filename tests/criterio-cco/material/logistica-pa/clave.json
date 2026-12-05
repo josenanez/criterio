@@ -257,6 +257,10 @@
   },
   "esperado": [
     {
+      "signal": "churn_without_reason",
+      "key": "perdido_sin_motivo:x_903"
+    },
+    {
       "signal": "discount_outside_policy",
       "key": "descuento:COT-2803"
     },

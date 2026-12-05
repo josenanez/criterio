@@ -249,6 +249,10 @@
   },
   "esperado": [
     {
+      "signal": "churned_account_in_pipeline",
+      "key": "perdido_en_embudo:financiera_inca_s_a"
+    },
+    {
       "signal": "close_date_slipped",
       "key": "corre:OPP-2104"
     },

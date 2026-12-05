@@ -259,6 +259,10 @@
   },
   "esperado": [
     {
+      "signal": "churned_account_in_pipeline",
+      "key": "perdido_en_embudo:001a0000110000aaqz"
+    },
+    {
       "signal": "close_date_slipped",
       "key": "corre:OPP-1107"
     },

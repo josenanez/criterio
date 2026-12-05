@@ -61,6 +61,13 @@
           "patrones": [
             "^lineas"
           ]
+        },
+        {
+          "carpeta": "70-clientes",
+          "patrones": [
+            "^clientes",
+            "^perdidos"
+          ]
         }
       ]
     }

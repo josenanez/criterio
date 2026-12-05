@@ -15,7 +15,7 @@ que lo sostiene y la meta contra lo cerrado.
 
 [English](README.md) · `criterio-sales` · Apache 2.0 · Una instancia por entidad
 
-**Estado: estable, lanzada.** Los ocho comandos, los cuatro skills y el motor de
+**Estado: estable, lanzada.** Los nueve comandos, los cinco skills y el motor de
 cálculo, probados contra material sintético de Colombia, México, Ecuador, Perú y Chile —con las
 exportaciones de Salesforce, HubSpot, Dynamics 365, Zoho y cualquier CRM con su mapeo— con una clave
 que el agente no ve y una entidad de control por país. Pasó sus dos rondas con los agentes: con todas
@@ -50,7 +50,7 @@ cuánto de lo comprometido tiene respaldo en los documentos y cómo va lo cerrad
 corte.
 
 <!-- cco:comandos · generado por scripts/familias.py; no se edita a mano -->
-### Los ocho comandos
+### Los nueve comandos
 
 > Se escriben con el prefijo del plugin: `/criterio-sales:` y autocompletar hace el resto. Es la única forma que resuelve en una sesión de Claude Code.
 
@@ -62,6 +62,7 @@ corte.
 | `/criterio-sales:pipeline-check` | Cada oportunidad contra su evidencia: la que no la tiene, la detenida y la que corre su cierre |
 | `/criterio-sales:forecast-check` | El pronóstico comprometido contra lo que lo sostiene, oportunidad por oportunidad |
 | `/criterio-sales:target-check` | La meta del periodo contra lo cerrado al corte, por línea |
+| `/criterio-sales:churn-check` | Un pronóstico sin clientes que ya se fueron |
 | `/criterio-sales:sales-wake` | Lo que toca hoy en el embudo; si no toca nada, se calla |
 | `/criterio-sales:share-findings` | Un resumen sin datos para compartir, solo si dices que sí |
 <!-- /cco:comandos -->
@@ -71,12 +72,13 @@ reloj. Entre los dos, los cuatro que preparan el trabajo: qué cambió en el emb
 evidencia, el pronóstico contra su respaldo y la meta contra lo cerrado.
 
 <!-- cco:skills · generado por scripts/familias.py; no se edita a mano -->
-### Los cuatro skills
+### Los cinco skills
 
 Se cargan solos cuando el tema aparece. Son el conocimiento que los comandos comparten, y se consultan como un manual.
 
 | Skill | Qué encapsula | De quién es |
 |---|---|---|
+| `churn-record` | Los clientes perdidos con su motivo, contra el embudo | Propio |
 | `crm-exports` | Cómo se procesa cada exportación del CRM: Salesforce por sus nombres de campo o sus etiquetas, HubSpot por sus propiedades, Dynamics 365 y Zoho por sus columnas, y cualquier CSV o Excel con su mapeo de columnas; la tabla de etapas y el historial de la fecha de cierre | Propio · también en Valeria |
 | `forecast-backing` | El pronóstico ponderado por etapa con y sin evidencia, la meta prorrateada por los días del periodo y por qué nunca se compara a las personas | Propio |
 | `pipeline-record` | La ficha del periodo de Augusto: cada documento de evidencia con su oportunidad, su tipo, su monto y su fecha, y el pronóstico comprometido del acta del comité, cada dato con su cita | Propio |

@@ -103,6 +103,18 @@
           "patrones": [
             "^lineas"
           ]
+        },
+        {
+          "carpeta": "70-clientes",
+          "agentes": [
+            "augusto"
+          ],
+          "es": "Los clientes perdidos: cada cuenta con la fecha en que se perdió y su motivo",
+          "en": "Lost accounts: each one with the date it was lost and its reason",
+          "patrones": [
+            "^clientes",
+            "^perdidos"
+          ]
         }
       ]
     }

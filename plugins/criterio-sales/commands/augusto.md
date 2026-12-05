@@ -49,6 +49,7 @@ periodo, un proyecto, una ruta—, lo pide el propio comando.
 | El pronóstico · El embudo contra su evidencia | `/criterio-sales:pipeline-check` | Cada oportunidad contra la evidencia de su etapa: la que no la tiene, la detenida y la que corre su cierre |
 | El pronóstico · El pronóstico contra su respaldo | `/criterio-sales:forecast-check` | El pronóstico comprometido contra lo que lo sostiene: lo cerrado y lo ponderado con evidencia, oportunidad por oportunidad |
 | El pronóstico · La meta contra lo cerrado | `/criterio-sales:target-check` | La meta del periodo contra lo cerrado al corte, por línea y nunca por persona |
+| El pronóstico · Los clientes perdidos | `/criterio-sales:churn-check` | Los clientes perdidos sin motivo registrado y los que siguen con oportunidades abiertas en el embudo |
 | Compartir · Compartir hallazgos | `/criterio-sales:share-findings` | Arma un resumen sin datos de lo que corrió este agente en esta carpeta y pregunta si quieres compartirlo; nada se envía |
 
 ## Los otros agentes de la familia

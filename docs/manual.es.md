@@ -1,6 +1,6 @@
 # Manual de los comandos de Criterio
 
-Los 157 comandos de las familias PMO, CFO, CLO, CCO, CISO y EA y de Rostrum. Primero la PMO, en el orden en que la usa: Alba define el producto, Samuel ejecuta un proyecto y Vera consolida el portafolio; después la CFO —Clara cierra los libros, Tomás lleva el presupuesto y Áurea la tesorería—, la CLO —Fidel lleva los contratos y Constanza el cumplimiento—, la CCO —Augusto el pronóstico y Valeria de la venta a la factura—, la CISO —Alexis el gobierno y los controles, Guillermo las vulnerabilidades y Amparo la respuesta y la recuperación— y la EA —Ofelia prepara la oficina del ejecutivo—; y al final Rostrum, que publica lo de todas. Cada comando se escribe con el prefijo de su plugin; el autocompletado hace el resto.
+Los 158 comandos de las familias PMO, CFO, CLO, CCO, CISO y EA y de Rostrum. Primero la PMO, en el orden en que la usa: Alba define el producto, Samuel ejecuta un proyecto y Vera consolida el portafolio; después la CFO —Clara cierra los libros, Tomás lleva el presupuesto y Áurea la tesorería—, la CLO —Fidel lleva los contratos y Constanza el cumplimiento—, la CCO —Augusto el pronóstico y Valeria de la venta a la factura—, la CISO —Alexis el gobierno y los controles, Guillermo las vulnerabilidades y Amparo la respuesta y la recuperación— y la EA —Ofelia prepara la oficina del ejecutivo—; y al final Rostrum, que publica lo de todas. Cada comando se escribe con el prefijo de su plugin; el autocompletado hace el resto.
 
 Este manual se genera con `scripts/manual.py` desde la tabla del README de cada plugin y su `contratos.json`, el mismo contrato que las pruebas comparan contra cada corrida. No se edita a mano.
 
@@ -1409,6 +1409,20 @@ Este manual se genera con `scripts/manual.py` desde la tabla del README de cada 
 **Escribe.** `<estado>/comercial/<AAAA-MM>/resultados.json`; `<estado>/comercial/<AAAA-MM>/reporte-target-check.md`; `<estado>/corridas/salida-target-check.md`
 
 **Skills.** **forecast-backing**
+
+### `/criterio-sales:churn-check`
+
+**Qué hace.** Un pronóstico sin clientes que ya se fueron
+
+**Argumento.** `[AAAA-MM] o vacío`
+
+**Procesa.** config; `70-clientes/clientes-perdidos`; 10-crm
+
+**Muestra.** Cada cliente perdido con su fecha, su motivo y las oportunidades que sigue teniendo abiertas
+
+**Escribe.** `<estado>/comercial/<AAAA-MM>/resultados.json`; `<estado>/comercial/<AAAA-MM>/reporte-churn-check.md`; `<estado>/corridas/salida-churn-check.md`
+
+**Skills.** **churn-record**
 
 ### `/criterio-sales:sales-wake`
 

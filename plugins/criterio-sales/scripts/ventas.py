@@ -542,6 +542,7 @@ SEVERIDAD = {
     "signed_without_invoice": 1, "discount_outside_policy": 2, "stage_without_evidence": 2,
     "target_vs_closed": 2, "close_date_slipped": 3, "stalled_opportunity": 3,
     "invoice_price_differs_from_list": 2, "invoice_product_not_in_list": 3,
+    "churned_account_in_pipeline": 2, "churn_without_reason": 3,
 }
 N.SEVERIDAD.update(SEVERIDAD)
 
@@ -601,6 +602,38 @@ def rango(periodo: str, hoy: dt.date) -> tuple[dt.date, dt.date, float]:
 
 
 # ================================================================ Augusto · el pronóstico
+
+def perdidos(cfg: dict, ops: dict, hoy: dt.date) -> dict:
+    """Los clientes perdidos (churn-record), en `70-clientes/clientes-perdidos.*`: cuenta, nombre, fecha y
+    motivo. Un cliente perdido sin motivo registrado, o uno que sigue con una oportunidad abierta en el
+    embudo, que el pronóstico cuenta, es una señal."""
+    docs = cfg["_docs"]
+    out = {"clientes": [], "alertas": [], "no_procesado": []}
+    f = buscar(docs / "70-clientes", "perdidos") or buscar(docs / "70-clientes", "clientes")
+    if not f:
+        return out
+    t = Tabla(f[0], ["cuenta", "fecha"], ["nombre", "motivo"], (cfg.get("columns") or {}).get("churn"))
+    if t.faltan:
+        out["no_procesado"].append({"archivo": rel(t.ruta, docs), "motivo": f"faltan las columnas {', '.join(t.faltan)}"})
+        return out
+    abiertas: dict[str, list] = {}
+    for o in ops.values():
+        if o.get("tipo") == ABIERTA and o.get("cuenta"):
+            abiertas.setdefault(norm(o["cuenta"]), []).append(o)
+    for x in t.filas:
+        k, fp, cita = norm(x["cuenta"]), fecha(x["fecha"]), t.cita(x, docs)
+        nom = x.get("nombre") or x["cuenta"]
+        sigue = [o for o in abiertas.get(k, []) if fp and fp <= hoy]
+        out["clientes"].append({"cuenta": x["cuenta"], "nombre": x.get("nombre") or None, "fecha": iso(fp), "motivo": x.get("motivo") or None,
+                                "abiertas": [o["id"] for o in sigue]})
+        if not (x.get("motivo") or "").strip():
+            out["alertas"].append(alerta("churn_without_reason", f"{nom}: se perdió el {iso(fp)} y no tiene un motivo registrado", cita, clave=f"perdido_sin_motivo:{k}"))
+        if sigue:
+            out["alertas"].append(alerta("churned_account_in_pipeline", f"{nom}: se perdió el {iso(fp)} y sigue con {len(sigue)} oportunidad"
+                                         f"{'es' if len(sigue) != 1 else ''} abierta{'s' if len(sigue) != 1 else ''} en el embudo ({', '.join(o['id'] for o in sigue)})",
+                                         cita, monto=sum(o.get("monto") or 0 for o in sigue), clave=f"perdido_en_embudo:{k}"))
+    return out
+
 
 def augusto(cfg: dict, periodo: str, hoy: dt.date) -> dict:
     _PAIS[0] = N.pais_de(cfg)
@@ -715,7 +748,11 @@ def augusto(cfg: dict, periodo: str, hoy: dt.date) -> dict:
                 cambios["monto"].append(f"{k}: {mon(p['monto'])} → {mon(o['monto'])}")
             if o["cierre"] != p["cierre"]:
                 cambios["cierre"].append(f"{k}: {iso(p['cierre'])} → {iso(o['cierre'])}")
+    pe_ = perdidos(cfg, ops, hoy)
+    al += pe_["alertas"]
+    no_proc += pe_["no_procesado"]
     partes = {
+        "churn-check": {"clientes": pe_["clientes"]},
         "pipeline-scan": {"exportaciones": [{"archivo": c["archivo"], "fecha": iso(c["fecha"]), "formato": c["formato"], "oportunidades": len(c["ops"])} for c in cortes],
                           "cambios": cambios, "evidencia": len(ficha.get("evidence") or []), "fuentes": _fuentes(cortes)},
         "pipeline-check": {"oportunidades": filas, "fuentes": _fuentes(cortes)},
@@ -1007,6 +1044,7 @@ SENALES_DE = {
     "pipeline-check": {"stage_without_evidence", "stalled_opportunity", "close_date_slipped"},
     "forecast-check": {"forecast_unsupported"},
     "target-check": {"target_vs_closed"},
+    "churn-check": {"churn_without_reason", "churned_account_in_pipeline"},
     "discount-check": {"discount_outside_policy"},
     "won-to-invoice": {"won_without_contract", "signed_without_invoice"},
     "commission-check": {"commission_differs_from_plan"},
@@ -1022,6 +1060,14 @@ def reporte(r: dict, comando: str, version: str) -> str:
 def _cuerpo(r: dict, comando: str, p: dict | None) -> list[str]:
     l: list[str] = []
     if not p:
+        return l
+    if comando == "churn-check":
+        if p["clientes"]:
+            l += ["| Cuenta | Nombre | Se perdió | Motivo | Oportunidades abiertas |", "|---|---|---|---|---|"]
+            l += [f"| {x['cuenta']} | {x['nombre'] or '—'} | {x['fecha'] or '—'} | {x['motivo'] or '—'} | {', '.join(x['abiertas']) or '—'} |" for x in p["clientes"]]
+            l.append("")
+        else:
+            l += ["No hay clientes perdidos registrados en `70-clientes/`.", ""]
         return l
     if comando == "price-list-check":
         return l + [f"**Líneas facturadas:** {p['lineas']} · **con un precio distinto de la lista:** {p['distintas']} · **con un producto fuera de la lista:** {p['sin_lista']}", "",
@@ -1273,6 +1319,13 @@ def selftest() -> int:
         ok("precios facturados: la línea por debajo de la lista con su descuento y el producto que no está en la lista",
            sorted((a["signal"], a["key"]) for a in rv_["alertas"]),
            [("invoice_price_differs_from_list", "precio:F2:licencia_anual"), ("invoice_product_not_in_list", "lista:F3:implementacion")])
+        _csv(dv / "70-clientes" / "clientes-perdidos.csv", [["cuenta", "nombre", "fecha", "motivo"], ["AC-1", "Comercial Uno", "2026-08-15", "Precio"],
+             ["AC-2", "Industrias Dos", "2026-09-01", ""], ["AC-3", "Servicios Tres", "2026-09-20", "Cambio de proveedor"]])
+        ops_ = {"O-1": {"id": "O-1", "cuenta": "AC-1", "tipo": ABIERTA, "monto": 500.0}, "O-2": {"id": "O-2", "cuenta": "AC-3", "tipo": PERDIDA, "monto": 300.0},
+                "O-3": {"id": "O-3", "cuenta": "AC-9", "tipo": ABIERTA, "monto": 100.0}}
+        rpe = perdidos({"_docs": dv}, ops_, dt.date(2026, 10, 1))
+        ok("clientes perdidos: el que sigue en el embudo y el que no tiene motivo; una oportunidad ya perdida no cuenta",
+           sorted((a["signal"], a["key"]) for a in rpe["alertas"]), [("churn_without_reason", "perdido_sin_motivo:ac_2"), ("churned_account_in_pipeline", "perdido_en_embudo:ac_1")])
     print(f"\n{'OK' if not fallas else str(len(fallas)) + ' FALLAS'}")
     return 1 if fallas else 0
 
