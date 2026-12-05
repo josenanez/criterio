@@ -60,6 +60,7 @@ Reporta en tres líneas: si hay una exportación de la agenda en `10-agenda/` y 
 4. **Las direcciones de correo de la oficina**, para saber qué correo guardado es una respuesta de la oficina.
 5. **La zona horaria** de la agenda del ejecutivo, en nombre IANA (`America/Bogota`).
 6. **Los umbrales**: días antes de una sesión para el material, días para el acta, cuántas veces se mueve un compromiso para que suene, antigüedad máxima de la agenda y días de plazo de una decisión. Propón los de `config.example.json`: son configuración, no norma.
+   Si hay gastos de viaje en `30-viajes/`, **los topes de la política de viajes por concepto** (`expenses.limits`, por ejemplo `{"Alojamiento": 200}`), propuestos desde la política de `00-referencia/`; un concepto sin tope no se compara.
 7. **Si publica en Rostrum.** Propón que no: el informe de la presidencia no se publica por omisión.
 8. **Dónde guardo lo que voy encontrando.** Propón `estado-direccion/<ejecutivo>`. **Nunca dentro de la carpeta de documentos.**
 9. **Los términos.** Muestra **tal cual** el `en_corto` de `terminos`, que ya trajo `arranque`,, con el enlace a la nota legal. Pide un sí explícito y el nombre de quien acepta.

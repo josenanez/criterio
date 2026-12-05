@@ -144,7 +144,7 @@ estado-direccion/
 | `00-referencia/` | Los órganos que se siguen —junta, comité de presidencia, comités de la junta—, quién los integra y su calendario de sesiones | Ofelia |
 | `10-agenda/` | Las exportaciones de la agenda en .ics, con la fecha de la exportación en el nombre | Ofelia |
 | `20-correspondencia/` | Los correos guardados como archivo, uno por mensaje: .eml, o .msg de Outlook | Ofelia |
-| `30-viajes/` | Los itinerarios de cada viaje —el de la agencia, el pasaje de la aerolínea—, uno por viaje, con la fecha de salida en el nombre | Ofelia |
+| `30-viajes/` | Los itinerarios de cada viaje —el de la agencia, el pasaje de la aerolínea—, uno por viaje, con la fecha de salida en el nombre, y los gastos de cada viaje con su soporte | Ofelia |
 | `90-borradores/` | Lo único que escribe Ofelia entre los documentos: borradores de actas y de respuestas, con «BORRADOR» en el nombre | Ofelia |
 
 **`organos/<órgano>/<AAAA-MM-DD>/`** · Una sesión de un órgano, con su fecha como nombre de la carpeta
@@ -189,7 +189,7 @@ un archivo de configuración a mano.**
 <!-- ea:familia-agentes · generado por scripts/familias.py; no se edita a mano -->
 | | De qué responde | Lo que nunca hace | Su página | Sus pruebas |
 |---|---|---|---|---|
-| **Ofelia** · asistente ejecutiva | El día a día del ejecutivo: la agenda contra sus compromisos, la preparación de cada sesión de un órgano con la ficha de cada decisión, el borrador del acta, el seguimiento de los compromisos y la correspondencia que pide respuesta | No envía, no agenda, no acepta ni mueve nada; no recomienda una opción, no prioriza por el ejecutivo, no declara cumplido un compromiso sin evidencia y no evalúa a una persona ni a un área | [criterio-assistant](../../plugins/criterio-assistant/README.es.md) · 11 comandos, 7 skills | [resultados](../../tests/criterio-assistant/RESULTADOS.md) |
+| **Ofelia** · asistente ejecutiva | El día a día del ejecutivo: la agenda contra sus compromisos, la preparación de cada sesión de un órgano con la ficha de cada decisión, el borrador del acta, el seguimiento de los compromisos y la correspondencia que pide respuesta | No envía, no agenda, no acepta ni mueve nada; no recomienda una opción, no prioriza por el ejecutivo, no declara cumplido un compromiso sin evidencia y no evalúa a una persona ni a un área | [criterio-assistant](../../plugins/criterio-assistant/README.es.md) · 12 comandos, 8 skills | [resultados](../../tests/criterio-assistant/RESULTADOS.md) |
 | **Rostrum** · el portal | Publicar lo que escriben los agentes donde el equipo lo vea, y recibir la pregunta de quien no abre una carpeta | **No escribe en el estado ni recalcula nada**, y no decide nada | [criterio-server](../../plugins/criterio-server/README.es.md) · 3 comandos, uno para todas las familias | [resultados](../../tests/criterio-server/RESULTADOS.md) |
 <!-- /ea:familia-agentes -->
 
@@ -285,14 +285,15 @@ La familia crece por incrementos. Cada uno es una versión con su prueba complet
 | 1.5.0 | Liberada | **México, Perú y Chile**<br>· Tres oficinas nuevas, cada una con un país y una industria: retail en México, manufactura en Perú y tecnología en Chile, con un control para el grupo<br>· La ciudad por su nombre corto: la sala en «Las Condes, Santiago» es presencial en Santiago de Chile | La ronda 4 en México, Perú y Chile: 118 de 118 señales, 148 de 148 datos y ningún control con una señal |
 | 1.6.0 | Liberada | **Panamá**<br>· Una entidad de la banca en Panamá, con todas las señales sembradas, corrida por Ofelia | La ronda 5 en Panamá: 40 de 40 señales y 41 de 41 datos |
 | 1.7.0 | Liberada | **Brasil, en portugués**<br>· Una oficina de la manufactura en Brasil, en portugués —la agenda de Outlook con la hora de São Paulo, los correos, las sesiones, las atas y el itinerario—, con todas las señales sembradas, corrida por Ofelia | La ronda 6 en Brasil, en portugués: 39 de 39 señales y 41 de 41 datos |
-| Incremento 9 | Siguiente | **Las juntas en Claude Meetings**<br>· La transcripción y las notas de una junta en Claude Meetings, como un documento más de la sesión: Ofelia saca cada acuerdo con su responsable y su fecha, y lo sigue hasta su cierre<br>· Se construye cuando Claude Meetings —en beta desde el 12 de noviembre de 2026, para Google Meet y en los planes Team y Enterprise— permita exportar la transcripción, y se prueba con una exportación real | Una ronda con Ofelia sobre sesiones con su transcripción de Claude Meetings |
+| 1.8.0 | En curso | **Los gastos de viaje**<br>· Ofelia compara cada gasto de viaje con el tope de su concepto en la política de viajes y busca su soporte<br>· El comando expense-check, con su skill expense-record; ea-setup pide los topes de la política | El motor contra la clave de las oficinas del material, con los gastos sembrados; ronda enfocada con los agentes |
+| Incremento 10 | Siguiente | **Las juntas en Claude Meetings**<br>· La transcripción y las notas de una junta en Claude Meetings, como un documento más de la sesión: Ofelia saca cada acuerdo con su responsable y su fecha, y lo sigue hasta su cierre<br>· Se construye cuando Claude Meetings —en beta desde el 12 de noviembre de 2026, para Google Meet y en los planes Team y Enterprise— permita exportar la transcripción, y se prueba con una exportación real | Una ronda con Ofelia sobre sesiones con su transcripción de Claude Meetings |
 
 <!-- /hoja de ruta -->
 
-## Los siete skills de la familia
+## Los ocho skills de la familia
 
 <!-- ea:skills-familia · generado por scripts/familias.py; no se edita a mano -->
-Siete skills, todos de Ofelia.
+Ocho skills, todos de Ofelia.
 
 | Skill | Ofelia |
 |---|:--:|
@@ -300,6 +301,7 @@ Siete skills, todos de Ofelia.
 | `correspondence-record` | ● |
 | `decision-brief` | ● |
 | `ea-intake` | ● |
+| `expense-record` | ● |
 | `meeting-record` | ● |
 | `minutes-draft` | ● |
 | `travel-record` | ● |
@@ -314,7 +316,7 @@ sintético, no sobre la oficina de un ejecutivo real.**
 <!-- ea:estado · generado por scripts/familias.py; no se edita a mano -->
 | Agente | Se instala | Su prueba |
 |---|---|---|
-| **Ofelia** · Asistente ejecutiva | `criterio-assistant` · 11 comandos, 7 skills | El motor, probado; con la agente, todas las oficinas del material, hasta la ronda 6 · [resultados](../../tests/criterio-assistant/RESULTADOS.md) |
+| **Ofelia** · Asistente ejecutiva | `criterio-assistant` · 12 comandos, 8 skills | El motor, probado; con la agente, todas las oficinas del material, hasta la ronda 6 · [resultados](../../tests/criterio-assistant/RESULTADOS.md) |
 | **Rostrum** · el portal | `criterio-server` · 3 comandos, para todas las familias | — |
 
 Las pruebas usan material sintético construido sobre información real de empresas, anonimizada antes de procesarse: ningún nombre, identificación, cifra ni dato personal que permita reconocer a una empresa o a una persona se conserva ni se publica. Lo que se publica de cada prueba son sus resultados, sin datos.

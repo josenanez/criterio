@@ -16,7 +16,7 @@ Todas las familias en un solo documento. Se genera con `scripts/hoja.py` desde l
 | Criterio PMO · Gobierno de proyectos | Vera, Samuel, Alba | 1.5.0 | Estable | Incremento 10 · Las reuniones de Claude Meetings |
 | Criterio CFO · El área financiera | Clara, Tomás, Áurea | 2.0.0 | Estable | 2.1.0 · La inversión del año |
 | Criterio CLO · Contratos y cumplimiento | Fidel, Constanza | 2.1.0 | Estable | — |
-| Criterio EA · Dirección | Ofelia | 1.7.0 | Estable | Incremento 9 · Las juntas en Claude Meetings |
+| Criterio EA · Dirección | Ofelia | 1.7.0 | Estable | 1.8.0 · Los gastos de viaje |
 | Criterio CCO · El área comercial | Augusto, Valeria | 1.8.0 | Estable | 1.9.0 · Los clientes perdidos |
 | Criterio CISO · La seguridad de la información | Alexis, Guillermo, Amparo | 2.3.0 | Estable | 2.4.0 · Las excepciones a los controles |
 | Rostrum · el portal de todas las familias | — | 1.7.0 | — | — |
@@ -91,7 +91,8 @@ Todas las familias en un solo documento. Se genera con `scripts/hoja.py` desde l
 | 1.5.0 | Liberada | **México, Perú y Chile**<br>· Tres oficinas nuevas, cada una con un país y una industria: retail en México, manufactura en Perú y tecnología en Chile, con un control para el grupo<br>· La ciudad por su nombre corto: la sala en «Las Condes, Santiago» es presencial en Santiago de Chile | La ronda 4 en México, Perú y Chile: 118 de 118 señales, 148 de 148 datos y ningún control con una señal |
 | 1.6.0 | Liberada | **Panamá**<br>· Una entidad de la banca en Panamá, con todas las señales sembradas, corrida por Ofelia | La ronda 5 en Panamá: 40 de 40 señales y 41 de 41 datos |
 | 1.7.0 | Liberada | **Brasil, en portugués**<br>· Una oficina de la manufactura en Brasil, en portugués —la agenda de Outlook con la hora de São Paulo, los correos, las sesiones, las atas y el itinerario—, con todas las señales sembradas, corrida por Ofelia | La ronda 6 en Brasil, en portugués: 39 de 39 señales y 41 de 41 datos |
-| Incremento 9 | Siguiente | **Las juntas en Claude Meetings**<br>· La transcripción y las notas de una junta en Claude Meetings, como un documento más de la sesión: Ofelia saca cada acuerdo con su responsable y su fecha, y lo sigue hasta su cierre<br>· Se construye cuando Claude Meetings —en beta desde el 12 de noviembre de 2026, para Google Meet y en los planes Team y Enterprise— permita exportar la transcripción, y se prueba con una exportación real | Una ronda con Ofelia sobre sesiones con su transcripción de Claude Meetings |
+| 1.8.0 | En curso | **Los gastos de viaje**<br>· Ofelia compara cada gasto de viaje con el tope de su concepto en la política de viajes y busca su soporte<br>· El comando expense-check, con su skill expense-record; ea-setup pide los topes de la política | El motor contra la clave de las oficinas del material, con los gastos sembrados; ronda enfocada con los agentes |
+| Incremento 10 | Siguiente | **Las juntas en Claude Meetings**<br>· La transcripción y las notas de una junta en Claude Meetings, como un documento más de la sesión: Ofelia saca cada acuerdo con su responsable y su fecha, y lo sigue hasta su cierre<br>· Se construye cuando Claude Meetings —en beta desde el 12 de noviembre de 2026, para Google Meet y en los planes Team y Enterprise— permita exportar la transcripción, y se prueba con una exportación real | Una ronda con Ofelia sobre sesiones con su transcripción de Claude Meetings |
 
 ### Criterio CCO · El área comercial
 

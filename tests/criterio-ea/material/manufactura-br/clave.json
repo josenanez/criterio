@@ -32,6 +32,12 @@
     "20-correspondencia/personal"
    ],
    "publish_rostrum": false,
+   "expenses": {
+    "limits": {
+     "Hospedagem": 200,
+     "Alimentação": 60
+    }
+   },
    "paths": {
     "documents": "direccion/presidencia",
     "state": "estado-direccion/presidencia"
@@ -587,6 +593,10 @@
   {
    "signal": "decision_deadline",
    "key": "decision:diretoria-executiva:2026-10-05:D-2"
+  },
+  {
+   "signal": "expense_over_policy",
+   "key": "gasto:g_04"
   },
   {
    "signal": "meeting_conflict",

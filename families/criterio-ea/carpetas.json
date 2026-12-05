@@ -21,7 +21,8 @@
           "en": "The governing bodies being followed —board, executive committee, board committees—, their members and their meeting calendar",
           "patrones": [
             "^organos",
-            "^calendario"
+            "^calendario",
+            "^politica"
           ]
         },
         {
@@ -52,12 +53,13 @@
           "agentes": [
             "ofelia"
           ],
-          "es": "Los itinerarios de cada viaje —el de la agencia, el pasaje de la aerolínea—, uno por viaje, con la fecha de salida en el nombre",
-          "en": "The itinerary of each trip —the agency's, the airline ticket—, one per trip, with the departure date in the name",
+          "es": "Los itinerarios de cada viaje —el de la agencia, el pasaje de la aerolínea—, uno por viaje, con la fecha de salida en el nombre, y los gastos de cada viaje con su soporte",
+          "en": "The itinerary of each trip —the agency's, the airline ticket—, one per trip, with the departure date in the name, and each trip's expenses with their receipts",
           "patrones": [
             "itinerario",
             "pasaje",
-            "viaje"
+            "viaje",
+            "gastos"
           ]
         },
         {

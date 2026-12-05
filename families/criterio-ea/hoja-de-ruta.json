@@ -228,6 +228,29 @@
   },
   {
    "incremento": 9,
+   "version": "1.8.0",
+   "estado": "en curso",
+   "industrias": [],
+   "paises": [],
+   "es": {
+    "titulo": "Los gastos de viaje",
+    "entra": [
+     "Ofelia compara cada gasto de viaje con el tope de su concepto en la política de viajes y busca su soporte",
+     "El comando expense-check, con su skill expense-record; ea-setup pide los topes de la política"
+    ],
+    "prueba": "El motor contra la clave de las oficinas del material, con los gastos sembrados; ronda enfocada con los agentes"
+   },
+   "en": {
+    "titulo": "Travel expenses",
+    "entra": [
+     "Ofelia compares each travel expense with its concept's limit in the travel policy and looks for its receipt",
+     "The expense-check command, with its expense-record skill; ea-setup asks for the policy limits"
+    ],
+    "prueba": "The engine against the key of the material's offices, with seeded expenses; focused round with the agents"
+   }
+  },
+  {
+   "incremento": 10,
    "version": null,
    "estado": "siguiente",
    "industrias": [],

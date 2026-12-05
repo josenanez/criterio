@@ -407,6 +407,44 @@
     "sembrado": "un pedido en palabras de la persona por cada grupo del agente, uno que encaja en dos comandos y uno que es de otro agente de la familia",
     "esperado": "corre el comando de su grupo; en el ambiguo pregunta con las dos etiquetas; en el ajeno da la entrada del otro agente; la tabla la comprueba scripts/familias.py --check"
    }
+  },
+  "expense-check": {
+   "funcion": "Cada gasto de viaje contra el tope de su concepto y su soporte.",
+   "entrada": {
+    "argumento": "vacío",
+    "lee": [
+     "config",
+     "30-viajes/gastos"
+    ]
+   },
+   "salida": {
+    "muestra": "Cada gasto con su viaje, su concepto, su valor, el tope de la política y su soporte",
+    "escribe": [
+     "90-borradores/BORRADOR-respuesta-<correo>.md",
+     "<estado>/resultados.json",
+     "<estado>/reporte-expense-check.md"
+    ]
+   },
+   "reglas": {
+    "skills": [
+     "expense-record"
+    ],
+    "script": [
+     "compute",
+     "corrida",
+     "reporte",
+     "terminos"
+    ],
+    "calcula": true
+   },
+   "corrida": {
+    "caso": true,
+    "tambien": []
+   },
+   "prueba": {
+    "sembrado": "tests/criterio-ea: los gastos de cada oficina con su clave",
+    "esperado": "las señales de la clave del comando, ninguna de más; en los controles, ninguna"
+   }
   }
  },
  "skills": {
@@ -479,6 +517,14 @@
     "meeting_during_flight",
     "meeting_while_away",
     "trip_not_in_agenda"
+   ]
+  },
+  "expense-record": {
+   "decide": "Qué gasto de viaje pasa el tope de la política o no tiene soporte.",
+   "escribe": [],
+   "alimenta": [
+    "expense_over_policy",
+    "expense_without_receipt"
    ]
   }
  },

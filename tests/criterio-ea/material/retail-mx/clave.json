@@ -29,6 +29,12 @@
    ],
    "excluded_folders": [],
    "publish_rostrum": false,
+   "expenses": {
+    "limits": {
+     "Alojamiento": 200,
+     "Alimentación": 60
+    }
+   },
    "paths": {
     "documents": "direccion/direccion-general",
     "state": "estado-direccion/direccion-general"
@@ -584,6 +590,10 @@
   {
    "signal": "decision_deadline",
    "key": "decision:consejo-de-administracion:2026-09-24:D-1"
+  },
+  {
+   "signal": "expense_over_policy",
+   "key": "gasto:g_04"
   },
   {
    "signal": "meeting_conflict",

@@ -51,5 +51,6 @@ periodo, un proyecto, una ruta—, lo pide el propio comando.
 | Asistente ejecutiva · Borrador del acta | `/criterio-assistant:ea-minutes` | El borrador del acta desde las notas o la transcripción, con cada acuerdo y compromiso citado, en 90-borradores |
 | Asistente ejecutiva · Compromisos | `/criterio-assistant:ea-commitments` | El estado de los compromisos de dirección, por órgano y por responsable: vencidos sin evidencia, sin fecha y movidos de más |
 | Asistente ejecutiva · Correspondencia | `/criterio-assistant:ea-mail` | La correspondencia guardada: qué pide respuesta y para cuándo, y el borrador de las respuestas rutinarias. Nunca envía |
+| Asistente ejecutiva · Los gastos de viaje | `/criterio-assistant:expense-check` | Los gastos de viaje por encima del tope de la política y los que no tienen soporte |
 | Asistente ejecutiva · Resumen de la semana | `/criterio-assistant:ea-weekly` | El resumen de la semana: lo que llegó, lo que vence y lo que falta preparar. Uno solo por semana |
 | Compartir · Compartir hallazgos | `/criterio-assistant:share-findings` | Arma un resumen sin datos de lo que corrió este agente en esta carpeta y pregunta si quieres compartirlo; nada se envía |

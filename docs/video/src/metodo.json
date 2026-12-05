@@ -367,6 +367,11 @@
    [
     "ea",
     "ofelia",
+    "expense-record"
+   ],
+   [
+    "ea",
+    "ofelia",
     "meeting-record"
    ],
    [
@@ -971,7 +976,7 @@
    ]
   ],
   "agentes": 27,
-  "skills": 124,
+  "skills": 125,
   "compartidas": 24,
   "roles": 12
  },

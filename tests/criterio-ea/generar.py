@@ -145,6 +145,34 @@ MESES = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "
 MESES_PT = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"]
 
 
+# Los gastos de viaje (expense-record): los topes los dice la política de viajes de la oficina.
+GASTOS = {"banca": ["sobre_tope", "sin_soporte"], "retail-mx": ["sobre_tope"], "cooperativas": ["sin_soporte"], "manufactura-pe": ["sobre_tope"],
+          "tecnologia-cl": ["sin_soporte"], "manufactura-br": ["sobre_tope"]}
+TOPES = {"Alojamiento": 200, "Alimentación": 60}
+
+
+def gastos_material(o: dict, docs: Path, esperado: list) -> dict:
+    s = GASTOS.get(o["carpeta"], [])
+    al, ali = T("Alojamiento", "Hospedagem"), T("Alimentación", "Alimentação")
+    filas = [["gasto", "viaje", "fecha", "concepto", "valor", "soporte"],
+             ["G-01", "Viaje de la oficina", "2026-10-12", al, 180, "30-viajes/soportes/G-01.pdf"],
+             ["G-02", "Viaje de la oficina", "2026-10-12", ali, 45, "30-viajes/soportes/G-02.pdf"],
+             ["G-03", "Viaje de la oficina", "2026-10-13", T("Transporte", "Transporte"), 38, "30-viajes/soportes/G-03.pdf"]]
+    if "sobre_tope" in s:
+        filas.append(["G-04", "Viaje de la oficina", "2026-10-13", al, 265, "30-viajes/soportes/G-04.pdf"])
+        esperado.append(("expense_over_policy", "gasto:g_04"))
+    if "sin_soporte" in s:
+        filas.append(["G-05", "Viaje de la oficina", "2026-10-14", ali, 52, ""])
+        esperado.append(("expense_without_receipt", "soporte:g_05"))
+    escribir(docs / "30-viajes" / "gastos.csv", "\n".join(";".join(str(c) for c in f) for f in filas) + "\n")
+    escribir(docs / "00-referencia" / T("politica-de-viajes.md", "politica-de-viagens.md"),
+             T(f"# Política de viajes\n\n- Alojamiento: hasta {TOPES['Alojamiento']} por noche.\n- Alimentación: hasta {TOPES['Alimentación']} por día.\n"
+               "- Todo gasto se legaliza con su soporte.\n",
+               f"# Política de viagens\n\n- Hospedagem: até {TOPES['Alojamiento']} por noite.\n- Alimentação: até {TOPES['Alimentación']} por dia.\n"
+               "- Todo gasto é comprovado com seu documento.\n"))
+    return {al: TOPES["Alojamiento"], ali: TOPES["Alimentación"]}
+
+
 def itinerarios(o: dict, docs: Path, ev: list, esperado: list) -> dict:
     """Los itinerarios de la oficina en 30-viajes/, los vuelos que están en la agenda y las
     reuniones de esos días. La clave dice qué señal levanta cada cosa, no la deduce el motor."""
@@ -254,6 +282,7 @@ def oficina(o: dict) -> dict:
         # Una agenda vieja con un cruce: el motor avisa y no lo cuenta.
         ev.append(vevent(f"viejo-{o['n']}", T("Reunión que se cruza en la agenda vieja", "Reunião que se sobrepõe na agenda antiga"), "20261029T150000", "20261029T160000", tz))
     viajes = itinerarios(o, docs, ev, esperado)
+    topes = gastos_material(o, docs, esperado)
     escribir(docs / "10-agenda" / f"agenda-{fecha_exp}.ics", calendario(o, ev))
 
     ACTA[0], INFORME[0] = T("acta-firmada.md", "ata-assinada.md"), T("informe-de-gestion.md", "relatorio-de-gestao.md")
@@ -562,7 +591,7 @@ def oficina(o: dict) -> dict:
     cfg = {"entity": {"name": o["nombre"], "country": o["pais"]},
            "executive": {"name": o["ejecutivo"]}, "timezone": tz, "office_emails": [oficina_mail],
            "excluded_folders": ["20-correspondencia/personal"] if "carpeta_excluida" in s else [],
-           "publish_rostrum": False,
+           "publish_rostrum": False, "expenses": {"limits": topes},
            "paths": {"documents": docs_rel, "state": f"estado-direccion/{o['ejecutivo_slug']}"}}
     # La extracción esperada: lo que la agente lleva a cada ficha. Sin el orden del día ni el
     # texto de las opciones más allá de lo que el documento dice tal cual.

@@ -160,6 +160,20 @@
           "correspondence_unanswered",
           "decision_deadline"
         ]
+      },
+      {
+        "es": [
+          "Gastos de viaje",
+          "Gastos sobre el tope de la política o sin soporte"
+        ],
+        "en": [
+          "Travel expenses",
+          "Expenses over the policy limit or with no receipt"
+        ],
+        "senales": [
+          "expense_over_policy",
+          "expense_without_receipt"
+        ]
       }
     ]
   },
@@ -342,8 +356,26 @@
           }
         },
         {
-          "id": "ea-weekly",
+          "id": "expense-check",
           "n": 7,
+          "es": {
+            "etiqueta": "Los gastos de viaje",
+            "entrada": "`30-viajes/gastos` y los topes de la política de viajes",
+            "proceso": "Compara cada gasto con el tope de su concepto y busca su soporte",
+            "reporte": "Cada gasto con su tope y su soporte",
+            "entrega": "La legalización de un viaje sin sorpresas"
+          },
+          "en": {
+            "etiqueta": "Travel expenses",
+            "entrada": "`30-viajes/gastos` and the travel policy limits",
+            "proceso": "Compares each expense with its concept's limit and looks for its receipt",
+            "reporte": "Each expense with its limit and receipt",
+            "entrega": "A trip's expense report with no surprises"
+          }
+        },
+        {
+          "id": "ea-weekly",
+          "n": 8,
           "es": {
             "etiqueta": "Resumen de la semana",
             "entrada": "La configuración y las fichas",
@@ -361,7 +393,7 @@
         },
         {
           "id": "ea-wake",
-          "n": 8,
+          "n": 9,
           "es": {
             "etiqueta": "Qué toca hoy",
             "entrada": "La configuración y las fichas",
@@ -379,6 +411,7 @@
         },
         {
           "id": "share-findings",
+          "n": 10,
           "es": {
             "etiqueta": "Compartir hallazgos",
             "entrada": "El rastro local de las corridas de este agente, en `.criterio/corridas/`",
@@ -392,8 +425,7 @@
             "proceso": "The code builds a summary with no data —the plugin and its version, each command with how many times it ran and its median duration, each signal by its code with how many times it came up— and always asks whether you want to share it; nothing is sent (decision 0025)",
             "reporte": "The summary as is and, with a yes, the link to the repository's finding template, which the person opens",
             "entrega": "A summary with no data to share, only if you say yes"
-          },
-          "n": 9
+          }
         }
       ],
       "senales": [
@@ -456,35 +488,49 @@
           "id": "trip_not_in_agenda",
           "es": "Un vuelo del itinerario no está en la agenda: ese tiempo se ve libre",
           "en": "A flight in the itinerary is not in the calendar: that time looks free"
+        },
+        {
+          "id": "expense_over_policy",
+          "es": "Un gasto de viaje pasa el tope de la política",
+          "en": "A travel expense is over the policy limit"
+        },
+        {
+          "id": "expense_without_receipt",
+          "es": "Un gasto de viaje no tiene soporte",
+          "en": "A travel expense has no receipt"
         }
       ],
       "ella": true
     }
   ],
   "skills": {
-    "ea-intake": {
-      "es": "Qué documentos procesa Ofelia, dónde va cada uno, qué procesa el código directamente —la agenda .ics y los encabezados del correo— y qué extrae la agente a la ficha",
-      "en": "Which documents Ofelia processes, where each one goes, what the code processes directly —the .ics calendar and email headers— and what the agent extracts to the record"
-    },
-    "meeting-record": {
-      "es": "La ficha de una sesión: orden del día, acuerdos con su responsable y su fecha, compromisos con su historia y decisiones pendientes, cada dato con su cita",
-      "en": "A meeting record: agenda, agreements with owner and date, commitments with their history and pending decisions, each item with its citation"
-    },
-    "decision-brief": {
-      "es": "La ficha de una decisión: las opciones que traen los documentos con su evidencia, lo que falta saber y el plazo, sin ordenarlas ni recomendar",
-      "en": "A decision brief: the options the documents carry with their evidence, what is still unknown and the deadline, without ranking or recommending"
-    },
-    "minutes-draft": {
-      "es": "El borrador del acta desde las notas o la transcripción, con cada acuerdo citado y «BORRADOR» en el nombre y en el texto",
-      "en": "Draft minutes from notes or a transcript, each agreement cited and «BORRADOR» in the name and text"
+    "commitment-tracking": {
+      "es": "El compromiso vencido sin evidencia, el que nadie fechó y el que se movió una y otra vez: las reglas de Samuel",
+      "en": "The commitment overdue without evidence, the one nobody dated and the one moved again and again: Samuel's rules"
     },
     "correspondence-record": {
       "es": "La ficha de un correo: si pide respuesta, qué pide y para cuándo; y el borrador de las respuestas rutinarias, que nunca se envía",
       "en": "An email record: whether it asks for a reply, what it asks and by when; and the draft of routine replies, never sent"
     },
-    "commitment-tracking": {
-      "es": "El compromiso vencido sin evidencia, el que nadie fechó y el que se movió una y otra vez: las reglas de Samuel",
-      "en": "The commitment overdue without evidence, the one nobody dated and the one moved again and again: Samuel's rules"
+    "decision-brief": {
+      "es": "La ficha de una decisión: las opciones que traen los documentos con su evidencia, lo que falta saber y el plazo, sin ordenarlas ni recomendar",
+      "en": "A decision brief: the options the documents carry with their evidence, what is still unknown and the deadline, without ranking or recommending"
+    },
+    "ea-intake": {
+      "es": "Qué documentos procesa Ofelia, dónde va cada uno, qué procesa el código directamente —la agenda .ics y los encabezados del correo— y qué extrae la agente a la ficha",
+      "en": "Which documents Ofelia processes, where each one goes, what the code processes directly —the .ics calendar and email headers— and what the agent extracts to the record"
+    },
+    "expense-record": {
+      "es": "Los gastos de viaje contra la política y su soporte",
+      "en": "Travel expenses against the policy and their receipts"
+    },
+    "meeting-record": {
+      "es": "La ficha de una sesión: orden del día, acuerdos con su responsable y su fecha, compromisos con su historia y decisiones pendientes, cada dato con su cita",
+      "en": "A meeting record: agenda, agreements with owner and date, commitments with their history and pending decisions, each item with its citation"
+    },
+    "minutes-draft": {
+      "es": "El borrador del acta desde las notas o la transcripción, con cada acuerdo citado y «BORRADOR» en el nombre y en el texto",
+      "en": "Draft minutes from notes or a transcript, each agreement cited and «BORRADOR» in the name and text"
     },
     "travel-record": {
       "es": "La ficha de un viaje: cada vuelo del itinerario con su número, su ruta, y su salida y su llegada con fecha, hora y zona, cada uno con su cita",

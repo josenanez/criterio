@@ -34,7 +34,7 @@ modo de Ofelia, no un agente aparte.
 ## Qué hace
 
 <!-- ea:comandos · generado por scripts/familias.py; no se edita a mano -->
-### Los once comandos
+### Los doce comandos
 
 > Se escriben con el prefijo del plugin: `/criterio-assistant:` y autocompletar hace el resto. Es la única forma que resuelve en una sesión de Claude Code.
 
@@ -48,13 +48,14 @@ modo de Ofelia, no un agente aparte.
 | `/criterio-assistant:ea-minutes` | El borrador del acta, con cada acuerdo y compromiso citado |
 | `/criterio-assistant:ea-commitments` | El estado de los compromisos de dirección, por órgano y por responsable |
 | `/criterio-assistant:ea-mail` | La correspondencia que pide respuesta, con sus borradores |
+| `/criterio-assistant:expense-check` | La legalización de un viaje sin sorpresas |
 | `/criterio-assistant:ea-weekly` | El resumen de la semana: lo que llegó, lo que vence y lo que falta preparar |
 | `/criterio-assistant:ea-wake` | Lo que toca hoy en la oficina; si no toca nada, se calla |
 | `/criterio-assistant:share-findings` | Un resumen sin datos para compartir, solo si dices que sí |
 <!-- /ea:comandos -->
 
 <!-- ea:skills · generado por scripts/familias.py; no se edita a mano -->
-### Los siete skills
+### Los ocho skills
 
 Se cargan solos cuando el tema aparece. Son el conocimiento que los comandos comparten, y se consultan como un manual.
 
@@ -64,6 +65,7 @@ Se cargan solos cuando el tema aparece. Son el conocimiento que los comandos com
 | `correspondence-record` | La ficha de un correo: si pide respuesta, qué pide y para cuándo; y el borrador de las respuestas rutinarias, que nunca se envía | Propio |
 | `decision-brief` | La ficha de una decisión: las opciones que traen los documentos con su evidencia, lo que falta saber y el plazo, sin ordenarlas ni recomendar | Propio |
 | `ea-intake` | Qué documentos procesa Ofelia, dónde va cada uno, qué procesa el código directamente —la agenda .ics y los encabezados del correo— y qué extrae la agente a la ficha | Propio |
+| `expense-record` | Los gastos de viaje contra la política y su soporte | Propio |
 | `meeting-record` | La ficha de una sesión: orden del día, acuerdos con su responsable y su fecha, compromisos con su historia y decisiones pendientes, cada dato con su cita | Propio |
 | `minutes-draft` | El borrador del acta desde las notas o la transcripción, con cada acuerdo citado y «BORRADOR» en el nombre y en el texto | Propio |
 | `travel-record` | La ficha de un viaje: cada vuelo del itinerario con su número, su ruta, y su salida y su llegada con fecha, hora y zona, cada uno con su cita | Propio |

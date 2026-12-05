@@ -76,6 +76,8 @@ directa es otra decisión, con su revisión de privacidad.
 | `meeting_during_flight` | Una reunión de la agenda cae durante un vuelo del itinerario del ejecutivo |
 | `meeting_while_away` | Una reunión presencial en la ciudad del ejecutivo cae mientras el itinerario lo tiene de viaje en otra |
 | `trip_not_in_agenda` | Un vuelo del itinerario no está en la agenda: ese tiempo se ve libre |
+| `expense_over_policy` | Un gasto de viaje pasa el tope de la política |
+| `expense_without_receipt` | Un gasto de viaje no tiene soporte |
 <!-- /ea:senales -->
 
 Los días, las veces y la antigüedad máxima de la agenda son configuración de cada oficina, con un
@@ -107,9 +109,10 @@ correos originales; no evalúa a una persona ni a un área.
 | 4 | `ea-minutes` | Las notas o la transcripción de `30-notas` | El modelo de lenguaje (LLM) extrae cada acuerdo y cada compromiso con su cita; el código marca los que no tienen responsable o fecha | El borrador en `90-borradores`, con «BORRADOR» en el nombre y en el texto, y la lista de lo que falta para cerrarlo |
 | 5 | `ea-commitments` | Las fichas de las reuniones; las de los proyectos, si Samuel las tiene | Calcula con las reglas de compromiso del núcleo común cuáles vencieron sin evidencia, cuáles no tienen fecha y cuáles se movieron más del umbral; los de proyecto los cita de la ficha de Samuel y no los recalcula | El estado de los compromisos de dirección, por órgano y por responsable |
 | 6 | `ea-mail` | Las fichas de la correspondencia | Calcula qué pide respuesta y su plazo; para lo rutinario, el modelo de lenguaje (LLM) escribe un borrador de respuesta | Lo que pide respuesta y para cuándo; los borradores en `90-borradores`. Nunca envía |
-| 7 | `ea-weekly` | La configuración y las fichas | Reúne lo que llegó, lo que vence y lo que falta preparar | Un solo resumen a la semana; no se publica en Rostrum salvo que la configuración lo diga |
-| 8 | `ea-wake` | La configuración y las fichas | Decide qué toca: las sesiones que entran en la ventana, las actas pendientes, los plazos de la correspondencia y una revisión semanal | Lo que corrió y lo que encontró; si no toca nada, se calla |
-| 9 | `share-findings` | El rastro local de las corridas de este agente, en `.criterio/corridas/` | El código arma un resumen sin datos —el plugin y su versión, cada comando con cuántas veces corrió y su duración mediana, cada señal por su código con cuántas veces salió— y pregunta siempre si se quiere compartir; nada se envía (decisión 0025) | El resumen tal cual y, con un sí, el enlace a la plantilla de hallazgo del repositorio, que abre la persona |
+| 7 | `expense-check` | `30-viajes/gastos` y los topes de la política de viajes | Compara cada gasto con el tope de su concepto y busca su soporte | Cada gasto con su tope y su soporte |
+| 8 | `ea-weekly` | La configuración y las fichas | Reúne lo que llegó, lo que vence y lo que falta preparar | Un solo resumen a la semana; no se publica en Rostrum salvo que la configuración lo diga |
+| 9 | `ea-wake` | La configuración y las fichas | Decide qué toca: las sesiones que entran en la ventana, las actas pendientes, los plazos de la correspondencia y una revisión semanal | Lo que corrió y lo que encontró; si no toca nada, se calla |
+| 10 | `share-findings` | El rastro local de las corridas de este agente, en `.criterio/corridas/` | El código arma un resumen sin datos —el plugin y su versión, cada comando con cuántas veces corrió y su duración mediana, cada señal por su código con cuántas veces salió— y pregunta siempre si se quiere compartir; nada se envía (decisión 0025) | El resumen tal cual y, con un sí, el enlace a la plantilla de hallazgo del repositorio, que abre la persona |
 <!-- /ea:comandos-ofelia -->
 
 ## Las reglas para la operación real

@@ -77,6 +77,8 @@ connection is a separate decision, with its own privacy review.
 | `meeting_during_flight` | A meeting in the calendar falls during a flight in the executive's itinerary |
 | `meeting_while_away` | An in-person meeting in the executive's home city falls while the itinerary has them travelling in another city |
 | `trip_not_in_agenda` | A flight in the itinerary is not in the calendar: that time looks free |
+| `expense_over_policy` | A travel expense is over the policy limit |
+| `expense_without_receipt` | A travel expense has no receipt |
 <!-- /ea:senales -->
 
 The days, the counts and the maximum age of the calendar are each office's configuration, with a
@@ -109,9 +111,10 @@ a team.
 | 4 | `ea-minutes` | The notes or the transcript in `30-notas` | The language model (LLM) extracts each agreement and commitment with its citation; the code flags those with no owner or no date | The draft in `90-borradores`, with «BORRADOR» in the name and in the text, and the list of what is missing to close it |
 | 5 | `ea-commitments` | The meeting records; the project records, if Samuel has them | Using the commitment rules of the shared core, computes which are overdue without evidence, which have no date and which moved more than the threshold; project commitments are cited from Samuel's record, not recomputed | The status of the executive commitments, by governing body and by owner |
 | 6 | `ea-mail` | The correspondence records | Computes what needs a reply and its deadline; for routine items, the language model (LLM) writes a draft reply | What needs a reply and by when; the drafts in `90-borradores`. It never sends |
-| 7 | `ea-weekly` | The configuration and the records | Gathers what arrived, what is due and what still needs preparing | A single summary a week; not published to Rostrum unless the configuration says so |
-| 8 | `ea-wake` | The configuration and the records | Decides what is due: the meetings entering the window, pending minutes, correspondence deadlines and a weekly review | What ran and what it found; if nothing is due, it stays silent |
-| 9 | `share-findings` | The local trail of this agent's runs, in `.criterio/corridas/` | The code builds a summary with no data —the plugin and its version, each command with how many times it ran and its median duration, each signal by its code with how many times it came up— and always asks whether you want to share it; nothing is sent (decision 0025) | The summary as is and, with a yes, the link to the repository's finding template, which the person opens |
+| 7 | `expense-check` | `30-viajes/gastos` and the travel policy limits | Compares each expense with its concept's limit and looks for its receipt | Each expense with its limit and receipt |
+| 8 | `ea-weekly` | The configuration and the records | Gathers what arrived, what is due and what still needs preparing | A single summary a week; not published to Rostrum unless the configuration says so |
+| 9 | `ea-wake` | The configuration and the records | Decides what is due: the meetings entering the window, pending minutes, correspondence deadlines and a weekly review | What ran and what it found; if nothing is due, it stays silent |
+| 10 | `share-findings` | The local trail of this agent's runs, in `.criterio/corridas/` | The code builds a summary with no data —the plugin and its version, each command with how many times it ran and its median duration, each signal by its code with how many times it came up— and always asks whether you want to share it; nothing is sent (decision 0025) | The summary as is and, with a yes, the link to the repository's finding template, which the person opens |
 <!-- /ea:comandos-ofelia -->
 
 ## Rules for real operation

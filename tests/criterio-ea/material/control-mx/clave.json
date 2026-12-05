@@ -19,6 +19,12 @@
    ],
    "excluded_folders": [],
    "publish_rostrum": false,
+   "expenses": {
+    "limits": {
+     "Alojamiento": 200,
+     "Alimentación": 60
+    }
+   },
    "paths": {
     "documents": "direccion/direccion-general",
     "state": "estado-direccion/direccion-general"

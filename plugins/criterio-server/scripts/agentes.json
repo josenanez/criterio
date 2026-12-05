@@ -1025,6 +1025,10 @@
               "etiqueta": "Correspondencia"
             },
             {
+              "id": "expense-check",
+              "etiqueta": "Los gastos de viaje"
+            },
+            {
               "id": "ea-weekly",
               "etiqueta": "Resumen de la semana"
             }
@@ -2679,6 +2683,8 @@
     "exception_expired": "Una excepción a un control sigue vigente después de su vencimiento",
     "exception_without_approval": "Una excepción a un control no registra quién la aprobó",
     "exception_without_owner": "Una excepción a un control no tiene responsable",
+    "expense_over_policy": "Un gasto de viaje pasa el tope de la política",
+    "expense_without_receipt": "Un gasto de viaje no tiene soporte",
     "exposure_report_late": "Un área reportó su exposición después del plazo que fija el marco",
     "external_assessment_overdue": "La última evaluación externa de calidad tiene más de cinco años (norma 8.4)",
     "external_finding_untracked": "Un hallazgo del revisor fiscal, del auditor externo o del supervisor no está en el registro con su plan",

@@ -32,6 +32,12 @@
     "20-correspondencia/personal"
    ],
    "publish_rostrum": false,
+   "expenses": {
+    "limits": {
+     "Alojamiento": 200,
+     "Alimentación": 60
+    }
+   },
    "paths": {
     "documents": "direccion/gerencia-general",
     "state": "estado-direccion/gerencia-general"
@@ -587,6 +593,10 @@
   {
    "signal": "decision_deadline",
    "key": "decision:directorio:2026-09-24:D-1"
+  },
+  {
+   "signal": "expense_without_receipt",
+   "key": "soporte:g_05"
   },
   {
    "signal": "meeting_conflict",

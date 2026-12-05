@@ -34,7 +34,7 @@ Ofelia, not a separate agent.
 ## What it does
 
 <!-- ea:comandos · generado por scripts/familias.py; no se edita a mano -->
-### The eleven commands
+### The twelve commands
 
 > They are typed with the plugin prefix: `/criterio-assistant:` and autocomplete does the rest. It is the only form that resolves in a Claude Code session.
 
@@ -48,13 +48,14 @@ Ofelia, not a separate agent.
 | `/criterio-assistant:ea-minutes` | The draft minutes, with each agreement and commitment cited |
 | `/criterio-assistant:ea-commitments` | The status of the executive commitments, by governing body and by owner |
 | `/criterio-assistant:ea-mail` | The correspondence that needs a reply, with its drafts |
+| `/criterio-assistant:expense-check` | A trip's expense report with no surprises |
 | `/criterio-assistant:ea-weekly` | The weekly summary: what arrived, what is due and what still needs preparing |
 | `/criterio-assistant:ea-wake` | What the office needs today; silent when nothing does |
 | `/criterio-assistant:share-findings` | A summary with no data to share, only if you say yes |
 <!-- /ea:comandos -->
 
 <!-- ea:skills · generado por scripts/familias.py; no se edita a mano -->
-### The seven skills
+### The eight skills
 
 They load on their own when the subject comes up. They are the knowledge the commands share, and they are consulted like a manual.
 
@@ -64,6 +65,7 @@ They load on their own when the subject comes up. They are the knowledge the com
 | `correspondence-record` | An email record: whether it asks for a reply, what it asks and by when; and the draft of routine replies, never sent | Own |
 | `decision-brief` | A decision brief: the options the documents carry with their evidence, what is still unknown and the deadline, without ranking or recommending | Own |
 | `ea-intake` | Which documents Ofelia processes, where each one goes, what the code processes directly —the .ics calendar and email headers— and what the agent extracts to the record | Own |
+| `expense-record` | Travel expenses against the policy and their receipts | Own |
 | `meeting-record` | A meeting record: agenda, agreements with owner and date, commitments with their history and pending decisions, each item with its citation | Own |
 | `minutes-draft` | Draft minutes from notes or a transcript, each agreement cited and «BORRADOR» in the name and text | Own |
 | `travel-record` | A trip record: each flight in the itinerary with its number, its route, and its departure and arrival with date, time and time zone, each one with its citation | Own |

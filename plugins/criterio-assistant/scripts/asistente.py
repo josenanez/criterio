@@ -68,6 +68,7 @@ SEVERIDAD = {
     "decision_deadline": 2, "meeting_without_material": 2, "meeting_without_minutes": 2, "commitment_rescheduled": 2,
     "agreement_without_owner": 3, "agreement_without_date": 3,
     "meeting_during_flight": 1, "meeting_while_away": 1, "trip_not_in_agenda": 2,
+    "expense_over_policy": 2, "expense_without_receipt": 2,
 }
 N.SEVERIDAD.update(SEVERIDAD)
 
@@ -485,6 +486,35 @@ def fichas_viajes(estado: Path) -> tuple[list[dict], list[str]]:
     return viajes, problemas
 
 
+def gastos(cfg: dict) -> dict:
+    """Los gastos de viaje (expense-record), en `30-viajes/gastos.*`: gasto, viaje, fecha, concepto, valor
+    y soporte. Cada gasto contra el tope de su concepto en la política de viajes de la organización
+    (`expenses.limits`, por concepto) y contra su soporte. Sin el tope de un concepto, ese gasto no
+    se compara; nunca se supone."""
+    docs = cfg["_docs"]
+    out = {"gastos": [], "alertas": [], "no_procesado": []}
+    f = N.buscar(docs / "30-viajes", "gastos")
+    if not f:
+        return out
+    t = N.Tabla(f[0], ["gasto", "concepto", "valor"], ["viaje", "fecha", "soporte"], (cfg.get("columns") or {}).get("expenses"))
+    if t.faltan:
+        out["no_procesado"].append({"archivo": rel(t.ruta, docs), "motivo": f"faltan las columnas {', '.join(t.faltan)}"})
+        return out
+    topes = {norm(k): N.numero(v) for k, v in ((cfg.get("expenses") or {}).get("limits") or {}).items() if N.numero(v) is not None}
+    if not topes:
+        out["no_procesado"].append({"archivo": "30-viajes/", "motivo": "la configuración no trae los topes de la política de viajes (expenses.limits): los gastos no se comparan con ella"})
+    for x in t.filas:
+        v, tope, cita, k = N.numero(x["valor"]), topes.get(norm(x["concepto"])), t.cita(x, docs), norm(x["gasto"])
+        out["gastos"].append({"gasto": x["gasto"], "viaje": x.get("viaje") or None, "fecha": iso(fecha(x.get("fecha"))), "concepto": x["concepto"],
+                              "valor": v, "tope": tope, "soporte": x.get("soporte") or None})
+        if v is not None and tope is not None and v > tope:
+            out["alertas"].append(alerta("expense_over_policy", f"{x['gasto']} · {x['concepto']}: {N.mon(v)} pasa el tope de la política, {N.mon(tope)}",
+                                         cita, monto=v - tope, clave=f"gasto:{k}"))
+        if not (x.get("soporte") or "").strip():
+            out["alertas"].append(alerta("expense_without_receipt", f"{x['gasto']} · {x['concepto']}: no tiene soporte", cita, monto=v, clave=f"soporte:{k}"))
+    return out
+
+
 def ofelia(cfg: dict, hoy: dt.date) -> dict:
     _PAIS[0] = N.pais_de(cfg)
     docs, estado = cfg["_docs"], cfg["_estado"]
@@ -720,7 +750,11 @@ def ofelia(cfg: dict, hoy: dt.date) -> dict:
     for x in filas_correo:
         if x["pide_respuesta"] and not x["respondido"] and x["plazo"]:
             vence.append({"fecha": x["plazo"], "que": f"respuesta · {x['asunto']}", "caso": "correspondencia", "comando": "ea-mail", "estado": "pendiente"})
+    gs_ = gastos(cfg)
+    al += gs_["alertas"]
+    no_proc += gs_["no_procesado"]
     partes = {
+        "expense-check": {"gastos": gs_["gastos"]},
         "ea-agenda": {"agenda": agenda, "sesiones": filas_ses, "viajes": filas_viajes, "avisos": avisos},
         "ea-prep": {"sesiones": preparacion,
                     "sin_sesion": [d for d in decisiones if d["pendiente"] and d["organo"] not in {p["organo"] for p in preparacion}]},
@@ -746,6 +780,7 @@ SENALES_DE = {
     "ea-minutes": {"meeting_without_minutes", "agreement_without_owner", "agreement_without_date"},
     "ea-commitments": {"commitment_overdue", "commitment_rescheduled", "agreement_without_owner", "agreement_without_date"},
     "ea-mail": {"correspondence_unanswered"},
+    "expense-check": {"expense_over_policy", "expense_without_receipt"},
     "ea-weekly": set(SEVERIDAD),
     "ea-scan": set(SEVERIDAD),
 }
@@ -765,6 +800,15 @@ def _cuerpo(r: dict, comando: str, p: dict | None) -> list[str]:
         pie.append(f"Carpetas excluidas, que no se procesaron: {', '.join('`' + x + '`' for x in r['excluidas'])}.")
     pie.append("Se publica en Rostrum." if r.get("publica_en_rostrum") else "No se publica en Rostrum: así lo dice la configuración.")
     if not p:
+        return l + pie + [""]
+    if comando == "expense-check":
+        if p["gastos"]:
+            l += ["| Gasto | Viaje | Fecha | Concepto | Valor | Tope de la política | Soporte |", "|---|---|---|---|---|---|---|"]
+            l += [f"| {x['gasto']} | {x['viaje'] or '—'} | {x['fecha'] or '—'} | {x['concepto']} | {N.mon(x['valor'])} | {N.mon(x['tope'])} | {x['soporte'] or '—'} |"
+                  for x in p["gastos"]]
+            l.append("")
+        else:
+            l.append("No hay gastos de viaje en `30-viajes/gastos`.")
         return l + pie + [""]
     for a in p.get("avisos") or []:
         l += [f"> {a}", ""]
@@ -1045,6 +1089,16 @@ def selftest() -> int:
            [("meeting_during_flight", "vuelo:AV9342:cena"), ("meeting_while_away", "fuera:2026-10-28:rie"), ("trip_not_in_agenda", "viaje-agenda:AV9341:2026-10-27")])
         escribir_json(est / "viajes" / "malo.json", {"file": "30-viajes/x.md", "flights": [{"flight": "AV1", "depart": "2026-10-27T06:00", "arrive": "2026-10-27T07:00"}]})
         ok("un vuelo sin zona horaria no se cruza: se pide", any("AV1" in x for x in ofelia(cfg, hoy)["record_issues"]), True)
+    import tempfile as _tfg
+    with _tfg.TemporaryDirectory() as tg_:
+        dg = Path(tg_)
+        (dg / "30-viajes").mkdir()
+        (dg / "30-viajes" / "gastos.csv").write_text("gasto;viaje;fecha;concepto;valor;soporte\nG-1;Quito;2026-10-27;Alojamiento;180;factura-hotel.pdf\n"
+                                                    "G-2;Quito;2026-10-28;Alojamiento;260;factura-hotel-2.pdf\nG-3;Quito;2026-10-28;Alimentación;45;\n"
+                                                    "G-4;Quito;2026-10-28;Transporte;30;recibo-taxi.pdf\n", encoding="utf-8")
+        rg = gastos({"_docs": dg, "expenses": {"limits": {"Alojamiento": 200, "Alimentación": 60}}})
+        ok("gastos: sobre el tope de la política y sin soporte; un concepto sin tope no se compara",
+           sorted((a["signal"], a["key"]) for a in rg["alertas"]), [("expense_over_policy", "gasto:g_2"), ("expense_without_receipt", "soporte:g_3")])
     print(f"\n{'OK' if not fallas else str(len(fallas)) + ' FALLAS'}")
     return 1 if fallas else 0
 
