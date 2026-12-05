@@ -9,7 +9,7 @@ endobj
 << /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
 endobj
 4 0 obj
-<< /Length 1827 >>
+<< /Length 1857 >>
 stream
 BT /F1 14 Tf 50 774 Td (Metodolog\355a de auditor\355a interna \267 Cooperativa de Ahorro Altiplano Sint\351tica) Tj ET
 BT /F1 10 Tf 50 755 Td (Aprobada por el comit\351 de auditor\355a. Versi\363n vigente desde el 15 de enero de 2026.) Tj ET
@@ -24,9 +24,9 @@ BT /F1 10 Tf 50 599 Td (La prioridad sale del impacto por la probabilidad, cada 
 BT /F1 10 Tf 50 584 Td (desde 8 y) Tj ET
 BT /F1 10 Tf 50 569 Td (baja desde 1.) Tj ET
 BT /F1 12 Tf 50 538 Td (Muestreo) Tj ET
-BT /F1 10 Tf 50 521 Td (Una muestra estad\355stica se selecciona con una semilla registrada, para que se pueda) Tj ET
-BT /F1 10 Tf 50 506 Td (reproducir, y no) Tj ET
-BT /F1 10 Tf 50 491 Td (tiene menos de 25 elementos.) Tj ET
+BT /F1 10 Tf 50 521 Td (Una muestra aleatoria se selecciona con una semilla registrada, para que se pueda) Tj ET
+BT /F1 10 Tf 50 506 Td (reproducir. Ninguna) Tj ET
+BT /F1 10 Tf 50 491 Td (muestra, aleatoria o de juicio, tiene menos de 25 elementos.) Tj ET
 BT /F1 12 Tf 50 460 Td (Seguimiento) Tj ET
 BT /F1 10 Tf 50 443 Td (La fecha de un plan de acci\363n se puede correr hasta dos veces. Un cierre lo valida auditor\355a) Tj ET
 BT /F1 10 Tf 50 428 Td (con la) Tj ET
@@ -50,10 +50,10 @@ xref
 0000000116 00000 n 
 0000000173 00000 n 
 0000000270 00000 n 
-0000002148 00000 n 
-0000002274 00000 n 
+0000002178 00000 n 
+0000002304 00000 n 
 trailer
 << /Size 7 /Root 1 0 R /Info 6 0 R >>
 startxref
-2414
+2444
 %%EOF

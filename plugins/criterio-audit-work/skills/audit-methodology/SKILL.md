@@ -17,6 +17,7 @@ description: "La metodología de auditoría de la organización en la configurac
 | Quién aprueba el plan y sus cambios según el estatuto | `methodology.plan_approver` | Prudencia |
 | La escala de prioridad: cada nivel con el puntaje mínimo de impacto por probabilidad | `methodology.priority.levels`, por ejemplo `[["Alta", 15], ["Media", 8], ["Baja", 1]]` | Justo |
 | Cuántas veces se puede correr la fecha de un plan de acción | `methodology.max_reschedules` | Remedios |
+| El tamaño mínimo de una muestra, aleatoria o de juicio | `methodology.sampling.min_size`, por ejemplo `25` | Justo |
 
 ## Lo que viene de fuera
 

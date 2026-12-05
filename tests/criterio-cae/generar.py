@@ -122,8 +122,8 @@ baja desde 1.
 
 ## Muestreo
 
-Una muestra estadística se selecciona con una semilla registrada, para que se pueda reproducir, y no
-tiene menos de 25 elementos.
+Una muestra aleatoria se selecciona con una semilla registrada, para que se pueda reproducir. Ninguna
+muestra, aleatoria o de juicio, tiene menos de 25 elementos.
 
 ## Seguimiento
 

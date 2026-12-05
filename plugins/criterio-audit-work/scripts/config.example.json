@@ -45,7 +45,10 @@
         ]
       ]
     },
-    "max_reschedules": 2
+    "max_reschedules": 2,
+    "sampling": {
+      "min_size": 25
+    }
   },
   "columns": {},
   "report": {

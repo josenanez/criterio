@@ -1,6 +1,6 @@
 ---
 name: technology-policy
-description: "La política de cambios y de niveles de servicio de la organización en la configuración de los dos agentes: los días para revisar un cambio de emergencia y para registrar el problema de un incidente mayor, el porcentaje de licencias sin uso que se tolera, la tolerancia sobre el presupuesto de la nube y lo que nunca se decide. Úsalo en el setup de cada agente y cuando la política cambie. Change and service level policy, deadlines, thresholds."
+description: "La política de cambios y de niveles de servicio de la organización en la configuración de los dos agentes: los días para revisar un cambio de emergencia y para registrar el problema de un incidente mayor, desde cuántos incidentes repetidos se abre un problema, el porcentaje de licencias sin uso que se tolera, la tolerancia sobre el presupuesto de la nube y lo que nunca se decide. Úsalo en el setup de cada agente y cuando la política cambie. Change and service level policy, deadlines, thresholds."
 ---
 <!-- COPIA · la fuente es plugins/criterio-changes/skills/technology-policy/. La escribe scripts/sincronizar.py y no se edita aquí. -->
 
@@ -12,6 +12,7 @@ description: "La política de cambios y de niveles de servicio de la organizaci�
 |---|---|---|
 | Los días para revisar un cambio de emergencia después de implementarlo | `methodology.emergency_review_days` de la configuración, por ejemplo `5` | Fausto |
 | Los días para registrar el problema de un incidente mayor, con su causa, después de resolverlo | `methodology.problem_days`, por ejemplo `10` | Fausto |
+| Desde cuántos incidentes de un mismo servicio en el mes se abre un problema, aunque ninguno sea mayor | `methodology.recurrence_count`, por ejemplo `4` | Fausto |
 | El nivel acordado de cada servicio | el catálogo de servicios de `00-politica/` | Fausto |
 | Qué cambio es normal, estándar o de emergencia, y quién lo aprobó | la exportación de cambios de `10-cambios/` y las actas del comité de cambios | Fausto |
 | El porcentaje de licencias pagadas sin uso que se tolera | `methodology.unused_license_pct`, por ejemplo `15` | Domingo |

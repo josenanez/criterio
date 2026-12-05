@@ -15,7 +15,8 @@
   "publish_rostrum": true,
   "methodology": {
     "emergency_review_days": 5,
-    "problem_days": 10
+    "problem_days": 10,
+    "recurrence_count": 4
   },
   "columns": {},
   "report": {
