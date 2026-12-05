@@ -21,7 +21,8 @@ descargas.
 **El portal y YouTube** se leen con un solo permiso de Google, de solo lectura, que `autorizar` pide
 una vez en el navegador de quien administra el canal y la propiedad de Analytics, con el mismo
 client_secret.json de las subidas: GOOGLE_TOKEN es el JSON que deja. El portal se mide con Google
-Analytics 4 —GA4_PROPIEDAD es el número de la propiedad, no el ID de medición G-…— y escribe
+Analytics 4 —GA4_PROPIEDAD es el número de la propiedad; si falta o no sirve, se encuentra por el ID de
+medición del portal— y escribe
 `portal.csv` (fecha, página, vistas, usuarios) y `portal-fuentes.csv` (fecha, fuente, medio, sesiones).
 YouTube se mide con YouTube Analytics y escribe `youtube.csv` (fecha, video, vistas, minutos vistos,
 porcentaje visto en promedio, suscriptores ganados).
@@ -131,11 +132,49 @@ def _sesion():
     return AuthorizedSession(Credentials.from_authorized_user_info(json.loads(crudo), ALCANCE))
 
 
+MEDICION_PORTAL = "G-8CH1DYVBTH"  # el ID de medición del portal, el que dice su página de privacidad
+
+
+def propiedad_de(resumenes: dict, flujos: dict, medicion: str) -> str | None:
+    """El número de la propiedad cuyo flujo web tiene ese ID de medición. `flujos` va de la propiedad
+    («properties/123») a la respuesta de su lista de flujos de datos."""
+    for cuenta in resumenes.get("accountSummaries") or []:
+        for p in cuenta.get("propertySummaries") or []:
+            for f in (flujos.get(p.get("property")) or {}).get("dataStreams") or []:
+                if (f.get("webStreamData") or {}).get("measurementId") == medicion:
+                    return p["property"].split("/")[-1]
+    return None
+
+
+def buscar_propiedad(s) -> str | None:
+    """Sin el número de la propiedad, se encuentra con el ID de medición del portal (Analytics Admin API)."""
+    r = s.get("https://analyticsadmin.googleapis.com/v1beta/accountSummaries", params={"pageSize": 200}, timeout=60)
+    if r.status_code != 200:
+        return None
+    resumenes = r.json()
+    flujos = {}
+    for cuenta in resumenes.get("accountSummaries") or []:
+        for p in cuenta.get("propertySummaries") or []:
+            f = s.get(f"https://analyticsadmin.googleapis.com/v1beta/{p['property']}/dataStreams", timeout=60)
+            flujos[p["property"]] = f.json() if f.status_code == 200 else {}
+    return propiedad_de(resumenes, flujos, MEDICION_PORTAL)
+
+
 def portal(carpeta: Path, hoy: dt.date) -> str:
-    prop = os.environ.get("GA4_PROPIEDAD")
     s = _sesion()
-    if not s or not prop:
-        return "portal: no se leyó (faltan GOOGLE_TOKEN o GA4_PROPIEDAD)"
+    if not s:
+        return "portal: no se leyó (falta GOOGLE_TOKEN)"
+    prop = os.environ.get("GA4_PROPIEDAD", "").strip()
+    nota = ""
+    prueba = s.post(f"https://analyticsdata.googleapis.com/v1beta/properties/{prop}:runReport", json={
+        "dateRanges": [{"startDate": "yesterday", "endDate": "today"}], "metrics": [{"name": "sessions"}]}, timeout=60) if prop.isdigit() else None
+    if prueba is None or prueba.status_code != 200:
+        hallada = buscar_propiedad(s)
+        if not hallada:
+            return (f"portal: no se leyó: GA4_PROPIEDAD «{prop}» no es una propiedad que este permiso pueda leer, y no se "
+                    f"encontró la del portal por su ID de medición {MEDICION_PORTAL} (¿está activada Google Analytics Admin API?)")
+        nota = f" · la propiedad del portal es {hallada}: guárdala en GA4_PROPIEDAD"
+        prop = hallada
     url = f"https://analyticsdata.googleapis.com/v1beta/properties/{prop}:runReport"
     desde = (hoy - dt.timedelta(days=RELEER)).isoformat()
     rango = [{"startDate": desde, "endDate": hoy.isoformat()}]
@@ -147,7 +186,7 @@ def portal(carpeta: Path, hoy: dt.date) -> str:
         return f"portal: la API respondió {pag.status_code} y {fue.status_code}: {(pag.text if pag.status_code != 200 else fue.text)[:300]}"
     a = guardar(carpeta, "portal.csv", filas_ga(pag.json(), ["fecha", "pagina", "vistas", "usuarios"]))
     b = guardar(carpeta, "portal-fuentes.csv", filas_ga(fue.json(), ["fecha", "fuente", "medio", "sesiones"]))
-    return f"portal: desde {desde} · portal.csv con {a} filas · portal-fuentes.csv con {b}"
+    return f"portal: desde {desde} · portal.csv con {a} filas · portal-fuentes.csv con {b}{nota}"
 
 
 # ---------------------------------------------------------------- YouTube
@@ -212,6 +251,10 @@ def selftest() -> int:
         guardar(d, "portal.csv", [{"fecha": "2026-12-04", "pagina": "/", "vistas": 9, "usuarios": 6}])
         ok("cada día con su última lectura, los demás como estaban",
            [(r["fecha"], r["vistas"]) for r in leer(d / "portal.csv")], [("2026-12-03", "5"), ("2026-12-04", "9")])
+    ok("portal: la propiedad sale de su ID de medición",
+       propiedad_de({"accountSummaries": [{"propertySummaries": [{"property": "properties/111"}, {"property": "properties/222"}]}]},
+                    {"properties/111": {"dataStreams": [{"webStreamData": {"measurementId": "G-OTRO"}}]},
+                     "properties/222": {"dataStreams": [{"webStreamData": {"measurementId": MEDICION_PORTAL}}]}}, MEDICION_PORTAL), "222")
     os.environ.pop("GOOGLE_TOKEN", None)
     ok("sin credencial, la fuente avisa y no escribe", youtube(Path(tempfile.gettempdir()) / "nada", dt.date(2026, 12, 5)).startswith("youtube: no se leyó"), True)
     print("OK" if not fallas else f"{len(fallas)} FALLAS")
