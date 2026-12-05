@@ -1038,6 +1038,16 @@ Ninguna hoja de vida se procesa sin la autorización de tratamiento de datos del
     tabla(docs / "50-ats" / "base-interna.csv", [["persona", "ocupacion", "cargo", "area"]] +
           [[f"P-{i + 1:02d}", c, "Cargo interno sintético", "Operaciones"] for i, c in enumerate(codigos)])
     sel_ev = evaluacion_material(e, docs, cs, perfiles, esperado, pares, ats, docs / "50-ats" / ("exportacao-ats-gupy.csv" if br else "exportacion-ats.csv"))
+    # Los canales y el plazo de respuesta los dice el procedimiento de la organización, no solo la configuración.
+    canales, respuesta = sel_ev["vacancy"]["min_channels"], sel_ev["answer_days"]
+    if br:
+        documento(docs / "00-referencia" / "procedimento-de-selecao.pdf",
+                  f"# Procedimento de seleção · {e['nombre']}\n\n- Cada vaga é publicada em pelo menos {canales} canais.\n"
+                  + (f"- Todo candidato recebe resposta em até {respuesta} dias após o encerramento da vaga.\n" if respuesta < 3650 else ""))
+    else:
+        documento(docs / "00-referencia" / "procedimiento-de-seleccion.pdf",
+                  f"# Procedimiento de selección · {e['nombre']}\n\n- Cada vacante se publica en al menos {canales} canales.\n"
+                  + (f"- A cada candidato se le responde dentro de los {respuesta} días siguientes al cierre de la vacante.\n" if respuesta < 3650 else ""))
     ent = {"id": e["id"], "name": e["nombre"], "country": e["pais"], "currency": e["moneda"]}
     comun = {"entity": ent, "paths": {"documents": docs_rel, "state": estado_rel}, "period": PERIODO, "standard": estandar}
     cfg = {"norma": dict(comun, education={"levels": e["niveles"]}, profiles={"review_months": REVISION_MESES}, overlap={"share": 0.5},

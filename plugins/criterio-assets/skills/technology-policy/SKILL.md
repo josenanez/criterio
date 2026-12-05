@@ -17,6 +17,7 @@ description: "La política de cambios y de niveles de servicio de la organizaci�
 | Qué cambio es normal, estándar o de emergencia, y quién lo aprobó | la exportación de cambios de `10-cambios/` y las actas del comité de cambios | Fausto |
 | El porcentaje de licencias pagadas sin uso que se tolera | `methodology.unused_license_pct`, por ejemplo `15` | Domingo |
 | El porcentaje que se tolera por encima del presupuesto de cada cuenta de la nube | `methodology.cloud_tolerance_pct`, por ejemplo `5` | Domingo |
+| Cada cuántos meses se prueba el plan de salida de un proveedor crítico | `methodology.exit_test_months`, por ejemplo `12` | Domingo |
 | El nivel de servicio y el crédito de cada proveedor | sus contratos, en `40-proveedores/` | Domingo |
 
 Un cambio estándar está preaprobado: no se le pide una aprobación por cambio. Un cambio de emergencia se aprueba por la vía de emergencia y se revisa después, en el plazo de la política.

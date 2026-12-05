@@ -1093,6 +1093,14 @@ def diligencia_material(e: dict, docs: Path, esperado: list) -> bool:
         esperado.append(("aml_alert_unattended", "alerta:AL04"))
     csv_(docs / "50-diligencia" / "terceros.csv", terceros)
     csv_(docs / "50-diligencia" / "alertas.csv", alertas)
+    # Los plazos los dice el manual de la organización, no solo la configuración.
+    P = PLAZOS_DILIGENCIA
+    md(docs / "50-diligencia" / "manual-de-debida-diligencia.md",
+       f"# Manual de debida diligencia · {e['nombre']}\n\nAprobado por la junta directiva.\n\n"
+       f"Cada tercero se actualiza cada {P['update_months']['alto']} meses si su riesgo es alto, cada {P['update_months']['medio']} meses si es medio "
+       f"y cada {P['update_months']['bajo']} meses si es bajo. Se consulta en las listas restrictivas cada {P['screening_days']} días. "
+       f"Una alerta se gestiona dentro de los {P['alert_days']} días siguientes a su generación. Una persona expuesta políticamente "
+       "entra solo con la aprobación de la gerencia.\n")
     return True
 
 

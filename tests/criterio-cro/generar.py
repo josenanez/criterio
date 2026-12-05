@@ -381,6 +381,12 @@ def modelos_material(e: dict, docs: Path, esp) -> bool:
     ruta = docs / "50-modelos" / "inventario.csv"
     ruta.parent.mkdir(parents=True, exist_ok=True)
     ruta.write_text("\n".join(";".join(str(c) for c in f) for f in inv) + "\n", encoding="utf-8")
+    # El plazo de validación lo dice la política de la organización, no solo la configuración.
+    _pdf(f"# Política de riesgo de modelo · {e['nombre']}\n\nAprobada por el comité de riesgos.\n\n"
+         "Todo modelo en producción tiene un dueño y lo valida un área distinta de la que lo desarrolló. "
+         f"Un modelo de riesgo alto se valida cada {PLAZOS_MODELOS['alto']} meses; uno de riesgo medio, cada {PLAZOS_MODELOS['medio']} meses; "
+         f"y uno de riesgo bajo, cada {PLAZOS_MODELOS['bajo']} meses. Los modelos de inteligencia artificial siguen la misma regla.\n",
+         docs / "50-modelos" / "politica-de-riesgo-de-modelo.pdf")
     return True
 
 

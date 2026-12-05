@@ -231,7 +231,8 @@ def construir(e: dict) -> dict:
          f"Um serviço com {RECURRENCIA} incidentes ou mais no mês abre um registro de problema, mesmo que nenhum seja maior.\n\n"
          "## Os níveis de serviço\n\nO nível de cada serviço é o do catálogo de serviços.\n\n"
          f"## Os ativos e os fornecedores\n\nTolera-se até {METODO['unused_license_pct']} % de licenças pagas sem uso. "
-         f"O gasto de cada conta da nuvem não supera seu orçamento em mais de {METODO['cloud_tolerance_pct']} %.\n",
+         f"O gasto de cada conta da nuvem não supera seu orçamento em mais de {METODO['cloud_tolerance_pct']} %. "
+         f"Todo fornecedor crítico tem um plano de saída, testado a cada {PRUEBA_SALIDA} meses.\n",
          docs / "00-politica" / L("politica_de_cambios_y_niveles_de_servicio.pdf")) if pt else _pdf(f"# Política de cambios y de niveles de servicio · {e['nombre']}\n\nAprobada por el comité de tecnología el 2025-11-20.\n\n"
          "## Los cambios\n\nTodo cambio normal lo aprueba el comité de cambios antes de implementarse. Un cambio estándar está preaprobado. "
          f"Un cambio de emergencia se revisa en el comité dentro de los {METODO['emergency_review_days']} días siguientes a su implementación, "
@@ -240,7 +241,8 @@ def construir(e: dict) -> dict:
          f"Un servicio con {RECURRENCIA} incidentes o más en el mes abre un registro de problema, aunque ninguno sea mayor.\n\n"
          "## Los niveles de servicio\n\nEl nivel de cada servicio es el del catálogo de servicios.\n\n"
          f"## Los activos y los proveedores\n\nSe tolera hasta un {METODO['unused_license_pct']} % de licencias pagadas sin uso. "
-         f"El gasto de cada cuenta de la nube no supera su presupuesto en más del {METODO['cloud_tolerance_pct']} %.\n",
+         f"El gasto de cada cuenta de la nube no supera su presupuesto en más del {METODO['cloud_tolerance_pct']} %. "
+         f"Todo proveedor crítico tiene un plan de salida, probado cada {PRUEBA_SALIDA} meses.\n",
          docs / "00-politica" / "politica_de_cambios_y_niveles_de_servicio.pdf")
     cat = [["Servicio", "Nombre", "Disponibilidad acordada", "Dueño"],
            ["S-01", {"banca": "Banca en línea", "telecomunicaciones": "Portal de autogestión", "publica": "Trámites en línea",
