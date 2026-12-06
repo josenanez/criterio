@@ -231,7 +231,8 @@ def _registros(texto: str) -> list[dict]:
              "cs(User-Agent)": "user_agent", "c-ip": "client_ip"}
     out = []
     for r in filas:
-        x = {alias.get(k, k): v for k, v in r.items()}
+        # Amplify escribe la cabecera con los paréntesis escapados: «cs\\(User-Agent)».
+        x = {alias.get((k or "").replace("\\", ""), k): v for k, v in r.items()}
         if "event_timestamp" not in x and r.get("date"):
             x["event_timestamp"] = f"{r['date']}T{r.get('time') or '00:00:00'}Z"
         out.append(x)
@@ -384,6 +385,10 @@ def selftest() -> int:
        propiedad_de({"accountSummaries": [{"propertySummaries": [{"property": "properties/111"}, {"property": "properties/222"}]}]},
                     {"properties/111": {"dataStreams": [{"webStreamData": {"measurementId": "G-OTRO"}}]},
                      "properties/222": {"dataStreams": [{"webStreamData": {"measurementId": MEDICION_PORTAL}}]}}, MEDICION_PORTAL), "222")
+    ok("servidor: la cabecera de Amplify, con los paréntesis escapados", visitas_servidor(_registros(
+        "date,time,c-ip,cs-method,cs-uri-stem,sc-status,cs\\(Referer),cs\\(User-Agent)\n"
+        "2026-12-03,00:53:46,4.4.4.4,GET,/agents/criterio-cdo,200,https://www.linkedin.com/,Mozilla/5.0\n"))[0],
+       [{"fecha": "2026-12-03", "pagina": "/agents/criterio-cdo", "vistas": 1, "visitantes": 1}])
     reg = _registros("date,time,x-edge-location,sc-bytes,c-ip,cs-method,cs(Host),cs-uri-stem,sc-status,cs(Referer),cs(User-Agent)\n"
                      "2026-12-05,10:00:00,BOG50,1,1.1.1.1,GET,x,/es/agents/,200,https://www.linkedin.com/feed/,Mozilla/5.0%20Mac\n"
                      "2026-12-05,10:00:01,BOG50,1,1.1.1.1,GET,x,/_next/static/a.js,200,-,Mozilla/5.0%20Mac\n"
