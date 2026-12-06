@@ -1,4 +1,107 @@
 fecha,fuente,medio,sesiones
+2026-10-01,(direct),(none),5
+2026-10-01,linkedin,pdf,3
+2026-10-01,linkedin,post,3
+2026-10-02,(direct),(none),4
+2026-10-02,(not set),(not set),1
+2026-10-02,linkedin,pdf,4
+2026-10-02,linkedin,post,1
+2026-10-02,linkedin.com,referral,2
+2026-10-03,linkedin,post,2
+2026-10-03,linkedin.com,referral,1
+2026-10-04,linkedin,pdf,1
+2026-10-05,linkedin,pdf,4
+2026-10-06,linkedin,pdf,3
+2026-10-07,linkedin,pdf,1
+2026-10-08,(direct),(none),1
+2026-10-08,linkedin,pdf,1
+2026-10-10,linkedin,post,1
+2026-10-11,linkedin,pdf,2
+2026-10-12,linkedin,pdf,4
+2026-10-13,google,organic,2
+2026-10-13,linkedin,pdf,1
+2026-10-14,(direct),(none),3
+2026-10-14,(not set),(not set),1
+2026-10-14,linkedin,pdf,1
+2026-10-14,linkedin,post,8
+2026-10-15,(direct),(none),6
+2026-10-15,checkout.dlocalgo.com,referral,4
+2026-10-15,linkedin,post,6
+2026-10-16,checkout.dlocalgo.com,referral,1
+2026-10-16,linkedin,post,3
+2026-10-17,(direct),(none),2
+2026-10-17,checkout.dlocalgo.com,referral,3
+2026-10-17,linkedin,post,2
+2026-10-17,linkedin.com,referral,1
+2026-10-18,(direct),(none),2
+2026-10-19,(direct),(none),3
+2026-10-19,linkedin,post,5
+2026-10-20,(direct),(none),1
+2026-10-20,linkedin,post,6
+2026-10-20,linkedin.com,referral,4
+2026-10-21,(direct),(none),4
+2026-10-21,linkedin,post,13
+2026-10-21,linkedin.com,referral,1
+2026-10-22,(direct),(none),2
+2026-10-22,linkedin,post,8
+2026-10-22,linkedin.com,referral,1
+2026-10-23,(direct),(none),6
+2026-10-23,linkedin,post,12
+2026-10-24,(direct),(none),7
+2026-10-25,(direct),(none),4
+2026-10-26,(direct),(none),3
+2026-10-26,linkedin,post,10
+2026-10-27,(direct),(none),3
+2026-10-27,linkedin,post,8
+2026-10-27,linkedin.com,referral,2
+2026-10-28,(direct),(none),3
+2026-10-28,linkedin,post,3
+2026-10-28,navbar_desktop,(not set),1
+2026-10-28,tagassistant.google.com,referral,2
+2026-10-29,linkedin,post,3
+2026-10-29,navbar_desktop,(not set),3
+2026-10-29,tagassistant.google.com,referral,1
+2026-10-30,(direct),(none),1
+2026-10-30,navbar_desktop,(not set),4
+2026-10-31,(direct),(none),1
+2026-11-01,(direct),(none),2
+2026-11-04,navbar_desktop,(not set),3
+2026-11-05,(direct),(none),1
+2026-11-05,checkout.dlocalgo.com,referral,1
+2026-11-05,linkedin,post,1
+2026-11-05,navbar_desktop,(not set),8
+2026-11-06,(direct),(none),7
+2026-11-06,navbar_desktop,(not set),4
+2026-11-07,(direct),(none),2
+2026-11-07,navbar_desktop,(not set),5
+2026-11-08,(not set),(not set),1
+2026-11-08,navbar_desktop,(not set),1
+2026-11-09,navbar_desktop,(not set),1
+2026-11-10,(direct),(none),2
+2026-11-10,navbar_desktop,(not set),2
+2026-11-11,navbar_desktop,(not set),2
+2026-11-13,linkedin.com,referral,1
+2026-11-13,navbar_desktop,(not set),2
+2026-11-15,google,organic,1
+2026-11-15,navbar_desktop,(not set),3
+2026-11-16,(direct),(none),2
+2026-11-16,(not set),(not set),1
+2026-11-16,google,organic,2
+2026-11-16,navbar_desktop,(not set),5
+2026-11-17,navbar_desktop,(not set),2
+2026-11-24,linkedin.com,referral,1
+2026-11-24,navbar_desktop,(not set),3
+2026-11-25,linkedin.com,referral,1
+2026-11-25,navbar_desktop,(not set),7
+2026-11-26,linkedin,post,2
+2026-11-26,navbar_desktop,(not set),2
+2026-11-27,(direct),(none),1
+2026-11-27,navbar_desktop,(not set),2
+2026-11-28,navbar_desktop,(not set),4
+2026-11-29,(direct),(none),1
+2026-11-30,chatgpt.com,ai-assistant,2
+2026-12-01,navbar_desktop,(not set),3
+2026-12-02,navbar_desktop,(not set),4
 2026-12-03,(direct),(none),1
 2026-12-03,navbar_desktop,(not set),5
 2026-12-03,navbar_mobile,(not set),1
