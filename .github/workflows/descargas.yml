@@ -7,7 +7,8 @@ name: descargas
 # necesita el secreto TRAFFIC_TOKEN, un token de grano fino con lectura de administración sobre
 # este repositorio; lo crea quien lo administra. Sin él, el flujo guarda las estrellas y los forks y
 # deja un aviso. El mismo flujo mide lo demás (scripts/medicion.py): la procedencia del repositorio, las
-# visitas del portal y cada video, con GOOGLE_TOKEN y GA4_PROPIEDAD; una fuente sin su
+# visitas del portal y cada video, con GOOGLE_TOKEN y GA4_PROPIEDAD, y cada visita al portal del registro
+# de acceso de Amplify, con una llave de AWS de solo GenerateAccessLogs; una fuente sin su
 # secreto avisa y no escribe. Sin acciones de terceros: el repositorio solo admite acciones de josenanez; git y
 # Python son los del runner.
 
@@ -42,7 +43,7 @@ jobs:
           git fetch -q origin descargas:descargas 2>/dev/null || true
           mkdir -p historial
           if git show-ref --verify --quiet refs/heads/descargas; then
-            for f in descargas.csv procedencia.csv portal.csv portal-fuentes.csv youtube.csv; do
+            for f in descargas.csv procedencia.csv portal.csv portal-fuentes.csv portal-servidor.csv portal-servidor-fuentes.csv youtube.csv; do
               git --work-tree=historial checkout descargas -- "$f" 2>/dev/null || true
             done
           fi
@@ -57,6 +58,11 @@ jobs:
           GOOGLE_TOKEN: ${{ secrets.GOOGLE_TOKEN }}
           GA4_PROPIEDAD: ${{ secrets.GA4_PROPIEDAD }}
           MEDICION_DESDE: ${{ inputs.desde }}
+          AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: ${{ secrets.AWS_REGION }}
+          AMPLIFY_APP_ID: ${{ secrets.AMPLIFY_APP_ID }}
+          AMPLIFY_DOMINIO: ${{ secrets.AMPLIFY_DOMINIO }}
         run: |
           python3 -m pip install --quiet google-auth requests
           python3 scripts/medicion.py todo --dir historial

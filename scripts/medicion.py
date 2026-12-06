@@ -5,6 +5,7 @@ del portal ve y cómo rinde cada video. Lo complementa scripts/descargas.py, que
 
     python3 scripts/medicion.py github  --dir historial     procedencia y páginas vistas del repositorio
     python3 scripts/medicion.py portal  --dir historial     visitas del portal, por página y por fuente (Google Analytics 4)
+    python3 scripts/medicion.py servidor --dir historial    cada visita al portal, del registro de acceso de Amplify (sin cookies)
     python3 scripts/medicion.py youtube --dir historial     vistas, minutos y retención de cada video (YouTube Analytics)
     python3 scripts/medicion.py autorizar --secreto client_secret.json   el permiso de lectura de Google, una vez
     python3 scripts/medicion.py todo --dir historial --desde 2026-10-01   una vez: la historia del portal y de YouTube
@@ -27,6 +28,11 @@ medición del portal— y escribe
 `portal.csv` (fecha, página, vistas, usuarios) y `portal-fuentes.csv` (fecha, fuente, medio, sesiones).
 YouTube se mide con YouTube Analytics y escribe `youtube.csv` (fecha, video, vistas, minutos vistos,
 porcentaje visto en promedio, suscriptores ganados).
+
+**El servidor del portal** cuenta cada visita, con o sin cookies: los registros de acceso de Amplify
+Hosting, con una llave de AWS que solo puede pedirlos (AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY, AWS_REGION)
+y la aplicación y el dominio (AMPLIFY_APP_ID, AMPLIFY_DOMINIO). Escribe `portal-servidor.csv` (fecha,
+página, vistas, visitantes) y `portal-servidor-fuentes.csv` (fecha, sitio de procedencia, visitas).
 
 Sin la credencial de una fuente, esa fuente avisa y no escribe nada; las demás siguen. Este script
 nunca escribe una credencial en un archivo del repositorio.
@@ -55,9 +61,12 @@ TABLAS = {
     "portal.csv": ["fecha", "pagina", "vistas", "usuarios"],
     "portal-fuentes.csv": ["fecha", "fuente", "medio", "sesiones"],
     "youtube.csv": ["fecha", "video", "vistas", "minutos", "porcentaje_visto", "suscriptores"],
+    "portal-servidor.csv": ["fecha", "pagina", "vistas", "visitantes"],
+    "portal-servidor-fuentes.csv": ["fecha", "referente", "visitas"],
 }
 LLAVES = {"procedencia.csv": ("fecha", "tipo", "nombre"), "portal.csv": ("fecha", "pagina"),
-          "portal-fuentes.csv": ("fecha", "fuente", "medio"), "youtube.csv": ("fecha", "video")}
+          "portal-fuentes.csv": ("fecha", "fuente", "medio"), "youtube.csv": ("fecha", "video"),
+          "portal-servidor.csv": ("fecha", "pagina"), "portal-servidor-fuentes.csv": ("fecha", "referente")}
 
 
 # ---------------------------------------------------------------- el historial de cada tabla
@@ -198,6 +207,101 @@ def portal(carpeta: Path, hoy: dt.date, desde: str | None = None) -> str:
     return f"portal: desde {desde} · portal.csv con {a} filas · portal-fuentes.csv con {b}{nota}"
 
 
+# ---------------------------------------------------------------- el servidor del portal (Amplify)
+# Google Analytics cuenta solo a quien acepta las cookies. El servidor anota cada visita: los registros de
+# acceso de Amplify Hosting, que se piden día por día con `aws amplify generate-access-logs`. Una visita
+# es una página pedida con GET que respondió 200 o 304; los archivos (/_next/, imágenes, .js, .css…) y
+# los robots no cuentan. Los visitantes únicos se cuentan por la huella de la dirección y el navegador
+# de ese día; ninguna dirección se guarda.
+
+ROBOT = ("bot", "spider", "crawl", "slurp", "curl", "wget", "python", "headless", "monitor", "preview",
+         "facebookexternalhit", "whatsapp", "slack", "lighthouse", "pingdom", "uptime", "go-http", "axios", "okhttp")
+ARCHIVO = (".js", ".css", ".png", ".jpg", ".jpeg", ".svg", ".webp", ".ico", ".gif", ".woff", ".woff2", ".ttf",
+           ".map", ".json", ".txt", ".xml", ".pdf", ".mp4", ".webm", ".zip", ".avif")
+
+
+def _registros(texto: str) -> list[dict]:
+    """Las líneas del registro, en JSON (una por línea) o en CSV con cabecera; los campos con el nombre
+    del registro de Amplify: path, method, status_code, referer, user_agent, client_ip, event_timestamp."""
+    texto = texto.lstrip("\ufeff")
+    if texto.lstrip().startswith("{"):
+        return [json.loads(l) for l in texto.splitlines() if l.strip().startswith("{")]
+    filas = list(csv.DictReader(texto.splitlines()))
+    alias = {"cs-uri-stem": "path", "cs-method": "method", "sc-status": "status_code", "cs(Referer)": "referer",
+             "cs(User-Agent)": "user_agent", "c-ip": "client_ip"}
+    out = []
+    for r in filas:
+        x = {alias.get(k, k): v for k, v in r.items()}
+        if "event_timestamp" not in x and r.get("date"):
+            x["event_timestamp"] = f"{r['date']}T{r.get('time') or '00:00:00'}Z"
+        out.append(x)
+    return out
+
+
+def visitas_servidor(registros: list[dict]) -> tuple[list[dict], list[dict]]:
+    """Las vistas por día y página, y las visitas por día y sitio de procedencia."""
+    import hashlib
+    import urllib.parse
+    paginas: dict = {}
+    fuentes: dict = {}
+    for x in registros:
+        ruta = (x.get("path") or "").split("?")[0]
+        ua = urllib.parse.unquote(str(x.get("user_agent") or "")).lower()
+        if str(x.get("method") or "GET").upper() != "GET" or str(x.get("status_code")) not in ("200", "304"):
+            continue
+        if not ruta or ruta.startswith(("/_next/", "/api/", "/images/", "/videos/")) or ruta.lower().endswith(ARCHIVO):
+            continue
+        if not ua or ua == "-" or any(b in ua for b in ROBOT):
+            continue
+        fecha = str(x.get("event_timestamp") or "")[:10]
+        if len(fecha) != 10:
+            continue
+        ruta = ruta.rstrip("/") or "/"
+        huella = hashlib.sha256(f"{x.get('client_ip')}|{ua}".encode()).hexdigest()[:16]
+        p = paginas.setdefault((fecha, ruta), {"fecha": fecha, "pagina": ruta, "vistas": 0, "_v": set()})
+        p["vistas"] += 1
+        p["_v"].add(huella)
+        ref = urllib.parse.unquote(str(x.get("referer") or ""))
+        host = urllib.parse.urlparse(ref).netloc.lower().removeprefix("www.") if ref.startswith("http") else ""
+        if host and not host.endswith("josenanez.com") and not host.endswith("amplifyapp.com"):
+            f = fuentes.setdefault((fecha, host), {"fecha": fecha, "referente": host, "visitas": 0})
+            f["visitas"] += 1
+    pags = [{"fecha": v["fecha"], "pagina": v["pagina"], "vistas": v["vistas"], "visitantes": len(v["_v"])} for v in paginas.values()]
+    return pags, list(fuentes.values())
+
+
+def servidor(carpeta: Path, hoy: dt.date, desde: str | None = None) -> str:
+    app, dominio = os.environ.get("AMPLIFY_APP_ID"), os.environ.get("AMPLIFY_DOMINIO")
+    if not app or not dominio or not os.environ.get("AWS_ACCESS_KEY_ID"):
+        return "servidor: no se leyó (faltan AMPLIFY_APP_ID, AMPLIFY_DOMINIO o las credenciales de AWS)"
+    import gzip
+    import subprocess
+    import urllib.request
+    inicio = dt.date.fromisoformat(desde) if desde else hoy - dt.timedelta(days=RELEER)
+    registros, dias, avisos = [], 0, []
+    d = inicio
+    while d <= hoy:
+        r = subprocess.run(["aws", "amplify", "generate-access-logs", "--app-id", app, "--domain-name", dominio,
+                            "--start-time", f"{d.isoformat()}T00:00:00Z", "--end-time", f"{(d + dt.timedelta(days=1)).isoformat()}T00:00:00Z",
+                            "--query", "logUrl", "--output", "text"], capture_output=True, text=True, timeout=120)
+        if r.returncode != 0:
+            avisos.append(f"{d}: {r.stderr.strip()[:160]}")
+        else:
+            with urllib.request.urlopen(r.stdout.strip(), timeout=120) as resp:
+                crudo = resp.read()
+            texto = (gzip.decompress(crudo) if crudo[:2] == b"\x1f\x8b" else crudo).decode("utf-8", "replace")
+            registros += _registros(texto)
+            dias += 1
+        d += dt.timedelta(days=1)
+    if not dias:
+        return f"servidor: ningún día se leyó ({'; '.join(avisos[:2])})"
+    pags, fuentes = visitas_servidor(registros)
+    a = guardar(carpeta, "portal-servidor.csv", pags)
+    b = guardar(carpeta, "portal-servidor-fuentes.csv", fuentes)
+    return (f"servidor: {dias} días, {len(registros)} registros, {sum(x['vistas'] for x in pags)} vistas de páginas · "
+            f"portal-servidor.csv con {a} filas · portal-servidor-fuentes.csv con {b}" + (f" · sin leer: {len(avisos)} días" if avisos else ""))
+
+
 # ---------------------------------------------------------------- YouTube
 
 def filas_youtube(respuesta: dict) -> list[dict]:
@@ -274,6 +378,17 @@ def selftest() -> int:
        propiedad_de({"accountSummaries": [{"propertySummaries": [{"property": "properties/111"}, {"property": "properties/222"}]}]},
                     {"properties/111": {"dataStreams": [{"webStreamData": {"measurementId": "G-OTRO"}}]},
                      "properties/222": {"dataStreams": [{"webStreamData": {"measurementId": MEDICION_PORTAL}}]}}, MEDICION_PORTAL), "222")
+    reg = _registros("date,time,x-edge-location,sc-bytes,c-ip,cs-method,cs(Host),cs-uri-stem,sc-status,cs(Referer),cs(User-Agent)\n"
+                     "2026-12-05,10:00:00,BOG50,1,1.1.1.1,GET,x,/es/agents/,200,https://www.linkedin.com/feed/,Mozilla/5.0%20Mac\n"
+                     "2026-12-05,10:00:01,BOG50,1,1.1.1.1,GET,x,/_next/static/a.js,200,-,Mozilla/5.0%20Mac\n"
+                     "2026-12-05,10:00:02,BOG50,1,2.2.2.2,GET,x,/es/agents,200,-,Googlebot/2.1\n"
+                     "2026-12-05,10:05:00,BOG50,1,1.1.1.1,GET,x,/es/agents,304,https://www.josenanez.com/,Mozilla/5.0%20Mac\n")
+    pv, fv = visitas_servidor(reg)
+    ok("servidor: páginas sin archivos ni robots, con visitantes únicos", pv, [{"fecha": "2026-12-05", "pagina": "/es/agents", "vistas": 2, "visitantes": 1}])
+    ok("servidor: la procedencia de fuera del sitio", fv, [{"fecha": "2026-12-05", "referente": "linkedin.com", "visitas": 1}])
+    ok("servidor: el registro en JSON también se lee", visitas_servidor(_registros(
+        '{"event_timestamp":"2026-12-05T10:00:00Z","method":"GET","path":"/agents","status_code":200,"user_agent":"Mozilla/5.0","client_ip":"3.3.3.3","referer":"-"}'))[0],
+       [{"fecha": "2026-12-05", "pagina": "/agents", "vistas": 1, "visitantes": 1}])
     os.environ["GOOGLE_TOKEN"] = "Please visit this URL to authorize this application: https://x\n"
     ok("un permiso con el aviso delante no se lee como JSON vacío", _primera_llave(os.environ["GOOGLE_TOKEN"] + '{"a": 1}'), {"a": 1})
     os.environ.pop("GOOGLE_TOKEN", None)
@@ -284,7 +399,7 @@ def selftest() -> int:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description="Todo lo que se mide de Criterio, día por día.")
-    ap.add_argument("accion", choices=["github", "portal", "youtube", "todo", "autorizar", "selftest"])
+    ap.add_argument("accion", choices=["github", "portal", "servidor", "youtube", "todo", "autorizar", "selftest"])
     ap.add_argument("--dir", type=Path, default=Path("historial"))
     ap.add_argument("--secreto", type=Path)
     ap.add_argument("--desde", default=None, help="AAAA-MM-DD: trae la historia desde ese día (el portal y YouTube), una vez")
@@ -298,6 +413,7 @@ def main() -> int:
     hoy = dt.datetime.now(dt.timezone.utc).date()
     desde = a.desde or os.environ.get("MEDICION_DESDE") or None
     fuentes = {"github": lambda: github(a.dir, hoy.isoformat()), "portal": lambda: portal(a.dir, hoy, desde),
+               "servidor": lambda: servidor(a.dir, hoy, desde),
                "youtube": lambda: youtube(a.dir, hoy, desde)}
     for nombre in (fuentes if a.accion == "todo" else [a.accion]):
         try:
