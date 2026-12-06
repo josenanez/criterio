@@ -285,7 +285,7 @@ def servidor(carpeta: Path, hoy: dt.date, desde: str | None = None) -> str:
                             "--start-time", f"{d.isoformat()}T00:00:00Z", "--end-time", f"{(d + dt.timedelta(days=1)).isoformat()}T00:00:00Z",
                             "--query", "logUrl", "--output", "text"], capture_output=True, text=True, timeout=120)
         if r.returncode != 0:
-            avisos.append(f"{d}: {r.stderr.strip()[:160]}")
+            avisos.append(f"{d}: {r.stderr.strip()[:420]}")
         else:
             with urllib.request.urlopen(r.stdout.strip(), timeout=120) as resp:
                 crudo = resp.read()
@@ -294,7 +294,7 @@ def servidor(carpeta: Path, hoy: dt.date, desde: str | None = None) -> str:
             dias += 1
         d += dt.timedelta(days=1)
     if not dias:
-        return f"servidor: ningún día se leyó ({'; '.join(avisos[:2])})"
+        return f"servidor: ningún día se leyó ({avisos[0]})"
     pags, fuentes = visitas_servidor(registros)
     a = guardar(carpeta, "portal-servidor.csv", pags)
     b = guardar(carpeta, "portal-servidor-fuentes.csv", fuentes)
