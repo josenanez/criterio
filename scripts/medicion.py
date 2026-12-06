@@ -296,6 +296,12 @@ def servidor(carpeta: Path, hoy: dt.date, desde: str | None = None) -> str:
     if not dias:
         return f"servidor: ningún día se leyó ({avisos[0]})"
     pags, fuentes = visitas_servidor(registros)
+    if registros and not pags:
+        # Ninguna página contó: se dice cómo viene el registro, sin direcciones, para ajustar la lectura.
+        r0 = registros[0]
+        muestra = [{k: str(x.get(k))[:60] for k in ("event_timestamp", "method", "path", "status_code", "user_agent")} for x in registros[:3]]
+        return (f"servidor: {dias} días, {len(registros)} registros y ninguna página contó · campos del registro: "
+                f"{sorted(k for k in r0 if k)[:30]} · muestra: {json.dumps(muestra, ensure_ascii=False)}")
     a = guardar(carpeta, "portal-servidor.csv", pags)
     b = guardar(carpeta, "portal-servidor-fuentes.csv", fuentes)
     return (f"servidor: {dias} días, {len(registros)} registros, {sum(x['vistas'] for x in pags)} vistas de páginas · "
