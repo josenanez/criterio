@@ -1,0 +1,16 @@
+fecha,pagina,vistas,usuarios
+2026-12-03,/,2,2
+2026-12-03,/agents,6,2
+2026-12-03,/es/agents,4,1
+2026-12-04,/,1,1
+2026-12-04,/agents,3,1
+2026-12-04,/agents/criterio-cmo/analisis,0,1
+2026-12-04,/es/agents,3,1
+2026-12-04,/es/agents/criterio-cmo/analisis,1,1
+2026-12-04,/es/agents/criterio-cto,2,1
+2026-12-04,/es/agents/criterio-cto/analisis,2,1
+2026-12-04,/es/agents/metodo,3,1
+2026-12-05,/,1,1
+2026-12-05,/agents,2,1
+2026-12-05,/es/agents,7,2
+2026-12-05,/es/agents/metodo,2,1
