@@ -7,6 +7,7 @@ del portal ve y cómo rinde cada video. Lo complementa scripts/descargas.py, que
     python3 scripts/medicion.py portal  --dir historial     visitas del portal, por página y por fuente (Google Analytics 4)
     python3 scripts/medicion.py youtube --dir historial     vistas, minutos y retención de cada video (YouTube Analytics)
     python3 scripts/medicion.py autorizar --secreto client_secret.json   el permiso de lectura de Google, una vez
+    python3 scripts/medicion.py todo --dir historial --desde 2026-10-01   una vez: la historia del portal y de YouTube
     python3 scripts/medicion.py selftest
 
 **Cada fuente escribe su CSV y cada día se guarda una vez, con su última lectura.** Los últimos días
@@ -168,7 +169,7 @@ def buscar_propiedad(s) -> str | None:
     return propiedad_de(resumenes, flujos, MEDICION_PORTAL)
 
 
-def portal(carpeta: Path, hoy: dt.date) -> str:
+def portal(carpeta: Path, hoy: dt.date, desde: str | None = None) -> str:
     s = _sesion()
     if not s:
         return "portal: no se leyó (falta GOOGLE_TOKEN)"
@@ -184,7 +185,7 @@ def portal(carpeta: Path, hoy: dt.date) -> str:
         nota = f" · la propiedad del portal es {hallada}: guárdala en GA4_PROPIEDAD"
         prop = hallada
     url = f"https://analyticsdata.googleapis.com/v1beta/properties/{prop}:runReport"
-    desde = (hoy - dt.timedelta(days=RELEER)).isoformat()
+    desde = desde or (hoy - dt.timedelta(days=RELEER)).isoformat()
     rango = [{"startDate": desde, "endDate": hoy.isoformat()}]
     pag = s.post(url, json={"dateRanges": rango, "dimensions": [{"name": "date"}, {"name": "pagePath"}],
                             "metrics": [{"name": "screenPageViews"}, {"name": "activeUsers"}], "limit": 10000}, timeout=60)
@@ -207,13 +208,13 @@ def filas_youtube(respuesta: dict) -> list[dict]:
     return [{mapa.get(k, k): v for k, v in zip(nombres, r)} for r in respuesta.get("rows") or []]
 
 
-def youtube(carpeta: Path, hoy: dt.date) -> str:
+def youtube(carpeta: Path, hoy: dt.date, desde: str | None = None) -> str:
     """YouTube Analytics no da día y video juntos para todo el canal: primero los videos con vistas en
     la ventana, después cada uno día por día."""
     s = _sesion()
     if not s:
         return "youtube: no se leyó (falta GOOGLE_TOKEN; corre autorizar una vez)"
-    desde = (hoy - dt.timedelta(days=RELEER)).isoformat()
+    desde = desde or (hoy - dt.timedelta(days=RELEER)).isoformat()
     url, metricas = "https://youtubeanalytics.googleapis.com/v2/reports", "views,estimatedMinutesWatched,averageViewPercentage,subscribersGained"
     base = {"ids": "channel==MINE", "startDate": desde, "endDate": hoy.isoformat(), "metrics": metricas}
     r = s.get(url, params={**base, "dimensions": "video", "sort": "-views", "maxResults": 200}, timeout=60)
@@ -286,6 +287,7 @@ def main() -> int:
     ap.add_argument("accion", choices=["github", "portal", "youtube", "todo", "autorizar", "selftest"])
     ap.add_argument("--dir", type=Path, default=Path("historial"))
     ap.add_argument("--secreto", type=Path)
+    ap.add_argument("--desde", default=None, help="AAAA-MM-DD: trae la historia desde ese día (el portal y YouTube), una vez")
     a = ap.parse_args()
     if a.accion == "selftest":
         return selftest()
@@ -294,8 +296,9 @@ def main() -> int:
             ap.error("--secreto es el client_secret.json de la aplicación de escritorio, el de las subidas")
         return autorizar(a.secreto)
     hoy = dt.datetime.now(dt.timezone.utc).date()
-    fuentes = {"github": lambda: github(a.dir, hoy.isoformat()), "portal": lambda: portal(a.dir, hoy),
-               "youtube": lambda: youtube(a.dir, hoy)}
+    desde = a.desde or os.environ.get("MEDICION_DESDE") or None
+    fuentes = {"github": lambda: github(a.dir, hoy.isoformat()), "portal": lambda: portal(a.dir, hoy, desde),
+               "youtube": lambda: youtube(a.dir, hoy, desde)}
     for nombre in (fuentes if a.accion == "todo" else [a.accion]):
         try:
             print(fuentes[nombre]())

@@ -15,6 +15,11 @@ on:
   schedule:
     - cron: "17 5 * * *"
   workflow_dispatch:
+    inputs:
+      desde:
+        description: "AAAA-MM-DD: trae la historia del portal y de YouTube desde ese día (una vez)"
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -51,6 +56,7 @@ jobs:
           TRAFFIC_TOKEN: ${{ secrets.TRAFFIC_TOKEN }}
           GOOGLE_TOKEN: ${{ secrets.GOOGLE_TOKEN }}
           GA4_PROPIEDAD: ${{ secrets.GA4_PROPIEDAD }}
+          MEDICION_DESDE: ${{ inputs.desde }}
         run: |
           python3 -m pip install --quiet google-auth requests
           python3 scripts/medicion.py todo --dir historial
