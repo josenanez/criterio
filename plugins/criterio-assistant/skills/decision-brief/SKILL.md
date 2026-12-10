@@ -1,34 +1,36 @@
 ---
 name: decision-brief
-description: "Cómo se arma la ficha de una decisión pendiente de un órgano: la decisión como la escribe el material, las opciones que traen los documentos con su evidencia citada, lo que falta saber y la fecha que fija el plazo, sin ordenarlas ni recomendar. Úsalo al preparar una sesión o al encontrar en el material un punto que pide una decisión. Decision brief, board pack, options."
+description: "How to build the record of a body's pending decision: the decision as the material words it, the options the documents bring with their cited evidence, what is still unknown and the date that sets the deadline, without ranking them or recommending. Use it when preparing a meeting or when the material raises an item that asks for a decision. Decision brief, board pack, options. Ficha de decisión, paquete de junta, opciones."
 ---
 
-# La ficha de una decisión
+# The record of a decision
 
-Va en la ficha de la sesión donde se planteó, en `decisions`:
+It goes in the record of the meeting where it was raised, in `decisions`:
 
 ```json
 {
   "id": "D-1",
-  "decision": "Proveedor del centro de datos alterno",
+  "decision": "Provider of the backup data center",
   "source": "organos/comite/2026-10-01/20-material/propuesta.pdf",
   "options": [
-    {"option": "Renovar con el proveedor actual", "evidence": [{"archivo": "…/20-material/propuesta.pdf", "pagina": 3}]},
-    {"option": "Licitar", "evidence": [{"archivo": "…/20-material/comparativo.xlsx", "fila": 4}]}
+    {"option": "Renew with the current provider", "evidence": [{"archivo": "…/20-material/propuesta.pdf", "pagina": 3}]},
+    {"option": "Run a tender", "evidence": [{"archivo": "…/20-material/comparativo.xlsx", "fila": 4}]}
   ],
-  "missing": ["La oferta económica del segundo proveedor no está en la carpeta"],
+  "missing": ["The second provider's price offer is not in the folder"],
   "deadline": "2026-11-02",
-  "deadline_source": "…/20-material/propuesta.pdf, página 1: «la oferta vence el 2 de noviembre»",
+  "deadline_source": "…/20-material/propuesta.pdf, página 1: «the offer expires on November 2»",
   "status": "pending"
 }
 ```
 
-## Las reglas
+Keep each value in the language of the document it comes from.
 
-1. **Las opciones son las que traen los documentos**, en el orden en que aparecen. No inventes una que nadie planteó.
-2. **Cada opción con su evidencia citada.** Una opción sin documento que la sostenga lleva `evidence` vacío, y se ve así en el paquete.
-3. **No las ordenes ni digas cuál conviene.** Nada de `rank`, `recommended`, «la mejor», «la más conveniente»: el motor rechaza la ficha que lo trae. Hay cuatro razones (ADR 0012): Ofelia solo sabe lo escrito; que una opción sea la mejor no se puede calificar contra una clave; si propusiera qué acordar, después mediría su propia propuesta; y en una entidad vigilada una recomendación necesita un dueño que responda por ella.
-4. **Lo que falta saber** es lo que el material no responde y la decisión necesita. Se dice, no se supone. Lo que los documentos ya dicen —cuándo se decide, quién decide, que el acta la aplazó— no va en `missing`: va en su campo o en la cita.
-5. **El plazo es la fecha que un documento fija**, con su cita. Si ninguno la fija, `deadline` queda vacío. El motor calcula cuántos días faltan.
-6. **Una decisión tomada** (`status: decided`) lo está porque el acta firmada lo dice, con su cita.
-7. **La decisión se cita donde la escribe el material**, en `source`; el acta que la aplaza o la toma se cita aparte. **Cada cita va relativa a la carpeta de la oficina y señala un renglón**: `<archivo>, línea N`, o `<archivo>, punto N` si el documento numera la lista. Puedes agregar el texto citado entre « » después, pero no la reemplaza: «Compromisos, primer punto» no dice qué renglón es.
+## The rules
+
+1. **The options are the ones the documents bring**, in the order they appear. Do not invent one nobody raised.
+2. **Each option with its cited evidence.** An option with no document supporting it carries an empty `evidence`, and shows that way in the pack.
+3. **Do not rank them or say which one is better.** No `rank`, no `recommended`, no "the best", no "the most convenient": the engine rejects the record that brings it. There are four reasons (ADR 0012): Ofelia only knows what is written; that an option is the best cannot be graded against an answer key; if she proposed what to agree on, she would later be measuring her own proposal; and in a supervised entity a recommendation needs an owner who answers for it.
+4. **What is still unknown** is what the material does not answer and the decision needs. It is stated, not assumed. What the documents already say —when it is decided, who decides, that the minutes postponed it— does not go in `missing`: it goes in its field or in the citation.
+5. **The deadline is the date a document sets**, with its citation. If none sets one, `deadline` stays empty. The engine calculates how many days are left.
+6. **A decision taken** (`status: decided`) is so because the signed minutes say so, with their citation.
+7. **The decision is cited where the material words it**, in `source`; the minutes that postpone or take it are cited separately. **Every citation is relative to the office folder and points to a line**: `<file>, line N`, or `<file>, item N` if the document numbers the list (`línea N` and `punto N` work too). You may add the quoted text in « » after it, but it does not replace it: "Commitments, first item" does not say which line it is.

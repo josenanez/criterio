@@ -1,17 +1,17 @@
 ---
 name: expense-record
-description: "Los gastos de viaje de la oficina contra los topes de la política de viajes y contra su soporte. Úsalo al legalizar los gastos de un viaje. Travel expenses, policy limits, receipts."
+description: "The office's travel expenses against the caps of the travel policy and against their support. Use it when settling a trip's expenses. Travel expenses, policy limits, receipts. Gastos de viaje, legalización, topes de la política, soportes."
 ---
 
-# Los gastos de viaje
+# The travel expenses
 
-`30-viajes/gastos.*`: una fila por gasto, con su código, el viaje, la fecha, el concepto (alojamiento, alimentación, transporte), el valor y el soporte. Los topes por concepto los fija la política de viajes de la organización en `expenses.limits`; un concepto sin tope no se compara.
+`30-viajes/gastos.*`: one row per expense, with its code, the trip, the date, the category (lodging, meals, transport), the amount and the support. The caps per category are set by the organization's travel policy in `expenses.limits`; a category without a cap is not compared.
 
-| Lo que encuentra | Señal |
+| What it finds | Signal |
 |---|---|
-| Un gasto por encima del tope de su concepto en la política | `expense_over_policy` |
-| Un gasto sin soporte | `expense_without_receipt` |
+| An expense above its category's cap in the policy | `expense_over_policy` |
+| An expense without support | `expense_without_receipt` |
 
-## Lo que no se hace
+## What is not done
 
-No se aprueba ni se rechaza un gasto: eso es de quien legaliza.
+An expense is not approved or rejected: that belongs to whoever settles it.

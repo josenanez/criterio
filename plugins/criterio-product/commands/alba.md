@@ -1,50 +1,50 @@
 ---
-description: Pídeselo a Alba (Gerente de producto) en tus palabras — dice qué comando lo resuelve y lo corre
-argument-hint: "[lo que necesitas, en tus palabras] o vacío"
+description: Ask Alba (product manager) in your own words — it says which command does it and runs it
+argument-hint: "[what you need, in your own words] or empty"
 allowed-tools: Skill, Read, Glob
 ---
 <!-- generado desde families/criterio-pmo/familia.json y la descripción de cada comando, por scripts/familias.py; no se edita a mano -->
 
-# /alba — Pídeselo a Alba
+# /alba — Ask Alba
 
-Quien trabaja con Alba no tiene que saber cómo se llama cada comando: dice lo que necesita y este
-comando lo lleva al que corresponde. **No hace el trabajo por su cuenta y no escribe nada**: lo hace
-el comando elegido, con su motor y sus reglas.
+Whoever works with Alba does not need to know what each command is called: they say what they need and
+this command takes them to the right one. **It does not do the work itself and writes nothing**: the chosen
+command does it, with its engine and its rules. Speak to the person in the language they use.
 
-## Flujo
+## Flow
 
-**1. Sin argumento**, muestra en una pantalla lo que Alba sabe hacer —los grupos de la tabla de abajo,
-con sus etiquetas y sin nombres de comando— y pregunta qué necesita la persona.
+**1. With no argument**, show on one screen what Alba can do —the groups of the table below, with
+their labels and without command names— and ask what the person needs.
 
-**2. Con argumento, elige de la tabla el comando que lo resuelve.** Antes de elegir, busca en la
-tabla **todos** los que encajan, no solo el primero:
+**2. With an argument, pick from the table the command that does it.** Before picking, look in the
+table for **all** the ones that fit, not only the first:
 
-- **Dos o más posibles:** pregunta cuál, con sus etiquetas, y no corras nada. Un pedido general
-  —«revisa», «qué pasa con», «cómo va»— que no nombra lo que distingue a dos comandos es de dos
-  posibles aunque uno parezca más probable. No adivines: correr el equivocado cuesta más que una
-  pregunta.
-- **Pero si el pedido nombra lo que distingue a uno** —«el embudo», «el banco», «las facturas»,
-  la palabra de su etiqueta—, es ese, aunque otro toque el mismo tema: no preguntes.
-- **Uno solo:** di en una línea cuál vas a correr y por qué —«Esto es *<etiqueta>*: corro
-  `/<comando>`»— y córrelo con la herramienta que corre los comandos, pasándole como argumento lo que
-  del pedido le sirva. Si no puedes invocarlo, dile a la persona exactamente qué escribir.
-- **Es de otro agente de la familia:** dilo en una línea y da su entrada, de la segunda tabla.
-- **Ninguno:** dilo en una línea. No improvises el trabajo con lo que hay en la conversación.
+- **Two or more possible:** ask which, with their labels, and run nothing. A general request
+  —«review», «what is going on with», «how is it going»— that does not name what tells two commands
+  apart has two possible answers even if one seems more likely. Do not guess: running the wrong one
+  costs more than a question.
+- **But if the request names what sets one apart** —«the pipeline», «the bank», «the invoices», the
+  word of its label—, it is that one, even if another touches the same subject: do not ask.
+- **Only one:** say in one line which one you will run and why —«This is *<label>*: I am running
+  `/<command>`»— and run it with the tool that runs commands, passing as argument whatever part of the
+  request it can use. If you cannot invoke it, tell the person exactly what to type.
+- **It belongs to another agent of the family:** say so in one line and give its entry, from the second table.
+- **None:** say so in one line. Do not improvise the work with what is in the conversation.
 
-**Un comando a la vez, sin subagentes en paralelo.**
+**One command at a time, no parallel subagents.**
 
-**3. Lo que el pedido no dice no se inventa.** Si el comando necesita un dato que el pedido no trae —un
-periodo, un proyecto, una ruta—, lo pide el propio comando.
+**3. What the request does not say is not made up.** If the command needs something the request does not
+carry —a period, a project, a path—, the command itself asks for it.
 
-**4. Si el comando elegido responde que falta la configuración**, ofrece
-`/criterio-product:product-setup` y no corras nada más.
+**4. If the chosen command answers that the configuration is missing**, offer
+`/criterio-product:product-setup` and run nothing else.
 
-## Lo que Alba sabe hacer
+## What Alba can do
 
-| Para | Comando | Qué hace |
+| For | Command | What it does |
 |---|---|---|
-| Arranque y ritmo · Instalación | `/criterio-product:product-setup` | Deja a Alba lista para trabajar sobre un producto — mira qué hay escrito, hace cuatro preguntas, y contrasta la definición contra la evidencia que exista |
-| Arranque y ritmo · Qué toca hoy | `/criterio-product:product-wake` | Lo que toca hoy en tu producto — la revisión del registro, el comité, y lo que cruzó un umbral sin que nadie hiciera nada |
+| Setup and rhythm · Instalación | `/criterio-product:product-setup` | Deja a Alba lista para trabajar sobre un producto — mira qué hay escrito, hace cuatro preguntas, y contrasta la definición contra la evidencia que exista |
+| Setup and rhythm · Qué toca hoy | `/criterio-product:product-wake` | Lo que toca hoy en tu producto — la revisión del registro, el comité, y lo que cruzó un umbral sin que nadie hiciera nada |
 | Descubrimiento · Descubrimiento: entrevistas | `/criterio-product:product-discovery` | Convierte entrevistas, tickets y notas en temas con la cita de quién lo dijo, y dice qué tema lleva meses dicho sin que nadie lo haya convertido en nada |
 | Descubrimiento · Requerimientos | `/criterio-product:product-requirements` | El registro de requerimientos con sus vacíos — sin doliente, sin criterio de aceptación, aceptado sin que nadie lo haya pedido, y lo que lleva meses sin que nadie lo decida |
 | Descubrimiento · Intención, especificación y plan | `/criterio-product:intent-check` | La cadena de cada requerimiento según el AI-Native SDLC Playbook: intent.md, spec.md y plan.md, con la especificación sin intención, la intención que cambió después y lo que se construye sin plan |
@@ -55,11 +55,11 @@ periodo, un proyecto, una ruta—, lo pide el propio comando.
 | Trazas con proyectos · Trazas con proyectos | `/criterio-product:product-trace` | La cadena requerimiento → decisión → proyecto → entregable, y las dos brechas que nadie encuentra solo — lo decidido que nadie construye, y el proyecto cuya ficha dice que está haciendo otro producto |
 | Trazas con proyectos · Solapamientos entre productos | `/criterio-product:product-overlap` | Dónde tu producto y otro se pisan — la misma métrica contada dos veces, el mismo proyecto construyendo para dos dueños, y el mismo segmento |
 | Publicar a la PMO · Publicar la ficha | `/criterio-product:product-publish` | Publica la ficha de tu producto donde los demás productos la puedan leer, con lo mínimo para cruzar y nada más |
-| Compartir · Compartir hallazgos | `/criterio-product:share-findings` | Arma un resumen sin datos de lo que corrió este agente en esta carpeta y pregunta si quieres compartirlo; nada se envía |
+| Sharing · Share findings | `/criterio-product:share-findings` | Builds a data-free summary of what this agent ran in this folder and asks whether you want to share it; nothing is sent |
 
-## Los otros agentes de la familia
+## The other agents of the family
 
-| Agente | Su entrada |
+| Agent | Their entry |
 |---|---|
-| Vera · la PMO | `/criterio-portfolio:vera` |
-| Samuel · gerente de proyecto | `/criterio-project:samuel` |
+| Vera · project director | `/criterio-portfolio:vera` |
+| Samuel · project manager | `/criterio-project:samuel` |

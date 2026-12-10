@@ -1,30 +1,30 @@
 ---
 name: ea-intake
-description: "Qué documentos procesa Ofelia en la oficina de un ejecutivo, dónde va cada uno, qué procesa el código directamente y qué extrae la agente a la ficha. Úsalo al recorrer la carpeta de la oficina, al recibir una exportación de la agenda, un correo guardado, un itinerario, una convocatoria, notas o un acta, o al explicar dónde va un archivo. Executive office document intake, folder structure."
+description: "Which documents Ofelia processes in an executive's office, where each one goes, what the code processes directly and what the agent extracts to the record. Use it when going through the office folder, when receiving a calendar export, a saved email, an itinerary, a notice, notes or minutes, or when explaining where a file goes. Executive office document intake, folder structure. Oficina del ejecutivo, carpetas, agenda, correspondencia, actas."
 ---
 
-# Los documentos de la oficina del ejecutivo
+# The documents of the executive's office
 
-## Dos clases de documento, dos formas de procesarlo
+## Two kinds of document, two ways to process them
 
-**Lo que tiene formato lo procesa el código.** La agenda exportada en `.ics` —eventos, repeticiones, excepciones y zonas horarias, como la exportan Outlook y Google Calendar— y los encabezados de cada correo guardado en `.eml` o en `.msg` de Outlook —quién, a quién, cuándo, el asunto y a qué mensaje responde— los procesa `asistente.py`. No se transcriben ni se interpretan: un evento que el código no puede leer se declara, no se adivina.
+**What has a format is processed by the code.** The calendar exported as `.ics` —events, recurrences, exceptions and time zones, as Outlook and Google Calendar export them— and the headers of every email saved as `.eml` or Outlook `.msg` —who, to whom, when, the subject and which message it replies to— are processed by `asistente.py`. They are not transcribed or interpreted: an event the code cannot process is declared, not guessed.
 
-**Lo que solo trae un documento escrito lo extrae la agente a la ficha.** La convocatoria y el orden del día, las notas o la transcripción, el acta firmada con sus acuerdos y compromisos, el material que plantea una decisión, el cuerpo de un correo que pide algo, los vuelos de un itinerario. Se convierte con `asistente.py convertir` y se registra con su cita: la ficha de cada sesión con **meeting-record**, la de cada decisión con **decision-brief**, la de cada correo con **correspondence-record**, la de cada viaje con **travel-record**.
+**What only a written document brings is extracted by the agent to the record.** The notice and the agenda, the notes or the transcript, the signed minutes with their agreements and commitments, the material that raises a decision, the body of an email that asks for something, the flights of an itinerary. It is converted with `asistente.py convertir` and recorded with its citation: each meeting's record with **meeting-record**, each decision's with **decision-brief**, each email's with **correspondence-record**, each trip's with **travel-record**.
 
-## Exportaciones, no cuentas
+## Exports, not accounts
 
-Ofelia no se conecta al buzón ni al calendario. Procesa lo que la oficina exporta: la agenda en `.ics`, con la fecha de la exportación en el nombre (`agenda-AAAA-MM-DD.ics`), los correos guardados como archivo, uno por mensaje, y los itinerarios de cada viaje. Una conexión directa es otra decisión, con su revisión de privacidad.
+Ofelia does not connect to the mailbox or the calendar. She processes what the office exports: the calendar as `.ics`, with the export date in the name (`agenda-YYYY-MM-DD.ics`), the emails saved as files, one per message, and the itineraries of each trip. A direct connection is a separate decision, with its own privacy review.
 
-## Lo que nunca toca
+## What she never touches
 
-Las actas, las agendas y los correos originales no se editan. Ofelia escribe solo en su estado, en `.criterio/direccion/` y en `90-borradores/`, y cada borrador lleva «BORRADOR» en el nombre y en el texto. Un borrador que aparece en `40-acta/` no es el acta: el motor lo dice.
+The original minutes, calendars and emails are not edited. Ofelia only writes in her state, in `.criterio/direccion/` and in `90-borradores/`, and every draft carries «BORRADOR» in the name and in the text. A draft that shows up in `40-acta/` is not the minutes: the engine says so.
 
-Las carpetas excluidas de la configuración no se procesan, y cada informe las nombra.
+The folders excluded in the configuration are not processed, and every report names them.
 
 <!-- ea:intake · generado por scripts/familias.py; no se edita a mano -->
-Recomendada, no obligatoria: el motor procesa la carpeta como esté, y el inventario dice qué archivo está fuera de su lugar y dónde iría (ADR 0007). Cada sesión tiene un solo lugar, su carpeta en `organos/<órgano>/<AAAA-MM-DD>/`: Ofelia procesa su convocatoria, su material, sus notas y su acta firmada.
+Recommended, not mandatory: the engine processes the folder as it is, and the inventory says which file is out of place and where it would go (ADR 0007). Each meeting has a single place, its folder in `organos/<órgano>/<AAAA-MM-DD>/`: Ofelia processes its notice, its material, its notes and its signed minutes.
 
-Una carpeta por ejecutivo que se asiste. Dentro, la referencia de su oficina, su agenda, su correspondencia, los borradores que prepara Ofelia y una carpeta por reunión de cada órgano.
+One folder per executive being assisted. Inside it, the office's reference files, the calendar, the correspondence, the drafts Ofelia prepares and one folder per meeting of each governing body.
 
 ```
 direccion/
@@ -42,24 +42,24 @@ direccion/
 estado-direccion/
 ```
 
-**`<ejecutivo>/`** · La oficina de un ejecutivo
+**`<ejecutivo>/`** · One executive's office
 
-| Carpeta | Qué va | Agente |
+| Folder | What goes in | Agent |
 |---|---|---|
-| `00-referencia/` | Los órganos que se siguen —junta, comité de presidencia, comités de la junta—, quién los integra y su calendario de sesiones | Ofelia |
-| `10-agenda/` | Las exportaciones de la agenda en .ics, con la fecha de la exportación en el nombre | Ofelia |
-| `20-correspondencia/` | Los correos guardados como archivo, uno por mensaje: .eml, o .msg de Outlook | Ofelia |
-| `30-viajes/` | Los itinerarios de cada viaje —el de la agencia, el pasaje de la aerolínea—, uno por viaje, con la fecha de salida en el nombre, y los gastos de cada viaje con su soporte | Ofelia |
-| `90-borradores/` | Lo único que escribe Ofelia entre los documentos: borradores de actas y de respuestas, con «BORRADOR» en el nombre | Ofelia |
+| `00-referencia/` | The governing bodies being followed —board, executive committee, board committees—, their members and their meeting calendar | Ofelia |
+| `10-agenda/` | The calendar exports in .ics, with the export date in the name | Ofelia |
+| `20-correspondencia/` | The emails saved as files, one per message: .eml, or Outlook's .msg | Ofelia |
+| `30-viajes/` | The itinerary of each trip —the agency's, the airline ticket—, one per trip, with the departure date in the name, and each trip's expenses with their receipts | Ofelia |
+| `90-borradores/` | The only place among the documents where Ofelia writes: draft minutes and draft replies, with «BORRADOR» in the name | Ofelia |
 
-**`organos/<órgano>/<AAAA-MM-DD>/`** · Una sesión de un órgano, con su fecha como nombre de la carpeta
+**`organos/<órgano>/<AAAA-MM-DD>/`** · One meeting of a governing body, with its date as the folder name
 
-| Carpeta | Qué va | Agente |
+| Folder | What goes in | Agent |
 |---|---|---|
-| `10-convocatoria/` | La convocatoria y el orden del día | Ofelia |
-| `20-material/` | El material que se envía a los miembros antes de la sesión | Ofelia |
-| `30-notas/` | Las notas o la transcripción de la sesión | Ofelia |
-| `40-acta/` | El acta firmada. Ofelia nunca archiva un borrador aquí | Ofelia |
+| `10-convocatoria/` | The notice of meeting and the agenda | Ofelia |
+| `20-material/` | The materials sent to members before the meeting | Ofelia |
+| `30-notas/` | The notes or transcript of the meeting | Ofelia |
+| `40-acta/` | The signed minutes. Ofelia never files a draft here | Ofelia |
 
-**`estado-direccion/`** · Lo que escribe Ofelia: la configuración, las fichas de cada reunión, de cada hilo y de cada exportación, y los informes. Ninguna persona lo edita, y Ofelia no escribe fuera de aquí ni de `90-borradores/`.
+**`estado-direccion/`** · What Ofelia writes: the configuration, the record of each meeting, thread and export, and the reports. No person edits it, and Ofelia writes nowhere else except `90-borradores/`.
 <!-- /ea:intake -->

@@ -1,31 +1,33 @@
 ---
-description: Arma un resumen sin datos de lo que corrió este agente en esta carpeta y pregunta si quieres compartirlo; nada se envía
-argument-hint: "vacío"
+description: Builds a data-free summary of what this agent ran in this folder and asks whether you want to share it; nothing is sent
+argument-hint: "empty"
 allowed-tools: Read, Bash(python3:*)
 ---
 
-# /share-findings — Compartir hallazgos, siempre preguntando
+# /share-findings — Share findings, always asking
 
-> **Cómo se trabaja sin pedir permiso a cada paso:** el script se llama por su ruta absoluta, `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/compartir.py" …`, una acción por llamada, sin `cd`, sin `&&` ni tuberías. **Y sin subagentes en paralelo:** todo pasa en esta misma conversación.
+> **How to work without asking permission at each step:** the script is called by its absolute path, `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/compartir.py" …`, one action per call, with no `cd`, no `&&` and no pipes. **And no parallel subagents:** everything happens in this same conversation.
 
-> **Nada se envía.** Este comando no publica, no sube y no manda nada a ninguna parte. Arma un resumen, te lo muestra y, si dices que sí, te da un enlace que abres tú (decisión 0025).
+> **Nothing is sent.** This command does not publish, upload or send anything anywhere. It builds a summary, shows it to you and, if you say yes, gives you a link that you open yourself (decision 0025).
 
-## Flujo
+> Speak to the person in the language they use.
 
-**1. El resumen.** Lo arma el código desde el rastro local de las corridas de este agente, en `.criterio/corridas/`, y solo con campos que no vienen de tus documentos: el plugin y su versión, cada comando con cuántas veces corrió y su duración mediana, y cada señal por su código con cuántas veces salió. No lleva nombres, identificaciones, cifras, rutas ni el texto de ningún reporte.
+## Flow
+
+**1. The summary.** The code builds it from the local trail of this agent's runs, in `.criterio/corridas/`, and only with fields that do not come from your documents: the plugin and its version, each command with how many times it ran and its median duration, and each signal by its code with how many times it came up. It carries no names, IDs, figures, paths or the text of any report.
 
 ```
 python3 "${CLAUDE_PLUGIN_ROOT}/scripts/compartir.py" resumen
 ```
 
-Muéstralo **tal cual y entero**. No lo resumas, no le agregues datos y no lo redactes de nuevo.
+Show it **as is and in full**. Do not summarize it, add data to it or rewrite it.
 
-**2. La pregunta, siempre.** Después del resumen, una sola línea: «¿Quieres compartir este resumen para mejorar el producto?». Espera la respuesta. **Sin un sí explícito, el comando termina ahí** y no guarda nada.
+**2. The question, always.** After the summary, a single line: "Do you want to share this summary to improve the product?", in the person's language. Wait for the answer. **Without an explicit yes, the command ends there** and saves nothing.
 
-**3. Con un sí, el enlace.**
+**3. With a yes, the link.**
 
 ```
 python3 "${CLAUDE_PLUGIN_ROOT}/scripts/compartir.py" enlace
 ```
 
-Muestra el enlace tal cual y di en una línea que abre la plantilla de hallazgo del repositorio con el resumen ya escrito: la persona agrega con sus palabras qué encontró o qué no encontró, revisa que no haya datos de clientes, y decide si la publica. No abras el enlace por ella ni lo envíes a ninguna parte.
+Show the link as is and say in one line that it opens the repository's finding template with the summary already written: the person adds in their own words what they found or did not find, checks that there is no client data, and decides whether to publish it. Do not open the link for them or send it anywhere.

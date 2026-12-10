@@ -1,11 +1,11 @@
 ---
 name: travel-record
-description: "Cómo se lleva a la ficha un viaje del ejecutivo: cada vuelo del itinerario con su número, su ruta y su salida y su llegada con fecha, hora y zona horaria, cada uno con su cita. Úsalo al procesar los itinerarios de 30-viajes/. Travel itinerary, flight record, trip against the calendar."
+description: "How an executive's trip goes into its record: every flight in the itinerary with its number, its route, and its departure and arrival with date, time and time zone, each one with its citation. Use it when processing the itineraries in 30-viajes/. Travel itinerary, flight record, trip against the calendar. Itinerario, vuelos, viajes del ejecutivo."
 ---
 
-# La ficha de un viaje
+# The record of a trip
 
-Una por itinerario de `30-viajes/`, en `<estado>/viajes/<nombre del archivo sin extensión>.json`:
+One per itinerary in `30-viajes/`, in `<estado>/viajes/<file name without extension>.json`:
 
 ```json
 {
@@ -14,18 +14,18 @@ Una por itinerario de `30-viajes/`, en `<estado>/viajes/<nombre del archivo sin 
   "flights": [
     {"flight": "AV 9341", "from": "Bogotá", "to": "Quito",
      "depart": "2026-11-03T06:00-05:00", "arrive": "2026-11-03T07:35-05:00",
-     "source": "30-viajes/2026-11-03-itinerario-quito.md, línea 7"},
+     "source": "30-viajes/2026-11-03-itinerario-quito.md, line 7"},
     {"flight": "AV 9342", "from": "Quito", "to": "Bogotá",
      "depart": "2026-11-05T18:00-05:00", "arrive": "2026-11-05T19:35-05:00",
-     "source": "30-viajes/2026-11-03-itinerario-quito.md, línea 8"}
+     "source": "30-viajes/2026-11-03-itinerario-quito.md, line 8"}
   ]
 }
 ```
 
-## Las reglas
+## The rules
 
-1. **Un vuelo por tramo**, en el orden del itinerario, con el número tal como lo trae el documento. Un hotel o un traslado no es un vuelo: no va.
-2. **`depart` y `arrive` llevan fecha, hora y zona horaria**, `AAAA-MM-DDTHH:MM±HH:MM`: la hora local de la ciudad de salida y la de llegada, con el desfase que dice el itinerario. Si el itinerario no dice la zona de una hora, el vuelo queda sin esa hora y se dice en la corrida: el motor no cruza un vuelo con la hora a medias.
-3. **`from` y `to` son las ciudades** como las nombra el itinerario, no los códigos de aeropuerto si trae el nombre. El motor toma la ciudad de salida del primer vuelo como la ciudad del ejecutivo, y si el último vuelo vuelve a ella, el tiempo entre los dos es el viaje.
-4. **Cada vuelo con su cita**, `<archivo>, línea N`, a la línea del itinerario que lo trae.
-5. **El cruce lo hace el motor**: qué reunión cae durante un vuelo, qué reunión presencial en la ciudad del ejecutivo cae mientras está de viaje y qué vuelo no está en la agenda. Un vuelo está en la agenda cuando un evento lleva su número en el título. Tú no marcas cruces ni mueves reuniones.
+1. **One flight per leg**, in the itinerary's order, with the number exactly as the document writes it. A hotel or a transfer is not a flight: it does not go in.
+2. **`depart` and `arrive` carry date, time and time zone**, `YYYY-MM-DDTHH:MM±HH:MM`: the local time of the departure city and of the arrival city, with the offset the itinerary states. If the itinerary does not say the zone of a time, the flight stays without that time and the run says so: the engine does not match a flight with half a time.
+3. **`from` and `to` are the cities** as the itinerary names them, not the airport codes if it brings the name. The engine takes the departure city of the first flight as the executive's city, and if the last flight returns to it, the time between the two is the trip.
+4. **Every flight with its citation**, `<file>, line N`, to the itinerary line that brings it.
+5. **The match is done by the engine**: which meeting falls during a flight, which in-person meeting in the executive's city falls while they are traveling and which flight is not in the calendar. A flight is in the calendar when an event carries its number in the title. You do not mark overlaps or move meetings.

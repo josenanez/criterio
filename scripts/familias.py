@@ -459,11 +459,22 @@ def estado_familia(fa: dict, i: str) -> str:
     return "\n".join(l)
 
 
+# Las instrucciones de una familia pasan a inglés como fuente única familia por familia: la que ya
+# pasó lo dice en `generador.instrucciones` y su intake sale en inglés; las demás siguen en español.
+INTAKE_INICIO = {
+    "es": ("Recomendada, no obligatoria: el motor procesa la carpeta como esté, y el inventario dice qué archivo "
+           "está fuera de su lugar y dónde iría (ADR 0007). "),
+    "en": ("Recommended, not mandatory: the engine processes the folder as it is, and the inventory says which file "
+           "is out of place and where it would go (ADR 0007). "),
+}
+
+
 def intake_md(ca: dict, fa: dict) -> str:
     """La estructura, como la necesita el agente instalado: el árbol, qué va en cada carpeta y quién la usa."""
-    t = carpetas_md(ca, fa)
-    return ("Recomendada, no obligatoria: el motor procesa la carpeta como esté, y el inventario dice qué archivo "
-            "está fuera de su lugar y dónde iría (ADR 0007). " + F["intake"][1] + "\n\n" + t)
+    i = fa["generador"].get("instrucciones", "es")
+    texto = F["intake"][1]
+    texto = texto[i] if isinstance(texto, dict) else texto
+    return INTAKE_INICIO[i] + texto + "\n\n" + carpetas_md(ca, fa, i)
 
 
 # ---------------------------------------------------------------- lo que tiene que cuadrar
@@ -526,6 +537,7 @@ def revisar(fu: dict, ca: dict, fa: dict) -> list[str]:
                     err.append(f"{c['id']}: se apoya en {fid}, que está por verificar (ADR 0006, regla 1)")
     err += revisar_campos(fu)
     err += revisar_skills(fa)
+    err += revisar_idioma(fa)
     err += revisar_area(fa)
     return err
 
@@ -557,6 +569,39 @@ def revisar_skills(fa: dict) -> list[str]:
             err.append(f"{a['nombre']}: le falta lo que nunca hace (nunca) en un idioma")
     if not (fa.get("instancia", {}).get("es") and fa.get("instancia", {}).get("en")):
         err.append("falta la instancia de la familia en un idioma")
+    return err
+
+
+# Una familia que ya pasó a inglés como fuente única (`generador.instrucciones`) no vuelve a traer
+# español en sus comandos ni en sus skills. Fuera de la cuenta: el código, las rutas y nombres entre
+# `…`, lo citado entre « », los comentarios de generación y las palabras clave en español de cada
+# description, que existen para que el skill se active cuando la persona escribe en español.
+_ES = re.compile(r"\b(?:que|los|las|del|para|con|una|cuando|también|según|sólo|solo|está|están)\b", re.I)
+
+
+def _restos_es(texto: str) -> list[str]:
+    texto = re.sub(r"```.*?```", "", texto, flags=re.S)
+    texto = re.sub(r"<!--.*?-->", "", texto, flags=re.S)
+    malos = []
+    for n, l in enumerate(texto.splitlines(), start=1):
+        if l.startswith("description:"):
+            continue
+        l = re.sub(r"`[^`]*`|«[^»]*»", "", l)
+        if len(_ES.findall(l)) >= 2:
+            malos.append(l.strip()[:70])
+    return malos
+
+
+def revisar_idioma(fa: dict) -> list[str]:
+    if fa["generador"].get("instrucciones", "es") != "en":
+        return []
+    err = []
+    for pl in sorted({a["plugin"] for a in fa["agentes"]}):
+        for f in sorted((P / pl).glob("commands/*.md")) + sorted((P / pl).glob("skills/*/SKILL.md")):
+            texto = f.read_text(encoding="utf-8")
+            if "<!-- COPIA ·" in texto:      # la copia pasa con su fuente
+                continue
+            err += [f"{f.relative_to(P)}: sigue en español: «{m}»" for m in _restos_es(texto)]
     return err
 
 
@@ -729,60 +774,77 @@ def descripcion(plugin: str, comando: str) -> str:
     return m.group(1).strip().strip('"') if m else ""
 
 
+def _etiquetas_en() -> dict:
+    """La etiqueta en inglés de cada comando, de su familia.json: las instrucciones van en inglés."""
+    out = {}
+    for f in sorted((RAIZ / "families").glob("*/familia.json")):
+        for ag in json.loads(f.read_text(encoding="utf-8"))["agentes"]:
+            for c in ag.get("comandos") or []:
+                if (c.get("en") or {}).get("etiqueta"):
+                    out[c["id"]] = c["en"]["etiqueta"]
+    return out
+
+
+GRUPO_EN = {"Arranque y ritmo": "Setup and rhythm", "Compartir": "Sharing", "El portal": "The portal"}
+
+
 def entrada_md(a: dict, familia: list[dict]) -> str:
-    """El comando de entrada del agente, desde sus grupos (los de agentes.json) y sus pares."""
+    """The agent's entry command, from its groups (those of agentes.json) and its peers. In English:
+    the agent speaks to the person in the person's language."""
     n, pl = a["nombre"], a["plugin"]
-    filas = [f"| {celda(g['titulo'])} · {celda(c['etiqueta'])} | `/{pl}:{c['id']}` | {celda(descripcion(pl, c['id']))} |"
+    et = _etiquetas_en()
+    titulo = lambda g: GRUPO_EN.get(g["titulo"], a["rol"]["en"] if g["titulo"] == a["rol"]["es"] else g["titulo"])  # noqa: E731
+    filas = [f"| {celda(titulo(g))} · {celda(et.get(c['id'], c['etiqueta']))} | `/{pl}:{c['id']}` | {celda(descripcion(pl, c['id']))} |"
              for g in a["grupos"] for c in g["comandos"] if c["id"] != a["id"]]
-    pares = [f"| {x['nombre']} · {x['titulo']} | `/{x['plugin']}:{x['id']}` |" for x in familia if x is not a]
+    pares = [f"| {x['nombre']} · {x['rol']['en'].lower()} | `/{x['plugin']}:{x['id']}` |" for x in familia if x is not a]
     l = ["---",
-         f"description: Pídeselo a {n} ({a['rol']['es']}) en tus palabras — dice qué comando lo resuelve y lo corre",
-         'argument-hint: "[lo que necesitas, en tus palabras] o vacío"',
+         f"description: Ask {n} ({a['rol']['en'].lower()}) in your own words — it says which command does it and runs it",
+         'argument-hint: "[what you need, in your own words] or empty"',
          "allowed-tools: Skill, Read, Glob",
          "---",
          f"<!-- generado desde families/criterio-{a['familia']}/familia.json y la descripción de cada comando, por scripts/familias.py; no se edita a mano -->",
          "",
-         f"# /{a['id']} — {ENTRADA['es'][0].format(n=n)}",
+         f"# /{a['id']} — {ENTRADA['en'][0].format(n=n)}",
          "",
-         f"Quien trabaja con {n} no tiene que saber cómo se llama cada comando: dice lo que necesita y este",
-         "comando lo lleva al que corresponde. **No hace el trabajo por su cuenta y no escribe nada**: lo hace",
-         "el comando elegido, con su motor y sus reglas.",
+         f"Whoever works with {n} does not need to know what each command is called: they say what they need and",
+         "this command takes them to the right one. **It does not do the work itself and writes nothing**: the chosen",
+         "command does it, with its engine and its rules. Speak to the person in the language they use.",
          "",
-         "## Flujo",
+         "## Flow",
          "",
-         f"**1. Sin argumento**, muestra en una pantalla lo que {n} sabe hacer —los grupos de la tabla de abajo,",
-         "con sus etiquetas y sin nombres de comando— y pregunta qué necesita la persona.",
+         f"**1. With no argument**, show on one screen what {n} can do —the groups of the table below, with",
+         "their labels and without command names— and ask what the person needs.",
          "",
-         "**2. Con argumento, elige de la tabla el comando que lo resuelve.** Antes de elegir, busca en la",
-         "tabla **todos** los que encajan, no solo el primero:",
+         "**2. With an argument, pick from the table the command that does it.** Before picking, look in the",
+         "table for **all** the ones that fit, not only the first:",
          "",
-         "- **Dos o más posibles:** pregunta cuál, con sus etiquetas, y no corras nada. Un pedido general",
-         "  —«revisa», «qué pasa con», «cómo va»— que no nombra lo que distingue a dos comandos es de dos",
-         "  posibles aunque uno parezca más probable. No adivines: correr el equivocado cuesta más que una",
-         "  pregunta.",
-         "- **Pero si el pedido nombra lo que distingue a uno** —«el embudo», «el banco», «las facturas»,",
-         "  la palabra de su etiqueta—, es ese, aunque otro toque el mismo tema: no preguntes.",
-         "- **Uno solo:** di en una línea cuál vas a correr y por qué —«Esto es *<etiqueta>*: corro",
-         "  `/<comando>`»— y córrelo con la herramienta que corre los comandos, pasándole como argumento lo que",
-         "  del pedido le sirva. Si no puedes invocarlo, dile a la persona exactamente qué escribir.",
-         f"- **Es de otro agente de la familia:** dilo en una línea y da su entrada, de la segunda tabla.",
-         "- **Ninguno:** dilo en una línea. No improvises el trabajo con lo que hay en la conversación.",
+         "- **Two or more possible:** ask which, with their labels, and run nothing. A general request",
+         "  —«review», «what is going on with», «how is it going»— that does not name what tells two commands",
+         "  apart has two possible answers even if one seems more likely. Do not guess: running the wrong one",
+         "  costs more than a question.",
+         "- **But if the request names what sets one apart** —«the pipeline», «the bank», «the invoices», the",
+         "  word of its label—, it is that one, even if another touches the same subject: do not ask.",
+         "- **Only one:** say in one line which one you will run and why —«This is *<label>*: I am running",
+         "  `/<command>`»— and run it with the tool that runs commands, passing as argument whatever part of the",
+         "  request it can use. If you cannot invoke it, tell the person exactly what to type.",
+         "- **It belongs to another agent of the family:** say so in one line and give its entry, from the second table.",
+         "- **None:** say so in one line. Do not improvise the work with what is in the conversation.",
          "",
-         "**Un comando a la vez, sin subagentes en paralelo.**",
+         "**One command at a time, no parallel subagents.**",
          "",
-         "**3. Lo que el pedido no dice no se inventa.** Si el comando necesita un dato que el pedido no trae —un",
-         "periodo, un proyecto, una ruta—, lo pide el propio comando.",
+         "**3. What the request does not say is not made up.** If the command needs something the request does not",
+         "carry —a period, a project, a path—, the command itself asks for it.",
          "",
-         "**4. Si el comando elegido responde que falta la configuración**, ofrece",
-         f"`{a['setup']}` y no corras nada más.",
+         "**4. If the chosen command answers that the configuration is missing**, offer",
+         f"`{a['setup']}` and run nothing else.",
          "",
-         f"## Lo que {n} sabe hacer",
+         f"## What {n} can do",
          "",
-         "| Para | Comando | Qué hace |",
+         "| For | Command | What it does |",
          "|---|---|---|",
          *filas]
     if pares:
-        l += ["", "## Los otros agentes de la familia", "", "| Agente | Su entrada |", "|---|---|", *pares]
+        l += ["", "## The other agents of the family", "", "| Agent | Their entry |", "|---|---|", *pares]
     return "\n".join(l) + "\n"
 
 
@@ -798,7 +860,7 @@ def con_entrada(a: dict, grupos: list[dict]) -> list[dict]:
 # El plugin de cada familia, criterio-<sigla>, no tiene agentes propios (decisión 0026): su setup y
 # sus páginas salen de aquí, de los mismos agentes que publica Rostrum. Y el reloj (decisión 0028):
 # lo que toca hoy, en una tarea programada que el setup ofrece al final y crea solo con un sí.
-RELOJ = {"cron": "0 7 * * 1-5", "dice": "los días hábiles a las 7:00"}
+RELOJ = {"cron": "0 7 * * 1-5", "dice": "on business days at 7:00"}
 # La versión de Claude Code desde la que instalar un plugin instala sus `dependencies`: probada con la
 # 2.1.109, que instala solo el plugin de la familia, y con la 2.1.110, que instala sus agentes.
 MIN_CLAUDE = "2.1.110"
@@ -818,85 +880,93 @@ def y_es(xs: list[str]) -> str:
     return ", ".join(xs[:-1]) + " y " + xs[-1] if len(xs) > 1 else xs[0]
 
 
+def and_en(xs: list[str]) -> str:
+    """The English list for the instructions, which are written in English (one source, any language)."""
+    return ", ".join(xs[:-1]) + " and " + xs[-1] if len(xs) > 1 else xs[0]
+
+
+# Las instrucciones de los agentes se escriben en inglés, una sola fuente: el agente le habla a la
+# persona en su idioma. Lo que este script inserta en un comando va en inglés por la misma razón.
 def reloj_md(agentes: list[dict], nombre: str, familia: bool) -> str:
-    """El paso del reloj: una tarea programada para los agentes dados, con un sí explícito."""
+    """The clock step: one scheduled task for the given agents, created only with an explicit yes."""
     wakes = [f"/{a['plugin']}:{wake_de(a)}" for a in agentes]
     # Samuel y Alba son una instancia por proyecto y por producto: su reloj corre una vez por cada uno.
     dest = _raiz().DESTINO
-    pasos = [w + (f" una vez por cada {dest[a['plugin']]['nivel']} configurado, con su código"
+    pasos = [w + (f" once for each configured {NIVEL_EN.get(dest[a['plugin']]['nivel'], dest[a['plugin']]['nivel'])}, with its code"
                   if dest.get(a["plugin"], {}).get("busca") == "caso" else "")
              for a, w in zip(agentes, wakes)]
-    quien = y_es([a["nombre"] for a in agentes])
+    quien = and_en([a["nombre"] for a in agentes])
     herramientas = ["Skill"]
     for a in agentes:
         for h in frente(a["plugin"], wake_de(a)).get("allowed-tools", "").split(", "):
             if h and h not in herramientas:
                 herramientas.append(h)
-    instruccion = (f"En esta carpeta, corre {'en orden ' if len(pasos) > 1 else ''}{y_es(pasos)}. Solo procesa y escribe en el estado de "
-                   "Criterio; no envíes nada. Si un paso necesita un permiso que no tienes, detente y déjalo dicho.")
-    cron = (f'{RELOJ["cron"]} cd "<carpeta raíz>" && "<ruta de claude>" -p "{instruccion}" '
+    instruccion = (f"In this folder, run {'in order ' if len(pasos) > 1 else ''}{and_en(pasos)}. Only process and write to "
+                   "Criterio's state; send nothing. If a step needs a permission you do not have, stop and say so.")
+    cron = (f'{RELOJ["cron"]} cd "<root folder>" && "<path to claude>" -p "{instruccion}" '
             f'--allowedTools "{",".join(herramientas)}" >> ".criterio/reloj/{nombre}.log" 2>&1')
     l = []
     if familia:
-        l += [f"**6. El reloj, una tarea para la familia** ([decisión 0028](../../../docs/decisions/0028-el-setup-ofrece-el-reloj.md)).",
-              "Solo con los agentes que quedaron configurados; los saltados no entran. Pregunta:"]
+        l += [f"**6. The clock, one task for the family** ([decision 0028](../../../docs/decisions/0028-el-setup-ofrece-el-reloj.md)).",
+              "Only with the agents that ended up configured; the skipped ones stay out. Ask:"]
     else:
-        l += ["## El reloj: lo que toca hoy, sin que nadie se acuerde", "",
-              "**Si este setup corre dentro del de su familia, aquí no se ofrece nada:** la familia ofrece al final",
-              "una sola tarea para todos sus agentes ([decisión 0028](../../../docs/decisions/0028-el-setup-ofrece-el-reloj.md)).",
-              f"Si corre solo, pregunta:"]
+        l += ["## The clock: what is due today, without anyone remembering", "",
+              "**If this setup runs inside its family's setup, offer nothing here:** the family offers, at the end,",
+              "a single task for all its agents ([decision 0028](../../../docs/decisions/0028-el-setup-ofrece-el-reloj.md)).",
+              "If it runs on its own, ask:"]
     l += ["",
-          f"> ¿Quieres que {quien} {'revisen' if len(agentes) > 1 else 'revise'} solo lo que toca cada día? Te propongo una tarea programada",
-          f"> {RELOJ['dice']}: {'cada uno decide' if len(agentes) > 1 else 'decide'} según su frecuencia si le toca algo y, si no, se calla.",
-          "> Solo procesa y escribe en el estado de Criterio; no envía nada.",
+          f"> Would you like {quien} to review only what is due each day? I propose a scheduled task",
+          f"> {RELOJ['dice']}: {'each one decides' if len(agentes) > 1 else 'it decides'}, by its frequency, whether anything is due and, if not, stays quiet.",
+          "> It only processes and writes to Criterio's state; it sends nothing.",
           "",
-          "**Solo con un sí explícito**, y a la hora que la persona confirme o cambie. Según dónde corres:",
+          "**Only with an explicit yes**, at the time the person confirms or changes. Depending on where you run:",
           "",
-          "- **Si tienes una herramienta para crear tareas programadas** —en Cowork, la de las tareas",
-          "  programadas de la app—, créala para la carpeta raíz, con la hora confirmada y esta instrucción:",
+          "- **If you have a tool to create scheduled tasks** —in Cowork, the app's scheduled",
+          "  tasks—, create it for the root folder, at the confirmed time, with this instruction:",
           f"  «{instruccion}»",
-          "- **Si no** —Claude Code en una terminal—, usa el programador del equipo. Busca la ruta de Claude",
-          "  con `which claude`, crea `.criterio/reloj/` en la carpeta raíz, muestra la línea completa y, con",
-          "  un sí, agrégala a `crontab`. El equipo tiene que estar encendido a esa hora.",
+          "- **If not** —Claude Code in a terminal—, use the computer's scheduler. Find Claude's path",
+          "  with `which claude`, create `.criterio/reloj/` in the root folder, show the full line and, with",
+          "  a yes, add it to `crontab`. The computer has to be on at that time.",
           "",
           "  ```",
           f"  {cron}",
           "  ```",
           "",
-          "**Si los términos cambian, la tarea se detiene** hasta que alguien acepte el texto nuevo en una",
-          "sesión con la persona presente: una aceptación nunca es desatendida. Una versión nueva con los",
-          "mismos términos sigue sola. Dilo al crearla.",
+          "**If the terms change, the task stops** until someone accepts the new text in a session with",
+          "the person present: an acceptance is never unattended. A new version with the same terms",
+          "keeps running on its own. Say so when you create it.",
           "",
-          f"**Si la persona dice que no**, di en una línea cómo se corre a mano: {y_es([f'`{w}`' for w in wakes])}.",
-          ("Y en la tabla del final, una fila más: la tarea, con su hora y dónde quedó, o «sin reloj»." if familia else
-           "Y en la salida, en «Cuándo vuelvo», di si quedó la tarea, a qué hora y dónde, o «sin reloj».")]
+          f"**If the person says no**, say in one line how to run it by hand: {and_en([f'`{w}`' for w in wakes])}.",
+          ("And in the final table, one more row: the task, with its time and where it was left, or «no clock»." if familia else
+           "And in the output, under «When I come back», say whether the task was created, at what time and where, or «no clock».")]
     return "\n".join(l)
 
+
+NIVEL_EN = {"proyecto": "project", "producto": "product"}
 
 REPOSITORIO = "https://github.com/josenanez/criterio"
 
 
-VOZ = ("**Cómo hablas de los documentos.** Los procesas, no los lees: a la persona le dices «procesé», "
-       "«encontré» o «crucé contra…», nunca «leí» ni «estuve leyendo».")
+VOZ = ("**How you talk about the documents.** You process them; you do not read them: tell the person «I processed», "
+       "«I found» or «I matched against…», never «I read» or «I was reading». Speak to the person in the language they use.")
 
 
 def estrella_md(familia: bool) -> str:
-    """El cierre del setup: una línea que invita a dar estrella al repositorio —la dice uno solo, la
-    familia si el setup corre dentro del de su familia, y una sola vez— y cómo se habla de los
-    documentos en toda la conversación (VOZ)."""
-    linea = f"> Si Criterio te sirve, dale una estrella en {REPOSITORIO}: así lo encuentran otros que lo necesitan."
+    """The setup's closing: one line inviting a star on the repository —said by one only, the family if the
+    setup runs inside its family's, and once— and how the documents are talked about (VOZ)."""
+    linea = f"> If Criterio is useful to you, give it a star at {REPOSITORIO}: that is how others who need it find it."
     if familia:
-        return "\n".join(["**7. Cierra con una línea**, después de la tabla y del reloj:", "", linea, "",
-                           "Una sola vez y sin insistir: ningún otro comando la repite.", "", VOZ])
-    return "\n".join(["**Al cerrar, una línea**, solo si este setup corre solo; dentro del de su familia la dice la familia:", "",
-                       linea, "", "Una sola vez y sin insistir: ningún otro comando la repite.", "", VOZ])
+        return "\n".join(["**7. Close with one line**, after the table and the clock:", "", linea, "",
+                           "Once, without insisting: no other command repeats it.", "", VOZ])
+    return "\n".join(["**When closing, one line**, only if this setup runs on its own; inside its family's, the family says it:", "",
+                       linea, "", "Once, without insisting: no other command repeats it.", "", VOZ])
 
 
 PMO_INSTANCIAS = """
-**En la PMO, Samuel y Alba son una instancia por proyecto y por producto.** Después de Vera, pregunta
-una sola vez por cuáles proyectos y cuáles productos quiere la persona configurar ahora, con la lista
-que encontró Vera, y corre el setup de Samuel o de Alba una vez por cada uno. «Ninguno por ahora» es
-una respuesta válida: se configuran después, cuando se necesiten.
+**In the PMO, Samuel and Alba are one instance per project and per product.** After Vera, ask once
+which projects and which products the person wants to configure now, with the list Vera found, and
+run Samuel's or Alba's setup once for each. «None for now» is a valid answer: they are configured
+later, when needed.
 """
 
 
@@ -905,53 +975,53 @@ def familia_setup_md(sigla: str, agentes: list[dict]) -> str:
     nombres = [a["nombre"] for a in agentes]
     lineas = "\n".join(f"{i}. **{a['nombre']}** — `{a['setup']}`" for i, a in enumerate(agentes, 1))
     return f"""---
-description: Configura la familia {S} de una vez — {y_es(nombres)} — en una sola conversación, con lo común preguntado una sola vez
-argument-hint: "[ruta de la carpeta] o vacío"
+description: Sets up the whole {S} family at once — {and_en(nombres)} — in one conversation, asking what they share only once
+argument-hint: "[folder path] or empty"
 allowed-tools: Skill, Read, Glob
 ---
 <!-- generado desde families/criterio-{sigla}/familia.json por scripts/familias.py; no se edita a mano -->
 
-# /{sigla}-setup — La familia {S}, de una vez
+# /{sigla}-setup — The {S} family, at once
 
-Instalar `criterio-{sigla}` instaló a {y_es([f"{a['nombre']} (`{a['plugin']}`)" for a in agentes])}, y a Rostrum
-(`criterio-server`). Este comando los deja listos en una sola conversación: lo que comparten se
-pregunta una vez, y cada agente pregunta solo lo suyo.
+Installing `criterio-{sigla}` installed {and_en([f"{a['nombre']} (`{a['plugin']}`)" for a in agentes])}, and Rostrum
+(`criterio-server`). This command leaves them ready in one conversation: what they share is asked
+once, and each agent asks only its own questions. Speak to the person in the language they use.
 
-**Este comando no escribe ninguna configuración.** La de cada agente la escribe su propio setup,
-con su motor y sus validaciones. Aquí solo se ordena el recorrido.
+**This command writes no configuration.** Each agent's is written by its own setup, with its engine
+and its validations. Here only the order is set.
 
-## Flujo
+## Flow
 
-**0. Preséntate, en una línea.**
+**0. Introduce yourself, in one line.**
 
-> Vamos a dejar lista la familia {S}: {"; ".join(f"{a['nombre']}, {a['titulo']}" for a in agentes)}. Lo que comparten te lo pregunto una sola vez.
+> Let's get the {S} family ready: {"; ".join(f"{a['nombre']}, {a['rol']['en'].lower()}" for a in agentes)}. What they share I will ask you only once.
 
-**1. Corre el setup de cada agente, en este orden**, uno después del otro y en esta misma conversación:
+**1. Run each agent's setup, in this order**, one after the other in this same conversation:
 
 {lineas}
 
-Invócalos tú, con la herramienta que corre los comandos. Si no puedes invocar un comando, dile a la
-persona exactamente cuál escribir y espera a que termine. Si el argumento trae una ruta, pásasela
-al primero.
+Invoke them yourself, with the tool that runs commands. If you cannot invoke a command, tell the
+person exactly which one to type and wait for it to finish. If the argument carries a path, pass it
+to the first one.
 
-**Si el setup de un agente no existe, el agente no está instalado**: casi siempre es un Claude Code
-anterior a la {MIN_CLAUDE}, que instala el plugin de la familia sin sus agentes. Dilo en una línea, con
-las dos salidas —actualizar con `claude update`, fuera de Claude, o instalar ese agente con
-`/plugin install <su plugin>@criterio`— y sigue con el siguiente.
+**If an agent's setup does not exist, the agent is not installed**: almost always a Claude Code
+older than {MIN_CLAUDE}, which installs the family's plugin without its agents. Say so in one line, with
+both ways out —update with `claude update`, outside Claude, or install that agent with
+`/plugin install <its plugin>@criterio`— and go on to the next.
 {PMO_INSTANCIAS if sigla == "pmo" else ""}
-**2. Lo que ya se respondió no se vuelve a preguntar.** El primer setup encuentra la carpeta, la
-entidad y dónde guardar el estado. Antes de cada setup siguiente, di en una línea lo que ya quedó
-fijado: ese setup lo toma de la conversación y solo pide confirmarlo.
+**2. What was already answered is not asked again.** The first setup finds the folder, the entity
+and where to keep the state. Before each following setup, say in one line what is already set: that
+setup takes it from the conversation and only asks to confirm it.
 
-**3. Los términos los muestra cada setup.** No los resumas, no los agrupes y no los aceptes por la
-persona: cada agente pide su propio sí.
+**3. Each setup shows the terms.** Do not summarize them, do not group them and do not accept them
+for the person: each agent asks for its own yes.
 
-**4. Si la persona no quiere uno de los agentes, sáltalo.** Cada agente funciona solo. Dilo en una
-línea y sigue con el siguiente.
+**4. If the person does not want one of the agents, skip it.** Each agent works on its own. Say so in
+one line and go on to the next.
 
-**5. Al final, la familia en una tabla:** una fila por agente —configurado o saltado— con el primer
-resultado que mostró su setup, en sus palabras. Y el siguiente paso, en una línea: para verlo fuera de
-la conversación, `/criterio-server:server-setup` publica lo de la familia en Rostrum.
+**5. At the end, the family in a table:** one row per agent —configured or skipped— with the first
+result its setup showed, in its words. And the next step, in one line: to see it outside the
+conversation, `/criterio-server:server-setup` publishes the family's work in Rostrum.
 
 {reloj_md(agentes, sigla, True)}
 

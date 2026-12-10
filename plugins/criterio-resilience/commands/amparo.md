@@ -1,60 +1,60 @@
 ---
-description: Pídeselo a Amparo (La respuesta y la recuperación) en tus palabras — dice qué comando lo resuelve y lo corre
-argument-hint: "[lo que necesitas, en tus palabras] o vacío"
+description: Ask Amparo (response and recovery) in your own words — it says which command does it and runs it
+argument-hint: "[what you need, in your own words] or empty"
 allowed-tools: Skill, Read, Glob
 ---
 <!-- generado desde families/criterio-ciso/familia.json y la descripción de cada comando, por scripts/familias.py; no se edita a mano -->
 
-# /amparo — Pídeselo a Amparo
+# /amparo — Ask Amparo
 
-Quien trabaja con Amparo no tiene que saber cómo se llama cada comando: dice lo que necesita y este
-comando lo lleva al que corresponde. **No hace el trabajo por su cuenta y no escribe nada**: lo hace
-el comando elegido, con su motor y sus reglas.
+Whoever works with Amparo does not need to know what each command is called: they say what they need and
+this command takes them to the right one. **It does not do the work itself and writes nothing**: the chosen
+command does it, with its engine and its rules. Speak to the person in the language they use.
 
-## Flujo
+## Flow
 
-**1. Sin argumento**, muestra en una pantalla lo que Amparo sabe hacer —los grupos de la tabla de abajo,
-con sus etiquetas y sin nombres de comando— y pregunta qué necesita la persona.
+**1. With no argument**, show on one screen what Amparo can do —the groups of the table below, with
+their labels and without command names— and ask what the person needs.
 
-**2. Con argumento, elige de la tabla el comando que lo resuelve.** Antes de elegir, busca en la
-tabla **todos** los que encajan, no solo el primero:
+**2. With an argument, pick from the table the command that does it.** Before picking, look in the
+table for **all** the ones that fit, not only the first:
 
-- **Dos o más posibles:** pregunta cuál, con sus etiquetas, y no corras nada. Un pedido general
-  —«revisa», «qué pasa con», «cómo va»— que no nombra lo que distingue a dos comandos es de dos
-  posibles aunque uno parezca más probable. No adivines: correr el equivocado cuesta más que una
-  pregunta.
-- **Pero si el pedido nombra lo que distingue a uno** —«el embudo», «el banco», «las facturas»,
-  la palabra de su etiqueta—, es ese, aunque otro toque el mismo tema: no preguntes.
-- **Uno solo:** di en una línea cuál vas a correr y por qué —«Esto es *<etiqueta>*: corro
-  `/<comando>`»— y córrelo con la herramienta que corre los comandos, pasándole como argumento lo que
-  del pedido le sirva. Si no puedes invocarlo, dile a la persona exactamente qué escribir.
-- **Es de otro agente de la familia:** dilo en una línea y da su entrada, de la segunda tabla.
-- **Ninguno:** dilo en una línea. No improvises el trabajo con lo que hay en la conversación.
+- **Two or more possible:** ask which, with their labels, and run nothing. A general request
+  —«review», «what is going on with», «how is it going»— that does not name what tells two commands
+  apart has two possible answers even if one seems more likely. Do not guess: running the wrong one
+  costs more than a question.
+- **But if the request names what sets one apart** —«the pipeline», «the bank», «the invoices», the
+  word of its label—, it is that one, even if another touches the same subject: do not ask.
+- **Only one:** say in one line which one you will run and why —«This is *<label>*: I am running
+  `/<command>`»— and run it with the tool that runs commands, passing as argument whatever part of the
+  request it can use. If you cannot invoke it, tell the person exactly what to type.
+- **It belongs to another agent of the family:** say so in one line and give its entry, from the second table.
+- **None:** say so in one line. Do not improvise the work with what is in the conversation.
 
-**Un comando a la vez, sin subagentes en paralelo.**
+**One command at a time, no parallel subagents.**
 
-**3. Lo que el pedido no dice no se inventa.** Si el comando necesita un dato que el pedido no trae —un
-periodo, un proyecto, una ruta—, lo pide el propio comando.
+**3. What the request does not say is not made up.** If the command needs something the request does not
+carry —a period, a project, a path—, the command itself asks for it.
 
-**4. Si el comando elegido responde que falta la configuración**, ofrece
-`/criterio-resilience:resilience-setup` y no corras nada más.
+**4. If the chosen command answers that the configuration is missing**, offer
+`/criterio-resilience:resilience-setup` and run nothing else.
 
-## Lo que Amparo sabe hacer
+## What Amparo can do
 
-| Para | Comando | Qué hace |
+| For | Command | What it does |
 |---|---|---|
-| Arranque y ritmo · Instalación | `/criterio-resilience:resilience-setup` | Deja a Amparo listo sobre una entidad — mira la carpeta de seguridad, lista lo que excluye, toma los plazos de la política de respuesta y muestra el primer resultado |
-| Arranque y ritmo · Qué toca hoy | `/criterio-resilience:resilience-wake` | Lo que toca hoy en la respuesta — un incidente nuevo, una notificación pendiente, una prueba que vence — y si no toca nada, se calla |
-| La respuesta y la recuperación · Qué cambió en la respuesta | `/criterio-resilience:resilience-scan` | Procesa los incidentes, las revisiones y las pruebas nuevas, los lleva a la ficha del periodo y dice qué señales nuevas aparecieron |
-| La respuesta y la recuperación · La línea de tiempo de cada incidente | `/criterio-resilience:incident-timeline` | Cada incidente contra el plazo de contención de su severidad y su revisión posterior contra los días de la política |
-| La respuesta y la recuperación · Las notificaciones | `/criterio-resilience:notifications` | Cada notificación que pide la matriz, contra la que se hizo: a tiempo, tarde o sin hacer |
-| La respuesta y la recuperación · Las pruebas de continuidad | `/criterio-resilience:continuity-tests` | Cada prueba de continuidad, de recuperación y de restauración contra su calendario |
-| La respuesta y la recuperación · Los respaldos | `/criterio-resilience:backup-check` | Los sistemas que pasaron más tiempo que su punto de recuperación (RPO) sin un respaldo exitoso |
-| Compartir · Compartir hallazgos | `/criterio-resilience:share-findings` | Arma un resumen sin datos de lo que corrió este agente en esta carpeta y pregunta si quieres compartirlo; nada se envía |
+| Setup and rhythm · Setup | `/criterio-resilience:resilience-setup` | Deja a Amparo listo sobre una entidad — mira la carpeta de seguridad, lista lo que excluye, toma los plazos de la política de respuesta y muestra el primer resultado |
+| Setup and rhythm · What's due today | `/criterio-resilience:resilience-wake` | Lo que toca hoy en la respuesta — un incidente nuevo, una notificación pendiente, una prueba que vence — y si no toca nada, se calla |
+| Response and recovery · What changed in response | `/criterio-resilience:resilience-scan` | Procesa los incidentes, las revisiones y las pruebas nuevas, los lleva a la ficha del periodo y dice qué señales nuevas aparecieron |
+| Response and recovery · Each incident's timeline | `/criterio-resilience:incident-timeline` | Cada incidente contra el plazo de contención de su severidad y su revisión posterior contra los días de la política |
+| Response and recovery · Notifications | `/criterio-resilience:notifications` | Cada notificación que pide la matriz, contra la que se hizo: a tiempo, tarde o sin hacer |
+| Response and recovery · Continuity tests | `/criterio-resilience:continuity-tests` | Cada prueba de continuidad, de recuperación y de restauración contra su calendario |
+| Response and recovery · Backups | `/criterio-resilience:backup-check` | Los sistemas que pasaron más tiempo que su punto de recuperación (RPO) sin un respaldo exitoso |
+| Sharing · Share findings | `/criterio-resilience:share-findings` | Builds a data-free summary of what this agent ran in this folder and asks whether you want to share it; nothing is sent |
 
-## Los otros agentes de la familia
+## The other agents of the family
 
-| Agente | Su entrada |
+| Agent | Their entry |
 |---|---|
-| Alexis · el gobierno y los controles | `/criterio-security:alexis` |
-| Guillermo · las vulnerabilidades | `/criterio-vulnerability:guillermo` |
+| Alexis · governance and controls | `/criterio-security:alexis` |
+| Guillermo · vulnerabilities | `/criterio-vulnerability:guillermo` |

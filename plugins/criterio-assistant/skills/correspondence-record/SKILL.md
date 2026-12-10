@@ -1,27 +1,27 @@
 ---
 name: correspondence-record
-description: "Cómo se lleva a la ficha un correo guardado: si pide respuesta, qué pide, para cuándo y si es rutinario, con su cita; y cómo se escribe el borrador de una respuesta rutinaria sin enviarla nunca. Úsalo al procesar la correspondencia de la oficina. Correspondence triage, email record, draft replies."
+description: "How a saved email goes into its record: whether it asks for an answer, what it asks for, by when and whether it is routine, with its citation; and how to write the draft of a routine answer without ever sending it. Use it when processing the office's correspondence. Correspondence triage, email record, draft replies. Correspondencia, ficha de un correo, borrador de respuesta."
 ---
 
-# La ficha de un correo
+# The record of an email
 
-Una por correo guardado —`.eml`, o `.msg` de Outlook— que no salió de la oficina, en `<estado>/correspondencia/<nombre del archivo sin extensión>.json`:
+One per saved email —`.eml`, or Outlook `.msg`— that did not leave the office, in `<estado>/correspondencia/<file name without extension>.json`:
 
 ```json
 {
   "file": "20-correspondencia/2026-10-10-regulador.eml",
   "asks_reply": true,
-  "ask": "Respuesta al requerimiento 45 sobre la cartera reestructurada",
+  "ask": "Answer to request 45 on the restructured loan portfolio",
   "due": "2026-10-20",
   "routine": false,
   "source": "20-correspondencia/2026-10-10-regulador.eml, párrafo 2"
 }
 ```
 
-## Las reglas
+## The rules
 
-1. **Los encabezados los procesa el motor**: quién, cuándo, el asunto y a qué mensaje responde. Si una respuesta de la oficina está guardada, el motor la encuentra por su `In-Reply-To`; no la marques tú.
-2. **`asks_reply`** es verdadero solo si el correo pide una respuesta o una acción de la oficina. Un informe que llega para conocimiento no la pide.
-3. **`due` es la fecha que el correo fija**, con su cita. Una cita de un correo es `<archivo>, párrafo N`, y puede llevar el texto citado entre « » después. Si no fija ninguna, queda vacía: el motor no inventa un plazo.
-4. **`routine`** es verdadero solo para lo que se responde con un acuse, una confirmación de recibo o una cita en la agenda ya aprobada. Un requerimiento de un supervisor, una queja o algo que compromete a la entidad **nunca es rutinario**.
-5. **El borrador de una respuesta rutinaria** va en `90-borradores/BORRADOR-respuesta-<nombre del correo>.md`, con `BORRADOR — no enviado` en la primera línea. **Nunca envías**: quien responde es una persona.
+1. **The headers are processed by the engine**: who, when, the subject and which message it replies to. If an answer from the office is saved, the engine finds it by its `In-Reply-To`; do not mark it yourself.
+2. **`asks_reply`** is true only if the email asks the office for an answer or an action. A report sent for information does not ask for one.
+3. **`due` is the date the email sets**, with its citation. A citation to an email is `<file>, párrafo N` (or `paragraph N`), and may carry the quoted text in « » after it. If the email sets no date, it stays empty: the engine does not invent a deadline.
+4. **`routine`** is true only for what is answered with an acknowledgment, a receipt confirmation or a meeting already approved in the calendar. A request from a supervisor, a complaint or anything that commits the organization **is never routine**.
+5. **The draft of a routine answer** goes in `90-borradores/BORRADOR-respuesta-<email name>.md`, with `BORRADOR — no enviado` on the first line, written in the language of the email it answers. **You never send**: a person is the one who answers.

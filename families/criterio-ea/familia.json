@@ -191,9 +191,13 @@
   },
   "generador": {
     "cifras_en": "ofelia",
+    "instrucciones": "en",
     "intake": {
       "skill": "criterio-assistant/ea-intake",
-      "texto": "Cada sesión tiene un solo lugar, su carpeta en `organos/<órgano>/<AAAA-MM-DD>/`: Ofelia procesa su convocatoria, su material, sus notas y su acta firmada."
+      "texto": {
+        "es": "Cada sesión tiene un solo lugar, su carpeta en `organos/<órgano>/<AAAA-MM-DD>/`: Ofelia procesa su convocatoria, su material, sus notas y su acta firmada.",
+        "en": "Each meeting has a single place, its folder in `organos/<órgano>/<AAAA-MM-DD>/`: Ofelia processes its notice, its material, its notes and its signed minutes."
+      }
     },
     "estructuras": [
       "criterio-assistant"

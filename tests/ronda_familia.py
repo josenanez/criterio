@@ -322,18 +322,19 @@ def _renglon(texto: str, lugar: str):
     """El renglón (desde 1) al que apunta una cita: «línea 5»; «punto 1» —el ítem numerado—,
     aunque venga tras el nombre de la sección («Acuerdos, punto 1»); o, si no, el texto citado
     entre « », donde aparece en el documento (EA-5)."""
-    m = re.fullmatch(r"\s*l[ií]nea\s+(\d+)\s*(:.*)?", lugar, re.I | re.S)
+    # En inglés la cita dice «line 5» y «item 1» (ronda EA en inglés, 6.1.0); en portugués «linha».
+    m = re.fullmatch(r"\s*(?:l[ií]nea|line|linha)\s+(\d+)\s*(:.*)?", lugar, re.I | re.S)
     if m:
         return int(m.group(1))
-    m = re.search(r"\b(?:punto|item|ítem)\s+(\d+)\b", lugar, re.I)     # «item» en portugués (CLO-12)
+    m = re.search(r"\b(?:punto|item|ítem|point)\s+(\d+)\b", lugar, re.I)     # «item» en portugués (CLO-12)
     if m:
         for i, linea in enumerate(texto.splitlines(), start=1):
             if re.match(rf"\s*{m.group(1)}[.)]\s", linea):
                 return i
-    m = re.search(r"«([^»]{8,})»", lugar)
+    m = re.search(r"«([^»]{8,})»|“([^”]{8,})”|\"([^\"]{8,})\"", lugar)
     if m:
         for i, linea in enumerate(texto.splitlines(), start=1):
-            if m.group(1).strip() in linea:
+            if next(g for g in m.groups() if g).strip() in linea:
                 return i
     return None
 

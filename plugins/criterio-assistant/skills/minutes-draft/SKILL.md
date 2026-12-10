@@ -1,36 +1,38 @@
 ---
 name: minutes-draft
-description: "Cómo se escribe el borrador del acta de una sesión desde las notas o la transcripción: cada acuerdo y compromiso citado, lo que no tiene responsable o fecha marcado, «BORRADOR» en el nombre y en el texto, y nunca en 40-acta. Úsalo cuando una sesión tiene notas y no tiene acta. Draft minutes from notes or transcripts."
+description: "How to write the draft minutes of a meeting from the notes or the transcript: every agreement and commitment cited, what has no owner or date marked, «BORRADOR» in the name and in the text, and never in 40-acta. Use it when a meeting has notes and no minutes. Draft minutes from notes or transcripts. Borrador del acta, notas, transcripción."
 ---
 
-# El borrador del acta
+# The draft minutes
 
-**Es un borrador, y se ve.** Va en `90-borradores/BORRADOR-acta-<órgano>-<AAAA-MM-DD>.md`, y su primera línea es `BORRADOR — no es el acta`. El acta es la que redacta y firma quien corresponde; el borrador es su material. **Nunca va a `40-acta/`.**
+**It is a draft, and it shows.** It goes in `90-borradores/BORRADOR-acta-<body>-<YYYY-MM-DD>.md`, and its first line is `BORRADOR — no es el acta`. The minutes are written and signed by whoever is responsible; the draft is their material. **It never goes to `40-acta/`.**
 
-## La forma
+## The shape
+
+Written in the language of the notes:
 
 ```
 BORRADOR — no es el acta
 
-# <Órgano> · sesión del <AAAA-MM-DD>
+# <Body> · meeting of <YYYY-MM-DD>
 
-Asistentes, según las notas: …
-Orden del día, según la convocatoria: …
+Attendees, according to the notes: …
+Agenda, according to the notice: …
 
-## Acuerdos
-- A-1 · <lo que se resolvió> — responsable: <quien> · fecha: <AAAA-MM-DD> · (notas, línea 34)
-- A-2 · <lo que se resolvió> — **sin responsable en las notas** · fecha: … · (notas, línea 51)
+## Agreements
+- A-1 · <what was resolved> — owner: <who> · date: <YYYY-MM-DD> · (notes, line 34)
+- A-2 · <what was resolved> — **no owner in the notes** · date: … · (notes, line 51)
 
-## Compromisos
-- C-1 · <quien> se compromete a <qué> para el <fecha> · (transcripción, 00:42:10)
+## Commitments
+- C-1 · <who> commits to <what> by <date> · (transcript, 00:42:10)
 
-## Lo que falta para cerrarlo
-- A-2 no tiene responsable.
+## What is missing to close it
+- A-2 has no owner.
 ```
 
-## Las reglas
+## The rules
 
-1. **Cada acuerdo y cada compromiso, con su cita** a la línea de las notas o al minuto de la transcripción.
-2. **Lo que las notas no dicen queda marcado**, no completado: un acuerdo sin responsable o sin fecha se escribe así, y va a «Lo que falta para cerrarlo».
-3. **No resumas el debate ni atribuyas opiniones.** El borrador recoge lo que se resolvió y lo que se prometió.
-4. **Un compromiso que ya existía** se nombra con su id de la sesión donde nació; no se crea otro.
+1. **Every agreement and every commitment, with its citation** to the line of the notes or the minute of the transcript.
+2. **What the notes do not say stays marked**, not filled in: an agreement without an owner or a date is written that way, and goes to "What is missing to close it".
+3. **Do not summarize the debate or attribute opinions.** The draft collects what was resolved and what was promised.
+4. **A commitment that already existed** is named with its id from the meeting where it was born; no new one is created.

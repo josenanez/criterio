@@ -85,43 +85,43 @@ python3 "${CLAUDE_PLUGIN_ROOT}/scripts/ventas.py" reporte --config <config> --pe
 **El reporte lo escribe el motor**, en el formato común —encabezado, lo que hay que atender, el resultado, lo que no se pudo procesar, las preguntas que hiciste y las fuentes— y queda en `<estado>/comercial/<AAAA-MM>/reporte-pipeline-check.md`. Muéstralo tal cual. Lo que agregues va antes del encabezado, en dos o tres líneas, y no lleva cifras ni fechas que el reporte no traiga.
 
 <!-- reloj · generado por scripts/familias.py; no se edita a mano -->
-## El reloj: lo que toca hoy, sin que nadie se acuerde
+## The clock: what is due today, without anyone remembering
 
-**Si este setup corre dentro del de su familia, aquí no se ofrece nada:** la familia ofrece al final
-una sola tarea para todos sus agentes ([decisión 0028](../../../docs/decisions/0028-el-setup-ofrece-el-reloj.md)).
-Si corre solo, pregunta:
+**If this setup runs inside its family's setup, offer nothing here:** the family offers, at the end,
+a single task for all its agents ([decision 0028](../../../docs/decisions/0028-el-setup-ofrece-el-reloj.md)).
+If it runs on its own, ask:
 
-> ¿Quieres que Augusto revise solo lo que toca cada día? Te propongo una tarea programada
-> los días hábiles a las 7:00: decide según su frecuencia si le toca algo y, si no, se calla.
-> Solo procesa y escribe en el estado de Criterio; no envía nada.
+> Would you like Augusto to review only what is due each day? I propose a scheduled task
+> on business days at 7:00: it decides, by its frequency, whether anything is due and, if not, stays quiet.
+> It only processes and writes to Criterio's state; it sends nothing.
 
-**Solo con un sí explícito**, y a la hora que la persona confirme o cambie. Según dónde corres:
+**Only with an explicit yes**, at the time the person confirms or changes. Depending on where you run:
 
-- **Si tienes una herramienta para crear tareas programadas** —en Cowork, la de las tareas
-  programadas de la app—, créala para la carpeta raíz, con la hora confirmada y esta instrucción:
-  «En esta carpeta, corre /criterio-sales:sales-wake. Solo procesa y escribe en el estado de Criterio; no envíes nada. Si un paso necesita un permiso que no tienes, detente y déjalo dicho.»
-- **Si no** —Claude Code en una terminal—, usa el programador del equipo. Busca la ruta de Claude
-  con `which claude`, crea `.criterio/reloj/` en la carpeta raíz, muestra la línea completa y, con
-  un sí, agrégala a `crontab`. El equipo tiene que estar encendido a esa hora.
+- **If you have a tool to create scheduled tasks** —in Cowork, the app's scheduled
+  tasks—, create it for the root folder, at the confirmed time, with this instruction:
+  «In this folder, run /criterio-sales:sales-wake. Only process and write to Criterio's state; send nothing. If a step needs a permission you do not have, stop and say so.»
+- **If not** —Claude Code in a terminal—, use the computer's scheduler. Find Claude's path
+  with `which claude`, create `.criterio/reloj/` in the root folder, show the full line and, with
+  a yes, add it to `crontab`. The computer has to be on at that time.
 
   ```
-  0 7 * * 1-5 cd "<carpeta raíz>" && "<ruta de claude>" -p "En esta carpeta, corre /criterio-sales:sales-wake. Solo procesa y escribe en el estado de Criterio; no envíes nada. Si un paso necesita un permiso que no tienes, detente y déjalo dicho." --allowedTools "Skill,Read,Glob,Grep,Write,Edit,Bash(python3:*),Bash(ls:*),Bash(mkdir:*)" >> ".criterio/reloj/augusto.log" 2>&1
+  0 7 * * 1-5 cd "<root folder>" && "<path to claude>" -p "In this folder, run /criterio-sales:sales-wake. Only process and write to Criterio's state; send nothing. If a step needs a permission you do not have, stop and say so." --allowedTools "Skill,Read,Glob,Grep,Write,Edit,Bash(python3:*),Bash(ls:*),Bash(mkdir:*)" >> ".criterio/reloj/augusto.log" 2>&1
   ```
 
-**Si los términos cambian, la tarea se detiene** hasta que alguien acepte el texto nuevo en una
-sesión con la persona presente: una aceptación nunca es desatendida. Una versión nueva con los
-mismos términos sigue sola. Dilo al crearla.
+**If the terms change, the task stops** until someone accepts the new text in a session with
+the person present: an acceptance is never unattended. A new version with the same terms
+keeps running on its own. Say so when you create it.
 
-**Si la persona dice que no**, di en una línea cómo se corre a mano: `/criterio-sales:sales-wake`.
-Y en la salida, en «Cuándo vuelvo», di si quedó la tarea, a qué hora y dónde, o «sin reloj».
+**If the person says no**, say in one line how to run it by hand: `/criterio-sales:sales-wake`.
+And in the output, under «When I come back», say whether the task was created, at what time and where, or «no clock».
 
-**Al cerrar, una línea**, solo si este setup corre solo; dentro del de su familia la dice la familia:
+**When closing, one line**, only if this setup runs on its own; inside its family's, the family says it:
 
-> Si Criterio te sirve, dale una estrella en https://github.com/josenanez/criterio: así lo encuentran otros que lo necesitan.
+> If Criterio is useful to you, give it a star at https://github.com/josenanez/criterio: that is how others who need it find it.
 
-Una sola vez y sin insistir: ningún otro comando la repite.
+Once, without insisting: no other command repeats it.
 
-**Cómo hablas de los documentos.** Los procesas, no los lees: a la persona le dices «procesé», «encontré» o «crucé contra…», nunca «leí» ni «estuve leyendo».
+**How you talk about the documents.** You process them; you do not read them: tell the person «I processed», «I found» or «I matched against…», never «I read» or «I was reading». Speak to the person in the language they use.
 <!-- /reloj -->
 
 ## Deja la corrida registrada
@@ -135,6 +135,6 @@ python3 "${CLAUDE_PLUGIN_ROOT}/scripts/ventas.py" corrida --config <config> --wh
     --nota "cuántas preguntas hizo, qué formato tiene cada exportación, qué encontró"
 ```
 
-## El idioma del informe
+## The report language
 
-El reporte sale en el idioma de `report.language`, `es` o `en`. Si la persona escribe en inglés o lo pide, deja `en` y sigue en inglés; si no, queda `es`. No es una pregunta más: se toma de la conversación y se dice en el resumen de lo que quedó configurado. Las señales, los montos y las claves son los mismos en los dos idiomas: un informe en inglés se compara con uno en español.
+Speak to the person in the language they use. The engine writes its report in the language of `report.language`, `es` or `en`: if the person writes in English or asks for it, set `en`; otherwise it stays `es`. It is not one more question: it is taken from the conversation and stated in the summary of what was configured. Signals, amounts and keys are the same in both languages: a report in English is compared with one in Spanish.

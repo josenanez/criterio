@@ -1,43 +1,45 @@
 ---
 name: meeting-record
-description: "Cómo se lleva a la ficha lo que dice una sesión de un órgano: el orden del día, los acuerdos con su responsable y su fecha, los compromisos con su historia y las decisiones pendientes, cada dato con su cita. Úsalo al procesar una convocatoria, unas notas, una transcripción o un acta firmada. Meeting record, board minutes, agreements, commitments."
+description: "How what a body's meeting says goes into its record: the agenda, the agreements with their owner and date, the commitments with their history and the pending decisions, every piece of data with its citation. Use it when processing a notice, notes, a transcript or signed minutes. Meeting record, board minutes, agreements, commitments. Ficha de sesión, acta, acuerdos, compromisos, junta, comité."
 ---
 
-# La ficha de una sesión
+# The record of a meeting
 
-Una ficha por sesión de un órgano, en `<estado>/reuniones/<órgano>-<AAAA-MM-DD>.json`. El órgano es el nombre de su carpeta en `organos/`; la fecha, la de la carpeta de la sesión. **Lo que el documento no dice se deja vacío**: un responsable o una fecha que nadie escribió no se completa por contexto. El motor valida la ficha y dice qué le falta (`record_issues`).
+One record per meeting of a body, in `<estado>/reuniones/<body>-<YYYY-MM-DD>.json`. The body is the name of its folder in `organos/`; the date, that of the meeting's folder. **What the document does not say is left empty**: an owner or a date nobody wrote is not filled in from context. The engine validates the record and says what it is missing (`record_issues`).
 
-## Los campos
+## The fields
 
 ```json
 {
   "organ": "junta",
   "date": "2026-09-24",
   "source": "organos/junta/2026-09-24/40-acta/acta.pdf",
-  "agenda": [{"item": "Aprobación de los estados financieros", "source": "…/10-convocatoria/orden-del-dia.md, punto 2"}],
+  "agenda": [{"item": "Approval of the financial statements", "source": "…/10-convocatoria/orden-del-dia.md, item 2"}],
   "agreements": [
-    {"id": "A-1", "what": "Aprobar los estados financieros de agosto", "who": "Vicepresidencia financiera",
-     "due": "2026-10-15", "source": "…/40-acta/acta.pdf, punto 2"}
+    {"id": "A-1", "what": "Approve the August financial statements", "who": "Finance vice presidency",
+     "due": "2026-10-15", "source": "…/40-acta/acta.pdf, item 2"}
   ],
   "commitments": [
-    {"id": "C-1", "who": "Gerencia de riesgos", "what": "Presentar el informe de cartera",
+    {"id": "C-1", "who": "Risk management", "what": "Present the loan portfolio report",
      "due_date": "2026-10-20", "original_due_date": "2026-10-06",
-     "reschedules": [{"due_date": "2026-10-13", "source": "…/2026-10-01/40-acta/acta.pdf, punto 4"},
-                     {"due_date": "2026-10-20", "source": "…/2026-10-08/40-acta/acta.pdf, punto 3"}],
-     "state": "open", "evidence": null, "source": "…/40-acta/acta.pdf, punto 5"}
+     "reschedules": [{"due_date": "2026-10-13", "source": "…/2026-10-01/40-acta/acta.pdf, item 4"},
+                     {"due_date": "2026-10-20", "source": "…/2026-10-08/40-acta/acta.pdf, item 3"}],
+     "state": "open", "evidence": null, "source": "…/40-acta/acta.pdf, item 5"}
   ],
-  "decisions": [ "…con decision-brief…" ]
+  "decisions": [ "…with decision-brief…" ]
 }
 ```
 
-## Acuerdos y compromisos
+Keep each value in the language of the document it comes from.
 
-- **Cada cita va relativa a la carpeta de la oficina** —`organos/junta/2026-09-24/40-acta/acta.md`, sin la carpeta de la oficina delante— y **señala un renglón**: `<archivo>, línea N`, o `<archivo>, punto N` si el documento numera la lista. Puedes agregar el texto citado entre « » después, pero no la reemplaza: «Compromisos, primer punto» no dice qué renglón es.
-- **Un acuerdo** es lo que el órgano resolvió. Lleva `who` y `due` si el acta los dice; si no, quedan vacíos y el motor levanta `agreement_without_owner` o `agreement_without_date`. **No los completes.**
-- **Un compromiso** es lo que alguien prometió entregar. **Es del acta donde nació**: si una sesión posterior lo mueve, no se crea otro; se agrega la nueva fecha a `reschedules` del original, con la cita del acta que lo movió, y `due_date` pasa a ser la vigente. Aplica **commitment-tracking**.
-- **Cumplido** (`state: met`) solo con un documento que lo sostenga, citado en `evidence`. Que alguien diga en la sesión que ya lo hizo no lo cumple. **Antes de dejar abierto un compromiso cuya fecha ya pasó, busca su evidencia** en el material de las sesiones del mismo órgano (`20-material/`) y en la carpeta de la sesión donde nació: un documento que diga que se entregó, y cuándo, lo cumple; cítalo en `evidence`. Si no hay ninguno, queda abierto y el motor lo dice.
-- **Los compromisos de proyecto son de Samuel.** Si el acta menciona uno, no lo copies: el motor los cita de su ficha.
+## Agreements and commitments
 
-## El acta, solo la firmada
+- **Every citation is relative to the office folder** —`organos/junta/2026-09-24/40-acta/acta.md`, without the office folder in front— and **points to a line**: `<file>, line N`, or `<file>, item N` if the document numbers the list (`línea N` and `punto N` work too). You may add the quoted text in « » after it, but it does not replace it: "Commitments, first item" does not say which line it is.
+- **An agreement** is what the body resolved. It carries `who` and `due` if the minutes say them; if not, they stay empty and the engine raises `agreement_without_owner` or `agreement_without_date`. **Do not fill them in.**
+- **A commitment** is what someone promised to deliver. **It belongs to the minutes where it was born**: if a later meeting moves it, no new one is created; the new date is added to the original's `reschedules`, with the citation of the minutes that moved it, and `due_date` becomes the current one. Apply **commitment-tracking**.
+- **Met** (`state: met`) only with a document that supports it, cited in `evidence`. Someone saying in the meeting that it is done does not meet it. **Before leaving open a commitment whose date has passed, look for its evidence** in the material of the same body's meetings (`20-material/`) and in the folder of the meeting where it was born: a document that says it was delivered, and when, meets it; cite it in `evidence`. If there is none, it stays open and the engine says so.
+- **Project commitments are Samuel's.** If the minutes mention one, do not copy it: the engine cites them from his record.
 
-Los acuerdos y compromisos de la ficha salen del acta firmada de `40-acta/`. De las notas o la transcripción sale el borrador (**minutes-draft**), no la ficha. Si solo hay notas, la ficha lleva el orden del día y las decisiones, y los acuerdos esperan el acta.
+## The minutes, only the signed ones
+
+The record's agreements and commitments come from the signed minutes in `40-acta/`. The notes or the transcript produce the draft (**minutes-draft**), not the record. If there are only notes, the record carries the agenda and the decisions, and the agreements wait for the minutes.

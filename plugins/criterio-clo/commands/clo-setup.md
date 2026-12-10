@@ -1,84 +1,84 @@
 ---
-description: Configura la familia CLO de una vez — Fidel y Constanza — en una sola conversación, con lo común preguntado una sola vez
-argument-hint: "[ruta de la carpeta] o vacío"
+description: Sets up the whole CLO family at once — Fidel and Constanza — in one conversation, asking what they share only once
+argument-hint: "[folder path] or empty"
 allowed-tools: Skill, Read, Glob
 ---
 <!-- generado desde families/criterio-clo/familia.json por scripts/familias.py; no se edita a mano -->
 
-# /clo-setup — La familia CLO, de una vez
+# /clo-setup — The CLO family, at once
 
-Instalar `criterio-clo` instaló a Fidel (`criterio-legal`) y Constanza (`criterio-compliance`), y a Rostrum
-(`criterio-server`). Este comando los deja listos en una sola conversación: lo que comparten se
-pregunta una vez, y cada agente pregunta solo lo suyo.
+Installing `criterio-clo` installed Fidel (`criterio-legal`) and Constanza (`criterio-compliance`), and Rostrum
+(`criterio-server`). This command leaves them ready in one conversation: what they share is asked
+once, and each agent asks only its own questions. Speak to the person in the language they use.
 
-**Este comando no escribe ninguna configuración.** La de cada agente la escribe su propio setup,
-con su motor y sus validaciones. Aquí solo se ordena el recorrido.
+**This command writes no configuration.** Each agent's is written by its own setup, with its engine
+and its validations. Here only the order is set.
 
-## Flujo
+## Flow
 
-**0. Preséntate, en una línea.**
+**0. Introduce yourself, in one line.**
 
-> Vamos a dejar lista la familia CLO: Fidel, los contratos; Constanza, el cumplimiento. Lo que comparten te lo pregunto una sola vez.
+> Let's get the CLO family ready: Fidel, contracts; Constanza, compliance. What they share I will ask you only once.
 
-**1. Corre el setup de cada agente, en este orden**, uno después del otro y en esta misma conversación:
+**1. Run each agent's setup, in this order**, one after the other in this same conversation:
 
 1. **Fidel** — `/criterio-legal:legal-setup`
 2. **Constanza** — `/criterio-compliance:compliance-setup`
 
-Invócalos tú, con la herramienta que corre los comandos. Si no puedes invocar un comando, dile a la
-persona exactamente cuál escribir y espera a que termine. Si el argumento trae una ruta, pásasela
-al primero.
+Invoke them yourself, with the tool that runs commands. If you cannot invoke a command, tell the
+person exactly which one to type and wait for it to finish. If the argument carries a path, pass it
+to the first one.
 
-**Si el setup de un agente no existe, el agente no está instalado**: casi siempre es un Claude Code
-anterior a la 2.1.110, que instala el plugin de la familia sin sus agentes. Dilo en una línea, con
-las dos salidas —actualizar con `claude update`, fuera de Claude, o instalar ese agente con
-`/plugin install <su plugin>@criterio`— y sigue con el siguiente.
+**If an agent's setup does not exist, the agent is not installed**: almost always a Claude Code
+older than 2.1.110, which installs the family's plugin without its agents. Say so in one line, with
+both ways out —update with `claude update`, outside Claude, or install that agent with
+`/plugin install <its plugin>@criterio`— and go on to the next.
 
-**2. Lo que ya se respondió no se vuelve a preguntar.** El primer setup encuentra la carpeta, la
-entidad y dónde guardar el estado. Antes de cada setup siguiente, di en una línea lo que ya quedó
-fijado: ese setup lo toma de la conversación y solo pide confirmarlo.
+**2. What was already answered is not asked again.** The first setup finds the folder, the entity
+and where to keep the state. Before each following setup, say in one line what is already set: that
+setup takes it from the conversation and only asks to confirm it.
 
-**3. Los términos los muestra cada setup.** No los resumas, no los agrupes y no los aceptes por la
-persona: cada agente pide su propio sí.
+**3. Each setup shows the terms.** Do not summarize them, do not group them and do not accept them
+for the person: each agent asks for its own yes.
 
-**4. Si la persona no quiere uno de los agentes, sáltalo.** Cada agente funciona solo. Dilo en una
-línea y sigue con el siguiente.
+**4. If the person does not want one of the agents, skip it.** Each agent works on its own. Say so in
+one line and go on to the next.
 
-**5. Al final, la familia en una tabla:** una fila por agente —configurado o saltado— con el primer
-resultado que mostró su setup, en sus palabras. Y el siguiente paso, en una línea: para verlo fuera de
-la conversación, `/criterio-server:server-setup` publica lo de la familia en Rostrum.
+**5. At the end, the family in a table:** one row per agent —configured or skipped— with the first
+result its setup showed, in its words. And the next step, in one line: to see it outside the
+conversation, `/criterio-server:server-setup` publishes the family's work in Rostrum.
 
-**6. El reloj, una tarea para la familia** ([decisión 0028](../../../docs/decisions/0028-el-setup-ofrece-el-reloj.md)).
-Solo con los agentes que quedaron configurados; los saltados no entran. Pregunta:
+**6. The clock, one task for the family** ([decision 0028](../../../docs/decisions/0028-el-setup-ofrece-el-reloj.md)).
+Only with the agents that ended up configured; the skipped ones stay out. Ask:
 
-> ¿Quieres que Fidel y Constanza revisen solo lo que toca cada día? Te propongo una tarea programada
-> los días hábiles a las 7:00: cada uno decide según su frecuencia si le toca algo y, si no, se calla.
-> Solo procesa y escribe en el estado de Criterio; no envía nada.
+> Would you like Fidel and Constanza to review only what is due each day? I propose a scheduled task
+> on business days at 7:00: each one decides, by its frequency, whether anything is due and, if not, stays quiet.
+> It only processes and writes to Criterio's state; it sends nothing.
 
-**Solo con un sí explícito**, y a la hora que la persona confirme o cambie. Según dónde corres:
+**Only with an explicit yes**, at the time the person confirms or changes. Depending on where you run:
 
-- **Si tienes una herramienta para crear tareas programadas** —en Cowork, la de las tareas
-  programadas de la app—, créala para la carpeta raíz, con la hora confirmada y esta instrucción:
-  «En esta carpeta, corre en orden /criterio-legal:legal-wake y /criterio-compliance:compliance-wake. Solo procesa y escribe en el estado de Criterio; no envíes nada. Si un paso necesita un permiso que no tienes, detente y déjalo dicho.»
-- **Si no** —Claude Code en una terminal—, usa el programador del equipo. Busca la ruta de Claude
-  con `which claude`, crea `.criterio/reloj/` en la carpeta raíz, muestra la línea completa y, con
-  un sí, agrégala a `crontab`. El equipo tiene que estar encendido a esa hora.
+- **If you have a tool to create scheduled tasks** —in Cowork, the app's scheduled
+  tasks—, create it for the root folder, at the confirmed time, with this instruction:
+  «In this folder, run in order /criterio-legal:legal-wake and /criterio-compliance:compliance-wake. Only process and write to Criterio's state; send nothing. If a step needs a permission you do not have, stop and say so.»
+- **If not** —Claude Code in a terminal—, use the computer's scheduler. Find Claude's path
+  with `which claude`, create `.criterio/reloj/` in the root folder, show the full line and, with
+  a yes, add it to `crontab`. The computer has to be on at that time.
 
   ```
-  0 7 * * 1-5 cd "<carpeta raíz>" && "<ruta de claude>" -p "En esta carpeta, corre en orden /criterio-legal:legal-wake y /criterio-compliance:compliance-wake. Solo procesa y escribe en el estado de Criterio; no envíes nada. Si un paso necesita un permiso que no tienes, detente y déjalo dicho." --allowedTools "Skill,Read,Glob,Grep,Write,Edit,Bash(python3:*),Bash(ls:*),Bash(mkdir:*)" >> ".criterio/reloj/clo.log" 2>&1
+  0 7 * * 1-5 cd "<root folder>" && "<path to claude>" -p "In this folder, run in order /criterio-legal:legal-wake and /criterio-compliance:compliance-wake. Only process and write to Criterio's state; send nothing. If a step needs a permission you do not have, stop and say so." --allowedTools "Skill,Read,Glob,Grep,Write,Edit,Bash(python3:*),Bash(ls:*),Bash(mkdir:*)" >> ".criterio/reloj/clo.log" 2>&1
   ```
 
-**Si los términos cambian, la tarea se detiene** hasta que alguien acepte el texto nuevo en una
-sesión con la persona presente: una aceptación nunca es desatendida. Una versión nueva con los
-mismos términos sigue sola. Dilo al crearla.
+**If the terms change, the task stops** until someone accepts the new text in a session with
+the person present: an acceptance is never unattended. A new version with the same terms
+keeps running on its own. Say so when you create it.
 
-**Si la persona dice que no**, di en una línea cómo se corre a mano: `/criterio-legal:legal-wake` y `/criterio-compliance:compliance-wake`.
-Y en la tabla del final, una fila más: la tarea, con su hora y dónde quedó, o «sin reloj».
+**If the person says no**, say in one line how to run it by hand: `/criterio-legal:legal-wake` and `/criterio-compliance:compliance-wake`.
+And in the final table, one more row: the task, with its time and where it was left, or «no clock».
 
-**7. Cierra con una línea**, después de la tabla y del reloj:
+**7. Close with one line**, after the table and the clock:
 
-> Si Criterio te sirve, dale una estrella en https://github.com/josenanez/criterio: así lo encuentran otros que lo necesitan.
+> If Criterio is useful to you, give it a star at https://github.com/josenanez/criterio: that is how others who need it find it.
 
-Una sola vez y sin insistir: ningún otro comando la repite.
+Once, without insisting: no other command repeats it.
 
-**Cómo hablas de los documentos.** Los procesas, no los lees: a la persona le dices «procesé», «encontré» o «crucé contra…», nunca «leí» ni «estuve leyendo».
+**How you talk about the documents.** You process them; you do not read them: tell the person «I processed», «I found» or «I matched against…», never «I read» or «I was reading». Speak to the person in the language they use.

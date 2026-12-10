@@ -1,61 +1,61 @@
 ---
-description: Pídeselo a Fidel (Contratos) en tus palabras — dice qué comando lo resuelve y lo corre
-argument-hint: "[lo que necesitas, en tus palabras] o vacío"
+description: Ask Fidel (contracts) in your own words — it says which command does it and runs it
+argument-hint: "[what you need, in your own words] or empty"
 allowed-tools: Skill, Read, Glob
 ---
 <!-- generado desde families/criterio-clo/familia.json y la descripción de cada comando, por scripts/familias.py; no se edita a mano -->
 
-# /fidel — Pídeselo a Fidel
+# /fidel — Ask Fidel
 
-Quien trabaja con Fidel no tiene que saber cómo se llama cada comando: dice lo que necesita y este
-comando lo lleva al que corresponde. **No hace el trabajo por su cuenta y no escribe nada**: lo hace
-el comando elegido, con su motor y sus reglas.
+Whoever works with Fidel does not need to know what each command is called: they say what they need and
+this command takes them to the right one. **It does not do the work itself and writes nothing**: the chosen
+command does it, with its engine and its rules. Speak to the person in the language they use.
 
-## Flujo
+## Flow
 
-**1. Sin argumento**, muestra en una pantalla lo que Fidel sabe hacer —los grupos de la tabla de abajo,
-con sus etiquetas y sin nombres de comando— y pregunta qué necesita la persona.
+**1. With no argument**, show on one screen what Fidel can do —the groups of the table below, with
+their labels and without command names— and ask what the person needs.
 
-**2. Con argumento, elige de la tabla el comando que lo resuelve.** Antes de elegir, busca en la
-tabla **todos** los que encajan, no solo el primero:
+**2. With an argument, pick from the table the command that does it.** Before picking, look in the
+table for **all** the ones that fit, not only the first:
 
-- **Dos o más posibles:** pregunta cuál, con sus etiquetas, y no corras nada. Un pedido general
-  —«revisa», «qué pasa con», «cómo va»— que no nombra lo que distingue a dos comandos es de dos
-  posibles aunque uno parezca más probable. No adivines: correr el equivocado cuesta más que una
-  pregunta.
-- **Pero si el pedido nombra lo que distingue a uno** —«el embudo», «el banco», «las facturas»,
-  la palabra de su etiqueta—, es ese, aunque otro toque el mismo tema: no preguntes.
-- **Uno solo:** di en una línea cuál vas a correr y por qué —«Esto es *<etiqueta>*: corro
-  `/<comando>`»— y córrelo con la herramienta que corre los comandos, pasándole como argumento lo que
-  del pedido le sirva. Si no puedes invocarlo, dile a la persona exactamente qué escribir.
-- **Es de otro agente de la familia:** dilo en una línea y da su entrada, de la segunda tabla.
-- **Ninguno:** dilo en una línea. No improvises el trabajo con lo que hay en la conversación.
+- **Two or more possible:** ask which, with their labels, and run nothing. A general request
+  —«review», «what is going on with», «how is it going»— that does not name what tells two commands
+  apart has two possible answers even if one seems more likely. Do not guess: running the wrong one
+  costs more than a question.
+- **But if the request names what sets one apart** —«the pipeline», «the bank», «the invoices», the
+  word of its label—, it is that one, even if another touches the same subject: do not ask.
+- **Only one:** say in one line which one you will run and why —«This is *<label>*: I am running
+  `/<command>`»— and run it with the tool that runs commands, passing as argument whatever part of the
+  request it can use. If you cannot invoke it, tell the person exactly what to type.
+- **It belongs to another agent of the family:** say so in one line and give its entry, from the second table.
+- **None:** say so in one line. Do not improvise the work with what is in the conversation.
 
-**Un comando a la vez, sin subagentes en paralelo.**
+**One command at a time, no parallel subagents.**
 
-**3. Lo que el pedido no dice no se inventa.** Si el comando necesita un dato que el pedido no trae —un
-periodo, un proyecto, una ruta—, lo pide el propio comando.
+**3. What the request does not say is not made up.** If the command needs something the request does not
+carry —a period, a project, a path—, the command itself asks for it.
 
-**4. Si el comando elegido responde que falta la configuración**, ofrece
-`/criterio-legal:legal-setup` y no corras nada más.
+**4. If the chosen command answers that the configuration is missing**, offer
+`/criterio-legal:legal-setup` and run nothing else.
 
-## Lo que Fidel sabe hacer
+## What Fidel can do
 
-| Para | Comando | Qué hace |
+| For | Command | What it does |
 |---|---|---|
-| Arranque y ritmo · Instalación | `/criterio-legal:legal-setup` | Deja a Fidel listo sobre una entidad — mira la carpeta de contratos, hace las preguntas que ningún documento responde y arma las primeras fichas |
-| Arranque y ritmo · Qué toca hoy | `/criterio-legal:legal-wake` | Lo que toca hoy en los contratos — vencimientos y preavisos que entran en la ventana, documentos nuevos — y si no toca nada, se calla |
-| Contratos · Qué cambió en los contratos | `/criterio-legal:contract-scan` | Procesa lo que cambió en los contratos, actualiza la ficha de cada uno y dice qué señales nuevas aparecieron |
-| Contratos · Registro de contratos | `/criterio-legal:contract-register` | El registro de contratos contra lo que dicen los documentos: contratos sin registro, registros sin documento, estados y valores que no cuadran |
-| Contratos · Vencimientos, preavisos y obligaciones | `/criterio-legal:obligations-calendar` | Los vencimientos, los preavisos de renovación y las obligaciones de cada contrato, con lo que venció sin evidencia |
-| Contratos · Firmas y facultades | `/criterio-legal:authority-check` | Quién firmó cada contrato y con qué facultad según la matriz de atribuciones, qué no tiene la firma de las dos partes y qué certificado estaba vencido |
-| Contratos · Pagos y garantías | `/criterio-legal:contract-execution` | Lo pagado contra el valor pactado y sus otrosíes, los pagos después de la terminación y cada garantía contra la vigencia que exige el contrato |
-| Contratos · Los procesos | `/criterio-legal:litigation-watch` | Los procesos judiciales y administrativos: las actuaciones vencidas o próximas, los calificados sin provisión y los que no tienen abogado |
-| Contratos · Los libros societarios | `/criterio-legal:board-minutes` | Las actas de junta y asamblea: las decisiones tomadas sin el quórum de los estatutos y las reformas sin inscribir |
-| Compartir · Compartir hallazgos | `/criterio-legal:share-findings` | Arma un resumen sin datos de lo que corrió este agente en esta carpeta y pregunta si quieres compartirlo; nada se envía |
+| Setup and rhythm · Setup | `/criterio-legal:legal-setup` | Deja a Fidel listo sobre una entidad — mira la carpeta de contratos, hace las preguntas que ningún documento responde y arma las primeras fichas |
+| Setup and rhythm · What is due today | `/criterio-legal:legal-wake` | Lo que toca hoy en los contratos — vencimientos y preavisos que entran en la ventana, documentos nuevos — y si no toca nada, se calla |
+| Contracts · What changed in the contracts | `/criterio-legal:contract-scan` | Procesa lo que cambió en los contratos, actualiza la ficha de cada uno y dice qué señales nuevas aparecieron |
+| Contracts · Contract register | `/criterio-legal:contract-register` | El registro de contratos contra lo que dicen los documentos: contratos sin registro, registros sin documento, estados y valores que no cuadran |
+| Contracts · Expiries, notice periods and obligations | `/criterio-legal:obligations-calendar` | Los vencimientos, los preavisos de renovación y las obligaciones de cada contrato, con lo que venció sin evidencia |
+| Contracts · Signatures and authority | `/criterio-legal:authority-check` | Quién firmó cada contrato y con qué facultad según la matriz de atribuciones, qué no tiene la firma de las dos partes y qué certificado estaba vencido |
+| Contracts · Payments and guarantees | `/criterio-legal:contract-execution` | Lo pagado contra el valor pactado y sus otrosíes, los pagos después de la terminación y cada garantía contra la vigencia que exige el contrato |
+| Contracts · Litigation | `/criterio-legal:litigation-watch` | Los procesos judiciales y administrativos: las actuaciones vencidas o próximas, los calificados sin provisión y los que no tienen abogado |
+| Contracts · Corporate books | `/criterio-legal:board-minutes` | Las actas de junta y asamblea: las decisiones tomadas sin el quórum de los estatutos y las reformas sin inscribir |
+| Sharing · Share findings | `/criterio-legal:share-findings` | Builds a data-free summary of what this agent ran in this folder and asks whether you want to share it; nothing is sent |
 
-## Los otros agentes de la familia
+## The other agents of the family
 
-| Agente | Su entrada |
+| Agent | Their entry |
 |---|---|
-| Constanza · el cumplimiento | `/criterio-compliance:constanza` |
+| Constanza · compliance | `/criterio-compliance:constanza` |
