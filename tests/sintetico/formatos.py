@@ -21,6 +21,7 @@ from __future__ import annotations
 import hashlib
 import os
 import re
+import io
 import zipfile
 from pathlib import Path
 from xml.sax.saxutils import escape
@@ -39,6 +40,35 @@ REGLAS = (
 # De los cronogramas que no pasan a Excel, esta parte se guarda desde Microsoft Project, como
 # XML (desde la 0.7.0). El resto queda en CSV: los tres formatos en que llega un cronograma.
 CRONOGRAMA_PROJECT = 0.6
+
+
+class _zip:
+    """Un ZIP que se escribe solo si su contenido cambió. La compresión de zlib no da los mismos
+    bytes en macOS que en Linux: sin esto, regenerar el material en el Mac dejaba cada .xlsx
+    modificado en git con el mismo contenido adentro."""
+
+    def __init__(self, destino: Path):
+        self.destino, self.buf = Path(destino), io.BytesIO()
+
+    def __enter__(self) -> zipfile.ZipFile:
+        self.z = zipfile.ZipFile(self.buf, "w", zipfile.ZIP_DEFLATED)
+        return self.z
+
+    def __exit__(self, *exc) -> None:
+        self.z.close()
+        if exc[0] is not None:
+            return
+        nuevo = self.buf.getvalue()
+        if self.destino.is_file():
+            def miembros(fuente) -> list:
+                with zipfile.ZipFile(fuente) as z:
+                    return [(i.filename, z.read(i)) for i in z.infolist()]
+            try:
+                if miembros(self.destino) == miembros(io.BytesIO(nuevo)):
+                    return
+            except zipfile.BadZipFile:
+                pass
+        self.destino.write_bytes(nuevo)
 
 
 def _fijo(nombre: str) -> zipfile.ZipInfo:
@@ -113,7 +143,7 @@ def a_docx(md: str, destino: Path) -> None:
             cuerpo.append(f"<w:tbl>{filas}</w:tbl>")
     doc = (f'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document {W}>'
            f'<w:body>{"".join(cuerpo)}</w:body></w:document>')
-    with zipfile.ZipFile(destino, "w", zipfile.ZIP_DEFLATED) as z:
+    with _zip(destino) as z:
         z.writestr(_fijo("[Content_Types].xml"),
                    '<?xml version="1.0" encoding="UTF-8"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">'
                    '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>'
@@ -158,7 +188,7 @@ def a_xlsx_tipado(filas: list[list], destino: Path, hoja: str = "Hoja1") -> None
         xml_filas.append(f'<row r="{r}">{"".join(celdas)}</row>')
     S = 'xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"'
     R = 'xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"'
-    with zipfile.ZipFile(destino, "w", zipfile.ZIP_DEFLATED) as z:
+    with _zip(destino) as z:
         z.writestr(_fijo("[Content_Types].xml"),
                    '<?xml version="1.0" encoding="UTF-8"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">'
                    '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>'
@@ -197,7 +227,7 @@ def a_xlsx(csv_texto: str, destino: Path, hoja: str = "Cronograma") -> None:
         xml_filas.append(f'<row r="{r}">{celdas}</row>')
     S = 'xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"'
     R = 'xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"'
-    with zipfile.ZipFile(destino, "w", zipfile.ZIP_DEFLATED) as z:
+    with _zip(destino) as z:
         z.writestr(_fijo("[Content_Types].xml"),
                    '<?xml version="1.0" encoding="UTF-8"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">'
                    '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>'
