@@ -26,10 +26,6 @@ model: sonnet
 Apply **commitment-tracking**. A commitment is only considered fulfilled with a document that supports it; if the record does not have one, it stays open.
 
 ```
-python3 "${CLAUDE_PLUGIN_ROOT}/scripts/asistente.py" compute --config <config>
-```
-
-```
 python3 "${CLAUDE_PLUGIN_ROOT}/scripts/asistente.py" reporte --config <config> --what ea-commitments
 ```
 

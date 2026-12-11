@@ -79,14 +79,10 @@ python3 "${CLAUDE_PLUGIN_ROOT}/scripts/asistente.py" dejar-listo --config <confi
 
 Without the yes to the mark, no `--marcar` and no `--entidad`. If it brings `problemas`, it accepted and marked nothing: fix them with the person and run it again. Tell them where the receipt was left.
 
-**4. The first records**, as in `/criterio-assistant:ea-scan`, and the calendar:
+**4. The first records**, as in `/criterio-assistant:ea-scan`, and the calendar. If it returns `record_issues` instead of the report, fix the record and run it again:
 
 ```
-python3 "${CLAUDE_PLUGIN_ROOT}/scripts/asistente.py" compute --config <config>
-```
-
-```
-python3 "${CLAUDE_PLUGIN_ROOT}/scripts/asistente.py" reporte --config <config> --what ea-agenda
+python3 "${CLAUDE_PLUGIN_ROOT}/scripts/asistente.py" reporte --config <config> --what ea-agenda --revisar
 ```
 
 **The engine writes the report**, in the common format —header, what needs attention, the result, what could not be processed, the questions you asked and the sources— and it stays in `<estado>/reporte-ea-agenda.md`. Show it as is. Whatever you add goes before the header, in two or three lines, and carries no figures or dates the report does not bring.

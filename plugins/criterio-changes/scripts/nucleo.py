@@ -1026,6 +1026,7 @@ def argumentos(descripcion: str):
     # El reloj: si no toca nada, el motor deja la corrida registrada él mismo y el agente termina en
     # una línea, sin gastar un paso más (el camino corto del despertar).
     ap.add_argument("--registrar", action="store_true")
+    ap.add_argument("--revisar", action="store_true")
     # El setup en dos llamadas (decisión 0032, palanca 3): `dejar-listo --marcar` deja la marca de la
     # carpeta raíz, solo con el sí de la persona.
     ap.add_argument("--marcar", action="store_true")
@@ -1231,6 +1232,12 @@ def despachar(a, ap, *, aqui: Path, rol: str, estructura_json: Path, subcarpetas
         if not a.what:
             ap.error("--what es el comando cuyo reporte se escribe")
         r, destino = calcular(cfg, rol, a)
+        # Con --revisar, una sola llamada hace lo que antes hacían compute y reporte: si una ficha
+        # trae problemas, no se escribe el reporte y vuelven los problemas para corregirla; si no,
+        # sale el reporte. Cada llamada que se ahorra es un paso menos de contexto para el modelo.
+        if a.revisar and r["record_issues"]:
+            print(json.dumps({"record_issues": r["record_issues"], "reporte": None}, ensure_ascii=False, indent=2))
+            return 2
         md = reporte(r, a.what, plugin(aqui)["version"])
         (destino.parent / tx('reporte-{0}.md', a.what)).write_text(md, encoding="utf-8")
         print(md)

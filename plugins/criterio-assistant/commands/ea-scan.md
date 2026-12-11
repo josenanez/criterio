@@ -49,16 +49,12 @@ python3 "${CLAUDE_PLUGIN_ROOT}/scripts/asistente.py" convertir --config <config>
 **6. Calculate and show:**
 
 ```
-python3 "${CLAUDE_PLUGIN_ROOT}/scripts/asistente.py" compute --config <config>
-```
-
-```
-python3 "${CLAUDE_PLUGIN_ROOT}/scripts/asistente.py" reporte --config <config> --what ea-scan
+python3 "${CLAUDE_PLUGIN_ROOT}/scripts/asistente.py" reporte --config <config> --what ea-scan --revisar
 ```
 
 **The engine writes the report**, in the common format —header, what needs attention, the result, what could not be processed, the questions you asked and the sources— and it stays in `<estado>/reporte-ea-scan.md`. Show it as is. Whatever you add goes before the header, in two or three lines, and carries no figures or dates the report does not bring.
 
-If it brings `record_issues`, fix that part of the record and calculate again.
+If it returns `record_issues` instead of the report, fix that part of the record and run it again: the report is only written when every record is sound.
 
 ## Leave the run recorded
 

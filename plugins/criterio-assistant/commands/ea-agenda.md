@@ -32,10 +32,6 @@ python3 "${CLAUDE_PLUGIN_ROOT}/scripts/asistente.py" agenda --config <config>
 **2. The report:**
 
 ```
-python3 "${CLAUDE_PLUGIN_ROOT}/scripts/asistente.py" compute --config <config>
-```
-
-```
 python3 "${CLAUDE_PLUGIN_ROOT}/scripts/asistente.py" reporte --config <config> --what ea-agenda
 ```
 

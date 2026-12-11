@@ -25,10 +25,6 @@ The expenses in `30-viajes/gastos` against the caps in `expenses.limits` and the
 ## Flow
 
 ```
-python3 "${CLAUDE_PLUGIN_ROOT}/scripts/asistente.py" compute --config <config>
-```
-
-```
 python3 "${CLAUDE_PLUGIN_ROOT}/scripts/asistente.py" reporte --config <config> --what expense-check
 ```
 

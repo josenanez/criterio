@@ -1090,6 +1090,17 @@ def selftest() -> int:
            [("meeting_during_flight", "vuelo:AV9342:cena"), ("meeting_while_away", "fuera:2026-10-28:rie"), ("trip_not_in_agenda", "viaje-agenda:AV9341:2026-10-27")])
         escribir_json(est / "viajes" / "malo.json", {"file": "30-viajes/x.md", "flights": [{"flight": "AV1", "depart": "2026-10-27T06:00", "arrive": "2026-10-27T07:00"}]})
         ok("un vuelo sin zona horaria no se cruza: se pide", any("AV1" in x for x in ofelia(cfg, hoy)["record_issues"]), True)
+        # reporte --revisar hace en una llamada lo que hacían compute y reporte: con una ficha mala
+        # devuelve sus problemas y no escribe el reporte; sin --revisar, el reporte sale igual.
+        import subprocess
+        ruta = est.parent / ".criterio" / "direccion" / "prueba" / "config.json"
+        escribir_json(ruta, {k: v for k, v in cfg.items() if not k.startswith("_")} | {"paths": {"documents": str(docs), "state": str(est)}})
+        corre = lambda *x: subprocess.run([sys.executable, str(Path(__file__)), "reporte", "--config", str(ruta), "--what", "ea-scan",  # noqa: E731
+                                           "--today", "2026-10-26", *x], capture_output=True, text=True)
+        rv = corre("--revisar")
+        ok("reporte --revisar con una ficha mala: devuelve sus problemas y no escribe el reporte",
+           (rv.returncode, "AV1" in rv.stdout, (est / "reporte-ea-scan.md").exists()), (2, True, False))
+        ok("reporte sin --revisar escribe el reporte igual", (corre().returncode, (est / "reporte-ea-scan.md").exists()), (0, True))
     import tempfile as _tfg
     with _tfg.TemporaryDirectory() as tg_:
         dg = Path(tg_)

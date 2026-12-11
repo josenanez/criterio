@@ -25,7 +25,6 @@
     ],
     "script": [
      "arranque",
-     "compute",
      "corrida",
      "dejar-listo",
      "inventario",
@@ -76,7 +75,6 @@
     ],
     "script": [
      "agenda",
-     "compute",
      "convertir",
      "corrida",
      "inventario",
@@ -116,7 +114,6 @@
     "skills": [],
     "script": [
      "agenda",
-     "compute",
      "corrida",
      "reporte",
      "terminos"
@@ -155,7 +152,6 @@
      "decision-brief"
     ],
     "script": [
-     "compute",
      "corrida",
      "reporte",
      "terminos"
@@ -193,7 +189,6 @@
      "minutes-draft"
     ],
     "script": [
-     "compute",
      "corrida",
      "reporte",
      "terminos"
@@ -231,7 +226,6 @@
      "commitment-tracking"
     ],
     "script": [
-     "compute",
      "corrida",
      "reporte",
      "terminos"
@@ -269,7 +263,6 @@
      "correspondence-record"
     ],
     "script": [
-     "compute",
      "corrida",
      "reporte",
      "terminos"
@@ -304,7 +297,6 @@
    "reglas": {
     "skills": [],
     "script": [
-     "compute",
      "corrida",
      "reporte",
      "terminos"
@@ -430,7 +422,6 @@
      "expense-record"
     ],
     "script": [
-     "compute",
      "corrida",
      "reporte",
      "terminos"
