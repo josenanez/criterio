@@ -43,13 +43,13 @@ carry —a period, a project, a path—, the command itself asks for it.
 
 | For | Command | What it does |
 |---|---|---|
-| Setup and rhythm · Setup | `/criterio-treasury:treasury-setup` | Deja a Áurea lista sobre la tesorería de una entidad — mira la carpeta, hace las preguntas que ningún documento responde y muestra la primera posición de caja |
-| Setup and rhythm · What is due today | `/criterio-treasury:treasury-wake` | Lo que toca hoy en la tesorería: pagos de los próximos días, obligaciones por vencer y una revisión semanal; si no toca nada, se calla |
-| Treasury · What changed in treasury | `/criterio-treasury:treasury-scan` | Procesa extractos, programa de pagos, flujo proyectado y el registro de deuda, y dice qué señales nuevas aparecieron en la tesorería |
-| Treasury · Cash position | `/criterio-treasury:cash-position` | La caja de cada cuenta contra su mínimo y su proyección, la consolidada y la exposición en otras monedas contra su límite |
-| Treasury · Payments and who approves them | `/criterio-treasury:payment-check` | Cada pago programado contra los aprobadores que pide la política para su monto y contra la matriz de firmas |
-| Treasury · Debt and its covenants | `/criterio-treasury:debt-watch` | La deuda y las inversiones contra su vencimiento, y cada covenant calculado desde el balance del periodo que cierra Clara |
-| Treasury · Collections and receivables | `/criterio-treasury:collections-check` | El recaudo aplicado, la cartera contra la política de crédito y la gestión de cobranza contra sus promesas y los límites de contacto |
+| Setup and rhythm · Setup | `/criterio-treasury:treasury-setup` | Gets Áurea ready for an entity's treasury — looks at the folder, asks the questions no document answers and shows the first cash position |
+| Setup and rhythm · What is due today | `/criterio-treasury:treasury-wake` | What is due today in the treasury: payments in the coming days, obligations about to mature and a weekly review; if nothing is due, it stays quiet |
+| Treasury · What changed in treasury | `/criterio-treasury:treasury-scan` | Processes statements, the payment schedule, the projected cash flow and the debt register, and says which new signals appeared in the treasury |
+| Treasury · Cash position | `/criterio-treasury:cash-position` | The cash in each account against its minimum and its forecast, the consolidated cash and the exposure in other currencies against its limit |
+| Treasury · Payments and who approves them | `/criterio-treasury:payment-check` | Each scheduled payment against the approvers the policy requires for its amount and against the signature matrix |
+| Treasury · Debt and its covenants | `/criterio-treasury:debt-watch` | The debt and the investments against their maturity, and each covenant calculated from the trial balance of the period Clara closes |
+| Treasury · Collections and receivables | `/criterio-treasury:collections-check` | The collections applied, the receivables against the credit policy and the collection activity against its promises and the contact limits |
 | Sharing · Share findings | `/criterio-treasury:share-findings` | Builds a data-free summary of what this agent ran in this folder and asks whether you want to share it; nothing is sent |
 
 ## The other agents of the family

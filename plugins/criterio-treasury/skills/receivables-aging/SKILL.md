@@ -1,26 +1,26 @@
 ---
 name: receivables-aging
-description: "La cartera por edades contra la política de crédito: cada cliente contra su cupo y cada factura vencida contra los días de mora que piden gestión. Úsalo al revisar la cartera al corte, un cliente sobre su cupo o una factura vencida sin gestión. Accounts receivable aging, credit limits, overdue."
+description: "Receivables by age against the credit policy: each customer against their credit limit and each overdue invoice against the days past due that require collection action. Use it when reviewing receivables at the cutoff, a customer over their limit or an overdue invoice without action. Accounts receivable aging, credit limits, overdue. Cartera por edades, cupos."
 ---
 
-# La cartera contra la política de crédito
+# Receivables against the credit policy
 
-`<AAAA-MM>/60-tesoreria/recaudo/cartera.*`: una fila por documento con saldo al corte, con documento, tercero, valor y vencimiento.
+`<YYYY-MM>/60-tesoreria/recaudo/cartera.*`: one row per document with a balance at the cutoff, with document, third party, amount and due date.
 
-La política de tesorería (`00-referencia/politica-tesoreria.*`, una fila por regla: concepto, referencia, valor) trae:
+The treasury policy (`00-referencia/politica-tesoreria.*`, one row per rule: concept, reference, value) brings:
 
-| Concepto | Referencia | Valor |
+| Concept | Reference | Value |
 |---|---|---|
-| `cupo` | la identificación del cliente | el cupo aprobado |
-| `dias_mora_gestion` | — | los días de mora después de los cuales una factura debe tener gestión de cobro |
+| `cupo` | the customer's ID | the approved credit limit |
+| `dias_mora_gestion` | — | the days past due after which an invoice must have collection action |
 
-| Lo que encuentra | Señal |
+| What it finds | Signal |
 |---|---|
-| Un cliente cuyo saldo pasa su cupo | `customer_over_limit` |
-| Una factura con más mora que `dias_mora_gestion` y sin gestión registrada desde su vencimiento | `overdue_without_action` |
+| A customer whose balance exceeds their limit | `customer_over_limit` |
+| An invoice more days past due than `dias_mora_gestion` and without recorded action since its due date | `overdue_without_action` |
 
-El reporte muestra la cartera en tramos: al día, 1–30, 31–60, 61–90 y más de 90 días de mora.
+The report shows the receivables in buckets: current, 1–30, 31–60, 61–90 and more than 90 days past due.
 
-## Lo que no se hace
+## What is not done
 
-No se calcula la provisión ni se califica al cliente: eso lo define el modelo de la organización y lo decide una persona.
+The allowance is not calculated and the customer is not rated: the organization's model defines that and a person decides.

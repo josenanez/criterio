@@ -43,14 +43,14 @@ carry —a period, a project, a path—, the command itself asks for it.
 
 | For | Command | What it does |
 |---|---|---|
-| Setup and rhythm · Setup | `/criterio-budget:budget-setup` | Deja a Tomás listo sobre el presupuesto de una entidad — mira la carpeta, hace las preguntas que ningún documento responde y muestra la primera ejecución contra lo aprobado |
-| Setup and rhythm · What is due today | `/criterio-budget:budget-wake` | Lo que toca hoy en el presupuesto — contabilidad nueva, comité cerca o la revisión semanal de compromisos — y si no toca nada, se calla |
-| FP&A · What changed in the budget | `/criterio-budget:budget-scan` | Procesa presupuesto, ejecución, compromisos, proyecciones y actas, actualiza cada ficha y dice qué señales nuevas aparecieron |
-| FP&A · Actual against approved | `/criterio-budget:variance-report` | Aprobado, ejecutado, comprometido, disponible y desviación por área y línea, contra la versión aprobada |
-| FP&A · Year-end forecast | `/criterio-budget:forecast` | La proyección al cierre del año: la del área y dos calculadas, al ritmo y al plan, cada una con su supuesto escrito |
-| FP&A · Transfers and their minutes | `/criterio-budget:transfer-log` | Cada traslado, adición o reducción del presupuesto con el acta que lo aprueba, y los que no la tienen |
-| FP&A · Capex | `/criterio-budget:capex-check` | Los proyectos de inversión que ejecutaron más de lo aprobado y los que ejecutan sin aprobación |
-| FP&A · Budget committee pack | `/criterio-budget:budget-committee-pack` | El material del comité de presupuesto como paquete de decisiones: cada una con su cifra, su cita y quién la toma |
+| Setup and rhythm · Setup | `/criterio-budget:budget-setup` | Gets Tomás ready for an entity's budget — looks at the folder, asks the questions no document answers and shows the first actuals against what was approved |
+| Setup and rhythm · What is due today | `/criterio-budget:budget-wake` | What is due today in the budget — new accounting data, a committee coming up or the weekly review of commitments — and if nothing is due, it stays quiet |
+| FP&A · What changed in the budget | `/criterio-budget:budget-scan` | Processes budget, execution, commitments, forecasts and minutes, updates each record and says which new signals appeared |
+| FP&A · Actual against approved | `/criterio-budget:variance-report` | Approved, spent, committed, available and variance by area and line, against the approved version |
+| FP&A · Year-end forecast | `/criterio-budget:forecast` | The year-end forecast: the area's and two calculated ones, at run rate and at plan, each with its written assumption |
+| FP&A · Transfers and their minutes | `/criterio-budget:transfer-log` | Each budget transfer, addition or reduction with the minutes that approve it, and the ones that have none |
+| FP&A · Capex | `/criterio-budget:capex-check` | The capital projects that spent more than approved and the ones spending without approval |
+| FP&A · Budget committee pack | `/criterio-budget:budget-committee-pack` | The budget committee material as a pack of decisions: each one with its figure, its citation and who takes it |
 | Sharing · Share findings | `/criterio-budget:share-findings` | Builds a data-free summary of what this agent ran in this folder and asks whether you want to share it; nothing is sent |
 
 ## The other agents of the family

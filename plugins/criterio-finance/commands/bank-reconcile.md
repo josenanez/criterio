@@ -1,11 +1,11 @@
 ---
-description: La conciliación de cada cuenta bancaria del periodo, con sus partidas abiertas por antigüedad y la diferencia sin explicar
-argument-hint: "[AAAA-MM] o vacío"
+description: The reconciliation of each bank account for the period, with its open items by age and the unexplained difference
+argument-hint: "[YYYY-MM] or empty"
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash(python3:*), Bash(ls:*), Bash(mkdir:*)
 model: sonnet
 ---
 
-# /bank-reconcile — Conciliación bancaria
+# /bank-reconcile — Bank reconciliation
 
 > **Where the configuration is:** `.criterio/finanzas/<entidad>/config.json`, in the folder where the session runs; with a single entity configured it is that one, with several it is the one whose tax ID (NIT, RUC…) comes in the argument. It is written by `/criterio-finance:finance-setup`. If it does not exist, say so in one line and stop: do not look for it elsewhere or make it up.
 
@@ -17,27 +17,27 @@ model: sonnet
 
 > **Before producing anything:** run `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/finanzas.py" terminos --config <config>`. If they are not current, show its `en_corto` as is, with the link to the legal notice, and ask to run `/criterio-finance:finance-setup`, which records the acceptance: this command produces nothing without it.
 
-Cada carpeta de `20-bancos/` es una cuenta: el extracto contra el auxiliar de libros. Aplica **reconciliation**.
+Each folder in `20-bancos/` is an account: the bank statement against the book subledger. Apply **reconciliation**.
 
 ## Flow
 
 ```
-python3 "${CLAUDE_PLUGIN_ROOT}/scripts/finanzas.py" reporte --config <config> --period <AAAA-MM> --what bank-reconcile
+python3 "${CLAUDE_PLUGIN_ROOT}/scripts/finanzas.py" reporte --config <config> --period <YYYY-MM> --what bank-reconcile
 ```
 
-**El reporte lo escribe el motor**, en el formato común —encabezado, lo que hay que atender, el resultado, lo que no se pudo procesar, las preguntas que hiciste y las fuentes— y queda en `<estado>/cierre/<AAAA-MM>/reporte-bank-reconcile.md`. Muéstralo tal cual. Lo que agregues va antes del encabezado, en dos o tres líneas, y no lleva cifras que el reporte no traiga.
+**The engine writes the report**, in the common format —header, what needs attention, the result, what could not be processed, the questions you asked and the sources— and it stays in `<estado>/cierre/<YYYY-MM>/reporte-bank-reconcile.md`. Show it as is. Whatever you add goes before the header, in two or three lines, and carries no figures the report does not bring.
 
-El cruce lo hace el motor en tres pasadas —referencia exacta, valor y fecha dentro de la ventana, valor solo si es único— y clasifica lo que queda abierto: consignaciones en tránsito, cheques pendientes de cobro, notas crédito y débito sin registrar. **La diferencia sin explicar debe ser cero**; si no lo es, el reporte la muestra como señal.
+The engine does the matching in three passes —exact reference, amount and date within the window, amount alone if it is unique— and classifies what stays open: deposits in transit, outstanding checks, unrecorded credit and debit notes. **The unexplained difference must be zero**; if it is not, the report shows it as a signal.
 
-Si el motor dice que faltan columnas en un archivo, pregunta a la persona cómo se llaman en su exportación y regístralo en `columns` de la configuración; no adivines el valor de una columna.
+If the engine says a file is missing columns, ask the person what they are called in their export and record it in `columns` in the configuration; do not guess a column's value.
 
 ## Leave the run recorded
 
-Lo último, siempre. Escribe en `<estado>/corridas/salida-bank-reconcile.md` **lo que le mostraste a la persona, tal cual y entero**, y registra la corrida:
+The last thing, always. Write in `<estado>/corridas/salida-bank-reconcile.md` **what you showed the person, as is and in full**, and record the run:
 
 ```
 python3 "${CLAUDE_PLUGIN_ROOT}/scripts/finanzas.py" corrida --config <config> --what bank-reconcile \
     --salida <estado>/corridas/salida-bank-reconcile.md \
-    --caso <AAAA-MM> \
+    --caso <YYYY-MM> \
     --nota "cuentas conciliadas, partidas abiertas, diferencias sin explicar"
 ```

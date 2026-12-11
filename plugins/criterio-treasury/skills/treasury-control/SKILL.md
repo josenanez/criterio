@@ -1,15 +1,15 @@
 ---
 name: treasury-control
-description: "La caja contra su mínimo y su proyección, los pagos contra sus aprobadores y la matriz de firmas, la exposición cambiaria contra su límite, y la deuda contra su vencimiento y sus covenants. Úsalo al revisar la posición de caja, el programa de pagos o la deuda. Treasury, cash position, payment approvals, covenants."
+description: "Cash against its minimum and its forecast, payments against their approvers and the signature matrix, FX exposure against its limit, and debt against its maturity and its covenants. Use it when reviewing the cash position, the payment schedule or the debt. Treasury, cash position, payment approvals, covenants. Tesorería, posición de caja, covenants."
 ---
 
-# La tesorería contra su política
+# The treasury against its policy
 
-Todo lo calcula el motor sobre tablas; nada se extrae a la ficha.
+The engine calculates everything on tables; nothing is extracted to the record.
 
-- **La caja:** el último saldo del extracto de cada cuenta en `<periodo>/20-bancos/`, contra el mínimo de la política (`caja_minima`, por cuenta y `consolidado`) y contra el saldo proyectado de `60-tesoreria/flujo-proyectado`. Una desviación mayor que `cash_forecast_pct` es `cash_vs_forecast`; un saldo bajo el mínimo, `cash_below_minimum`.
-- **La exposición cambiaria:** las cuentas en otra moneda, según `treasury.currencies`, convertidas con la `tasa` de la política; sobre `limite_exposicion` es `fx_exposure_over_limit`. Sin tasa no se calcula y el reporte lo dice.
-- **Los pagos:** cada pago de `60-tesoreria/programa-pagos` pide las aprobaciones que fija la política para su monto (`aprobadores`, desde un monto). Con menos es `payment_without_approval`. Quien aprueba por encima de su monto en `matriz-firmas`, o no está en ella, es `signatory_without_authority`.
-- **La deuda:** cada obligación o inversión de `registro-deuda` que vence dentro de `maturity_days` es `maturity_near`. Cada covenant de `covenants` se calcula con los saldos del balance de comprobación del periodo —el que cierra Clara—: numerador y denominador por prefijos de cuenta, en valor absoluto. Cruzar el límite o quedar a menos de `covenant_margin_pct` de él es `covenant_at_risk`.
+- **Cash:** the last statement balance of each account in `<periodo>/20-bancos/`, against the policy's minimum (`caja_minima`, by account and `consolidado`) and against the projected balance in `60-tesoreria/flujo-proyectado`. A variance larger than `cash_forecast_pct` is `cash_vs_forecast`; a balance below the minimum, `cash_below_minimum`.
+- **FX exposure:** the accounts in another currency, according to `treasury.currencies`, converted at the policy's `tasa`; above `limite_exposicion` it is `fx_exposure_over_limit`. Without a rate it is not calculated and the report says so.
+- **Payments:** each payment in `60-tesoreria/programa-pagos` requires the approvals the policy sets for its amount (`aprobadores`, from an amount). With fewer it is `payment_without_approval`. Whoever approves above their amount in `matriz-firmas`, or is not in it, is `signatory_without_authority`.
+- **Debt:** each obligation or investment in `registro-deuda` maturing within `maturity_days` is `maturity_near`. Each covenant in `covenants` is calculated with the balances of the period's trial balance —the one Clara closes—: numerator and denominator by account prefixes, in absolute value. Crossing the limit or being less than `covenant_margin_pct` from it is `covenant_at_risk`.
 
-La política, la matriz y los covenants son de la organización. Áurea no los propone como norma, no mueve dinero ni recomienda una inversión, un financiamiento o una cobertura.
+The policy, the matrix and the covenants belong to the organization. Áurea does not propose them as a rule, does not move money and does not recommend an investment, a financing or a hedge.

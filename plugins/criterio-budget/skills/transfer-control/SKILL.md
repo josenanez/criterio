@@ -1,15 +1,15 @@
 ---
 name: transfer-control
-description: "Los traslados, adiciones y reducciones del presupuesto: cómo se detectan comparando versiones, cómo se cruzan con el acta que los aprueba y qué es un acta sin cambio aplicado. Úsalo al revisar los traslados del año o una versión nueva del presupuesto. Budget transfers, approvals, minutes."
+description: "Budget transfers, additions and reductions: how they are detected by comparing versions, how they are matched with the minutes that approve them and what minutes without an applied change are. Use it when reviewing the year's transfers or a new budget version. Budget transfers, approvals, minutes. Traslados presupuestales, actas."
 ---
 
-# Los traslados y sus actas
+# Transfers and their minutes
 
-El motor compara cada versión de `10-aprobado/` con la anterior, línea por línea. Cada línea que cambió es un movimiento:
+The engine compares each version in `10-aprobado/` with the previous one, line by line. Each line that changed is a movement:
 
-- **Traslado**, si el total del presupuesto no cambió: lo que sube en una línea baja en otra.
-- **Adición** o **reducción**, si el total cambió.
+- **Transfer**, if the budget total did not change: what goes up in one line goes down in another.
+- **Addition** or **reduction**, if the total changed.
 
-Cada movimiento se cruza con los de las actas de la ficha (`minutes`, tipos `traslado`, `adicion` y `reduccion`): la línea de origen con lo que bajó, la de destino con lo que subió, y el valor. Un cambio sin acta es `transfer_without_approval`. Un movimiento de un acta que no aparece en ninguna versión se lista como *acta sin cambio aplicado*: lo aprobado no llegó al presupuesto.
+Each movement is matched with those of the minutes in the record (`minutes`, types `traslado`, `adicion` and `reduccion`): the source line with what went down, the destination line with what went up, and the amount. A change without minutes is `transfer_without_approval`. A movement in minutes that does not appear in any version is listed as *minutes without an applied change*: what was approved did not reach the budget.
 
-Tomás no aprueba ni registra traslados: muestra cuáles tienen su acta y cuáles no.
+Tomás does not approve or record transfers: he shows which ones have their minutes and which do not.

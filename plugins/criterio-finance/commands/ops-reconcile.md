@@ -1,11 +1,11 @@
 ---
-description: Las interfaces del core contra lo contabilizado, lote por lote, y las cuentas puente y por aplicar con su antigüedad y su responsable
-argument-hint: "[AAAA-MM] o vacío"
+description: The core system's interfaces against what was booked, batch by batch, and the suspense and unapplied accounts with their age and their owner
+argument-hint: "[YYYY-MM] or empty"
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash(python3:*), Bash(ls:*), Bash(mkdir:*)
 model: sonnet
 ---
 
-# /ops-reconcile — Conciliación operativa
+# /ops-reconcile — Operational reconciliation
 
 > **Where the configuration is:** `.criterio/finanzas/<entidad>/config.json`, in the folder where the session runs; with a single entity configured it is that one, with several it is the one whose tax ID (NIT, RUC…) comes in the argument. It is written by `/criterio-finance:finance-setup`. If it does not exist, say so in one line and stop: do not look for it elsewhere or make it up.
 
@@ -17,25 +17,25 @@ model: sonnet
 
 > **Before producing anything:** run `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/finanzas.py" terminos --config <config>`. If they are not current, show its `en_corto` as is, with the link to the legal notice, and ask to run `/criterio-finance:finance-setup`, which records the acceptance: this command produces nothing without it.
 
-Cada carpeta de `70-operaciones/interfaces/` es una interfaz: lo que el core procesó contra lo contabilizado. Las cuentas puente son las de `accounts.suspense` de la configuración, con su auxiliar en `10-contabilidad/auxiliares/`. Aplica **operational-reconciliation** y **suspense-accounts**.
+Each folder in `70-operaciones/interfaces/` is an interface: what the core processed against what was booked. The suspense accounts are those in `accounts.suspense` in the configuration, with their subledger in `10-contabilidad/auxiliares/`. Apply **operational-reconciliation** and **suspense-accounts**.
 
 ## Flow
 
 ```
-python3 "${CLAUDE_PLUGIN_ROOT}/scripts/finanzas.py" reporte --config <config> --period <AAAA-MM> --what ops-reconcile
+python3 "${CLAUDE_PLUGIN_ROOT}/scripts/finanzas.py" reporte --config <config> --period <YYYY-MM> --what ops-reconcile
 ```
 
-**El reporte lo escribe el motor**, en el formato común, y queda en `<estado>/cierre/<AAAA-MM>/reporte-ops-reconcile.md`. Muéstralo tal cual. Lo que agregues va antes del encabezado, en dos o tres líneas, y no lleva cifras que el reporte no traiga.
+**The engine writes the report**, in the common format, and it stays in `<estado>/cierre/<YYYY-MM>/reporte-ops-reconcile.md`. Show it as is. Whatever you add goes before the header, in two or three lines, and carries no figures the report does not bring.
 
-Si `accounts.suspense` está vacía, pregunta a la persona qué cuentas son puente, transitorias o por aplicar: propón las que el balance o un auxiliar nombran así y regístralas en la configuración solo con su confirmación. Si el motor dice que faltan columnas, pregunta cómo se llaman en su exportación y regístralo en `columns`.
+If `accounts.suspense` is empty, ask the person which accounts are suspense, transitory or unapplied: propose the ones the trial balance or a subledger names that way and record them in the configuration only with their confirmation. If the engine says columns are missing, ask what they are called in their export and record it in `columns`.
 
 ## Leave the run recorded
 
-Lo último, siempre. Escribe en `<estado>/corridas/salida-ops-reconcile.md` **lo que le mostraste a la persona, tal cual y entero**, y registra la corrida:
+The last thing, always. Write in `<estado>/corridas/salida-ops-reconcile.md` **what you showed the person, as is and in full**, and record the run:
 
 ```
 python3 "${CLAUDE_PLUGIN_ROOT}/scripts/finanzas.py" corrida --config <config> --what ops-reconcile \
     --salida <estado>/corridas/salida-ops-reconcile.md \
-    --caso <AAAA-MM> \
-    --nota "interfaces cruzadas, lotes con diferencia, partidas puente por antigüedad"
+    --caso <YYYY-MM> \
+    --nota "interfaces matched, batches with a difference, suspense items by age"
 ```

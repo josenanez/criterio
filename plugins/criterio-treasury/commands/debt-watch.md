@@ -1,11 +1,11 @@
 ---
-description: La deuda y las inversiones contra su vencimiento, y cada covenant calculado desde el balance del periodo que cierra Clara
-argument-hint: "[AAAA-MM del periodo] o vacío"
+description: The debt and the investments against their maturity, and each covenant calculated from the trial balance of the period Clara closes
+argument-hint: "[YYYY-MM of the period] or empty"
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash(python3:*), Bash(ls:*), Bash(mkdir:*)
 model: sonnet
 ---
 
-# /debt-watch — La deuda, sus vencimientos y sus covenants
+# /debt-watch — The debt, its maturities and its covenants
 
 > **Where the configuration is:** `.criterio/tesoreria/<entidad>/config.json`, in the folder where the session runs; with a single entity configured it is that one, with several it is the one whose tax ID (NIT, RUC…) comes in the argument. It is written by `/criterio-treasury:treasury-setup`. If it does not exist, say so in one line and stop: do not look for it elsewhere or make it up.
 
@@ -19,25 +19,25 @@ model: sonnet
 
 > **Áurea never moves money, makes a payment, logs into a bank portal, negotiates with a bank or recommends an investment, a financing or a hedge.** She processes the exports the organization already has.
 
-Aplica **treasury-control**. Las obligaciones y las inversiones del registro de deuda con los días que les faltan, y cada covenant —razón corriente, endeudamiento o el que diga el contrato— calculado desde el balance de comprobación del periodo: **el mismo que cierra Clara**. Áurea no recalcula la contabilidad: la toma.
+Apply **treasury-control**. The obligations and investments in the debt register with the days they have left, and each covenant —current ratio, leverage or whatever the contract says— calculated from the period's trial balance: **the same one Clara closes**. Áurea does not recalculate the books: she takes them.
 
 ## Flow
 
 ```
-python3 "${CLAUDE_PLUGIN_ROOT}/scripts/finanzas.py" reporte --config <config> --period <AAAA-MM> --what debt-watch
+python3 "${CLAUDE_PLUGIN_ROOT}/scripts/finanzas.py" reporte --config <config> --period <YYYY-MM> --what debt-watch
 ```
 
-**El reporte lo escribe el motor**, en el formato común —encabezado, lo que hay que atender, el resultado, lo que no se pudo procesar, las preguntas que hiciste y las fuentes— y queda en `<estado>/tesoreria/<AAAA-MM>/reporte-debt-watch.md`. Muéstralo tal cual. Lo que agregues va antes del encabezado, en dos o tres líneas, y no lleva cifras que el reporte no traiga.
+**The engine writes the report**, in the common format —header, what needs attention, the result, what could not be processed, the questions you asked and the sources— and it stays in `<estado>/tesoreria/<YYYY-MM>/reporte-debt-watch.md`. Show it as is. Whatever you add goes before the header, in two or three lines, and carries no figures the report does not bring.
 
-Un covenant en riesgo es una cifra contra un límite, con su cita. Si conviene renegociar, refinanciar o cubrir, lo decide una persona.
+A covenant at risk is a figure against a limit, with its citation. Whether to renegotiate, refinance or hedge is a person's decision.
 
 ## Leave the run recorded
 
-Lo último, siempre. Escribe en `<estado>/corridas/salida-debt-watch.md` **lo que le mostraste a la persona, tal cual y entero**, y registra la corrida:
+The last thing, always. Write in `<estado>/corridas/salida-debt-watch.md` **what you showed the person, as is and in full**, and record the run:
 
 ```
 python3 "${CLAUDE_PLUGIN_ROOT}/scripts/finanzas.py" corrida --config <config> --what debt-watch \
     --salida <estado>/corridas/salida-debt-watch.md \
-    --caso <AAAA-MM del periodo> \
-    --nota "covenants en riesgo o incumplidos, obligaciones por vencer"
+    --caso <YYYY-MM of the period> \
+    --nota "covenants at risk or breached, obligations about to mature"
 ```

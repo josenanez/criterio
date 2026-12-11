@@ -1,11 +1,11 @@
 ---
-description: Los proyectos de inversión que ejecutaron más de lo aprobado y los que ejecutan sin aprobación
-argument-hint: "[AAAA-MM del corte] o vacío"
+description: The capital projects that spent more than approved and the ones spending without approval
+argument-hint: "[YYYY-MM of the cutoff] or empty"
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash(python3:*), Bash(ls:*), Bash(mkdir:*)
 model: sonnet
 ---
 
-# /capex-check — La inversión
+# /capex-check — Capital spending
 
 > **Where the configuration is:** `.criterio/presupuesto/<entidad>/config.json`, in the folder where the session runs; with a single entity configured it is that one, with several it is the one whose tax ID (NIT, RUC…) comes in the argument. It is written by `/criterio-budget:budget-setup`. If it does not exist, say so in one line and stop: do not look for it elsewhere or make it up.
 
@@ -17,25 +17,25 @@ model: sonnet
 
 > **Before producing anything:** run `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/finanzas.py" terminos --config <config>`. If they are not current, show its `en_corto` as is, with the link to the legal notice, and ask to run `/criterio-budget:budget-setup`, which records the acceptance: this command produces nothing without it.
 
-La inversión del año en `presupuesto-<año>/50-inversion/`: lo aprobado, lo ejecutado y el acta de cada valor adicional. Aplica **capex-record**.
+The year's capital spending in `presupuesto-<YYYY>/50-inversion/`: what was approved, what was spent and the minutes for each additional amount. Apply **capex-record**.
 
 ## Flow
 
 ```
-python3 "${CLAUDE_PLUGIN_ROOT}/scripts/finanzas.py" reporte --config <config> --year <AAAA> --period <AAAA-MM> --what capex-check
+python3 "${CLAUDE_PLUGIN_ROOT}/scripts/finanzas.py" reporte --config <config> --year <YYYY> --period <YYYY-MM> --what capex-check
 ```
 
-**El reporte lo escribe el motor**, en el formato común. Muéstralo tal cual. Lo que agregues va antes del encabezado, en dos o tres líneas, y no lleva cifras ni fechas que el reporte no traiga.
+**The engine writes the report**, in the common format. Show it as is. Whatever you add goes before the header, in two or three lines, and carries no figures or dates the report does not bring.
 
-No decidas si un proyecto sigue o se amplía: muestra la diferencia y su acta.
+Do not decide whether a project continues or is extended: show the difference and its minutes.
 
 ## Leave the run recorded
 
-Lo último, siempre. Escribe en `<estado>/corridas/salida-capex-check.md` **lo que le mostraste a la persona, tal cual y entero**, y registra la corrida:
+The last thing, always. Write in `<estado>/corridas/salida-capex-check.md` **what you showed the person, as is and in full**, and record the run:
 
 ```
 python3 "${CLAUDE_PLUGIN_ROOT}/scripts/finanzas.py" corrida --config <config> --what capex-check \
     --salida <estado>/corridas/salida-capex-check.md \
-    --caso <AAAA-MM del corte> \
-    --nota "inversión sobre lo aprobado o sin aprobación"
+    --caso <YYYY-MM of the cutoff> \
+    --nota "capital spending above approval or without approval"
 ```

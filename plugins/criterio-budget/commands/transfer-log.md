@@ -1,11 +1,11 @@
 ---
-description: Cada traslado, adición o reducción del presupuesto con el acta que lo aprueba, y los que no la tienen
-argument-hint: "[AAAA-MM del corte] o vacío"
+description: Each budget transfer, addition or reduction with the minutes that approve it, and the ones that have none
+argument-hint: "[YYYY-MM of the cutoff] or empty"
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash(python3:*), Bash(ls:*), Bash(mkdir:*)
 model: sonnet
 ---
 
-# /transfer-log — Traslados y actas
+# /transfer-log — Transfers and minutes
 
 > **Where the configuration is:** `.criterio/presupuesto/<entidad>/config.json`, in the folder where the session runs; with a single entity configured it is that one, with several it is the one whose tax ID (NIT, RUC…) comes in the argument. It is written by `/criterio-budget:budget-setup`. If it does not exist, say so in one line and stop: do not look for it elsewhere or make it up.
 
@@ -17,33 +17,33 @@ model: sonnet
 
 > **Before producing anything:** run `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/finanzas.py" terminos --config <config>`. If they are not current, show its `en_corto` as is, with the link to the legal notice, and ask to run `/criterio-budget:budget-setup`, which records the acceptance: this command produces nothing without it.
 
-Aplica **transfer-control**. El motor compara cada versión de `10-aprobado/` con la anterior, línea por línea, y cruza cada cambio con el acta que lo aprueba.
+Apply **transfer-control**. The engine compares each version in `10-aprobado/` with the previous one, line by line, and matches each change with the minutes that approve it.
 
 ## Flow
 
-**1.** Si hay actas nuevas en `40-actas/`, conviértelas y registra sus movimientos en `minutes` de la ficha aplicando **budget-record**:
+**1.** If there are new minutes in `40-actas/`, convert them and record their movements in `minutes` in the record applying **budget-record**:
 
 ```
-python3 "${CLAUDE_PLUGIN_ROOT}/scripts/finanzas.py" convertir --config <config> --caso presupuesto-<AAAA>/40-actas
+python3 "${CLAUDE_PLUGIN_ROOT}/scripts/finanzas.py" convertir --config <config> --caso presupuesto-<YYYY>/40-actas
 ```
 
-**2.** Calcula y muestra:
+**2.** Calculate and show:
 
 ```
-python3 "${CLAUDE_PLUGIN_ROOT}/scripts/finanzas.py" reporte --config <config> --year <AAAA> --period <AAAA-MM> --what transfer-log
+python3 "${CLAUDE_PLUGIN_ROOT}/scripts/finanzas.py" reporte --config <config> --year <YYYY> --period <YYYY-MM> --what transfer-log
 ```
 
-**El reporte lo escribe el motor**, en el formato común —encabezado, lo que hay que atender, el resultado, lo que no se pudo procesar, las preguntas que hiciste y las fuentes— y queda en `<estado>/presupuesto/<AAAA>/reporte-transfer-log.md`. Muéstralo tal cual. Lo que agregues va antes del encabezado, en dos o tres líneas, y no lleva cifras que el reporte no traiga.
+**The engine writes the report**, in the common format —header, what needs attention, the result, what could not be processed, the questions you asked and the sources— and it stays in `<estado>/presupuesto/<YYYY>/reporte-transfer-log.md`. Show it as is. Whatever you add goes before the header, in two or three lines, and carries no figures the report does not bring.
 
-Un traslado deja igual el total; una adición o una reducción lo cambia, y el reporte las muestra aparte. Un acta cuyo movimiento no aparece en ninguna versión se lista como *acta sin cambio aplicado*.
+A transfer leaves the total unchanged; an addition or a reduction changes it, and the report shows them separately. Minutes whose movement does not appear in any version are listed as *minutes without an applied change*.
 
 ## Leave the run recorded
 
-Lo último, siempre. Escribe en `<estado>/corridas/salida-transfer-log.md` **lo que le mostraste a la persona, tal cual y entero**, y registra la corrida:
+The last thing, always. Write in `<estado>/corridas/salida-transfer-log.md` **what you showed the person, as is and in full**, and record the run:
 
 ```
 python3 "${CLAUDE_PLUGIN_ROOT}/scripts/finanzas.py" corrida --config <config> --what transfer-log \
     --salida <estado>/corridas/salida-transfer-log.md \
-    --caso <AAAA-MM del corte> \
-    --nota "cambios, con acta y sin acta"
+    --caso <YYYY-MM of the cutoff> \
+    --nota "changes, with and without minutes"
 ```

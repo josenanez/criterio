@@ -1,13 +1,13 @@
 ---
 name: budget-record
-description: "La ficha del presupuesto: lo que el agente extrae de los documentos escritos —actas de aprobación y de traslado, lo que cada área declara, la versión que usa un informe, los compromisos del comité— con su cita. Úsalo al procesar un acta, una declaración de un área o el acta del comité anterior. Budget record, minutes, transfers, area statements."
+description: "The budget record: what the agent extracts from written documents —approval and transfer minutes, what each area declares, the version a report uses, the committee's commitments— with their citation. Use it when processing minutes, an area's statement or the previous committee's minutes. Budget record, minutes, transfers, area statements. Ficha del presupuesto, actas, traslados."
 ---
 
-# La ficha del presupuesto
+# The budget record
 
-Una por entidad y año: `<estado>/presupuesto/<AAAA>/ficha.json`. **La escribe el agente y nadie más**; el motor la lee y lo que calcula va a `resultados.json`.
+One per entity and year: `<estado>/presupuesto/<YYYY>/ficha.json`. **The agent writes it and nobody else does**; the engine processes it and what it calculates goes to `resultados.json`.
 
-## Qué lleva
+## What it carries
 
 ```json
 {
@@ -23,12 +23,14 @@ Una por entidad y año: `<estado>/presupuesto/<AAAA>/ficha.json`. **La escribe e
 }
 ```
 
-- **`minutes`**: cada acta con su tipo —`aprobacion`, `traslado`, `adicion`, `reduccion`—. La de aprobación dice qué versión aprueba; la de traslado, cada movimiento con su línea de origen, de destino y su valor, tal como lo dice el acta. El área y la línea se escriben como en el presupuesto.
-- **`area_statements`**: lo que un área afirma de su presupuesto —«estamos dentro»—, con la cita. El motor lo contrasta con los números y levanta `declared_vs_evidence` si no lo sostienen.
-- **`reports`**: la versión del presupuesto que usa un informe, si la dice.
-- **`committee_commitments`**: lo que el comité anterior dejó encargado, con su estado y la evidencia que lo prueba.
-- **`reviewed`**: un escrito de `30-proyecciones/` o `40-actas/` que leíste y no trae nada para la ficha, con su `source` y el motivo en `note`. Cada escrito de esas dos carpetas queda citado en algún campo: si no, `compute` lo devuelve en `record_issues` como documento sin extraer.
+The keys and the values `type`, `says` and `status` are the engine's and stay as shown; the rest is written as the document says it, in its language.
 
-## Las reglas
+- **`minutes`**: each set of minutes with its type —`aprobacion`, `traslado`, `adicion`, `reduccion`—. The approval one says which version it approves; the transfer one, each movement with its source line, its destination line and its amount, as the minutes say it. The area and the line are written as in the budget.
+- **`area_statements`**: what an area states about its budget —"we are within"—, with the citation. The engine checks it against the numbers and raises `declared_vs_evidence` if they do not support it.
+- **`reports`**: the budget version a report uses, if it says so.
+- **`committee_commitments`**: what the previous committee left assigned, with its status and the evidence that proves it.
+- **`reviewed`**: a document from `30-proyecciones/` or `40-actas/` that you processed and that brings nothing for the record, with its `source` and the reason in `note`. Every document in those two folders ends up cited in some field: if not, the engine returns it in `record_issues` as an unextracted document.
 
-Cada dato con su cita; un valor que el acta no dice no se calcula; «no encontrado» es una respuesta válida. Si `compute` trae `record_issues`, corrige la ficha y vuelve a calcular.
+## The rules
+
+Every piece of data with its citation; a value the minutes do not state is not calculated; "not found" is a valid answer. If the report brings `record_issues`, fix the record and run it again.

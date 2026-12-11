@@ -1,11 +1,11 @@
 ---
-description: Las ventas con tarjeta y por pasarela contra la liquidación del adquirente: lo que no se liquidó, el neto que no cuadra y la comisión sobre la tarifa pactada
-argument-hint: "[AAAA-MM] o vacío"
+description: Card and payment-gateway sales against the acquirer's settlement: what was not settled, the net that does not tie and the fee above the agreed rate
+argument-hint: "[YYYY-MM] or empty"
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash(python3:*), Bash(ls:*), Bash(mkdir:*)
 model: sonnet
 ---
 
-# /acquirer-check — Liquidaciones de adquirentes
+# /acquirer-check — Acquirer settlements
 
 > **Where the configuration is:** `.criterio/finanzas/<entidad>/config.json`, in the folder where the session runs; with a single entity configured it is that one, with several it is the one whose tax ID (NIT, RUC…) comes in the argument. It is written by `/criterio-finance:finance-setup`. If it does not exist, say so in one line and stop: do not look for it elsewhere or make it up.
 
@@ -17,25 +17,25 @@ model: sonnet
 
 > **Before producing anything:** run `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/finanzas.py" terminos --config <config>`. If they are not current, show its `en_corto` as is, with the link to the legal notice, and ask to run `/criterio-finance:finance-setup`, which records the acceptance: this command produces nothing without it.
 
-Cada carpeta de `70-operaciones/adquirentes/` es un adquirente o una pasarela: sus ventas contra su liquidación, y la tarifa pactada en `00-referencia/tarifas-adquirentes`. Aplica **acquirer-settlement**.
+Each folder in `70-operaciones/adquirentes/` is an acquirer or a gateway: its sales against its settlement, and the agreed rate in `00-referencia/tarifas-adquirentes`. Apply **acquirer-settlement**.
 
 ## Flow
 
 ```
-python3 "${CLAUDE_PLUGIN_ROOT}/scripts/finanzas.py" reporte --config <config> --period <AAAA-MM> --what acquirer-check
+python3 "${CLAUDE_PLUGIN_ROOT}/scripts/finanzas.py" reporte --config <config> --period <YYYY-MM> --what acquirer-check
 ```
 
-**El reporte lo escribe el motor**, en el formato común, y queda en `<estado>/cierre/<AAAA-MM>/reporte-acquirer-check.md`. Muéstralo tal cual. Lo que agregues va antes del encabezado, en dos o tres líneas, y no lleva cifras que el reporte no traiga.
+**The engine writes the report**, in the common format, and it stays in `<estado>/cierre/<YYYY-MM>/reporte-acquirer-check.md`. Show it as is. Whatever you add goes before the header, in two or three lines, and carries no figures the report does not bring.
 
-Si un adquirente no tiene tarifa en la referencia, dilo y pide el contrato o la tarifa a la persona; no la supongas.
+If an acquirer has no rate in the reference, say so and ask the person for the contract or the rate; do not assume it.
 
 ## Leave the run recorded
 
-Lo último, siempre. Escribe en `<estado>/corridas/salida-acquirer-check.md` **lo que le mostraste a la persona, tal cual y entero**, y registra la corrida:
+The last thing, always. Write in `<estado>/corridas/salida-acquirer-check.md` **what you showed the person, as is and in full**, and record the run:
 
 ```
 python3 "${CLAUDE_PLUGIN_ROOT}/scripts/finanzas.py" corrida --config <config> --what acquirer-check \
     --salida <estado>/corridas/salida-acquirer-check.md \
-    --caso <AAAA-MM> \
-    --nota "adquirentes revisados, lotes sin liquidar, netos distintos, comisiones sobre la tarifa"
+    --caso <YYYY-MM> \
+    --nota "acquirers checked, unsettled batches, mismatched nets, fees above the rate"
 ```

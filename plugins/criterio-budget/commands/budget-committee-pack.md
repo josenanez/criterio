@@ -1,11 +1,11 @@
 ---
-description: El material del comité de presupuesto como paquete de decisiones: cada una con su cifra, su cita y quién la toma
-argument-hint: "[AAAA-MM del corte] o vacío"
+description: The budget committee material as a pack of decisions: each one with its figure, its citation and who takes it
+argument-hint: "[YYYY-MM of the cutoff] or empty"
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash(python3:*), Bash(ls:*), Bash(mkdir:*)
 model: sonnet
 ---
 
-# /budget-committee-pack — El material del comité
+# /budget-committee-pack — The committee material
 
 > **Where the configuration is:** `.criterio/presupuesto/<entidad>/config.json`, in the folder where the session runs; with a single entity configured it is that one, with several it is the one whose tax ID (NIT, RUC…) comes in the argument. It is written by `/criterio-budget:budget-setup`. If it does not exist, say so in one line and stop: do not look for it elsewhere or make it up.
 
@@ -17,29 +17,29 @@ model: sonnet
 
 > **Before producing anything:** run `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/finanzas.py" terminos --config <config>`. If they are not current, show its `en_corto` as is, with the link to the legal notice, and ask to run `/criterio-budget:budget-setup`, which records the acceptance: this command produces nothing without it.
 
-Aplica **committee-pack**. Los puntos de decisión son las líneas sobre el umbral, las proyecciones sobre lo aprobado, los traslados sin acta y los compromisos del comité anterior con su evidencia.
+Apply **committee-pack**. The decision points are the lines over the threshold, the forecasts above what was approved, the transfers without minutes and the previous committee's commitments with their evidence.
 
 ## Flow
 
-**1.** Del acta del comité anterior en `40-actas/`, registra sus compromisos en `committee_commitments` de la ficha aplicando **budget-record**, con su estado y la evidencia que lo prueba.
+**1.** From the previous committee's minutes in `40-actas/`, record its commitments in `committee_commitments` in the record applying **budget-record**, with their status and the evidence that proves it.
 
-**2.** Calcula y muestra:
+**2.** Calculate and show:
 
 ```
-python3 "${CLAUDE_PLUGIN_ROOT}/scripts/finanzas.py" reporte --config <config> --year <AAAA> --period <AAAA-MM> --what budget-committee-pack
+python3 "${CLAUDE_PLUGIN_ROOT}/scripts/finanzas.py" reporte --config <config> --year <YYYY> --period <YYYY-MM> --what budget-committee-pack
 ```
 
-**El reporte lo escribe el motor**, en el formato común —encabezado, lo que hay que atender, el resultado, lo que no se pudo procesar, las preguntas que hiciste y las fuentes— y queda en `<estado>/presupuesto/<AAAA>/reporte-budget-committee-pack.md`. Muéstralo tal cual. Lo que agregues va antes del encabezado, en dos o tres líneas, y no lleva cifras que el reporte no traiga.
+**The engine writes the report**, in the common format —header, what needs attention, the result, what could not be processed, the questions you asked and the sources— and it stays in `<estado>/presupuesto/<YYYY>/reporte-budget-committee-pack.md`. Show it as is. Whatever you add goes before the header, in two or three lines, and carries no figures the report does not bring.
 
-**El paquete no recomienda la decisión.** Presenta cada punto con su cifra y su cita, y deja escrito quién decide; la decisión es del comité.
+**The pack does not recommend the decision.** It presents each point with its figure and its citation, and leaves written who decides; the decision belongs to the committee.
 
 ## Leave the run recorded
 
-Lo último, siempre. Escribe en `<estado>/corridas/salida-budget-committee-pack.md` **lo que le mostraste a la persona, tal cual y entero**, y registra la corrida:
+The last thing, always. Write in `<estado>/corridas/salida-budget-committee-pack.md` **what you showed the person, as is and in full**, and record the run:
 
 ```
 python3 "${CLAUDE_PLUGIN_ROOT}/scripts/finanzas.py" corrida --config <config> --what budget-committee-pack \
     --salida <estado>/corridas/salida-budget-committee-pack.md \
-    --caso <AAAA-MM del corte> \
-    --nota "puntos de decisión, compromisos del comité anterior"
+    --caso <YYYY-MM of the cutoff> \
+    --nota "decision points, previous committee commitments"
 ```

@@ -1,22 +1,22 @@
 ---
 name: forecast-method
-description: "Las dos proyecciones al cierre del año que calcula el motor —al ritmo y al plan—, sus supuestos, cómo se comparan con la proyección del área y cuándo una proyección está vencida. Úsalo al preparar la proyección o explicar por qué un área supera lo aprobado. Year-end forecast, run-rate, assumptions."
+description: "The two year-end forecasts the engine calculates —at run rate and at plan—, their assumptions, how they compare with the area's forecast and when a forecast is stale. Use it when preparing the forecast or explaining why an area exceeds what was approved. Year-end forecast, run-rate, assumptions. Proyección al cierre del año."
 ---
 
-# La proyección al cierre del año
+# The year-end forecast
 
-Tres cifras por área y línea, cada una con su supuesto escrito al lado:
+Three figures by area and line, each with its assumption written next to it:
 
-| Proyección | Supuesto |
+| Forecast | Assumption |
 |---|---|
-| **La del área** | La más reciente de `30-proyecciones/`, con su fecha en el nombre; la que entregó quien responde por la línea |
-| **Al ritmo** | El ejecutado más el mayor entre el promedio mensual por los meses que faltan y lo comprometido |
-| **Al plan** | El ejecutado más lo que falta del aprobado según su distribución mensual |
+| **The area's** | The most recent one in `30-proyecciones/`, with its date in the name; the one submitted by whoever answers for the line |
+| **At run rate** | Actuals plus the greater of the monthly average times the remaining months and what is committed |
+| **At plan** | Actuals plus what remains of the approved amount according to its monthly distribution |
 
-**Ninguna es la correcta por definición.** El ritmo supone que el año sigue como va; el plan, que lo que falta se gasta como se aprobó. La decisión de cuál usar es de una persona; el reporte deja los supuestos escritos para que pueda tomarla.
+**None is correct by definition.** The run rate assumes the year continues as it is going; the plan, that what remains is spent as approved. Which one to use is a person's decision; the report leaves the assumptions written so they can take it.
 
-## Las señales
+## The signals
 
-- `forecast_over_approved`: la proyección del área —o, si el área no entregó la suya, la calculada al ritmo— supera lo aprobado en el año.
-- `forecast_stale`: la proyección del área tiene más de `forecast_stale_days` (45 por defecto).
-- `budget_version_mismatch`: una proyección o un informe usa una versión del presupuesto distinta de la aprobada.
+- `forecast_over_approved`: the area's forecast —or, if the area did not submit one, the run-rate one— exceeds what was approved for the year.
+- `forecast_stale`: the area's forecast is older than `forecast_stale_days` (45 by default).
+- `budget_version_mismatch`: a forecast or a report uses a budget version other than the approved one.

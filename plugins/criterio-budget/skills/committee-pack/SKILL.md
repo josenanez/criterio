@@ -1,19 +1,19 @@
 ---
 name: committee-pack
-description: "El material del comité de presupuesto como paquete de decisiones: qué entra, cómo se presenta cada punto con su cifra y su cita, y los compromisos del comité anterior. Úsalo al preparar el comité de presupuesto. Budget committee pack, decisions."
+description: "The budget committee material as a pack of decisions: what goes in, how each point is presented with its figure and its citation, and the previous committee's commitments. Use it when preparing the budget committee. Budget committee pack, decisions. Comité de presupuesto."
 ---
 
-# El paquete del comité
+# The committee pack
 
-## Qué entra
+## What goes in
 
-Los puntos de decisión son las señales abiertas del presupuesto, en este orden:
+The decision points are the budget's open signals, in this order:
 
-1. Las proyecciones que superan lo aprobado.
-2. Las líneas cuya desviación pasa el umbral, y las que se acercan a lo aprobado con lo comprometido.
-3. Los traslados sin acta y las actas sin cambio aplicado.
-4. Los compromisos del comité anterior, con su estado y la evidencia que lo prueba.
+1. The forecasts that exceed what was approved.
+2. The lines whose variance exceeds the threshold, and the ones approaching what was approved with what is committed.
+3. Transfers without minutes and minutes without an applied change.
+4. The previous committee's commitments, with their status and the evidence that proves it.
 
-## Cómo se presenta cada punto
+## How each point is presented
 
-Con su cifra —que sale del motor—, su cita y quién decide. **El paquete no recomienda la decisión**: presenta lo que hay que decidir con lo que hace falta para decidirlo. Lo que el comité resuelva se registra en el acta, y en la corrida siguiente su compromiso entra en `committee_commitments`.
+With its figure —which comes from the engine—, its citation and who decides. **The pack does not recommend the decision**: it presents what has to be decided with what is needed to decide it. What the committee resolves is recorded in its minutes, and in the next run its commitment goes into `committee_commitments`.

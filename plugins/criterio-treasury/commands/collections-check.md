@@ -1,11 +1,11 @@
 ---
-description: El recaudo aplicado, la cartera contra la política de crédito y la gestión de cobranza contra sus promesas y los límites de contacto
-argument-hint: "[AAAA-MM del periodo] o vacío"
+description: The collections applied, the receivables against the credit policy and the collection activity against its promises and the contact limits
+argument-hint: "[YYYY-MM of the period] or empty"
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash(python3:*), Bash(ls:*), Bash(mkdir:*)
 model: sonnet
 ---
 
-# /collections-check — El recaudo y la cartera
+# /collections-check — Collections and receivables
 
 > **Where the configuration is:** `.criterio/tesoreria/<entidad>/config.json`, in the folder where the session runs; with a single entity configured it is that one, with several it is the one whose tax ID (NIT, RUC…) comes in the argument. It is written by `/criterio-treasury:treasury-setup`. If it does not exist, say so in one line and stop: do not look for it elsewhere or make it up.
 
@@ -19,25 +19,25 @@ model: sonnet
 
 > **Áurea never moves money, makes a payment, logs into a bank portal, negotiates with a bank or recommends an investment, a financing or a hedge.** She processes the exports the organization already has.
 
-En `60-tesoreria/recaudo/` del periodo: los pagos recibidos y su aplicación, la cartera al corte y las gestiones de cobro; los cupos, los días de mora y los límites de contacto, en la política de tesorería. Aplica **collection-record**, **receivables-aging** y **collection-management**.
+In the period's `60-tesoreria/recaudo/`: the payments received and how they were applied, the receivables at the cutoff and the collection activity; the credit limits, the days past due and the contact limits, in the treasury policy. Apply **collection-record**, **receivables-aging** and **collection-management**.
 
 ## Flow
 
 ```
-python3 "${CLAUDE_PLUGIN_ROOT}/scripts/finanzas.py" reporte --config <config> --period <AAAA-MM> --what collections-check
+python3 "${CLAUDE_PLUGIN_ROOT}/scripts/finanzas.py" reporte --config <config> --period <YYYY-MM> --what collections-check
 ```
 
-**El reporte lo escribe el motor**, en el formato común, y queda en `<estado>/tesoreria/<AAAA-MM>/reporte-collections-check.md`. Muéstralo tal cual. Lo que agregues va antes del encabezado, en dos o tres líneas, y no lleva cifras que el reporte no traiga.
+**The engine writes the report**, in the common format, and it stays in `<estado>/tesoreria/<YYYY-MM>/reporte-collections-check.md`. Show it as is. Whatever you add goes before the header, in two or three lines, and carries no figures the report does not bring.
 
-Si la política no trae cupos, días de mora o límites de contacto, dilo y pide a la persona que los fije; no los tomes de la ley ni los supongas. Áurea no aplica pagos, no contacta deudores ni califica clientes.
+If the policy does not bring credit limits, days past due or contact limits, say so and ask the person to set them; do not take them from the law or assume them. Áurea does not apply payments, contact debtors or rate customers.
 
 ## Leave the run recorded
 
-Lo último, siempre. Escribe en `<estado>/corridas/salida-collections-check.md` **lo que le mostraste a la persona, tal cual y entero**, y registra la corrida:
+The last thing, always. Write in `<estado>/corridas/salida-collections-check.md` **what you showed the person, as is and in full**, and record the run:
 
 ```
 python3 "${CLAUDE_PLUGIN_ROOT}/scripts/finanzas.py" corrida --config <config> --what collections-check \
     --salida <estado>/corridas/salida-collections-check.md \
-    --caso <AAAA-MM del periodo> \
-    --nota "pagos sin aplicar, cartera sobre el cupo o sin gestión, promesas incumplidas, contactos fuera de la política"
+    --caso <YYYY-MM of the period> \
+    --nota "unapplied payments, receivables over the limit or without follow-up, broken promises, contacts outside the policy"
 ```

@@ -1,14 +1,14 @@
 ---
-description: Lo que toca hoy en el cierre según su ventana — a diario mientras dura, semanal fuera de ella — y si no toca nada, se calla
-argument-hint: "[AAAA-MM-DD para simular otro día]"
+description: What is due today in the close according to its window — daily while it lasts, weekly outside it — and if nothing is due, it stays quiet
+argument-hint: "[YYYY-MM-DD to simulate another day]"
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash(python3:*), Bash(ls:*), Bash(mkdir:*)
 ---
 
-# /finance-wake — Lo que toca hoy
+# /finance-wake — What is due today
 
 > **First, before everything else —before looking for the configuration and the terms—, a single call:**
 > `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/finanzas.py" despertar --what finance-wake --registrar`
-> Pregunta a todas las configuraciones de este agente en la carpeta. **Si `callado` es verdadero, el motor ya dejó la corrida registrada: muestra su `linea` y termina ahí**, sin otra llamada. Si no, sigue con lo de abajo para cada entidad de `entidades` que no esté callada; si una trae `terminos_vigentes` falso, aplica primero la regla de los términos.
+> It asks every configuration of this agent in the folder. **If `callado` is true, the engine already recorded the run: show its `linea` and stop there**, with no other call. If not, go on with what follows for each entity in `entidades` that is not quiet; if one brings `terminos_vigentes` false, apply the terms rule first.
 
 > **Where the configuration is:** `.criterio/finanzas/<entidad>/config.json`, in the folder where the session runs; with a single entity configured it is that one, with several it is the one whose tax ID (NIT, RUC…) comes in the argument. It is written by `/criterio-finance:finance-setup`. If it does not exist, say so in one line and stop: do not look for it elsewhere or make it up.
 
@@ -20,50 +20,50 @@ allowed-tools: Read, Glob, Grep, Write, Edit, Bash(python3:*), Bash(ls:*), Bash(
 
 > **Before producing anything:** run `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/finanzas.py" terminos --config <config>`. If they are not current, show its `en_corto` as is, with the link to the legal notice, and ask to run `/criterio-finance:finance-setup`, which records the acceptance: this command produces nothing without it.
 
-> Este es el comando que invoca el reloj, no la persona. Puede correr sin nadie mirando.
+> This is the command the clock invokes, not the person. It may run with nobody watching.
 
-**Si no toca nada, no produce nada.** Callarse cuando no pasó nada es lo que hace que un agente que corre todos los días siga instalado el mes siguiente.
+**If nothing is due, it produces nothing.** Staying quiet when nothing happened is what keeps an agent that runs every day installed the following month.
 
 ## Flow
 
-**1. Pregunta qué toca.** Es aritmética de fechas, así que no la decidas tú:
+**1. Ask what is due.** It is date arithmetic, so do not decide it yourself:
 
 ```
 python3 "${CLAUDE_PLUGIN_ROOT}/scripts/finanzas.py" despertar --config <config>
 ```
 
-**2. Si `callado` es verdadero, termina aquí** —con una petición abierta nunca lo es—, en una línea: qué revisaste y cuándo vuelves.
+**2. If `callado` is true, stop here** —with an open request it never is—, in one line: what you checked and when you come back.
 
-**Las peticiones primero.** Si `peticiones` trae alguna —la dejó alguien en Rostrum, el portal—, respóndela antes de lo demás: di de quién es, qué pide y lo que los documentos y el último reporte responden, con su cita. Lo que pida criterio de una persona queda dicho como pregunta para ella. Si el asunto es *decidir*, alguien dejó una decisión —acepta, aprueba o asume algo, con su plazo—: no cambia ninguna señal ni se escribe en la ficha; di quién la tomó y cuándo, y qué documento la formaliza (el acta o la aprobación) para que el motor la procese en la próxima corrida. Cuando la respondas, márcala:
+**Requests first.** If `peticiones` brings any —someone left it in Rostrum, the portal—, answer it before anything else: say whose it is, what it asks for and what the documents and the last report answer, with its citation. Whatever calls for a person's judgment is stated as a question for them. If the subject is *decidir*, someone left a decision —they accept, approve or take on something, with its deadline—: it changes no signal and is not written in the record; say who took it and when, and which document formalizes it (the minutes or the approval) so the engine processes it in the next run. When you answer it, mark it:
 
 ```
-python3 "${CLAUDE_PLUGIN_ROOT}/scripts/finanzas.py" responder --config <config> --id <id de la petición> --respuesta "<lo que respondiste, en dos o tres frases, con su cita>"
+python3 "${CLAUDE_PLUGIN_ROOT}/scripts/finanzas.py" responder --config <config> --id <request id> --respuesta "<what you answered, in two or three sentences, with its citation>"
 ```
 
-**3. Si toca `close-scan`**, aplica **finance-intake** y haz el barrido:
+**3. If `close-scan` is due**, apply **finance-intake** and run the sweep:
 
 ```
 python3 "${CLAUDE_PLUGIN_ROOT}/scripts/finanzas.py" inventario --config <config>
 ```
 
-**4. Muestra el estado**, solo si hay señales nuevas o cambió algo:
+**4. Show the status**, only if there are new signals or something changed:
 
 ```
-python3 "${CLAUDE_PLUGIN_ROOT}/scripts/finanzas.py" reporte --config <config> --period <AAAA-MM> --what close-status
+python3 "${CLAUDE_PLUGIN_ROOT}/scripts/finanzas.py" reporte --config <config> --period <YYYY-MM> --what close-status
 ```
 
-**El reporte lo escribe el motor**, en el formato común —encabezado, lo que hay que atender, el resultado, lo que no se pudo procesar, las preguntas que hiciste y las fuentes— y queda en `<estado>/cierre/<AAAA-MM>/reporte-close-status.md`. Muéstralo tal cual. Lo que agregues va antes del encabezado, en dos o tres líneas, y no lleva cifras que el reporte no traiga.
+**The engine writes the report**, in the common format —header, what needs attention, the result, what could not be processed, the questions you asked and the sources— and it stays in `<estado>/cierre/<YYYY-MM>/reporte-close-status.md`. Show it as is. Whatever you add goes before the header, in two or three lines, and carries no figures the report does not bring.
 
 ## Leave the run recorded
 
-Lo último, siempre. Escribe en `<estado>/corridas/salida-finance-wake.md` **lo que le mostraste a la persona, tal cual y entero**, y registra la corrida:
+The last thing, always. Write in `<estado>/corridas/salida-finance-wake.md` **what you showed the person, as is and in full**, and record the run:
 
 ```
 python3 "${CLAUDE_PLUGIN_ROOT}/scripts/finanzas.py" corrida --config <config> --what finance-wake \
     --salida <estado>/corridas/salida-finance-wake.md \
-    --caso <AAAA-MM> \
-    --nota "qué tocaba y qué hizo"
+    --caso <YYYY-MM> \
+    --nota "what was due and what it did"
 ```
 
 
-Si hiciste el barrido, regístralo también como `close-scan` y el estado como `close-status`, con el mismo `--caso`: así la cadencia sabe que ya corrió hoy.
+If you ran the sweep, also record it as `close-scan` and the status as `close-status`, with the same `--caso`: that way the cadence knows it already ran today.

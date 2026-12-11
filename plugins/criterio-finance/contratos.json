@@ -28,7 +28,6 @@
     ],
     "script": [
      "arranque",
-     "compute",
      "corrida",
      "cuentas",
      "dejar-listo",
@@ -73,7 +72,6 @@
      "finance-intake"
     ],
     "script": [
-     "compute",
      "convertir",
      "corrida",
      "inventario",

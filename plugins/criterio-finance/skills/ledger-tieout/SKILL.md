@@ -1,17 +1,17 @@
 ---
 name: ledger-tieout
-description: "El cuadre del balance de comprobación y del libro mayor: débitos contra créditos, saldo inicial más movimientos contra saldo final, el mayor contra el balance cuenta por cuenta y los saldos contrarios a la naturaleza. Úsalo al revisar el cuadre del periodo o explicar una diferencia de una cuenta. Trial balance, general ledger tie-out."
+description: "The tie-out of the trial balance and the general ledger: debits against credits, opening balance plus movements against closing balance, the ledger against the trial balance account by account and the balances contrary to their nature. Use it when reviewing the period's tie-out or explaining an account's difference. Trial balance, general ledger tie-out. Cuadre del balance, libro mayor."
 ---
 
-# El cuadre
+# The tie-out
 
-El balance de comprobación (`10-contabilidad/balance-comprobacion`) y el libro mayor (`10-contabilidad/libro-mayor`) del periodo, contra sí mismos y entre ellos:
+The period's trial balance (`10-contabilidad/balance-comprobacion`) and general ledger (`10-contabilidad/libro-mayor`), against themselves and against each other:
 
-- **Débitos contra créditos** del balance. Si no suman lo mismo, `trial_balance_unbalanced`.
-- **Saldo inicial más débitos menos créditos contra saldo final**, cuenta por cuenta.
-- **El mayor contra el balance**, cuenta por cuenta: los movimientos del mayor de cada cuenta hoja del balance —incluidas sus subcuentas— contra sus débitos y créditos. Una cuenta con movimientos en el mayor que no está en el balance también es diferencia. Todo eso es `ledger_vs_trial_balance`.
-- **Saldos contrarios a la naturaleza**: un banco o un inventario que cierra en crédito, un proveedor que cierra en débito. La naturaleza es la que trae el propio balance (Siigo y Alegra la exportan) o la del plan de cuentas de la organización (`00-referencia/plan-de-cuentas`, columna `naturaleza`). Es `balance_contrary_to_nature` solo cuando la naturaleza es la de la cuenta —o la de un grupo de cuatro dígitos o más—: la de la clase (1, débito) no ve las cuentas correctoras, como la depreciación acumulada, y esas solo se listan. Un sobregiro o un inventario negativo pueden tener explicación; la señal pide que alguien la dé (CFO-17).
+- **Debits against credits** in the trial balance. If they do not add up to the same, `trial_balance_unbalanced`.
+- **Opening balance plus debits minus credits against closing balance**, account by account.
+- **The ledger against the trial balance**, account by account: the ledger movements of each leaf account in the trial balance —including its subaccounts— against its debits and credits. An account with ledger movements that is not in the trial balance is also a difference. All of that is `ledger_vs_trial_balance`.
+- **Balances contrary to their nature**: a bank or an inventory closing in credit, a supplier closing in debit. The nature is the one the trial balance itself brings (Siigo and Alegra export it) or the one in the organization's chart of accounts (`00-referencia/plan-de-cuentas`, column `naturaleza`). It is `balance_contrary_to_nature` only when the nature is the account's —or that of a group of four digits or more—: the class's (1, debit) does not see contra accounts, like accumulated depreciation, and those are only listed. An overdraft or a negative inventory may have an explanation; the signal asks someone to give it (CFO-17).
 
-La tolerancia es la de la configuración; si no la fija, la del país: en Colombia, la holgura de ±2,00 que el anexo técnico de la DIAN permite en valores monetarios (F-01, 5.2.1.1).
+The tolerance is the configuration's; if it does not set one, the country's: in Colombia, the ±2.00 margin the DIAN technical annex allows in monetary values (F-01, 5.2.1.1).
 
-Clara no registra ni corrige asientos.
+Clara does not post or correct journal entries.

@@ -1,11 +1,11 @@
 ---
-description: El índice del paquete del auditor: cada requerimiento con su respuesta, su soporte y su estado; no mueve ni copia archivos
-argument-hint: "[AAAA-MM] o vacío"
+description: The index of the auditor's pack: each request with its answer, its support and its status; it does not move or copy files
+argument-hint: "[YYYY-MM] or empty"
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash(python3:*), Bash(ls:*), Bash(mkdir:*)
 model: sonnet
 ---
 
-# /audit-pack — El paquete del auditor
+# /audit-pack — The auditor's pack
 
 > **Where the configuration is:** `.criterio/finanzas/<entidad>/config.json`, in the folder where the session runs; with a single entity configured it is that one, with several it is the one whose tax ID (NIT, RUC…) comes in the argument. It is written by `/criterio-finance:finance-setup`. If it does not exist, say so in one line and stop: do not look for it elsewhere or make it up.
 
@@ -17,33 +17,33 @@ model: sonnet
 
 > **Before producing anything:** run `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/finanzas.py" terminos --config <config>`. If they are not current, show its `en_corto` as is, with the link to the legal notice, and ask to run `/criterio-finance:finance-setup`, which records the acceptance: this command produces nothing without it.
 
-Aplica **audit-support**. El índice de requerimientos llega como una tabla del auditor en `50-auditoria/requerimientos/`; las respuestas van en `50-auditoria/respuestas/`, con el id del requerimiento al inicio del nombre.
+Apply **audit-support**. The request index arrives as an auditor's table in `50-auditoria/requerimientos/`; the answers go in `50-auditoria/respuestas/`, with the request id at the start of the name.
 
 ## Flow
 
-**1.** Si un requerimiento llegó en Word, PDF o correo y no está en la tabla, conviértelo y extráelo a `audit_requests` de la ficha aplicando **close-record**:
+**1.** If a request arrived in Word, PDF or email and is not in the table, convert it and extract it to `audit_requests` in the record, applying **close-record**:
 
 ```
-python3 "${CLAUDE_PLUGIN_ROOT}/scripts/finanzas.py" convertir --config <config> --caso <AAAA-MM>/50-auditoria
+python3 "${CLAUDE_PLUGIN_ROOT}/scripts/finanzas.py" convertir --config <config> --caso <YYYY-MM>/50-auditoria
 ```
 
-**2.** Calcula y muestra:
+**2.** Calculate and show:
 
 ```
-python3 "${CLAUDE_PLUGIN_ROOT}/scripts/finanzas.py" reporte --config <config> --period <AAAA-MM> --what audit-pack
+python3 "${CLAUDE_PLUGIN_ROOT}/scripts/finanzas.py" reporte --config <config> --period <YYYY-MM> --what audit-pack
 ```
 
-**El reporte lo escribe el motor**, en el formato común —encabezado, lo que hay que atender, el resultado, lo que no se pudo procesar, las preguntas que hiciste y las fuentes— y queda en `<estado>/cierre/<AAAA-MM>/reporte-audit-pack.md`. Muéstralo tal cual. Lo que agregues va antes del encabezado, en dos o tres líneas, y no lleva cifras que el reporte no traiga.
+**The engine writes the report**, in the common format —header, what needs attention, the result, what could not be processed, the questions you asked and the sources— and it stays in `<estado>/cierre/<YYYY-MM>/reporte-audit-pack.md`. Show it as is. Whatever you add goes before the header, in two or three lines, and carries no figures the report does not bring.
 
-El índice cita dónde está cada archivo; no lo mueve ni lo copia.
+The index cites where each file is; it does not move or copy it.
 
 ## Leave the run recorded
 
-Lo último, siempre. Escribe en `<estado>/corridas/salida-audit-pack.md` **lo que le mostraste a la persona, tal cual y entero**, y registra la corrida:
+The last thing, always. Write in `<estado>/corridas/salida-audit-pack.md` **what you showed the person, as is and in full**, and record the run:
 
 ```
 python3 "${CLAUDE_PLUGIN_ROOT}/scripts/finanzas.py" corrida --config <config> --what audit-pack \
     --salida <estado>/corridas/salida-audit-pack.md \
-    --caso <AAAA-MM> \
-    --nota "requerimientos, respondidos con soporte, vencidos"
+    --caso <YYYY-MM> \
+    --nota "requests, answered with support, overdue"
 ```

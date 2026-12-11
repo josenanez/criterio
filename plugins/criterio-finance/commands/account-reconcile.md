@@ -1,11 +1,11 @@
 ---
-description: Cada cuenta contra su auxiliar —cartera, proveedores, inventarios, activos fijos, intercompañías— con la diferencia y la antigüedad de sus partidas
-argument-hint: "[AAAA-MM] o vacío"
+description: Each account against its subledger —receivables, payables, inventory, fixed assets, intercompany— with the difference and the aging of its items
+argument-hint: "[YYYY-MM] or empty"
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash(python3:*), Bash(ls:*), Bash(mkdir:*)
 model: sonnet
 ---
 
-# /account-reconcile — Cuentas contra auxiliares
+# /account-reconcile — Accounts against subledgers
 
 > **Where the configuration is:** `.criterio/finanzas/<entidad>/config.json`, in the folder where the session runs; with a single entity configured it is that one, with several it is the one whose tax ID (NIT, RUC…) comes in the argument. It is written by `/criterio-finance:finance-setup`. If it does not exist, say so in one line and stop: do not look for it elsewhere or make it up.
 
@@ -17,25 +17,25 @@ model: sonnet
 
 > **Before producing anything:** run `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/finanzas.py" terminos --config <config>`. If they are not current, show its `en_corto` as is, with the link to the legal notice, and ask to run `/criterio-finance:finance-setup`, which records the acceptance: this command produces nothing without it.
 
-El mayor contra el auxiliar de cada cuenta, con la lógica de `bank-reconcile`. Aplica **reconciliation**. Los auxiliares van en `10-contabilidad/auxiliares/`, un archivo por cuenta con el número de la cuenta al inicio del nombre.
+The general ledger against each account's subledger, with the logic of `bank-reconcile`. Apply **reconciliation**. The subledgers go in `10-contabilidad/auxiliares/`, one file per account with the account number at the start of the name.
 
 ## Flow
 
 ```
-python3 "${CLAUDE_PLUGIN_ROOT}/scripts/finanzas.py" reporte --config <config> --period <AAAA-MM> --what account-reconcile
+python3 "${CLAUDE_PLUGIN_ROOT}/scripts/finanzas.py" reporte --config <config> --period <YYYY-MM> --what account-reconcile
 ```
 
-**El reporte lo escribe el motor**, en el formato común —encabezado, lo que hay que atender, el resultado, lo que no se pudo procesar, las preguntas que hiciste y las fuentes— y queda en `<estado>/cierre/<AAAA-MM>/reporte-account-reconcile.md`. Muéstralo tal cual. Lo que agregues va antes del encabezado, en dos o tres líneas, y no lleva cifras que el reporte no traiga.
+**The engine writes the report**, in the common format —header, what needs attention, the result, what could not be processed, the questions you asked and the sources— and it stays in `<estado>/cierre/<YYYY-MM>/reporte-account-reconcile.md`. Show it as is. Whatever you add goes before the header, in two or three lines, and carries no figures the report does not bring.
 
-Una cuenta de `accounts.reconcile` sin auxiliar en el periodo se señala como conciliación desactualizada. La consolidación de varias entidades no entra en esta versión.
+An account in `accounts.reconcile` without a subledger in the period is flagged as an outdated reconciliation. Consolidation of several entities is not part of this version.
 
 ## Leave the run recorded
 
-Lo último, siempre. Escribe en `<estado>/corridas/salida-account-reconcile.md` **lo que le mostraste a la persona, tal cual y entero**, y registra la corrida:
+The last thing, always. Write in `<estado>/corridas/salida-account-reconcile.md` **what you showed the person, as is and in full**, and record the run:
 
 ```
 python3 "${CLAUDE_PLUGIN_ROOT}/scripts/finanzas.py" corrida --config <config> --what account-reconcile \
     --salida <estado>/corridas/salida-account-reconcile.md \
-    --caso <AAAA-MM> \
+    --caso <YYYY-MM> \
     --nota "cuentas conciliadas, diferencias"
 ```

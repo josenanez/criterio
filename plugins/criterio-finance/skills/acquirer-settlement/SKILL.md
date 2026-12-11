@@ -1,28 +1,28 @@
 ---
 name: acquirer-settlement
-description: "Las ventas con tarjeta y por pasarela contra la liquidación del adquirente: cada lote con su liquidación dentro del plazo, el neto igual al bruto menos comisión, retención y contracargo, y la comisión contra la tarifa pactada. Úsalo al revisar liquidaciones de datáfonos, PSE o pasarelas de pago. Acquirer settlement, card processing fees, chargebacks."
+description: "Card and gateway sales against the acquirer's settlement: each batch with its settlement within the term, the net equal to the gross minus fee, withholding and chargeback, and the fee against the agreed rate. Use it when reviewing POS terminal, PSE or payment gateway settlements. Acquirer settlement, card processing fees, chargebacks. Liquidación de adquirentes, datáfonos, pasarelas."
 ---
 
-# Las liquidaciones de los adquirentes
+# The acquirers' settlements
 
-Una carpeta por adquirente o pasarela en `<AAAA-MM>/70-operaciones/adquirentes/<adquirente>/`:
+One folder per acquirer or gateway in `<YYYY-MM>/70-operaciones/adquirentes/<adquirente>/`:
 
-| Archivo | Qué es | Columnas |
+| File | What it is | Columns |
 |---|---|---|
-| `ventas.*` | Lo que vendieron los datáfonos o la pasarela | lote, valor; fecha |
-| `liquidacion.*` | Lo que el adquirente liquidó | lote, bruto, neto; comision, retencion, contracargo, fecha_abono |
+| `ventas.*` | What the POS terminals or the gateway sold | batch, amount; date |
+| `liquidacion.*` | What the acquirer settled | batch, gross, net; fee, withholding, chargeback, credit date |
 
-La tarifa pactada de cada adquirente está en `00-referencia/tarifas-adquirentes.*` (adquirente, comision_pct), con el mismo nombre de la carpeta. Sin tarifa, la comisión no se compara y el reporte lo dice.
+Each acquirer's agreed rate is in `00-referencia/tarifas-adquirentes.*` (adquirente, comision_pct), with the same name as the folder. Without a rate, the fee is not compared and the report says so.
 
-| Lo que encuentra | Señal |
+| What it finds | Signal |
 |---|---|
-| Un lote vendido sin liquidación después de `settlement_days` (5 por defecto) | `sale_unsettled` |
-| Un neto distinto del bruto menos comisión, retención y contracargo | `settlement_short` |
-| Una comisión que pasa la tarifa pactada | `fee_over_rate` |
-| Un adquirente sin ventas o sin liquidación del periodo | `reconciliation_stale` |
+| A batch sold without a settlement after `settlement_days` (5 by default) | `sale_unsettled` |
+| A net other than the gross minus fee, withholding and chargeback | `settlement_short` |
+| A fee above the agreed rate | `fee_over_rate` |
+| An acquirer without sales or without a settlement for the period | `reconciliation_stale` |
 
-Si la exportación nombra distinto las columnas, se registran en `columns.acquirer_sales` y `columns.acquirer_settlement`.
+If the export names the columns differently, they are recorded in `columns.acquirer_sales` and `columns.acquirer_settlement`.
 
-## Lo que no se hace
+## What is not done
 
-No se juzga si un contracargo procede ni se reclama al adquirente: el motor muestra la diferencia con su cita y la persona decide.
+Whether a chargeback is valid is not judged and nothing is claimed from the acquirer: the engine shows the difference with its citation and the person decides.

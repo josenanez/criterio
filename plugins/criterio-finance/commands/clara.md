@@ -43,17 +43,17 @@ carry —a period, a project, a path—, the command itself asks for it.
 
 | For | Command | What it does |
 |---|---|---|
-| Setup and rhythm · Setup | `/criterio-finance:finance-setup` | Deja a Clara lista sobre una entidad — mira la carpeta, hace las preguntas que ningún documento responde y muestra el primer estado del cierre |
-| Setup and rhythm · What is due today | `/criterio-finance:finance-wake` | Lo que toca hoy en el cierre según su ventana — a diario mientras dura, semanal fuera de ella — y si no toca nada, se calla |
-| Controller · What changed in the close | `/criterio-finance:close-scan` | Procesa lo que cambió en el periodo, actualiza la ficha del cierre y dice qué señales nuevas aparecieron |
-| Controller · Close status | `/criterio-finance:close-status` | El estado del cierre: lo declarado contra lo evidenciado, tarea por tarea del checklist, con la ruta crítica |
-| Controller · Bank reconciliation | `/criterio-finance:bank-reconcile` | La conciliación de cada cuenta bancaria del periodo, con sus partidas abiertas por antigüedad y la diferencia sin explicar |
-| Controller · Account reconciliation | `/criterio-finance:account-reconcile` | Cada cuenta contra su auxiliar —cartera, proveedores, inventarios, activos fijos, intercompañías— con la diferencia y la antigüedad de sus partidas |
-| Controller · Operational reconciliation | `/criterio-finance:ops-reconcile` | Las interfaces del core contra lo contabilizado, lote por lote, y las cuentas puente y por aplicar con su antigüedad y su responsable |
-| Controller · Acquirer settlements | `/criterio-finance:acquirer-check` | Las ventas con tarjeta y por pasarela contra la liquidación del adquirente: lo que no se liquidó, el neto que no cuadra y la comisión sobre la tarifa pactada |
-| Controller · Trial balance and ledger tie-out | `/criterio-finance:ledger-check` | El cuadre del balance de comprobación y del libro mayor, cuenta por cuenta, y los saldos contrarios a su naturaleza |
-| Controller · Electronic invoices | `/criterio-finance:einvoice-check` | Todas las facturas electrónicas del periodo contra la contabilidad —no una muestra—: sin registro, registros sin factura, diferencias y duplicados |
-| Controller · Auditor's package | `/criterio-finance:audit-pack` | El índice del paquete del auditor: cada requerimiento con su respuesta, su soporte y su estado; no mueve ni copia archivos |
+| Setup and rhythm · Setup | `/criterio-finance:finance-setup` | Gets Clara ready for an entity — looks at the folder, asks the questions no document answers and shows the first status of the close |
+| Setup and rhythm · What is due today | `/criterio-finance:finance-wake` | What is due today in the close according to its window — daily while it lasts, weekly outside it — and if nothing is due, it stays quiet |
+| Controller · What changed in the close | `/criterio-finance:close-scan` | Processes what changed in the period, updates the close record and says which new signals appeared |
+| Controller · Close status | `/criterio-finance:close-status` | The status of the close: what was declared against what is evidenced, task by task in the checklist, with the critical path |
+| Controller · Bank reconciliation | `/criterio-finance:bank-reconcile` | The reconciliation of each bank account for the period, with its open items by age and the unexplained difference |
+| Controller · Account reconciliation | `/criterio-finance:account-reconcile` | Each account against its subledger —receivables, payables, inventory, fixed assets, intercompany— with the difference and the aging of its items |
+| Controller · Operational reconciliation | `/criterio-finance:ops-reconcile` | The core system's interfaces against what was booked, batch by batch, and the suspense and unapplied accounts with their age and their owner |
+| Controller · Acquirer settlements | `/criterio-finance:acquirer-check` | Card and payment-gateway sales against the acquirer's settlement: what was not settled, the net that does not tie and the fee above the agreed rate |
+| Controller · Trial balance and ledger tie-out | `/criterio-finance:ledger-check` | The tie-out of the trial balance and the general ledger, account by account, and the balances contrary to their nature |
+| Controller · Electronic invoices | `/criterio-finance:einvoice-check` | Every electronic invoice of the period against the books —not a sample—: unrecorded, records without an invoice, differences and duplicates |
+| Controller · Auditor's package | `/criterio-finance:audit-pack` | The index of the auditor's pack: each request with its answer, its support and its status; it does not move or copy files |
 | Sharing · Share findings | `/criterio-finance:share-findings` | Builds a data-free summary of what this agent ran in this folder and asks whether you want to share it; nothing is sent |
 
 ## The other agents of the family

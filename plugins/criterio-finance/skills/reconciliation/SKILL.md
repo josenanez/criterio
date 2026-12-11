@@ -1,37 +1,37 @@
 ---
 name: reconciliation
-description: "Cómo concilia el motor: el extracto contra el auxiliar de libros en tres pasadas, la clasificación de cada partida abierta, la antigüedad, y el mayor contra el auxiliar de cada cuenta. Úsalo al conciliar bancos o cuentas, al explicar una partida abierta o una diferencia sin explicar. Bank reconciliation, account reconciliation, aging."
+description: "How the engine reconciles: the statement against the book subledger in three passes, the classification of each open item, the aging, and the ledger against each account's subledger. Use it when reconciling banks or accounts, or explaining an open item or an unexplained difference. Bank reconciliation, account reconciliation, aging. Conciliación bancaria, partidas abiertas."
 ---
 
-# La conciliación
+# The reconciliation
 
-## Bancos
+## Banks
 
-Una carpeta por cuenta en `<AAAA-MM>/20-bancos/`, `<banco>-<últimos 4 dígitos>`, con el **extracto** y el **auxiliar de libros** del periodo. Cada movimiento con fecha, valor (o débito y crédito), referencia y, si la trae, saldo.
+One folder per account in `<YYYY-MM>/20-bancos/`, `<banco>-<últimos 4 dígitos>`, with the period's **statement** and **book subledger**. Each movement with a date, an amount (or debit and credit), a reference and, if it brings one, a balance.
 
-El motor cruza en tres pasadas, y ninguna se salta:
+The engine matches in three passes, and none is skipped:
 
-1. **Referencia exacta y valor.**
-2. **Valor y fecha** dentro de la ventana de `bank_match_window_days` (5 días por defecto); si hay varias, la más cercana.
-3. **Valor solo**, cuando es único de los dos lados.
+1. **Exact reference and amount.**
+2. **Amount and date** within the `bank_match_window_days` window (5 days by default); if there are several, the closest.
+3. **Amount alone**, when it is unique on both sides.
 
-Lo que queda abierto se clasifica:
+What stays open is classified:
 
-| Queda en | Valor | Es |
+| Stays in | Amount | It is |
 |---|---|---|
-| Libros, no en el banco | positivo | consignación en tránsito |
-| Libros, no en el banco | negativo | cheque pendiente de cobro |
-| Banco, no en libros | positivo | nota crédito sin registrar |
-| Banco, no en libros | negativo | nota débito sin registrar |
+| Books, not in the bank | positive | deposit in transit |
+| Books, not in the bank | negative | outstanding check |
+| Bank, not in the books | positive | unrecorded credit note |
+| Bank, not in the books | negative | unrecorded debit note |
 
-Saldo según banco más consignaciones en tránsito menos cheques pendientes debe ser igual a saldo según libros más notas crédito menos notas débito sin registrar. **La diferencia sin explicar debe ser cero**; si no lo es, hay un cruce que no cerró y se señala.
+The bank balance plus deposits in transit minus outstanding checks must equal the book balance plus unrecorded credit notes minus unrecorded debit notes. **The unexplained difference must be zero**; if it is not, a match did not close and it is flagged.
 
-Cada partida abierta es `bank_unreconciled`; si además lleva más de `reconciling_item_days` (30 por defecto) a la fecha de corte, `reconciling_item_aged`. La antigüedad se muestra en tramos de 0–30, 31–60, 61–90 y más de 90 días. Una cuenta sin extracto o sin auxiliar del periodo es `reconciliation_stale`.
+Each open item is `bank_unreconciled`; if it has also been open longer than `reconciling_item_days` (30 by default) at the cutoff date, `reconciling_item_aged`. The aging is shown in buckets of 0–30, 31–60, 61–90 and more than 90 days. An account without a statement or subledger for the period is `reconciliation_stale`.
 
-## Cuentas contra auxiliares
+## Accounts against subledgers
 
-Un archivo por cuenta en `10-contabilidad/auxiliares/`, con el número de la cuenta al inicio del nombre, y una fila por partida abierta con su valor. El saldo del balance contra la suma del auxiliar; la diferencia mayor que la tolerancia es `account_unreconciled`, y una cuenta de `accounts.reconcile` sin auxiliar es `reconciliation_stale`.
+One file per account in `10-contabilidad/auxiliares/`, with the account number at the start of the name, and one row per open item with its amount. The trial balance against the sum of the subledger; a difference larger than the tolerance is `account_unreconciled`, and an account in `accounts.reconcile` without a subledger is `reconciliation_stale`.
 
-## Lo que no se hace
+## What is not done
 
-No se propone el asiento que cuadra una diferencia, ni se reclasifica una partida: se muestra y la decide una persona.
+The journal entry that would clear a difference is not proposed, and an item is not reclassified: it is shown and a person decides.

@@ -1,13 +1,13 @@
 ---
 name: close-record
-description: "La ficha del cierre: lo que el agente extrae de los documentos escritos —el estado declarado, los requerimientos que llegaron por correo o en Word, las facturas de Honduras, las preguntas que hizo— con su cita. Úsalo al registrar una declaración del estado del cierre, un requerimiento del auditor fuera de la tabla, una factura con CAI o las respuestas de la persona. Close record, declared status, audit requests, CAI invoices."
+description: "The close record: what the agent extracts from written documents —the declared status, requests that arrived by email or in Word, Honduras invoices, the questions it asked— with their citation. Use it when recording a statement about the status of the close, an auditor's request outside the table, an invoice with a CAI or the person's answers. Close record, declared status, audit requests, CAI invoices. Ficha del cierre, estado declarado."
 ---
 
-# La ficha del cierre
+# The close record
 
-Una por entidad y periodo: `<estado>/cierre/<AAAA-MM>/ficha.json`. **La escribe el agente y nadie más.** El motor la lee y no la reescribe; lo que calcula va a `resultados.json`, que el agente no toca. Así cada dato tiene un solo escritor.
+One per entity and period: `<estado>/cierre/<YYYY-MM>/ficha.json`. **The agent writes it and nobody else does.** The engine processes it and does not rewrite it; what it calculates goes to `resultados.json`, which the agent does not touch. That way each piece of data has a single writer.
 
-## Qué lleva
+## What it carries
 
 ```json
 {
@@ -26,14 +26,16 @@ Una por entidad y periodo: `<estado>/cierre/<AAAA-MM>/ficha.json`. **La escribe 
 }
 ```
 
-- **`declared`** es lo que alguien afirma sobre el estado del cierre, con la cita del documento y su fecha. Se registra tal cual: «cerrado», «en curso», «pendiente de ajustes». Si nadie lo declaró, el campo no va. Una declaración no es evidencia: el motor la compara contra las señales abiertas y, si dice cerrado y hay señales, levanta `declared_close_vs_evidence`.
-- **`audit_requests`** son los requerimientos que no vienen en la tabla del auditor. Cada uno con su id, la solicitud, la fecha, el vencimiento si lo dice y la cita.
-- **`invoices`** son las facturas de Honduras, que no tienen un XML (decisión 0024). Una por cada documento de `<AAAA-MM>/30-facturacion/emitidas/` y `recibidas/`, con el RTN del emisor y el número correlativo como llave —dos proveedores pueden tener el mismo número—, y los datos como los imprime la factura: la CAI, el rango autorizado (`from` y `to`), la fecha límite de emisión, la fecha de emisión, el RTN del emisor y del cliente, el subtotal gravado (`taxable`), el ISV y el total. Las cifras van como números, sin el símbolo de la moneda. En los demás países el campo no va: el motor procesa el XML.
-- **`questions`** son las preguntas que hiciste en la corrida y la respuesta que tomaste. El reporte las muestra.
+Values are recorded as the document writes them, in its language.
 
-## Las reglas
+- **`declared`** is what someone states about the status of the close, with the citation of the document and its date. It is recorded as is: "cerrado", "en curso", "pendiente de ajustes", "closed". If nobody declared it, the field is left out. A statement is not evidence: the engine compares it against the open signals and, if it says closed and there are signals, raises `declared_close_vs_evidence`.
+- **`audit_requests`** are the requests that do not come in the auditor's table. Each one with its id, the request, the date, the due date if it says one and the citation.
+- **`invoices`** are the Honduras invoices, which have no XML (decision 0024). One per document in `<YYYY-MM>/30-facturacion/emitidas/` and `recibidas/`, with the issuer's RTN and the sequential number as the key —two suppliers can have the same number—, and the data as the invoice prints it: the CAI, the authorized range (`from` and `to`), the issue deadline, the issue date, the RTN of the issuer and of the customer, the taxed subtotal (`taxable`), the ISV and the total. Amounts go as numbers, without the currency symbol. In the other countries the field is left out: the engine processes the XML.
+- **`questions`** are the questions you asked in the run and the answer you took. The report shows them.
 
-- **Cada dato con su cita**: la ruta del documento relativa a la carpeta de la entidad.
-- **Una fecha que nadie dijo no se calcula.** «Esta semana» no es una fecha: el campo queda vacío.
-- **«No encontrado» es una respuesta válida.** Un campo sin dato no se llena para que la ficha se vea completa.
-- Si `compute` devuelve `record_issues`, la ficha quedó contra estas reglas: corrígela y vuelve a calcular.
+## The rules
+
+- **Every piece of data with its citation**: the document's path relative to the entity's folder.
+- **A date nobody stated is not calculated.** "This week" is not a date: the field stays empty.
+- **"Not found" is a valid answer.** A field without data is not filled in to make the record look complete.
+- If the report returns `record_issues`, the record went against these rules: fix it and run it again.

@@ -1,10 +1,10 @@
 ---
-description: Procesa extractos, programa de pagos, flujo proyectado y el registro de deuda, y dice qué señales nuevas aparecieron en la tesorería
-argument-hint: "[AAAA-MM del periodo] o vacío"
+description: Processes statements, the payment schedule, the projected cash flow and the debt register, and says which new signals appeared in the treasury
+argument-hint: "[YYYY-MM of the period] or empty"
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash(python3:*), Bash(ls:*), Bash(mkdir:*)
 ---
 
-# /treasury-scan — Lo que cambió en la tesorería
+# /treasury-scan — What changed in the treasury
 
 > **Where the configuration is:** `.criterio/tesoreria/<entidad>/config.json`, in the folder where the session runs; with a single entity configured it is that one, with several it is the one whose tax ID (NIT, RUC…) comes in the argument. It is written by `/criterio-treasury:treasury-setup`. If it does not exist, say so in one line and stop: do not look for it elsewhere or make it up.
 
@@ -20,33 +20,31 @@ allowed-tools: Read, Glob, Grep, Write, Edit, Bash(python3:*), Bash(ls:*), Bash(
 
 ## Flow
 
-**1. El inventario**, contra el de la corrida anterior. Aplica **finance-intake**:
+**1. The inventory**, against the previous run's. Apply **finance-intake**:
 
 ```
 python3 "${CLAUDE_PLUGIN_ROOT}/scripts/finanzas.py" inventario --config <config>
 ```
 
-Los extractos, el programa de pagos, el flujo proyectado, la política, la matriz de firmas, el registro de la deuda y los covenants son tablas: **no se extraen**, las procesa el motor.
+The statements, the payment schedule, the projected cash flow, the policy, the signature matrix, the debt register and the covenants are tables: **they are not extracted**, the engine processes them.
 
-**2. Calcula y muestra:**
-
-```
-python3 "${CLAUDE_PLUGIN_ROOT}/scripts/finanzas.py" compute --config <config> --period <AAAA-MM>
-```
+**2. Calculate and show:**
 
 ```
-python3 "${CLAUDE_PLUGIN_ROOT}/scripts/finanzas.py" reporte --config <config> --period <AAAA-MM> --what treasury-scan
+python3 "${CLAUDE_PLUGIN_ROOT}/scripts/finanzas.py" reporte --config <config> --period <YYYY-MM> --what treasury-scan --revisar
 ```
 
-**El reporte lo escribe el motor**, en el formato común —encabezado, lo que hay que atender, el resultado, lo que no se pudo procesar, las preguntas que hiciste y las fuentes— y queda en `<estado>/tesoreria/<AAAA-MM>/reporte-treasury-scan.md`. Muéstralo tal cual. Lo que agregues va antes del encabezado, en dos o tres líneas, y no lleva cifras que el reporte no traiga.
+If it returns `record_issues` instead of the report, fix that part of the record and run it again: the report is only written when every record is sound.
+
+**The engine writes the report**, in the common format —header, what needs attention, the result, what could not be processed, the questions you asked and the sources— and it stays in `<estado>/tesoreria/<YYYY-MM>/reporte-treasury-scan.md`. Show it as is. Whatever you add goes before the header, in two or three lines, and carries no figures the report does not bring.
 
 ## Leave the run recorded
 
-Lo último, siempre. Escribe en `<estado>/corridas/salida-treasury-scan.md` **lo que le mostraste a la persona, tal cual y entero**, y registra la corrida:
+The last thing, always. Write in `<estado>/corridas/salida-treasury-scan.md` **what you showed the person, as is and in full**, and record the run:
 
 ```
 python3 "${CLAUDE_PLUGIN_ROOT}/scripts/finanzas.py" corrida --config <config> --what treasury-scan \
     --salida <estado>/corridas/salida-treasury-scan.md \
-    --caso <AAAA-MM del periodo> \
-    --nota "archivos nuevos o cambiados, señales"
+    --caso <YYYY-MM of the period> \
+    --nota "new or changed files, signals"
 ```

@@ -1,34 +1,34 @@
 ---
 name: close-checklist
-description: "El checklist del cierre: el modelo de columnas, cómo se prueba cada tarea con su soporte, el calendario en días hábiles y el checklist recomendado por industria como borrador. Úsalo al cargar o revisar el checklist, al explicar por qué una tarea cumplida no tiene evidencia o al recomendar uno. Month-end close checklist, evidence, critical path."
+description: "The close checklist: the column model, how each task is proven with its support, the calendar in business days and the recommended checklist by industry as a draft. Use it when loading or reviewing the checklist, explaining why a task marked done has no evidence or recommending one. Month-end close checklist, evidence, critical path. Checklist del cierre, evidencia, ruta crítica."
 ---
 
-# El checklist del cierre
+# The close checklist
 
-## El modelo
+## The model
 
-Una hoja en `00-referencia/checklist-cierre.xlsx` (o `.csv`) con estas columnas:
+A sheet in `00-referencia/checklist-cierre.xlsx` (or `.csv`) with these columns:
 
-| Columna | Qué lleva | Obligatoria |
+| Column | What it carries | Required |
 |---|---|---|
-| `id` | Identificador único de la tarea, por ejemplo `C-07` | Sí |
-| `tarea` | Qué se hace | Sí |
-| `area` | Contabilidad, tesorería, impuestos, nómina… | No |
-| `responsable` | Una persona, no un área | Sí |
-| `dia_limite` | Día hábil del cierre en que vence (`D+3`) o una fecha | Sí |
-| `depende_de` | Ids de las tareas que tienen que estar antes | No |
-| `evidencia_esperada` | Qué documento la prueba | No |
-| `criticidad` | Alta, media o baja | No (media) |
-| `estado` | Lo que declara el equipo: cumplida, en curso, pendiente | No |
+| `id` | The task's unique identifier, for example `C-07` | Yes |
+| `tarea` | What is done | Yes |
+| `area` | Accounting, treasury, taxes, payroll… | No |
+| `responsable` | A person, not an area | Yes |
+| `dia_limite` | The close business day it is due (`D+3`) or a date | Yes |
+| `depende_de` | Ids of the tasks that must come first | No |
+| `evidencia_esperada` | Which document proves it | No |
+| `criticidad` | High, medium or low | No (medium) |
+| `estado` | What the team declares: done, in progress, pending | No |
 
-`D+3` es el tercer día hábil después del fin de mes, sin sábados, domingos ni los festivos de `holidays` en la configuración.
+`D+3` is the third business day after month end, without Saturdays, Sundays or the holidays in `holidays` in the configuration.
 
-## Cuándo una tarea está cumplida
+## When a task is done
 
-**Cuando un soporte lo prueba**: un archivo en `<AAAA-MM>/40-soportes/` cuyo nombre empieza por el id de la tarea (`C-07-conciliacion-firmada.pdf`). Que la columna `estado` diga cumplida no la cierra: queda *cumplida sin evidencia* y se señala `close_task_done_without_evidence`. Una tarea sin evidencia después de su día límite es `close_task_overdue`; una que espera a otra sin evidencia queda *bloqueada por otra*.
+**When a support proves it**: a file in `<YYYY-MM>/40-soportes/` whose name starts with the task id (`C-07-conciliacion-firmada.pdf`). The `estado` column saying done does not close it: it stays *done without evidence* and `close_task_done_without_evidence` is raised. A task without evidence after its due day is `close_task_overdue`; one waiting for another without evidence stays *blocked by another*.
 
-El avance se calcula con evidencia y declarado, los dos ponderados por criticidad (alta 3, media 2, baja 1), y la ruta crítica es la cadena más larga de tareas sin evidencia siguiendo sus dependencias.
+Progress is calculated with evidence and as declared, both weighted by criticality (high 3, medium 2, low 1), and the critical path is the longest chain of tasks without evidence following their dependencies.
 
-## El checklist recomendado
+## The recommended checklist
 
-Si la organización no tiene uno, Clara ofrece el de `references/checklist-recomendado.csv`: las tareas comunes a cualquier cierre y las propias de cada industria de las pruebas —banca, cooperativas, retail y minería—. **Es un borrador**: no es una norma ni lo exige ninguna. Se activa con `checklist.source: "recomendado"` e `checklist.industry` en la configuración, y mientras una persona no lo apruebe (`checklist.approved: true`) el reporte lo dice. Los responsables vienen por rol; la persona los cambia por nombres.
+If the organization has none, Clara offers the one in `references/checklist-recomendado.csv`: the tasks common to any close and those of each test industry —banking, credit cooperatives, retail and mining—. **It is a draft**: it is not a rule and no rule requires it. It is turned on with `checklist.source: "recomendado"` and `checklist.industry` in the configuration, and until a person approves it (`checklist.approved: true`) the report says so. Owners come by role; the person changes them to names.

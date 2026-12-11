@@ -1,22 +1,22 @@
 ---
 name: suspense-accounts
-description: "Las cuentas puente, transitorias y por aplicar: cada partida con su antigüedad y la cuenta con su responsable. Úsalo al revisar partidas por aplicar, consignaciones sin identificar o traslados que no se cerraron, o al configurar qué cuentas son puente. Suspense accounts, clearing accounts, unapplied items, aging."
+description: "Suspense, transitory and unapplied accounts: each item with its age and the account with its owner. Use it when reviewing unapplied items, unidentified deposits or transfers that were not closed, or when configuring which accounts are suspense accounts. Suspense accounts, clearing accounts, unapplied items, aging. Cuentas puente, partidas por aplicar."
 ---
 
-# Las cuentas puente y por aplicar
+# Suspense and unapplied accounts
 
-Las cuentas son las de `accounts.suspense` en la configuración, por prefijo (como `2905` o `1690`), y sus partidas, el auxiliar de cada una en `<AAAA-MM>/10-contabilidad/auxiliares/`, con el número de la cuenta al inicio del nombre: fecha, documento, descripción y valor.
+The accounts are those in `accounts.suspense` in the configuration, by prefix (like `2905` or `1690`), and their items, each one's subledger in `<YYYY-MM>/10-contabilidad/auxiliares/`, with the account number at the start of the name: date, document, description and amount.
 
-El responsable de cada cuenta sale de `00-referencia/responsables-cuentas.*` (cuenta, responsable); el prefijo más largo que coincide es el que manda.
+Each account's owner comes from `00-referencia/responsables-cuentas.*` (cuenta, responsable); the longest matching prefix is the one that counts.
 
-| Lo que encuentra | Señal |
+| What it finds | Signal |
 |---|---|
-| Una partida con más días que `suspense_item_days` (30 por defecto) a la fecha de corte | `suspense_item_aged` |
-| Una cuenta con partidas y sin responsable en la referencia | `suspense_without_owner` |
-| Una cuenta de la configuración sin auxiliar del periodo | `reconciliation_stale` |
+| An item older than `suspense_item_days` (30 by default) at the cutoff date | `suspense_item_aged` |
+| An account with items and without an owner in the reference | `suspense_without_owner` |
+| An account in the configuration without a subledger for the period | `reconciliation_stale` |
 
-El reporte muestra cada cuenta con su saldo y sus partidas en tramos de 0–30, 31–60, 61–90 y más de 90 días.
+The report shows each account with its balance and its items in buckets of 0–30, 31–60, 61–90 and more than 90 days.
 
-## Lo que no se hace
+## What is not done
 
-No se aplica una partida a un cliente ni se reclasifica: la cuenta puente se muestra con su responsable y la decide esa persona.
+An item is not applied to a customer or reclassified: the suspense account is shown with its owner and that person decides.

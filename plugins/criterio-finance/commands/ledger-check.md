@@ -1,11 +1,11 @@
 ---
-description: El cuadre del balance de comprobación y del libro mayor, cuenta por cuenta, y los saldos contrarios a su naturaleza
-argument-hint: "[AAAA-MM] o vacío"
+description: The tie-out of the trial balance and the general ledger, account by account, and the balances contrary to their nature
+argument-hint: "[YYYY-MM] or empty"
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash(python3:*), Bash(ls:*), Bash(mkdir:*)
 model: sonnet
 ---
 
-# /ledger-check — El cuadre
+# /ledger-check — The tie-out
 
 > **Where the configuration is:** `.criterio/finanzas/<entidad>/config.json`, in the folder where the session runs; with a single entity configured it is that one, with several it is the one whose tax ID (NIT, RUC…) comes in the argument. It is written by `/criterio-finance:finance-setup`. If it does not exist, say so in one line and stop: do not look for it elsewhere or make it up.
 
@@ -17,25 +17,25 @@ model: sonnet
 
 > **Before producing anything:** run `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/finanzas.py" terminos --config <config>`. If they are not current, show its `en_corto` as is, with the link to the legal notice, and ask to run `/criterio-finance:finance-setup`, which records the acceptance: this command produces nothing without it.
 
-Débitos contra créditos; saldo inicial más movimientos contra saldo final; el mayor contra el balance, cuenta por cuenta; y los saldos contrarios a la naturaleza que declara el plan de cuentas de la organización. Aplica **ledger-tieout**.
+Debits against credits; opening balance plus movements against closing balance; the ledger against the trial balance, account by account; and the balances contrary to the nature declared by the organization's chart of accounts. Apply **ledger-tieout**.
 
 ## Flow
 
 ```
-python3 "${CLAUDE_PLUGIN_ROOT}/scripts/finanzas.py" reporte --config <config> --period <AAAA-MM> --what ledger-check
+python3 "${CLAUDE_PLUGIN_ROOT}/scripts/finanzas.py" reporte --config <config> --period <YYYY-MM> --what ledger-check
 ```
 
-**El reporte lo escribe el motor**, en el formato común —encabezado, lo que hay que atender, el resultado, lo que no se pudo procesar, las preguntas que hiciste y las fuentes— y queda en `<estado>/cierre/<AAAA-MM>/reporte-ledger-check.md`. Muéstralo tal cual. Lo que agregues va antes del encabezado, en dos o tres líneas, y no lleva cifras que el reporte no traiga.
+**The engine writes the report**, in the common format —header, what needs attention, the result, what could not be processed, the questions you asked and the sources— and it stays in `<estado>/cierre/<YYYY-MM>/reporte-ledger-check.md`. Show it as is. Whatever you add goes before the header, in two or three lines, and carries no figures the report does not bring.
 
-Un saldo contrario a la naturaleza no es una señal: se lista para que alguien lo mire, porque puede tener explicación. Clara no registra asientos ni los corrige.
+A balance contrary to its nature is not a signal: it is listed for someone to look at, because it may have an explanation. Clara does not post or correct journal entries.
 
 ## Leave the run recorded
 
-Lo último, siempre. Escribe en `<estado>/corridas/salida-ledger-check.md` **lo que le mostraste a la persona, tal cual y entero**, y registra la corrida:
+The last thing, always. Write in `<estado>/corridas/salida-ledger-check.md` **what you showed the person, as is and in full**, and record the run:
 
 ```
 python3 "${CLAUDE_PLUGIN_ROOT}/scripts/finanzas.py" corrida --config <config> --what ledger-check \
     --salida <estado>/corridas/salida-ledger-check.md \
-    --caso <AAAA-MM> \
-    --nota "diferencia general, cuentas con diferencia"
+    --caso <YYYY-MM> \
+    --nota "overall difference, accounts with a difference"
 ```

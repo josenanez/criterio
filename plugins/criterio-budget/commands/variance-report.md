@@ -1,11 +1,11 @@
 ---
-description: Aprobado, ejecutado, comprometido, disponible y desviación por área y línea, contra la versión aprobada
-argument-hint: "[AAAA-MM del corte] o vacío"
+description: Approved, spent, committed, available and variance by area and line, against the approved version
+argument-hint: "[YYYY-MM of the cutoff] or empty"
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash(python3:*), Bash(ls:*), Bash(mkdir:*)
 model: sonnet
 ---
 
-# /variance-report — Ejecución contra presupuesto
+# /variance-report — Budget against actuals
 
 > **Where the configuration is:** `.criterio/presupuesto/<entidad>/config.json`, in the folder where the session runs; with a single entity configured it is that one, with several it is the one whose tax ID (NIT, RUC…) comes in the argument. It is written by `/criterio-budget:budget-setup`. If it does not exist, say so in one line and stop: do not look for it elsewhere or make it up.
 
@@ -17,25 +17,25 @@ model: sonnet
 
 > **Before producing anything:** run `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/finanzas.py" terminos --config <config>`. If they are not current, show its `en_corto` as is, with the link to the legal notice, and ask to run `/criterio-budget:budget-setup`, which records the acceptance: this command produces nothing without it.
 
-Aplica **variance-analysis**. Por área y línea: aprobado en el año, aprobado al corte —con la distribución mensual si la versión la trae; si no, el reporte lo dice—, ejecutado, comprometido, disponible y desviación.
+Apply **variance-analysis**. By area and line: approved for the year, approved to the cutoff —with the monthly distribution if the version brings it; if not, the report says so—, spent, committed, available and variance.
 
 ## Flow
 
 ```
-python3 "${CLAUDE_PLUGIN_ROOT}/scripts/finanzas.py" reporte --config <config> --year <AAAA> --period <AAAA-MM> --what variance-report
+python3 "${CLAUDE_PLUGIN_ROOT}/scripts/finanzas.py" reporte --config <config> --year <YYYY> --period <YYYY-MM> --what variance-report
 ```
 
-**El reporte lo escribe el motor**, en el formato común —encabezado, lo que hay que atender, el resultado, lo que no se pudo procesar, las preguntas que hiciste y las fuentes— y queda en `<estado>/presupuesto/<AAAA>/reporte-variance-report.md`. Muéstralo tal cual. Lo que agregues va antes del encabezado, en dos o tres líneas, y no lleva cifras que el reporte no traiga.
+**The engine writes the report**, in the common format —header, what needs attention, the result, what could not be processed, the questions you asked and the sources— and it stays in `<estado>/presupuesto/<YYYY>/reporte-variance-report.md`. Show it as is. Whatever you add goes before the header, in two or three lines, and carries no figures the report does not bring.
 
-Si un área declaró que está dentro del presupuesto y los números no lo sostienen, el reporte lo muestra como señal: **la diferencia entre lo declarado y lo calculado es el hallazgo**. Tomás no declara el estado del presupuesto de nadie.
+If an area declared it is within budget and the numbers do not support it, the report shows it as a signal: **the difference between what was declared and what was calculated is the finding**. Tomás does not declare anyone's budget status.
 
 ## Leave the run recorded
 
-Lo último, siempre. Escribe en `<estado>/corridas/salida-variance-report.md` **lo que le mostraste a la persona, tal cual y entero**, y registra la corrida:
+The last thing, always. Write in `<estado>/corridas/salida-variance-report.md` **what you showed the person, as is and in full**, and record the run:
 
 ```
 python3 "${CLAUDE_PLUGIN_ROOT}/scripts/finanzas.py" corrida --config <config> --what variance-report \
     --salida <estado>/corridas/salida-variance-report.md \
-    --caso <AAAA-MM del corte> \
-    --nota "líneas sobre el umbral, gasto sin línea"
+    --caso <YYYY-MM of the cutoff> \
+    --nota "lines over the threshold, spending without a line"
 ```

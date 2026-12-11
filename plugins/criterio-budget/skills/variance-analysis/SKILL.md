@@ -1,28 +1,28 @@
 ---
 name: variance-analysis
-description: "Cómo se calcula la ejecución contra el presupuesto: la versión aprobada, el aprobado al corte, lo ejecutado desde la contabilidad con el mapeo de cuentas, lo comprometido, lo disponible y la desviación. Úsalo al preparar el informe de ejecución o explicar una desviación. Budget vs actual, variance, commitments."
+description: "How actuals against the budget are calculated: the approved version, approved to the cutoff, actuals from the books with the account mapping, committed, available and variance. Use it when preparing the actuals report or explaining a variance. Budget vs actual, variance, commitments. Ejecución presupuestal, desviación."
 ---
 
-# La ejecución contra el presupuesto
+# Actuals against the budget
 
-## Las piezas
+## The pieces
 
-- **La versión vigente**: la más reciente de `presupuesto-<AAAA>/10-aprobado/`, salvo que la configuración fije otra en `budget.approved_version`. Cada versión lleva `v<N>` y su fecha en el nombre, y por fila `area`, `linea` y los doce meses (`ene` a `dic`) o un `total`. Que cada cambio respecto de la versión anterior tenga su acta lo revisa `transfer-log`.
-- **Lo ejecutado** sale de `10-contabilidad/` de cada periodo del año hasta el corte: los movimientos de las cuentas de gasto (`budget.expense_prefixes`, 5, 6 y 7 por defecto), débito menos crédito, llevados a su línea con `00-referencia/mapeo-presupuesto` (cuenta, centro de costo, área, línea). Tomás no recalcula la contabilidad: usa la que cerró Clara.
-- **Lo comprometido**: el saldo por ejecutar del archivo más reciente de `20-compromisos/`.
+- **The current version**: the most recent one in `presupuesto-<YYYY>/10-aprobado/`, unless the configuration sets another in `budget.approved_version`. Each version carries `v<N>` and its date in the name, and per row `area`, `linea` and the twelve months (`ene` to `dic`) or a `total`. `transfer-log` checks that each change against the previous version has its minutes.
+- **Actuals** come from each period's `10-contabilidad/` of the year up to the cutoff: the movements of the expense accounts (`budget.expense_prefixes`, 5, 6 and 7 by default), debit minus credit, mapped to their line with `00-referencia/mapeo-presupuesto` (account, cost center, area, line). Tomás does not recalculate the books: he uses the ones Clara closed.
+- **Committed**: the balance still to be spent in the most recent file in `20-compromisos/`.
 
-## Las cifras, por área y línea
+## The figures, by area and line
 
-| Cifra | Cómo |
+| Figure | How |
 |---|---|
-| Aprobado al corte | La suma de los meses hasta el corte; sin distribución mensual, la proporción del año, y el reporte lo dice |
-| Disponible | Aprobado del año menos ejecutado menos comprometido |
-| Desviación | Ejecutado menos aprobado al corte, y su porcentaje |
+| Approved to the cutoff | The sum of the months up to the cutoff; without a monthly distribution, the year's proportion, and the report says so |
+| Available | Approved for the year minus actuals minus committed |
+| Variance | Actuals minus approved to the cutoff, and its percentage |
 
-## Las señales
+## The signals
 
-- `variance_over_threshold`: la desviación pasa de `variance_pct` (10 % por defecto), por encima o por debajo.
-- `committed_near_approved`: ejecutado más comprometido llega a `committed_pct` (95 %) de lo aprobado en el año.
-- `spend_without_budget_line`: gasto que el mapeo no lleva a ninguna línea, o compromiso en una línea que el presupuesto no tiene.
-- `declared_vs_evidence`: el área se declara dentro del presupuesto y alguna de sus líneas pasa el umbral o su proyección supera lo aprobado.
-- `project_budget_mismatch`: si la organización usa la familia PMO, el presupuesto aprobado en la ficha de un proyecto (`money.approved`) no es el de la línea con su código.
+- `variance_over_threshold`: the variance exceeds `variance_pct` (10 % by default), above or below.
+- `committed_near_approved`: actuals plus committed reach `committed_pct` (95 %) of what was approved for the year.
+- `spend_without_budget_line`: spending the mapping takes to no line, or a commitment on a line the budget does not have.
+- `declared_vs_evidence`: the area declares itself within budget and one of its lines exceeds the threshold or its forecast exceeds what was approved.
+- `project_budget_mismatch`: if the organization uses the PMO family, the budget approved in a project's record (`money.approved`) is not that of the line with its code.

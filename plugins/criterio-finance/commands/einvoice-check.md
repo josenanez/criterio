@@ -1,11 +1,11 @@
 ---
-description: Todas las facturas electrónicas del periodo contra la contabilidad —no una muestra—: sin registro, registros sin factura, diferencias y duplicados
-argument-hint: "[AAAA-MM] o vacío"
+description: Every electronic invoice of the period against the books —not a sample—: unrecorded, records without an invoice, differences and duplicates
+argument-hint: "[YYYY-MM] or empty"
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash(python3:*), Bash(ls:*), Bash(mkdir:*)
 model: sonnet
 ---
 
-# /einvoice-check — Facturas contra contabilidad
+# /einvoice-check — Invoices against the books
 
 > **Where the configuration is:** `.criterio/finanzas/<entidad>/config.json`, in the folder where the session runs; with a single entity configured it is that one, with several it is the one whose tax ID (NIT, RUC…) comes in the argument. It is written by `/criterio-finance:finance-setup`. If it does not exist, say so in one line and stop: do not look for it elsewhere or make it up.
 
@@ -17,43 +17,43 @@ model: sonnet
 
 > **Before producing anything:** run `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/finanzas.py" terminos --config <config>`. If they are not current, show its `en_corto` as is, with the link to the legal notice, and ask to run `/criterio-finance:finance-setup`, which records the acceptance: this command produces nothing without it.
 
-Cada XML de `30-facturacion/` se procesa con la estructura oficial de su país —la de cada lector, con su fuente, está en **einvoice-matching**— y se cruza con los registros de las cuentas de ventas, compras e IVA de la configuración. Aplica **einvoice-matching**.
+Each XML in `30-facturacion/` is processed with its country's official structure —each reader's, with its source, is in **einvoice-matching**— and matched against the entries of the sales, purchases and VAT accounts in the configuration. Apply **einvoice-matching**.
 
-**En Honduras no hay XML** (decisión 0024): antes del cruce, cada factura de `30-facturacion/` que no esté en la ficha del cierre se convierte y se extrae a `invoices` aplicando **close-record**, con su CAI, su rango autorizado y su fecha límite de emisión:
+**Honduras has no XML** (decision 0024): before the matching, each invoice in `30-facturacion/` that is not in the close record is converted and extracted to `invoices` applying **close-record**, with its CAI, its authorized range and its issue deadline:
 
 ```
-python3 "${CLAUDE_PLUGIN_ROOT}/scripts/finanzas.py" convertir --config <config> --caso <AAAA-MM>/30-facturacion
+python3 "${CLAUDE_PLUGIN_ROOT}/scripts/finanzas.py" convertir --config <config> --caso <YYYY-MM>/30-facturacion
 ```
 
-El motor valida esos datos y levanta `invoice_outside_authorization` en la factura recibida fuera de su autorización. En Paraguay la levanta desde el XML: la factura recibida emitida antes del inicio de la vigencia de su timbrado.
+The engine validates that data and raises `invoice_outside_authorization` on an invoice received outside its authorization. In Paraguay it raises it from the XML: an invoice received that was issued before its timbrado took effect.
 
 ## Flow
 
-Si una factura no se pudo procesar y la persona pregunta por qué, el motor la muestra campo por campo:
+If an invoice could not be processed and the person asks why, the engine shows it field by field:
 
 ```
-python3 "${CLAUDE_PLUGIN_ROOT}/scripts/finanzas.py" factura --file <ruta del XML>
+python3 "${CLAUDE_PLUGIN_ROOT}/scripts/finanzas.py" factura --file <XML path>
 ```
 
-El cruce del periodo:
+The period's matching:
 
 ```
-python3 "${CLAUDE_PLUGIN_ROOT}/scripts/finanzas.py" reporte --config <config> --period <AAAA-MM> --what einvoice-check
+python3 "${CLAUDE_PLUGIN_ROOT}/scripts/finanzas.py" reporte --config <config> --period <YYYY-MM> --what einvoice-check
 ```
 
-**El reporte lo escribe el motor**, en el formato común —encabezado, lo que hay que atender, el resultado, lo que no se pudo procesar, las preguntas que hiciste y las fuentes— y queda en `<estado>/cierre/<AAAA-MM>/reporte-einvoice-check.md`. Muéstralo tal cual. Lo que agregues va antes del encabezado, en dos o tres líneas, y no lleva cifras que el reporte no traiga.
+**The engine writes the report**, in the common format —header, what needs attention, the result, what could not be processed, the questions you asked and the sources— and it stays in `<estado>/cierre/<YYYY-MM>/reporte-einvoice-check.md`. Show it as is. Whatever you add goes before the header, in two or three lines, and carries no figures the report does not bring.
 
-**Sin opinión fiscal.** Clara no dice si un gasto es deducible, qué tarifa aplica ni cómo se trata una diferencia: lo que es criterio tributario queda como pregunta para la persona. Tampoco dice de memoria una tarifa, un plazo ni el valor de una unidad tributaria.
+**No tax opinion.** Clara does not say whether an expense is deductible, which rate applies or how a difference is treated: what calls for tax judgment stays as a question for the person. Nor does she state from memory a rate, a deadline or the value of a tax unit.
 
-En Ecuador, los comprobantes que no son factura —notas, retenciones, guías— se identifican por su clave de acceso, y en Perú la nota de crédito, por su serie y número; sus valores no se cruzan en esta versión: el reporte los cuenta aparte.
+In Ecuador, the vouchers that are not invoices —notes, withholdings, delivery guides— are identified by their access key, and in Peru the credit note by its series and number; their values are not matched in this version: the report counts them separately.
 
 ## Leave the run recorded
 
-Lo último, siempre. Escribe en `<estado>/corridas/salida-einvoice-check.md` **lo que le mostraste a la persona, tal cual y entero**, y registra la corrida:
+The last thing, always. Write in `<estado>/corridas/salida-einvoice-check.md` **what you showed the person, as is and in full**, and record the run:
 
 ```
 python3 "${CLAUDE_PLUGIN_ROOT}/scripts/finanzas.py" corrida --config <config> --what einvoice-check \
     --salida <estado>/corridas/salida-einvoice-check.md \
-    --caso <AAAA-MM> \
-    --nota "facturas procesadas, cruzadas y señales"
+    --caso <YYYY-MM> \
+    --nota "invoices processed, matched and signals"
 ```

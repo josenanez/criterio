@@ -25,7 +25,6 @@
         ],
         "script": [
           "arranque",
-          "compute",
           "corrida",
           "dejar-listo",
           "inventario",
@@ -65,7 +64,6 @@
           "finance-intake"
         ],
         "script": [
-          "compute",
           "corrida",
           "inventario",
           "reporte",
@@ -220,7 +218,6 @@
           "finance-intake"
         ],
         "script": [
-          "compute",
           "corrida",
           "despertar",
           "reporte",

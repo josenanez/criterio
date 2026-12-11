@@ -1,23 +1,23 @@
 ---
 name: audit-support
-description: "El paquete del auditor: el índice de requerimientos, cómo se nombra cada respuesta, cuándo un requerimiento está respondido con soporte y qué se hace con los que llegaron en Word, PDF o correo. Úsalo al preparar el paquete para la auditoría o revisar qué requerimientos siguen abiertos. Audit requests, PBC list, audit package."
+description: "The auditor's pack: the request index, how each answer is named, when a request is answered with support and what is done with the ones that arrived in Word, PDF or email. Use it when preparing the pack for the audit or reviewing which requests are still open. Audit requests, PBC list, audit package. Requerimientos del auditor."
 ---
 
-# El paquete del auditor
+# The auditor's pack
 
-## El índice
+## The index
 
-El auditor suele entregar sus requerimientos como una tabla —la lista de lo que el cliente prepara—: va en `<AAAA-MM>/50-auditoria/requerimientos/`, en `.xlsx` o `.csv`, con `id` y `solicitud`, y si las trae, `fecha`, `fecha_limite`, `responsable` y `estado`. Un requerimiento que llegó en Word, PDF o correo se extrae a `audit_requests` de la ficha aplicando el skill de la ficha del cierre.
+The auditor usually delivers their requests as a table —the list of what the client prepares—: it goes in `<YYYY-MM>/50-auditoria/requerimientos/`, in `.xlsx` or `.csv`, with `id` and `solicitud`, and if it brings them, `fecha`, `fecha_limite`, `responsable` and `estado`. A request that arrived in Word, PDF or email is extracted to `audit_requests` in the record applying the close record skill.
 
-## Las respuestas
+## The answers
 
-Cada respuesta es un archivo en `50-auditoria/respuestas/` cuyo nombre empieza por el id del requerimiento: `R-07-partidas-conciliatorias.xlsx`. Así el índice cita dónde está, sin mover ni copiar nada.
+Each answer is a file in `50-auditoria/respuestas/` whose name starts with the request id: `R-07-partidas-conciliatorias.xlsx`. That way the index cites where it is, without moving or copying anything.
 
-| Estado | Cuando |
+| Status | When |
 |---|---|
-| Respondido con soporte | Hay un archivo de respuesta con su id |
-| Respondido sin soporte | La tabla dice respondido y no hay archivo |
-| Vencido | Pasó su fecha límite sin respuesta |
-| Sin responder | Todavía en plazo |
+| Answered with support | There is an answer file with its id |
+| Answered without support | The table says answered and there is no file |
+| Overdue | Its due date passed without an answer |
+| Unanswered | Still within the term |
 
-`audit_request_unanswered` se levanta con los respondidos sin soporte y con los vencidos.
+`audit_request_unanswered` is raised with the ones answered without support and with the overdue ones.

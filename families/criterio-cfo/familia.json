@@ -248,9 +248,13 @@
   },
   "generador": {
     "cifras_en": "clara",
+    "instrucciones": "en",
     "intake": {
       "skill": "criterio-finance/finance-intake",
-      "texto": "La contabilidad del periodo tiene un solo lugar, `10-contabilidad/`: Clara la cierra, Tomás saca de ahí la ejecución y Áurea calcula ahí los covenants."
+      "texto": {
+        "es": "La contabilidad del periodo tiene un solo lugar, `10-contabilidad/`: Clara la cierra, Tomás saca de ahí la ejecución y Áurea calcula ahí los covenants.",
+        "en": "The period's books have a single place, `10-contabilidad/`: Clara closes them, Tomás takes the actuals from there and Áurea calculates the covenants there."
+      }
     },
     "estructuras": [
       "criterio-finance",
