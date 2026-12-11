@@ -217,7 +217,8 @@ def portal(carpeta: Path, hoy: dt.date, desde: str | None = None) -> str:
 ROBOT = ("bot", "spider", "crawl", "slurp", "curl", "wget", "python", "headless", "monitor", "preview",
          "facebookexternalhit", "whatsapp", "slack", "lighthouse", "pingdom", "uptime", "go-http", "axios", "okhttp")
 ARCHIVO = (".js", ".css", ".png", ".jpg", ".jpeg", ".svg", ".webp", ".ico", ".gif", ".woff", ".woff2", ".ttf",
-           ".map", ".json", ".txt", ".xml", ".pdf", ".mp4", ".webm", ".zip", ".avif")
+           ".map", ".json", ".txt", ".xml", ".pdf", ".mp4", ".webm", ".zip", ".avif",
+           ".webmanifest")
 
 
 def _registros(texto: str) -> list[dict]:
