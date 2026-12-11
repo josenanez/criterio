@@ -38,6 +38,7 @@ import argparse
 import datetime as dt
 import hashlib
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -228,13 +229,32 @@ def armar(a) -> int:
     return 0
 
 
+# El marketplace de donde se instala la ronda. Por omisión, «criterio»; para probar una rama sin
+# tocar lo que la persona tiene instalado, se registra su copia con otro nombre y se pide así:
+# CRITERIO_MARKETPLACE=criterio-ingles. Los mismos plugins de «criterio» quedan apagados en la
+# carpeta de la ronda, para que no corran dos versiones del mismo comando.
+MARKETPLACE = os.environ.get("CRITERIO_MARKETPLACE", "criterio")
+
+
+def aislar(carpeta: Path, plugins: set) -> None:
+    if MARKETPLACE == "criterio":
+        return
+    ruta = carpeta / ".claude" / "settings.json"
+    s = json.loads(ruta.read_text(encoding="utf-8")) if ruta.is_file() else {}
+    s.setdefault("enabledPlugins", {}).update({f"{p}@criterio": False for p in plugins})
+    ruta.parent.mkdir(parents=True, exist_ok=True)
+    ruta.write_text(json.dumps(s, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
 def instalar(espacio: Path, orden: list) -> None:
     if (espacio / ".claude" / "settings.json").is_file():
         return
     subprocess.run(["git", "init", "-q"], cwd=espacio)
-    for p in sorted({p for _, p, _ in orden}):
-        subprocess.run(["claude", "plugin", "install", f"{p}@criterio", "--scope", "project"],
+    plugins = {p for _, p, _ in orden}
+    for p in sorted(plugins):
+        subprocess.run(["claude", "plugin", "install", f"{p}@{MARKETPLACE}", "--scope", "project"],
                        cwd=espacio, capture_output=True)
+    aislar(espacio, plugins)
 
 
 def _lista(carpeta: Path, nombre: str) -> set | None:

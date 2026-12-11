@@ -32,6 +32,7 @@ import argparse
 import datetime as dt
 import json
 import math
+import os
 import re
 import subprocess
 import sys
@@ -40,6 +41,23 @@ from pathlib import Path
 
 AQUI = Path(__file__).resolve().parent
 COMANDO = re.compile(r"(criterio-[a-z]+(?:-[a-z]+)*):([a-z][a-z-]*)")
+
+
+def instalar(claude: str, carpeta: Path, plugins: set) -> None:
+    """La carpeta de la prueba con los plugins de una rama, sin tocar lo que la persona tiene
+    instalado: se instalan a nivel de proyecto desde CRITERIO_MARKETPLACE y, si no es «criterio»,
+    los de «criterio» quedan apagados aquí para que no corran dos versiones del mismo comando."""
+    mkt = os.environ.get("CRITERIO_MARKETPLACE", "criterio")
+    carpeta.mkdir(parents=True, exist_ok=True)
+    subprocess.run(["git", "init", "-q"], cwd=carpeta)
+    for p in sorted(plugins):
+        subprocess.run([claude, "plugin", "install", f"{p}@{mkt}", "--scope", "project"], cwd=carpeta, capture_output=True)
+    if mkt != "criterio":
+        ruta = carpeta / ".claude" / "settings.json"
+        s = json.loads(ruta.read_text(encoding="utf-8")) if ruta.is_file() else {}
+        s.setdefault("enabledPlugins", {}).update({f"{p}@criterio": False for p in plugins})
+        ruta.parent.mkdir(parents=True, exist_ok=True)
+        ruta.write_text(json.dumps(s, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
 def wilson(k: int, n: int, z: float = 1.96) -> tuple[float, float]:
@@ -141,8 +159,13 @@ def main() -> int:
     ap.add_argument("--solo", default=None, help="un agente: clara, fidel…")
     ap.add_argument("--claude", default="claude")
     ap.add_argument("--timeout", type=int, default=180)
+    ap.add_argument("--instalar", action="store_true",
+                    help="instala en --carpeta, a nivel de proyecto, los plugins de los pedidos desde "
+                         "CRITERIO_MARKETPLACE (por omisión «criterio») y apaga los de «criterio» si es otro")
     a = ap.parse_args()
     pedidos = json.loads((AQUI / "pedidos.json").read_text(encoding="utf-8"))["pedidos"]
+    if a.instalar:
+        instalar(a.claude, a.carpeta.expanduser(), {p["plugin"] for p in pedidos})
     if a.solo:
         pedidos = [p for p in pedidos if p["agente"] == a.solo]
     filas = []
