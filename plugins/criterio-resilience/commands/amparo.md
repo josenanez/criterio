@@ -48,6 +48,7 @@ carry —a period, a project, a path—, the command itself asks for it.
 | Response and recovery · What changed in response | `/criterio-resilience:resilience-scan` | Procesa los incidentes, las revisiones y las pruebas nuevas, los lleva a la ficha del periodo y dice qué señales nuevas aparecieron |
 | Response and recovery · Each incident's timeline | `/criterio-resilience:incident-timeline` | Cada incidente contra el plazo de contención de su severidad y su revisión posterior contra los días de la política |
 | Response and recovery · Notifications | `/criterio-resilience:notifications` | Cada notificación que pide la matriz, contra la que se hizo: a tiempo, tarde o sin hacer |
+| Response and recovery · Detecting late and containing | `/criterio-resilience:breach-check` | Intrusions detected late, data theft without its scope, publication threats without a committee decision and services shut down without a continuity plan |
 | Response and recovery · Continuity tests | `/criterio-resilience:continuity-tests` | Cada prueba de continuidad, de recuperación y de restauración contra su calendario |
 | Response and recovery · Backups | `/criterio-resilience:backup-check` | Los sistemas que pasaron más tiempo que su punto de recuperación (RPO) sin un respaldo exitoso |
 | Sharing · Share findings | `/criterio-resilience:share-findings` | Builds a data-free summary of what this agent ran in this folder and asks whether you want to share it; nothing is sent |

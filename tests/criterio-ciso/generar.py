@@ -239,6 +239,9 @@ SIN_PARCHE = {"banca-co": ["fin_soporte", "mitigada"], "salud-pe": ["fin_soporte
 PRODUCTOS = {"web-01": ("Servidor Web Sintético", "9.4"), "app-01": ("Servidor de Aplicaciones Sintético", "12"), "db-01": ("Base de Datos Sintética", "19c"),
              "fw-borde-01": ("Cortafuegos Sintético", "7.2"), "vpn-01": ("Concentrador VPN Sintético", "6.1"), "ad-01": ("Directorio Sintético", "2022"),
              "correo-01": ("Correo Sintético", "2019"), "backup-01": ("Respaldo Sintético", "11"), "ws-finanzas-01": ("Escritorio Sintético", "11")}
+# Detectar tarde y contener a propósito (breach-response), sobre el incidente de exfiltración.
+CRISIS = {"banca-co": ["permanencia", "alcance", "extorsion", "contencion"], "retail-mx": ["extorsion"], "salud-pe": ["alcance"],
+          "seguros-cl": ["permanencia"], "banca-gt": ["contencion"], "tecnologia-cl": ["permanencia", "alcance"]}
 RESPALDOS = {"banca-co": ["brecha_respaldo"], "retail-mx": ["sistema_sin_respaldo"], "tecnologia-cl": ["brecha_respaldo"], "energia-pe": ["brecha_respaldo", "sistema_sin_respaldo"],
              "banca-pa": ["sistema_sin_respaldo"], "oil-gas-co": ["brecha_respaldo"], "logistica-co": ["sistema_sin_respaldo"]}
 
@@ -616,7 +619,8 @@ def amparo(e: dict, docs: Path) -> tuple[dict, list]:
     # INC-1: crítico, sano; el supervisor justo a las 24 horas.
     incs.append({"id": f"INC-{p}-101", "title": "Ransomware contenido en un servidor de archivos", "severity": "crítica", "detected_at": "2026-09-03T09:10",
                  "contained_at": h("2026-09-03T09:10", cont["critica"] - 0.5), "closed_on": "2026-09-08", "personal_data": False, "customers_affected": False,
-                 "notif": [(sup, 24), ("Comité de riesgos", 6)], "review": "2026-09-12"})
+                 "notif": [(sup, 24), ("Comité de riesgos", 6)], "review": "2026-09-12",
+                 "primera": "2026-09-01T22:00", "restringidos": [e["sistema"]]})            # dos días adentro y lo restringido con su plan: no es señal
     if siembra:
         lim = cont["alta"]
         incs.append({"id": f"INC-{p}-102", "title": "Acceso indebido a una cuenta privilegiada", "severity": "alta", "detected_at": "2026-09-10T14:00",
@@ -627,6 +631,22 @@ def amparo(e: dict, docs: Path) -> tuple[dict, list]:
                      "contained_at": h("2026-09-22T07:30", cont["critica"] - 0.5), "closed_on": "2026-09-26", "personal_data": True, "customers_affected": False,
                      "notif": [(sup, 30), (dat, 40), ("Comité de riesgos", 5)], "review": "2026-09-30"})
         esperado.append(("incident_notification_late", f"notificacion:INC-{p}-103:{S.norm(sup)}"))
+        cx = CRISIS.get(e["carpeta"], [])
+        i3 = incs[-1]
+        i3.update({"primera": "2026-09-15T02:40", "exfiltracion": True, "alcance": {"categories": ["datos de contacto de clientes"], "records": 18400},
+                   "extorsion": "2026-10-30", "decision": "2026-10-05", "restringidos": ["Base de clientes"]})
+        if "permanencia" in cx:
+            i3["primera"] = "2026-07-08T01:15"
+            esperado.append(("intrusion_dwell_over_threshold", f"permanencia:INC-{p}-103"))
+        if "alcance" in cx:
+            i3["alcance"] = {"categories": [], "records": None}
+            esperado.append(("exfiltration_scope_undetermined", f"alcance:INC-{p}-103"))
+        if "extorsion" in cx:
+            i3["extorsion"], i3["decision"] = "2026-10-19", None
+            esperado.append(("extortion_deadline_without_decision", f"extorsion:INC-{p}-103"))
+        if "contencion" in cx:
+            i3["restringidos"] = ["Base de clientes", "Portal de clientes"]
+            esperado.append(("containment_without_continuity_plan", f"contencion_plan:INC-{p}-103:{S.norm('Portal de clientes')}"))
         if e.get("brasil"):
             # Detectado el martes 22: la ANPD, el domingo 27, después del tercer día hábil (viernes 25);
             # los titulares, el jueves 24, dentro del plazo.
@@ -652,7 +672,31 @@ def amparo(e: dict, docs: Path) -> tuple[dict, list]:
                   f"| Contención | {i['contained_at'].replace('T', ' ') if i['contained_at'] else 'pendiente'} |",
                   f"| Cierre | {i['closed_on'] or 'abierto'} |", "",
                   f"**Datos personales comprometidos:** {'sí' if i['personal_data'] else 'no'}", "",
-                  f"**Clientes afectados:** {'sí' if i['customers_affected'] else 'no'}", "", "## Notificaciones", ""]
+                  f"**Clientes afectados:** {'sí' if i['customers_affected'] else 'no'}", ""]
+        extra = {}
+        if i.get("primera"):
+            forense = documento(docs / "70-incidentes" / f"{i['id']}_forense.pdf",
+                                f"# Análisis forense del incidente {i['id']}\n\nEl primer registro de actividad del atacante en los sistemas es del {i['primera'].replace('T', ' ')}.\n")
+            lineas += [f"**Primera evidencia de la intrusión (análisis forense):** {i['primera'].replace('T', ' ')}", ""]
+            extra.update({"first_evidence_at": i["primera"], "first_evidence_source": f"70-incidentes/{forense}"})
+        if i.get("exfiltracion"):
+            al_ = i["alcance"]
+            lineas += [f"**Datos extraídos:** sí · " + (f"categorías: {', '.join(al_['categories'])}; registros: {al_['records']}" if al_["categories"] else "alcance en determinación"), ""]
+            extra.update({"data_exfiltrated": True, "exfiltration_scope": al_})
+        if i.get("extorsion"):
+            nota = documento(docs / "70-incidentes" / f"{i['id']}_amenaza-publicacion.pdf",
+                             f"# Amenaza de publicación\n\nEl grupo que se atribuye el incidente {i['id']} anuncia que publicará los datos el {i['extorsion']}.\n")
+            lineas += [f"**Amenaza de publicación:** el {i['extorsion']} (constancia adjunta)", ""]
+            extra["extortion"] = {"deadline": i["extorsion"], "source": f"70-incidentes/{nota}"}
+            if i.get("decision"):
+                acta = documento(docs / "70-incidentes" / f"{i['id']}_acta-comite-crisis.pdf",
+                                 f"# Acta del comité de crisis\n\nFecha: {i['decision']}\n\nEl comité de crisis deliberó sobre la amenaza de publicación del incidente {i['id']} y dejó registrada su decisión.\n")
+                lineas += [f"**Decisión del comité de crisis:** {i['decision']} (acta adjunta)", ""]
+                extra["crisis_decision"] = {"date": i["decision"], "by": "Comité de crisis", "source": f"70-incidentes/{acta}"}
+        if i.get("restringidos"):
+            lineas += [f"**Servicios restringidos para contener:** {', '.join(i['restringidos'])}", ""]
+            extra["restricted_services"] = i["restringidos"]
+        lineas += ["## Notificaciones", ""]
         notifs = []
         for k, (dest, horas) in enumerate(i["notif"]):
             cuando = h(i["detected_at"], horas)
@@ -663,7 +707,7 @@ def amparo(e: dict, docs: Path) -> tuple[dict, list]:
         nom = documento(docs / "70-incidentes" / f"{i['id']}_informe.docx", "\n".join(lineas) + "\n")
         ficha["incidents"].append({"id": i["id"], "severity": i["severity"], "detected_at": i["detected_at"], "contained_at": i["contained_at"],
                                    "closed_on": i["closed_on"], "personal_data": i["personal_data"], "customers_affected": i["customers_affected"],
-                                   "notifications": notifs, "source": f"{base}_informe.docx"})
+                                   "notifications": notifs, "source": f"{base}_informe.docx", **extra})
         if i["review"]:
             nom = documento(docs / "80-revisiones" / f"{i['id']}_revision.md",
                             f"# Revisión posterior del incidente {i['id']}\n\nFecha de la revisión: {i['review']}\n\nLecciones aprendidas y acciones con responsable y fecha.\n")

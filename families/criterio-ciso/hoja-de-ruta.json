@@ -615,28 +615,30 @@
    "industrias": [],
    "paises": [],
    "es": {
-    "titulo": "Las identidades de afuera y lo que no tendrá parche",
+    "titulo": "Las identidades de afuera, lo que no tendrá parche y detectar tarde",
     "entra": [
      "Alexis revisa cada cuenta de invitado habilitada: la que no inicia sesión hace más del umbral o nunca lo hizo, y la que no está en el registro de invitados, no tiene patrocinador o ya venció",
      "Y quién puede iniciar y aprobar pagos en el mismo sistema",
      "El comando identity-check, con su skill external-identities, y la exportación de usuarios de Microsoft Entra ID (F-12)",
      "Guillermo compara cada activo en alcance con el fin de soporte de su producto, según la tabla de la organización con la fuente de cada fecha: sin fuente, no se compara",
      "Y cada vulnerabilidad del catálogo KEV que figura mitigada con la evidencia de la mitigación en ese activo; la mitigada con evidencia ya no cuenta como vencida",
-     "El comando unpatchable-check, con su skill end-of-support"
+     "El comando unpatchable-check, con su skill end-of-support",
+     "Amparo mide los días entre la primera evidencia de una intrusión y su detección, busca el alcance de un robo de datos y la decisión del comité de crisis ante una amenaza de publicación con fecha, y cruza cada servicio restringido para contener con su plan de continuidad; nunca opina sobre pagar. El comando breach-check, con su skill breach-response"
     ],
-    "prueba": "El motor contra la clave de las entidades del material, con los invitados, las facultades de pago, los productos fuera de soporte y las mitigaciones sembrados; la ronda con los agentes, pendiente"
+    "prueba": "El motor contra la clave de las entidades del material, con las nueve señales nuevas sembradas y sus casos que no son señal; la ronda con los agentes, pendiente"
    },
    "en": {
-    "titulo": "Identities from outside and what will not get a patch",
+    "titulo": "Identities from outside, what will not get a patch and detecting late",
     "entra": [
      "Alexis reviews each enabled guest account: the one that has not signed in for longer than the threshold or never did, and the one that is not in the guest register, has no sponsor or has expired",
      "And who can initiate and approve payments in the same system",
      "The identity-check command, with its external-identities skill, and Microsoft Entra ID's user export (F-12)",
      "Guillermo compares each in-scope asset with its product's end of support, per the organization's table with the source of each date: without a source, it is not compared",
      "And each KEV vulnerability marked mitigated against the evidence of the mitigation on that asset; one mitigated with evidence no longer counts as overdue",
-     "The unpatchable-check command, with its end-of-support skill"
+     "The unpatchable-check command, with its end-of-support skill",
+     "Amparo measures the days between an intrusion's first evidence and its detection, looks for the scope of a data theft and the crisis committee's decision on a dated publication threat, and matches each service restricted to contain with its continuity plan; she never gives an opinion on paying. The breach-check command, with its breach-response skill"
     ],
-    "prueba": "The engine against the key of the material's entities, with seeded guests, payment duties, unsupported products and mitigations; the round with the agents, pending"
+    "prueba": "The engine against the key of the material's entities, with the nine new signals seeded and their non-signal cases; the round with the agents, pending"
    }
   }
  ]

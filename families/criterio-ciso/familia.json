@@ -269,6 +269,22 @@
           "asset_end_of_life",
           "kev_mitigated_without_evidence"
         ]
+      },
+      {
+        "es": [
+          "Detectar tarde y contener a propósito",
+          "Permanencia del atacante, robo sin alcance, extorsión sin decisión y servicios restringidos sin plan"
+        ],
+        "en": [
+          "Detecting late and containing on purpose",
+          "Attacker dwell time, theft without scope, extortion without a decision and restricted services without a plan"
+        ],
+        "senales": [
+          "intrusion_dwell_over_threshold",
+          "exfiltration_scope_undetermined",
+          "extortion_deadline_without_decision",
+          "containment_without_continuity_plan"
+        ]
       }
     ]
   },
@@ -961,8 +977,26 @@
           }
         },
         {
-          "id": "continuity-tests",
+          "id": "breach-check",
           "n": 4,
+          "es": {
+            "etiqueta": "Detectar tarde y contener",
+            "entrada": "Los incidentes de la ficha del periodo y el calendario de continuidad",
+            "proceso": "Mide los días entre la primera evidencia y la detección, busca el alcance del robo y la decisión ante la extorsión, y cruza lo restringido con su plan",
+            "reporte": "Cada incidente con sus días adentro, su robo, su plazo de publicación, la decisión y lo restringido",
+            "entrega": "Ninguna amenaza sin decisión ni servicio apagado sin plan"
+          },
+          "en": {
+            "etiqueta": "Detecting late and containing",
+            "entrada": "The incidents in the period record and the continuity calendar",
+            "proceso": "Measures the days between the first evidence and detection, looks for the theft's scope and the decision on the extortion, and matches what was restricted with its plan",
+            "reporte": "Each incident with its days inside, its theft, its publication deadline, the decision and what was restricted",
+            "entrega": "No threat without a decision and no service shut down without a plan"
+          }
+        },
+        {
+          "id": "continuity-tests",
+          "n": 5,
           "es": {
             "etiqueta": "Las pruebas de continuidad",
             "entrada": "El calendario de continuidad de `00-referencia/` y la ficha del periodo",
@@ -980,7 +1014,7 @@
         },
         {
           "id": "backup-check",
-          "n": 5,
+          "n": 6,
           "es": {
             "etiqueta": "Los respaldos",
             "entrada": "`90-continuidad/`: el análisis de impacto con el RPO de cada sistema y la bitácora de respaldos",
@@ -998,7 +1032,7 @@
         },
         {
           "id": "resilience-wake",
-          "n": 6,
+          "n": 7,
           "es": {
             "etiqueta": "Qué toca hoy",
             "entrada": "El estado y los documentos nuevos",
@@ -1016,7 +1050,7 @@
         },
         {
           "id": "share-findings",
-          "n": 7,
+          "n": 8,
           "es": {
             "etiqueta": "Compartir hallazgos",
             "entrada": "El rastro local de las corridas de este agente, en `.criterio/corridas/`",
@@ -1063,6 +1097,26 @@
           "id": "backup_gap_over_rpo",
           "es": "Un sistema pasó más horas que su RPO sin un respaldo exitoso",
           "en": "A system went longer than its RPO without a successful backup"
+        },
+        {
+          "id": "intrusion_dwell_over_threshold",
+          "es": "Entre la primera evidencia de la intrusión y su detección pasaron más días que el umbral",
+          "en": "More days than the threshold passed between the first evidence of the intrusion and its detection"
+        },
+        {
+          "id": "exfiltration_scope_undetermined",
+          "es": "Un incidente con robo de datos sigue sin las categorías y el volumen de lo extraído después del plazo",
+          "en": "An incident with data theft still lacks the categories and volume of what was taken after the term"
+        },
+        {
+          "id": "extortion_deadline_without_decision",
+          "es": "Una amenaza de publicación con fecha no tiene una decisión registrada del comité de crisis antes de esa fecha",
+          "en": "A dated publication threat has no crisis committee decision recorded before that date"
+        },
+        {
+          "id": "containment_without_continuity_plan",
+          "es": "Un servicio restringido o apagado para contener un incidente no tiene plan de continuidad en el calendario",
+          "en": "A service restricted or shut down to contain an incident has no continuity plan in the calendar"
         }
       ],
       "area": "resiliencia",
@@ -1083,6 +1137,10 @@
     "backup-evidence": {
       "es": "Los respaldos de cada sistema contra el RPO de su análisis de impacto",
       "en": "Each system's backups against its business impact analysis RPO"
+    },
+    "breach-response": {
+      "es": "La permanencia, el alcance del robo, la amenaza de publicación y la contención de cada incidente",
+      "en": "Each incident's dwell time, theft scope, publication threat and containment"
     },
     "continuity-record": {
       "es": "El calendario de continuidad y cómo se lleva a la ficha cada prueba —de continuidad, de recuperación, de restauración— con su fecha y su resultado",

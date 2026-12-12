@@ -212,7 +212,12 @@
        "source": "70-incidentes/INC-BCO-101_notificacion-comite-de-riesgos.pdf"
       }
      ],
-     "source": "70-incidentes/INC-BCO-101_informe.docx"
+     "source": "70-incidentes/INC-BCO-101_informe.docx",
+     "first_evidence_at": "2026-09-01T22:00",
+     "first_evidence_source": "70-incidentes/INC-BCO-101_forense.pdf",
+     "restricted_services": [
+      "Core bancario"
+     ]
     },
     {
      "id": "INC-BCO-102",
@@ -256,7 +261,22 @@
        "source": "70-incidentes/INC-BCO-103_notificacion-comite-de-riesgos.pdf"
       }
      ],
-     "source": "70-incidentes/INC-BCO-103_informe.docx"
+     "source": "70-incidentes/INC-BCO-103_informe.docx",
+     "first_evidence_at": "2026-07-08T01:15",
+     "first_evidence_source": "70-incidentes/INC-BCO-103_forense.pdf",
+     "data_exfiltrated": true,
+     "exfiltration_scope": {
+      "categories": [],
+      "records": null
+     },
+     "extortion": {
+      "deadline": "2026-10-19",
+      "source": "70-incidentes/INC-BCO-103_amenaza-publicacion.pdf"
+     },
+     "restricted_services": [
+      "Base de clientes",
+      "Portal de clientes"
+     ]
     },
     {
      "id": "INC-BCO-104",
@@ -465,6 +485,22 @@
   {
    "signal": "incident_notification_late",
    "key": "notificacion:INC-BCO-103:superintendencia_financiera"
+  },
+  {
+   "signal": "intrusion_dwell_over_threshold",
+   "key": "permanencia:INC-BCO-103"
+  },
+  {
+   "signal": "exfiltration_scope_undetermined",
+   "key": "alcance:INC-BCO-103"
+  },
+  {
+   "signal": "extortion_deadline_without_decision",
+   "key": "extorsion:INC-BCO-103"
+  },
+  {
+   "signal": "containment_without_continuity_plan",
+   "key": "contencion_plan:INC-BCO-103:portal_de_clientes"
   },
   {
    "signal": "incident_notification_late",

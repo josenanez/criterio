@@ -687,6 +687,11 @@
    [
     "ciso",
     "amparo",
+    "breach-response"
+   ],
+   [
+    "ciso",
+    "amparo",
     "continuity-record"
    ],
    [
@@ -991,7 +996,7 @@
    ]
   ],
   "agentes": 27,
-  "skills": 127,
+  "skills": 128,
   "compartidas": 24,
   "roles": 12
  },

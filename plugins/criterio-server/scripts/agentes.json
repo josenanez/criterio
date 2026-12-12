@@ -1469,6 +1469,10 @@
               "etiqueta": "Las notificaciones"
             },
             {
+              "id": "breach-check",
+              "etiqueta": "Detectar tarde y contener"
+            },
+            {
               "id": "continuity-tests",
               "etiqueta": "Las pruebas de continuidad"
             },
@@ -2654,6 +2658,7 @@
     "contact_base_without_consent": "Una base de contactos usada en una campaña no tiene autorización para mercadeo",
     "contact_outside_hours": "Una gestión de cobro se hizo fuera del horario de la política",
     "contact_too_frequent": "Un deudor recibió más gestiones en una semana de las que permite la política",
+    "containment_without_continuity_plan": "Un servicio restringido o apagado para contener un incidente no tiene plan de continuidad en el calendario",
     "continuity_test_overdue": "La prueba del plan de continuidad o de recuperación pasó su fecha, o no hay ninguna",
     "contract_expired_active": "El registro reporta vigente un contrato cuya fecha de terminación ya pasó",
     "contract_expiring": "Un contrato vence dentro de los días configurados y no tiene una decisión registrada de renovar o terminar",
@@ -2692,11 +2697,13 @@
     "exception_expired": "Una excepción a un control sigue vigente después de su vencimiento",
     "exception_without_approval": "Una excepción a un control no registra quién la aprobó",
     "exception_without_owner": "Una excepción a un control no tiene responsable",
+    "exfiltration_scope_undetermined": "Un incidente con robo de datos sigue sin las categorías y el volumen de lo extraído después del plazo",
     "expense_over_policy": "Un gasto de viaje pasa el tope de la política",
     "expense_without_receipt": "Un gasto de viaje no tiene soporte",
     "exposure_report_late": "Un área reportó su exposición después del plazo que fija el marco",
     "external_assessment_overdue": "La última evaluación externa de calidad tiene más de cinco años (norma 8.4)",
     "external_finding_untracked": "Un hallazgo del revisor fiscal, del auditor externo o del supervisor no está en el registro con su plan",
+    "extortion_deadline_without_decision": "Una amenaza de publicación con fecha no tiene una decisión registrada del comité de crisis antes de esa fecha",
     "failed_change_without_review": "Un cambio fallido o revertido no tiene su revisión posterior",
     "fee_over_rate": "La comisión del adquirente pasa la tarifa pactada",
     "figure_differs_from_source": "La cifra del informe no coincide con la de su fuente al mismo corte, más allá de la tolerancia que fija la organización",
@@ -2723,6 +2730,7 @@
     "interview_protected_question": "Una pregunta de la guía o de una entrevista toca un dato protegido por la ley o prohibido por la política",
     "interview_requirement_missing": "La entrevista de un candidato no registra evidencia para un requisito esencial",
     "interview_without_guide": "Una vacante tiene entrevistas y ninguna guía con las preguntas definidas antes",
+    "intrusion_dwell_over_threshold": "Entre la primera evidencia de la intrusión y su detección pasaron más días que el umbral",
     "invoice_outside_authorization": "Una factura recibida cae fuera de su autorización: en Honduras, fuera de su rango autorizado o emitida después de su fecha límite, y no sustenta el crédito fiscal del ISV; en Paraguay, emitida antes de la vigencia de su timbrado, y SIFEN la rechaza",
     "invoice_price_differs_from_list": "Una línea facturada tiene un precio distinto del de la lista vigente menos su descuento",
     "invoice_product_not_in_list": "Una línea facturada tiene un producto que no está en la lista vigente",

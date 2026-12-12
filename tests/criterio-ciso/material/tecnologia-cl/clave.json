@@ -212,7 +212,12 @@
        "source": "70-incidentes/INC-NUB-101_notificacion-comite-de-riesgos.pdf"
       }
      ],
-     "source": "70-incidentes/INC-NUB-101_informe.docx"
+     "source": "70-incidentes/INC-NUB-101_informe.docx",
+     "first_evidence_at": "2026-09-01T22:00",
+     "first_evidence_source": "70-incidentes/INC-NUB-101_forense.pdf",
+     "restricted_services": [
+      "Plataforma de clientes"
+     ]
     },
     {
      "id": "INC-NUB-102",
@@ -256,7 +261,26 @@
        "source": "70-incidentes/INC-NUB-103_notificacion-comite-de-riesgos.pdf"
       }
      ],
-     "source": "70-incidentes/INC-NUB-103_informe.docx"
+     "source": "70-incidentes/INC-NUB-103_informe.docx",
+     "first_evidence_at": "2026-07-08T01:15",
+     "first_evidence_source": "70-incidentes/INC-NUB-103_forense.pdf",
+     "data_exfiltrated": true,
+     "exfiltration_scope": {
+      "categories": [],
+      "records": null
+     },
+     "extortion": {
+      "deadline": "2026-10-30",
+      "source": "70-incidentes/INC-NUB-103_amenaza-publicacion.pdf"
+     },
+     "crisis_decision": {
+      "date": "2026-10-05",
+      "by": "Comité de crisis",
+      "source": "70-incidentes/INC-NUB-103_acta-comite-crisis.pdf"
+     },
+     "restricted_services": [
+      "Base de clientes"
+     ]
     },
     {
      "id": "INC-NUB-104",
@@ -433,6 +457,14 @@
   {
    "signal": "incident_notification_late",
    "key": "notificacion:INC-NUB-103:agencia_de_ciberseguridad"
+  },
+  {
+   "signal": "intrusion_dwell_over_threshold",
+   "key": "permanencia:INC-NUB-103"
+  },
+  {
+   "signal": "exfiltration_scope_undetermined",
+   "key": "alcance:INC-NUB-103"
   },
   {
    "signal": "incident_notification_late",

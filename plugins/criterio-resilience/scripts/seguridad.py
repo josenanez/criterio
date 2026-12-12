@@ -495,6 +495,7 @@ DEFECTOS = {
 }
 SEVERIDAD = {
     "asset_end_of_life": 1, "kev_mitigated_without_evidence": 1,
+    "intrusion_dwell_over_threshold": 2, "exfiltration_scope_undetermined": 1, "extortion_deadline_without_decision": 1, "containment_without_continuity_plan": 2,
     "kev_past_due": 1, "incident_notification_late": 1, "control_without_evidence": 1, "vuln_past_sla": 1,
     "incident_response_late": 2, "risk_acceptance_expired": 2, "vuln_exception_expired": 2, "restore_test_overdue": 2,
     "vuln_closed_without_rescan": 2, "access_review_overdue": 2, "access_change_not_executed": 1, "third_party_assessment_overdue": 2,
@@ -1408,7 +1409,9 @@ def amparo(cfg: dict, periodo: str, hoy: dt.date) -> dict:
     corte = fin_del_dia(hoy)
     citadas = {str(x.get("source")) for x in ficha.get("incidents") or []} | \
               {str(n.get("source")) for x in ficha.get("incidents") or [] for n in x.get("notifications") or []} | \
-              {str(x.get("source")) for k in ("reviews", "tests", "reviewed") for x in ficha.get(k) or []}
+              {str(x.get("source")) for k in ("reviews", "tests", "reviewed") for x in ficha.get(k) or []} | \
+              {str(x.get("first_evidence_source")) for x in ficha.get("incidents") or []} | \
+              {str((x.get(k) or {}).get("source")) for x in ficha.get("incidents") or [] for k in ("extortion", "crisis_decision", "exfiltration_scope")}
     for carpeta, que in (("70-incidentes", tx('es parte de un incidente; corre resilience-scan')), ("80-revisiones", tx('es la revisión de un incidente; corre resilience-scan')),
                          ("90-continuidad", tx('es una prueba de continuidad o de restauración; corre resilience-scan'))):
         problemas += _sin_ficha(docs, carpeta, citadas, excl, que)
@@ -1422,7 +1425,10 @@ def amparo(cfg: dict, periodo: str, hoy: dt.date) -> dict:
         incs.append({"id": str(x.get("id")), "sev": SEV_SINONIMOS.get(norm(x.get("severity"))), "det": det, "cont": fecha_hora(x.get("contained_at")),
                      "cerrado": fecha(x.get("closed_on")), "datos": bool(x.get("personal_data")), "clientes": bool(x.get("customers_affected")),
                      "notifs": [{"a": n.get("to"), "cuando": fecha_hora(n.get("at")), "fuente": n.get("source")} for n in x.get("notifications") or []],
-                     "fuente": x.get("source"), "titulo": x.get("title") or ""})
+                     "fuente": x.get("source"), "titulo": x.get("title") or "",
+                     "primera": fecha_hora(x.get("first_evidence_at")) or (dt.datetime.combine(fecha(x.get("first_evidence_at")), dt.time()) if fecha(x.get("first_evidence_at")) else None),
+                     "primera_fuente": x.get("first_evidence_source"), "exfiltracion": bool(x.get("data_exfiltrated")), "alcance": x.get("exfiltration_scope") or {},
+                     "extorsion": x.get("extortion") or {}, "decision": x.get("crisis_decision") or {}, "restringidos": [str(s) for s in x.get("restricted_services") or []]})
     revisiones = {}
     for r in ficha.get("reviews") or []:
         d = fecha(r.get("date"))
@@ -1539,6 +1545,46 @@ def amparo(cfg: dict, periodo: str, hoy: dt.date) -> dict:
               "responsable": x.get("responsable") or None, "dias": (hoy - vence).days if ultima else None, "clave": f"prueba:{k}"}
         al.append(alerta("restore_test_overdue", detalle, **kw) if restaura else alerta("continuity_test_overdue", detalle, **kw))
 
+    # 5 · Detectar tarde y contener a propósito (breach-response).
+    ic = cfg.get("incident") or {}
+    dwell, scope_d, ext_d = int(ic.get("dwell_days", 30)), int(ic.get("scope_days", 10)), int(ic.get("extortion_alert_days", 7))
+    con_plan = {norm(p_["sistema"]) for p_ in pruebas if p_.get("sistema")}
+    crisis = []
+    for i in sorted(incs, key=lambda x: (x["det"], x["id"])):
+        cita = {"archivo": i["fuente"]}
+        fila = {"id": i["id"], "titulo": i["titulo"], "permanencia": None, "exfiltracion": i["exfiltracion"], "alcance": None,
+                "plazo_publicacion": None, "decision": None, "restringidos": []}
+        if i["primera"]:
+            dias_ = (i["det"] - i["primera"]).days
+            fila["permanencia"] = dias_
+            if dias_ > dwell:
+                al.append(alerta("intrusion_dwell_over_threshold", tx('{0}: la primera evidencia de la intrusión es del {1} y se detectó el {2}, {3} días después; el umbral es de {4}', i['id'], iso(i['primera'].date()), iso(i['det'].date()), dias_, dwell),
+                                 [cita] + ([{"archivo": i["primera_fuente"]}] if i["primera_fuente"] else []), dias=dias_ - dwell, clave=f"permanencia:{i['id']}"))
+        if i["exfiltracion"]:
+            cats, regs = i["alcance"].get("categories") or [], i["alcance"].get("records")
+            fila["alcance"] = {"categorias": cats, "registros": regs}
+            pasados = (hoy - i["det"].date()).days
+            if not (cats and regs not in (None, "")) and pasados > scope_d:
+                al.append(alerta("exfiltration_scope_undetermined", tx('{0}: robo de datos detectado el {1} y, {2} días después, sin las categorías y el volumen de lo extraído', i['id'], iso(i['det'].date()), pasados),
+                                 cita, dias=pasados - scope_d, clave=f"alcance:{i['id']}"))
+        tope = fecha(i["extorsion"].get("deadline"))
+        if tope:
+            dec = fecha(i["decision"].get("date"))
+            fila["plazo_publicacion"], fila["decision"] = iso(tope), iso(dec)
+            if (not dec or dec > tope) and (tope - hoy).days <= ext_d:
+                txt = (tx('{0}: amenaza de publicación con fecha del {1} y la decisión del comité de crisis es del {2}, después', i['id'], iso(tope), iso(dec)) if dec else
+                       tx('{0}: amenaza de publicación con fecha del {1} y sin decisión registrada del comité de crisis', i['id'], iso(tope)))
+                al.append(alerta("extortion_deadline_without_decision", txt, [cita] + ([{"archivo": i["extorsion"]["source"]}] if i["extorsion"].get("source") else []),
+                                 dias=(hoy - tope).days if tope < hoy else None, clave=f"extorsion:{i['id']}"))
+        for s_ in i["restringidos"]:
+            plan = norm(s_) in con_plan
+            fila["restringidos"].append({"servicio": s_, "plan": plan})
+            if not plan:
+                al.append(alerta("containment_without_continuity_plan", tx('{0}: {1} se restringió para contener el incidente y no tiene plan de continuidad en el calendario', i['id'], s_),
+                                 cita, clave=f"contencion_plan:{i['id']}:{norm(s_)}"))
+        if fila["permanencia"] is not None or fila["exfiltracion"] or fila["plazo_publicacion"] or fila["restringidos"]:
+            crisis.append(fila)
+
     rs_ = respaldos(cfg, hoy)
     al += rs_.pop("alertas")
     no_proc += rs_.pop("no_procesado")
@@ -1549,6 +1595,7 @@ def amparo(cfg: dict, periodo: str, hoy: dt.date) -> dict:
         "incident-timeline": {"incidentes": linea, "plazos": {s: cont.get(s) for s in SEVERIDADES}, "revision_dias": rev_sev or rev_dias, "revision_habiles": rev_habiles, "fuentes": ["F-04"]},
         "notifications": {"notificaciones": notifs},
         "continuity-tests": {"pruebas": pruebas},
+        "breach-check": {"incidentes": crisis, "umbral_permanencia": dwell},
     }
     vence = sorted(({"fecha": p["vence"], "que": tx('{0} · prueba', p['prueba']), "caso": p["prueba"], "estado": "pendiente", "comando": "continuity-tests"}
                     for p in pruebas if p["vence"] and 0 <= (fecha(p["vence"]) - hoy).days <= 30), key=lambda v: (v["fecha"], v["que"]))
@@ -1577,6 +1624,7 @@ SENALES_DE = {
     "incident-timeline": {"incident_response_late", "incident_without_review"},
     "notifications": {"incident_notification_late"},
     "continuity-tests": {"continuity_test_overdue", "restore_test_overdue"},
+    "breach-check": {"intrusion_dwell_over_threshold", "exfiltration_scope_undetermined", "extortion_deadline_without_decision", "containment_without_continuity_plan"},
     "pentest-check": {"pentest_finding_past_sla", "pentest_closed_without_retest"},
     "exceptions-check": {"exception_expired", "exception_without_approval", "exception_without_owner"},
     "identity-check": {"guest_account_inactive", "guest_account_unowned", "payment_sod_conflict"},
@@ -1595,6 +1643,17 @@ def _si(b) -> str:
 
 def _cuerpo(r: dict, comando: str, p: dict | None) -> list[str]:
     l: list[str] = []
+    if comando == "breach-check" and p:
+        if not p["incidentes"]:
+            return l + [tx('Ningún incidente de la ficha trae permanencia, robo de datos, amenaza de publicación ni servicios restringidos.'), ""]
+        l += [tx('| Incidente | Días adentro | Robo de datos y su alcance | Plazo de publicación | Decisión del comité | Servicios restringidos |'), "|---|---|---|---|---|---|"]
+        for x in p["incidentes"]:
+            al_ = x["alcance"]
+            robo = ("—" if not x["exfiltracion"] else
+                    (tx('sí: {0}; {1} registros', ', '.join(al_['categorias']), al_['registros']) if al_ and al_["categorias"] and al_["registros"] not in (None, "") else tx('sí, alcance sin determinar')))
+            rs = ", ".join(f"{s['servicio']}{'' if s['plan'] else ' ' + tx('(sin plan)')}" for s in x["restringidos"]) or "—"
+            l.append(f"| {x['id']} | {x['permanencia'] if x['permanencia'] is not None else '—'} | {robo} | {x['plazo_publicacion'] or '—'} | {x['decision'] or '—'} | {rs} |")
+        return l + [""]
     if comando == "unpatchable-check" and p:
         if p["fin_soporte"]:
             l += [tx('| Activo | Producto | Versión | Fin de soporte | Fuente |'), "|---|---|---|---|---|"]
@@ -2030,6 +2089,24 @@ def selftest() -> int:
             ("incident_notification_late", "notificacion:INC-0102:comite_de_riesgos"),
             ("incident_response_late", "contencion:INC-0101"), ("incident_without_review", "revision:INC-0101"),
             ("restore_test_overdue", "prueba:restauracion_del_core")])
+        f_ = est / "resiliencia" / "2026-10" / "ficha.json"
+        fi0 = leer_json(f_, {})
+        fi = leer_json(f_, {})
+        fi["incidents"][0].update({"first_evidence_at": "2026-07-10T03:00", "first_evidence_source": "70-incidentes/INC-0101_forense.pdf",
+                                   "data_exfiltrated": True, "exfiltration_scope": {"categories": ["clientes"], "records": None},
+                                   "extortion": {"deadline": "2026-10-20", "source": "70-incidentes/INC-0101_nota-extorsion.pdf"},
+                                   "restricted_services": ["Core bancario", "Banca en línea"]})
+        fi["incidents"][1].update({"first_evidence_at": "2026-09-25", "data_exfiltrated": True,
+                                   "exfiltration_scope": {"categories": ["empleados"], "records": 1200},
+                                   "extortion": {"deadline": "2026-10-18"}, "crisis_decision": {"date": "2026-10-12", "by": "Comité de crisis"},
+                                   "restricted_services": ["Core bancario"]})
+        escribir_json(f_, fi)
+        rb_ = amparo(cfg, "2026-10", hoy)
+        ok("Amparo: permanencia sobre el umbral, robo sin alcance, extorsión sin decisión y servicio restringido sin plan; con alcance, decisión y plan, nada",
+           sorted((a["signal"], a["key"]) for a in rb_["alertas"] if a["signal"] in SENALES_DE["breach-check"]),
+           [("containment_without_continuity_plan", "contencion_plan:INC-0101:banca_en_linea"), ("exfiltration_scope_undetermined", "alcance:INC-0101"),
+            ("extortion_deadline_without_decision", "extorsion:INC-0101"), ("intrusion_dwell_over_threshold", "permanencia:INC-0101")])
+        escribir_json(f_, fi0)
         # La matriz y el calendario en una sola tabla, el evento y el plazo en palabras, la prueba con fecha
         # programada (CISO-19); la revisión por severidad en días hábiles (CISO-20); una constancia sin hora.
         orig = {f: f.read_text(encoding="utf-8") for f in (ref / "matriz-notificaciones.csv", ref / "calendario-continuidad.csv")}

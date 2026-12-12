@@ -2,7 +2,7 @@
 
 # criterio-ciso · el diseño de la familia
 
-**Estado: estable, lanzada (versión 1.0.0).** Los 31 comandos, los doce skills y el motor de cálculo
+**Estado: estable, lanzada (versión 1.0.0).** Los 31 comandos, los trece skills y el motor de cálculo
 se construyen sobre el núcleo común; el motor pasa su prueba determinista contra el material de banca,
 retail, salud y tecnología (`tests/criterio-ciso/`), y la primera ronda con los agentes, sobre las seis
 entidades, levanta 100 de 100 señales y ninguna de más. Alcance en [ADR 0023](../../docs/decisions/0023-la-familia-ciso.md).
@@ -128,6 +128,10 @@ fuera por omisión: el motor los lista y cada reporte dice cuáles excluyó.
 | `continuity_test_overdue` | La prueba del plan de continuidad o de recuperación pasó su fecha, o no hay ninguna |
 | `restore_test_overdue` | La prueba de restauración de un respaldo crítico pasó su fecha, o no hay ninguna |
 | `backup_gap_over_rpo` | Un sistema pasó más horas que su RPO sin un respaldo exitoso |
+| `intrusion_dwell_over_threshold` | Entre la primera evidencia de la intrusión y su detección pasaron más días que el umbral |
+| `exfiltration_scope_undetermined` | Un incidente con robo de datos sigue sin las categorías y el volumen de lo extraído después del plazo |
+| `extortion_deadline_without_decision` | Una amenaza de publicación con fecha no tiene una decisión registrada del comité de crisis antes de esa fecha |
+| `containment_without_continuity_plan` | Un servicio restringido o apagado para contener un incidente no tiene plan de continuidad en el calendario |
 <!-- /ciso:senales -->
 
 Los plazos de corrección, de contención y de revisión, los de cada notificación y la frecuencia de cada
@@ -196,10 +200,11 @@ Los reportes de Guillermo no se publican en Rostrum salvo que `vulnerability.pub
 | 1 | `resilience-scan` | `70-incidentes/`, `80-revisiones/` y `90-continuidad/` completos | El agente lleva a la ficha del periodo cada incidente de `70-incidentes/` con su severidad, la detección, la contención y el cierre con su hora, si hubo datos personales o clientes afectados, y cada notificación con su destinatario, su hora y su constancia; cada revisión de `80-revisiones/` y cada prueba de `90-continuidad/` con su fecha y su resultado; cada dato con su cita (F-04); el motor valida la ficha | Lo que entró a la ficha; los documentos que todavía no están en ella; las señales nuevas; lo que no se pudo procesar y por qué |
 | 2 | `incident-timeline` | La ficha del periodo y los plazos de la configuración | Cada incidente: las horas de la detección a la contención contra el plazo de su severidad, y su revisión posterior contra los días de la política desde el cierre | Los incidentes contenidos fuera de plazo o sin contener, y los cerrados sin revisión o revisados tarde, con su cita |
 | 3 | `notifications` | La matriz de notificaciones de `00-referencia/` y la ficha del periodo | Cada incidente contra cada fila de la matriz que le aplica —por su severidad, por los datos personales o por los clientes afectados—: la notificación registrada y su hora contra el plazo desde la detección. El agente no notifica a nadie | Las notificaciones tardías y las que no se hicieron, con su destinatario, su norma y su cita |
-| 4 | `continuity-tests` | El calendario de continuidad de `00-referencia/` y la ficha del periodo | Cada prueba del calendario —el plan de continuidad, el de recuperación, la restauración de cada respaldo crítico— contra su frecuencia: la última de la ficha, su resultado y cuándo tocaba la siguiente | Las pruebas vencidas o sin ninguna, separadas las de restauración, con su cita |
-| 5 | `backup-check` | `90-continuidad/`: el análisis de impacto con el RPO de cada sistema y la bitácora de respaldos | La mayor brecha entre respaldos exitosos de cada sistema, y la del último hasta el corte, contra su RPO | Cada sistema con su RPO, sus respaldos exitosos y su mayor brecha |
-| 6 | `resilience-wake` | El estado y los documentos nuevos | Si llegó un incidente, una revisión o una prueba nueva, o pasó una semana, la revisión completa; si hay señales abiertas, el reporte de su grupo; una pregunta que alguien dejó en Rostrum | Qué corrió y por qué, o que no tocaba nada |
-| 7 | `share-findings` | El rastro local de las corridas de este agente, en `.criterio/corridas/` | El código arma un resumen sin datos —el plugin y su versión, cada comando con cuántas veces corrió y su duración mediana, cada señal por su código con cuántas veces salió— y pregunta siempre si se quiere compartir; nada se envía (decisión 0025) | El resumen tal cual y, con un sí, el enlace a la plantilla de hallazgo del repositorio, que abre la persona |
+| 4 | `breach-check` | Los incidentes de la ficha del periodo y el calendario de continuidad | Mide los días entre la primera evidencia y la detección, busca el alcance del robo y la decisión ante la extorsión, y cruza lo restringido con su plan | Cada incidente con sus días adentro, su robo, su plazo de publicación, la decisión y lo restringido |
+| 5 | `continuity-tests` | El calendario de continuidad de `00-referencia/` y la ficha del periodo | Cada prueba del calendario —el plan de continuidad, el de recuperación, la restauración de cada respaldo crítico— contra su frecuencia: la última de la ficha, su resultado y cuándo tocaba la siguiente | Las pruebas vencidas o sin ninguna, separadas las de restauración, con su cita |
+| 6 | `backup-check` | `90-continuidad/`: el análisis de impacto con el RPO de cada sistema y la bitácora de respaldos | La mayor brecha entre respaldos exitosos de cada sistema, y la del último hasta el corte, contra su RPO | Cada sistema con su RPO, sus respaldos exitosos y su mayor brecha |
+| 7 | `resilience-wake` | El estado y los documentos nuevos | Si llegó un incidente, una revisión o una prueba nueva, o pasó una semana, la revisión completa; si hay señales abiertas, el reporte de su grupo; una pregunta que alguien dejó en Rostrum | Qué corrió y por qué, o que no tocaba nada |
+| 8 | `share-findings` | El rastro local de las corridas de este agente, en `.criterio/corridas/` | El código arma un resumen sin datos —el plugin y su versión, cada comando con cuántas veces corrió y su duración mediana, cada señal por su código con cuántas veces salió— y pregunta siempre si se quiere compartir; nada se envía (decisión 0025) | El resumen tal cual y, con un sí, el enlace a la plantilla de hallazgo del repositorio, que abre la persona |
 <!-- /ciso:comandos-amparo -->
 
 ## El formato común de los reportes

@@ -2,7 +2,7 @@
 
 # criterio-ciso · the family design
 
-**Status: stable, launched (version 1.0.0).** The 31 commands, the twelve skills and the calculation
+**Status: stable, launched (version 1.0.0).** The 31 commands, the thirteen skills and the calculation
 engine are built on the common core; the engine passes its deterministic test against the banking,
 retail, healthcare and technology material (`tests/criterio-ciso/`), and the first round with the agents,
 on all six entities, raises 100 of 100 signals and none extra. Scope in [ADR 0023](../../docs/decisions/0023-la-familia-ciso.md) (Spanish).
@@ -128,6 +128,10 @@ the engine lists them and every report says which it excluded.
 | `continuity_test_overdue` | The continuity or recovery plan test is past its date, or there is none |
 | `restore_test_overdue` | A critical backup's restore test is past its date, or there is none |
 | `backup_gap_over_rpo` | A system went longer than its RPO without a successful backup |
+| `intrusion_dwell_over_threshold` | More days than the threshold passed between the first evidence of the intrusion and its detection |
+| `exfiltration_scope_undetermined` | An incident with data theft still lacks the categories and volume of what was taken after the term |
+| `extortion_deadline_without_decision` | A dated publication threat has no crisis committee decision recorded before that date |
+| `containment_without_continuity_plan` | A service restricted or shut down to contain an incident has no continuity plan in the calendar |
 <!-- /ciso:senales -->
 
 The remediation, containment and review deadlines, each notification's deadline and the frequency of each
@@ -195,10 +199,11 @@ Guillermo's reports are not published in Rostrum unless `vulnerability.publish` 
 | 1 | `resilience-scan` | The whole `70-incidentes/`, `80-revisiones/` and `90-continuidad/` | The agent takes to the period record each incident in `70-incidentes/` with its severity, the detection, containment and closure with their time, whether personal data or customers were affected, and each notification with its recipient, its time and its record; each review in `80-revisiones/` and each test in `90-continuidad/` with its date and result; every data point with its citation (F-04); the engine validates the record | What went into the record; the documents not yet in it; the new signals; what could not be processed and why |
 | 2 | `incident-timeline` | The period record and the deadlines in the configuration | Each incident: the hours from detection to containment against its severity's deadline, and its post-incident review against the policy's days from closure | The incidents contained late or not contained, and the closed ones without a review or reviewed late, with their citation |
 | 3 | `notifications` | The notification matrix in `00-referencia/` and the period record | Each incident against every row of the matrix that applies to it —by its severity, personal data or affected customers—: the recorded notification and its time against the deadline from detection. The agent notifies no one | The late notifications and the ones never made, with their recipient, their rule and their citation |
-| 4 | `continuity-tests` | The continuity calendar in `00-referencia/` and the period record | Each test in the calendar —the continuity plan, the recovery plan, each critical backup's restore— against its frequency: the latest in the record, its result and when the next one was due | The tests that are overdue or never done, with restores apart, with their citation |
-| 5 | `backup-check` | `90-continuidad/`: the business impact analysis with each system's RPO and the backup log | The largest gap between successful backups of each system, and from the last to the cut-off, against its RPO | Each system with its RPO, successful backups and largest gap |
-| 6 | `resilience-wake` | The state and the new documents | If a new incident, review or test arrived, or a week has passed, the full review; if there are open signals, their group's report; a question somebody left in Rostrum | What ran and why, or that nothing was due |
-| 7 | `share-findings` | The local trail of this agent's runs, in `.criterio/corridas/` | The code builds a summary with no data —the plugin and its version, each command with how many times it ran and its median duration, each signal by its code with how many times it came up— and always asks whether you want to share it; nothing is sent (decision 0025) | The summary as is and, with a yes, the link to the repository's finding template, which the person opens |
+| 4 | `breach-check` | The incidents in the period record and the continuity calendar | Measures the days between the first evidence and detection, looks for the theft's scope and the decision on the extortion, and matches what was restricted with its plan | Each incident with its days inside, its theft, its publication deadline, the decision and what was restricted |
+| 5 | `continuity-tests` | The continuity calendar in `00-referencia/` and the period record | Each test in the calendar —the continuity plan, the recovery plan, each critical backup's restore— against its frequency: the latest in the record, its result and when the next one was due | The tests that are overdue or never done, with restores apart, with their citation |
+| 6 | `backup-check` | `90-continuidad/`: the business impact analysis with each system's RPO and the backup log | The largest gap between successful backups of each system, and from the last to the cut-off, against its RPO | Each system with its RPO, successful backups and largest gap |
+| 7 | `resilience-wake` | The state and the new documents | If a new incident, review or test arrived, or a week has passed, the full review; if there are open signals, their group's report; a question somebody left in Rostrum | What ran and why, or that nothing was due |
+| 8 | `share-findings` | The local trail of this agent's runs, in `.criterio/corridas/` | The code builds a summary with no data —the plugin and its version, each command with how many times it ran and its median duration, each signal by its code with how many times it came up— and always asks whether you want to share it; nothing is sent (decision 0025) | The summary as is and, with a yes, the link to the repository's finding template, which the person opens |
 <!-- /ciso:comandos-amparo -->
 
 ## The common report format

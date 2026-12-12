@@ -34,6 +34,10 @@ Una ficha por periodo, en `<estado>/resiliencia/<AAAA-MM>/ficha.json`. La matriz
 - **`closed_on`**: el día en que el informe da el incidente por cerrado.
 - **`personal_data`**, **`customers_affected`**: lo que dice el informe. Si no lo dice, `null` y una pregunta.
 - **`notifications`**: una por constancia —el radicado, el correo enviado, el acuse— con su destinatario, su hora y su archivo. Una notificación que el informe menciona y de la que no hay constancia va con la cita del informe y la hora que él dice. Si ni la constancia ni el informe dicen la hora, va sin `at`: el motor dice que el plazo no se puede comprobar, en vez de darla por no hecha.
+- **`first_evidence_at`** y **`first_evidence_source`**: la primera evidencia de la intrusión que da el informe o el análisis forense —el primer registro del atacante—, con su fecha (y hora si la trae) y su archivo. No es la detección: es desde cuándo estaba adentro. Si nadie la estableció, no va.
+- **`data_exfiltrated`** y **`exfiltration_scope`**: si el informe dice que se extrajeron datos, `true`, y su alcance como lo determinó la organización: `{"categories": [...], "records": N, "source": ...}`. Lo que aún no se determinó queda vacío: no se estima.
+- **`extortion`**: si hubo una amenaza de publicar los datos con fecha, `{"deadline": "AAAA-MM-DD", "source": ...}`, con la constancia de la amenaza. Y **`crisis_decision`**: la decisión del comité de crisis sobre esa amenaza, `{"date", "by", "source"}`, solo si un acta la registra. Qué se decidió no se registra ni se opina.
+- **`restricted_services`**: los servicios que se restringieron o apagaron a propósito para contener, con el nombre que les da el calendario de continuidad.
 - **`reviews`**: la revisión posterior —las lecciones aprendidas— con su fecha y su archivo.
 - **`reviewed`**: lo que se miró y no va —un borrador, un documento que no es de un incidente—, con su archivo y su motivo. Así el motor no lo vuelve a pedir. **Lo que el motor excluye —credenciales, llaves y respaldos— no va aquí**: no se miró, y ya lo lista `seguridad.py excluidos`, que es lo que el reporte cita (CISO-3).
 

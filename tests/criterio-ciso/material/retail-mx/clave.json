@@ -212,7 +212,12 @@
        "source": "70-incidentes/INC-TDA-101_notificacion-comite-de-riesgos.pdf"
       }
      ],
-     "source": "70-incidentes/INC-TDA-101_informe.docx"
+     "source": "70-incidentes/INC-TDA-101_informe.docx",
+     "first_evidence_at": "2026-09-01T22:00",
+     "first_evidence_source": "70-incidentes/INC-TDA-101_forense.pdf",
+     "restricted_services": [
+      "ERP de tiendas"
+     ]
     },
     {
      "id": "INC-TDA-102",
@@ -256,7 +261,23 @@
        "source": "70-incidentes/INC-TDA-103_notificacion-comite-de-riesgos.pdf"
       }
      ],
-     "source": "70-incidentes/INC-TDA-103_informe.docx"
+     "source": "70-incidentes/INC-TDA-103_informe.docx",
+     "first_evidence_at": "2026-09-15T02:40",
+     "first_evidence_source": "70-incidentes/INC-TDA-103_forense.pdf",
+     "data_exfiltrated": true,
+     "exfiltration_scope": {
+      "categories": [
+       "datos de contacto de clientes"
+      ],
+      "records": 18400
+     },
+     "extortion": {
+      "deadline": "2026-10-19",
+      "source": "70-incidentes/INC-TDA-103_amenaza-publicacion.pdf"
+     },
+     "restricted_services": [
+      "Base de clientes"
+     ]
     },
     {
      "id": "INC-TDA-104",
@@ -441,6 +462,10 @@
   {
    "signal": "incident_notification_late",
    "key": "notificacion:INC-TDA-103:comision_supervisora"
+  },
+  {
+   "signal": "extortion_deadline_without_decision",
+   "key": "extorsion:INC-TDA-103"
   },
   {
    "signal": "incident_notification_late",

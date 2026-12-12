@@ -340,6 +340,44 @@
     "sembrado": "tests/criterio-ciso: el análisis de impacto y la bitácora de respaldos de cada entidad con su clave",
     "esperado": "las señales de la clave del comando, ninguna de más; en los controles, ninguna"
    }
+  },
+  "breach-check": {
+   "funcion": "Cada incidente contra su primera evidencia, el alcance de lo extraído, el plazo de la amenaza de publicación y el plan de continuidad de lo que se restringió.",
+   "entrada": {
+    "argumento": "[AAAA-MM] o vacío",
+    "lee": [
+     "config",
+     "estado/resiliencia/ficha.json",
+     "00-referencia/calendario-continuidad"
+    ]
+   },
+   "salida": {
+    "muestra": "Cada incidente con sus días adentro, el robo de datos y su alcance, el plazo de publicación, la decisión del comité y los servicios restringidos",
+    "escribe": [
+     "<estado>/resiliencia/<AAAA-MM>/resultados.json",
+     "<estado>/resiliencia/<AAAA-MM>/reporte-breach-check.md",
+     "<estado>/corridas/salida-breach-check.md"
+    ]
+   },
+   "reglas": {
+    "skills": [
+     "breach-response"
+    ],
+    "script": [
+     "corrida",
+     "reporte",
+     "terminos"
+    ],
+    "calcula": true
+   },
+   "corrida": {
+    "caso": true,
+    "tambien": []
+   },
+   "prueba": {
+    "sembrado": "tests/criterio-ciso: la primera evidencia, el alcance, la extorsión y los servicios restringidos de los incidentes de cada entidad con su clave",
+    "esperado": "las señales de la clave del comando, ninguna de más; en los controles, ninguna"
+   }
   }
  },
  "skills": {
@@ -382,6 +420,16 @@
    "escribe": [],
    "alimenta": [
     "backup_gap_over_rpo"
+   ]
+  },
+  "breach-response": {
+   "decide": "Qué intrusión se detectó tarde, qué robo no tiene alcance, qué amenaza no tiene decisión y qué servicio se restringió sin plan.",
+   "escribe": [],
+   "alimenta": [
+    "intrusion_dwell_over_threshold",
+    "exfiltration_scope_undetermined",
+    "extortion_deadline_without_decision",
+    "containment_without_continuity_plan"
    ]
   }
  },

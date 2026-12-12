@@ -36,7 +36,7 @@ You answer for incident response and continuity. She comes with every incident a
 **What it can answer that takes a manual reconstruction today:** which incident was contained late, which notification to the supervisor was late or never made, which closed incident has no review, and which critical backup has gone months without a restore test.
 
 <!-- ciso:comandos · generado por scripts/familias.py; no se edita a mano -->
-### The nine commands
+### The ten commands
 
 > They are typed with the plugin prefix: `/criterio-resilience:` and autocomplete does the rest. It is the only form that resolves in a Claude Code session.
 
@@ -47,6 +47,7 @@ You answer for incident response and continuity. She comes with every incident a
 | `/criterio-resilience:resilience-scan` | The period record up to date, with the new incidents, reviews and tests |
 | `/criterio-resilience:incident-timeline` | Each incident against its severity's deadline and its review |
 | `/criterio-resilience:notifications` | Each notification the matrix requires, on time, late or not made |
+| `/criterio-resilience:breach-check` | No threat without a decision and no service shut down without a plan |
 | `/criterio-resilience:continuity-tests` | Each test against its calendar |
 | `/criterio-resilience:backup-check` | No system loses more data than its impact analysis allows |
 | `/criterio-resilience:resilience-wake` | What was due today, run |
@@ -56,13 +57,14 @@ You answer for incident response and continuity. She comes with every incident a
 `resilience-setup` comes first because the others need it, and `resilience-wake` is the one you put on a clock. Between them, the four that prepare the work: what changed, the timeline, notifications and tests.
 
 <!-- ciso:skills · generado por scripts/familias.py; no se edita a mano -->
-### The four skills
+### The five skills
 
 They load on their own when the subject comes up. They are the knowledge the commands share, and they are consulted like a manual.
 
 | Skill | What it encapsulates | Whose it is |
 |---|---|---|
 | `backup-evidence` | Each system's backups against its business impact analysis RPO | Own |
+| `breach-response` | Each incident's dwell time, theft scope, publication threat and containment | Own |
 | `continuity-record` | The continuity calendar and how each test —continuity, recovery, restore— goes into the record with its date and its result | Own |
 | `incident-record` | How an incident goes into the record: its severity, the detection, containment and closure with their time, personal data and affected customers, each notification with its record and its post-incident review | Own |
 | `security-intake` | The recommended structure of the security folder, what goes in each folder and which agent uses it, how evidence and exports are named, and what is never left there | Copy of Alexis's · also in Guillermo |

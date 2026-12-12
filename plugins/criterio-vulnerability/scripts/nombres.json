@@ -28,7 +28,11 @@
     "incident_without_review": "Un incidente cerrado no tiene su revisión posterior dentro del plazo",
     "continuity_test_overdue": "La prueba del plan de continuidad o de recuperación pasó su fecha, o no hay ninguna",
     "restore_test_overdue": "La prueba de restauración de un respaldo crítico pasó su fecha, o no hay ninguna",
-    "backup_gap_over_rpo": "Un sistema pasó más horas que su RPO sin un respaldo exitoso"
+    "backup_gap_over_rpo": "Un sistema pasó más horas que su RPO sin un respaldo exitoso",
+    "intrusion_dwell_over_threshold": "Entre la primera evidencia de la intrusión y su detección pasaron más días que el umbral",
+    "exfiltration_scope_undetermined": "Un incidente con robo de datos sigue sin las categorías y el volumen de lo extraído después del plazo",
+    "extortion_deadline_without_decision": "Una amenaza de publicación con fecha no tiene una decisión registrada del comité de crisis antes de esa fecha",
+    "containment_without_continuity_plan": "Un servicio restringido o apagado para contener un incidente no tiene plan de continuidad en el calendario"
   },
   "comandos": {
     "security-setup": "Instalación",
@@ -54,6 +58,7 @@
     "resilience-scan": "Qué cambió en la respuesta",
     "incident-timeline": "La línea de tiempo de cada incidente",
     "notifications": "Las notificaciones",
+    "breach-check": "Detectar tarde y contener",
     "continuity-tests": "Las pruebas de continuidad",
     "backup-check": "Los respaldos",
     "resilience-wake": "Qué toca hoy"
@@ -87,7 +92,11 @@
       "incident_without_review": "A closed incident has no post-incident review within the deadline",
       "continuity_test_overdue": "The continuity or recovery plan test is past its date, or there is none",
       "restore_test_overdue": "A critical backup's restore test is past its date, or there is none",
-      "backup_gap_over_rpo": "A system went longer than its RPO without a successful backup"
+      "backup_gap_over_rpo": "A system went longer than its RPO without a successful backup",
+      "intrusion_dwell_over_threshold": "More days than the threshold passed between the first evidence of the intrusion and its detection",
+      "exfiltration_scope_undetermined": "An incident with data theft still lacks the categories and volume of what was taken after the term",
+      "extortion_deadline_without_decision": "A dated publication threat has no crisis committee decision recorded before that date",
+      "containment_without_continuity_plan": "A service restricted or shut down to contain an incident has no continuity plan in the calendar"
     },
     "comandos": {
       "security-setup": "Setup",
@@ -113,6 +122,7 @@
       "resilience-scan": "What changed in response",
       "incident-timeline": "Each incident's timeline",
       "notifications": "Notifications",
+      "breach-check": "Detecting late and containing",
       "continuity-tests": "Continuity tests",
       "backup-check": "Backups",
       "resilience-wake": "What's due today"
