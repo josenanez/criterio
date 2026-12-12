@@ -376,7 +376,7 @@ tiene que levantar, con el mismo detalle, **y qué no prueba el material**, en
 
 | País | Desde | Entidades del material | Rondas | Señales | Datos | La factura y su impuesto |
 |---|---|---|---|---:|---:|---|
-| **Colombia** | ronda 1 | banca, retail, control | 1–4, 18–20 | 28 de 28 | 24 de 24 | DIAN · CUFE · IVA del 19 % (F-01) |
+| **Colombia** | ronda 1 | banca, retail, control | 1–4, 18–21 | 35 de 35 | 24 de 24 | DIAN · CUFE · IVA del 19 % (F-01) |
 | **Ecuador** | ronda 2 | cooperativas, minería, control | 2, 4, 18 | 28 de 28 | 25 de 25 | SRI · número de clave de acceso · IVA del 15 % (F-04) |
 | **Perú** | ronda 3 | banca, minería, oil-gas, control | 3–4, 17–18 | 36 de 36 | 33 de 33 | SUNAT · RUC, tipo, serie y número · IGV del 18 % (F-13) |
 | **Chile** | ronda 5 | retail, minería, control | 5 | 26 de 26 | 24 de 24 | SII · RUT del emisor, tipo y folio · IVA del 19 % (F-16) |

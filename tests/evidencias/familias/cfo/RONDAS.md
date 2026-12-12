@@ -43,6 +43,9 @@ Cada fila es una entidad del material corrida por los agentes con `tests/ronda_f
 | ronda-2 | [mineria](ronda-2/mineria/) | mineria · EC | clara, tomas | 11 de 11 · 0 de más | 8 de 9 | 9.70 M |
 | ronda-2 | [retail](ronda-2/retail/) | retail · CO | clara, tomas | 10 de 10 · 0 de más | 8 de 8 | 8.82 M |
 | ronda-20 | [banca-en](ronda-20/banca-en/) | banca · CO | clara · enfocada: finance-setup · en inglés: 1 de 1 reportes | 11 de 11 · 0 de más | 0 de 0 | 0.83 M |
+| ronda-21 | [banca](ronda-21/banca/) | banca · CO | aurea, clara, tomas | 23 de 23 · 0 de más | 8 de 8 | 7.28 M |
+| ronda-21 | [banca-en](ronda-21/banca-en/) | banca · CO | aurea, clara, tomas · en inglés: 6 de 6 reportes | 23 de 23 · 0 de más | 8 de 8 | 2.29 M |
+| ronda-21 | [control-co](ronda-21/control-co/) | control · CO | aurea, clara, tomas | 0 de 0 · 0 de más | 8 de 8 | 2.34 M |
 | ronda-3 | [banca](ronda-3/banca/) | banca · CO | aurea, clara, tomas | 16 de 16 · 0 de más | 8 de 8 | 3.81 M |
 | ronda-3 | [banca-pe](ronda-3/banca-pe/) | banca · PE | aurea, clara, tomas | 12 de 12 · 0 de más | 8 de 8 | 4.79 M + 4.44 M repetidos |
 | ronda-3 | [control-pe](ronda-3/control-pe/) | control · PE | aurea, clara, tomas | 0 de 0 · 0 de más | 8 de 8 | 3.92 M |

@@ -376,7 +376,7 @@ family, in [`docs/pruebas.md`](../../docs/pruebas.md).
 
 | Country | Since | Material entities | Rounds | Signals | Fields | The invoice and its tax |
 |---|---|---|---|---:|---:|---|
-| **Colombia** | round 1 | banking, retail, control | 1–4, 18–20 | 28 of 28 | 24 of 24 | DIAN · IVA at 19 % (F-01) |
+| **Colombia** | round 1 | banking, retail, control | 1–4, 18–21 | 35 of 35 | 24 of 24 | DIAN · IVA at 19 % (F-01) |
 | **Ecuador** | round 2 | cooperatives, mining, control | 2, 4, 18 | 28 of 28 | 25 of 25 | SRI · IVA at 15 % (F-04) |
 | **Peru** | round 3 | banking, mining, oil-gas, control | 3–4, 17–18 | 36 of 36 | 33 of 33 | SUNAT · IGV at 18 % (F-13) |
 | **Chile** | round 5 | retail, mining, control | 5 | 26 of 26 | 24 of 24 | SII · IVA at 19 % (F-16) |
