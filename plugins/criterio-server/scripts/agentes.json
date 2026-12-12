@@ -1391,6 +1391,10 @@
               "etiqueta": "Lo explotado: el catálogo KEV"
             },
             {
+              "id": "unpatchable-check",
+              "etiqueta": "Lo que no tendrá parche"
+            },
+            {
               "id": "scan-coverage",
               "etiqueta": "La cobertura de los escaneos"
             }
@@ -2606,6 +2610,7 @@
     "appetite_statement_outdated": "La declaración de apetito no tiene la revisión de la junta en el plazo que fija el marco",
     "applicable_norm_not_in_matrix": "Una norma que aplica no tiene ninguna obligación en la matriz",
     "assessment_inconsistent": "Los candidatos de una vacante no presentaron la misma prueba con el mismo umbral",
+    "asset_end_of_life": "Un activo en alcance tiene un producto cuyo fin de soporte del fabricante ya pasó, según la tabla con su fuente",
     "asset_not_scanned": "Un activo del inventario no aparece en ningún escaneo de la ventana configurada",
     "asset_out_of_support": "Un activo en producción pasó la fecha de fin de soporte de su fabricante sin una excepción aprobada vigente",
     "asset_without_owner": "Un activo del inventario no tiene dueño",
@@ -2721,6 +2726,7 @@
     "invoice_outside_authorization": "Una factura recibida cae fuera de su autorización: en Honduras, fuera de su rango autorizado o emitida después de su fecha límite, y no sustenta el crédito fiscal del ISV; en Paraguay, emitida antes de la vigencia de su timbrado, y SIFEN la rechaza",
     "invoice_price_differs_from_list": "Una línea facturada tiene un precio distinto del de la lista vigente menos su descuento",
     "invoice_product_not_in_list": "Una línea facturada tiene un producto que no está en la lista vigente",
+    "kev_mitigated_without_evidence": "Una vulnerabilidad del catálogo KEV figura mitigada sin evidencia de la mitigación en ese activo",
     "kev_past_due": "Una vulnerabilidad del catálogo KEV sigue abierta después de su fecha de corrección",
     "kri_alert_without_action": "Un indicador clave está en su umbral de alerta o de límite y no tiene acción registrada",
     "kri_not_reported": "Un indicador clave no tiene valor en el periodo",

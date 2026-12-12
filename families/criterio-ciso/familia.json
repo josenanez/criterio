@@ -255,6 +255,20 @@
           "guest_account_unowned",
           "payment_sod_conflict"
         ]
+      },
+      {
+        "es": [
+          "Lo que no tendrá parche",
+          "Activos fuera de soporte del fabricante y mitigaciones KEV sin evidencia"
+        ],
+        "en": [
+          "What will not get a patch",
+          "Assets past vendor support and KEV mitigations without evidence"
+        ],
+        "senales": [
+          "asset_end_of_life",
+          "kev_mitigated_without_evidence"
+        ]
       }
     ]
   },
@@ -716,8 +730,26 @@
           }
         },
         {
-          "id": "scan-coverage",
+          "id": "unpatchable-check",
           "n": 5,
+          "es": {
+            "etiqueta": "Lo que no tendrá parche",
+            "entrada": "El inventario con producto y versión, `00-referencia/fin-de-soporte` con su fuente y el seguimiento de la remediación",
+            "proceso": "Compara cada activo con el fin de soporte de su producto y busca la evidencia de cada mitigación KEV",
+            "reporte": "Cada activo fuera de soporte con su fuente, y cada mitigación con su evidencia",
+            "entrega": "Ningún activo sin soporte sin dueño, y ninguna mitigación KEV sin prueba"
+          },
+          "en": {
+            "etiqueta": "What will not get a patch",
+            "entrada": "The inventory with product and version, `00-referencia/fin-de-soporte` with its source and the remediation tracker",
+            "proceso": "Compares each asset with its product's end of support and looks for the evidence of each KEV mitigation",
+            "reporte": "Each asset past support with its source, and each mitigation with its evidence",
+            "entrega": "No unsupported asset left unowned, and no KEV mitigation without proof"
+          }
+        },
+        {
+          "id": "scan-coverage",
+          "n": 6,
           "es": {
             "etiqueta": "La cobertura de los escaneos",
             "entrada": "El inventario de activos de `00-referencia/`, las exportaciones de `50-escaneos/` y el seguimiento de `60-remediacion/`",
@@ -742,7 +774,7 @@
         },
         {
           "id": "vuln-wake",
-          "n": 6,
+          "n": 7,
           "es": {
             "etiqueta": "Qué toca hoy",
             "entrada": "El estado y los documentos nuevos",
@@ -760,7 +792,7 @@
         },
         {
           "id": "share-findings",
-          "n": 7,
+          "n": 8,
           "es": {
             "etiqueta": "Compartir hallazgos",
             "entrada": "El rastro local de las corridas de este agente, en `.criterio/corridas/`",
@@ -812,6 +844,16 @@
           "id": "pentest_closed_without_retest",
           "es": "Un hallazgo de una prueba de penetración se cerró sin una nueva prueba que lo confirme",
           "en": "A penetration test finding was closed with no retest confirming it"
+        },
+        {
+          "id": "asset_end_of_life",
+          "es": "Un activo en alcance tiene un producto cuyo fin de soporte del fabricante ya pasó, según la tabla con su fuente",
+          "en": "An in-scope asset runs a product whose vendor end of support has passed, per the table with its source"
+        },
+        {
+          "id": "kev_mitigated_without_evidence",
+          "es": "Una vulnerabilidad del catálogo KEV figura mitigada sin evidencia de la mitigación en ese activo",
+          "en": "A KEV vulnerability shows as mitigated with no evidence of the mitigation on that asset"
         }
       ],
       "area": "vulnerabilidades",
@@ -1049,6 +1091,10 @@
     "control-evidence-record": {
       "es": "Cómo se lleva a la ficha la evidencia de un control, una revisión de accesos y la evaluación de un tercero: qué cuenta como evidencia, la fecha que cubre y la cita",
       "en": "How a control's evidence, an access review and a third-party assessment go into the record: what counts as evidence, the date it covers and the citation"
+    },
+    "end-of-support": {
+      "es": "El fin de soporte de cada activo y la evidencia de cada mitigación KEV",
+      "en": "Each asset's end of support and the evidence of each KEV mitigation"
     },
     "external-identities": {
       "es": "Las cuentas de invitado y las funciones de pago contra su dueño, su uso y la segregación",

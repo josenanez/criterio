@@ -399,6 +399,10 @@
    "key": "inactivo:consultor_erp_bcn_test_ext_bcn_test"
   },
   {
+   "signal": "kev_mitigated_without_evidence",
+   "key": "mitigada:bcn_fw_borde_01:CVE-2099-12002"
+  },
+  {
    "signal": "vuln_past_sla",
    "key": "sla:bcn_web_01:CVE-2099-12001"
   },

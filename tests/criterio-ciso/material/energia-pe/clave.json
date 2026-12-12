@@ -399,6 +399,10 @@
    "key": "invitado:agencia_digital_ena_test_ext_ena_test"
   },
   {
+   "signal": "asset_end_of_life",
+   "key": "fin_soporte:ena_correo_01"
+  },
+  {
    "signal": "vuln_past_sla",
    "key": "sla:ena_web_01:CVE-2099-12001"
   },

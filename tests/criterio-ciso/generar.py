@@ -233,6 +233,12 @@ EXCEPCIONES = {"banca-co": ["vencida", "sin_aprobacion"], "retail-mx": ["sin_res
 # Las identidades de afuera (external-identities): invitados del directorio, su registro y las facultades de pago.
 IDENTIDADES = {"banca-co": ["inactivo", "pagos"], "retail-mx": ["no_registro"], "salud-pe": ["sin_patrocinador", "nunca"],
                "seguros-cl": ["vencido", "pagos"], "banca-pa": ["inactivo"], "energia-pe": ["no_registro"]}
+# Lo que no tendrá parche (end-of-support): el activo con producto fuera de soporte y la mitigación KEV sin evidencia.
+SIN_PARCHE = {"banca-co": ["fin_soporte", "mitigada"], "salud-pe": ["fin_soporte"], "banca-pa": ["mitigada"], "energia-pe": ["fin_soporte"],
+              "seguros-cl": ["mitigada"], "oil-gas-co": ["fin_soporte"]}
+PRODUCTOS = {"web-01": ("Servidor Web Sintético", "9.4"), "app-01": ("Servidor de Aplicaciones Sintético", "12"), "db-01": ("Base de Datos Sintética", "19c"),
+             "fw-borde-01": ("Cortafuegos Sintético", "7.2"), "vpn-01": ("Concentrador VPN Sintético", "6.1"), "ad-01": ("Directorio Sintético", "2022"),
+             "correo-01": ("Correo Sintético", "2019"), "backup-01": ("Respaldo Sintético", "11"), "ws-finanzas-01": ("Escritorio Sintético", "11")}
 RESPALDOS = {"banca-co": ["brecha_respaldo"], "retail-mx": ["sistema_sin_respaldo"], "tecnologia-cl": ["brecha_respaldo"], "energia-pe": ["brecha_respaldo", "sistema_sin_respaldo"],
              "banca-pa": ["sistema_sin_respaldo"], "oil-gas-co": ["brecha_respaldo"], "logistica-co": ["sistema_sin_respaldo"]}
 
@@ -432,11 +438,24 @@ def guillermo(e: dict, docs: Path) -> tuple[dict, list]:
     esperado = []
     a = lambda x: f"{p}-{x}"  # noqa: E731
     activos = ["web-01", "app-01", "db-01", "fw-borde-01", "vpn-01", "ad-01", "correo-01", "backup-01", "ws-finanzas-01"]
-    inv = [["activo", "tipo", "criticidad", "responsable", "alcance"]]
+    sp = SIN_PARCHE.get(e["carpeta"], []) if siembra else []
+    prods = dict(PRODUCTOS)
+    if "fin_soporte" in sp:
+        prods["correo-01"] = ("Correo Sintético", "2016 CU23")                          # el fabricante dejó de darle soporte
+    inv = [["activo", "tipo", "criticidad", "responsable", "alcance", "producto", "version"]]
     inv += [[a(x), "servidor" if x not in ("fw-borde-01", "vpn-01", "ws-finanzas-01") else ("red" if x != "ws-finanzas-01" else "estación"),
-             "alta" if x in ("web-01", "db-01", "fw-borde-01", "ad-01") else "media", "Jefe de infraestructura", "sí"] for x in activos]
-    inv.append([a("laptop-gerencia"), "estación", "baja", "Gerencia", "no"])            # fuera de alcance, sin escanear: no es señal
+             "alta" if x in ("web-01", "db-01", "fw-borde-01", "ad-01") else "media", "Jefe de infraestructura", "sí", *prods[x]] for x in activos]
+    inv.append([a("laptop-gerencia"), "estación", "baja", "Gerencia", "no", "Escritorio Sintético", "7"])  # fuera de alcance y sin soporte: no es señal
     tabla(docs / "00-referencia" / "inventario-activos", inv, e["excel"])
+    # El fin de soporte de cada producto, con la página del fabricante como fuente (sintética, como los productos).
+    fuente = "https://proveedor-sintetico.test/ciclo-de-vida"
+    fin = [["producto", "version", "fin_soporte", "fuente"],
+           ["Correo Sintético", "2016", "2025-10-14", fuente], ["Correo Sintético", "2019", "2029-10-09", fuente],
+           ["Escritorio Sintético", "7", "2020-01-14", fuente], ["Directorio Sintético", "2022", "2031-10-14", fuente],
+           ["Base de Datos Sintética", "19c", "2032-04-30", fuente]]
+    tabla(docs / "00-referencia" / "fin-de-soporte", fin, not e["excel"])
+    if "fin_soporte" in sp:
+        esperado.append(("asset_end_of_life", f"fin_soporte:{S.norm(a('correo-01'))}"))
 
     # Lo que encuentra cada escaneo: (activo, vulnerabilidad, título, severidad, primera detección, escaneos en que aparece).
     base = {0: ["web-01", "app-01", "db-01", "fw-borde-01", "vpn-01", "ad-01", "correo-01", "backup-01"],
@@ -460,8 +479,9 @@ def guillermo(e: dict, docs: Path) -> tuple[dict, list]:
     # En Tenable, un hallazgo sin CVE se nombra por su Plugin ID (F-08): la excepción también.
     excepciones = [["vulnerabilidad", "activo", "aprobada_por", "aprobada_el", "vence"],
                    ["40001" if e["escaner"] == "tenable-csv" else "TLS-DEBIL", a("app-01"), "Jefe de seguridad de la información", "2026-06-15", "2026-12-31"]]
-    seguimiento = [["ticket", "activo", "vulnerabilidad", "estado", "fecha_cierre"],
-                   ["TK-201", a("app-01"), cve(11002), "Cerrada", "2026-09-01"]]          # el escaneo del 20 de septiembre lo prueba
+    seguimiento = [["ticket", "activo", "vulnerabilidad", "estado", "fecha_cierre", "evidencia"],
+                   ["TK-201", a("app-01"), cve(11002), "Cerrada", "2026-09-01", ""],          # el escaneo del 20 de septiembre lo prueba
+                   ["TK-200", a("web-01"), cve(11003), "Mitigada", "", "60-remediacion/mitigacion-web-01.pdf"]]  # KEV mitigada con su evidencia: no es señal
     kev = [("11003", "Servidor Web Sintético", "Desbordamiento en el servidor web", "2026-10-08", "2026-10-29", "Unknown")]
     if siembra:
         hallazgos += [
@@ -474,8 +494,11 @@ def guillermo(e: dict, docs: Path) -> tuple[dict, list]:
         ]
         kev.append(("12002", "Cortafuegos Sintético", "Omisión de autenticación en el cortafuegos", "2026-09-17", "2026-10-01", "Known"))
         excepciones.append([cve(12003), a("db-01"), "Gerente de tecnología", "2026-07-01", "2026-09-30"])
-        seguimiento += [["TK-202", a("backup-01"), cve(12004), "Cerrada", "2026-10-12"],
-                        ["TK-203", a("correo-01"), cve(12005), "Resuelta", "2026-09-25"]]
+        seguimiento += [["TK-202", a("backup-01"), cve(12004), "Cerrada", "2026-10-12", ""],
+                        ["TK-203", a("correo-01"), cve(12005), "Resuelta", "2026-09-25", ""]]
+        if "mitigada" in sp:                                                            # el KEV vencido, «mitigado» sin evidencia
+            seguimiento.append(["TK-204", a("fw-borde-01"), cve(12002), "Mitigada", "", ""])
+            esperado.append(("kev_mitigated_without_evidence", f"mitigada:{S.norm(a('fw-borde-01'))}:{cve(12002)}"))
         n = lambda x: S.norm(a(x))  # noqa: E731
         esperado += [("vuln_past_sla", f"sla:{n('web-01')}:{cve(12001)}"), ("kev_past_due", f"kev:{n('fw-borde-01')}:{cve(12002)}"),
                      ("vuln_exception_expired", f"excepcion:{cve(12003)}:{n('db-01')}"), ("vuln_past_sla", f"sla:{n('db-01')}:{cve(12003)}"),
@@ -533,6 +556,7 @@ def guillermo(e: dict, docs: Path) -> tuple[dict, list]:
     csv_(docs / "50-escaneos" / "known_exploited_vulnerabilities.csv", cat)
     tabla(docs / "60-remediacion" / "excepciones", excepciones, not e["excel"])
     tabla(docs / "60-remediacion" / "seguimiento", seguimiento, e["excel"])
+    documento(docs / "60-remediacion" / "mitigacion-web-01.pdf", f"# Mitigación aplicada\n\n{cve(11003)} en {a('web-01')}: se aplicó la mitigación del fabricante el 2026-10-12 y se verificó la configuración.\n")
     sla = e["sla"]
     documento(docs / "00-referencia" / "politica-gestion-vulnerabilidades.pdf",
               f"# Política de gestión de vulnerabilidades técnicas\n\n**{e['nombre']}** · versión 3 · aprobada por el comité de seguridad\n\n"

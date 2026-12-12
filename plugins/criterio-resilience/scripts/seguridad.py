@@ -494,6 +494,7 @@ DEFECTOS = {
     "report": {"language": "es"},
 }
 SEVERIDAD = {
+    "asset_end_of_life": 1, "kev_mitigated_without_evidence": 1,
     "kev_past_due": 1, "incident_notification_late": 1, "control_without_evidence": 1, "vuln_past_sla": 1,
     "incident_response_late": 2, "risk_acceptance_expired": 2, "vuln_exception_expired": 2, "restore_test_overdue": 2,
     "vuln_closed_without_rescan": 2, "access_review_overdue": 2, "access_change_not_executed": 1, "third_party_assessment_overdue": 2,
@@ -825,10 +826,18 @@ def alexis(cfg: dict, periodo: str, hoy: dt.date) -> dict:
 ALIAS_ACTIVOS = {"activo": ["activo", "activo_id", "id_activo", "asset_id", "host", "hostname", "asset", "nombre", "equipo"],
                  # La IP del activo: los escáneres lo identifican por ella cuando el inventario lo nombra por su hostname (CISO-14).
                  "ip": ["ip", "ip_address", "direccion_ip", "asset_ip_address"], "alcance": ["alcance", "en_alcance", "en_alcance_escaneo", "in_scope", "escanear"],
-                 "criticidad": ["criticidad", "criticality"], "responsable": ["responsable", "owner", "dueno"], "tipo": ["tipo", "type"]}
+                 "criticidad": ["criticidad", "criticality"], "responsable": ["responsable", "owner", "dueno"], "tipo": ["tipo", "type"],
+                 "producto": ["producto", "product", "software", "sistema_operativo", "os"], "version": ["version", "versión", "release"]}
 ALIAS_SEGUIMIENTO = {"activo": ALIAS_ESCANER["activo"], "vulnerabilidad": ALIAS_ESCANER["vulnerabilidad"],
                      "estado": ["estado", "status", "state", "estado_remediacion", "estado_de_remediacion", "remediation_status", "estado_del_ticket"], "cierre": ["fecha_cierre", "cerrada_el", "closed_on", "resuelta_el", "cierre"],
-                     "ticket": ["ticket", "caso", "id_ticket", "solicitud"]}
+                     "ticket": ["ticket", "caso", "id_ticket", "solicitud"],
+                     "evidencia": ["evidencia", "evidence", "soporte", "evidencia_mitigacion", "mitigation_evidence"]}
+# Lo que no tendrá parche (end-of-support): la mitigación de una vulnerabilidad del catálogo KEV y el
+# activo cuyo producto ya no tiene soporte del fabricante.
+MITIGADA = ("mitigada", "mitigado", "mitigated", "mitigacion_aplicada", "mitigation_applied")
+ALIAS_FIN_SOPORTE = {"producto": ["producto", "product", "software", "sistema_operativo"], "version": ["version", "versión", "release"],
+                     "fin_soporte": ["fin_soporte", "fin_de_soporte", "end_of_support", "end_of_life", "eol", "fin_soporte_extendido"],
+                     "fuente": ["fuente", "source", "enlace", "url"]}
 ALIAS_EXCEPCIONES = {"vulnerabilidad": ALIAS_ESCANER["vulnerabilidad"], "activo": ALIAS_ESCANER["activo"],
                      "vence": ["vence", "vencimiento", "valida_hasta", "expira", "expires", "expiration_date", "expiry_date", "valid_until", "vigencia_hasta", "vigente_hasta",
                                "vencimiento_excepcion", "vence_la_excepcion", "excepcion_vence", "exception_expiry"],
@@ -1109,6 +1118,10 @@ def guillermo(cfg: dict, periodo: str, hoy: dt.date) -> dict:
     def excepcion(a: str, v: str) -> dict | None:
         return next((x for x in excepciones if x["vuln"] == v and x["a"] in ("", a)), None)
 
+    t = leer_tabla(docs, "60-remediacion", ("seguimiento", "remediacion"), ["activo", "vulnerabilidad", "estado"], ["cierre", "ticket", "evidencia"],
+                   ALIAS_SEGUIMIENTO, cols.get("tracker"), no_proc, tx('el seguimiento de la remediación'))
+    # Las mitigaciones: una vulnerabilidad KEV mitigada con su evidencia no se cuenta como vencida.
+    mitigadas = {(canon(x["activo"]), vuln_id(x["vulnerabilidad"])): x for x in (t.filas if t else []) if norm(x["estado"]) in MITIGADA}
     # 1 · El plazo de cada severidad, y 2 · lo del catálogo KEV.
     filas = []
     for (a, v), x in sorted(abiertas.items()):
@@ -1124,6 +1137,9 @@ def guillermo(cfg: dict, periodo: str, hoy: dt.date) -> dict:
             al.append(alerta("vuln_past_sla", tx('{0} · {1}{2}: {3}, abierta desde el {4} ({5} días) y la política da {6} días', x['activo'], v, ' · ' + x['titulo'] if x['titulo'] else '', x['sev'], iso(x['desde']), edad, int(plazo)), x["cita"], dias=edad - int(plazo), clave=f"sla:{a}:{v}"))
         for c in en_kev:
             k = kev[c]
+            mit = mitigadas.get((a, c))
+            if mit and (mit.get("evidencia") or "").strip():
+                continue
             if k["vence"] and k["vence"] < hoy:
                 al.append(alerta("kev_past_due", tx('{0} · {1}: está en el catálogo KEV desde el {2} con corrección al {3}, y el escaneo del {4} la sigue encontrando', x['activo'], c, iso(k['agregada']), iso(k['vence']), iso(x['fecha_escaneo']))
                                  + (tx(' · uso conocido en ransomware') if norm(k.get("ransomware")) == "known" else ""),
@@ -1142,8 +1158,6 @@ def guillermo(cfg: dict, periodo: str, hoy: dt.date) -> dict:
 
     # 4 · Lo cerrado sin un escaneo que lo pruebe.
     cierres = []
-    t = leer_tabla(docs, "60-remediacion", ("seguimiento", "remediacion"), ["activo", "vulnerabilidad", "estado"], ["cierre", "ticket"],
-                   ALIAS_SEGUIMIENTO, cols.get("tracker"), no_proc, tx('el seguimiento de la remediación'))
     for x in t.filas if t else []:
         if norm(x["estado"]) not in CERRADA:
             continue
@@ -1169,7 +1183,7 @@ def guillermo(cfg: dict, periodo: str, hoy: dt.date) -> dict:
     ventana = int(umbral(cfg, "scan_window_days"))
     desde = hoy - dt.timedelta(days=ventana)
     cobertura = []
-    inv = leer_tabla(docs, "00-referencia", ("inventario", "activos"), ["activo"], ["ip", "alcance", "criticidad", "responsable", "tipo"], ALIAS_ACTIVOS,
+    inv = leer_tabla(docs, "00-referencia", ("inventario", "activos"), ["activo"], ["ip", "alcance", "criticidad", "responsable", "tipo", "producto", "version"], ALIAS_ACTIVOS,
                      cols.get("assets"), no_proc, tx('el inventario de activos'))
     # Solo cuentan las exportaciones que dicen qué equipos se escanearon: la de Defender lista
     # vulnerabilidades, y un equipo sin ninguna no aparece en ella (F-09).
@@ -1191,6 +1205,43 @@ def guillermo(cfg: dict, periodo: str, hoy: dt.date) -> dict:
                              dias=(hoy - visto).days if visto else None, clave=f"cobertura:{a}"))
     fuera = sorted({x["activo"] for e in scans for x in e["filas"] if x["a"] not in inventariados}) if inv else []
 
+    # 6 · Lo que no tendrá parche: las mitigaciones KEV sin evidencia y los activos fuera de soporte.
+    sin_parche = {"mitigaciones": [], "fin_soporte": [], "sin_referencia": False}
+    for (a, v), x in sorted(mitigadas.items()):
+        ev = (x.get("evidencia") or "").strip()
+        en_kev = v in kev
+        sin_parche["mitigaciones"].append({"activo": x["activo"], "vulnerabilidad": v, "kev": en_kev, "evidencia": ev or None})
+        if en_kev and not ev:
+            al.append(alerta("kev_mitigated_without_evidence", tx('{0} · {1}: está en el catálogo KEV y figura mitigada sin evidencia de la mitigación en ese activo', x['activo'], v),
+                             [t.cita(x, docs), kev[v]["cita"]], clave=f"mitigada:{a}:{v}"))
+    patrones_fin = ("fin_de_soporte", "fin_soporte", "ciclo_de_vida", "end_of_life")
+    ref = leer_tabla(docs, "00-referencia", patrones_fin, ["producto", "fin_soporte"], ["version", "fuente"],
+                     ALIAS_FIN_SOPORTE, cols.get("end_of_support"), no_proc, tx('la tabla de fin de soporte')) if inv and hallar(docs / "00-referencia", *patrones_fin) else None
+    if inv and not ref:
+        sin_parche["sin_referencia"] = True
+    ciclos = []
+    for r in ref.filas if ref else []:
+        fin = fecha(r.get("fin_soporte"))
+        if not fin:
+            continue
+        if not (r.get("fuente") or "").strip():
+            no_proc.append({"archivo": rel(ref.ruta, docs), "motivo": tx('fila {0}: {1} sin la fuente de su fin de soporte; no se compara', r['_fila'], r['producto'])})
+            continue
+        ciclos.append((norm(r["producto"]), norm(r.get("version") or ""), fin, r))
+    for x in inv.filas if inv and ciclos else []:
+        prod, ver = norm(x.get("producto") or ""), norm(x.get("version") or "")
+        if not prod or (x.get("alcance") not in (None, "") and not si(x["alcance"])):
+            continue
+        m = next((c for c in ciclos if c[0] == prod and (not c[1] or ver.startswith(c[1]))), None)
+        if not m:
+            continue
+        sin_parche["fin_soporte"].append({"activo": x["activo"], "producto": x.get("producto"), "version": x.get("version") or "", "fin": iso(m[2]),
+                                          "vencido": m[2] < hoy, "fuente": m[3].get("fuente")})
+        if m[2] < hoy:
+            al.append(alerta("asset_end_of_life", tx('{0}: {1} {2} sin soporte del fabricante desde el {3}', x['activo'], x.get('producto'), x.get('version') or '', iso(m[2])).replace('  ', ' '),
+                             [inv.cita(x, docs), ref.cita(m[3], docs)], responsable=x.get("responsable") or None, dias=(hoy - m[2]).days,
+                             clave=f"fin_soporte:{norm(x['activo'])}"))
+
     fuentes = ["F-05"] + (["F-06"] if kev else []) + sorted({e["fuente"] for e in scans if e["fuente"]})
     pt_ = pentest(cfg, hoy)
     al += pt_.pop("alertas")
@@ -1206,6 +1257,7 @@ def guillermo(cfg: dict, periodo: str, hoy: dt.date) -> dict:
             "fuentes": ["F-05"], "publicar": publicar},
         "kev-check": {"en_kev": [f for f in filas if f["kev"]], "kev": {"archivo": kev_archivo, "entradas": len(kev)}, "fuentes": ["F-06"], "publicar": publicar},
         "scan-coverage": {"activos": cobertura, "ventana": ventana, "fuera_de_inventario": fuera, "cierres": cierres, "publicar": publicar},
+        "unpatchable-check": dict(sin_parche, publicar=publicar),
     }
     vence = sorted(({"fecha": iso(x["desde"] + dt.timedelta(days=int(sla[x["sev"]]))), "que": tx('{0} · {1} · plazo de {2}', x['activo'], v, x['sev']),
                      "caso": v, "estado": "pendiente", "comando": "vuln-sla"}
@@ -1520,6 +1572,7 @@ SENALES_DE = {
     "risk-register": {"risk_acceptance_expired"},
     "vuln-sla": {"vuln_past_sla", "vuln_exception_expired"},
     "kev-check": {"kev_past_due"},
+    "unpatchable-check": {"asset_end_of_life", "kev_mitigated_without_evidence"},
     "scan-coverage": {"asset_not_scanned", "vuln_closed_without_rescan"},
     "incident-timeline": {"incident_response_late", "incident_without_review"},
     "notifications": {"incident_notification_late"},
@@ -1542,6 +1595,18 @@ def _si(b) -> str:
 
 def _cuerpo(r: dict, comando: str, p: dict | None) -> list[str]:
     l: list[str] = []
+    if comando == "unpatchable-check" and p:
+        if p["fin_soporte"]:
+            l += [tx('| Activo | Producto | Versión | Fin de soporte | Fuente |'), "|---|---|---|---|---|"]
+            l += [f"| {x['activo']} | {x['producto']} | {x['version'] or '—'} | {x['fin']} | {x['fuente']} |" for x in p["fin_soporte"]]
+            l.append("")
+        elif p["sin_referencia"]:
+            l += [tx('Sin la tabla de fin de soporte en `00-referencia/`: los productos del inventario no se comparan.'), ""]
+        if p["mitigaciones"]:
+            l += [tx('| Activo | Vulnerabilidad | En el catálogo KEV | Evidencia de la mitigación |'), "|---|---|---|---|"]
+            l += [f"| {x['activo']} | {x['vulnerabilidad']} | {tv('sí') if x['kev'] else tv('no')} | {x['evidencia'] or '—'} |" for x in p["mitigaciones"]]
+            l.append("")
+        return l
     if comando == "identity-check" and p:
         if p["invitados"]:
             l += [tx('| Invitado | Último inicio de sesión | Patrocinador | Vence |'), "|---|---|---|---|"]
@@ -1909,6 +1974,27 @@ def selftest() -> int:
         (docs / "60-remediacion" / "remediacion-y-excepciones.csv").unlink()
         for f, txt in orig.items():
             f.write_text(txt, encoding="utf-8")
+        inv_ = (ref / "inventario-activos.csv").read_text(encoding="utf-8")
+        seg_ = (docs / "60-remediacion" / "seguimiento.csv").read_text(encoding="utf-8")
+        _csv(ref / "inventario-activos.csv", [["activo", "alcance", "criticidad", "producto", "version"], ["srv-01", "sí", "alta", "Exchange Server", "2016 CU23"],
+                                              ["srv-02", "sí", "media", "Windows Server", "2022"], ["srv-03", "sí", "media", "Ubuntu", "18.04"],
+                                              ["srv-04", "sí", "alta", "", ""], ["laptop-99", "no", "baja", "Windows", "10"]])
+        _csv(ref / "fin-de-soporte.csv", [["producto", "version", "fin_soporte", "fuente"], ["Exchange Server", "2016", "2025-10-14", "https://learn.microsoft.com/lifecycle"],
+                                          ["Windows Server", "2022", "2031-10-14", "https://learn.microsoft.com/lifecycle"], ["Ubuntu", "18.04", "2023-05-31", ""]])
+        (docs / "60-remediacion" / "seguimiento.csv").write_text(seg_.rstrip("\n").replace("fecha_cierre", "fecha_cierre;evidencia") + "\n"
+                                                                 "TK-13;srv-01;CVE-2024-3400;Mitigada;;\nTK-14;srv-02;CVE-2025-5555;Mitigada;;\n", encoding="utf-8")
+        rg_ = guillermo(cfg, "2026-10", hoy)
+        ok("Guillermo: el activo fuera de soporte con su fuente, la mitigación KEV sin evidencia; sin fuente no se compara y la que no es KEV no es señal",
+           (sorted((a["signal"], a["key"]) for a in rg_["alertas"] if a["signal"] in ("asset_end_of_life", "kev_mitigated_without_evidence")),
+            any("Ubuntu sin la fuente" in x["motivo"] for x in rg_["no_procesado"])),
+           ([("asset_end_of_life", "fin_soporte:srv_01"), ("kev_mitigated_without_evidence", "mitigada:srv_01:CVE-2024-3400")], True))
+        (docs / "60-remediacion" / "seguimiento.csv").write_text(seg_.rstrip("\n").replace("fecha_cierre", "fecha_cierre;evidencia") + "\n"
+                                                                 "TK-13;srv-01;CVE-2024-3400;Mitigada;;60-remediacion/mitigacion-srv-01.pdf\n", encoding="utf-8")
+        ok("Guillermo: la mitigación KEV con su evidencia ya no es vencida ni falta de evidencia",
+           [a["key"] for a in guillermo(cfg, "2026-10", hoy)["alertas"] if a["signal"] in ("kev_past_due", "kev_mitigated_without_evidence")], [])
+        (ref / "inventario-activos.csv").write_text(inv_, encoding="utf-8")
+        (docs / "60-remediacion" / "seguimiento.csv").write_text(seg_, encoding="utf-8")
+        (ref / "fin-de-soporte.csv").unlink()
         ok("Guillermo: lo que el último escaneo no encontró ya no está abierto",
            sorted((x["activo"], x["vulnerabilidad"]) for x in r["partes"]["vuln-sla"]["abiertas"]),
            [("srv-01", "CVE-2024-3400"), ("srv-02", "CVE-2025-5555"), ("srv-03", "CVE-2022-2222")])

@@ -407,6 +407,10 @@
    "key": "pagos:jefe_tesoreria:banca_empresarial"
   },
   {
+   "signal": "kev_mitigated_without_evidence",
+   "key": "mitigada:seg_fw_borde_01:CVE-2099-12002"
+  },
+  {
    "signal": "vuln_past_sla",
    "key": "sla:seg_web_01:CVE-2099-12001"
   },

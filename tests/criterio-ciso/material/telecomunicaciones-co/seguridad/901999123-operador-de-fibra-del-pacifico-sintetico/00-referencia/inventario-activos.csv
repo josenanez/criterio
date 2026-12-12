@@ -1,11 +1,11 @@
-activo;tipo;criticidad;responsable;alcance
-ofp-web-01;servidor;alta;Jefe de infraestructura;sí
-ofp-app-01;servidor;media;Jefe de infraestructura;sí
-ofp-db-01;servidor;alta;Jefe de infraestructura;sí
-ofp-fw-borde-01;red;alta;Jefe de infraestructura;sí
-ofp-vpn-01;red;media;Jefe de infraestructura;sí
-ofp-ad-01;servidor;alta;Jefe de infraestructura;sí
-ofp-correo-01;servidor;media;Jefe de infraestructura;sí
-ofp-backup-01;servidor;media;Jefe de infraestructura;sí
-ofp-ws-finanzas-01;estación;media;Jefe de infraestructura;sí
-ofp-laptop-gerencia;estación;baja;Gerencia;no
+activo;tipo;criticidad;responsable;alcance;producto;version
+ofp-web-01;servidor;alta;Jefe de infraestructura;sí;Servidor Web Sintético;9.4
+ofp-app-01;servidor;media;Jefe de infraestructura;sí;Servidor de Aplicaciones Sintético;12
+ofp-db-01;servidor;alta;Jefe de infraestructura;sí;Base de Datos Sintética;19c
+ofp-fw-borde-01;red;alta;Jefe de infraestructura;sí;Cortafuegos Sintético;7.2
+ofp-vpn-01;red;media;Jefe de infraestructura;sí;Concentrador VPN Sintético;6.1
+ofp-ad-01;servidor;alta;Jefe de infraestructura;sí;Directorio Sintético;2022
+ofp-correo-01;servidor;media;Jefe de infraestructura;sí;Correo Sintético;2019
+ofp-backup-01;servidor;media;Jefe de infraestructura;sí;Respaldo Sintético;11
+ofp-ws-finanzas-01;estación;media;Jefe de infraestructura;sí;Escritorio Sintético;11
+ofp-laptop-gerencia;estación;baja;Gerencia;no;Escritorio Sintético;7

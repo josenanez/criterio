@@ -2,7 +2,7 @@
 
 # criterio-ciso · the family design
 
-**Status: stable, launched (version 1.0.0).** The thirty commands, the eleven skills and the calculation
+**Status: stable, launched (version 1.0.0).** The 31 commands, the twelve skills and the calculation
 engine are built on the common core; the engine passes its deterministic test against the banking,
 retail, healthcare and technology material (`tests/criterio-ciso/`), and the first round with the agents,
 on all six entities, raises 100 of 100 signals and none extra. Scope in [ADR 0023](../../docs/decisions/0023-la-familia-ciso.md) (Spanish).
@@ -115,6 +115,8 @@ the engine lists them and every report says which it excluded.
 | `asset_not_scanned` | An inventory asset does not appear in any scan within the configured window |
 | `pentest_finding_past_sla` | A penetration test finding is still open past its severity's deadline |
 | `pentest_closed_without_retest` | A penetration test finding was closed with no retest confirming it |
+| `asset_end_of_life` | An in-scope asset runs a product whose vendor end of support has passed, per the table with its source |
+| `kev_mitigated_without_evidence` | A KEV vulnerability shows as mitigated with no evidence of the mitigation on that asset |
 
 **Amparo · Response and recovery**
 
@@ -176,9 +178,10 @@ does not open credentials, keys or backups.
 | 2 | `vuln-sla` | The exports in `50-escaneos/`, the exceptions in `60-remediacion/` and the deadlines in the configuration | Each open vulnerability against its severity's deadline, counted from its first detection; a current exception suspends it; an expired exception on something still open is a signal | The vulnerabilities past their deadline and the expired exceptions, each with its asset, its severity, its days and its citation |
 | 3 | `pentest-check` | `60-remediacion/pentest`: each finding with its severity, report, status, closure and retest; the deadlines in `vulnerability.sla_days` | Every open finding against its severity's deadline; every closure against its retest | Findings with severity, due date and retest |
 | 4 | `kev-check` | The exports in `50-escaneos/` and CISA's KEV catalog (F-06) | Each open vulnerability whose CVE is in the catalog, against the remediation date the catalog gives; says whether its use in ransomware is known | The catalog's vulnerabilities still open past their date, with their asset and their citation |
-| 5 | `scan-coverage` | The asset inventory in `00-referencia/`, the exports in `50-escaneos/` and the tracker in `60-remediacion/` | Each in-scope inventory asset against the latest scan that includes it and the configured window; each vulnerability closed in the tracker against the scans after its closure | The assets with no scan in the window; the closures no later scan proves or that the scan still finds; what was scanned outside the inventory |
-| 6 | `vuln-wake` | The state and the new documents | If a new export, catalog or tracker arrived, or a week has passed, the full review; if there are open signals, their group's report; a question somebody left in Rostrum | What ran and why, or that nothing was due |
-| 7 | `share-findings` | The local trail of this agent's runs, in `.criterio/corridas/` | The code builds a summary with no data —the plugin and its version, each command with how many times it ran and its median duration, each signal by its code with how many times it came up— and always asks whether you want to share it; nothing is sent (decision 0025) | The summary as is and, with a yes, the link to the repository's finding template, which the person opens |
+| 5 | `unpatchable-check` | The inventory with product and version, `00-referencia/fin-de-soporte` with its source and the remediation tracker | Compares each asset with its product's end of support and looks for the evidence of each KEV mitigation | Each asset past support with its source, and each mitigation with its evidence |
+| 6 | `scan-coverage` | The asset inventory in `00-referencia/`, the exports in `50-escaneos/` and the tracker in `60-remediacion/` | Each in-scope inventory asset against the latest scan that includes it and the configured window; each vulnerability closed in the tracker against the scans after its closure | The assets with no scan in the window; the closures no later scan proves or that the scan still finds; what was scanned outside the inventory |
+| 7 | `vuln-wake` | The state and the new documents | If a new export, catalog or tracker arrived, or a week has passed, the full review; if there are open signals, their group's report; a question somebody left in Rostrum | What ran and why, or that nothing was due |
+| 8 | `share-findings` | The local trail of this agent's runs, in `.criterio/corridas/` | The code builds a summary with no data —the plugin and its version, each command with how many times it ran and its median duration, each signal by its code with how many times it came up— and always asks whether you want to share it; nothing is sent (decision 0025) | The summary as is and, with a yes, the link to the repository's finding template, which the person opens |
 <!-- /ciso:comandos-guillermo -->
 
 Guillermo's reports are not published in Rostrum unless `vulnerability.publish` says so.

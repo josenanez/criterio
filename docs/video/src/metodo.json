@@ -657,6 +657,11 @@
    [
     "ciso",
     "guillermo",
+    "end-of-support"
+   ],
+   [
+    "ciso",
+    "guillermo",
     "pentest-record"
    ],
    [
@@ -986,7 +991,7 @@
    ]
   ],
   "agentes": 27,
-  "skills": 126,
+  "skills": 127,
   "compartidas": 24,
   "roles": 12
  },

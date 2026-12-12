@@ -1,6 +1,6 @@
 # Manual de los comandos de Criterio
 
-Los 160 comandos de las familias PMO, CFO, CLO, CCO, CISO y EA y de Rostrum. Primero la PMO, en el orden en que la usa: Alba define el producto, Samuel ejecuta un proyecto y Vera consolida el portafolio; después la CFO —Clara cierra los libros, Tomás lleva el presupuesto y Áurea la tesorería—, la CLO —Fidel lleva los contratos y Constanza el cumplimiento—, la CCO —Augusto el pronóstico y Valeria de la venta a la factura—, la CISO —Alexis el gobierno y los controles, Guillermo las vulnerabilidades y Amparo la respuesta y la recuperación— y la EA —Ofelia prepara la oficina del ejecutivo—; y al final Rostrum, que publica lo de todas. Cada comando se escribe con el prefijo de su plugin; el autocompletado hace el resto.
+Los 161 comandos de las familias PMO, CFO, CLO, CCO, CISO y EA y de Rostrum. Primero la PMO, en el orden en que la usa: Alba define el producto, Samuel ejecuta un proyecto y Vera consolida el portafolio; después la CFO —Clara cierra los libros, Tomás lleva el presupuesto y Áurea la tesorería—, la CLO —Fidel lleva los contratos y Constanza el cumplimiento—, la CCO —Augusto el pronóstico y Valeria de la venta a la factura—, la CISO —Alexis el gobierno y los controles, Guillermo las vulnerabilidades y Amparo la respuesta y la recuperación— y la EA —Ofelia prepara la oficina del ejecutivo—; y al final Rostrum, que publica lo de todas. Cada comando se escribe con el prefijo de su plugin; el autocompletado hace el resto.
 
 Este manual se genera con `scripts/manual.py` desde la tabla del README de cada plugin y su `contratos.json`, el mismo contrato que las pruebas comparan contra cada corrida. No se edita a mano.
 
@@ -1815,6 +1815,20 @@ Este manual se genera con `scripts/manual.py` desde la tabla del README de cada 
 **Escribe.** `<estado>/vulnerabilidades/<AAAA-MM>/resultados.json`; `<estado>/vulnerabilidades/<AAAA-MM>/reporte-kev-check.md`; `<estado>/corridas/salida-kev-check.md`
 
 **Skills.** **scanner-exports**
+
+### `/criterio-vulnerability:unpatchable-check`
+
+**Qué hace.** Ningún activo sin soporte sin dueño, y ninguna mitigación KEV sin prueba
+
+**Argumento.** `[AAAA-MM] o vacío`
+
+**Procesa.** config; `00-referencia/inventario`; `00-referencia/fin-de-soporte`; `60-remediacion/seguimiento`; `50-escaneos/known_exploited_vulnerabilities`
+
+**Muestra.** Cada activo con su producto, su versión, su fin de soporte y la fuente, y cada mitigación KEV con su evidencia
+
+**Escribe.** `<estado>/vulnerabilidades/<AAAA-MM>/resultados.json`; `<estado>/vulnerabilidades/<AAAA-MM>/reporte-unpatchable-check.md`; `<estado>/corridas/salida-unpatchable-check.md`
+
+**Skills.** **end-of-support**
 
 ### `/criterio-vulnerability:scan-coverage`
 

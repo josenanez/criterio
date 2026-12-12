@@ -407,6 +407,14 @@
    "key": "pagos:jefe_tesoreria:banca_empresarial"
   },
   {
+   "signal": "asset_end_of_life",
+   "key": "fin_soporte:bco_correo_01"
+  },
+  {
+   "signal": "kev_mitigated_without_evidence",
+   "key": "mitigada:bco_fw_borde_01:CVE-2099-12002"
+  },
+  {
    "signal": "vuln_past_sla",
    "key": "sla:bco_web_01:CVE-2099-12001"
   },

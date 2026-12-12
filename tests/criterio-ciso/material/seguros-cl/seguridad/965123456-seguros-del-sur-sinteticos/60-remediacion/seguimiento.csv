@@ -1,4 +1,6 @@
-ticket;activo;vulnerabilidad;estado;fecha_cierre
-TK-201;seg-app-01;CVE-2099-11002;Cerrada;2026-09-01
-TK-202;seg-backup-01;CVE-2099-12004;Cerrada;2026-10-12
-TK-203;seg-correo-01;CVE-2099-12005;Resuelta;2026-09-25
+ticket;activo;vulnerabilidad;estado;fecha_cierre;evidencia
+TK-201;seg-app-01;CVE-2099-11002;Cerrada;2026-09-01;
+TK-200;seg-web-01;CVE-2099-11003;Mitigada;;60-remediacion/mitigacion-web-01.pdf
+TK-202;seg-backup-01;CVE-2099-12004;Cerrada;2026-10-12;
+TK-203;seg-correo-01;CVE-2099-12005;Resuelta;2026-09-25;
+TK-204;seg-fw-borde-01;CVE-2099-12002;Mitigada;;

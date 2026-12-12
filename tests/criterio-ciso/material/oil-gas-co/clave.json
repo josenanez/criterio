@@ -391,6 +391,10 @@
    "key": "riesgo:r_03"
   },
   {
+   "signal": "asset_end_of_life",
+   "key": "fin_soporte:ogl_correo_01"
+  },
+  {
    "signal": "vuln_past_sla",
    "key": "sla:ogl_web_01:CVE-2099-12001"
   },

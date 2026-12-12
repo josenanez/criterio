@@ -31,7 +31,8 @@
             "^inventario",
             "^activos",
             "^matriz_notificaciones",
-            "^calendario"
+            "^calendario",
+            "^fin_de_soporte"
           ]
         },
         {
@@ -112,7 +113,8 @@
             "^seguimiento",
             "^remediacion",
             "^excepciones",
-            "^pentest"
+            "^pentest",
+            "^mitigacion"
           ]
         },
         {

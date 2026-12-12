@@ -1,2 +1,3 @@
-ticket;activo;vulnerabilidad;estado;fecha_cierre
-TK-201;dcs-app-01;CVE-2099-11002;Cerrada;2026-09-01
+ticket;activo;vulnerabilidad;estado;fecha_cierre;evidencia
+TK-201;dcs-app-01;CVE-2099-11002;Cerrada;2026-09-01;
+TK-200;dcs-web-01;CVE-2099-11003;Mitigada;;60-remediacion/mitigacion-web-01.pdf

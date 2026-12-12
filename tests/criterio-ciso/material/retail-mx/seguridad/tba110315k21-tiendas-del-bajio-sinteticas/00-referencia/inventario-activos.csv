@@ -1,11 +1,11 @@
-activo;tipo;criticidad;responsable;alcance
-tda-web-01;servidor;alta;Jefe de infraestructura;sí
-tda-app-01;servidor;media;Jefe de infraestructura;sí
-tda-db-01;servidor;alta;Jefe de infraestructura;sí
-tda-fw-borde-01;red;alta;Jefe de infraestructura;sí
-tda-vpn-01;red;media;Jefe de infraestructura;sí
-tda-ad-01;servidor;alta;Jefe de infraestructura;sí
-tda-correo-01;servidor;media;Jefe de infraestructura;sí
-tda-backup-01;servidor;media;Jefe de infraestructura;sí
-tda-ws-finanzas-01;estación;media;Jefe de infraestructura;sí
-tda-laptop-gerencia;estación;baja;Gerencia;no
+activo;tipo;criticidad;responsable;alcance;producto;version
+tda-web-01;servidor;alta;Jefe de infraestructura;sí;Servidor Web Sintético;9.4
+tda-app-01;servidor;media;Jefe de infraestructura;sí;Servidor de Aplicaciones Sintético;12
+tda-db-01;servidor;alta;Jefe de infraestructura;sí;Base de Datos Sintética;19c
+tda-fw-borde-01;red;alta;Jefe de infraestructura;sí;Cortafuegos Sintético;7.2
+tda-vpn-01;red;media;Jefe de infraestructura;sí;Concentrador VPN Sintético;6.1
+tda-ad-01;servidor;alta;Jefe de infraestructura;sí;Directorio Sintético;2022
+tda-correo-01;servidor;media;Jefe de infraestructura;sí;Correo Sintético;2019
+tda-backup-01;servidor;media;Jefe de infraestructura;sí;Respaldo Sintético;11
+tda-ws-finanzas-01;estación;media;Jefe de infraestructura;sí;Escritorio Sintético;11
+tda-laptop-gerencia;estación;baja;Gerencia;no;Escritorio Sintético;7
