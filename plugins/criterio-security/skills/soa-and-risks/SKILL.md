@@ -1,23 +1,23 @@
 ---
 name: soa-and-risks
-description: "La declaración de aplicabilidad y el registro de riesgos: qué es un control aplicable e implementado, su responsable y su periodicidad, y qué es una aceptación de riesgo con su fecha de revisión. Úsalo al revisar la declaración de `00-referencia/` o el registro de `40-riesgos/`. Statement of applicability, risk register, risk acceptance."
+description: "The statement of applicability and the risk register: what an applicable and implemented control is, its owner and its periodicity, and what a risk acceptance with its review date is. Use it when reviewing the statement in `00-referencia/` or the register in `40-riesgos/`. Statement of applicability, risk register, risk acceptance. Declaración de aplicabilidad, registro de riesgos, aceptación de riesgo."
 ---
 
-# La declaración de aplicabilidad y el registro de riesgos
+# The statement of applicability and the risk register
 
-## La declaración de aplicabilidad
+## The statement of applicability
 
-Es la tabla en que la organización dice qué controles aplica y por qué. Su vocabulario suele ser el del anexo A de la ISO/IEC 27001:2022 (F-03), pero **el motor no trae la norma**: toma cada control con el número y el nombre que le da la organización. `A.8.13`, `8.13` y `A 8.13 Respaldo de la información` son el mismo control.
+It is the table in which the organization says which controls it applies and why. Its vocabulary is usually that of Annex A of ISO/IEC 27001:2022 (F-03), but **the engine does not carry the standard**: it takes each control with the number and name the organization gives it. `A.8.13`, `8.13` and `A 8.13 Information backup` are the same control.
 
-- **Aplicable**: sí o no. Un control que no aplica no se revisa.
-- **Estado**: el que dice la organización. El motor pide evidencia solo a los que figuran **implementados u operando**; uno en implementación no la pide todavía.
-- **Responsable**: quien responde por el control. Un control aplicable sin responsable es una señal.
-- **Periodicidad**: cada cuánto tiene que haber evidencia de que operó —mensual, trimestral, semestral, anual o un número de días—. Sin periodicidad, el motor pide alguna evidencia, no una reciente.
+- **Applicable**: yes or no. A control that does not apply is not reviewed.
+- **Status**: the one the organization states. The engine asks for evidence only from those shown as **implemented or operating**; one being implemented does not ask for it yet.
+- **Owner**: who answers for the control. An applicable control without an owner is a signal.
+- **Periodicity**: how often there has to be evidence that it operated —monthly, quarterly, half-yearly, yearly or a number of days—. Without a periodicity, the engine asks for some evidence, not a recent one.
 
-**Nadie declara cumplido un control aquí.** El motor dice cuál no tiene evidencia y cuál la tiene vencida; la conclusión es de una persona.
+**No one declares a control compliant here.** The engine says which one has no evidence and which one's evidence is stale; the conclusion belongs to a person.
 
-## El registro de riesgos
+## The risk register
 
-Cada riesgo con su decisión —mitigar, transferir, evitar, aceptar— y, cuando se acepta, quién lo aceptó y **hasta cuándo**. Una aceptación de riesgo sin fecha de revisión no se puede vigilar: el motor lo dice. Una aceptación que pasó su fecha es una señal: alguien tiene que volver a decidir.
+Each risk with its decision —mitigate, transfer, avoid, accept— and, when it is accepted, who accepted it and **until when**. A risk acceptance without a review date cannot be monitored: the engine says so. An acceptance past its date is a signal: someone has to decide again.
 
-**El agente nunca acepta, cierra ni cambia la decisión sobre un riesgo**, ni sugiere aceptarlo.
+**The agent never accepts, closes or changes the decision on a risk**, nor suggests accepting it.

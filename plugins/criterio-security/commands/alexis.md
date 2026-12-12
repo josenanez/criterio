@@ -43,15 +43,15 @@ carry —a period, a project, a path—, the command itself asks for it.
 
 | For | Command | What it does |
 |---|---|---|
-| Setup and rhythm · Setup | `/criterio-security:security-setup` | Deja a Alexis listo sobre una entidad — mira la carpeta de seguridad, lista lo que excluye, reconoce la declaración de aplicabilidad y muestra el primer resultado |
-| Setup and rhythm · What's due today | `/criterio-security:security-wake` | Lo que toca hoy en los controles — evidencia nueva, una revisión o una evaluación que vence — y si no toca nada, se calla |
-| Governance and controls · What changed in security | `/criterio-security:security-scan` | Procesa lo que cambió en la carpeta de seguridad, lleva la evidencia nueva a la ficha del periodo y dice qué señales nuevas aparecieron |
-| Governance and controls · The statement of applicability | `/criterio-security:soa-status` | Cada control de la declaración de aplicabilidad con si aplica, su estado y su responsable: el aplicable sin responsable |
-| Governance and controls · Controls against their evidence | `/criterio-security:control-evidence` | Cada control aplicable contra la evidencia de que operó: el que no tiene ninguna y el que la tiene vencida |
-| Governance and controls · Access reviews | `/criterio-security:access-reviews` | Cada sistema contra la frecuencia de su revisión de accesos: la vencida y la que nunca se hizo |
-| Governance and controls · Critical third parties | `/criterio-security:third-parties` | Cada tercero crítico contra la frecuencia de su evaluación de seguridad: la vencida y la que nunca se hizo |
-| Governance and controls · The risk register | `/criterio-security:risk-register` | Cada aceptación de riesgo contra su fecha de revisión: la que venció |
-| Governance and controls · Exceptions | `/criterio-security:exceptions-check` | Las excepciones a los controles vencidas, sin aprobación o sin responsable |
+| Setup and rhythm · Setup | `/criterio-security:security-setup` | Gets Alexis ready on an entity — looks at the security folder, lists what it excludes, recognizes the statement of applicability and shows the first result |
+| Setup and rhythm · What's due today | `/criterio-security:security-wake` | What is due today in the controls — new evidence, a review or an assessment coming due — and if nothing is due, it stays quiet |
+| Governance and controls · What changed in security | `/criterio-security:security-scan` | Processes what changed in the security folder, takes the new evidence to the period record and says which new signals appeared |
+| Governance and controls · The statement of applicability | `/criterio-security:soa-status` | Each control in the statement of applicability with whether it applies, its status and its owner: the applicable one without an owner |
+| Governance and controls · Controls against their evidence | `/criterio-security:control-evidence` | Each applicable control against the evidence that it operated: the one with none and the one whose evidence is stale |
+| Governance and controls · Access reviews | `/criterio-security:access-reviews` | Each system against the frequency of its access review: the overdue one and the one never done |
+| Governance and controls · Critical third parties | `/criterio-security:third-parties` | Each critical third party against the frequency of its security assessment: the overdue one and the one never done |
+| Governance and controls · The risk register | `/criterio-security:risk-register` | Each risk acceptance against its review date: the one that expired |
+| Governance and controls · Exceptions | `/criterio-security:exceptions-check` | Control exceptions that expired, have no approval or have no owner |
 | Governance and controls · Identities from outside | `/criterio-security:identity-check` | Guest accounts that are inactive or without an owner, identities that can both initiate and approve payments, third-party remote access without control and AI agents without owner, identity or log |
 | Sharing · Share findings | `/criterio-security:share-findings` | Builds a data-free summary of what this agent ran in this folder and asks whether you want to share it; nothing is sent |
 

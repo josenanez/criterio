@@ -1,41 +1,43 @@
 ---
-description: Los sistemas que pasaron más tiempo que su punto de recuperación (RPO) sin un respaldo exitoso
-argument-hint: "[AAAA-MM] o vacío"
+description: The systems that went longer than their recovery point (RPO) without a successful backup
+argument-hint: "[YYYY-MM] or empty"
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash(python3:*), Bash(ls:*), Bash(mkdir:*)
 model: sonnet
 ---
 
-# /backup-check — Los respaldos contra el RPO
+# /backup-check — Backups against the RPO
 
-> **Dónde está la configuración:** `.criterio/resiliencia/<entidad>/config.json`, en la carpeta donde corre la sesión; con una sola entidad configurada es esa, con varias la de la identificación fiscal que viene en el argumento. La escribe `/criterio-resilience:resilience-setup`. Si no existe, dilo en una línea y para: no la busques en otro sitio ni la inventes.
+> **Where the configuration is:** `.criterio/resiliencia/<entidad>/config.json`, in the folder where the session runs; with a single entity configured it is that one, with several it is the one whose tax ID comes in the argument. It is written by `/criterio-resilience:resilience-setup`. If it does not exist, say so in one line and stop: do not look for it elsewhere or make it up.
 
-> **Cómo se trabaja sin pedir permiso a cada paso:** el motor se llama por su ruta absoluta, `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/seguridad.py" …`, una acción por llamada, sin `cd`, sin `&&` ni tuberías; y los documentos se leen con Read, Glob y Grep, no con `cat` ni `find`. **Y sin subagentes en paralelo:** se procesa una entidad a la vez, en esta misma conversación, salvo que `execution.workers` de la configuración diga otra cosa; nunca más por decisión propia.
+> **How to work without asking permission at each step:** the engine is called by its absolute path, `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/seguridad.py" …`, one action per call, with no `cd`, no `&&` and no pipes; documents are opened with Read, Glob and Grep, not with `cat` or `find`. **And no parallel subagents:** one entity at a time, in this same conversation, unless `execution.workers` in the configuration says otherwise; never more on your own decision.
 
-> **Las cifras y las fechas las calcula el código.** Todo plazo, día, hora o conteo que muestres se copia de la salida de `seguridad.py`. Si el motor no lo da, no se escribe: se dice qué dato falta para calcularlo.
+> **Speak to the person in the language they use.** These instructions are in English; your questions, summaries and report notes go in the person's language.
 
-> **No notificas a nadie, no declaras ni cierras un incidente y no ejecutas una prueba ni una restauración.** Dices qué incidente se contuvo fuera de plazo, qué notificación de la matriz se hizo tarde o no se hizo y qué prueba pasó su fecha; quién notifica y qué se hace es de una persona. **Nunca abres credenciales, llaves ni respaldos**: el motor los lista en `excluidos` y no se abren.
+> **Figures and dates are calculated by the code.** Every deadline, day, hour or count you show is copied from the output of `seguridad.py`. If the engine does not give it, it is not written: say what data is missing to calculate it.
 
-> **Antes de producir nada:** corre `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/seguridad.py" terminos --config <config>`. Si no está vigente, muestra tal cual su `en_corto` con el enlace a la nota legal y pide correr `/criterio-resilience:resilience-setup`, que registra la aceptación: este comando no produce nada sin ella.
+> **You do not notify anyone, declare or close an incident, or run a test or a restore.** You say which incident was contained late, which notification in the matrix was made late or not at all and which test is past its date; who notifies and what is done belongs to a person. **You never open credentials, keys or backups**: the engine lists them in `excluidos` and they are not opened.
 
-El análisis de impacto y la bitácora de respaldos de `90-continuidad/`. Aplica **backup-evidence**.
+> **Before producing anything:** run `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/seguridad.py" terminos --config <config>`. If they are not current, show its `en_corto` as is, with the link to the legal notice, and ask to run `/criterio-resilience:resilience-setup`, which records the acceptance: this command produces nothing without it.
 
-## Flujo
+The business impact analysis and the backup log in `90-continuidad/`. Apply **backup-evidence**.
+
+## Flow
 
 ```
-python3 "${CLAUDE_PLUGIN_ROOT}/scripts/seguridad.py" reporte --config <config> --period <AAAA-MM> --what backup-check
+python3 "${CLAUDE_PLUGIN_ROOT}/scripts/seguridad.py" reporte --config <config> --period <YYYY-MM> --what backup-check
 ```
 
-**El reporte lo escribe el motor**, en el formato común. Muéstralo tal cual. Lo que agregues va antes del encabezado, en dos o tres líneas, y no lleva cifras ni fechas que el reporte no traiga.
+**The engine writes the report**, in the common format. Show it as is. Whatever you add goes before the header, in two or three lines, and carries no figures or dates the report does not bring.
 
-No abras ningún respaldo: el motor procesa solo la bitácora. No fijes el RPO de un sistema que el análisis de impacto no trae.
+Do not open any backup: the engine processes only the log. Do not set the RPO of a system the impact analysis does not bring.
 
-## Deja la corrida registrada
+## Leave the run recorded
 
-Lo último, siempre. Escribe en `<estado>/corridas/salida-backup-check.md` **lo que le mostraste a la persona, tal cual y entero**, y registra la corrida:
+The last thing, always. Write in `<estado>/corridas/salida-backup-check.md` **what you showed the person, as is and in full**, and record the run:
 
 ```
 python3 "${CLAUDE_PLUGIN_ROOT}/scripts/seguridad.py" corrida --config <config> --what backup-check \
     --salida <estado>/corridas/salida-backup-check.md \
-    --caso <AAAA-MM> \
-    --nota "sistemas con brechas de respaldo sobre su RPO"
+    --caso <YYYY-MM> \
+    --nota "systems with backup gaps over their RPO"
 ```

@@ -293,9 +293,13 @@
   },
   "generador": {
     "cifras_en": "alexis",
+    "instrucciones": "en",
     "intake": {
       "skill": "criterio-security/security-intake",
-      "texto": "La referencia tiene un solo lugar, `00-referencia/`, y los tres agentes la usan: Alexis procesa los controles, Guillermo las vulnerabilidades y Amparo los incidentes y las pruebas."
+      "texto": {
+        "es": "La referencia tiene un solo lugar, `00-referencia/`, y los tres agentes la usan: Alexis procesa los controles, Guillermo las vulnerabilidades y Amparo los incidentes y las pruebas.",
+        "en": "The reference has a single place, `00-referencia/`, and the three agents use it: Alexis processes the controls, Guillermo the vulnerabilities and Amparo the incidents and the tests."
+      }
     },
     "estructuras": [
       "criterio-security",

@@ -1,42 +1,42 @@
 ---
 name: control-evidence-record
-description: "Cómo se registra en la ficha del periodo de Alexis lo que solo traen los documentos escritos: la evidencia de que un control operó, cada revisión de accesos y cada evaluación de un tercero, con su fecha y su cita. Úsalo al procesar `10-controles/`, `20-accesos/` o `30-terceros/`. Control evidence record, access review, third-party assessment."
+description: "How what only written documents bring is recorded in Alexis's period record: the evidence that a control operated, each access review and each third-party assessment, with its date and its citation. Use it when processing `10-controles/`, `20-accesos/` or `30-terceros/`. Control evidence record, access review, third-party assessment. Evidencia de controles, revisión de accesos, evaluación de terceros."
 ---
 
-# La ficha del periodo de Alexis
+# Alexis's period record
 
-Una ficha por periodo, en `<estado>/seguridad/<AAAA-MM>/ficha.json`. La declaración de aplicabilidad, la tabla de sistemas, el registro de terceros y el de riesgos no se copian aquí: los procesa el motor. Aquí va solo lo que no es una tabla.
+One record per period, in `<estado>/seguridad/<YYYY-MM>/ficha.json`. The statement of applicability, the systems table, the third-party register and the risk register are not copied here: the engine processes them. Only what is not a table goes here.
 
 ```json
 {
   "evidence": [
-    {"control": "A.8.13", "date": "2026-09-30", "title": "Informe de respaldos de septiembre",
+    {"control": "A.8.13", "date": "2026-09-30", "title": "September backup report",
      "source": "10-controles/A.8.13_informe-respaldos_2026-09.pdf, p. 1"}
   ],
   "access_reviews": [
-    {"system": "Core bancario", "date": "2026-07-15", "reviewer": "Jefe de seguridad",
+    {"system": "Core banking", "date": "2026-07-15", "reviewer": "Head of security",
      "source": "20-accesos/revision-accesos_core-bancario_2026-07-15.pdf"}
   ],
   "third_party_assessments": [
-    {"third_party": "Nube Andina S.A.S.", "date": "2026-03-10", "result": "con observaciones",
+    {"third_party": "Nube Andina S.A.S.", "date": "2026-03-10", "result": "with observations",
      "source": "30-terceros/evaluacion_nube-andina_2026-03-10.pdf, p. 4"}
   ],
-  "reviewed": [{"source": "10-controles/borrador.docx", "motivo": "borrador sin firma: no es evidencia"}],
-  "questions": [{"question": "¿El acta del comité de seguridad es de agosto o de septiembre?", "answer": "De septiembre",
-                 "source": "conversación del 2026-10-15"}]
+  "reviewed": [{"source": "10-controles/borrador.docx", "motivo": "unsigned draft: not evidence"}],
+  "questions": [{"question": "Are the security committee minutes from August or September?", "answer": "September",
+                 "source": "conversation of 2026-10-15"}]
 }
 ```
 
-## Cómo se decide cada uno
+## How each one is decided
 
-- **`evidence`**: un registro por documento que muestra que un control **operó**. `control` es el número con que lo nombra la declaración de aplicabilidad —el mismo con que empieza el nombre del archivo—. `date` es **la fecha que cubre la evidencia**, no la de su archivo: un informe de respaldos de septiembre cubre el 30 de septiembre; un acta, el día de la reunión. Una política aprobada no es evidencia de que un control operó; un borrador sin firma tampoco: van a `reviewed` con su motivo.
-- **`access_reviews`**: una revisión de accesos de un sistema con su fecha y quién la hizo. El sistema se escribe como lo nombra la tabla de sistemas. Una revisión sin fecha no va: va como pregunta.
-- **`third_party_assessments`**: la evaluación de seguridad de un tercero —su cuestionario, su informe de auditoría, su certificación vigente— con su fecha y su resultado en las palabras del documento. El tercero se escribe como lo nombra el registro.
-- **`reviewed`**: lo que se miró y no va, con su motivo. Así el motor no lo vuelve a pedir. **Lo que el motor excluye —credenciales, llaves y respaldos— no va aquí**: no se miró, y ya lo lista `seguridad.py excluidos`, que es lo que el reporte cita (CISO-3).
-- **`questions`**: lo que se le preguntó a la persona y lo que respondió. Una pregunta sin respuesta lleva `"answer": null`.
+- **`evidence`**: one entry per document that shows a control **operated**. `control` is the number the statement of applicability gives it —the same one the file name starts with—. `date` is **the date the evidence covers**, not its file's date: a September backup report covers 30 September; minutes, the day of the meeting. An approved policy is not evidence that a control operated; neither is an unsigned draft: they go to `reviewed` with their reason.
+- **`access_reviews`**: a system's access review with its date and who did it. The system is written as the systems table names it. A review without a date does not go here: it goes as a question.
+- **`third_party_assessments`**: a third party's security assessment —its questionnaire, its audit report, its current certification— with its date and its result in the document's words. The third party is written as the register names it.
+- **`reviewed`**: what was looked at and does not go, with its reason. That way the engine does not ask for it again. **What the engine excludes —credentials, keys and backups— does not go here**: it was not looked at, and `seguridad.py excluidos` already lists it, which is what the report cites (CISO-3).
+- **`questions`**: what the person was asked and what they answered. A question without an answer carries `"answer": null`.
 
-## Lo que nunca va
+## What never goes
 
-- Una contraseña, una llave, un token o un fragmento de un respaldo, aunque aparezca en un documento.
-- Una fecha que el documento no dice, o un control que el documento no nombra.
-- Una calificación de la madurez del control.
+- A password, a key, a token or a fragment of a backup, even if it appears in a document.
+- A date the document does not state, or a control the document does not name.
+- A rating of the control's maturity.

@@ -1,20 +1,20 @@
 ---
 name: policy-exceptions
-description: "Las excepciones a los controles de seguridad: cada una con su control, su responsable, quién la aprobó, su vencimiento y su control compensatorio. Úsalo al revisar las excepciones vigentes. Security policy exceptions, expiry, approval."
+description: "Exceptions to security controls: each with its control, its owner, who approved it, its expiry and its compensating control. Use it when reviewing the active exceptions. Security policy exceptions, expiry, approval. Excepciones a los controles, vencimiento, aprobación."
 ---
 
-# Las excepciones a los controles
+# Control exceptions
 
-`10-controles/excepciones.*`: una fila por excepción, con su código, el control del Anexo A al que se exceptúa, el responsable, quién la aprobó, la fecha en que vence, su estado (vigente o cerrada) y el control compensatorio, si lo hay.
+`10-controles/excepciones.*`: one row per exception, with its code, the Annex A control it exempts, the owner, who approved it, the date it expires, its status (active or closed) and the compensating control, if there is one.
 
-| Lo que encuentra | Señal |
+| What it finds | Signal |
 |---|---|
-| Una excepción vigente después de su vencimiento | `exception_expired` |
-| Una excepción vigente sin quién la aprobó | `exception_without_approval` |
-| Una excepción vigente sin responsable | `exception_without_owner` |
+| An exception still active after its expiry | `exception_expired` |
+| An active exception without who approved it | `exception_without_approval` |
+| An active exception without an owner | `exception_without_owner` |
 
-Una excepción cerrada no es señal, aunque haya vencido.
+A closed exception is not a signal, even if it expired.
 
-## Lo que no se hace
+## What is not done
 
-No se decide si una excepción se renueva ni si el control compensatorio basta: eso es del dueño del riesgo.
+It is not decided whether an exception is renewed or whether the compensating control is enough: that belongs to the risk owner.

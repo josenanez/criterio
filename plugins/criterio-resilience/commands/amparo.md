@@ -43,14 +43,14 @@ carry —a period, a project, a path—, the command itself asks for it.
 
 | For | Command | What it does |
 |---|---|---|
-| Setup and rhythm · Setup | `/criterio-resilience:resilience-setup` | Deja a Amparo listo sobre una entidad — mira la carpeta de seguridad, lista lo que excluye, toma los plazos de la política de respuesta y muestra el primer resultado |
-| Setup and rhythm · What's due today | `/criterio-resilience:resilience-wake` | Lo que toca hoy en la respuesta — un incidente nuevo, una notificación pendiente, una prueba que vence — y si no toca nada, se calla |
-| Response and recovery · What changed in response | `/criterio-resilience:resilience-scan` | Procesa los incidentes, las revisiones y las pruebas nuevas, los lleva a la ficha del periodo y dice qué señales nuevas aparecieron |
-| Response and recovery · Each incident's timeline | `/criterio-resilience:incident-timeline` | Cada incidente contra el plazo de contención de su severidad y su revisión posterior contra los días de la política |
-| Response and recovery · Notifications | `/criterio-resilience:notifications` | Cada notificación que pide la matriz, contra la que se hizo: a tiempo, tarde o sin hacer |
+| Setup and rhythm · Setup | `/criterio-resilience:resilience-setup` | Gets Amparo ready on an entity — looks at the security folder, lists what it excludes, takes the response policy's deadlines and shows the first result |
+| Setup and rhythm · What's due today | `/criterio-resilience:resilience-wake` | What is due today in the response — a new incident, a pending notification, a test coming due — and if nothing is due, it stays quiet |
+| Response and recovery · What changed in response | `/criterio-resilience:resilience-scan` | Processes the new incidents, reviews and tests, takes them to the period record and says which new signals appeared |
+| Response and recovery · Each incident's timeline | `/criterio-resilience:incident-timeline` | Each incident against its severity's containment deadline and its post-incident review against the policy's days |
+| Response and recovery · Notifications | `/criterio-resilience:notifications` | Each notification the matrix requires, against the one made: on time, late or not made |
 | Response and recovery · Detecting late and containing | `/criterio-resilience:breach-check` | Intrusions detected late, data theft without its scope, publication threats without a committee decision and services shut down without a continuity plan |
-| Response and recovery · Continuity tests | `/criterio-resilience:continuity-tests` | Cada prueba de continuidad, de recuperación y de restauración contra su calendario |
-| Response and recovery · Backups | `/criterio-resilience:backup-check` | Los sistemas que pasaron más tiempo que su punto de recuperación (RPO) sin un respaldo exitoso |
+| Response and recovery · Continuity tests | `/criterio-resilience:continuity-tests` | Each continuity, recovery and restore test against its calendar |
+| Response and recovery · Backups | `/criterio-resilience:backup-check` | The systems that went longer than their recovery point (RPO) without a successful backup |
 | Sharing · Share findings | `/criterio-resilience:share-findings` | Builds a data-free summary of what this agent ran in this folder and asks whether you want to share it; nothing is sent |
 
 ## The other agents of the family
