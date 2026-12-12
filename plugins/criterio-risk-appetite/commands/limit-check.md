@@ -1,6 +1,6 @@
 ---
-description: Cada exposición contra su límite y su plan: los límites excedidos sin plan de acción ni aprobación, y los reportes fuera del plazo del marco
-argument-hint: "[AAAA-MM] o vacío"
+description: Cada exposición contra su límite y su plan: los límites excedidos sin plan de acción ni aprobación, y los reportes fuera del plazo del marco / Each exposure against its limit and its plan: limits exceeded without an action plan or approval, and reports outside the framework's deadline
+argument-hint: "[AAAA-MM] o vacío / [YYYY-MM] or empty"
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash(python3:*), Bash(ls:*), Bash(mkdir:*)
 model: sonnet
 ---

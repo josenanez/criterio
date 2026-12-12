@@ -1,6 +1,6 @@
 ---
-description: Las ofertas fuera de la banda del perfil sin una excepción aprobada, y las que no tienen banda contra la cual compararse
-argument-hint: "[AAAA-MM] o vacío"
+description: Las ofertas fuera de la banda del perfil sin una excepción aprobada, y las que no tienen banda contra la cual compararse / Offers outside the profile's band without an approved exception, and those without a band to compare against
+argument-hint: "[AAAA-MM] o vacío / [YYYY-MM] or empty"
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash(python3:*), Bash(ls:*), Bash(mkdir:*)
 model: sonnet
 ---

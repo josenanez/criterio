@@ -1,6 +1,6 @@
 ---
-description: Estado de un proyecto contra su plan, separando lo que el gerente declara de lo que sustentan los documentos
-argument-hint: "<código o nombre del proyecto>"
+description: Estado de un proyecto contra su plan, separando lo que el gerente declara de lo que sustentan los documentos / A project's status against its plan, separating what the manager declares from what the documents support
+argument-hint: "<código o nombre del proyecto> / <project code or name>"
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash(python3:*), Bash(ls:*), Bash(mkdir:*), Bash(mv -n:*)
 model: sonnet
 ---

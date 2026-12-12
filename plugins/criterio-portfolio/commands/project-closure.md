@@ -1,6 +1,6 @@
 ---
-description: Cierra un proyecto contra el criterio de éxito pactado y deja lecciones aprendidas que se puedan sustentar
-argument-hint: "<código del proyecto>"
+description: Cierra un proyecto contra el criterio de éxito pactado y deja lecciones aprendidas que se puedan sustentar / Closes a project against the agreed success criteria and leaves lessons learned that can be supported
+argument-hint: "<código del proyecto> / <project code>"
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash(python3:*), Bash(ls:*), Bash(mkdir:*), Bash(mv -n:*)
 ---
 

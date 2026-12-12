@@ -1,6 +1,6 @@
 ---
-description: Procesa las cotizaciones y los pedidos nuevos, actualiza la ficha del periodo y dice qué señales nuevas aparecieron
-argument-hint: "[AAAA-MM] o vacío"
+description: Procesa las cotizaciones y los pedidos nuevos, actualiza la ficha del periodo y dice qué señales nuevas aparecieron / Processes the new quotes and orders, updates the period record and says which new signals appeared
+argument-hint: "[AAAA-MM] o vacío / [YYYY-MM] or empty"
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash(python3:*), Bash(ls:*), Bash(mkdir:*)
 ---
 

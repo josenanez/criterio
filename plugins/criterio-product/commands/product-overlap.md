@@ -1,6 +1,6 @@
 ---
-description: Dónde tu producto y otro se pisan — la misma métrica contada dos veces, el mismo proyecto construyendo para dos dueños, y el mismo segmento
-argument-hint: "[código de otro producto] o vacío para cruzar contra todos"
+description: Dónde tu producto y otro se pisan — la misma métrica contada dos veces, el mismo proyecto construyendo para dos dueños, y el mismo segmento / Where your product and another overlap — the same metric counted twice, the same project building for two owners, and the same segment
+argument-hint: "[código de otro producto] o vacío para cruzar contra todos / [another product code] or empty to match against all"
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash(python3:*), Bash(ls:*), Bash(mkdir:*), Bash(mv -n:*)
 model: sonnet
 ---

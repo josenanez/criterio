@@ -1,6 +1,6 @@
 ---
-description: El acta de tu reunión a partir de la transcripción o las notas — cada acuerdo, compromiso y decisión atribuido a una persona y con su cita
-argument-hint: "<ruta de la transcripción o de las notas>"
+description: El acta de tu reunión a partir de la transcripción o las notas — cada acuerdo, compromiso y decisión atribuido a una persona y con su cita / Your meeting's minutes from the transcript or the notes — each agreement, commitment and decision attributed to a person and cited
+argument-hint: "<ruta de la transcripción o de las notas> / <path to the transcript or notes>"
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash(python3:*), Bash(ls:*), Bash(mkdir:*), Bash(mv -n:*)
 ---
 

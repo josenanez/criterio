@@ -1,6 +1,6 @@
 ---
-description: Los proveedores críticos sin plan de salida o con un plan que no se ha probado en el plazo de la política
-argument-hint: "[AAAA-MM] o vacío"
+description: Los proveedores críticos sin plan de salida o con un plan que no se ha probado en el plazo de la política / Critical vendors without an exit plan or with a plan not tested within the policy's deadline
+argument-hint: "[AAAA-MM] o vacío / [YYYY-MM] or empty"
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash(python3:*), Bash(ls:*), Bash(mkdir:*)
 model: sonnet
 ---

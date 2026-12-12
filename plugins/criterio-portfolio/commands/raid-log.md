@@ -1,6 +1,6 @@
 ---
-description: Levanta o actualiza el registro de riesgos, supuestos, incidencias y dependencias, incluidos los que se dijeron en reuniones y nadie registró
-argument-hint: "<código del proyecto> o 'portafolio' para el consolidado"
+description: Levanta o actualiza el registro de riesgos, supuestos, incidencias y dependencias, incluidos los que se dijeron en reuniones y nadie registró / Builds or updates the risks, assumptions, issues and dependencies log, including those said in meetings that no one recorded
+argument-hint: "<código del proyecto> o 'portafolio' para el consolidado / <project code> or 'portafolio' for the consolidated view"
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash(python3:*), Bash(ls:*), Bash(mkdir:*), Bash(mv -n:*)
 ---
 

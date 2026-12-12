@@ -1,6 +1,6 @@
 ---
-description: Lo que toca hoy en tu proyecto según la cadencia de tu reunión — y si no toca nada, se calla
-argument-hint: "[AAAA-MM-DD para simular otro día]"
+description: Lo que toca hoy en tu proyecto según la cadencia de tu reunión — y si no toca nada, se calla / What is due today in your project by your meeting's cadence — and if nothing is due, it stays quiet
+argument-hint: "[AAAA-MM-DD para simular otro día] / [YYYY-MM-DD to simulate another day]"
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash(python3:*), Bash(ls:*), Bash(mkdir:*), Bash(mv -n:*)
 ---
 

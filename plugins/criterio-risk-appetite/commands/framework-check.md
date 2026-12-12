@@ -1,6 +1,6 @@
 ---
-description: El marco y la declaración: los límites sin dueño o con la revisión vencida, y la declaración de apetito que la junta no revisó en el plazo del marco
-argument-hint: "[AAAA-MM] o vacío"
+description: El marco y la declaración: los límites sin dueño o con la revisión vencida, y la declaración de apetito que la junta no revisó en el plazo del marco / The framework and the statement: limits without an owner or with an overdue review, and the appetite statement the board did not review within the framework's deadline
+argument-hint: "[AAAA-MM] o vacío / [YYYY-MM] or empty"
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash(python3:*), Bash(ls:*), Bash(mkdir:*)
 model: sonnet
 ---

@@ -1,6 +1,6 @@
 ---
-description: Las conversiones que dos campañas cuentan como suyas y las que no tienen campaña, con las conversiones atribuidas a cada campaña
-argument-hint: "[AAAA-MM] o vacío"
+description: Las conversiones que dos campañas cuentan como suyas y las que no tienen campaña, con las conversiones atribuidas a cada campaña / Conversions two campaigns count as their own and those with no campaign, with the conversions attributed to each campaign
+argument-hint: "[AAAA-MM] o vacío / [YYYY-MM] or empty"
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash(python3:*), Bash(ls:*), Bash(mkdir:*)
 model: sonnet
 ---

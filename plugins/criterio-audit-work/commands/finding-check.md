@@ -1,6 +1,6 @@
 ---
-description: Cada hallazgo con su criterio, su condición, su causa, su efecto y su prioridad, y su prioridad contra la que da la metodología
-argument-hint: "[AAAA-MM] o vacío"
+description: Cada hallazgo con su criterio, su condición, su causa, su efecto y su prioridad, y su prioridad contra la que da la metodología / Each finding with its criteria, condition, cause, effect and priority, and its priority against the one the methodology gives
+argument-hint: "[AAAA-MM] o vacío / [YYYY-MM] or empty"
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash(python3:*), Bash(ls:*), Bash(mkdir:*)
 model: sonnet
 ---

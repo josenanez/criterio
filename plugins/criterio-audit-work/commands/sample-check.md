@@ -1,6 +1,6 @@
 ---
-description: Las muestras de auditoría que su semilla no reproduce, las aleatorias sin semilla y las que no llegan al mínimo de la metodología
-argument-hint: "[AAAA-MM] o vacío"
+description: Las muestras de auditoría que su semilla no reproduce, las aleatorias sin semilla y las que no llegan al mínimo de la metodología / Audit samples their seed does not reproduce, random ones without a seed and those below the methodology's minimum
+argument-hint: "[AAAA-MM] o vacío / [YYYY-MM] or empty"
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash(python3:*), Bash(ls:*), Bash(mkdir:*)
 model: sonnet
 ---

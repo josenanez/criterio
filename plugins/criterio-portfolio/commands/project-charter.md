@@ -1,6 +1,6 @@
 ---
-description: Revisa o redacta el acta de constitución de un proyecto, señalando qué falta y qué consecuencia tiene que falte
-argument-hint: "<código del proyecto> [revisar|redactar]"
+description: Revisa o redacta el acta de constitución de un proyecto, señalando qué falta y qué consecuencia tiene que falte / Reviews or drafts a project charter, pointing out what is missing and what that absence means
+argument-hint: "<código del proyecto> [revisar|redactar] / <project code> [revisar|redactar]"
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash(python3:*), Bash(ls:*), Bash(mkdir:*), Bash(mv -n:*)
 ---
 

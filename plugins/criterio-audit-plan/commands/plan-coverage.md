@@ -1,6 +1,6 @@
 ---
-description: El plan contra la matriz de riesgos y el universo auditable: riesgos altos sin trabajo, unidades fuera de su ciclo, la evaluación de riesgos vencida y las áreas que el plan no considera
-argument-hint: "[AAAA-MM] o vacío"
+description: El plan contra la matriz de riesgos y el universo auditable: riesgos altos sin trabajo, unidades fuera de su ciclo, la evaluación de riesgos vencida y las áreas que el plan no considera / The plan against the risk matrix and the audit universe: high risks without an engagement, units out of their cycle, the overdue risk assessment and the areas the plan does not consider
+argument-hint: "[AAAA-MM] o vacío / [YYYY-MM] or empty"
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash(python3:*), Bash(ls:*), Bash(mkdir:*)
 model: sonnet
 ---

@@ -1,6 +1,6 @@
 ---
-description: Evalúa una solicitud de cambio en alcance, tiempo y costo, y deja la línea base nueva sin borrar la anterior
-argument-hint: "<código del proyecto> <qué se quiere cambiar>"
+description: Evalúa una solicitud de cambio en alcance, tiempo y costo, y deja la línea base nueva sin borrar la anterior / Assesses a change request in scope, time and cost, and leaves the new baseline without erasing the previous one
+argument-hint: "<código del proyecto> <qué se quiere cambiar> / <project code> <what to change>"
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash(python3:*), Bash(ls:*), Bash(mkdir:*), Bash(mv -n:*)
 ---
 

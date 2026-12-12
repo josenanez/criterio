@@ -1,6 +1,6 @@
 ---
-description: Cada política contra su fecha de revisión y cada conjunto contra el plazo de conservación de su tipo: lo vencido y lo que se conserva de más
-argument-hint: "[AAAA-MM] o vacío"
+description: Cada política contra su fecha de revisión y cada conjunto contra el plazo de conservación de su tipo: lo vencido y lo que se conserva de más / Each policy against its review date and each dataset against its type's retention period: what is overdue and what is kept too long
+argument-hint: "[AAAA-MM] o vacío / [YYYY-MM] or empty"
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash(python3:*), Bash(ls:*), Bash(mkdir:*)
 model: sonnet
 ---

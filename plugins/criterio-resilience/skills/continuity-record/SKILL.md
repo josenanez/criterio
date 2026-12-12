@@ -1,25 +1,25 @@
 ---
 name: continuity-record
-description: "The continuity calendar and how each test —of the continuity plan, of the recovery plan and of each backup restore— is recorded in Amparo's record with its date and its result. Use it when processing `90-continuidad/` or reviewing the calendar in `00-referencia/`. Continuity tests, restore tests, calendar. Pruebas de continuidad, restauración, calendario."
+description: "El calendario de continuidad y cómo se registra en la ficha de Amparo cada prueba —del plan de continuidad, del de recuperación y de cada restauración de un respaldo— con su fecha y su resultado. Úsalo al procesar `90-continuidad/` o al revisar el calendario de `00-referencia/`. Continuity tests, restore tests, calendar."
 ---
 
-# Continuity tests
+# Las pruebas de continuidad
 
-## The calendar
+## El calendario
 
-The table in `00-referencia/calendario`: each test with its name, its type —**continuidad** (continuity), **recuperación** (recovery) or **restauración** (restore)—, the system or backup it covers and how many days apart it has to be done. The engine separates the restore tests: a backup that was never restored is not known to work.
+La tabla de `00-referencia/calendario`: cada prueba con su nombre, su tipo —**continuidad**, **recuperación** o **restauración**— el sistema o el respaldo que cubre y cada cuántos días tiene que hacerse. El motor separa las de restauración: un respaldo que nunca se restauró no se sabe si sirve.
 
-## The record
+## La ficha
 
 ```json
 "tests": [
-  {"test": "Core banking restore", "date": "2026-06-20", "result": "successful",
+  {"test": "Restauración del core bancario", "date": "2026-06-20", "result": "exitosa",
    "source": "90-continuidad/prueba-restauracion_core-bancario_2026-06-20.pdf, p. 2"}
 ]
 ```
 
-- **`test`**: the test's name **as the calendar writes it**, so the engine can match it.
-- **`date`**: the day the test was done, not the report's date.
-- **`result`**: the one the report states, in its words —successful, with observations, failed—. A failed test counts as done; its result stays in the report for a person to decide.
+- **`test`**: el nombre de la prueba **como lo escribe el calendario**, para que el motor la cruce.
+- **`date`**: el día en que se hizo la prueba, no el del informe.
+- **`result`**: el que dice el informe, en sus palabras —exitosa, con observaciones, fallida—. Una prueba fallida cuenta como hecha; su resultado queda en el reporte para que una persona decida.
 
-**The agent never runs a test or a restore**, and never opens the backup: it processes the test report.
+**El agente nunca ejecuta una prueba ni una restauración**, y nunca abre el respaldo: procesa el informe de la prueba.

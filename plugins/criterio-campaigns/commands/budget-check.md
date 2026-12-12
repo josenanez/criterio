@@ -1,6 +1,6 @@
 ---
-description: Cada campaña contra su presupuesto, su meta y su fecha de fin: las que se pasaron, las que siguieron y las que no miden nada
-argument-hint: "[AAAA-MM] o vacío"
+description: Cada campaña contra su presupuesto, su meta y su fecha de fin: las que se pasaron, las que siguieron y las que no miden nada / Each campaign against its budget, its goal and its end date: those that went over, those that kept running and those that measure nothing
+argument-hint: "[AAAA-MM] o vacío / [YYYY-MM] or empty"
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash(python3:*), Bash(ls:*), Bash(mkdir:*)
 model: sonnet
 ---

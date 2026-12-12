@@ -1,6 +1,6 @@
 ---
-description: Cada afirmación de una pieza con su soporte, y cada comparativa con su fuente: lo que se anunció sin con qué sostenerlo
-argument-hint: "[AAAA-MM] o vacío"
+description: Cada afirmación de una pieza con su soporte, y cada comparativa con su fuente: lo que se anunció sin con qué sostenerlo / Each claim in a piece with its support, and each comparison with its source: what was advertised with nothing to back it
+argument-hint: "[AAAA-MM] o vacío / [YYYY-MM] or empty"
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash(python3:*), Bash(ls:*), Bash(mkdir:*)
 model: sonnet
 ---

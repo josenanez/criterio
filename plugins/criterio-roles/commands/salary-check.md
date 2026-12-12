@@ -1,6 +1,6 @@
 ---
-description: Los salarios fuera de su banda, los perfiles sin banda y las diferencias sin justificar entre personas del mismo perfil
-argument-hint: "[AAAA-MM] o vacío"
+description: Los salarios fuera de su banda, los perfiles sin banda y las diferencias sin justificar entre personas del mismo perfil / Salaries outside their band, profiles without a band and unjustified differences between people in the same profile
+argument-hint: "[AAAA-MM] o vacío / [YYYY-MM] or empty"
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash(python3:*), Bash(ls:*), Bash(mkdir:*)
 model: sonnet
 ---

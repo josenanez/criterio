@@ -1,6 +1,6 @@
 ---
-description: Los riesgos de la matriz asignados a unidades que el universo auditable no tiene
-argument-hint: "[AAAA-MM] o vacío"
+description: Los riesgos de la matriz asignados a unidades que el universo auditable no tiene / Risks in the matrix assigned to units the audit universe does not have
+argument-hint: "[AAAA-MM] o vacío / [YYYY-MM] or empty"
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash(python3:*), Bash(ls:*), Bash(mkdir:*)
 model: sonnet
 ---

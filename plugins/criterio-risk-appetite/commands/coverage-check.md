@@ -1,6 +1,6 @@
 ---
-description: Cada riesgo alto o crítico de la matriz con su límite o su indicador clave: los que no tienen con qué medirse
-argument-hint: "[AAAA-MM] o vacío"
+description: Cada riesgo alto o crítico de la matriz con su límite o su indicador clave: los que no tienen con qué medirse / Each high or critical risk in the matrix with its limit or key indicator: those with nothing to measure them
+argument-hint: "[AAAA-MM] o vacío / [YYYY-MM] or empty"
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash(python3:*), Bash(ls:*), Bash(mkdir:*)
 model: sonnet
 ---

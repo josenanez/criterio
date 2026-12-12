@@ -1,17 +1,17 @@
 ---
 name: capex-record
-description: "The year's capital spending: each capital project with what was approved and what was spent, and the minutes that approve an additional amount. Use it when reviewing capital spending against the budget. Capex, approved vs executed investment. Inversión, proyectos de inversión."
+description: "La inversión del año: cada proyecto de inversión con lo aprobado y lo ejecutado, y el acta que aprueba un valor adicional. Úsalo al revisar la ejecución de la inversión contra el presupuesto. Capex, approved vs executed investment."
 ---
 
-# Capital spending
+# La inversión
 
-`presupuesto-<YYYY>/50-inversion/`: one row per capital project, with its code, its name, what was approved, what was spent to the cutoff and, if there are any, the minutes that approve an additional amount.
+`presupuesto-<año>/50-inversion/`: una fila por proyecto de inversión, con su código, su nombre, lo aprobado, lo ejecutado al corte y, si lo hay, el acta que aprueba un valor adicional.
 
-| What it finds | Signal |
+| Lo que encuentra | Señal |
 |---|---|
-| A project that spent more than approved, without minutes approving the difference | `capex_over_approved` |
-| A project with spending and without an approved amount or minutes | `capex_without_approval` |
+| Un proyecto que ejecutó más de lo aprobado, sin un acta que apruebe la diferencia | `capex_over_approved` |
+| Un proyecto con ejecución y sin valor aprobado ni acta | `capex_without_approval` |
 
-## What is not done
+## Lo que no se hace
 
-Whether a project continues, is extended or is cancelled is not decided: that belongs to the committee. The code compares what was spent with what was approved.
+No se decide si un proyecto sigue, se amplía o se cancela: eso es del comité. El código compara lo ejecutado con lo aprobado.

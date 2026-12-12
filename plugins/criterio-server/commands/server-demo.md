@@ -1,6 +1,6 @@
 ---
-description: La demostración de Criterio en cinco minutos — una organización de prueba con los agentes de las doce familias ya corridos y Rostrum levantado sobre ella, sin procesar ningún documento tuyo
-argument-hint: "[carpeta donde dejarla] o vacío para ./criterio-demo"
+description: La demostración de Criterio en cinco minutos — una organización de prueba con los agentes de las doce familias ya corridos y Rostrum levantado sobre ella, sin procesar ningún documento tuyo / Criterio's demo in five minutes — a test organization with the agents of the twelve families already run and Rostrum up on it, without processing any of your documents
+argument-hint: "[carpeta donde dejarla] o vacío para ./criterio-demo / [folder to leave it in] or empty for ./criterio-demo"
 allowed-tools: Read, Glob, Bash(python3:*), Bash(ls:*)
 ---
 

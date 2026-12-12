@@ -1,6 +1,6 @@
 ---
-description: El borrador del acta de constitución desde el requerimiento aceptado — el momento en que un producto se vuelve proyecto, nace la ficha y el escritor cambia de manos
-argument-hint: "<REQ-xxx o el conjunto de requerimientos que van al proyecto>"
+description: El borrador del acta de constitución desde el requerimiento aceptado — el momento en que un producto se vuelve proyecto, nace la ficha y el escritor cambia de manos / The draft charter from the accepted requirement — the moment a product becomes a project, the record is born and the writer changes hands
+argument-hint: "<REQ-xxx o el conjunto de requerimientos que van al proyecto> / <REQ-xxx or the set of requirements going to the project>"
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash(python3:*), Bash(ls:*), Bash(mkdir:*), Bash(mv -n:*)
 ---
 

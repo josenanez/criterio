@@ -1,6 +1,6 @@
 ---
-description: Arma el borrador de un perfil de cargo desde la ocupación de su estándar, con cada requisito atado a una tarea, para que una persona lo apruebe
-argument-hint: "[código de la ocupación o nombre del cargo]"
+description: Arma el borrador de un perfil de cargo desde la ocupación de su estándar, con cada requisito atado a una tarea, para que una persona lo apruebe / Builds a draft job profile from its standard's occupation, with each requirement tied to a task, for a person to approve
+argument-hint: "[código de la ocupación o nombre del cargo] / [occupation code or job title]"
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash(python3:*), Bash(ls:*), Bash(mkdir:*)
 ---
 

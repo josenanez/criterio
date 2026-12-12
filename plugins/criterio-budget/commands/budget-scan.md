@@ -1,54 +1,50 @@
 ---
-description: Processes budget, execution, commitments, forecasts and minutes, updates each record and says which new signals appeared
-argument-hint: "[YYYY-MM of the cutoff] or empty"
+description: Procesa presupuesto, ejecución, compromisos, proyecciones y actas, actualiza cada ficha y dice qué señales nuevas aparecieron / Processes budget, execution, commitments, forecasts and minutes, updates each record and says which new signals appeared
+argument-hint: "[AAAA-MM del corte] o vacío / [YYYY-MM of the cutoff] or empty"
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash(python3:*), Bash(ls:*), Bash(mkdir:*)
 ---
 
-# /budget-scan — What changed in the budget
+# /budget-scan — Lo que cambió en el presupuesto
 
-> **Where the configuration is:** `.criterio/presupuesto/<entidad>/config.json`, in the folder where the session runs; with a single entity configured it is that one, with several it is the one whose tax ID (NIT, RUC…) comes in the argument. It is written by `/criterio-budget:budget-setup`. If it does not exist, say so in one line and stop: do not look for it elsewhere or make it up.
+> **Dónde está la configuración:** `.criterio/presupuesto/<entidad>/config.json`, en la carpeta donde corre la sesión; con una sola entidad configurada es esa, con varias la del NIT o RUC que viene en el argumento. La escribe `/criterio-budget:budget-setup`. Si no existe, dilo en una línea y para: no la busques en otro sitio ni la inventes.
 
-> **How to work without asking permission at each step:** the engine is called by its absolute path, `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/finanzas.py" …`, one action per call, with no `cd`, no `&&` and no pipes; documents are opened with Read, Glob and Grep, not with `cat` or `find`. **And no parallel subagents:** one entity at a time, in this same conversation, unless `execution.workers` in the configuration says otherwise; never more on your own decision.
+> **Cómo se trabaja sin pedir permiso a cada paso:** el motor se llama por su ruta absoluta, `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/finanzas.py" …`, una acción por llamada, sin `cd`, sin `&&` ni tuberías; y los documentos se leen con Read, Glob y Grep, no con `cat` ni `find`. **Y sin subagentes en paralelo:** se procesa una entidad a la vez, en esta misma conversación, salvo que `execution.workers` de la configuración diga otra cosa; nunca más por decisión propia.
 
-> **Speak to the person in the language they use.** These instructions are in English; your questions, summaries and report notes go in the person's language.
+> **Las cifras las calcula el código.** Toda cifra que muestres —saldo, diferencia, porcentaje, días, conteo— se copia de la salida de `finanzas.py`, con todos sus dígitos. Si el motor no la da, no se escribe: se dice qué dato falta para calcularla.
 
-> **Figures are calculated by the code.** Every figure you show —balance, difference, percentage, days, count— is copied from the output of `finanzas.py`, with all its digits. If the engine does not give it, it is not written: say what data is missing to calculate it.
+> **Antes de producir nada:** corre `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/finanzas.py" terminos --config <config>`. Si no está vigente, muestra tal cual su `en_corto` con el enlace a la nota legal y pide correr `/criterio-budget:budget-setup`, que registra la aceptación: este comando no produce nada sin ella.
 
-> **Before producing anything:** run `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/finanzas.py" terminos --config <config>`. If they are not current, show its `en_corto` as is, with the link to the legal notice, and ask to run `/criterio-budget:budget-setup`, which records the acceptance: this command produces nothing without it.
+## Flujo
 
-## Flow
-
-**1. The inventory**, against the previous run's. Apply **finance-intake**:
+**1. El inventario**, contra el de la corrida anterior. Aplica **finance-intake**:
 
 ```
 python3 "${CLAUDE_PLUGIN_ROOT}/scripts/finanzas.py" inventario --config <config>
 ```
 
-**2. What only a written document brings.** The minutes in `40-actas/` —approvals, transfers, additions and reductions—, what an area declares about its budget and the version a report uses are extracted to the budget record applying **budget-record**:
+**2. Lo que solo trae un documento escrito.** Las actas de `40-actas/` —aprobaciones, traslados, adiciones y reducciones—, lo que un área declara sobre su presupuesto y la versión que usa un informe se extraen a la ficha del presupuesto aplicando **budget-record**:
 
 ```
-python3 "${CLAUDE_PLUGIN_ROOT}/scripts/finanzas.py" convertir --config <config> --caso presupuesto-<YYYY>/40-actas
+python3 "${CLAUDE_PLUGIN_ROOT}/scripts/finanzas.py" convertir --config <config> --caso presupuesto-<AAAA>/40-actas
 ```
 
-The budget, the books, the commitments and the forecasts are tables: **they are not extracted**, the engine processes them.
+El presupuesto, la contabilidad, los compromisos y las proyecciones son tablas: **no se extraen**, las procesa el motor.
 
-**3. Calculate and show:**
+**3. Calcula y muestra:**
 
 ```
-python3 "${CLAUDE_PLUGIN_ROOT}/scripts/finanzas.py" reporte --config <config> --year <YYYY> --period <YYYY-MM> --what budget-scan --revisar
+python3 "${CLAUDE_PLUGIN_ROOT}/scripts/finanzas.py" reporte --config <config> --year <AAAA> --period <AAAA-MM> --what budget-scan --revisar
 ```
 
-If it returns `record_issues` instead of the report, fix that part of the record and run it again: the report is only written when every record is sound.
+**El reporte lo escribe el motor**, en el formato común —encabezado, lo que hay que atender, el resultado, lo que no se pudo procesar, las preguntas que hiciste y las fuentes— y queda en `<estado>/presupuesto/<AAAA>/reporte-budget-scan.md`. Muéstralo tal cual. Lo que agregues va antes del encabezado, en dos o tres líneas, y no lleva cifras que el reporte no traiga.
 
-**The engine writes the report**, in the common format —header, what needs attention, the result, what could not be processed, the questions you asked and the sources— and it stays in `<estado>/presupuesto/<YYYY>/reporte-budget-scan.md`. Show it as is. Whatever you add goes before the header, in two or three lines, and carries no figures the report does not bring.
+## Deja la corrida registrada
 
-## Leave the run recorded
-
-The last thing, always. Write in `<estado>/corridas/salida-budget-scan.md` **what you showed the person, as is and in full**, and record the run:
+Lo último, siempre. Escribe en `<estado>/corridas/salida-budget-scan.md` **lo que le mostraste a la persona, tal cual y entero**, y registra la corrida:
 
 ```
 python3 "${CLAUDE_PLUGIN_ROOT}/scripts/finanzas.py" corrida --config <config> --what budget-scan \
     --salida <estado>/corridas/salida-budget-scan.md \
-    --caso <YYYY-MM of the cutoff> \
-    --nota "new or changed files, signals"
+    --caso <AAAA-MM del corte> \
+    --nota "archivos nuevos o cambiados, señales"
 ```

@@ -1,43 +1,41 @@
 ---
-description: Each scheduled payment against the approvers the policy requires for its amount and against the signature matrix
-argument-hint: "[YYYY-MM of the period] or empty"
+description: Cada pago programado contra los aprobadores que pide la política para su monto y contra la matriz de firmas / Each scheduled payment against the approvers the policy requires for its amount and against the signature matrix
+argument-hint: "[AAAA-MM del periodo] o vacío / [YYYY-MM of the period] or empty"
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash(python3:*), Bash(ls:*), Bash(mkdir:*)
 model: sonnet
 ---
 
-# /payment-check — The payments and who approves them
+# /payment-check — Los pagos y quién los aprueba
 
-> **Where the configuration is:** `.criterio/tesoreria/<entidad>/config.json`, in the folder where the session runs; with a single entity configured it is that one, with several it is the one whose tax ID (NIT, RUC…) comes in the argument. It is written by `/criterio-treasury:treasury-setup`. If it does not exist, say so in one line and stop: do not look for it elsewhere or make it up.
+> **Dónde está la configuración:** `.criterio/tesoreria/<entidad>/config.json`, en la carpeta donde corre la sesión; con una sola entidad configurada es esa, con varias la del NIT o RUC que viene en el argumento. La escribe `/criterio-treasury:treasury-setup`. Si no existe, dilo en una línea y para: no la busques en otro sitio ni la inventes.
 
-> **How to work without asking permission at each step:** the engine is called by its absolute path, `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/finanzas.py" …`, one action per call, with no `cd`, no `&&` and no pipes; documents are opened with Read, Glob and Grep, not with `cat` or `find`. **And no parallel subagents:** one entity at a time, in this same conversation, unless `execution.workers` in the configuration says otherwise; never more on your own decision.
+> **Cómo se trabaja sin pedir permiso a cada paso:** el motor se llama por su ruta absoluta, `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/finanzas.py" …`, una acción por llamada, sin `cd`, sin `&&` ni tuberías; y los documentos se leen con Read, Glob y Grep, no con `cat` ni `find`. **Y sin subagentes en paralelo:** se procesa una entidad a la vez, en esta misma conversación, salvo que `execution.workers` de la configuración diga otra cosa; nunca más por decisión propia.
 
-> **Speak to the person in the language they use.** These instructions are in English; your questions, summaries and report notes go in the person's language.
+> **Las cifras las calcula el código.** Toda cifra que muestres —saldo, diferencia, porcentaje, días, conteo, indicador— se copia de la salida de `finanzas.py`, con todos sus dígitos. Si el motor no la da, no se escribe: se dice qué dato falta para calcularla.
 
-> **Figures are calculated by the code.** Every figure you show —balance, difference, percentage, days, count, ratio— is copied from the output of `finanzas.py`, with all its digits. If the engine does not give it, it is not written: say what data is missing to calculate it.
+> **Antes de producir nada:** corre `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/finanzas.py" terminos --config <config>`. Si no está vigente, muestra tal cual su `en_corto` con el enlace a la nota legal y pide correr `/criterio-treasury:treasury-setup`, que registra la aceptación: este comando no produce nada sin ella.
 
-> **Before producing anything:** run `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/finanzas.py" terminos --config <config>`. If they are not current, show its `en_corto` as is, with the link to the legal notice, and ask to run `/criterio-treasury:treasury-setup`, which records the acceptance: this command produces nothing without it.
+> **Áurea nunca mueve dinero, hace un pago, entra a un portal bancario, negocia con un banco ni recomienda una inversión, un financiamiento o una cobertura.** Procesa las exportaciones que la organización ya tiene.
 
-> **Áurea never moves money, makes a payment, logs into a bank portal, negotiates with a bank or recommends an investment, a financing or a hedge.** She processes the exports the organization already has.
+Aplica **treasury-control**. Cada pago del programa de `60-tesoreria/` contra cuántas aprobaciones pide la política para su monto y contra la facultad de cada quien lo aprobó en la matriz de firmas: el mismo patrón de quién firmó con qué facultad que usa Fidel con los contratos.
 
-Apply **treasury-control**. Each payment in the `60-tesoreria/` schedule against how many approvals the policy requires for its amount and against the authority of each person who approved it in the signature matrix: the same who-signed-with-what-authority pattern Fidel uses with contracts.
-
-## Flow
+## Flujo
 
 ```
-python3 "${CLAUDE_PLUGIN_ROOT}/scripts/finanzas.py" reporte --config <config> --period <YYYY-MM> --what payment-check
+python3 "${CLAUDE_PLUGIN_ROOT}/scripts/finanzas.py" reporte --config <config> --period <AAAA-MM> --what payment-check
 ```
 
-**The engine writes the report**, in the common format —header, what needs attention, the result, what could not be processed, the questions you asked and the sources— and it stays in `<estado>/tesoreria/<YYYY-MM>/reporte-payment-check.md`. Show it as is. Whatever you add goes before the header, in two or three lines, and carries no figures the report does not bring.
+**El reporte lo escribe el motor**, en el formato común —encabezado, lo que hay que atender, el resultado, lo que no se pudo procesar, las preguntas que hiciste y las fuentes— y queda en `<estado>/tesoreria/<AAAA-MM>/reporte-payment-check.md`. Muéstralo tal cual. Lo que agregues va antes del encabezado, en dos o tres líneas, y no lleva cifras que el reporte no traiga.
 
-Áurea does not approve, reject or hold a payment: she shows which one has the approvals the policy requires and which does not.
+Áurea no aprueba, no rechaza ni retiene un pago: muestra cuál tiene las aprobaciones que pide la política y cuál no.
 
-## Leave the run recorded
+## Deja la corrida registrada
 
-The last thing, always. Write in `<estado>/corridas/salida-payment-check.md` **what you showed the person, as is and in full**, and record the run:
+Lo último, siempre. Escribe en `<estado>/corridas/salida-payment-check.md` **lo que le mostraste a la persona, tal cual y entero**, y registra la corrida:
 
 ```
 python3 "${CLAUDE_PLUGIN_ROOT}/scripts/finanzas.py" corrida --config <config> --what payment-check \
     --salida <estado>/corridas/salida-payment-check.md \
-    --caso <YYYY-MM of the period> \
-    --nota "payments without the approvals the policy requires, signers without authority"
+    --caso <AAAA-MM del periodo> \
+    --nota "pagos sin las aprobaciones que pide la política, firmantes sin facultad"
 ```

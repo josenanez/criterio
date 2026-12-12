@@ -1,6 +1,6 @@
 ---
-description: Cada cifra de los informes contra la de su fuente al mismo corte: las que no tienen fuente, las que no coinciden y las que salen de otro corte
-argument-hint: "[AAAA-MM] o vacío"
+description: Cada cifra de los informes contra la de su fuente al mismo corte: las que no tienen fuente, las que no coinciden y las que salen de otro corte / Each figure in the reports against its source's at the same cut-off: those without a source, those that do not match and those from another cut-off
+argument-hint: "[AAAA-MM] o vacío / [YYYY-MM] or empty"
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash(python3:*), Bash(ls:*), Bash(mkdir:*)
 model: sonnet
 ---

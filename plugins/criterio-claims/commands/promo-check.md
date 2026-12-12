@@ -1,6 +1,6 @@
 ---
-description: Cada promoción con su vigencia y sus condiciones de modo y lugar: las que no dicen cuándo ni cómo
-argument-hint: "[AAAA-MM] o vacío"
+description: Cada promoción con su vigencia y sus condiciones de modo y lugar: las que no dicen cuándo ni cómo / Each promotion with its validity and its conditions of manner and place: those that do not say when or how
+argument-hint: "[AAAA-MM] o vacío / [YYYY-MM] or empty"
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash(python3:*), Bash(ls:*), Bash(mkdir:*)
 model: sonnet
 ---

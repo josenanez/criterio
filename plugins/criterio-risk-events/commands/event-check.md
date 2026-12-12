@@ -1,6 +1,6 @@
 ---
-description: Cada evento de pérdida con su registro: los que no traen causa, monto o proceso, y los registrados fuera del plazo de la política
-argument-hint: "[AAAA-MM] o vacío"
+description: Cada evento de pérdida con su registro: los que no traen causa, monto o proceso, y los registrados fuera del plazo de la política / Each loss event with its record: those without cause, amount or process, and those recorded outside the policy's deadline
+argument-hint: "[AAAA-MM] o vacío / [YYYY-MM] or empty"
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash(python3:*), Bash(ls:*), Bash(mkdir:*)
 model: sonnet
 ---

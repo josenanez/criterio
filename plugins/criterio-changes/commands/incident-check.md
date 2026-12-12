@@ -1,6 +1,6 @@
 ---
-description: Cada incidente mayor con su problema y su causa: la falla grande que todavía no tiene su porqué
-argument-hint: "[AAAA-MM] o vacío"
+description: Cada incidente mayor con su problema y su causa: la falla grande que todavía no tiene su porqué / Each major incident with its problem and its cause: the big failure that still has no why
+argument-hint: "[AAAA-MM] o vacío / [YYYY-MM] or empty"
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash(python3:*), Bash(ls:*), Bash(mkdir:*)
 model: sonnet
 ---

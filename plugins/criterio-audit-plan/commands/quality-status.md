@@ -1,6 +1,6 @@
 ---
-description: La última evaluación externa de calidad y cuándo toca la siguiente, contra los cinco años de la norma 8.4
-argument-hint: "[AAAA-MM] o vacío"
+description: La última evaluación externa de calidad y cuándo toca la siguiente, contra los cinco años de la norma 8.4 / The last external quality assessment and when the next is due, against the five years of standard 8.4
+argument-hint: "[AAAA-MM] o vacío / [YYYY-MM] or empty"
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash(python3:*), Bash(ls:*), Bash(mkdir:*)
 model: sonnet
 ---

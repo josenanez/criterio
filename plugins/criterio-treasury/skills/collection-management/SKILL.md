@@ -1,27 +1,27 @@
 ---
 name: collection-management
-description: "Collection activity: each promise to pay against what was paid and each contact against the hours and frequency the organization's policy sets. Use it when reviewing collection activity, broken promises or contacts outside hours or too frequent. Collections management, promises to pay, contact limits. Gestión de cobranza, promesas de pago."
+description: "La gestión de cobranza: cada promesa de pago contra lo que se pagó y cada contacto contra el horario y la frecuencia que fija la política de la organización. Úsalo al revisar gestiones de cobro, promesas incumplidas o contactos fuera de horario o demasiado frecuentes. Collections management, promises to pay, contact limits."
 ---
 
-# Collection activity
+# La gestión de cobranza
 
-`<YYYY-MM>/60-tesoreria/recaudo/gestiones.*`: one row per contact, with date, time, third party, channel, outcome and, if there was a promise, promesa_fecha and promesa_valor.
+`<AAAA-MM>/60-tesoreria/recaudo/gestiones.*`: una fila por gestión, con fecha, hora, tercero, canal, resultado y, si hubo promesa, promesa_fecha y promesa_valor.
 
-The contact limits are set by the organization in its treasury policy, under its country's law (in Colombia, Law 2300 of 2023):
+Los límites de contacto los fija la organización en su política de tesorería, con la ley de su país (en Colombia, la Ley 2300 de 2023):
 
-| Concept | Value |
+| Concepto | Valor |
 |---|---|
-| `cobranza_hora_inicio`, `cobranza_hora_fin` | The allowed hours, in hours (7 and 19 are 7:00 and 19:00) |
-| `cobranza_contactos_semana` | How many contacts the same debtor can receive in a week |
+| `cobranza_hora_inicio`, `cobranza_hora_fin` | El horario permitido, en horas (7 y 19 son 7:00 y 19:00) |
+| `cobranza_contactos_semana` | Cuántas gestiones puede recibir un mismo deudor en una semana |
 
-| What it finds | Signal |
+| Lo que encuentra | Señal |
 |---|---|
-| A promise past due and what was paid between the contact and the promised date does not cover it | `promise_broken` |
-| A contact outside the policy's hours, or on a Sunday | `contact_outside_hours` |
-| A debtor with more contacts in a week than the policy allows | `contact_too_frequent` |
+| Una promesa vencida y lo pagado entre la gestión y la fecha prometida no la cubre | `promise_broken` |
+| Una gestión fuera del horario de la política, o en domingo | `contact_outside_hours` |
+| Un deudor con más gestiones en una semana de las que permite la política | `contact_too_frequent` |
 
-Without hours or a limit in the policy, contacts are not compared and the report says so. The code does not interpret the law: it compares against what the organization wrote.
+Sin horario ni límite en la política, las gestiones no se comparan y el reporte lo dice. El código no interpreta la ley: compara contra lo que la organización escribió.
 
-## What is not done
+## Lo que no se hace
 
-Nobody is contacted and no payment agreement is proposed: Áurea shows the contact with its citation and the person decides.
+No se contacta a nadie ni se propone un acuerdo de pago: Áurea muestra la gestión con su cita y la persona decide.

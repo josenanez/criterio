@@ -1,41 +1,39 @@
 ---
-description: The core system's interfaces against what was booked, batch by batch, and the suspense and unapplied accounts with their age and their owner
-argument-hint: "[YYYY-MM] or empty"
+description: Las interfaces del core contra lo contabilizado, lote por lote, y las cuentas puente y por aplicar con su antigüedad y su responsable / The core system's interfaces against what was booked, batch by batch, and the suspense and unapplied accounts with their age and their owner
+argument-hint: "[AAAA-MM] o vacío / [YYYY-MM] or empty"
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash(python3:*), Bash(ls:*), Bash(mkdir:*)
 model: sonnet
 ---
 
-# /ops-reconcile — Operational reconciliation
+# /ops-reconcile — Conciliación operativa
 
-> **Where the configuration is:** `.criterio/finanzas/<entidad>/config.json`, in the folder where the session runs; with a single entity configured it is that one, with several it is the one whose tax ID (NIT, RUC…) comes in the argument. It is written by `/criterio-finance:finance-setup`. If it does not exist, say so in one line and stop: do not look for it elsewhere or make it up.
+> **Dónde está la configuración:** `.criterio/finanzas/<entidad>/config.json`, en la carpeta donde corre la sesión; con una sola entidad configurada es esa, con varias la del NIT o RUC que viene en el argumento. La escribe `/criterio-finance:finance-setup`. Si no existe, dilo en una línea y para: no la busques en otro sitio ni la inventes.
 
-> **How to work without asking permission at each step:** the engine is called by its absolute path, `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/finanzas.py" …`, one action per call, with no `cd`, no `&&` and no pipes; documents are opened with Read, Glob and Grep, not with `cat` or `find`. **And no parallel subagents:** one entity at a time, in this same conversation, unless `execution.workers` in the configuration says otherwise; never more on your own decision.
+> **Cómo se trabaja sin pedir permiso a cada paso:** el motor se llama por su ruta absoluta, `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/finanzas.py" …`, una acción por llamada, sin `cd`, sin `&&` ni tuberías; y los documentos se leen con Read, Glob y Grep, no con `cat` ni `find`. **Y sin subagentes en paralelo:** se procesa una entidad a la vez, en esta misma conversación, salvo que `execution.workers` de la configuración diga otra cosa; nunca más por decisión propia.
 
-> **Speak to the person in the language they use.** These instructions are in English; your questions, summaries and report notes go in the person's language.
+> **Las cifras las calcula el código.** Toda cifra que muestres —saldo, diferencia, porcentaje, días, conteo— se copia de la salida de `finanzas.py`, con todos sus dígitos. Si el motor no la da, no se escribe: se dice qué dato falta para calcularla.
 
-> **Figures are calculated by the code.** Every figure you show —balance, difference, percentage, days, count— is copied from the output of `finanzas.py`, with all its digits. If the engine does not give it, it is not written: say what data is missing to calculate it.
+> **Antes de producir nada:** corre `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/finanzas.py" terminos --config <config>`. Si no está vigente, muestra tal cual su `en_corto` con el enlace a la nota legal y pide correr `/criterio-finance:finance-setup`, que registra la aceptación: este comando no produce nada sin ella.
 
-> **Before producing anything:** run `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/finanzas.py" terminos --config <config>`. If they are not current, show its `en_corto` as is, with the link to the legal notice, and ask to run `/criterio-finance:finance-setup`, which records the acceptance: this command produces nothing without it.
+Cada carpeta de `70-operaciones/interfaces/` es una interfaz: lo que el core procesó contra lo contabilizado. Las cuentas puente son las de `accounts.suspense` de la configuración, con su auxiliar en `10-contabilidad/auxiliares/`. Aplica **operational-reconciliation** y **suspense-accounts**.
 
-Each folder in `70-operaciones/interfaces/` is an interface: what the core processed against what was booked. The suspense accounts are those in `accounts.suspense` in the configuration, with their subledger in `10-contabilidad/auxiliares/`. Apply **operational-reconciliation** and **suspense-accounts**.
-
-## Flow
+## Flujo
 
 ```
-python3 "${CLAUDE_PLUGIN_ROOT}/scripts/finanzas.py" reporte --config <config> --period <YYYY-MM> --what ops-reconcile
+python3 "${CLAUDE_PLUGIN_ROOT}/scripts/finanzas.py" reporte --config <config> --period <AAAA-MM> --what ops-reconcile
 ```
 
-**The engine writes the report**, in the common format, and it stays in `<estado>/cierre/<YYYY-MM>/reporte-ops-reconcile.md`. Show it as is. Whatever you add goes before the header, in two or three lines, and carries no figures the report does not bring.
+**El reporte lo escribe el motor**, en el formato común, y queda en `<estado>/cierre/<AAAA-MM>/reporte-ops-reconcile.md`. Muéstralo tal cual. Lo que agregues va antes del encabezado, en dos o tres líneas, y no lleva cifras que el reporte no traiga.
 
-If `accounts.suspense` is empty, ask the person which accounts are suspense, transitory or unapplied: propose the ones the trial balance or a subledger names that way and record them in the configuration only with their confirmation. If the engine says columns are missing, ask what they are called in their export and record it in `columns`.
+Si `accounts.suspense` está vacía, pregunta a la persona qué cuentas son puente, transitorias o por aplicar: propón las que el balance o un auxiliar nombran así y regístralas en la configuración solo con su confirmación. Si el motor dice que faltan columnas, pregunta cómo se llaman en su exportación y regístralo en `columns`.
 
-## Leave the run recorded
+## Deja la corrida registrada
 
-The last thing, always. Write in `<estado>/corridas/salida-ops-reconcile.md` **what you showed the person, as is and in full**, and record the run:
+Lo último, siempre. Escribe en `<estado>/corridas/salida-ops-reconcile.md` **lo que le mostraste a la persona, tal cual y entero**, y registra la corrida:
 
 ```
 python3 "${CLAUDE_PLUGIN_ROOT}/scripts/finanzas.py" corrida --config <config> --what ops-reconcile \
     --salida <estado>/corridas/salida-ops-reconcile.md \
-    --caso <YYYY-MM> \
-    --nota "interfaces matched, batches with a difference, suspense items by age"
+    --caso <AAAA-MM> \
+    --nota "interfaces cruzadas, lotes con diferencia, partidas puente por antigüedad"
 ```

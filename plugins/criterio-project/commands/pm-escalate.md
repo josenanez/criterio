@@ -1,6 +1,6 @@
 ---
-description: Convierte lo que excede tu autoridad en una decisión formulada — pregunta cerrada, opciones con su costo, y qué pasa si nadie decide
-argument-hint: "[qué se escala] o vacío para lo que ya está marcado"
+description: Convierte lo que excede tu autoridad en una decisión formulada — pregunta cerrada, opciones con su costo, y qué pasa si nadie decide / Turns what exceeds your authority into a framed decision — a closed question, options with their cost, and what happens if no one decides
+argument-hint: "[qué se escala] o vacío para lo que ya está marcado / [what is escalated] or empty for what is already marked"
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash(python3:*), Bash(ls:*), Bash(mkdir:*), Bash(mv -n:*)
 model: sonnet
 ---

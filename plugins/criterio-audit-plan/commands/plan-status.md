@@ -1,6 +1,6 @@
 ---
-description: Cada trabajo del plan contra sus fechas y cada cambio al plan contra el acta que lo aprueba
-argument-hint: "[AAAA-MM] o vacío"
+description: Cada trabajo del plan contra sus fechas y cada cambio al plan contra el acta que lo aprueba / Each engagement in the plan against its dates and each change to the plan against the minutes that approve it
+argument-hint: "[AAAA-MM] o vacío / [YYYY-MM] or empty"
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash(python3:*), Bash(ls:*), Bash(mkdir:*)
 model: sonnet
 ---

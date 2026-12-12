@@ -1,6 +1,6 @@
 ---
-description: Los vencimientos, los preavisos de renovación y las obligaciones de cada contrato, con lo que venció sin evidencia
-argument-hint: "vacío"
+description: Los vencimientos, los preavisos de renovación y las obligaciones de cada contrato, con lo que venció sin evidencia / Each contract's expiries, renewal notices and obligations, with what expired without evidence
+argument-hint: "vacío / empty"
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash(python3:*), Bash(ls:*), Bash(mkdir:*)
 model: sonnet
 ---

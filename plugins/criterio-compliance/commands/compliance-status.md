@@ -1,6 +1,6 @@
 ---
-description: El estado del cumplimiento: cada obligación de la matriz contra su evidencia, declarado contra evidenciado
-argument-hint: "[AAAA-MM] o vacío"
+description: El estado del cumplimiento: cada obligación de la matriz contra su evidencia, declarado contra evidenciado / The compliance status: each obligation in the matrix against its evidence, declared against evidenced
+argument-hint: "[AAAA-MM] o vacío / [YYYY-MM] or empty"
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash(python3:*), Bash(ls:*), Bash(mkdir:*)
 model: sonnet
 ---

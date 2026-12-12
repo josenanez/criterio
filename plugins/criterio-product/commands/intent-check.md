@@ -1,6 +1,6 @@
 ---
-description: La cadena de cada requerimiento según el AI-Native SDLC Playbook: intent.md, spec.md y plan.md, con la especificación sin intención, la intención que cambió después y lo que se construye sin plan
-argument-hint: "[REQ-xxx] o vacío para todo el registro"
+description: La cadena de cada requerimiento según el AI-Native SDLC Playbook: intent.md, spec.md y plan.md, con la especificación sin intención, la intención que cambió después y lo que se construye sin plan / Each requirement's chain under the AI-Native SDLC Playbook: intent.md, spec.md and plan.md, with the spec without intent, the intent that changed afterwards and what is built without a plan
+argument-hint: "[REQ-xxx] o vacío para todo el registro / [REQ-xxx] or empty for the whole register"
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash(python3:*), Bash(ls:*), Bash(mkdir:*), Bash(mv -n:*)
 ---
 

@@ -1,6 +1,6 @@
 ---
-description: Reconstruye qué pasó en un proyecto desde sus documentos, con la línea de tiempo y el momento en que la evidencia dejó de sostener lo reportado
-argument-hint: "<código del proyecto> [desde AAAA-MM]"
+description: Reconstruye qué pasó en un proyecto desde sus documentos, con la línea de tiempo y el momento en que la evidencia dejó de sostener lo reportado / Rebuilds what happened in a project from its documents, with the timeline and the moment the evidence stopped supporting what was reported
+argument-hint: "<código del proyecto> [desde AAAA-MM] / <project code> [from YYYY-MM]"
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash(python3:*), Bash(ls:*), Bash(mkdir:*), Bash(mv -n:*)
 ---
 

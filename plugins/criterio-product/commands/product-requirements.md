@@ -1,6 +1,6 @@
 ---
-description: El registro de requerimientos con sus vacíos — sin doliente, sin criterio de aceptación, aceptado sin que nadie lo haya pedido, y lo que lleva meses sin que nadie lo decida
-argument-hint: "[REQ-xxx] o vacío para todo el registro"
+description: El registro de requerimientos con sus vacíos — sin doliente, sin criterio de aceptación, aceptado sin que nadie lo haya pedido, y lo que lleva meses sin que nadie lo decida / The requirements register with its gaps — without a stakeholder, without acceptance criteria, accepted without anyone asking for it, and what has gone months without a decision
+argument-hint: "[REQ-xxx] o vacío para todo el registro / [REQ-xxx] or empty for the whole register"
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash(python3:*), Bash(ls:*), Bash(mkdir:*), Bash(mv -n:*)
 ---
 

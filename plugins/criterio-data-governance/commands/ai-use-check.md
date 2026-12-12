@@ -1,6 +1,6 @@
 ---
-description: Los usos de IA sin dueño, y los que procesan datos personales sin base legal o sin evaluación de impacto
-argument-hint: "[AAAA-MM] o vacío"
+description: Los usos de IA sin dueño, y los que procesan datos personales sin base legal o sin evaluación de impacto / AI uses without an owner, and those processing personal data without a legal basis or an impact assessment
+argument-hint: "[AAAA-MM] o vacío / [YYYY-MM] or empty"
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash(python3:*), Bash(ls:*), Bash(mkdir:*)
 model: sonnet
 ---

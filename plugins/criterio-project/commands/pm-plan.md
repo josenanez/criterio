@@ -1,6 +1,6 @@
 ---
-description: El primer borrador del plan y la WBS desde el acta, con los supuestos declarados como supuestos y sin comprometer ninguna fecha
-argument-hint: "[ruta del acta de constitución] o vacío para la configurada"
+description: El primer borrador del plan y la WBS desde el acta, con los supuestos declarados como supuestos y sin comprometer ninguna fecha / The first draft of the plan and the WBS from the charter, with assumptions stated as assumptions and no date committed
+argument-hint: "[ruta del acta de constitución] o vacío para la configurada / [path to the charter] or empty for the configured one"
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash(python3:*), Bash(ls:*), Bash(mkdir:*), Bash(mv -n:*)
 ---
 

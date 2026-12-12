@@ -1,6 +1,6 @@
 ---
-description: Lo que toca hoy de la venta a la factura — cotizaciones nuevas, un contrato o una factura que no llegó, la liquidación — y si no toca nada, se calla
-argument-hint: "[AAAA-MM-DD para simular otro día]"
+description: Lo que toca hoy de la venta a la factura — cotizaciones nuevas, un contrato o una factura que no llegó, la liquidación — y si no toca nada, se calla / What is due today from sale to invoice — new quotes, a contract or an invoice that did not arrive, the commission run — and if nothing is due, it stays quiet
+argument-hint: "[AAAA-MM-DD para simular otro día] / [YYYY-MM-DD to simulate another day]"
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash(python3:*), Bash(ls:*), Bash(mkdir:*)
 ---
 

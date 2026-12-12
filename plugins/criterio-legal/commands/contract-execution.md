@@ -1,6 +1,6 @@
 ---
-description: Lo pagado contra el valor pactado y sus otrosíes, los pagos después de la terminación y cada garantía contra la vigencia que exige el contrato
-argument-hint: "vacío"
+description: Lo pagado contra el valor pactado y sus otrosíes, los pagos después de la terminación y cada garantía contra la vigencia que exige el contrato / What was paid against the agreed value and its amendments, payments after termination and each guarantee against the term the contract requires
+argument-hint: "vacío / empty"
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash(python3:*), Bash(ls:*), Bash(mkdir:*)
 model: sonnet
 ---

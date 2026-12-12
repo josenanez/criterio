@@ -1,6 +1,6 @@
 ---
-description: Cada requisito de los perfiles contra los datos sensibles de la ley del país y lo que la política prohíbe pedir
-argument-hint: "[AAAA-MM] o vacío"
+description: Cada requisito de los perfiles contra los datos sensibles de la ley del país y lo que la política prohíbe pedir / Each profile requirement against the sensitive data in the country's law and what the policy forbids asking for
+argument-hint: "[AAAA-MM] o vacío / [YYYY-MM] or empty"
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash(python3:*), Bash(ls:*), Bash(mkdir:*)
 model: sonnet
 ---

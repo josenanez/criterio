@@ -1,28 +1,28 @@
 ---
 name: operational-reconciliation
-description: "How the engine matches each core interface with what was booked, batch by batch: ACH, check clearing, ATMs, banking agents, the card switch or any system that posts in batches. Use it when reconciling an interface, or explaining a batch that was not booked, booked twice or for another amount. Operational reconciliation, core-to-ledger interfaces, batch reconciliation. Conciliación operativa, interfaces del core."
+description: "Cómo cruza el motor cada interfaz del core con lo contabilizado, lote por lote: ACH, canje, cajeros, corresponsales, el switch de tarjetas o cualquier sistema que asiente por lotes. Úsalo al conciliar una interfaz, al explicar un lote sin contabilizar, contabilizado dos veces o por otro valor. Operational reconciliation, core-to-ledger interfaces, batch reconciliation."
 ---
 
-# The core interfaces against the books
+# Las interfaces del core contra contabilidad
 
-One folder per interface in `<YYYY-MM>/70-operaciones/interfaces/<interfaz>/`, with two files:
+Una carpeta por interfaz en `<AAAA-MM>/70-operaciones/interfaces/<interfaz>/`, con dos archivos:
 
-| File | What it is | Columns |
+| Archivo | Qué es | Columnas |
 |---|---|---|
-| `core.*` | What the source system says it processed, one batch per row | batch, amount; date and description if it brings them |
-| `contabilizado.*` | What accounting recorded with that batch number | batch, amount; date, voucher and description if it brings them |
+| `core.*` | Lo que el sistema de origen dice que procesó, un lote por fila | lote, valor; fecha y descripción si las trae |
+| `contabilizado.*` | Lo que contabilidad registró con ese número de lote | lote, valor; fecha, comprobante y descripción si las trae |
 
-The matching is by the batch identifier (without spaces, hyphens or capitals). The agent adds up no figure: the engine gives it.
+El cruce es por la identificación del lote (sin espacios, guiones ni mayúsculas). Ninguna cifra la suma el agente: la da el motor.
 
-| What it finds | Signal |
+| Lo que encuentra | Señal |
 |---|---|
-| A core batch that is not in the books | `interface_unposted` |
-| A batch booked more than once, each time for the core's amount | `interface_double_posted` |
-| A batch booked for an amount other than the core's, or booked with no batch in the core | `interface_difference` |
-| An interface missing one of its two files in the period | `reconciliation_stale` |
+| Un lote del core que no está en contabilidad | `interface_unposted` |
+| Un lote contabilizado más de una vez, cada vez por el valor del core | `interface_double_posted` |
+| Un lote contabilizado por un valor distinto del core, o contabilizado sin lote en el core | `interface_difference` |
+| Una interfaz sin uno de sus dos archivos en el periodo | `reconciliation_stale` |
 
-The tolerance is the country's, or `amount_tolerance` in the configuration. If the export names the columns differently, they are recorded in `columns.interface_core` and `columns.interface_books`.
+La tolerancia es la del país, o `amount_tolerance` de la configuración. Si la exportación nombra distinto las columnas, se registran en `columns.interface_core` y `columns.interface_books`.
 
-## What is not done
+## Lo que no se hace
 
-Why a batch did not arrive is not decided and no journal entry is proposed: the engine shows the batch with its citation and the person who knows the interface explains it.
+No se decide por qué un lote no llegó ni se propone el asiento: el motor muestra el lote con su cita y la persona que conoce la interfaz lo explica.

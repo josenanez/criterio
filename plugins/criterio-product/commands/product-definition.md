@@ -1,6 +1,6 @@
 ---
-description: Contrasta la definición del producto contra la evidencia de demanda que exista — qué se sostiene, qué se sostiene en un supuesto, qué no está dicho en ninguna parte, y dónde el negocio y los datos no coinciden
-argument-hint: "[ruta del documento de definición] o vacío para la configurada"
+description: Contrasta la definición del producto contra la evidencia de demanda que exista — qué se sostiene, qué se sostiene en un supuesto, qué no está dicho en ninguna parte, y dónde el negocio y los datos no coinciden / Compares the product definition against whatever demand evidence exists — what holds, what holds on an assumption, what is stated nowhere, and where the business and the data disagree
+argument-hint: "[ruta del documento de definición] o vacío para la configurada / [path to the definition document] or empty for the configured one"
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash(python3:*), Bash(ls:*), Bash(mkdir:*), Bash(mv -n:*)
 ---
 

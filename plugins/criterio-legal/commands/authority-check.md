@@ -1,6 +1,6 @@
 ---
-description: Quién firmó cada contrato y con qué facultad según la matriz de atribuciones, qué no tiene la firma de las dos partes y qué certificado estaba vencido
-argument-hint: "vacío"
+description: Quién firmó cada contrato y con qué facultad según la matriz de atribuciones, qué no tiene la firma de las dos partes y qué certificado estaba vencido / Who signed each contract and with what authority under the delegation matrix, what lacks both parties' signatures and which certificate had expired
+argument-hint: "vacío / empty"
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash(python3:*), Bash(ls:*), Bash(mkdir:*)
 model: sonnet
 ---

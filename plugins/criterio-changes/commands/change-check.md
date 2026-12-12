@@ -1,6 +1,6 @@
 ---
-description: Cada cambio en producción con su aprobación y su revisión, y cada despliegue con su cambio: lo que llegó a producción sin el sí del comité
-argument-hint: "[AAAA-MM] o vacío"
+description: Cada cambio en producción con su aprobación y su revisión, y cada despliegue con su cambio: lo que llegó a producción sin el sí del comité / Each production change with its approval and its review, and each deployment with its change: what reached production without the board's yes
+argument-hint: "[AAAA-MM] o vacío / [YYYY-MM] or empty"
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash(python3:*), Bash(ls:*), Bash(mkdir:*)
 model: sonnet
 ---

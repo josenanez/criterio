@@ -1,6 +1,6 @@
 ---
-description: Los procesos judiciales y administrativos: las actuaciones vencidas o próximas, los calificados sin provisión y los que no tienen abogado
-argument-hint: "vacío"
+description: Los procesos judiciales y administrativos: las actuaciones vencidas o próximas, los calificados sin provisión y los que no tienen abogado / Judicial and administrative proceedings: overdue or upcoming actions, rated cases without a provision and those without a lawyer
+argument-hint: "vacío / empty"
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash(python3:*), Bash(ls:*), Bash(mkdir:*)
 model: sonnet
 ---

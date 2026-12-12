@@ -1,6 +1,6 @@
 ---
-description: La estructura del caso de negocio y sus vacíos, con cada cifra citada al documento del que sale — las cifras son del negocio, no del agente
-argument-hint: "[ruta del caso de negocio] o vacío para armar la estructura desde cero"
+description: La estructura del caso de negocio y sus vacíos, con cada cifra citada al documento del que sale — las cifras son del negocio, no del agente / The business case structure and its gaps, with each figure cited to the document it comes from — the figures are the business's, not the agent's
+argument-hint: "[ruta del caso de negocio] o vacío para armar la estructura desde cero / [path to the business case] or empty to build the structure from scratch"
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash(python3:*), Bash(ls:*), Bash(mkdir:*), Bash(mv -n:*)
 ---
 

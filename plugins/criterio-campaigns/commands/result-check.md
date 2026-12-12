@@ -1,6 +1,6 @@
 ---
-description: Cada resultado del informe de mercadeo contra la exportación de la plataforma al mismo corte: el que no se sostiene
-argument-hint: "[AAAA-MM] o vacío"
+description: Cada resultado del informe de mercadeo contra la exportación de la plataforma al mismo corte: el que no se sostiene / Each result in the marketing report against the platform export at the same cut-off: the one that does not hold
+argument-hint: "[AAAA-MM] o vacío / [YYYY-MM] or empty"
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash(python3:*), Bash(ls:*), Bash(mkdir:*)
 model: sonnet
 ---

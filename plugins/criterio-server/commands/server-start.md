@@ -1,6 +1,6 @@
 ---
-description: Levanta Rostrum, el portal de todas las familias, sobre el mapa que dejó server-setup, y dice qué hay que pedirle a la organización para publicarlo
-argument-hint: "[rato|servicio] o vacío para que se pregunte"
+description: Levanta Rostrum, el portal de todas las familias, sobre el mapa que dejó server-setup, y dice qué hay que pedirle a la organización para publicarlo / Starts Rostrum, the portal for every family, on the map server-setup left, and says what to ask the organization for to publish it
+argument-hint: "[rato|servicio] o vacío para que se pregunte / [rato|servicio] or empty to be asked"
 allowed-tools: Read, Glob, Grep, Bash(python3:*), Bash(ls:*)
 ---
 

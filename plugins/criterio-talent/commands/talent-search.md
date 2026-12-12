@@ -1,6 +1,6 @@
 ---
-description: Arma la búsqueda de una vacante: las cadenas para el buscador de quien recluta y las personas de la base interna con la misma ocupación
-argument-hint: "[identificador de la vacante]"
+description: Arma la búsqueda de una vacante: las cadenas para el buscador de quien recluta y las personas de la base interna con la misma ocupación / Builds a vacancy's search: the strings for the recruiter's search engine and the people in the internal database with the same occupation
+argument-hint: "[identificador de la vacante] / [vacancy id]"
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash(python3:*), Bash(ls:*), Bash(mkdir:*)
 ---
 

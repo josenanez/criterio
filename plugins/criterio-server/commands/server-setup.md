@@ -1,6 +1,6 @@
 ---
-description: Arma el mapa de Rostrum. Encuentra en la carpeta de trabajo a cada agente de cada familia, muestra dónde está su estado y deja escrito lo que la persona confirma.
-argument-hint: "[carpeta de trabajo] o vacío para la carpeta donde corre la sesión"
+description: Arma el mapa de Rostrum. Encuentra en la carpeta de trabajo a cada agente de cada familia, muestra dónde está su estado y deja escrito lo que la persona confirma. / Builds Rostrum's map. Finds each agent of each family in the working folder, shows where its state is and writes down what the person confirms.
+argument-hint: "[carpeta de trabajo] o vacío para la carpeta donde corre la sesión / [working folder] or empty for the session folder"
 allowed-tools: Read, Glob, Grep, Bash(python3:*), Bash(ls:*)
 ---
 

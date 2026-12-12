@@ -1,6 +1,6 @@
 ---
-description: Cada cierre contra su evidencia y su validación, y los hallazgos que vuelven en el mismo proceso
-argument-hint: "[AAAA-MM] o vacío"
+description: Cada cierre contra su evidencia y su validación, y los hallazgos que vuelven en el mismo proceso / Each closure against its evidence and its validation, and the findings that come back in the same process
+argument-hint: "[AAAA-MM] o vacío / [YYYY-MM] or empty"
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash(python3:*), Bash(ls:*), Bash(mkdir:*)
 model: sonnet
 ---

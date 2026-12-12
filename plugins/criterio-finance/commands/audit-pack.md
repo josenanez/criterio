@@ -1,49 +1,47 @@
 ---
-description: The index of the auditor's pack: each request with its answer, its support and its status; it does not move or copy files
-argument-hint: "[YYYY-MM] or empty"
+description: El índice del paquete del auditor: cada requerimiento con su respuesta, su soporte y su estado; no mueve ni copia archivos / The index of the auditor's pack: each request with its answer, its support and its status; it does not move or copy files
+argument-hint: "[AAAA-MM] o vacío / [YYYY-MM] or empty"
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash(python3:*), Bash(ls:*), Bash(mkdir:*)
 model: sonnet
 ---
 
-# /audit-pack — The auditor's pack
+# /audit-pack — El paquete del auditor
 
-> **Where the configuration is:** `.criterio/finanzas/<entidad>/config.json`, in the folder where the session runs; with a single entity configured it is that one, with several it is the one whose tax ID (NIT, RUC…) comes in the argument. It is written by `/criterio-finance:finance-setup`. If it does not exist, say so in one line and stop: do not look for it elsewhere or make it up.
+> **Dónde está la configuración:** `.criterio/finanzas/<entidad>/config.json`, en la carpeta donde corre la sesión; con una sola entidad configurada es esa, con varias la del NIT o RUC que viene en el argumento. La escribe `/criterio-finance:finance-setup`. Si no existe, dilo en una línea y para: no la busques en otro sitio ni la inventes.
 
-> **How to work without asking permission at each step:** the engine is called by its absolute path, `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/finanzas.py" …`, one action per call, with no `cd`, no `&&` and no pipes; documents are opened with Read, Glob and Grep, not with `cat` or `find`. **And no parallel subagents:** one entity at a time, in this same conversation, unless `execution.workers` in the configuration says otherwise; never more on your own decision.
+> **Cómo se trabaja sin pedir permiso a cada paso:** el motor se llama por su ruta absoluta, `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/finanzas.py" …`, una acción por llamada, sin `cd`, sin `&&` ni tuberías; y los documentos se leen con Read, Glob y Grep, no con `cat` ni `find`. **Y sin subagentes en paralelo:** se procesa una entidad a la vez, en esta misma conversación, salvo que `execution.workers` de la configuración diga otra cosa; nunca más por decisión propia.
 
-> **Speak to the person in the language they use.** These instructions are in English; your questions, summaries and report notes go in the person's language.
+> **Las cifras las calcula el código.** Toda cifra que muestres —saldo, diferencia, porcentaje, días, conteo— se copia de la salida de `finanzas.py`, con todos sus dígitos. Si el motor no la da, no se escribe: se dice qué dato falta para calcularla.
 
-> **Figures are calculated by the code.** Every figure you show —balance, difference, percentage, days, count— is copied from the output of `finanzas.py`, with all its digits. If the engine does not give it, it is not written: say what data is missing to calculate it.
+> **Antes de producir nada:** corre `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/finanzas.py" terminos --config <config>`. Si no está vigente, muestra tal cual su `en_corto` con el enlace a la nota legal y pide correr `/criterio-finance:finance-setup`, que registra la aceptación: este comando no produce nada sin ella.
 
-> **Before producing anything:** run `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/finanzas.py" terminos --config <config>`. If they are not current, show its `en_corto` as is, with the link to the legal notice, and ask to run `/criterio-finance:finance-setup`, which records the acceptance: this command produces nothing without it.
+Aplica **audit-support**. El índice de requerimientos llega como una tabla del auditor en `50-auditoria/requerimientos/`; las respuestas van en `50-auditoria/respuestas/`, con el id del requerimiento al inicio del nombre.
 
-Apply **audit-support**. The request index arrives as an auditor's table in `50-auditoria/requerimientos/`; the answers go in `50-auditoria/respuestas/`, with the request id at the start of the name.
+## Flujo
 
-## Flow
-
-**1.** If a request arrived in Word, PDF or email and is not in the table, convert it and extract it to `audit_requests` in the record, applying **close-record**:
+**1.** Si un requerimiento llegó en Word, PDF o correo y no está en la tabla, conviértelo y extráelo a `audit_requests` de la ficha aplicando **close-record**:
 
 ```
-python3 "${CLAUDE_PLUGIN_ROOT}/scripts/finanzas.py" convertir --config <config> --caso <YYYY-MM>/50-auditoria
+python3 "${CLAUDE_PLUGIN_ROOT}/scripts/finanzas.py" convertir --config <config> --caso <AAAA-MM>/50-auditoria
 ```
 
-**2.** Calculate and show:
+**2.** Calcula y muestra:
 
 ```
-python3 "${CLAUDE_PLUGIN_ROOT}/scripts/finanzas.py" reporte --config <config> --period <YYYY-MM> --what audit-pack
+python3 "${CLAUDE_PLUGIN_ROOT}/scripts/finanzas.py" reporte --config <config> --period <AAAA-MM> --what audit-pack
 ```
 
-**The engine writes the report**, in the common format —header, what needs attention, the result, what could not be processed, the questions you asked and the sources— and it stays in `<estado>/cierre/<YYYY-MM>/reporte-audit-pack.md`. Show it as is. Whatever you add goes before the header, in two or three lines, and carries no figures the report does not bring.
+**El reporte lo escribe el motor**, en el formato común —encabezado, lo que hay que atender, el resultado, lo que no se pudo procesar, las preguntas que hiciste y las fuentes— y queda en `<estado>/cierre/<AAAA-MM>/reporte-audit-pack.md`. Muéstralo tal cual. Lo que agregues va antes del encabezado, en dos o tres líneas, y no lleva cifras que el reporte no traiga.
 
-The index cites where each file is; it does not move or copy it.
+El índice cita dónde está cada archivo; no lo mueve ni lo copia.
 
-## Leave the run recorded
+## Deja la corrida registrada
 
-The last thing, always. Write in `<estado>/corridas/salida-audit-pack.md` **what you showed the person, as is and in full**, and record the run:
+Lo último, siempre. Escribe en `<estado>/corridas/salida-audit-pack.md` **lo que le mostraste a la persona, tal cual y entero**, y registra la corrida:
 
 ```
 python3 "${CLAUDE_PLUGIN_ROOT}/scripts/finanzas.py" corrida --config <config> --what audit-pack \
     --salida <estado>/corridas/salida-audit-pack.md \
-    --caso <YYYY-MM> \
-    --nota "requests, answered with support, overdue"
+    --caso <AAAA-MM> \
+    --nota "requerimientos, respondidos con soporte, vencidos"
 ```

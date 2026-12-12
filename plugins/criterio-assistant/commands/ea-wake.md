@@ -1,58 +1,56 @@
 ---
-description: What is due today in the office — meetings in the window, pending minutes, correspondence deadlines — and if nothing is due, it stays quiet
-argument-hint: "[YYYY-MM-DD to simulate another day]"
+description: Lo que toca hoy en la oficina — sesiones en la ventana, actas pendientes, plazos de la correspondencia — y si no toca nada, se calla / What is due today in the office — meetings in the window, pending minutes, correspondence deadlines — and if nothing is due, it stays quiet
+argument-hint: "[AAAA-MM-DD para simular otro día] / [YYYY-MM-DD to simulate another day]"
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash(python3:*), Bash(ls:*), Bash(mkdir:*)
 ---
 
-# /ea-wake — What is due today
+# /ea-wake — Lo que toca hoy
 
-> **First, before everything else —before looking for the configuration and the terms—, a single call:**
+> **Primero, antes que todo lo demás —antes de buscar la configuración y de los términos—, una sola llamada:**
 > `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/asistente.py" despertar --what ea-wake --registrar`
-> It asks every configuration of this agent in the folder. **If `callado` is true, the engine already recorded the run: show its `linea` and stop there**, with no other call. If not, go on with what follows for each entity in `entidades` that is not quiet; if one brings `terminos_vigentes` false, apply the terms rule first.
+> Pregunta a todas las configuraciones de este agente en la carpeta. **Si `callado` es verdadero, el motor ya dejó la corrida registrada: muestra su `linea` y termina ahí**, sin otra llamada. Si no, sigue con lo de abajo para cada entidad de `entidades` que no esté callada; si una trae `terminos_vigentes` falso, aplica primero la regla de los términos.
 
-> **Where the configuration is:** `.criterio/direccion/<executive>/config.json`, in the folder where the session runs; with a single office configured it is that one, with several it is the executive's named in the argument. It is written by `/criterio-assistant:ea-setup`. If it does not exist, say so in one line and stop: do not look for it elsewhere or make it up.
+> **Dónde está la configuración:** `.criterio/direccion/<ejecutivo>/config.json`, en la carpeta donde corre la sesión; con una sola oficina configurada es esa, con varias la del ejecutivo que viene en el argumento. La escribe `/criterio-assistant:ea-setup`. Si no existe, dilo en una línea y para: no la busques en otro sitio ni la inventes.
 
-> **How to work without asking permission at each step:** the engine is called by its absolute path, `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/asistente.py" …`, one action per call, with no `cd`, no `&&` and no pipes; documents are opened with Read, Glob and Grep, not with `cat` or `find`. **And no parallel subagents.**
+> **Cómo se trabaja sin pedir permiso a cada paso:** el motor se llama por su ruta absoluta, `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/asistente.py" …`, una acción por llamada, sin `cd`, sin `&&` ni tuberías; y los documentos se leen con Read, Glob y Grep, no con `cat` ni `find`. **Y sin subagentes en paralelo.**
 
-> **Dates, overlaps and counts are calculated by the code.** Every deadline, day, overlap or number of times you show is copied from the output of `asistente.py`. If the engine does not give it, it is not written: say what data is missing to calculate it.
+> **Las fechas, los cruces y los conteos los calcula el código.** Todo plazo, día, cruce o número de veces que muestres se copia de la salida de `asistente.py`. Si el motor no lo da, no se escribe: se dice qué dato falta para calcularlo.
 
-> **It prepares; it does not recommend or decide.** Do not rank the options of a decision, do not say which one is better, do not prioritize for the executive and do not evaluate a person or an area. **You never send, schedule, accept or move anything**: what is sent is sent by a person.
+> **Prepara; no recomienda ni decide.** No ordenes las opciones de una decisión, no digas cuál conviene, no priorices por el ejecutivo y no evalúes a una persona ni a un área. **Nunca envías, agendas, aceptas ni mueves nada**: lo que se envía lo envía una persona.
 
-> **You only write in `.criterio/direccion/`, in the state and in `90-borradores/`**, plus the root folder mark if the person authorizes it. You do not edit original minutes, calendars or emails. Every draft carries «BORRADOR» in its name and in its text, and never goes to `40-acta/`.
+> **Solo escribes en `.criterio/direccion/`, en el estado y en `90-borradores/`**, más la marca de la carpeta raíz si la persona la autoriza. No editas actas, agendas ni correos originales. Cada borrador lleva «BORRADOR» en el nombre y en el texto, y nunca va a `40-acta/`.
 
-> **Speak to the person in the language they use.** These instructions are in English; your questions, summaries and drafts go in the person's language.
+> **Antes de producir nada:** corre `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/asistente.py" terminos --config <config>`. Si no está vigente, muestra tal cual su `en_corto` con el enlace a la nota legal y pide correr `/criterio-assistant:ea-setup`, que registra la aceptación: este comando no produce nada sin ella.
 
-> **Before producing anything:** run `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/asistente.py" terminos --config <config>`. If they are not current, show its `en_corto` as is, with the link to the legal notice, and ask to run `/criterio-assistant:ea-setup`, which records the acceptance: this command produces nothing without it.
+> Este es el comando que invoca el reloj, no la persona. Puede correr sin nadie mirando.
 
-> This is the command the clock invokes, not the person. It may run with nobody watching.
+**Si no toca nada, no produce nada.**
 
-**If nothing is due, it produces nothing.**
+## Flujo
 
-## Flow
-
-**1. Ask what is due:**
+**1. Pregunta qué toca:**
 
 ```
 python3 "${CLAUDE_PLUGIN_ROOT}/scripts/asistente.py" despertar --config <config>
 ```
 
-**2. If `callado` is true, stop here** —with an open request it never is—, in one line.
+**2. Si `callado` es verdadero, termina aquí** —con una petición abierta nunca lo es—, en una línea.
 
-**Requests first.** If `peticiones` brings any —someone left it in Rostrum—, answer it before anything else with what the documents and the last report say, with its citation. If the subject is *decidir*, someone left a decision —they accept, approve or take on something, with its deadline—: it changes no signal and is not written in the record; say who took it and when, and which document formalizes it. When you answer it, mark it:
+**Las peticiones primero.** Si `peticiones` trae alguna —la dejó alguien en Rostrum—, respóndela antes de lo demás con lo que los documentos y el último reporte dicen, con su cita. Si el asunto es *decidir*, alguien dejó una decisión —acepta, aprueba o asume algo, con su plazo—: no cambia ninguna señal ni se escribe en la ficha; di quién la tomó y cuándo, y qué documento la formaliza. Cuando la respondas, márcala:
 
 ```
-python3 "${CLAUDE_PLUGIN_ROOT}/scripts/asistente.py" responder --config <config> --id <request id> --respuesta "<what you answered, in two or three sentences, with its citation>"
+python3 "${CLAUDE_PLUGIN_ROOT}/scripts/asistente.py" responder --config <config> --id <id de la petición> --respuesta "<lo que respondiste, en dos o tres frases, con su cita>"
 ```
 
-**3. Run what is due**, in the order the engine gives, following each command: `ea-scan`, `ea-prep`, `ea-minutes`, `ea-mail` or `ea-weekly`.
+**3. Corre lo que toca**, en el orden que da el motor, siguiendo cada comando: `ea-scan`, `ea-prep`, `ea-minutes`, `ea-mail` o `ea-weekly`.
 
-## Leave the run recorded
+## Deja la corrida registrada
 
-The last thing, always. Write in `<estado>/corridas/salida-ea-wake.md` **what you showed the person, as is and in full**, and record the run:
+Lo último, siempre. Escribe en `<estado>/corridas/salida-ea-wake.md` **lo que le mostraste a la persona, tal cual y entero**, y registra la corrida:
 
 ```
 python3 "${CLAUDE_PLUGIN_ROOT}/scripts/asistente.py" corrida --config <config> --what ea-wake \
     --salida <estado>/corridas/salida-ea-wake.md \
-    --caso what was due \
-    --nota "what ran and what it found"
+    --caso lo que tocó \
+    --nota "qué corrió y qué encontró"
 ```

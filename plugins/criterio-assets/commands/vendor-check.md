@@ -1,6 +1,6 @@
 ---
-description: Cada proveedor contra el nivel de servicio de su contrato, y el incumplimiento contra el crédito en su factura: lo que se pagó completo sin cumplir
-argument-hint: "[AAAA-MM] o vacío"
+description: Cada proveedor contra el nivel de servicio de su contrato, y el incumplimiento contra el crédito en su factura: lo que se pagó completo sin cumplir / Each vendor against its contract's service level, and the breach against the credit on its invoice: what was paid in full without compliance
+argument-hint: "[AAAA-MM] o vacío / [YYYY-MM] or empty"
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash(python3:*), Bash(ls:*), Bash(mkdir:*)
 model: sonnet
 ---

@@ -1,6 +1,6 @@
 ---
-description: El registro de contratos contra lo que dicen los documentos: contratos sin registro, registros sin documento, estados y valores que no cuadran
-argument-hint: "vacío"
+description: El registro de contratos contra lo que dicen los documentos: contratos sin registro, registros sin documento, estados y valores que no cuadran / The contract register against what the documents say: contracts without a register entry, entries without a document, statuses and values that do not match
+argument-hint: "vacío / empty"
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash(python3:*), Bash(ls:*), Bash(mkdir:*)
 model: sonnet
 ---

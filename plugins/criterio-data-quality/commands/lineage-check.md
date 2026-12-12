@@ -1,6 +1,6 @@
 ---
-description: El linaje de cada cifra, paso a paso: dónde se corta porque un paso no tiene su sistema de origen
-argument-hint: "[AAAA-MM] o vacío"
+description: El linaje de cada cifra, paso a paso: dónde se corta porque un paso no tiene su sistema de origen / Each figure's lineage, step by step: where it breaks because a step has no source system
+argument-hint: "[AAAA-MM] o vacío / [YYYY-MM] or empty"
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash(python3:*), Bash(ls:*), Bash(mkdir:*)
 model: sonnet
 ---

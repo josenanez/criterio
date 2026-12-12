@@ -1,6 +1,6 @@
 ---
-description: Cada pieza con su aprobación y su identificación como publicidad, y cada base de contactos con su autorización: lo que salió sin el sí de la política
-argument-hint: "[AAAA-MM] o vacío"
+description: Cada pieza con su aprobación y su identificación como publicidad, y cada base de contactos con su autorización: lo que salió sin el sí de la política / Each piece with its approval and its identification as advertising, and each contact list with its authorization: what went out without the policy's yes
+argument-hint: "[AAAA-MM] o vacío / [YYYY-MM] or empty"
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash(python3:*), Bash(ls:*), Bash(mkdir:*)
 model: sonnet
 ---

@@ -1,6 +1,6 @@
 ---
-description: Lee la carpeta de documentación de proyectos y produce o actualiza una ficha por proyecto, con cita a la fuente de cada dato
-argument-hint: "[ruta de la carpeta] o vacío para usar la configurada"
+description: Lee la carpeta de documentación de proyectos y produce o actualiza una ficha por proyecto, con cita a la fuente de cada dato / Processes the project documentation folder and produces or updates one record per project, with a citation to the source of each data point
+argument-hint: "[ruta de la carpeta] o vacío para usar la configurada / [folder path] or empty to use the configured one"
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash(python3:*), Bash(ls:*), Bash(mkdir:*), Bash(mv -n:*)
 ---
 

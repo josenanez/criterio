@@ -1,6 +1,6 @@
 ---
-description: Deja a Severo listo sobre una entidad — mira la carpeta de riesgos, reconoce la matriz, los límites y la exposición y muestra el primer resultado
-argument-hint: "[ruta de la carpeta de la entidad] o vacío"
+description: Deja a Severo listo sobre una entidad — mira la carpeta de riesgos, reconoce la matriz, los límites y la exposición y muestra el primer resultado / Gets Severo ready on an entity — looks at the risk folder, recognizes the matrix, the limits and the exposure and shows the first result
+argument-hint: "[ruta de la carpeta de la entidad] o vacío / [path to the entity folder] or empty"
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash(python3:*), Bash(ls:*), Bash(mkdir:*)
 ---
 
@@ -29,10 +29,10 @@ Lo primero que corre quien responde por el apetito por riesgo y sus límites des
 **La carpeta raíz, primero: búscala, no la pidas.** Si el argumento trae una ruta, úsala. Si no, búscala desde la carpeta de esta sesión:
 
 ```
-python3 "${CLAUDE_PLUGIN_ROOT}/scripts/riesgos.py" arranque --docs <carpeta de la sesión>
+python3 "${CLAUDE_PLUGIN_ROOT}/scripts/riesgos.py" arranque --docs <carpeta de la sesión> --idioma <es|en>
 ```
 
-Esa sola llamada trae lo que el setup necesita antes de la primera pregunta (decisión 0032): en `raiz`, las carpetas candidatas; en `elegida` e `inventario`, la carpeta y su inventario cuando hay una sola o una marcada; en `terminos`, el texto que se muestra tal cual; y en `ejemplo`, la configuración de ejemplo. No los pidas uno por uno.
+Esa sola llamada trae lo que el setup necesita antes de la primera pregunta (decisión 0032): en `raiz`, las carpetas candidatas; en `elegida` e `inventario`, la carpeta y su inventario cuando hay una sola o una marcada; en `terminos`, el texto que se muestra tal cual; y en `ejemplo`, la configuración de ejemplo. No los pidas uno por uno. `--idioma` es el idioma en que escribe la persona, `es` o `en`: los términos salen y se aceptan en ese idioma.
 
 Muestra las `candidatas` de `raiz` como una lista numerada, una por línea: el número, la carpeta y su `evidencia` en palabras. Si una está marcada con `_CRITERIO_RIESGOS.txt`, va primero. **Pide que la persona conteste con el número**, no con una ruta. Si hay una sola candidata, propónla y pide un sí en el texto de tu respuesta, no con una lista de opciones: una lista con una sola opción no es una pregunta. Si no está en la lista, di tal cual `si_no_esta` y no adivines.
 
@@ -57,7 +57,7 @@ Con un no, sigue sin marcarla y no lo vuelvas a pedir.
 Con la configuración escrita, una sola llamada prepara el estado, la valida y, con el sí dado, registra la aceptación —el comprobante en Markdown y PDF queda en `.criterio/terminos/`— y deja la marca si la persona la autorizó:
 
 ```
-python3 "${CLAUDE_PLUGIN_ROOT}/scripts/riesgos.py" dejar-listo --config <config> --por "<nombre de quien aceptó>" --marcar --entidad "<el nombre y la identificación fiscal de la entidad>"
+python3 "${CLAUDE_PLUGIN_ROOT}/scripts/riesgos.py" dejar-listo --config <config> --idioma <es|en> --por "<nombre de quien aceptó>" --marcar --entidad "<el nombre y la identificación fiscal de la entidad>"
 ```
 
 Sin el sí a la marca, sin `--marcar` ni `--entidad`. Si trae `problemas`, no aceptó ni marcó nada: corrígelos con la persona y vuelve a correrlo. Dile dónde quedó el comprobante.
@@ -83,43 +83,43 @@ python3 "${CLAUDE_PLUGIN_ROOT}/scripts/riesgos.py" reporte --config <config> --p
 **El reporte lo escribe el motor**, en el formato común —encabezado, lo que hay que atender, el resultado, lo que no se pudo procesar, las preguntas que hiciste y las fuentes— y queda en `<estado>/apetito/<AAAA-MM>/reporte-limit-check.md`. Muéstralo tal cual. Lo que agregues va antes del encabezado, en dos o tres líneas, y no lleva cifras ni fechas que el reporte no traiga.
 
 <!-- reloj · generado por scripts/familias.py; no se edita a mano -->
-## The clock: what is due today, without anyone remembering
+## El reloj: lo que toca hoy, sin que nadie se acuerde
 
-**If this setup runs inside its family's setup, offer nothing here:** the family offers, at the end,
-a single task for all its agents ([decision 0028](../../../docs/decisions/0028-el-setup-ofrece-el-reloj.md)).
-If it runs on its own, ask:
+**Si este setup corre dentro del de su familia, aquí no se ofrece nada:** la familia ofrece al final
+una sola tarea para todos sus agentes ([decisión 0028](../../../docs/decisions/0028-el-setup-ofrece-el-reloj.md)).
+Si corre solo, pregunta:
 
-> Would you like Severo to review only what is due each day? I propose a scheduled task
-> on business days at 7:00: it decides, by its frequency, whether anything is due and, if not, stays quiet.
-> It only processes and writes to Criterio's state; it sends nothing.
+> ¿Quieres que Severo revise solo lo que toca cada día? Te propongo una tarea programada
+> los días hábiles a las 7:00: decide según su frecuencia si le toca algo y, si no, se calla.
+> Solo procesa y escribe en el estado de Criterio; no envía nada.
 
-**Only with an explicit yes**, at the time the person confirms or changes. Depending on where you run:
+**Solo con un sí explícito**, y a la hora que la persona confirme o cambie. Según dónde corres:
 
-- **If you have a tool to create scheduled tasks** —in Cowork, the app's scheduled
-  tasks—, create it for the root folder, at the confirmed time, with this instruction:
-  «In this folder, run /criterio-risk-appetite:appetite-wake. Only process and write to Criterio's state; send nothing. If a step needs a permission you do not have, stop and say so.»
-- **If not** —Claude Code in a terminal—, use the computer's scheduler. Find Claude's path
-  with `which claude`, create `.criterio/reloj/` in the root folder, show the full line and, with
-  a yes, add it to `crontab`. The computer has to be on at that time.
+- **Si tienes una herramienta para crear tareas programadas** —en Cowork, la de las tareas
+  programadas de la app—, créala para la carpeta raíz, con la hora confirmada y esta instrucción:
+  «En esta carpeta, corre /criterio-risk-appetite:appetite-wake. Solo procesa y escribe en el estado de Criterio; no envíes nada. Si un paso necesita un permiso que no tienes, detente y déjalo dicho.»
+- **Si no** —Claude Code en una terminal—, usa el programador del equipo. Busca la ruta de Claude
+  con `which claude`, crea `.criterio/reloj/` en la carpeta raíz, muestra la línea completa y, con
+  un sí, agrégala a `crontab`. El equipo tiene que estar encendido a esa hora.
 
   ```
-  0 7 * * 1-5 cd "<root folder>" && "<path to claude>" -p "In this folder, run /criterio-risk-appetite:appetite-wake. Only process and write to Criterio's state; send nothing. If a step needs a permission you do not have, stop and say so." --allowedTools "Skill,Read,Glob,Grep,Write,Edit,Bash(python3:*),Bash(ls:*),Bash(mkdir:*)" >> ".criterio/reloj/severo.log" 2>&1
+  0 7 * * 1-5 cd "<carpeta raíz>" && "<ruta de claude>" -p "En esta carpeta, corre /criterio-risk-appetite:appetite-wake. Solo procesa y escribe en el estado de Criterio; no envíes nada. Si un paso necesita un permiso que no tienes, detente y déjalo dicho." --allowedTools "Skill,Read,Glob,Grep,Write,Edit,Bash(python3:*),Bash(ls:*),Bash(mkdir:*)" >> ".criterio/reloj/severo.log" 2>&1
   ```
 
-**If the terms change, the task stops** until someone accepts the new text in a session with
-the person present: an acceptance is never unattended. A new version with the same terms
-keeps running on its own. Say so when you create it.
+**Si los términos cambian, la tarea se detiene** hasta que alguien acepte el texto nuevo en una
+sesión con la persona presente: una aceptación nunca es desatendida. Una versión nueva con los
+mismos términos sigue sola. Dilo al crearla.
 
-**If the person says no**, say in one line how to run it by hand: `/criterio-risk-appetite:appetite-wake`.
-And in the output, under «When I come back», say whether the task was created, at what time and where, or «no clock».
+**Si la persona dice que no**, di en una línea cómo se corre a mano: `/criterio-risk-appetite:appetite-wake`.
+Y en la salida, en «Cuándo vuelvo», di si quedó la tarea, a qué hora y dónde, o «sin reloj».
 
-**When closing, one line**, only if this setup runs on its own; inside its family's, the family says it:
+**Al cerrar, una línea**, solo si este setup corre solo; dentro del de su familia la dice la familia:
 
-> If Criterio is useful to you, give it a star at https://github.com/josenanez/criterio: that is how others who need it find it.
+> Si Criterio te sirve, dale una estrella en https://github.com/josenanez/criterio: así lo encuentran otros que lo necesitan.
 
-Once, without insisting: no other command repeats it.
+Una sola vez y sin insistir: ningún otro comando la repite.
 
-**How you talk about the documents.** You process them; you do not read them: tell the person «I processed», «I found» or «I matched against…», never «I read» or «I was reading». Speak to the person in the language they use.
+**Cómo hablas de los documentos.** Los procesas, no los lees: a la persona le dices «procesé», «encontré» o «crucé contra…», nunca «leí» ni «estuve leyendo».
 <!-- /reloj -->
 
 ## Deja la corrida registrada
@@ -133,6 +133,6 @@ python3 "${CLAUDE_PLUGIN_ROOT}/scripts/riesgos.py" corrida --config <config> --w
     --nota "cuántas preguntas hizo, qué encontró"
 ```
 
-## The report language
+## El idioma del informe
 
-Speak to the person in the language they use. The engine writes its report in the language of `report.language`, `es` or `en`: if the person writes in English or asks for it, set `en`; otherwise it stays `es`. It is not one more question: it is taken from the conversation and stated in the summary of what was configured. Signals, amounts and keys are the same in both languages: a report in English is compared with one in Spanish.
+El reporte sale en el idioma de `report.language`, `es` o `en`. Si la persona escribe en inglés o lo pide, deja `en` y sigue en inglés; si no, queda `es`. No es una pregunta más: se toma de la conversación y se dice en el resumen de lo que quedó configurado. Las señales, los montos y las claves son los mismos en los dos idiomas: un informe en inglés se compara con uno en español.

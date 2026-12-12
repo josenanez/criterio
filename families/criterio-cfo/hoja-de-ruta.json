@@ -556,6 +556,31 @@
     ],
     "prueba": "Round 21: banca in Spanish with the 26 commands of the three agents, banca with the session in English and the Colombian control, every expected signal and none extra; the entry test of the three, right"
    }
+  },
+  {
+   "incremento": 19,
+   "version": "2.4.0",
+   "estado": "en curso",
+   "industrias": [],
+   "paises": [],
+   "es": {
+    "titulo": "La ayuda en los dos idiomas",
+    "entra": [
+     "El menú «/» describe cada comando de Clara, Tomás y Áurea en español y en inglés",
+     "Los términos se muestran y se aceptan en el idioma de la persona",
+     "Las instrucciones vuelven a estar en español: el agente responde y reporta en el idioma de quien le escribe"
+    ],
+    "prueba": "Las 107 puertas; la ronda corta con una sesión en inglés sobre las instrucciones en español, pendiente"
+   },
+   "en": {
+    "titulo": "Help in both languages",
+    "entra": [
+     "The «/» menu describes each command of Clara, Tomás and Áurea in Spanish and in English",
+     "The terms are shown and accepted in the person's language",
+     "The instructions are in Spanish again: the agent replies and reports in the language of whoever writes to it"
+    ],
+    "prueba": "The 107 gates; the short round with an English session on the Spanish instructions, pending"
+   }
   }
  ]
 }

@@ -1,6 +1,6 @@
 ---
-description: El pronóstico comprometido contra lo que lo sostiene: lo cerrado y lo ponderado con evidencia, oportunidad por oportunidad
-argument-hint: "[AAAA-MM] o vacío"
+description: El pronóstico comprometido contra lo que lo sostiene: lo cerrado y lo ponderado con evidencia, oportunidad por oportunidad / The committed forecast against what supports it: what is closed and what is weighted with evidence, opportunity by opportunity
+argument-hint: "[AAAA-MM] o vacío / [YYYY-MM] or empty"
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash(python3:*), Bash(ls:*), Bash(mkdir:*)
 model: sonnet
 ---

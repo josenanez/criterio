@@ -1,6 +1,6 @@
 ---
-description: Cada beneficio del caso de negocio contra lo medido: los vencidos sin medición y los medidos por debajo de su meta
-argument-hint: "<código del proyecto> o 'portafolio' para el consolidado"
+description: Cada beneficio del caso de negocio contra lo medido: los vencidos sin medición y los medidos por debajo de su meta / Each benefit in the business case against what was measured: those overdue without measurement and those measured below target
+argument-hint: "<código del proyecto> o 'portafolio' para el consolidado / <project code> or 'portafolio' for the consolidated view"
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash(python3:*), Bash(ls:*), Bash(mkdir:*), Bash(mv -n:*)
 model: sonnet
 ---

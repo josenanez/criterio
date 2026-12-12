@@ -1,6 +1,6 @@
 ---
-description: Procesa lo que cambió en el gobierno de los datos, lleva cada política, cada plazo y cada término nuevo a la ficha del periodo y dice qué señales nuevas aparecieron
-argument-hint: "[AAAA-MM] o vacío"
+description: Procesa lo que cambió en el gobierno de los datos, lleva cada política, cada plazo y cada término nuevo a la ficha del periodo y dice qué señales nuevas aparecieron / Processes what changed in data governance, takes each new policy, retention period and term to the period record and says which new signals appeared
+argument-hint: "[AAAA-MM] o vacío / [YYYY-MM] or empty"
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash(python3:*), Bash(ls:*), Bash(mkdir:*)
 ---
 

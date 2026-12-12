@@ -1,32 +1,32 @@
 ---
 name: external-identities
-description: "Guest and external accounts, third parties' remote access, AI agents and who can both initiate and approve payments: each enabled guest against its sponsor, its expiry and its last sign-in, and each identity against the payment duties it holds. Use it when reviewing the directory export, the guest register or the payment authority matrix. External identities, guest accounts, Entra ID, segregation of duties. Invitados, cuentas externas, segregación de funciones."
+description: "Las cuentas invitadas y externas, los accesos remotos de terceros, los agentes de IA y quién puede iniciar y aprobar pagos: cada invitado habilitado contra su patrocinador, su vencimiento y su último inicio de sesión, y cada identidad contra las facultades de pago que tiene. Úsalo al revisar la exportación del directorio, el registro de invitados o la matriz de facultades de pago. Invitados, cuentas externas, Entra ID, segregación de funciones. External identities, guest accounts, segregation of duties."
 ---
 
-# Identities from outside
+# Las identidades de afuera
 
-Three tables in `20-accesos/`, each optional; what is missing is not compared and the report says so.
+Cinco tablas en `20-accesos/`, cada una opcional; la que falta no se compara y el reporte lo dice.
 
-| File | What it is | Columns |
+| Archivo | Qué es | Columnas |
 |---|---|---|
-| `usuarios.*` | The directory's user export, as Microsoft Entra ID's *Download users* writes it (F-12) | userPrincipalName, userType; displayName, accountEnabled and, if the export brings it, the last interactive sign-in date |
-| `invitados.*` | The organization's guest register | account, sponsor, expiry |
-| `facultades-pago.*` | Who holds which payment duty in each system | identity, system, initiates, approves |
-| `accesos-remotos.*` | Each third party's remote access to a system, including operational and connected equipment | third party, system; type, enabled, approved by, expiry |
-| `agentes-ia.*` | The organization's AI agents in use | agent; owner, identity, permissions, activity log, status |
+| `usuarios.*` | La exportación de usuarios del directorio, como la escribe *Descargar usuarios* de Microsoft Entra ID (F-12) | userPrincipalName, userType; displayName, accountEnabled y, si la exportación la trae, la fecha del último inicio de sesión interactivo |
+| `invitados.*` | El registro de invitados de la organización | cuenta, patrocinador, vence |
+| `facultades-pago.*` | Quién tiene qué facultad de pago en cada sistema | identidad, sistema, inicia, aprueba |
+| `accesos-remotos.*` | Cada acceso remoto de un tercero a un sistema, incluidos los equipos operativos y conectados | tercero, sistema; tipo, habilitado, aprobado_por, vence |
+| `agentes-ia.*` | Los agentes de IA que la organización tiene en uso | agente; dueno, identidad, permisos, registro_actividad, estado |
 
-A guest is a row with `userType` Guest. A disabled account (`accountEnabled` false) is not compared. When the export brings the last sign-in as the whole `signInActivity` property, the engine takes the date out of it.
+Un invitado es una fila con `userType` Guest. Una cuenta deshabilitada (`accountEnabled` falso) no se compara. Cuando la exportación trae el último inicio de sesión como la propiedad `signInActivity` entera, el motor saca de ahí la fecha.
 
-| What it finds | Signal |
+| Lo que encuentra | Señal |
 |---|---|
-| An enabled guest whose last interactive sign-in is older than `identity.guest_inactive_days` (90 by default), or who never signed in | `guest_account_inactive` |
-| An enabled guest that is not in the guest register, has no sponsor there or whose expiry passed | `guest_account_unowned` |
-| The same identity can initiate and approve payments in the same system | `payment_sod_conflict` |
-| A third party's remote access still enabled with no approver, no expiry or past its expiry | `vendor_remote_access_uncontrolled` |
-| An AI agent in use without an owner, without an identity of its own or without a log of its activity | `ai_agent_without_controls` |
+| Un invitado habilitado cuyo último inicio de sesión interactivo tiene más de `identity.guest_inactive_days` (90 por omisión), o que nunca inició sesión | `guest_account_inactive` |
+| Un invitado habilitado que no está en el registro de invitados, que no tiene patrocinador ahí o cuyo vencimiento pasó | `guest_account_unowned` |
+| La misma identidad puede iniciar y aprobar pagos en el mismo sistema | `payment_sod_conflict` |
+| Un acceso remoto de un tercero todavía habilitado sin quién lo aprobó, sin vencimiento o pasado su vencimiento | `vendor_remote_access_uncontrolled` |
+| Un agente de IA en uso sin dueño, sin identidad propia o sin registro de su actividad | `ai_agent_without_controls` |
 
-A revoked access or a retired agent is not compared. An AI agent acts with permissions like any account: it needs someone who answers for it, an identity that is not a person's and a record of what it did.
+Un acceso revocado o un agente retirado no se compara. Un agente de IA actúa con permisos como cualquier cuenta: necesita quién responda por él, una identidad que no sea la de una persona y un registro de lo que hizo.
 
-## What is not done
+## Lo que no se hace
 
-No account is disabled, no guest is removed and no duty is reassigned: the engine shows each case with its citation and the account's owner decides.
+No se deshabilita ninguna cuenta, no se quita ningún invitado ni se reasigna ninguna facultad: el motor muestra cada caso con su cita y decide el dueño de la cuenta.

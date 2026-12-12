@@ -1,6 +1,6 @@
 ---
-description: Lo que toca hoy en la selección — hojas de vida nuevas, una vacante que vence o un reporte con señales abiertas — y si no toca nada, se calla
-argument-hint: "[AAAA-MM-DD para simular otro día]"
+description: Lo que toca hoy en la selección — hojas de vida nuevas, una vacante que vence o un reporte con señales abiertas — y si no toca nada, se calla / What is due today in recruitment — new résumés, a vacancy coming due or a report with open signals — and if nothing is due, it stays quiet
+argument-hint: "[AAAA-MM-DD para simular otro día] / [YYYY-MM-DD to simulate another day]"
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash(python3:*), Bash(ls:*), Bash(mkdir:*)
 ---
 

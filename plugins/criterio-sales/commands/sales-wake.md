@@ -1,6 +1,6 @@
 ---
-description: Lo que toca hoy en el embudo — una exportación nueva, un acta del comité, el cierre del periodo — y si no toca nada, se calla
-argument-hint: "[AAAA-MM-DD para simular otro día]"
+description: Lo que toca hoy en el embudo — una exportación nueva, un acta del comité, el cierre del periodo — y si no toca nada, se calla / What is due today in the pipeline — a new export, committee minutes, the period close — and if nothing is due, it stays quiet
+argument-hint: "[AAAA-MM-DD para simular otro día] / [YYYY-MM-DD to simulate another day]"
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash(python3:*), Bash(ls:*), Bash(mkdir:*)
 ---
 

@@ -1,6 +1,6 @@
 ---
-description: Cada factura de pauta con su campaña y su orden de compra: la pauta facturada sin campaña ni orden
-argument-hint: "[AAAA-MM] o vacío"
+description: Cada factura de pauta con su campaña y su orden de compra: la pauta facturada sin campaña ni orden / Each media invoice with its campaign and its purchase order: media invoiced without a campaign or an order
+argument-hint: "[AAAA-MM] o vacío / [YYYY-MM] or empty"
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash(python3:*), Bash(ls:*), Bash(mkdir:*)
 model: sonnet
 ---

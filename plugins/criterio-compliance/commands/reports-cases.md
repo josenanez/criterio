@@ -1,6 +1,6 @@
 ---
-description: Los casos del canal de denuncias contra el plazo de respuesta configurado, sin datos de quién denunció
-argument-hint: "vacío"
+description: Los casos del canal de denuncias contra el plazo de respuesta configurado, sin datos de quién denunció / Whistleblowing channel cases against the configured response deadline, with no data on who reported
+argument-hint: "vacío / empty"
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash(python3:*), Bash(ls:*), Bash(mkdir:*)
 model: sonnet
 ---

@@ -1,6 +1,6 @@
 ---
-description: Publica la ficha de tu producto donde los demás productos la puedan leer, con lo mínimo para cruzar y nada más
-argument-hint: "[carpeta de productos publicados] o vacío para la configurada"
+description: Publica la ficha de tu producto donde los demás productos la puedan leer, con lo mínimo para cruzar y nada más / Publishes your product's record where the other products can use it, with the minimum to match and nothing more
+argument-hint: "[carpeta de productos publicados] o vacío para la configurada / [published products folder] or empty for the configured one"
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash(python3:*), Bash(ls:*), Bash(mkdir:*), Bash(mv -n:*)
 model: sonnet
 ---

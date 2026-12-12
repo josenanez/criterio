@@ -1,6 +1,6 @@
 ---
-description: Presupuesto aprobado, comprometido, ejecutado y proyección, con la desviación contra la línea base original y la vigente
-argument-hint: "<código del proyecto> o 'portafolio' para el consolidado"
+description: Presupuesto aprobado, comprometido, ejecutado y proyección, con la desviación contra la línea base original y la vigente / Approved, committed and actual budget and forecast, with the variance against the original and the current baseline
+argument-hint: "<código del proyecto> o 'portafolio' para el consolidado / <project code> or 'portafolio' for the consolidated view"
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash(python3:*), Bash(ls:*), Bash(mkdir:*), Bash(mv -n:*)
 model: sonnet
 ---

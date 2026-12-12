@@ -1,6 +1,6 @@
 ---
-description: Cada auditor asignado a un trabajo de aseguramiento contra lo que tuvo a su cargo en los doce meses anteriores
-argument-hint: "[AAAA-MM] o vacío"
+description: Cada auditor asignado a un trabajo de aseguramiento contra lo que tuvo a su cargo en los doce meses anteriores / Each auditor assigned to an assurance engagement against what they were in charge of in the previous twelve months
+argument-hint: "[AAAA-MM] o vacío / [YYYY-MM] or empty"
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash(python3:*), Bash(ls:*), Bash(mkdir:*)
 model: sonnet
 ---

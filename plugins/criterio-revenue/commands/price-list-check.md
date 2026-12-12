@@ -1,6 +1,6 @@
 ---
-description: Las líneas facturadas con un precio distinto del de la lista vigente, o con un producto fuera de la lista
-argument-hint: "[AAAA-MM] o vacío"
+description: Las líneas facturadas con un precio distinto del de la lista vigente, o con un producto fuera de la lista / Invoiced lines with a price different from the current list, or with a product outside the list
+argument-hint: "[AAAA-MM] o vacío / [YYYY-MM] or empty"
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash(python3:*), Bash(ls:*), Bash(mkdir:*)
 model: sonnet
 ---

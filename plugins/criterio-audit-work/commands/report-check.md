@@ -1,6 +1,6 @@
 ---
-description: El informe de cada trabajo contra sus papeles: el hallazgo que falta o sobra, la prioridad y las cifras que no coinciden
-argument-hint: "[AAAA-MM] o vacío"
+description: El informe de cada trabajo contra sus papeles: el hallazgo que falta o sobra, la prioridad y las cifras que no coinciden / Each engagement's report against its workpapers: the missing or extra finding, the priority and the figures that do not match
+argument-hint: "[AAAA-MM] o vacío / [YYYY-MM] or empty"
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash(python3:*), Bash(ls:*), Bash(mkdir:*)
 model: sonnet
 ---

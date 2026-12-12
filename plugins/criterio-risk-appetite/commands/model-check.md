@@ -1,6 +1,6 @@
 ---
-description: El inventario de modelos, incluidos los de IA: los que están en producción sin validar o con la validación vencida, sin dueño o validados por quien los desarrolló
-argument-hint: "[AAAA-MM] o vacío"
+description: El inventario de modelos, incluidos los de IA: los que están en producción sin validar o con la validación vencida, sin dueño o validados por quien los desarrolló / The model inventory, AI models included: those in production unvalidated or with an expired validation, without an owner or validated by whoever developed them
+argument-hint: "[AAAA-MM] o vacío / [YYYY-MM] or empty"
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash(python3:*), Bash(ls:*), Bash(mkdir:*)
 model: sonnet
 ---

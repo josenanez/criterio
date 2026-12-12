@@ -1,6 +1,6 @@
 ---
-description: Los controles calificados efectivos con pérdidas después y los riesgos con eventos que la autoevaluación no evalúa
-argument-hint: "[AAAA-MM] o vacío"
+description: Los controles calificados efectivos con pérdidas después y los riesgos con eventos que la autoevaluación no evalúa / Controls rated effective with losses afterwards and risks with events the self-assessment does not assess
+argument-hint: "[AAAA-MM] o vacío / [YYYY-MM] or empty"
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash(python3:*), Bash(ls:*), Bash(mkdir:*)
 model: sonnet
 ---

@@ -1,6 +1,6 @@
 ---
-description: Cada término de los informes contra el glosario de negocio y cada base con datos personales contra el registro de la organización
-argument-hint: "[AAAA-MM] o vacío"
+description: Cada término de los informes contra el glosario de negocio y cada base con datos personales contra el registro de la organización / Each term in the reports against the business glossary and each database with personal data against the organization's register
+argument-hint: "[AAAA-MM] o vacío / [YYYY-MM] or empty"
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash(python3:*), Bash(ls:*), Bash(mkdir:*)
 model: sonnet
 ---

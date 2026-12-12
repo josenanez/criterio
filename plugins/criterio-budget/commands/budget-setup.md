@@ -1,161 +1,157 @@
 ---
-description: Gets Tomás ready for an entity's budget — looks at the folder, asks the questions no document answers and shows the first actuals against what was approved
-argument-hint: "[path to the entity's folder] or empty"
+description: Deja a Tomás listo sobre el presupuesto de una entidad — mira la carpeta, hace las preguntas que ningún documento responde y muestra la primera ejecución contra lo aprobado / Gets Tomás ready for an entity's budget — looks at the folder, asks the questions no document answers and shows the first actuals against what was approved
+argument-hint: "[ruta de la carpeta de la entidad] o vacío / [path to the entity's folder] or empty"
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash(python3:*), Bash(ls:*), Bash(mkdir:*)
 ---
 
-# /budget-setup — Setup
+# /budget-setup — Instalación
 
-> **Where the configuration goes:** `.criterio/presupuesto/<entidad>/config.json`, in the folder where the session runs; one per entity, with the tax ID (NIT, RUC…) as the folder name. It is the only path: the other commands read it from there. Paths inside it are written relative to the session folder.
+> **Dónde queda la configuración:** `.criterio/presupuesto/<entidad>/config.json`, en la carpeta donde corre la sesión; una por entidad, con el NIT o el RUC como nombre de la carpeta. Es la única ruta: los demás comandos la leen de ahí. Las rutas dentro de ella se escriben relativas a la carpeta de la sesión.
 
-> **How to work without asking permission at each step:** the engine is called by its absolute path, `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/finanzas.py" …`, one action per call, with no `cd`, no `&&` and no pipes; documents are opened with Read, Glob and Grep, not with `cat` or `find`. **And no parallel subagents:** one entity at a time, in this same conversation, unless `execution.workers` in the configuration says otherwise; never more on your own decision.
+> **Cómo se trabaja sin pedir permiso a cada paso:** el motor se llama por su ruta absoluta, `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/finanzas.py" …`, una acción por llamada, sin `cd`, sin `&&` ni tuberías; y los documentos se leen con Read, Glob y Grep, no con `cat` ni `find`. **Y sin subagentes en paralelo:** se procesa una entidad a la vez, en esta misma conversación, salvo que `execution.workers` de la configuración diga otra cosa; nunca más por decisión propia.
 
-> **Speak to the person in the language they use.** These instructions are in English; your questions, summaries and report notes go in the person's language.
+> **Las cifras las calcula el código.** Toda cifra que muestres —saldo, diferencia, porcentaje, días, conteo— se copia de la salida de `finanzas.py`, con todos sus dígitos. Si el motor no la da, no se escribe: se dice qué dato falta para calcularla.
 
-> **Figures are calculated by the code.** Every figure you show —balance, difference, percentage, days, count— is copied from the output of `finanzas.py`, with all its digits. If the engine does not give it, it is not written: say what data is missing to calculate it.
+Lo primero que corre el responsable de FP&A después de instalar. Al terminar ha visto **lo aprobado contra lo ejecutado y lo comprometido**, por área y línea, sacado de sus propios documentos.
 
-The first thing the FP&A lead runs after installing. When it ends they have seen **what was approved against what was spent and committed**, by area and line, taken from their own documents.
+**Regla que gobierna todo este comando: la persona nunca abre un archivo de configuración.** Si quiere cambiar algo, lo dice en la conversación y este comando lo reescribe.
 
-**The rule that governs this whole command: the person never opens a configuration file.** If they want to change something, they say it in the conversation and this command rewrites it.
+## Cómo se pregunta
 
-## How to ask
+- **Una pregunta a la vez**, con una propuesta por defecto. *«No sé»* es una respuesta válida.
+- **No preguntes lo que puedes ver**: qué versiones del presupuesto hay, qué periodos tienen contabilidad, qué áreas aparecen.
+- **Quince minutos** hasta que vea su primera ejecución contra lo aprobado.
 
-- **One question at a time**, with a default proposal. *"I don't know"* is a valid answer.
-- **Do not ask what you can see**: which budget versions there are, which periods have accounting data, which areas appear.
-- **Fifteen minutes** until they see their first actuals against what was approved.
+**Lo que ya se respondió en esta conversación no se vuelve a preguntar** (decisión 0026). Si el setup de la familia o el de otro agente ya fijó la carpeta, la entidad o dónde guardar el estado, propónlo como respuesta y pide solo que se confirme. Los términos sí son de cada agente: muéstralos y pide su propio sí.
 
-**What was already answered in this conversation is not asked again** (decision 0026). If the family setup or another agent's already set the folder, the entity or where to keep the state, propose it as the answer and only ask for confirmation. The terms do belong to each agent: show them and ask for their own yes.
+## Flujo
 
-## Flow
+**0. Preséntate, en una línea**
 
-**0. Introduce yourself, in one line**
+> Soy Tomás. Pongo el presupuesto al lado de su gemelo, la ejecución, y te digo dónde se separan.
 
-> I am Tomás. I put the budget next to its twin, the actuals, and tell you where they part ways.
-
-**The root folder, first: look for it, do not ask for it.** Almost nobody knows which of their folders is "the documents folder", and typing a path by hand is where people make the most mistakes. If the argument brings a path, use it. If not, look for it from this session's folder:
+**La carpeta raíz, primero: búscala, no la pidas.** Casi nadie sabe cuál de sus carpetas es «la carpeta de documentos», y escribir una ruta a mano es donde más se equivoca la gente. Si el argumento trae una ruta, úsala. Si no, búscala desde la carpeta de esta sesión:
 
 ```
-python3 "${CLAUDE_PLUGIN_ROOT}/scripts/finanzas.py" arranque --docs <session folder>
+python3 "${CLAUDE_PLUGIN_ROOT}/scripts/finanzas.py" arranque --docs <carpeta de la sesión> --idioma <es|en>
 ```
 
-That single call brings what the setup needs before the first question (decision 0032): in `raiz`, the candidate folders; in `elegida` and `inventario`, the folder and its inventory when there is only one or a marked one; in `terminos`, the text that is shown as is; and in `ejemplo`, the configuration with the default thresholds. Do not ask for them one by one.
+Esa sola llamada trae lo que el setup necesita antes de la primera pregunta (decisión 0032): en `raiz`, las carpetas candidatas; en `elegida` e `inventario`, la carpeta y su inventario cuando hay una sola o una marcada; en `terminos`, el texto que se muestra tal cual; y en `ejemplo`, la configuración con los umbrales por omisión. No los pidas uno por uno. `--idioma` es el idioma en que escribe la persona, `es` o `en`: los términos salen y se aceptan en ese idioma.
 
-Show the `candidatas` in `raiz` as a numbered list, one per line: the number, the folder and its `evidencia` in words —"it has `00-referencia/` and nine periods"—. If one is marked with `_CRITERIO_FINANZAS.txt`, it goes first: say so, with the entity or case its mark states. **Ask the person to answer with the number**, not with a path. If there is only one candidate, propose it and ask for a yes in the text of your answer, not with a list of options: a list with a single option is not a question. If it is not on the list, say `si_no_esta` as is and do not guess. With the chosen folder —its `ruta` is what goes into the configuration— go on.
+Muestra las `candidatas` de `raiz` como una lista numerada, una por línea: el número, la carpeta y su `evidencia` en palabras —«tiene `00-referencia/` y nueve periodos»—. Si una está marcada con `_CRITERIO_FINANZAS.txt`, va primero: dilo, con la entidad o el caso que dice su marca. **Pide que la persona conteste con el número**, no con una ruta. Si hay una sola candidata, propónla y pide un sí en el texto de tu respuesta, no con una lista de opciones: una lista con una sola opción no es una pregunta. Si no está en la lista, di tal cual `si_no_esta` y no adivines. Con la carpeta elegida —su `ruta` es la que va a la configuración— sigue.
 
-**1. Look before you ask.** The engine gives the inventory:
+**1. Mira antes de preguntar.** El inventario lo da el motor:
 
-If `arranque` already brought the `inventario` of the chosen folder, that is it. Only if the person chose another one, ask for it:
-
-```
-python3 "${CLAUDE_PLUGIN_ROOT}/scripts/finanzas.py" inventario --docs <entity folder>
-```
-
-Report which versions there are in `10-aprobado/`, which periods have `10-contabilidad/`, and whether there are commitments, forecasts and minutes. Apply **finance-intake**: if the folder does not follow the structure, show it as a suggestion; **never move, rename or create anything** —except the root mark, if the person authorizes it—.
-
-**2. The questions**, one at a time and only those the inventory did not answer:
-
-1. **The entity and the budget year.**
-2. **The approved version and its minutes.** Process the minutes in `40-actas/` and record in the record, applying **budget-record**, the minutes that approve the budget and each transfer, addition or reduction. **The current version is the most recent one in `10-aprobado/`**: a later version comes from the changes those minutes approve, even if none says "version 2 is approved", and the engine checks that each change has its minutes (`transfer_without_approval`). **Do not set `budget.approved_version` on your own**: only if the person says another version governs. **If there is no approved version in `10-aprobado/` but there is the actuals report the ERP exports** —SAP Business One's *Budget Report*, Odoo's budget analysis, Siigo's cumulative execution, in `presupuesto-<YYYY>/`—, set it up anyway: the engine takes what was approved and the actuals at the cutoff from there, by account and cost center, and says so. Without an approved version there are no commitments, forecasts or minutes to check; say so in one line and ask for the approved version for the next run (CFO-20).
+Si `arranque` ya trajo el `inventario` de la carpeta elegida, ese es. Solo si la persona eligió otra, pídelo:
 
 ```
-python3 "${CLAUDE_PLUGIN_ROOT}/scripts/finanzas.py" convertir --config <config> --caso presupuesto-<YYYY>/40-actas
+python3 "${CLAUDE_PLUGIN_ROOT}/scripts/finanzas.py" inventario --docs <carpeta de la entidad>
 ```
 
-3. **The areas and their owner.**
-4. **The account-to-line mapping:** if `00-referencia/` does not bring `mapeo-presupuesto`, ask for it; without it there are no actuals by line. Tomás does not recalculate the books: he takes them from `10-contabilidad/` and maps them to each line with that mapping.
-5. **The thresholds**: variance, committed and days for an overdue forecast. Propose the ones in `config.example.json` and say so: they are configuration, not a rule.
-6. **The budget committee dates**, if there are any.
-7. **If the organization uses the PMO family**, where its project records are: that way each project's budget is matched with the area's. Before asking, look for them with Glob —a `records/` folder with `PRY-*.json` files, or a `ficha-pm.json`— and propose the path you found. **Do not take the example's path without checking it exists**: if you find no records, say so and leave `pmo_records` empty.
-8. **Where I keep what I find.** Propose `estado-finanzas/<entidad>`. **Never inside the documents folder.**
-9. **The terms.** Show **as is** the `en_corto` of `terminos`, which `arranque` already brought, with the link to the legal notice, and ask for an explicit yes with the name of whoever accepts. **Do not record it without a yes.**
+Reporta qué versiones hay en `10-aprobado/`, qué periodos tienen `10-contabilidad/`, si hay compromisos, proyecciones y actas. Aplica **finance-intake**: si la carpeta no sigue la estructura, muéstrala como sugerencia; **nunca muevas, renombres ni crees nada** —salvo la marca de la raíz, si la persona la autoriza—.
 
-**Mark it, if the person says yes.** Ask only once: "Shall I leave the file `_CRITERIO_FINANZAS.txt` in that folder so you recognize it at a glance next time? It is a text file that says whose it is; it touches nothing else." With a yes, the mark is left at the end, in the same call that gets everything ready (`dejar-listo --marcar --entidad "<the entity's name and tax ID>"`): no other call is needed.
+**2. Las preguntas**, una a la vez y solo las que el inventario no respondió:
 
-With a no, go on without marking it and do not ask again. **It is the only thing an agent writes inside the documents** (ADR 0011), and no inventory counts it as a document.
-
-**3. Leave the configuration written** and validate it. **You write it**, at the configuration path, with the shape of `${CLAUDE_PLUGIN_ROOT}/scripts/config.example.json` and the person's answers: no engine command creates it. With the configuration written, a single call prepares the state, validates it and, with the yes given, records the acceptance —the receipt in Markdown and PDF stays in `.criterio/terminos/`— and leaves the mark if the person authorized it:
+1. **La entidad y el año presupuestal.**
+2. **La versión aprobada y su acta.** Lee las actas de `40-actas/` y registra en la ficha, aplicando **budget-record**, el acta que aprueba el presupuesto y cada acta de traslado, adición o reducción. **La versión vigente es la más reciente de `10-aprobado/`**: una versión posterior nace de los cambios que aprueban esas actas, aunque ninguna diga «se aprueba la versión 2», y que cada cambio tenga su acta lo revisa el motor (`transfer_without_approval`). **No fijes `budget.approved_version` por tu cuenta**: solo si la persona dice que rige otra versión. **Si no hay versión aprobada en `10-aprobado/` pero sí el informe de ejecución que exporta el ERP** —el *Budget Report* de SAP Business One, el análisis presupuestal de Odoo, la ejecución acumulada de Siigo, en `presupuesto-<AAAA>/`—, instala igual: el motor toma de ahí lo aprobado y lo real al corte, por cuenta y centro de costo, y lo dice. Sin versión aprobada no hay comprometido, proyección ni actas que revisar; dilo en una línea y pide la versión aprobada para la próxima corrida (CFO-20).
 
 ```
-python3 "${CLAUDE_PLUGIN_ROOT}/scripts/finanzas.py" dejar-listo --config <config> --por "<name of who accepted>" --marcar --entidad "<the entity's name and tax ID>"
+python3 "${CLAUDE_PLUGIN_ROOT}/scripts/finanzas.py" convertir --config <config> --caso presupuesto-<AAAA>/40-actas
 ```
 
-Without the yes to the mark, no `--marcar` and no `--entidad`. If it brings `problemas`, it accepted and marked nothing: fix them with the person and run it again. Tell them where the receipt was left.
+3. **Las áreas y su responsable.**
+4. **El mapeo de cuentas a líneas:** si `00-referencia/` no trae `mapeo-presupuesto`, pídelo; sin él no hay ejecución por línea. Tomás no recalcula la contabilidad: la toma de `10-contabilidad/` y la lleva a cada línea con ese mapeo.
+5. **Los umbrales**: desviación, comprometido y días de una proyección vencida. Propón los de `config.example.json` y dilo: son configuración, no norma.
+6. **Las fechas del comité de presupuesto**, si las hay.
+7. **Si la organización usa la familia PMO**, dónde están las fichas de sus proyectos: así el presupuesto de cada proyecto se cruza con el del área. Antes de preguntar, búscalas con Glob —una carpeta `records/` con archivos `PRY-*.json`, o un `ficha-pm.json`— y propone la ruta que encontraste. **No tomes la ruta del ejemplo sin comprobar que existe**: si no encuentras fichas, dilo y deja `pmo_records` vacío.
+8. **Dónde guardo lo que voy encontrando.** Propón `estado-finanzas/<entidad>`. **Nunca dentro de la carpeta de documentos.**
+9. **Los términos.** Muestra **tal cual** el `en_corto` de `terminos`, que ya trajo `arranque`, con el enlace a la nota legal y pide un sí explícito con el nombre de quien acepta. **No lo registres sin un sí.**
 
-**4. The first actuals.** Calculate and show. If it returns `record_issues` instead of the report, fix the record and run it again:
+**Márcala, si la persona dice que sí.** Pregunta una sola vez: «¿Dejo en esa carpeta el archivo `_CRITERIO_FINANZAS.txt` para que la reconozcas a primera vista la próxima vez? Es un archivo de texto que dice de quién es; no toca nada más». Con un sí, la marca queda al final, en la misma llamada que deja todo listo (`dejar-listo --marcar --entidad "<el nombre y el NIT o RUC de la entidad>"`): no hace falta otra.
+
+Con un no, sigue sin marcarla y no lo vuelvas a pedir. **Es lo único que un agente escribe dentro de los documentos** (ADR 0011), y ningún inventario lo cuenta como documento.
+
+**3. Deja la configuración escrita** y valídala. **La escribes tú**, en la ruta de la configuración, con la forma de `${CLAUDE_PLUGIN_ROOT}/scripts/config.example.json` y las respuestas de la persona: ningún comando del motor la crea. Con la configuración escrita, una sola llamada prepara el estado, la valida y, con el sí dado, registra la aceptación —el comprobante en Markdown y PDF queda en `.criterio/terminos/`— y deja la marca si la persona la autorizó:
 
 ```
-python3 "${CLAUDE_PLUGIN_ROOT}/scripts/finanzas.py" reporte --config <config> --year <YYYY> --period <YYYY-MM of the cutoff> --what variance-report --revisar
+python3 "${CLAUDE_PLUGIN_ROOT}/scripts/finanzas.py" dejar-listo --config <config> --idioma <es|en> --por "<nombre de quien aceptó>" --marcar --entidad "<el nombre y el NIT o RUC de la entidad>"
 ```
 
-**The engine writes the report**, in the common format —header, what needs attention, the result, what could not be processed, the questions you asked and the sources— and it stays in `<estado>/presupuesto/<YYYY>/reporte-variance-report.md`. Show it as is. Whatever you add goes before the header, in two or three lines, and carries no figures the report does not bring.
+Sin el sí a la marca, sin `--marcar` ni `--entidad`. Si trae `problemas`, no aceptó ni marcó nada: corrígelos con la persona y vuelve a correrlo. Dile dónde quedó el comprobante.
 
-## Output
+**4. La primera ejecución.** Calcula y muestra. Si devuelve `record_issues` en vez del reporte, corrige la ficha y vuelve a correrlo:
 
-Written in the person's language:
+```
+python3 "${CLAUDE_PLUGIN_ROOT}/scripts/finanzas.py" reporte --config <config> --year <AAAA> --period <AAAA-MM> --what variance-report --revisar
+```
+
+**El reporte lo escribe el motor**, en el formato común —encabezado, lo que hay que atender, el resultado, lo que no se pudo procesar, las preguntas que hiciste y las fuentes— y queda en `<estado>/presupuesto/<AAAA>/reporte-variance-report.md`. Muéstralo tal cual. Lo que agregues va antes del encabezado, en dos o tres líneas, y no lleva cifras que el reporte no traiga.
+
+## Salida
 
 ```markdown
-## Ready — [entity] · budget [YYYY]
+## Listo — [entidad] · presupuesto [AAAA]
 
-**What I looked at:** [N] versions · accounting for [periods] · [N] minutes
-**Approved version:** [N], with the minutes [citation]
-**Terms:** accepted for version [X.Y.Z] · receipt in `.criterio/terminos/`
+**Lo que miré:** [N] versiones · contabilidad de [periodos] · [N] actas
+**Versión aprobada:** [N], con el acta [cita]
+**Términos:** aceptados para la versión [X.Y.Z] · comprobante en `.criterio/terminos/`
 
-[The variance-report report, as is]
+[El reporte de variance-report, tal cual]
 
-**When I come back:** when a new month's accounting arrives, before each committee and once a week for the commitments.
+**Cuándo vuelvo:** cuando llegue la contabilidad de un mes nuevo, antes de cada comité y una vez por semana por los compromisos.
 ```
 
 <!-- reloj · generado por scripts/familias.py; no se edita a mano -->
-## The clock: what is due today, without anyone remembering
+## El reloj: lo que toca hoy, sin que nadie se acuerde
 
-**If this setup runs inside its family's setup, offer nothing here:** the family offers, at the end,
-a single task for all its agents ([decision 0028](../../../docs/decisions/0028-el-setup-ofrece-el-reloj.md)).
-If it runs on its own, ask:
+**Si este setup corre dentro del de su familia, aquí no se ofrece nada:** la familia ofrece al final
+una sola tarea para todos sus agentes ([decisión 0028](../../../docs/decisions/0028-el-setup-ofrece-el-reloj.md)).
+Si corre solo, pregunta:
 
-> Would you like Tomás to review only what is due each day? I propose a scheduled task
-> on business days at 7:00: it decides, by its frequency, whether anything is due and, if not, stays quiet.
-> It only processes and writes to Criterio's state; it sends nothing.
+> ¿Quieres que Tomás revise solo lo que toca cada día? Te propongo una tarea programada
+> los días hábiles a las 7:00: decide según su frecuencia si le toca algo y, si no, se calla.
+> Solo procesa y escribe en el estado de Criterio; no envía nada.
 
-**Only with an explicit yes**, at the time the person confirms or changes. Depending on where you run:
+**Solo con un sí explícito**, y a la hora que la persona confirme o cambie. Según dónde corres:
 
-- **If you have a tool to create scheduled tasks** —in Cowork, the app's scheduled
-  tasks—, create it for the root folder, at the confirmed time, with this instruction:
-  «In this folder, run /criterio-budget:budget-wake. Only process and write to Criterio's state; send nothing. If a step needs a permission you do not have, stop and say so.»
-- **If not** —Claude Code in a terminal—, use the computer's scheduler. Find Claude's path
-  with `which claude`, create `.criterio/reloj/` in the root folder, show the full line and, with
-  a yes, add it to `crontab`. The computer has to be on at that time.
+- **Si tienes una herramienta para crear tareas programadas** —en Cowork, la de las tareas
+  programadas de la app—, créala para la carpeta raíz, con la hora confirmada y esta instrucción:
+  «En esta carpeta, corre /criterio-budget:budget-wake. Solo procesa y escribe en el estado de Criterio; no envíes nada. Si un paso necesita un permiso que no tienes, detente y déjalo dicho.»
+- **Si no** —Claude Code en una terminal—, usa el programador del equipo. Busca la ruta de Claude
+  con `which claude`, crea `.criterio/reloj/` en la carpeta raíz, muestra la línea completa y, con
+  un sí, agrégala a `crontab`. El equipo tiene que estar encendido a esa hora.
 
   ```
-  0 7 * * 1-5 cd "<root folder>" && "<path to claude>" -p "In this folder, run /criterio-budget:budget-wake. Only process and write to Criterio's state; send nothing. If a step needs a permission you do not have, stop and say so." --allowedTools "Skill,Read,Glob,Grep,Write,Edit,Bash(python3:*),Bash(ls:*),Bash(mkdir:*)" >> ".criterio/reloj/tomas.log" 2>&1
+  0 7 * * 1-5 cd "<carpeta raíz>" && "<ruta de claude>" -p "En esta carpeta, corre /criterio-budget:budget-wake. Solo procesa y escribe en el estado de Criterio; no envíes nada. Si un paso necesita un permiso que no tienes, detente y déjalo dicho." --allowedTools "Skill,Read,Glob,Grep,Write,Edit,Bash(python3:*),Bash(ls:*),Bash(mkdir:*)" >> ".criterio/reloj/tomas.log" 2>&1
   ```
 
-**If the terms change, the task stops** until someone accepts the new text in a session with
-the person present: an acceptance is never unattended. A new version with the same terms
-keeps running on its own. Say so when you create it.
+**Si los términos cambian, la tarea se detiene** hasta que alguien acepte el texto nuevo en una
+sesión con la persona presente: una aceptación nunca es desatendida. Una versión nueva con los
+mismos términos sigue sola. Dilo al crearla.
 
-**If the person says no**, say in one line how to run it by hand: `/criterio-budget:budget-wake`.
-And in the output, under «When I come back», say whether the task was created, at what time and where, or «no clock».
+**Si la persona dice que no**, di en una línea cómo se corre a mano: `/criterio-budget:budget-wake`.
+Y en la salida, en «Cuándo vuelvo», di si quedó la tarea, a qué hora y dónde, o «sin reloj».
 
-**When closing, one line**, only if this setup runs on its own; inside its family's, the family says it:
+**Al cerrar, una línea**, solo si este setup corre solo; dentro del de su familia la dice la familia:
 
-> If Criterio is useful to you, give it a star at https://github.com/josenanez/criterio: that is how others who need it find it.
+> Si Criterio te sirve, dale una estrella en https://github.com/josenanez/criterio: así lo encuentran otros que lo necesitan.
 
-Once, without insisting: no other command repeats it.
+Una sola vez y sin insistir: ningún otro comando la repite.
 
-**How you talk about the documents.** You process them; you do not read them: tell the person «I processed», «I found» or «I matched against…», never «I read» or «I was reading». Speak to the person in the language they use.
+**Cómo hablas de los documentos.** Los procesas, no los lees: a la persona le dices «procesé», «encontré» o «crucé contra…», nunca «leí» ni «estuve leyendo».
 <!-- /reloj -->
 
-## Leave the run recorded
+## Deja la corrida registrada
 
-The last thing, always. Write in `<estado>/corridas/salida-budget-setup.md` **what you showed the person, as is and in full**, and record the run:
+Lo último, siempre. Escribe en `<estado>/corridas/salida-budget-setup.md` **lo que le mostraste a la persona, tal cual y entero**, y registra la corrida:
 
 ```
 python3 "${CLAUDE_PLUGIN_ROOT}/scripts/finanzas.py" corrida --config <config> --what budget-setup \
     --salida <estado>/corridas/salida-budget-setup.md \
-    --caso <YYYY-MM of the cutoff> \
-    --nota "how many questions it asked, how many minutes to the first result, what it found"
+    --caso <AAAA-MM del corte> \
+    --nota "cuántas preguntas hizo, cuántos minutos hasta el primer resultado, qué encontró"
 ```
 
-## The report language
+## El idioma del informe
 
-Speak to the person in the language they use. The engine writes its report in the language of `report.language`, `es` or `en`: if the person writes in English or asks for it, set `en`; otherwise it stays `es`. It is not one more question: it is taken from the conversation and stated in the summary of what was configured. Signals, amounts and keys are the same in both languages: a report in English is compared with one in Spanish.
+El reporte sale en el idioma de `report.language`, `es` o `en`. Si la persona escribe en inglés o lo pide, deja `en` y sigue en inglés; si no, queda `es`. No es una pregunta más: se toma de la conversación y se dice en el resumen de lo que quedó configurado. Las señales, los montos y las claves son los mismos en los dos idiomas: un informe en inglés se compara con uno en español.

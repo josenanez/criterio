@@ -1,6 +1,6 @@
 ---
-description: Los requerimientos del supervisor vencidos sin respuesta y los respondidos tarde
-argument-hint: "[AAAA-MM] o vacío"
+description: Los requerimientos del supervisor vencidos sin respuesta y los respondidos tarde / Supervisor requests overdue without an answer and those answered late
+argument-hint: "[AAAA-MM] o vacío / [YYYY-MM] or empty"
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash(python3:*), Bash(ls:*), Bash(mkdir:*)
 model: sonnet
 ---

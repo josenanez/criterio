@@ -1,6 +1,6 @@
 ---
-description: Procesa lo que cambió en las piezas, lleva cada afirmación con su soporte y cada promoción con sus condiciones a la ficha del periodo y dice qué señales nuevas aparecieron
-argument-hint: "[AAAA-MM] o vacío"
+description: Procesa lo que cambió en las piezas, lleva cada afirmación con su soporte y cada promoción con sus condiciones a la ficha del periodo y dice qué señales nuevas aparecieron / Processes what changed in the pieces, takes each claim with its support and each promotion with its conditions to the period record and says which new signals appeared
+argument-hint: "[AAAA-MM] o vacío / [YYYY-MM] or empty"
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash(python3:*), Bash(ls:*), Bash(mkdir:*)
 ---
 

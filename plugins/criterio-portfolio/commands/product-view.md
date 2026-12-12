@@ -1,6 +1,6 @@
 ---
-description: El estado de un producto a través de todos los proyectos que lo construyen, y no de uno
-argument-hint: "[nombre del producto]"
+description: El estado de un producto a través de todos los proyectos que lo construyen, y no de uno / A product's status across all the projects that build it, not just one
+argument-hint: "[nombre del producto] / [product name]"
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash(python3:*), Bash(ls:*), Bash(mkdir:*), Bash(mv -n:*)
 model: sonnet
 ---

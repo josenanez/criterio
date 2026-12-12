@@ -1,6 +1,6 @@
 ---
-description: Cada comisión liquidada contra la que da el plan sobre lo ganado y facturado
-argument-hint: "[AAAA-MM] o vacío"
+description: Cada comisión liquidada contra la que da el plan sobre lo ganado y facturado / Each commission paid against the one the plan gives on what was won and invoiced
+argument-hint: "[AAAA-MM] o vacío / [YYYY-MM] or empty"
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash(python3:*), Bash(ls:*), Bash(mkdir:*)
 model: sonnet
 ---

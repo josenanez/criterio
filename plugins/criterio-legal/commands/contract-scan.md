@@ -1,6 +1,6 @@
 ---
-description: Procesa lo que cambió en los contratos, actualiza la ficha de cada uno y dice qué señales nuevas aparecieron
-argument-hint: "[código del contrato] o vacío para todos"
+description: Procesa lo que cambió en los contratos, actualiza la ficha de cada uno y dice qué señales nuevas aparecieron / Processes what changed in the contracts, updates each one's record and says which new signals appeared
+argument-hint: "[código del contrato] o vacío para todos / [contract code] or empty for all"
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash(python3:*), Bash(ls:*), Bash(mkdir:*)
 ---
 

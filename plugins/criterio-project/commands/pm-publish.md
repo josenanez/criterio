@@ -1,6 +1,6 @@
 ---
-description: Publica la ficha del proyecto en su carpeta de gobierno, para que la PMO la lea como lee cualquier documento
-argument-hint: "[confirmar] o vacío"
+description: Publica la ficha del proyecto en su carpeta de gobierno, para que la PMO la lea como lee cualquier documento / Publishes the project record in its governance folder, so the PMO processes it like any other document
+argument-hint: "[confirmar] o vacío / [confirm] or empty"
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash(python3:*), Bash(ls:*), Bash(mkdir:*), Bash(mv -n:*)
 model: sonnet
 ---

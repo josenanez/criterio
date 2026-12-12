@@ -299,6 +299,31 @@
   },
   {
    "incremento": 12,
+   "version": "2.1.0",
+   "estado": "en curso",
+   "industrias": [],
+   "paises": [],
+   "es": {
+    "titulo": "La ayuda en los dos idiomas",
+    "entra": [
+     "El menú «/» describe cada comando de Ofelia en español y en inglés",
+     "Los términos se muestran y se aceptan en el idioma de la persona",
+     "Las instrucciones vuelven a estar en español: Ofelia responde y reporta en el idioma de quien le escribe"
+    ],
+    "prueba": "Las 107 puertas; la ronda corta con una sesión en inglés sobre las instrucciones en español, pendiente"
+   },
+   "en": {
+    "titulo": "Help in both languages",
+    "entra": [
+     "The «/» menu describes each of Ofelia's commands in Spanish and in English",
+     "The terms are shown and accepted in the person's language",
+     "The instructions are in Spanish again: Ofelia replies and reports in the language of whoever writes to her"
+    ],
+    "prueba": "The 107 gates; the short round with an English session on the Spanish instructions, pending"
+   }
+  },
+  {
+   "incremento": 13,
    "version": null,
    "estado": "siguiente",
    "industrias": [],

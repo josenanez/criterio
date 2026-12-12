@@ -1,6 +1,6 @@
 ---
-description: El programa de cada trabajo y su aprobación, cada paso con su papel, cada papel con su revisión y cada hallazgo con un papel que existe
-argument-hint: "[AAAA-MM] o vacío"
+description: El programa de cada trabajo y su aprobación, cada paso con su papel, cada papel con su revisión y cada hallazgo con un papel que existe / Each engagement's program and its approval, each step with its workpaper, each workpaper with its review and each finding with a workpaper that exists
+argument-hint: "[AAAA-MM] o vacío / [YYYY-MM] or empty"
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash(python3:*), Bash(ls:*), Bash(mkdir:*)
 model: sonnet
 ---

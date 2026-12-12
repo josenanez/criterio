@@ -1,6 +1,6 @@
 ---
-description: Cada vacante abierta contra el plazo de cobertura de la política: las que lo pasaron
-argument-hint: "[AAAA-MM] o vacío"
+description: Cada vacante abierta contra el plazo de cobertura de la política: las que lo pasaron / Each open vacancy against the policy's time to fill: those past it
+argument-hint: "[AAAA-MM] o vacío / [YYYY-MM] or empty"
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash(python3:*), Bash(ls:*), Bash(mkdir:*)
 model: sonnet
 ---

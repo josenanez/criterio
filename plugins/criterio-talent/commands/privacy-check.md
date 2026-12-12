@@ -1,6 +1,6 @@
 ---
-description: Cada candidato contra su autorización de tratamiento de datos y contra la conservación de la política; lo que llegó y no se debe tratar
-argument-hint: "[AAAA-MM] o vacío"
+description: Cada candidato contra su autorización de tratamiento de datos y contra la conservación de la política; lo que llegó y no se debe tratar / Each candidate against their data processing authorization and the policy's retention; what arrived and must not be processed
+argument-hint: "[AAAA-MM] o vacío / [YYYY-MM] or empty"
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash(python3:*), Bash(ls:*), Bash(mkdir:*)
 model: sonnet
 ---

@@ -1,6 +1,6 @@
 ---
-description: Lo que toca hoy en los indicadores y los eventos — documentos nuevos o un reporte con señales abiertas — y si no toca nada, se calla
-argument-hint: "[AAAA-MM-DD para simular otro día]"
+description: Lo que toca hoy en los indicadores y los eventos — documentos nuevos o un reporte con señales abiertas — y si no toca nada, se calla / What is due today in indicators and events — new documents or a report with open signals — and if nothing is due, it stays quiet
+argument-hint: "[AAAA-MM-DD para simular otro día] / [YYYY-MM-DD to simulate another day]"
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash(python3:*), Bash(ls:*), Bash(mkdir:*)
 ---
 

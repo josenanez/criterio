@@ -1,6 +1,6 @@
 ---
-description: Diagnostica un proyecto desde cero contra la evidencia, sin asumir nada de lo que diga su informe de avance
-argument-hint: "<código o nombre del proyecto>"
+description: Diagnostica un proyecto desde cero contra la evidencia, sin asumir nada de lo que diga su informe de avance / Diagnoses a project from scratch against the evidence, assuming nothing its status report says
+argument-hint: "<código o nombre del proyecto> / <project code or name>"
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash(python3:*), Bash(ls:*), Bash(mkdir:*), Bash(mv -n:*)
 ---
 

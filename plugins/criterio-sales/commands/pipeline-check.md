@@ -1,6 +1,6 @@
 ---
-description: Cada oportunidad contra la evidencia de su etapa: la que no la tiene, la detenida y la que corre su cierre
-argument-hint: "[AAAA-MM] o vacío"
+description: Cada oportunidad contra la evidencia de su etapa: la que no la tiene, la detenida y la que corre su cierre / Each opportunity against the evidence for its stage: the one without it, the stalled one and the one whose close date keeps moving
+argument-hint: "[AAAA-MM] o vacío / [YYYY-MM] or empty"
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash(python3:*), Bash(ls:*), Bash(mkdir:*)
 model: sonnet
 ---

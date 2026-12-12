@@ -1,6 +1,6 @@
 ---
-description: Cada descuento contra el nivel de la matriz que lo cubre y la aprobación que ese nivel pide
-argument-hint: "[AAAA-MM] o vacío"
+description: Cada descuento contra el nivel de la matriz que lo cubre y la aprobación que ese nivel pide / Each discount against the matrix level that covers it and the approval that level requires
+argument-hint: "[AAAA-MM] o vacío / [YYYY-MM] or empty"
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash(python3:*), Bash(ls:*), Bash(mkdir:*)
 model: sonnet
 ---

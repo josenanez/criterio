@@ -1,6 +1,6 @@
 ---
-description: Dice qué documentos cambiaron de verdad, qué hay que releer y qué citas dejaron de resolver
-argument-hint: "[código del proyecto]"
+description: Dice qué documentos cambiaron de verdad, qué hay que releer y qué citas dejaron de resolver / Says which documents really changed, what needs to be processed again and which citations no longer resolve
+argument-hint: "[código del proyecto] / [project code]"
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash(python3:*), Bash(ls:*), Bash(mkdir:*), Bash(mv -n:*)
 model: sonnet
 ---

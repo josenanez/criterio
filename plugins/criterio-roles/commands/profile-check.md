@@ -1,6 +1,6 @@
 ---
-description: Cada perfil de cargo contra la ocupación de su estándar: sin ocupación, lo que no recoge, requisitos sin tarea, estudios que no corresponden y la revisión vencida
-argument-hint: "[AAAA-MM] o vacío"
+description: Cada perfil de cargo contra la ocupación de su estándar: sin ocupación, lo que no recoge, requisitos sin tarea, estudios que no corresponden y la revisión vencida / Each job profile against its standard's occupation: no occupation, what it leaves out, requirements without a task, unrelated education and the overdue review
+argument-hint: "[AAAA-MM] o vacío / [YYYY-MM] or empty"
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash(python3:*), Bash(ls:*), Bash(mkdir:*)
 model: sonnet
 ---

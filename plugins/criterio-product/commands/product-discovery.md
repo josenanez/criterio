@@ -1,6 +1,6 @@
 ---
-description: Convierte entrevistas, tickets y notas en temas con la cita de quién lo dijo, y dice qué tema lleva meses dicho sin que nadie lo haya convertido en nada
-argument-hint: "[carpeta o archivo de material de descubrimiento] o vacío para todo lo nuevo"
+description: Convierte entrevistas, tickets y notas en temas con la cita de quién lo dijo, y dice qué tema lleva meses dicho sin que nadie lo haya convertido en nada / Turns interviews, tickets and notes into themes cited to who said them, and says which theme has been said for months without anyone turning it into anything
+argument-hint: "[carpeta o archivo de material de descubrimiento] o vacío para todo lo nuevo / [discovery folder or file] or empty for everything new"
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash(python3:*), Bash(ls:*), Bash(mkdir:*), Bash(mv -n:*)
 ---
 

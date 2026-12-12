@@ -1,49 +1,47 @@
 ---
-description: The status of the close: what was declared against what is evidenced, task by task in the checklist, with the critical path
-argument-hint: "[YYYY-MM] or empty"
+description: El estado del cierre: lo declarado contra lo evidenciado, tarea por tarea del checklist, con la ruta crítica / The status of the close: what was declared against what is evidenced, task by task in the checklist, with the critical path
+argument-hint: "[AAAA-MM] o vacío / [YYYY-MM] or empty"
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash(python3:*), Bash(ls:*), Bash(mkdir:*)
 model: sonnet
 ---
 
-# /close-status — The status of the close
+# /close-status — El estado del cierre
 
-> **Where the configuration is:** `.criterio/finanzas/<entidad>/config.json`, in the folder where the session runs; with a single entity configured it is that one, with several it is the one whose tax ID (NIT, RUC…) comes in the argument. It is written by `/criterio-finance:finance-setup`. If it does not exist, say so in one line and stop: do not look for it elsewhere or make it up.
+> **Dónde está la configuración:** `.criterio/finanzas/<entidad>/config.json`, en la carpeta donde corre la sesión; con una sola entidad configurada es esa, con varias la del NIT o RUC que viene en el argumento. La escribe `/criterio-finance:finance-setup`. Si no existe, dilo en una línea y para: no la busques en otro sitio ni la inventes.
 
-> **How to work without asking permission at each step:** the engine is called by its absolute path, `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/finanzas.py" …`, one action per call, with no `cd`, no `&&` and no pipes; documents are opened with Read, Glob and Grep, not with `cat` or `find`. **And no parallel subagents:** one entity at a time, in this same conversation, unless `execution.workers` in the configuration says otherwise; never more on your own decision.
+> **Cómo se trabaja sin pedir permiso a cada paso:** el motor se llama por su ruta absoluta, `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/finanzas.py" …`, una acción por llamada, sin `cd`, sin `&&` ni tuberías; y los documentos se leen con Read, Glob y Grep, no con `cat` ni `find`. **Y sin subagentes en paralelo:** se procesa una entidad a la vez, en esta misma conversación, salvo que `execution.workers` de la configuración diga otra cosa; nunca más por decisión propia.
 
-> **Speak to the person in the language they use.** These instructions are in English; your questions, summaries and report notes go in the person's language.
+> **Las cifras las calcula el código.** Toda cifra que muestres —saldo, diferencia, porcentaje, días, conteo— se copia de la salida de `finanzas.py`, con todos sus dígitos. Si el motor no la da, no se escribe: se dice qué dato falta para calcularla.
 
-> **Figures are calculated by the code.** Every figure you show —balance, difference, percentage, days, count— is copied from the output of `finanzas.py`, with all its digits. If the engine does not give it, it is not written: say what data is missing to calculate it.
+> **Antes de producir nada:** corre `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/finanzas.py" terminos --config <config>`. Si no está vigente, muestra tal cual su `en_corto` con el enlace a la nota legal y pide correr `/criterio-finance:finance-setup`, que registra la aceptación: este comando no produce nada sin ella.
 
-> **Before producing anything:** run `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/finanzas.py" terminos --config <config>`. If they are not current, show its `en_corto` as is, with the link to the legal notice, and ask to run `/criterio-finance:finance-setup`, which records the acceptance: this command produces nothing without it.
+Cruza cada tarea del checklist con su evidencia en `40-soportes/`, su fecha y sus dependencias, y pone al lado el estado que alguien declaró. **La diferencia entre los dos es el hallazgo.** Aplica **close-checklist** para leer el checklist y **close-record** para lo declarado.
 
-It matches each checklist task with its evidence in `40-soportes/`, its date and its dependencies, and puts next to it the status someone declared. **The difference between the two is the finding.** Apply **close-checklist** to process the checklist and **close-record** for what was declared.
+## Flujo
 
-## Flow
+**1.** Si desde la última corrida llegó una declaración del estado del cierre —«septiembre quedó cerrado»—, regístrala en `declared` de la ficha con su cita y su fecha.
 
-**1.** If a statement about the status of the close arrived since the last run —«September is closed»—, record it in `declared` in the record with its citation and its date.
-
-**2.** Calculate and show:
+**2.** Calcula y muestra:
 
 ```
-python3 "${CLAUDE_PLUGIN_ROOT}/scripts/finanzas.py" reporte --config <config> --period <YYYY-MM> --what close-status
+python3 "${CLAUDE_PLUGIN_ROOT}/scripts/finanzas.py" reporte --config <config> --period <AAAA-MM> --what close-status
 ```
 
-**The engine writes the report**, in the common format —header, what needs attention, the result, what could not be processed, the questions you asked and the sources— and it stays in `<estado>/cierre/<YYYY-MM>/reporte-close-status.md`. Show it as is. Whatever you add goes before the header, in two or three lines, and carries no figures the report does not bring.
+**El reporte lo escribe el motor**, en el formato común —encabezado, lo que hay que atender, el resultado, lo que no se pudo procesar, las preguntas que hiciste y las fuentes— y queda en `<estado>/cierre/<AAAA-MM>/reporte-close-status.md`. Muéstralo tal cual. Lo que agregues va antes del encabezado, en dos o tres líneas, y no lleva cifras que el reporte no traiga.
 
-**A task is done when a support proves it.** The checklist marking it done does not close it: it stays as *done without evidence*. The evidence is a file in `40-soportes/` whose name starts with the task id.
+**Una tarea está cumplida cuando un soporte lo prueba.** Que el checklist la marque cumplida no la cierra: queda como *cumplida sin evidencia*. La evidencia es un archivo de `40-soportes/` cuyo nombre empieza por el id de la tarea.
 
-## What Clara does not do
+## Lo que Clara no hace
 
-She does not declare the status of the close: the controller does. Clara shows against what.
+No declara el estado del cierre: lo declara el contralor. Clara muestra contra qué.
 
-## Leave the run recorded
+## Deja la corrida registrada
 
-The last thing, always. Write in `<estado>/corridas/salida-close-status.md` **what you showed the person, as is and in full**, and record the run:
+Lo último, siempre. Escribe en `<estado>/corridas/salida-close-status.md` **lo que le mostraste a la persona, tal cual y entero**, y registra la corrida:
 
 ```
 python3 "${CLAUDE_PLUGIN_ROOT}/scripts/finanzas.py" corrida --config <config> --what close-status \
     --salida <estado>/corridas/salida-close-status.md \
-    --caso <YYYY-MM> \
-    --nota "tasks with evidence over the total, open signals"
+    --caso <AAAA-MM> \
+    --nota "tareas con evidencia sobre el total, señales abiertas"
 ```

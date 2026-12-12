@@ -1,6 +1,6 @@
 ---
-description: Las normas nuevas con su evaluación de impacto, y las que aplican sin obligación en la matriz
-argument-hint: "vacío"
+description: Las normas nuevas con su evaluación de impacto, y las que aplican sin obligación en la matriz / New regulations with their impact assessment, and those that apply without an obligation in the matrix
+argument-hint: "vacío / empty"
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash(python3:*), Bash(ls:*), Bash(mkdir:*)
 ---
 

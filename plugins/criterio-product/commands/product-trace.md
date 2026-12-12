@@ -1,6 +1,6 @@
 ---
-description: La cadena requerimiento → decisión → proyecto → entregable, y las dos brechas que nadie encuentra solo — lo decidido que nadie construye, y el proyecto cuya ficha dice que está haciendo otro producto
-argument-hint: "[REQ-xxx o código de proyecto] o vacío para toda la cadena"
+description: La cadena requerimiento → decisión → proyecto → entregable, y las dos brechas que nadie encuentra solo — lo decidido que nadie construye, y el proyecto cuya ficha dice que está haciendo otro producto / The requirement → decision → project → deliverable chain, and the two gaps no one finds alone — what was decided and no one builds, and the project whose record says it is doing another product
+argument-hint: "[REQ-xxx o código de proyecto] o vacío para toda la cadena / [REQ-xxx or project code] or empty for the whole chain"
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash(python3:*), Bash(ls:*), Bash(mkdir:*), Bash(mv -n:*)
 model: sonnet
 ---

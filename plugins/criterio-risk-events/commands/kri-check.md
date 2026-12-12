@@ -1,6 +1,6 @@
 ---
-description: Cada indicador clave contra sus umbrales: los que están en alerta sin una acción registrada y los que no tienen valor en el periodo
-argument-hint: "[AAAA-MM] o vacío"
+description: Cada indicador clave contra sus umbrales: los que están en alerta sin una acción registrada y los que no tienen valor en el periodo / Each key indicator against its thresholds: those on alert without a recorded action and those without a value in the period
+argument-hint: "[AAAA-MM] o vacío / [YYYY-MM] or empty"
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash(python3:*), Bash(ls:*), Bash(mkdir:*)
 model: sonnet
 ---

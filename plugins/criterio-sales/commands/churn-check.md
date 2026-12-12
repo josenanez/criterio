@@ -1,6 +1,6 @@
 ---
-description: Los clientes perdidos sin motivo registrado y los que siguen con oportunidades abiertas en el embudo
-argument-hint: "[AAAA-MM] o vacío"
+description: Los clientes perdidos sin motivo registrado y los que siguen con oportunidades abiertas en el embudo / Lost customers without a recorded reason and those still with open opportunities in the pipeline
+argument-hint: "[AAAA-MM] o vacío / [YYYY-MM] or empty"
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash(python3:*), Bash(ls:*), Bash(mkdir:*)
 model: sonnet
 ---

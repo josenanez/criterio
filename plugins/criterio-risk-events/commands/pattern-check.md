@@ -1,6 +1,6 @@
 ---
-description: Lo que se repite: los eventos del mismo tipo en el mismo proceso dentro de la ventana de la política, y los eventos que no corresponden a ningún riesgo de la matriz
-argument-hint: "[AAAA-MM] o vacío"
+description: Lo que se repite: los eventos del mismo tipo en el mismo proceso dentro de la ventana de la política, y los eventos que no corresponden a ningún riesgo de la matriz / What repeats: events of the same type in the same process within the policy's window, and events that match no risk in the matrix
+argument-hint: "[AAAA-MM] o vacío / [YYYY-MM] or empty"
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash(python3:*), Bash(ls:*), Bash(mkdir:*)
 model: sonnet
 ---

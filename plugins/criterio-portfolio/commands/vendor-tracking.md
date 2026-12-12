@@ -1,6 +1,6 @@
 ---
-description: Contrasta los entregables contractuales de un proveedor contra el avance real y contra lo facturado
-argument-hint: "<código del proyecto> [nombre del proveedor]"
+description: Contrasta los entregables contractuales de un proveedor contra el avance real y contra lo facturado / Compares a vendor's contractual deliverables against actual progress and against what was invoiced
+argument-hint: "<código del proyecto> [nombre del proveedor] / <project code> [vendor name]"
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash(python3:*), Bash(ls:*), Bash(mkdir:*), Bash(mv -n:*)
 model: sonnet
 ---

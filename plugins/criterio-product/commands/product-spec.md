@@ -1,6 +1,6 @@
 ---
-description: El borrador de especificación desde el registro, con criterios de aceptación verificables, los vacíos señalados en vez de rellenados, y lo que ninguna sección cubre
-argument-hint: "[REQ-xxx, REQ-xxx] o vacío para todo lo aceptado"
+description: El borrador de especificación desde el registro, con criterios de aceptación verificables, los vacíos señalados en vez de rellenados, y lo que ninguna sección cubre / The draft specification from the register, with verifiable acceptance criteria, gaps flagged instead of filled, and what no section covers
+argument-hint: "[REQ-xxx, REQ-xxx] o vacío para todo lo aceptado / [REQ-xxx, REQ-xxx] or empty for everything accepted"
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash(python3:*), Bash(ls:*), Bash(mkdir:*), Bash(mv -n:*)
 ---
 

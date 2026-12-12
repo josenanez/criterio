@@ -1,6 +1,6 @@
 ---
-description: Cada candidato de una vacante contra el perfil, requisito por requisito y con la cita; sin puntaje y sin orden por número
-argument-hint: "[AAAA-MM] o vacío"
+description: Cada candidato de una vacante contra el perfil, requisito por requisito y con la cita; sin puntaje y sin orden por número / Each candidate for a vacancy against the profile, requirement by requirement and cited; no score and no ranking by number
+argument-hint: "[AAAA-MM] o vacío / [YYYY-MM] or empty"
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash(python3:*), Bash(ls:*), Bash(mkdir:*)
 model: sonnet
 ---

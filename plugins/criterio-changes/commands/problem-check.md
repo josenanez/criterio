@@ -1,6 +1,6 @@
 ---
-description: Los servicios con incidentes repetidos en el periodo y ningún problema abierto para buscar su causa
-argument-hint: "[AAAA-MM] o vacío"
+description: Los servicios con incidentes repetidos en el periodo y ningún problema abierto para buscar su causa / Services with repeated incidents in the period and no open problem to find their cause
+argument-hint: "[AAAA-MM] o vacío / [YYYY-MM] or empty"
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash(python3:*), Bash(ls:*), Bash(mkdir:*)
 model: sonnet
 ---

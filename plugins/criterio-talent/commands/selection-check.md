@@ -1,6 +1,6 @@
 ---
-description: La evaluación igual para todos: canales, guía de entrevista, pruebas, títulos verificados, referencias, la decisión y la respuesta a cada candidato; sin puntaje y sin orden
-argument-hint: "[AAAA-MM] o vacío"
+description: La evaluación igual para todos: canales, guía de entrevista, pruebas, títulos verificados, referencias, la decisión y la respuesta a cada candidato; sin puntaje y sin orden / The same evaluation for everyone: channels, interview guide, tests, verified degrees, references, the decision and the answer to each candidate; no score and no ranking
+argument-hint: "[AAAA-MM] o vacío / [YYYY-MM] or empty"
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash(python3:*), Bash(ls:*), Bash(mkdir:*)
 model: sonnet
 ---

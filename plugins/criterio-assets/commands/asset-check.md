@@ -1,6 +1,6 @@
 ---
-description: Cada activo con su dueño, y cada activo en producción con el soporte de su fabricante o su excepción: lo que corre sin quién responda o sin quién lo soporte
-argument-hint: "[AAAA-MM] o vacío"
+description: Cada activo con su dueño, y cada activo en producción con el soporte de su fabricante o su excepción: lo que corre sin quién responda o sin quién lo soporte / Each asset with its owner, and each asset in production with its vendor's support or its exception: what runs with no one answering for it or no one supporting it
+argument-hint: "[AAAA-MM] o vacío / [YYYY-MM] or empty"
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash(python3:*), Bash(ls:*), Bash(mkdir:*)
 model: sonnet
 ---

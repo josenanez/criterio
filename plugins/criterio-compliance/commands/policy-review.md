@@ -1,6 +1,6 @@
 ---
-description: Cada política con su próxima revisión y su responsable, y las que tienen la revisión vencida
-argument-hint: "vacío"
+description: Cada política con su próxima revisión y su responsable, y las que tienen la revisión vencida / Each policy with its next review and its owner, and those with an overdue review
+argument-hint: "vacío / empty"
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash(python3:*), Bash(ls:*), Bash(mkdir:*)
 model: sonnet
 ---

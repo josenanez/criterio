@@ -1,21 +1,21 @@
 ---
 name: breach-response
-description: "Detecting late and containing on purpose: how long the attacker was inside before detection, the scope of stolen data, a dated publication threat against the crisis committee's decision, and services restricted to contain against their continuity plan. Use it when reviewing an intrusion with data theft or extortion. Dwell time, exfiltration scope, extortion deadline, containment. Permanencia, robo de datos, extorsión, contención."
+description: "Detectar tarde y contener a propósito: cuánto tiempo estuvo adentro el atacante antes de la detección, el alcance de los datos robados, una amenaza de publicación con fecha contra la decisión del comité de crisis, y los servicios restringidos para contener contra su plan de continuidad. Úsalo al revisar una intrusión con robo de datos o extorsión. Permanencia, robo de datos, extorsión, contención. Dwell time, exfiltration scope, extortion deadline, containment."
 ---
 
-# Detecting late, containing on purpose
+# Detectar tarde, contener a propósito
 
-Everything comes from the incidents in Amparo's period record, extracted with **incident-record**, and from the continuity calendar in `00-referencia/`.
+Todo sale de los incidentes de la ficha del periodo de Amparo, extraídos con **incident-record**, y del calendario de continuidad de `00-referencia/`.
 
-| What it finds | Signal |
+| Lo que encuentra | Señal |
 |---|---|
-| Between the first evidence of the intrusion and its detection more days passed than `incident.dwell_days` (30 by default) | `intrusion_dwell_over_threshold` |
-| An incident with data theft whose categories and volume are still undetermined after `incident.scope_days` (10 by default) | `exfiltration_scope_undetermined` |
-| A dated publication threat with no recorded crisis committee decision, or one recorded after the date, when the date is `incident.extortion_alert_days` (7 by default) away or has passed | `extortion_deadline_without_decision` |
-| A service restricted or shut down to contain the incident that has no continuity plan in the calendar | `containment_without_continuity_plan` |
+| Entre la primera evidencia de la intrusión y su detección pasaron más días que `incident.dwell_days` (30 por omisión) | `intrusion_dwell_over_threshold` |
+| Un incidente con robo de datos cuyas categorías y volumen siguen sin determinar después de `incident.scope_days` (10 por omisión) | `exfiltration_scope_undetermined` |
+| Una amenaza de publicación con fecha sin una decisión registrada del comité de crisis, o registrada después de la fecha, cuando faltan `incident.extortion_alert_days` (7 por omisión) o la fecha ya pasó | `extortion_deadline_without_decision` |
+| Un servicio restringido o apagado para contener el incidente que no tiene plan de continuidad en el calendario | `containment_without_continuity_plan` |
 
-The scope is what the organization determined; without it, the notifications that depend on it cannot be made, which is why its absence is a signal.
+El alcance es el que determinó la organización; sin él no se pueden hacer las notificaciones que dependen de él, por eso su ausencia es una señal.
 
-## What is not done
+## Lo que no se hace
 
-Nothing is said about whether to pay or not, about what the committee should decide or about how much was taken: the engine shows what the record lacks, with its citation, and the decision belongs to the crisis committee.
+No se dice nada sobre pagar o no pagar, sobre qué debe decidir el comité ni sobre cuánto se llevaron: el motor muestra lo que le falta a la ficha, con su cita, y la decisión es del comité de crisis.

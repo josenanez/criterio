@@ -1,25 +1,25 @@
 ---
 name: backup-evidence
-description: "Each system's backups against the recovery point (RPO) in its business impact analysis: the longest time without a successful backup. Use it when reviewing the backup log or the impact analysis. Backups, RPO, business impact analysis. Respaldos, punto de recuperación, análisis de impacto."
+description: "Los respaldos de cada sistema contra el punto de recuperación (RPO) de su análisis de impacto: el tiempo más largo sin un respaldo exitoso. Úsalo al revisar la bitácora de respaldos o el análisis de impacto. Backups, RPO, business impact analysis."
 ---
 
-# Backups against the RPO
+# Los respaldos contra el RPO
 
-In `90-continuidad/`:
+En `90-continuidad/`:
 
-| File | What it is | Columns |
+| Archivo | Qué es | Columnas |
 |---|---|---|
-| `bia.*` | The impact analysis: how much data each system can lose | sistema, rpo_horas; rto_horas |
-| `respaldos.*` | The backup tool's log | sistema, fecha, resultado; hora |
+| `bia.*` | El análisis de impacto: cuánto dato puede perder cada sistema | sistema, rpo_horas; rto_horas |
+| `respaldos.*` | La bitácora de la herramienta de respaldo | sistema, fecha, resultado; hora |
 
-Between two successful backups of a system no more than its RPO can pass, nor between the last one and the cut-off day. The engine does not open the backups: it processes the log.
+Entre dos respaldos exitosos de un sistema no puede pasar más que su RPO, ni entre el último y el día del corte. El motor no abre los respaldos: procesa la bitácora.
 
-| What it finds | Signal |
+| Lo que encuentra | Señal |
 |---|---|
-| A system that went more hours than its RPO without a successful backup, or with none in the log | `backup_gap_over_rpo` |
+| Un sistema que pasó más horas que su RPO sin un respaldo exitoso, o sin ninguno en la bitácora | `backup_gap_over_rpo` |
 
-The restore test is followed by `continuity-tests`.
+La prueba de restauración la sigue `continuity-tests`.
 
-## What is not done
+## Lo que no se hace
 
-A system's RPO is not set: the organization's impact analysis states it.
+No se fija el RPO de un sistema: lo dice el análisis de impacto de la organización.

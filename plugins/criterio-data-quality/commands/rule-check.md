@@ -1,6 +1,6 @@
 ---
-description: Cada regla de calidad contra su umbral y su corrida del periodo, y cada dato crítico contra las reglas que lo miden
-argument-hint: "[AAAA-MM] o vacío"
+description: Cada regla de calidad contra su umbral y su corrida del periodo, y cada dato crítico contra las reglas que lo miden / Each quality rule against its threshold and its run in the period, and each critical data element against the rules that measure it
+argument-hint: "[AAAA-MM] o vacío / [YYYY-MM] or empty"
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash(python3:*), Bash(ls:*), Bash(mkdir:*)
 model: sonnet
 ---

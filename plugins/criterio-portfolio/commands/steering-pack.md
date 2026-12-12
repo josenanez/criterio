@@ -1,6 +1,6 @@
 ---
-description: Material de comité — un paquete de decisiones, no un informe de avance
-argument-hint: "[fecha del comité] o vacío para el próximo configurado"
+description: Material de comité — un paquete de decisiones, no un informe de avance / Steering committee material — a decision pack, not a status report
+argument-hint: "[fecha del comité] o vacío para el próximo configurado / [committee date] or empty for the next configured one"
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash(python3:*), Bash(ls:*), Bash(mkdir:*), Bash(mv -n:*)
 model: sonnet
 ---

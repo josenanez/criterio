@@ -1,6 +1,6 @@
 ---
-description: Cada servicio del catálogo contra el nivel que se acordó con el negocio: el que no lo cumplió
-argument-hint: "[AAAA-MM] o vacío"
+description: Cada servicio del catálogo contra el nivel que se acordó con el negocio: el que no lo cumplió / Each service in the catalog against the level agreed with the business: the one that did not meet it
+argument-hint: "[AAAA-MM] o vacío / [YYYY-MM] or empty"
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash(python3:*), Bash(ls:*), Bash(mkdir:*)
 model: sonnet
 ---

@@ -1,6 +1,6 @@
 ---
-description: Cada título, certificación y empleo de las hojas de vida contra su soporte: sin soporte, fechas que no coinciden y certificaciones vencidas
-argument-hint: "[AAAA-MM] o vacío"
+description: Cada título, certificación y empleo de las hojas de vida contra su soporte: sin soporte, fechas que no coinciden y certificaciones vencidas / Each degree, certification and job in the résumés against its support: no support, dates that do not match and expired certifications
+argument-hint: "[AAAA-MM] o vacío / [YYYY-MM] or empty"
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash(python3:*), Bash(ls:*), Bash(mkdir:*)
 model: sonnet
 ---

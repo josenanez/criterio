@@ -1,6 +1,6 @@
 ---
-description: Informe consolidado de portafolio a partir de las fichas — qué cambió, qué se contradice, qué está en silencio y qué no tiene sustento
-argument-hint: "[ppt|pdf|html] o vacío para el formato configurado"
+description: Informe consolidado de portafolio a partir de las fichas — qué cambió, qué se contradice, qué está en silencio y qué no tiene sustento / Consolidated portfolio report from the records — what changed, what contradicts itself, what is silent and what has no support
+argument-hint: "[ppt|pdf|html] o vacío para el formato configurado / [ppt|pdf|html] or empty for the configured format"
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash(python3:*), Bash(ls:*), Bash(mkdir:*), Bash(mv -n:*)
 model: sonnet
 ---

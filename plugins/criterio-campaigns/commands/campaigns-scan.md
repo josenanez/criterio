@@ -1,6 +1,6 @@
 ---
-description: Procesa lo que cambió en las campañas, lleva cada resultado nuevo del informe a la ficha del periodo y dice qué señales nuevas aparecieron
-argument-hint: "[AAAA-MM] o vacío"
+description: Procesa lo que cambió en las campañas, lleva cada resultado nuevo del informe a la ficha del periodo y dice qué señales nuevas aparecieron / Processes what changed in the campaigns, takes each new result in the report to the period record and says which new signals appeared
+argument-hint: "[AAAA-MM] o vacío / [YYYY-MM] or empty"
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash(python3:*), Bash(ls:*), Bash(mkdir:*)
 ---
 

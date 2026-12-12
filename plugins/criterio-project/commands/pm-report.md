@@ -1,6 +1,6 @@
 ---
-description: El informe de avance de la semana, completo salvo una línea — el estado lo declaras tú, y Samuel te muestra contra qué
-argument-hint: "[fecha de corte] o vacío para hoy"
+description: El informe de avance de la semana, completo salvo una línea — el estado lo declaras tú, y Samuel te muestra contra qué / The weekly status report, complete except for one line — you declare the status, and Samuel shows you against what
+argument-hint: "[fecha de corte] o vacío para hoy / [cut-off date] or empty for today"
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash(python3:*), Bash(ls:*), Bash(mkdir:*), Bash(mv -n:*)
 model: sonnet
 ---

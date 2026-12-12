@@ -1,6 +1,6 @@
 ---
-description: La meta del periodo contra lo cerrado al corte, por línea y nunca por persona
-argument-hint: "[AAAA-MM] o vacío"
+description: La meta del periodo contra lo cerrado al corte, por línea y nunca por persona / The period's target against what is closed at the cut-off, by line and never by person
+argument-hint: "[AAAA-MM] o vacío / [YYYY-MM] or empty"
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash(python3:*), Bash(ls:*), Bash(mkdir:*)
 model: sonnet
 ---

@@ -1,27 +1,27 @@
 ---
 name: collection-record
-description: "How each payment received is matched with the invoice or obligation it was applied to: unapplied payments, payments applied for more than they are worth and payments applied to another third party's account. Use it when reviewing the period's collections, an unidentified deposit or an application that does not tie. Cash application, unidentified payments, collections. Recaudo, pagos sin aplicar."
+description: "Cómo se cruza cada pago recibido con la factura u obligación a la que se aplicó: los pagos sin aplicar, los aplicados por más de lo que valen y los aplicados a la cuenta de otro tercero. Úsalo al revisar el recaudo del periodo, una consignación sin identificar o una aplicación que no cuadra. Cash application, unidentified payments, collections."
 ---
 
-# Collections applied
+# El recaudo aplicado
 
-In `<YYYY-MM>/60-tesoreria/recaudo/`:
+En `<AAAA-MM>/60-tesoreria/recaudo/`:
 
-| File | What it is | Columns |
+| Archivo | Qué es | Columnas |
 |---|---|---|
-| `recaudos.*` | Each payment received: bank, PSE, banking agent or collection agreement | reference, amount; date, third party, channel |
-| `aplicacion.*` | Which invoice or obligation each payment was applied to | reference, amount; document, third party |
+| `recaudos.*` | Cada pago recibido: banco, PSE, corresponsal o convenio de recaudo | referencia, valor; fecha, tercero, canal |
+| `aplicacion.*` | A qué factura u obligación se aplicó cada pago | referencia, valor; documento, tercero |
 
-The matching is by the payment reference. The engine gives the figures.
+El cruce es por la referencia del pago. Las cifras las da el motor.
 
-| What it finds | Signal |
+| Lo que encuentra | Señal |
 |---|---|
-| A payment without any application | `payment_unidentified` |
-| A payment applied for more than it is worth | `payment_double_applied` |
-| A payment from one third party applied to another's account | `payment_misapplied` |
+| Un pago sin ninguna aplicación | `payment_unidentified` |
+| Un pago aplicado por más de lo que vale | `payment_double_applied` |
+| Un pago de un tercero aplicado a la cuenta de otro | `payment_misapplied` |
 
-If the export names the columns differently, they are recorded in `columns.collections` and `columns.collections_applied`.
+Si la exportación nombra distinto las columnas, se registran en `columns.collections` y `columns.collections_applied`.
 
-## What is not done
+## Lo que no se hace
 
-A payment is not applied or moved from one account to another: Áurea shows it with its citation and the person decides.
+No se aplica un pago ni se mueve de una cuenta a otra: Áurea lo muestra con su cita y la persona decide.

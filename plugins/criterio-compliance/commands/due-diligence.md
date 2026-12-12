@@ -1,6 +1,6 @@
 ---
-description: La debida diligencia de los terceros: la actualización según su riesgo, la consulta en listas restrictivas, la aprobación de las personas expuestas políticamente y las alertas sin gestión
-argument-hint: "vacío"
+description: La debida diligencia de los terceros: la actualización según su riesgo, la consulta en listas restrictivas, la aprobación de las personas expuestas políticamente y las alertas sin gestión / Third-party due diligence: the update by risk, the screening against restrictive lists, the approval of politically exposed persons and the alerts without follow-up
+argument-hint: "vacío / empty"
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash(python3:*), Bash(ls:*), Bash(mkdir:*)
 model: sonnet
 ---

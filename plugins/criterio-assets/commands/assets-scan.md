@@ -1,6 +1,6 @@
 ---
-description: Procesa lo que cambió en los activos y los proveedores, lleva cada excepción y cada nivel de servicio de un contrato a la ficha del periodo y dice qué señales nuevas aparecieron
-argument-hint: "[AAAA-MM] o vacío"
+description: Procesa lo que cambió en los activos y los proveedores, lleva cada excepción y cada nivel de servicio de un contrato a la ficha del periodo y dice qué señales nuevas aparecieron / Processes what changed in assets and vendors, takes each exception and each contract service level to the period record and says which new signals appeared
+argument-hint: "[AAAA-MM] o vacío / [YYYY-MM] or empty"
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash(python3:*), Bash(ls:*), Bash(mkdir:*)
 ---
 

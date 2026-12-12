@@ -1,6 +1,6 @@
 ---
-description: Cada software con sus licencias contra las que están en uso: lo que se usa sin licencia y lo que se paga sin usar
-argument-hint: "[AAAA-MM] o vacío"
+description: Cada software con sus licencias contra las que están en uso: lo que se usa sin licencia y lo que se paga sin usar / Each software with its licenses against those in use: what is used without a license and what is paid for without use
+argument-hint: "[AAAA-MM] o vacío / [YYYY-MM] or empty"
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash(python3:*), Bash(ls:*), Bash(mkdir:*)
 model: sonnet
 ---

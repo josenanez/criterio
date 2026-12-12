@@ -1,6 +1,6 @@
 ---
-description: Las horas del plan contra la capacidad del equipo, y el requisito temático vigente de cada trabajo de aseguramiento
-argument-hint: "[AAAA-MM] o vacío"
+description: Las horas del plan contra la capacidad del equipo, y el requisito temático vigente de cada trabajo de aseguramiento / The plan's hours against the team's capacity, and the topical requirement in force for each assurance engagement
+argument-hint: "[AAAA-MM] o vacío / [YYYY-MM] or empty"
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash(python3:*), Bash(ls:*), Bash(mkdir:*)
 model: sonnet
 ---

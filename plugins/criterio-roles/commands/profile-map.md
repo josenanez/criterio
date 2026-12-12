@@ -1,6 +1,6 @@
 ---
-description: Los perfiles de la organización por ocupación: los que se solapan y las ocupaciones afines que no tienen perfil
-argument-hint: "[AAAA-MM] o vacío"
+description: Los perfiles de la organización por ocupación: los que se solapan y las ocupaciones afines que no tienen perfil / The organization's profiles by occupation: those that overlap and the related occupations without a profile
+argument-hint: "[AAAA-MM] o vacío / [YYYY-MM] or empty"
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash(python3:*), Bash(ls:*), Bash(mkdir:*)
 model: sonnet
 ---

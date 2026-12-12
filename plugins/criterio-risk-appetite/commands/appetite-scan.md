@@ -1,6 +1,6 @@
 ---
-description: Procesa lo que cambió en el apetito por riesgo, lleva la revisión de la declaración y cada exceso aprobado a la ficha del periodo y dice qué señales nuevas aparecieron
-argument-hint: "[AAAA-MM] o vacío"
+description: Procesa lo que cambió en el apetito por riesgo, lleva la revisión de la declaración y cada exceso aprobado a la ficha del periodo y dice qué señales nuevas aparecieron / Processes what changed in risk appetite, takes the statement's review and each approved excess to the period record and says which new signals appeared
+argument-hint: "[AAAA-MM] o vacío / [YYYY-MM] or empty"
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash(python3:*), Bash(ls:*), Bash(mkdir:*)
 ---
 

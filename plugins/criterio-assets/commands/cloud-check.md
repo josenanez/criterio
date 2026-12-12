@@ -1,6 +1,6 @@
 ---
-description: La factura de la nube de cada cuenta contra su presupuesto: la cuenta que se pasó
-argument-hint: "[AAAA-MM] o vacío"
+description: La factura de la nube de cada cuenta contra su presupuesto: la cuenta que se pasó / Each account's cloud invoice against its budget: the account that went over
+argument-hint: "[AAAA-MM] o vacío / [YYYY-MM] or empty"
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash(python3:*), Bash(ls:*), Bash(mkdir:*)
 model: sonnet
 ---

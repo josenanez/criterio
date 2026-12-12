@@ -1,6 +1,6 @@
 ---
-description: Los reportes a los supervisores: los transmitidos tarde, los que están por vencer y las cifras reportadas que no coinciden con la contabilidad
-argument-hint: "[AAAA-MM] o vacío"
+description: Los reportes a los supervisores: los transmitidos tarde, los que están por vencer y las cifras reportadas que no coinciden con la contabilidad / Reports to supervisors: those filed late, those about to be due and the reported figures that do not match the books
+argument-hint: "[AAAA-MM] o vacío / [YYYY-MM] or empty"
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash(python3:*), Bash(ls:*), Bash(mkdir:*)
 model: sonnet
 ---

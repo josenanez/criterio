@@ -1,6 +1,6 @@
 ---
-description: La estructura de tu reunión — solo los puntos que necesitan a alguien en la sala, en orden de quién se destraba primero
-argument-hint: "[fecha de la reunión] o vacío para la próxima según la cadencia"
+description: La estructura de tu reunión — solo los puntos que necesitan a alguien en la sala, en orden de quién se destraba primero / Your meeting's structure — only the items that need someone in the room, in order of who gets unblocked first
+argument-hint: "[fecha de la reunión] o vacío para la próxima según la cadencia / [meeting date] or empty for the next by cadence"
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash(python3:*), Bash(ls:*), Bash(mkdir:*), Bash(mv -n:*)
 model: sonnet
 ---

@@ -1,59 +1,59 @@
 ---
-description: Ask Augusto (the forecast) in your own words — it says which command does it and runs it
-argument-hint: "[what you need, in your own words] or empty"
+description: Pídeselo a Augusto (el pronóstico) en tus palabras — dice qué comando lo resuelve y lo corre / Ask Augusto (the forecast) in your own words — it says which command does it and runs it
+argument-hint: "[lo que necesitas, en tus palabras] o vacío / [what you need, in your own words] or empty"
 allowed-tools: Skill, Read, Glob
 ---
 <!-- generado desde families/criterio-cco/familia.json y la descripción de cada comando, por scripts/familias.py; no se edita a mano -->
 
-# /augusto — Ask Augusto
+# /augusto — Pídeselo a Augusto
 
-Whoever works with Augusto does not need to know what each command is called: they say what they need and
-this command takes them to the right one. **It does not do the work itself and writes nothing**: the chosen
-command does it, with its engine and its rules. Speak to the person in the language they use.
+Quien trabaja con Augusto no tiene que saber cómo se llama cada comando: dice lo que necesita y este
+comando lo lleva al que corresponde. **No hace el trabajo por su cuenta y no escribe nada**: lo hace
+el comando elegido, con su motor y sus reglas.
 
-## Flow
+## Flujo
 
-**1. With no argument**, show on one screen what Augusto can do —the groups of the table below, with
-their labels and without command names— and ask what the person needs.
+**1. Sin argumento**, muestra en una pantalla lo que Augusto sabe hacer —los grupos de la tabla de abajo,
+con sus etiquetas y sin nombres de comando— y pregunta qué necesita la persona.
 
-**2. With an argument, pick from the table the command that does it.** Before picking, look in the
-table for **all** the ones that fit, not only the first:
+**2. Con argumento, elige de la tabla el comando que lo resuelve.** Antes de elegir, busca en la
+tabla **todos** los que encajan, no solo el primero:
 
-- **Two or more possible:** ask which, with their labels, and run nothing. A general request
-  —«review», «what is going on with», «how is it going»— that does not name what tells two commands
-  apart has two possible answers even if one seems more likely. Do not guess: running the wrong one
-  costs more than a question.
-- **But if the request names what sets one apart** —«the pipeline», «the bank», «the invoices», the
-  word of its label—, it is that one, even if another touches the same subject: do not ask.
-- **Only one:** say in one line which one you will run and why —«This is *<label>*: I am running
-  `/<command>`»— and run it with the tool that runs commands, passing as argument whatever part of the
-  request it can use. If you cannot invoke it, tell the person exactly what to type.
-- **It belongs to another agent of the family:** say so in one line and give its entry, from the second table.
-- **None:** say so in one line. Do not improvise the work with what is in the conversation.
+- **Dos o más posibles:** pregunta cuál, con sus etiquetas, y no corras nada. Un pedido general
+  —«revisa», «qué pasa con», «cómo va»— que no nombra lo que distingue a dos comandos es de dos
+  posibles aunque uno parezca más probable. No adivines: correr el equivocado cuesta más que una
+  pregunta.
+- **Pero si el pedido nombra lo que distingue a uno** —«el embudo», «el banco», «las facturas»,
+  la palabra de su etiqueta—, es ese, aunque otro toque el mismo tema: no preguntes.
+- **Uno solo:** di en una línea cuál vas a correr y por qué —«Esto es *<etiqueta>*: corro
+  `/<comando>`»— y córrelo con la herramienta que corre los comandos, pasándole como argumento lo que
+  del pedido le sirva. Si no puedes invocarlo, dile a la persona exactamente qué escribir.
+- **Es de otro agente de la familia:** dilo en una línea y da su entrada, de la segunda tabla.
+- **Ninguno:** dilo en una línea. No improvises el trabajo con lo que hay en la conversación.
 
-**One command at a time, no parallel subagents.**
+**Un comando a la vez, sin subagentes en paralelo.**
 
-**3. What the request does not say is not made up.** If the command needs something the request does not
-carry —a period, a project, a path—, the command itself asks for it.
+**3. Lo que el pedido no dice no se inventa.** Si el comando necesita un dato que el pedido no trae —un
+periodo, un proyecto, una ruta—, lo pide el propio comando.
 
-**4. If the chosen command answers that the configuration is missing**, offer
-`/criterio-sales:sales-setup` and run nothing else.
+**4. Si el comando elegido responde que falta la configuración**, ofrece
+`/criterio-sales:sales-setup` y no corras nada más.
 
-## What Augusto can do
+## Lo que Augusto sabe hacer
 
-| For | Command | What it does |
+| Para | Comando | Qué hace |
 |---|---|---|
-| Setup and rhythm · Setup | `/criterio-sales:sales-setup` | Deja a Augusto listo sobre una entidad — mira la carpeta comercial, reconoce cada exportación del CRM y muestra el primer resultado |
-| Setup and rhythm · What is due today | `/criterio-sales:sales-wake` | Lo que toca hoy en el embudo — una exportación nueva, un acta del comité, el cierre del periodo — y si no toca nada, se calla |
-| The forecast · What changed in the pipeline | `/criterio-sales:pipeline-scan` | Procesa lo que cambió en las exportaciones del CRM y en la evidencia, actualiza la ficha del periodo y dice qué señales nuevas aparecieron |
-| The forecast · The pipeline against its evidence | `/criterio-sales:pipeline-check` | Cada oportunidad contra la evidencia de su etapa: la que no la tiene, la detenida y la que corre su cierre |
-| The forecast · The forecast against its backing | `/criterio-sales:forecast-check` | El pronóstico comprometido contra lo que lo sostiene: lo cerrado y lo ponderado con evidencia, oportunidad por oportunidad |
-| The forecast · The target against what closed | `/criterio-sales:target-check` | La meta del periodo contra lo cerrado al corte, por línea y nunca por persona |
-| The forecast · Lost accounts | `/criterio-sales:churn-check` | Los clientes perdidos sin motivo registrado y los que siguen con oportunidades abiertas en el embudo |
-| Sharing · Share findings | `/criterio-sales:share-findings` | Builds a data-free summary of what this agent ran in this folder and asks whether you want to share it; nothing is sent |
+| Arranque y ritmo · Instalación | `/criterio-sales:sales-setup` | Deja a Augusto listo sobre una entidad — mira la carpeta comercial, reconoce cada exportación del CRM y muestra el primer resultado |
+| Arranque y ritmo · Qué toca hoy | `/criterio-sales:sales-wake` | Lo que toca hoy en el embudo — una exportación nueva, un acta del comité, el cierre del periodo — y si no toca nada, se calla |
+| El pronóstico · Qué cambió en el embudo | `/criterio-sales:pipeline-scan` | Procesa lo que cambió en las exportaciones del CRM y en la evidencia, actualiza la ficha del periodo y dice qué señales nuevas aparecieron |
+| El pronóstico · El embudo contra su evidencia | `/criterio-sales:pipeline-check` | Cada oportunidad contra la evidencia de su etapa: la que no la tiene, la detenida y la que corre su cierre |
+| El pronóstico · El pronóstico contra su respaldo | `/criterio-sales:forecast-check` | El pronóstico comprometido contra lo que lo sostiene: lo cerrado y lo ponderado con evidencia, oportunidad por oportunidad |
+| El pronóstico · La meta contra lo cerrado | `/criterio-sales:target-check` | La meta del periodo contra lo cerrado al corte, por línea y nunca por persona |
+| El pronóstico · Los clientes perdidos | `/criterio-sales:churn-check` | Los clientes perdidos sin motivo registrado y los que siguen con oportunidades abiertas en el embudo |
+| Compartir · Compartir hallazgos | `/criterio-sales:share-findings` | Arma un resumen sin datos de lo que corrió este agente en esta carpeta y pregunta si quieres compartirlo; nada se envía |
 
-## The other agents of the family
+## Los otros agentes de la familia
 
-| Agent | Their entry |
+| Agente | Su entrada |
 |---|---|
-| Valeria · from sale to invoice | `/criterio-revenue:valeria` |
+| Valeria · de la venta a la factura | `/criterio-revenue:valeria` |

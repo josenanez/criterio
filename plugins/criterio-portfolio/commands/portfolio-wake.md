@@ -1,6 +1,6 @@
 ---
-description: Mira qué toca hoy según la cadencia configurada, lo hace, y si no toca nada se calla
-argument-hint: "[AAAA-MM-DD para simular otro día]"
+description: Mira qué toca hoy según la cadencia configurada, lo hace, y si no toca nada se calla / Checks what is due today by the configured cadence, does it, and if nothing is due it stays quiet
+argument-hint: "[AAAA-MM-DD para simular otro día] / [YYYY-MM-DD to simulate another day]"
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash(python3:*), Bash(ls:*), Bash(mkdir:*), Bash(mv -n:*)
 ---
 

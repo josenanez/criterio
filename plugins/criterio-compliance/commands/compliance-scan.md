@@ -1,6 +1,6 @@
 ---
-description: Procesa lo que cambió en la carpeta de cumplimiento, actualiza la ficha y dice qué señales nuevas aparecieron
-argument-hint: "[AAAA-MM] o vacío"
+description: Procesa lo que cambió en la carpeta de cumplimiento, actualiza la ficha y dice qué señales nuevas aparecieron / Processes what changed in the compliance folder, updates the record and says which new signals appeared
+argument-hint: "[AAAA-MM] o vacío / [YYYY-MM] or empty"
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash(python3:*), Bash(ls:*), Bash(mkdir:*)
 ---
 

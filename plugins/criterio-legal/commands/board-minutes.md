@@ -1,6 +1,6 @@
 ---
-description: Las actas de junta y asamblea: las decisiones tomadas sin el quórum de los estatutos y las reformas sin inscribir
-argument-hint: "vacío"
+description: Las actas de junta y asamblea: las decisiones tomadas sin el quórum de los estatutos y las reformas sin inscribir / Board and shareholder meeting minutes: decisions taken without the bylaws' quorum and amendments not registered
+argument-hint: "vacío / empty"
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash(python3:*), Bash(ls:*), Bash(mkdir:*)
 model: sonnet
 ---

@@ -1,6 +1,6 @@
 ---
-description: Las tasas, costos y tarifas publicados que no son los vigentes en el tarifario el día de la publicación
-argument-hint: "[AAAA-MM] o vacío"
+description: Las tasas, costos y tarifas publicados que no son los vigentes en el tarifario el día de la publicación / Published rates, costs and fees that are not the ones in force in the rate sheet on the publication date
+argument-hint: "[AAAA-MM] o vacío / [YYYY-MM] or empty"
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash(python3:*), Bash(ls:*), Bash(mkdir:*)
 model: sonnet
 ---
