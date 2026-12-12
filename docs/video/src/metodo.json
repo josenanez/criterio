@@ -121,9 +121,9 @@
   },
   "liberar": {
    "ruta": "registro/versiones.json",
-   "version": "6.0.0",
-   "fecha": "2026-12-05",
-   "huella": "12d6ae3771dfb64c"
+   "version": "6.1.0",
+   "fecha": "2026-12-12",
+   "huella": "1041ad3757de1413"
   }
  },
  "nota": "Generado por docs/video/metodo_datos.py desde el repositorio; no se edita a mano.",
@@ -171,7 +171,7 @@
     "datos": 99.5
    }
   ],
-  "dias": 9,
+  "dias": 16,
   "skills": {
    "fausto": [
     "change-record",
@@ -1008,6 +1008,6 @@
   "consulta_usd": 0.16,
   "consulta_s": 34,
   "reloj_antes": 300000,
-  "reloj_ahora": 97716
+  "reloj_ahora": 77470
  }
 }

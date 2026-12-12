@@ -274,6 +274,31 @@
   },
   {
    "incremento": 11,
+   "version": "2.0.0",
+   "estado": "liberada",
+   "industrias": [],
+   "paises": [],
+   "es": {
+    "titulo": "Las instrucciones en inglés como fuente única",
+    "entra": [
+     "Los comandos y los skills de Ofelia, en inglés como única fuente: un archivo por skill, sin copias por idioma; Ofelia responde en el idioma de la persona",
+     "Una sola llamada al motor por reporte: un paso menos de contexto en cada comando",
+     "La entrada de cada agente de Criterio, en inglés, probada con los 44 pedidos en español"
+    ],
+    "prueba": "Ronda 9: banca en español con cada comando de trabajo, banca con la sesión en inglés y el control de Colombia, todas las señales esperadas y ninguna de más; la prueba de las entradas, los 44 pedidos bien"
+   },
+   "en": {
+    "titulo": "English instructions as the single source",
+    "entra": [
+     "Ofelia's commands and skills, in English as the single source: one file per skill, no copies per language; Ofelia answers in the person's language",
+     "A single engine call per report: one context step less in each command",
+     "Every Criterio agent's entry, in English, tested with the 44 requests in Spanish"
+    ],
+    "prueba": "Round 9: banca in Spanish with every working command, banca with the session in English and the Colombian control, every expected signal and none extra; the entry test, all 44 requests right"
+   }
+  },
+  {
+   "incremento": 12,
    "version": null,
    "estado": "siguiente",
    "industrias": [],

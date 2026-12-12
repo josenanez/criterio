@@ -533,6 +533,29 @@
     "prueba": "The material evaluations in English, identical to Spanish (tests/idioma.py), and a round with the session in English",
     "titulo": "The report in English"
    }
+  },
+  {
+   "incremento": 18,
+   "version": "2.3.0",
+   "estado": "liberada",
+   "industrias": [],
+   "paises": [],
+   "es": {
+    "titulo": "Las instrucciones en inglés como fuente única",
+    "entra": [
+     "Los 32 comandos y los 20 skills propios de Clara, Tomás y Áurea, en inglés como única fuente; responden en el idioma de la persona",
+     "Los barridos, las instalaciones y el despertar de la tesorería piden el reporte en una sola llamada"
+    ],
+    "prueba": "Ronda 21: banca en español con los 26 comandos de los tres agentes, banca con la sesión en inglés y el control de Colombia, todas las señales esperadas y ninguna de más; la prueba de las entradas de los tres, bien"
+   },
+   "en": {
+    "titulo": "English instructions as the single source",
+    "entra": [
+     "The 32 commands and the 20 own skills of Clara, Tomás and Áurea, in English as the single source; they answer in the person's language",
+     "The sweeps, the setups and the treasury wake-up ask for the report in a single call"
+    ],
+    "prueba": "Round 21: banca in Spanish with the 26 commands of the three agents, banca with the session in English and the Colombian control, every expected signal and none extra; the entry test of the three, right"
+   }
   }
  ]
 }
