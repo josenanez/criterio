@@ -16,7 +16,7 @@ Todas las familias en un solo documento. Se genera con `scripts/hoja.py` desde l
 | Criterio PMO · Gobierno de proyectos | Vera, Samuel, Alba | 1.6.0 | Estable | Incremento 11 · Las reuniones de Claude Meetings |
 | Criterio CFO · El área financiera | Clara, Tomás, Áurea | 2.2.0 | Estable | — |
 | Criterio CLO · Contratos y cumplimiento | Fidel, Constanza | 2.2.0 | Estable | — |
-| Criterio EA · Dirección | Ofelia | 1.9.0 | Laboratorio | Incremento 11 · Las juntas en Claude Meetings |
+| Criterio EA · Dirección | Ofelia | 1.9.0 | Estable | Incremento 11 · Las juntas en Claude Meetings |
 | Criterio CCO · El área comercial | Augusto, Valeria | 2.0.0 | Estable | — |
 | Criterio CISO · La seguridad de la información | Alexis, Guillermo, Amparo | 2.5.0 | Estable | — |
 | Rostrum · el portal de todas las familias | — | 1.7.0 | — | — |

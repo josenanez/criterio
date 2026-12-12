@@ -2447,8 +2447,8 @@
    "familia": "ea",
    "comandos": {
     "ea-agenda": {
-     "corridas": 7,
-     "mediana": 417182,
+     "corridas": 9,
+     "mediana": 417019,
      "maximo": 460683,
      "mediana_salida": 4179,
      "mediana_turnos": 9,
@@ -2457,121 +2457,121 @@
      "modelo": "claude-sonnet-5-5"
     },
     "ea-commitments": {
-     "corridas": 7,
-     "mediana": 363912,
+     "corridas": 8,
+     "mediana": 362572,
      "maximo": 418276,
-     "mediana_salida": 4343,
+     "mediana_salida": 3415,
      "mediana_turnos": 8,
-     "mediana_segundos": 30,
-     "mediana_costo_usd": 0.1659,
+     "mediana_segundos": 27.0,
+     "mediana_costo_usd": 0.162,
      "modelo": "claude-sonnet-5-5"
     },
     "ea-mail": {
-     "corridas": 7,
-     "mediana": 477539,
+     "corridas": 8,
+     "mediana": 476786,
      "maximo": 575000,
-     "mediana_salida": 3901,
+     "mediana_salida": 3832,
      "mediana_turnos": 11,
-     "mediana_segundos": 50,
-     "mediana_costo_usd": 0.3827,
-     "modelo": "claude-opus-5-5"
+     "mediana_segundos": 49.0,
+     "mediana_costo_usd": 0.368,
+     "modelo": "claude-sonnet-5-5"
     },
     "ea-minutes": {
-     "corridas": 7,
-     "mediana": 718079,
+     "corridas": 8,
+     "mediana": 695406,
      "maximo": 828543,
-     "mediana_salida": 6815,
-     "mediana_turnos": 17,
-     "mediana_segundos": 77,
-     "mediana_costo_usd": 0.5186,
-     "modelo": "claude-opus-5-5"
+     "mediana_salida": 6792,
+     "mediana_turnos": 16,
+     "mediana_segundos": 75.5,
+     "mediana_costo_usd": 0.5156,
+     "modelo": "claude-sonnet-5-5"
     },
     "ea-prep": {
-     "corridas": 7,
-     "mediana": 499268,
+     "corridas": 8,
+     "mediana": 498356,
      "maximo": 715782,
-     "mediana_salida": 4701,
+     "mediana_salida": 4696,
      "mediana_turnos": 11,
-     "mediana_segundos": 56,
-     "mediana_costo_usd": 0.4281,
-     "modelo": "claude-opus-5-5"
+     "mediana_segundos": 53.5,
+     "mediana_costo_usd": 0.4277,
+     "modelo": "claude-sonnet-5-5"
     },
     "ea-scan": {
-     "corridas": 21,
-     "mediana": 1001487,
+     "corridas": 24,
+     "mediana": 927722,
      "maximo": 1514420,
-     "mediana_salida": 10869,
-     "mediana_turnos": 20,
-     "mediana_segundos": 94,
-     "mediana_costo_usd": 0.4677,
+     "mediana_salida": 10480,
+     "mediana_turnos": 21,
+     "mediana_segundos": 91.5,
+     "mediana_costo_usd": 0.444,
      "modelo": "claude-sonnet-5-5"
     },
     "ea-setup": {
-     "corridas": 24,
-     "mediana": 698766,
+     "corridas": 27,
+     "mediana": 650682,
      "maximo": 1547664,
-     "mediana_salida": 8062,
-     "mediana_turnos": 18,
-     "mediana_segundos": 73.0,
-     "mediana_costo_usd": 0.2696,
+     "mediana_salida": 7559,
+     "mediana_turnos": 17,
+     "mediana_segundos": 66,
+     "mediana_costo_usd": 0.2673,
      "modelo": "claude-sonnet-5-5"
     },
     "ea-wake": {
-     "corridas": 7,
-     "mediana": 303811,
+     "corridas": 8,
+     "mediana": 303776,
      "maximo": 417352,
-     "mediana_salida": 1524,
+     "mediana_salida": 1486,
      "mediana_turnos": 7,
-     "mediana_segundos": 27,
-     "mediana_costo_usd": 0.2533,
-     "modelo": "claude-opus-5-5"
+     "mediana_segundos": 25.5,
+     "mediana_costo_usd": 0.2525,
+     "modelo": "claude-sonnet-5-5"
     },
     "ea-weekly": {
-     "corridas": 7,
-     "mediana": 362941,
+     "corridas": 8,
+     "mediana": 362920,
      "maximo": 426046,
-     "mediana_salida": 2299,
+     "mediana_salida": 2443,
      "mediana_turnos": 8,
-     "mediana_segundos": 27,
-     "mediana_costo_usd": 0.1733,
+     "mediana_segundos": 26.5,
+     "mediana_costo_usd": 0.1682,
      "modelo": "claude-sonnet-5-5"
     },
     "expense-check": {
-     "corridas": 2,
-     "mediana": 379913,
+     "corridas": 3,
+     "mediana": 353621,
      "maximo": 406205,
-     "mediana_salida": 2870,
+     "mediana_salida": 2553,
      "mediana_turnos": 9,
-     "mediana_segundos": 20.5,
-     "mediana_costo_usd": 0.146,
+     "mediana_segundos": 19,
+     "mediana_costo_usd": 0.1304,
      "modelo": "claude-sonnet-5-5"
     }
    },
-   "pasada": 5222898,
+   "pasada": 5048860,
    "indicador": {
-    "ronda": "ronda-2",
+    "ronda": "ronda-9",
     "carpeta": "banca",
     "material": "banca",
     "modelo_sesion": "claude-sonnet-5-5",
-    "comandos": 2,
-    "tokens": 1643765,
-    "costo_usd": 0.7567,
-    "segundos": 152,
+    "comandos": 10,
+    "tokens": 3563969,
+    "costo_usd": 1.891,
+    "segundos": 331,
     "sin_pendientes": null,
     "contra": {
-     "ronda": "ronda-1",
+     "ronda": "ronda-2",
      "comandos": 2,
      "tokens": [
-      1431080,
-      1643765
+      1643765,
+      1179725
      ],
      "costo_usd": [
-      0.5508,
-      0.7567
+      0.7567,
+      0.5817
      ],
      "segundos": [
-      159,
-      152
+      152,
+      113
      ]
     }
    }

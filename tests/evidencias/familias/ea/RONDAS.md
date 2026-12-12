@@ -30,6 +30,9 @@ Cada fila es una entidad del material corrida por los agentes con `tests/ronda_f
 | ronda-7 | [control-mx](ronda-7/control-mx/) | control · MX | ofelia · enfocada: expense-check | 0 de 0 · 0 de más | 0 de 0 | 0.94 M |
 | ronda-8 | [banca-en](ronda-8/banca-en/) | banca · CO | ofelia · enfocada: ea-scan, ea-setup · en inglés: 2 de 2 reportes | 52 de 52 · 0 de más | 0 de 0 | 1.77 M |
 | ronda-8 | [banca-en-instalacion](ronda-8/banca-en-instalacion/) | banca · CO | ofelia · enfocada: ea-setup · en inglés: 1 de 1 reportes | 10 de 52 · 2 de más | 0 de 0 | 0.60 M |
+| ronda-9 | [banca](ronda-9/banca/) | banca · CO | ofelia | 52 de 52 · 0 de más | 51 de 51 | 3.56 M |
+| ronda-9 | [banca-en](ronda-9/banca-en/) | banca · CO | ofelia · en inglés: 2 de 2 reportes | 52 de 52 · 0 de más | 51 de 51 | 1.34 M |
+| ronda-9 | [control-co](ronda-9/control-co/) | control · CO | ofelia | 0 de 0 · 0 de más | 25 de 25 | 1.16 M |
 
 ## Los defectos que encontraron
 

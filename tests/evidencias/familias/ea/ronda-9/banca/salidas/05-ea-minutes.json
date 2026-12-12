@@ -1,0 +1,29 @@
+{
+  "n": 5,
+  "agente": "ofelia",
+  "comando": "ea-minutes",
+  "argumento": "",
+  "inicio": "2026-12-11T19:20:29",
+  "estado": "success",
+  "error": false,
+  "segundos": 34,
+  "turnos": 15,
+  "tokens": 430449,
+  "tokens_salida": 3194,
+  "costo_usd": 0.18023340000000002,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "direccion/presidencia/90-borradores/BORRADOR-acta-comite-de-presidencia-2026-09-21.md",
+      "estado-direccion/presidencia/corridas/2026-10-26-ea-minutes-1.md",
+      "estado-direccion/presidencia/corridas/salida-ea-minutes.md",
+      "estado-direccion/presidencia/reporte-ea-minutes.md"
+    ],
+    "modificados": [
+      "estado-direccion/presidencia/corridas.json",
+      "estado-direccion/presidencia/resultados.json"
+    ],
+    "borrados": []
+  }
+}

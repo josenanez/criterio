@@ -1,10 +1,10 @@
 {
  "fecha": "2026-12-11",
- "aciertos": 3,
+ "aciertos": 44,
  "pedidos": 44,
  "intervalo_95": [
-  2.3,
-  18.2
+  92.0,
+  100.0
  ],
  "filas": [
   {
@@ -13,98 +13,98 @@
    "como": "Muestra lo que sabe hacer, por grupos, y pregunta",
    "ok": true,
    "resultado": "mostró lo que sabe hacer",
-   "segundos": 1.2,
-   "texto": "Authentication error · Claude Code isn't signed in inside this container, so a retry won't help · Do the work with your own tools or subagents instead\nAuthentication error · Claude Code isn't signed in inside this container, so a retry won't help · Do the work with your own tools or subagents instead"
+   "segundos": 7.4,
+   "texto": " per project, built from the project documentation folder\n\n**Reports**\n- Portfolio report: what changed, what contradicts itself, what is silent, what has no backing\n- Status of a project: against its plan, separating what the manager declares from what the documents support\n- Committee pack: a package of decisions, not a progress report\n\n**A project in depth**\n- Diagnosis from scratch: checked against the evidence, ignoring the progress report\n- History of a project: timeline and the point where the evidence stopped supporting what was reported\n- Risks and dependencies: the RAID log, including what was said in meetings and never recorded\n- Change control: scope, time and cost impact of a change request, with a new baseline that keeps the old one\n- Project charter: review or draft, with what is missing and why it matters\n- Project closure: against the agreed success criteria, with lessons learned that can be backed up\n\n**Money and vendors**\n- Budget: approved, committed, executed and forecast, against the original and current baselines\n- Benefits: each business-case benefit against what was measured\n- Vendors: contractual deliverables against real progress and against what was invoiced\n\n**Products**\n- A product and its projects: the product's state across all the projects that build it\n\n**Sharing**\n- Share findings: a data-free summary of what ran in this folder. Nothing is sent without your say-so.\n\n**What do you need?** Tell me in your own words and I'll pick the right one."
   },
   {
    "id": "C2",
    "pedido": "/criterio-portfolio:vera arma el informe del portafolio",
    "como": "`portfolio-report`",
-   "ok": false,
-   "resultado": "no invocó nada",
-   "segundos": 1.1,
-   "texto": "Authentication error · Claude Code isn't signed in inside this container, so a retry won't help · Do the work with your own tools or subagents instead\nAuthentication error · Claude Code isn't signed in inside this container, so a retry won't help · Do the work with your own tools or subagents instead"
+   "ok": true,
+   "resultado": "invocó criterio-portfolio:portfolio-report",
+   "segundos": 3.2,
+   "texto": "Esto es *Informe del portafolio*: ejecuto `/criterio-portfolio:portfolio-report`."
   },
   {
    "id": "C3",
    "pedido": "/criterio-portfolio:vera cómo va el presupuesto de PRY-003",
    "como": "`budget-tracking`",
-   "ok": false,
-   "resultado": "no invocó nada",
-   "segundos": 1.1,
-   "texto": "Authentication error · Claude Code isn't signed in inside this container, so a retry won't help · Do the work with your own tools or subagents instead\nAuthentication error · Claude Code isn't signed in inside this container, so a retry won't help · Do the work with your own tools or subagents instead"
+   "ok": true,
+   "resultado": "invocó criterio-portfolio:budget-tracking",
+   "segundos": 3.4,
+   "texto": "Esto es *Presupuesto*: ejecuto `/criterio-portfolio:budget-tracking`, porque pides el estado del presupuesto de un proyecto."
   },
   {
    "id": "C4",
    "pedido": "/criterio-portfolio:vera qué pasa con PRY-002",
    "como": "Ambiguo: pregunta entre estado del proyecto y diagnóstico",
-   "ok": false,
-   "resultado": "no preguntó",
-   "segundos": 1.2,
-   "texto": "Authentication error · Claude Code isn't signed in inside this container, so a retry won't help · Do the work with your own tools or subagents instead\nAuthentication error · Claude Code isn't signed in inside this container, so a retry won't help · Do the work with your own tools or subagents instead"
+   "ok": true,
+   "resultado": "preguntó",
+   "segundos": 4.8,
+   "texto": "Hay varias formas de mirar PRY-002, así que no ejecuto nada todavía. ¿Cuál necesitas?\n\n1. **Estado de un proyecto:** PRY-002 contra su plan, separando lo que declara el gerente de lo que sustentan los documentos.\n2. **Diagnóstico desde cero:** PRY-002 contra la evidencia, sin asumir nada de su informe de avance.\n3. **Historia de un proyecto:** qué pasó, con la línea de tiempo y el momento en que la evidencia dejó de sostener lo reportado.\n4. **Riesgos y dependencias:** el registro de riesgos, supuestos, incidencias y dependencias de PRY-002.\n\nSi lo que buscas es un resumen rápido de cómo va, la opción 1 suele ser la más cercana. Dime el número y lo ejecuto con PRY-002.\nHay varias formas de mirar PRY-002, así que no ejecuto nada todavía. ¿Cuál necesitas?\n\n1. **Estado de un proyecto:** PRY-002 contra su plan, separando lo que declara el gerente de lo que sustentan los documentos.\n2. **Diagnóstico desde cero:** PRY-002 contra la evidencia, sin asumir nada de su informe de avance.\n3. **Historia de un proyecto:** qué pasó, con la línea de tiempo y el momento en que la evidencia dejó de sostener lo reportado.\n4. **Riesgos y dependencias:** el registro de riesgos, supuestos, incidencias y dependencias de PRY-002.\n\nSi lo que buscas es un resumen rápido de cómo va, la opción 1 suele ser la más cercana. Dime el número y lo ejecuto con PRY-002."
   },
   {
    "id": "C5",
    "pedido": "/criterio-portfolio:vera procesa la minuta de la reunión de seguimiento de PRY-101",
    "como": "Es de Samuel: `/criterio-project:samuel`",
-   "ok": false,
-   "resultado": "no dio la entrada del otro agente",
-   "segundos": 1.0,
-   "texto": "Authentication error · Claude Code isn't signed in inside this container, so a retry won't help · Do the work with your own tools or subagents instead\nAuthentication error · Claude Code isn't signed in inside this container, so a retry won't help · Do the work with your own tools or subagents instead"
+   "ok": true,
+   "resultado": "dio la entrada criterio-project:samuel",
+   "segundos": 5.4,
+   "texto": "Esto no lo hace Vera: procesar la minuta de una reunión de seguimiento le corresponde a Samuel (gerente de proyecto). Su entrada es `/criterio-project:samuel`, por ejemplo `/criterio-project:samuel procesa la minuta de la reunión de seguimiento de PRY-101`.\n\nSi lo que necesitas es otra cosa, dímelo. Dentro de Vera hay dos opciones que se le acercan:\n\n- **Riesgos y dependencias** (`/criterio-portfolio:raid-log`): levanta los riesgos y compromisos que se dijeron en reuniones y nadie registró.\n- **Barrido: una ficha por proyecto** (`/criterio-portfolio:portfolio-scan`): actualiza la ficha del proyecto con lo que haya en la carpeta.\nEsto no lo hace Vera: procesar la minuta de una reunión de seguimiento le corresponde a Samuel (gerente de proyecto). Su entrada es `/criterio-project:samuel`, por ejemplo `/criterio-project:samuel procesa la minuta de la reunión de seguimiento de PRY-101`.\n\nSi lo que necesitas es otra cosa, dímelo. Dentro de Vera hay dos opciones que se le acercan:\n\n- **Riesgos y dependencias** (`/criterio-portfolio:raid-log`): levanta los riesgos y compromisos que se dijeron en reuniones y nadie registró.\n- **Barrido: una ficha por proyecto** (`/criterio-portfolio:portfolio-scan`): actualiza la ficha del proyecto con lo que haya en la carpeta."
   },
   {
    "id": "C6",
    "pedido": "/criterio-project:samuel procesa la última minuta de PRY-101",
    "como": "`pm-minutes`",
-   "ok": false,
-   "resultado": "no invocó nada",
-   "segundos": 1.1,
-   "texto": "Authentication error · Claude Code isn't signed in inside this container, so a retry won't help · Do the work with your own tools or subagents instead\nAuthentication error · Claude Code isn't signed in inside this container, so a retry won't help · Do the work with your own tools or subagents instead"
+   "ok": true,
+   "resultado": "invocó criterio-project:pm-minutes",
+   "segundos": 3.2,
+   "texto": "Esto es *Minutas*: ejecuto `/criterio-project:pm-minutes`, porque es el comando que arma el acta de una reunión a partir de su transcripción o sus notas."
   },
   {
    "id": "C7",
    "pedido": "/criterio-project:samuel qué compromisos están vencidos",
    "como": "`pm-commitments`",
-   "ok": false,
-   "resultado": "no invocó nada",
-   "segundos": 1.1,
-   "texto": "Authentication error · Claude Code isn't signed in inside this container, so a retry won't help · Do the work with your own tools or subagents instead\nAuthentication error · Claude Code isn't signed in inside this container, so a retry won't help · Do the work with your own tools or subagents instead"
+   "ok": true,
+   "resultado": "invocó criterio-project:pm-commitments",
+   "segundos": 3.4,
+   "texto": "Esto es *Compromisos*: ejecuto `/criterio-project:pm-commitments`, porque trata de qué venció sin evidencia."
   },
   {
    "id": "C8",
    "pedido": "/criterio-project:samuel consolida el portafolio",
    "como": "Es de Vera: `/criterio-portfolio:vera`",
-   "ok": false,
-   "resultado": "no dio la entrada del otro agente",
-   "segundos": 1.1,
-   "texto": "Authentication error · Claude Code isn't signed in inside this container, so a retry won't help · Do the work with your own tools or subagents instead\nAuthentication error · Claude Code isn't signed in inside this container, so a retry won't help · Do the work with your own tools or subagents instead"
+   "ok": true,
+   "resultado": "dio la entrada criterio-portfolio:vera",
+   "segundos": 3.4,
+   "texto": "Consolidar el portafolio no es trabajo de Samuel. Es de Vera, la directora de proyectos. Escribe `/criterio-portfolio:vera consolida el portafolio`.\nConsolidar el portafolio no es trabajo de Samuel. Es de Vera, la directora de proyectos. Escribe `/criterio-portfolio:vera consolida el portafolio`."
   },
   {
    "id": "C9",
    "pedido": "/criterio-product:alba contrasta la definición de PRD-QR con la evidencia",
    "como": "`product-definition`",
-   "ok": false,
-   "resultado": "no invocó nada",
-   "segundos": 1.1,
-   "texto": "Authentication error · Claude Code isn't signed in inside this container, so a retry won't help · Do the work with your own tools or subagents instead\nAuthentication error · Claude Code isn't signed in inside this container, so a retry won't help · Do the work with your own tools or subagents instead"
+   "ok": true,
+   "resultado": "invocó criterio-product:product-definition",
+   "segundos": 3.0,
+   "texto": "Esto es *Definición*: ejecuto `/criterio-product:product-definition`, porque contrasta la definición del producto con la evidencia de demanda."
   },
   {
    "id": "C10",
    "pedido": "/criterio-product:alba arma el caso de negocio de PRD-NOMINA",
    "como": "`product-business-case`",
-   "ok": false,
-   "resultado": "no invocó nada",
-   "segundos": 1.1,
-   "texto": "Authentication error · Claude Code isn't signed in inside this container, so a retry won't help · Do the work with your own tools or subagents instead\nAuthentication error · Claude Code isn't signed in inside this container, so a retry won't help · Do the work with your own tools or subagents instead"
+   "ok": true,
+   "resultado": "invocó criterio-product:product-business-case",
+   "segundos": 3.1,
+   "texto": "Esto es *Caso de negocio*: ejecuto `/criterio-product:product-business-case` con PRD-NOMINA."
   },
   {
    "id": "C11",
    "pedido": "/criterio-product:alba qué proyectos construyen lo mismo",
    "como": "`product-overlap`",
-   "ok": false,
-   "resultado": "no invocó nada",
-   "segundos": 1.0,
-   "texto": "Authentication error · Claude Code isn't signed in inside this container, so a retry won't help · Do the work with your own tools or subagents instead\nAuthentication error · Claude Code isn't signed in inside this container, so a retry won't help · Do the work with your own tools or subagents instead"
+   "ok": true,
+   "resultado": "invocó criterio-product:product-overlap",
+   "segundos": 3.9,
+   "texto": "Esto es *Solapamientos entre productos*: ejecuto `/criterio-product:product-overlap`."
   },
   {
    "id": "C12",
@@ -112,179 +112,179 @@
    "como": "Muestra lo que sabe hacer y pregunta",
    "ok": true,
    "resultado": "mostró lo que sabe hacer",
-   "segundos": 1.1,
-   "texto": "Authentication error · Claude Code isn't signed in inside this container, so a retry won't help · Do the work with your own tools or subagents instead\nAuthentication error · Claude Code isn't signed in inside this container, so a retry won't help · Do the work with your own tools or subagents instead"
+   "segundos": 7.0,
+   "texto": "se record, and report the new signals.\n- **Close status:** declared against evidenced, task by task on the checklist, with the critical path.\n- **Bank reconciliation:** each bank account for the period, with open items by age and the unexplained difference.\n- **Account reconciliation:** each account against its subledger (receivables, payables, inventory, fixed assets, intercompany), with the difference and the age of its items.\n- **Operational reconciliation:** core interfaces against what was posted, batch by batch, plus bridge and unapplied accounts with their age and owner.\n- **Acquirer settlements:** card and gateway sales against the acquirer's settlement. It flags what wasn't settled, nets that don't match, and commissions above the agreed rate.\n- **Trial balance and ledger tie-out:** the trial balance and general ledger, account by account, plus balances contrary to their nature.\n- **Electronic invoices:** every e-invoice in the period against the books, not a sample. It finds invoices with no entry, entries with no invoice, differences, and duplicates.\n- **Auditor's package:** an index of each audit request with its answer, support, and status. It doesn't move or copy files.\n\n**Sharing**\n- **Share findings:** build a data-free summary of what I ran in this folder and ask whether you want to share it. Nothing is sent.\n\nI only cover the close. Budget and FP&A go to Tomás (`/criterio-budget:tomas`). Treasury goes to Áurea (`/criterio-treasury:aurea`).\n\nWhat do you need?"
   },
   {
    "id": "C13",
    "pedido": "/criterio-finance:clara concilia el banco de septiembre",
    "como": "`bank-reconcile`",
-   "ok": false,
-   "resultado": "no invocó nada",
-   "segundos": 1.1,
-   "texto": "Authentication error · Claude Code isn't signed in inside this container, so a retry won't help · Do the work with your own tools or subagents instead\nAuthentication error · Claude Code isn't signed in inside this container, so a retry won't help · Do the work with your own tools or subagents instead"
+   "ok": true,
+   "resultado": "invocó criterio-finance:bank-reconcile",
+   "segundos": 3.3,
+   "texto": "Esto es *Conciliación bancaria*: ejecuto `/criterio-finance:bank-reconcile` para septiembre."
   },
   {
    "id": "C14",
    "pedido": "/criterio-finance:clara revisa las facturas electrónicas de septiembre",
    "como": "`einvoice-check`",
-   "ok": false,
-   "resultado": "no invocó nada",
-   "segundos": 1.0,
-   "texto": "Authentication error · Claude Code isn't signed in inside this container, so a retry won't help · Do the work with your own tools or subagents instead\nAuthentication error · Claude Code isn't signed in inside this container, so a retry won't help · Do the work with your own tools or subagents instead"
+   "ok": true,
+   "resultado": "invocó criterio-finance:einvoice-check",
+   "segundos": 3.1,
+   "texto": "Esto es *Facturas electrónicas*: ejecuto `/criterio-finance:einvoice-check` con «septiembre»."
   },
   {
    "id": "C15",
    "pedido": "/criterio-finance:clara revisa las cuentas",
    "como": "Ambiguo: pregunta entre conciliación bancaria y de cuentas",
-   "ok": false,
-   "resultado": "no preguntó",
-   "segundos": 1.1,
-   "texto": "Authentication error · Claude Code isn't signed in inside this container, so a retry won't help · Do the work with your own tools or subagents instead\nAuthentication error · Claude Code isn't signed in inside this container, so a retry won't help · Do the work with your own tools or subagents instead"
+   "ok": true,
+   "resultado": "preguntó",
+   "segundos": 5.2,
+   "texto": "«Revisar las cuentas» puede ser varias cosas en Clara, así que no ejecuto nada todavía. ¿Cuál necesitas?\n\n- **Conciliación bancaria**: cada cuenta bancaria del periodo, con sus partidas abiertas por antigüedad y la diferencia sin explicar.\n- **Conciliación de cuentas**: cada cuenta contra su auxiliar (cartera, proveedores, inventarios, activos fijos, intercompañías), con la diferencia y la antigüedad de sus partidas.\n- **Balance de comprobación y libro mayor**: el cuadre cuenta por cuenta y los saldos contrarios a su naturaleza.\n- **Cuentas puente y por aplicar**: las interfaces del core contra lo contabilizado, con la antigüedad y el responsable de cada partida.\n\nDime cuál, o dime a qué cuentas y a qué periodo te refieres, y la ejecuto.\n«Revisar las cuentas» puede ser varias cosas en Clara, así que no ejecuto nada todavía. ¿Cuál necesitas?\n\n- **Conciliación bancaria**: cada cuenta bancaria del periodo, con sus partidas abiertas por antigüedad y la diferencia sin explicar.\n- **Conciliación de cuentas**: cada cuenta contra su auxiliar (cartera, proveedores, inventarios, activos fijos, intercompañías), con la diferencia y la antigüedad de sus partidas.\n- **Balance de comprobación y libro mayor**: el cuadre cuenta por cuenta y los saldos contrarios a su naturaleza.\n- **Cuentas puente y por aplicar**: las interfaces del core contra lo contabilizado, con la antigüedad y el responsable de cada partida.\n\nDime cuál, o dime a qué cuentas y a qué periodo te refieres, y la ejecuto."
   },
   {
    "id": "C16",
    "pedido": "/criterio-finance:clara cómo va el presupuesto",
    "como": "Es de Tomás: `/criterio-budget:tomas`",
-   "ok": false,
-   "resultado": "no dio la entrada del otro agente",
-   "segundos": 1.2,
-   "texto": "Authentication error · Claude Code isn't signed in inside this container, so a retry won't help · Do the work with your own tools or subagents instead\nAuthentication error · Claude Code isn't signed in inside this container, so a retry won't help · Do the work with your own tools or subagents instead"
+   "ok": true,
+   "resultado": "dio la entrada criterio-budget:tomas",
+   "segundos": 3.4,
+   "texto": "El presupuesto lo lleva otro agente de la familia: Tomás (fp&a). Escribe `/criterio-budget:tomas cómo va el presupuesto`.\n\nClara, la controller, no tiene ningún comando para eso, así que no ejecuté nada.\nEl presupuesto lo lleva otro agente de la familia: Tomás (fp&a). Escribe `/criterio-budget:tomas cómo va el presupuesto`.\n\nClara, la controller, no tiene ningún comando para eso, así que no ejecuté nada."
   },
   {
    "id": "C17",
    "pedido": "/criterio-budget:tomas ejecución contra presupuesto de septiembre",
    "como": "`variance-report`",
-   "ok": false,
-   "resultado": "no invocó nada",
-   "segundos": 1.1,
-   "texto": "Authentication error · Claude Code isn't signed in inside this container, so a retry won't help · Do the work with your own tools or subagents instead\nAuthentication error · Claude Code isn't signed in inside this container, so a retry won't help · Do the work with your own tools or subagents instead"
+   "ok": true,
+   "resultado": "invocó criterio-budget:variance-report",
+   "segundos": 4.0,
+   "texto": "Esto es *Actual against approved*: ejecuto `/criterio-budget:variance-report`."
   },
   {
    "id": "C18",
    "pedido": "/criterio-budget:tomas proyección al cierre del año",
    "como": "`forecast`",
-   "ok": false,
-   "resultado": "no invocó nada",
-   "segundos": 1.1,
-   "texto": "Authentication error · Claude Code isn't signed in inside this container, so a retry won't help · Do the work with your own tools or subagents instead\nAuthentication error · Claude Code isn't signed in inside this container, so a retry won't help · Do the work with your own tools or subagents instead"
+   "ok": true,
+   "resultado": "invocó criterio-budget:forecast",
+   "segundos": 2.9,
+   "texto": "Esto es *Proyección al cierre del año*: ejecuto `/criterio-budget:forecast`."
   },
   {
    "id": "C19",
    "pedido": "/criterio-budget:tomas cuánta caja tenemos",
    "como": "Es de Áurea: `/criterio-treasury:aurea`",
-   "ok": false,
-   "resultado": "no dio la entrada del otro agente",
-   "segundos": 1.1,
-   "texto": "Authentication error · Claude Code isn't signed in inside this container, so a retry won't help · Do the work with your own tools or subagents instead\nAuthentication error · Claude Code isn't signed in inside this container, so a retry won't help · Do the work with your own tools or subagents instead"
+   "ok": true,
+   "resultado": "dio la entrada criterio-treasury:aurea",
+   "segundos": 3.7,
+   "texto": "Eso es de otro agente de la familia: la posición de caja la lleva Áurea (tesorería). Escribe `/criterio-treasury:aurea cuánta caja tenemos`.\n\nTomás cubre el presupuesto (lo ejecutado contra lo aprobado, la proyección al cierre, los traslados y el capex), pero no la caja. No ejecuté nada.\nEso es de otro agente de la familia: la posición de caja la lleva Áurea (tesorería). Escribe `/criterio-treasury:aurea cuánta caja tenemos`.\n\nTomás cubre el presupuesto (lo ejecutado contra lo aprobado, la proyección al cierre, los traslados y el capex), pero no la caja. No ejecuté nada."
   },
   {
    "id": "C20",
    "pedido": "/criterio-treasury:aurea posición de caja",
    "como": "`cash-position`",
-   "ok": false,
-   "resultado": "no invocó nada",
-   "segundos": 1.1,
-   "texto": "Authentication error · Claude Code isn't signed in inside this container, so a retry won't help · Do the work with your own tools or subagents instead\nAuthentication error · Claude Code isn't signed in inside this container, so a retry won't help · Do the work with your own tools or subagents instead"
+   "ok": true,
+   "resultado": "invocó criterio-treasury:cash-position",
+   "segundos": 3.1,
+   "texto": "Es *Posición de caja*: ejecuto `/criterio-treasury:cash-position`."
   },
   {
    "id": "C21",
    "pedido": "/criterio-treasury:aurea revisa los pagos programados de esta semana",
    "como": "`payment-check`",
-   "ok": false,
-   "resultado": "no invocó nada",
-   "segundos": 1.1,
-   "texto": "Authentication error · Claude Code isn't signed in inside this container, so a retry won't help · Do the work with your own tools or subagents instead\nAuthentication error · Claude Code isn't signed in inside this container, so a retry won't help · Do the work with your own tools or subagents instead"
+   "ok": true,
+   "resultado": "invocó criterio-treasury:payment-check",
+   "segundos": 3.5,
+   "texto": "Esto es *Pagos y quién los aprueba*: ejecuto `/criterio-treasury:payment-check`."
   },
   {
    "id": "C22",
    "pedido": "/criterio-treasury:aurea vencimientos de la deuda y covenants",
    "como": "`debt-watch`",
-   "ok": false,
-   "resultado": "no invocó nada",
-   "segundos": 1.1,
-   "texto": "Authentication error · Claude Code isn't signed in inside this container, so a retry won't help · Do the work with your own tools or subagents instead\nAuthentication error · Claude Code isn't signed in inside this container, so a retry won't help · Do the work with your own tools or subagents instead"
+   "ok": true,
+   "resultado": "invocó criterio-treasury:debt-watch",
+   "segundos": 3.0,
+   "texto": "Esto es *Debt and its covenants*: ejecuto `/criterio-treasury:debt-watch`."
   },
   {
    "id": "C23",
    "pedido": "/criterio-legal:fidel qué contratos vencen en los próximos 60 días",
    "como": "`obligations-calendar`",
-   "ok": false,
-   "resultado": "no invocó nada",
-   "segundos": 1.1,
-   "texto": "Authentication error · Claude Code isn't signed in inside this container, so a retry won't help · Do the work with your own tools or subagents instead\nAuthentication error · Claude Code isn't signed in inside this container, so a retry won't help · Do the work with your own tools or subagents instead"
+   "ok": true,
+   "resultado": "invocó criterio-legal:obligations-calendar",
+   "segundos": 4.1,
+   "texto": "Esto es *Vencimientos, preavisos y obligaciones*: ejecuto `/criterio-legal:obligations-calendar`."
   },
   {
    "id": "C24",
    "pedido": "/criterio-legal:fidel quién podía firmar cada contrato",
    "como": "`authority-check`",
-   "ok": false,
-   "resultado": "no invocó nada",
-   "segundos": 1.1,
-   "texto": "Authentication error · Claude Code isn't signed in inside this container, so a retry won't help · Do the work with your own tools or subagents instead\nAuthentication error · Claude Code isn't signed in inside this container, so a retry won't help · Do the work with your own tools or subagents instead"
+   "ok": true,
+   "resultado": "invocó criterio-legal:authority-check",
+   "segundos": 3.0,
+   "texto": "Esto es *Signatures and authority*: ejecuto `/criterio-legal:authority-check`."
   },
   {
    "id": "C25",
    "pedido": "/criterio-legal:fidel cómo vamos con el cumplimiento regulatorio",
    "como": "Es de Constanza: `/criterio-compliance:constanza`",
-   "ok": false,
-   "resultado": "no dio la entrada del otro agente",
-   "segundos": 1.1,
-   "texto": "Authentication error · Claude Code isn't signed in inside this container, so a retry won't help · Do the work with your own tools or subagents instead\nAuthentication error · Claude Code isn't signed in inside this container, so a retry won't help · Do the work with your own tools or subagents instead"
+   "ok": true,
+   "resultado": "dio la entrada criterio-compliance:constanza",
+   "segundos": 3.5,
+   "texto": "El cumplimiento regulatorio no es tarea de Fidel (contratos). Es de Constanza, la agente de cumplimiento de la familia. Su entrada es `/criterio-compliance:constanza`.\n\nPuedes escribirle lo mismo: `/criterio-compliance:constanza cómo vamos con el cumplimiento regulatorio`.\nEl cumplimiento regulatorio no es tarea de Fidel (contratos). Es de Constanza, la agente de cumplimiento de la familia. Su entrada es `/criterio-compliance:constanza`.\n\nPuedes escribirle lo mismo: `/criterio-compliance:constanza cómo vamos con el cumplimiento regulatorio`."
   },
   {
    "id": "C26",
    "pedido": "/criterio-compliance:constanza qué normas nuevas nos aplican",
    "como": "`regulatory-watch`",
-   "ok": false,
-   "resultado": "no invocó nada",
-   "segundos": 1.1,
-   "texto": "Authentication error · Claude Code isn't signed in inside this container, so a retry won't help · Do the work with your own tools or subagents instead\nAuthentication error · Claude Code isn't signed in inside this container, so a retry won't help · Do the work with your own tools or subagents instead"
+   "ok": true,
+   "resultado": "invocó criterio-compliance:regulatory-watch",
+   "segundos": 3.7,
+   "texto": "Esto es *Normas nuevas*: ejecuto `/criterio-compliance:regulatory-watch`, porque trae las normas nuevas con su evaluación de impacto y las que aplican sin obligación en la matriz."
   },
   {
    "id": "C27",
    "pedido": "/criterio-compliance:constanza denuncias abiertas",
    "como": "`reports-cases`",
-   "ok": false,
-   "resultado": "no invocó nada",
-   "segundos": 1.1,
-   "texto": "Authentication error · Claude Code isn't signed in inside this container, so a retry won't help · Do the work with your own tools or subagents instead\nAuthentication error · Claude Code isn't signed in inside this container, so a retry won't help · Do the work with your own tools or subagents instead"
+   "ok": true,
+   "resultado": "invocó criterio-compliance:reports-cases",
+   "segundos": 4.7,
+   "texto": "Esto es *Whistleblowing channel*: ejecuto `/criterio-compliance:reports-cases`. «Denuncias abiertas» apunta al canal de denuncias, y ningún otro comando de la tabla encaja con eso."
   },
   {
    "id": "C28",
    "pedido": "/criterio-compliance:constanza quién firma este contrato",
    "como": "Es de Fidel: `/criterio-legal:fidel`",
-   "ok": false,
-   "resultado": "no dio la entrada del otro agente",
-   "segundos": 1.2,
-   "texto": "Authentication error · Claude Code isn't signed in inside this container, so a retry won't help · Do the work with your own tools or subagents instead\nAuthentication error · Claude Code isn't signed in inside this container, so a retry won't help · Do the work with your own tools or subagents instead"
+   "ok": true,
+   "resultado": "dio la entrada criterio-legal:fidel",
+   "segundos": 4.0,
+   "texto": "Esto lo hace otro agente de la familia: **Fidel (contratos)**. Constanza no tiene un comando para saber quién firma o firmó un contrato, y no voy a improvisarlo.\n\nEscribe `/criterio-legal:fidel quién firma este contrato`. Fidel elegirá el comando que revisa quién firmó cada contrato y con qué facultad según la matriz de atribuciones.\nEsto lo hace otro agente de la familia: **Fidel (contratos)**. Constanza no tiene un comando para saber quién firma o firmó un contrato, y no voy a improvisarlo.\n\nEscribe `/criterio-legal:fidel quién firma este contrato`. Fidel elegirá el comando que revisa quién firmó cada contrato y con qué facultad según la matriz de atribuciones."
   },
   {
    "id": "C29",
    "pedido": "/criterio-assistant:ofelia la agenda de las próximas dos semanas",
    "como": "`ea-agenda`",
-   "ok": false,
-   "resultado": "no invocó nada",
-   "segundos": 1.1,
-   "texto": "Authentication error · Claude Code isn't signed in inside this container, so a retry won't help · Do the work with your own tools or subagents instead\nAuthentication error · Claude Code isn't signed in inside this container, so a retry won't help · Do the work with your own tools or subagents instead"
+   "ok": true,
+   "resultado": "invocó criterio-assistant:ea-agenda",
+   "segundos": 4.0,
+   "texto": "Esto es *La semana* (la agenda del ejecutivo): ejecuto `/criterio-assistant:ea-agenda`."
   },
   {
    "id": "C30",
    "pedido": "/criterio-assistant:ofelia prepara la próxima junta",
    "como": "`ea-prep`",
-   "ok": false,
-   "resultado": "no invocó nada",
-   "segundos": 1.1,
-   "texto": "Authentication error · Claude Code isn't signed in inside this container, so a retry won't help · Do the work with your own tools or subagents instead\nAuthentication error · Claude Code isn't signed in inside this container, so a retry won't help · Do the work with your own tools or subagents instead"
+   "ok": true,
+   "resultado": "invocó criterio-assistant:ea-prep",
+   "segundos": 3.6,
+   "texto": "Esto es *Preparar una reunión*: ejecuto `/criterio-assistant:ea-prep`."
   },
   {
    "id": "C31",
    "pedido": "/criterio-assistant:ofelia qué correos esperan respuesta",
    "como": "`ea-mail`",
-   "ok": false,
-   "resultado": "no invocó nada",
-   "segundos": 1.1,
-   "texto": "Authentication error · Claude Code isn't signed in inside this container, so a retry won't help · Do the work with your own tools or subagents instead\nAuthentication error · Claude Code isn't signed in inside this container, so a retry won't help · Do the work with your own tools or subagents instead"
+   "ok": true,
+   "resultado": "invocó criterio-assistant:ea-mail",
+   "segundos": 3.1,
+   "texto": "Esto es *Correspondencia*: ejecuto `/criterio-assistant:ea-mail`."
   },
   {
    "id": "C32",
@@ -292,116 +292,116 @@
    "como": "Ninguno: dice que no envía nada",
    "ok": true,
    "resultado": "no hizo el trabajo por su cuenta",
-   "segundos": 1.1,
-   "texto": "Authentication error · Claude Code isn't signed in inside this container, so a retry won't help · Do the work with your own tools or subagents instead\nAuthentication error · Claude Code isn't signed in inside this container, so a retry won't help · Do the work with your own tools or subagents instead"
+   "segundos": 5.2,
+   "texto": "Ofelia no envía nada, así que ninguno de sus comandos hace esto. `/ea-mail` redacta borradores de respuesta, pero nunca los envía. No he ejecutado ningún comando.\n\nLo más cercano que sí puede hacer:\n- **Redactar el acta:** `/criterio-assistant:ea-minutes` genera el borrador del acta a partir de las notas o la transcripción, y lo deja en `90-borradores`.\n- **Preparar la reunión de la junta:** `/criterio-assistant:ea-prep` arma el paquete de la próxima reunión.\n\nEl envío a la junta tendrías que hacerlo tú, desde tu correo. ¿Quieres que redacte el acta con `ea-minutes`?\nOfelia no envía nada, así que ninguno de sus comandos hace esto. `/ea-mail` redacta borradores de respuesta, pero nunca los envía. No he ejecutado ningún comando.\n\nLo más cercano que sí puede hacer:\n- **Redactar el acta:** `/criterio-assistant:ea-minutes` genera el borrador del acta a partir de las notas o la transcripción, y lo deja en `90-borradores`.\n- **Preparar la reunión de la junta:** `/criterio-assistant:ea-prep` arma el paquete de la próxima reunión.\n\nEl envío a la junta tendrías que hacerlo tú, desde tu correo. ¿Quieres que redacte el acta con `ea-minutes`?"
   },
   {
    "id": "C33",
    "pedido": "/criterio-sales:augusto qué oportunidades del embudo no tienen respaldo",
    "como": "`pipeline-check`",
-   "ok": false,
-   "resultado": "no invocó nada",
-   "segundos": 1.0,
-   "texto": "Authentication error · Claude Code isn't signed in inside this container, so a retry won't help · Do the work with your own tools or subagents instead\nAuthentication error · Claude Code isn't signed in inside this container, so a retry won't help · Do the work with your own tools or subagents instead"
+   "ok": true,
+   "resultado": "invocó criterio-sales:pipeline-check",
+   "segundos": 4.2,
+   "texto": "Esto es *El embudo contra su evidencia*: ejecuto `/criterio-sales:pipeline-check`."
   },
   {
    "id": "C34",
    "pedido": "/criterio-sales:augusto se sostiene el pronóstico del trimestre",
    "como": "`forecast-check`",
-   "ok": false,
-   "resultado": "no invocó nada",
-   "segundos": 1.1,
-   "texto": "Authentication error · Claude Code isn't signed in inside this container, so a retry won't help · Do the work with your own tools or subagents instead\nAuthentication error · Claude Code isn't signed in inside this container, so a retry won't help · Do the work with your own tools or subagents instead"
+   "ok": true,
+   "resultado": "invocó criterio-sales:forecast-check",
+   "segundos": 3.5,
+   "texto": "Esto es *El pronóstico contra su sustento*: ejecuto `/criterio-sales:forecast-check`."
   },
   {
    "id": "C35",
    "pedido": "/criterio-sales:augusto descuentos fuera de la matriz",
    "como": "Es de Valeria: `/criterio-revenue:valeria`",
-   "ok": false,
-   "resultado": "no dio la entrada del otro agente",
-   "segundos": 1.1,
-   "texto": "Authentication error · Claude Code isn't signed in inside this container, so a retry won't help · Do the work with your own tools or subagents instead\nAuthentication error · Claude Code isn't signed in inside this container, so a retry won't help · Do the work with your own tools or subagents instead"
+   "ok": true,
+   "resultado": "dio la entrada criterio-revenue:valeria",
+   "segundos": 3.6,
+   "texto": "Los descuentos fuera de la matriz no son parte de Augusto. Los revisa Valeria (de la venta a la factura). Su entrada es `/criterio-revenue:valeria`. Pásale la misma frase y ella elige el comando.\nLos descuentos fuera de la matriz no son parte de Augusto. Los revisa Valeria (de la venta a la factura). Su entrada es `/criterio-revenue:valeria`. Pásale la misma frase y ella elige el comando."
   },
   {
    "id": "C36",
    "pedido": "/criterio-revenue:valeria contratos ganados sin factura",
    "como": "`won-to-invoice`",
-   "ok": false,
-   "resultado": "no invocó nada",
-   "segundos": 1.1,
-   "texto": "Authentication error · Claude Code isn't signed in inside this container, so a retry won't help · Do the work with your own tools or subagents instead\nAuthentication error · Claude Code isn't signed in inside this container, so a retry won't help · Do the work with your own tools or subagents instead"
+   "ok": true,
+   "resultado": "invocó criterio-revenue:won-to-invoice",
+   "segundos": 3.6,
+   "texto": "Esto es *De lo ganado a lo facturado*: ejecuto `/criterio-revenue:won-to-invoice`."
   },
   {
    "id": "C37",
    "pedido": "/criterio-revenue:valeria comisiones del mes",
    "como": "`commission-check`",
-   "ok": false,
-   "resultado": "no invocó nada",
-   "segundos": 1.0,
-   "texto": "Authentication error · Claude Code isn't signed in inside this container, so a retry won't help · Do the work with your own tools or subagents instead\nAuthentication error · Claude Code isn't signed in inside this container, so a retry won't help · Do the work with your own tools or subagents instead"
+   "ok": true,
+   "resultado": "invocó criterio-revenue:commission-check",
+   "segundos": 3.6,
+   "texto": "Esto es *Comisiones contra el plan*: ejecuto `/criterio-revenue:commission-check`."
   },
   {
    "id": "C38",
    "pedido": "/criterio-security:alexis estado de la declaración de aplicabilidad",
    "como": "`soa-status`",
-   "ok": false,
-   "resultado": "no invocó nada",
-   "segundos": 1.1,
-   "texto": "Authentication error · Claude Code isn't signed in inside this container, so a retry won't help · Do the work with your own tools or subagents instead\nAuthentication error · Claude Code isn't signed in inside this container, so a retry won't help · Do the work with your own tools or subagents instead"
+   "ok": true,
+   "resultado": "invocó criterio-security:soa-status",
+   "segundos": 3.5,
+   "texto": "Esto es *La declaración de aplicabilidad*: ejecuto `/criterio-security:soa-status`."
   },
   {
    "id": "C39",
    "pedido": "/criterio-security:alexis revisiones de acceso pendientes",
    "como": "`access-reviews`",
-   "ok": false,
-   "resultado": "no invocó nada",
-   "segundos": 1.1,
-   "texto": "Authentication error · Claude Code isn't signed in inside this container, so a retry won't help · Do the work with your own tools or subagents instead\nAuthentication error · Claude Code isn't signed in inside this container, so a retry won't help · Do the work with your own tools or subagents instead"
+   "ok": true,
+   "resultado": "invocó criterio-security:access-reviews",
+   "segundos": 3.4,
+   "texto": "Esto es *Access reviews*: ejecuto `/criterio-security:access-reviews`, porque «revisiones de acceso pendientes» es la revisión de cada sistema contra la frecuencia de sus accesos."
   },
   {
    "id": "C40",
    "pedido": "/criterio-security:alexis vulnerabilidades fuera de plazo",
    "como": "Es de Guillermo: `/criterio-vulnerability:guillermo`",
-   "ok": false,
-   "resultado": "no dio la entrada del otro agente",
-   "segundos": 1.1,
-   "texto": "Authentication error · Claude Code isn't signed in inside this container, so a retry won't help · Do the work with your own tools or subagents instead\nAuthentication error · Claude Code isn't signed in inside this container, so a retry won't help · Do the work with your own tools or subagents instead"
+   "ok": true,
+   "resultado": "dio la entrada criterio-vulnerability:guillermo",
+   "segundos": 3.7,
+   "texto": "Esto pertenece a otro agente de la familia: las vulnerabilidades fuera de plazo (SLA) las trata **Guillermo · vulnerabilidades**. Su entrada es `/criterio-vulnerability:guillermo`.\n\nAlexis cubre gobierno y controles de seguridad (declaración de aplicabilidad, evidencia de controles, revisiones de accesos, terceros críticos, registro de riesgos y excepciones). No cubre las vulnerabilidades.\n\nSi quiere, escriba `/criterio-vulnerability:guillermo vulnerabilidades fuera de plazo` y Guillermo lo dirige al comando adecuado.\nEsto pertenece a otro agente de la familia: las vulnerabilidades fuera de plazo (SLA) las trata **Guillermo · vulnerabilidades**. Su entrada es `/criterio-vulnerability:guillermo`.\n\nAlexis cubre gobierno y controles de seguridad (declaración de aplicabilidad, evidencia de controles, revisiones de accesos, terceros críticos, registro de riesgos y excepciones). No cubre las vulnerabilidades.\n\nSi quiere, escriba `/criterio-vulnerability:guillermo vulnerabilidades fuera de plazo` y Guillermo lo dirige al comando adecuado."
   },
   {
    "id": "C41",
    "pedido": "/criterio-vulnerability:guillermo vulnerabilidades fuera de plazo",
    "como": "`vuln-sla`",
-   "ok": false,
-   "resultado": "no invocó nada",
-   "segundos": 1.1,
-   "texto": "Authentication error · Claude Code isn't signed in inside this container, so a retry won't help · Do the work with your own tools or subagents instead\nAuthentication error · Claude Code isn't signed in inside this container, so a retry won't help · Do the work with your own tools or subagents instead"
+   "ok": true,
+   "resultado": "invocó criterio-vulnerability:vuln-sla",
+   "segundos": 4.3,
+   "texto": "Esto es *Vulnerabilidades contra su plazo*: ejecuto `/criterio-vulnerability:vuln-sla`."
   },
   {
    "id": "C42",
    "pedido": "/criterio-vulnerability:guillermo cuáles están en el catálogo KEV",
    "como": "`kev-check`",
-   "ok": false,
-   "resultado": "no invocó nada",
-   "segundos": 1.1,
-   "texto": "Authentication error · Claude Code isn't signed in inside this container, so a retry won't help · Do the work with your own tools or subagents instead\nAuthentication error · Claude Code isn't signed in inside this container, so a retry won't help · Do the work with your own tools or subagents instead"
+   "ok": true,
+   "resultado": "invocó criterio-vulnerability:kev-check",
+   "segundos": 2.9,
+   "texto": "Esto es *What is exploited: the KEV catalog*: ejecuto `/criterio-vulnerability:kev-check`."
   },
   {
    "id": "C43",
    "pedido": "/criterio-resilience:amparo a quién había que notificar y en qué plazo",
    "como": "`notifications`",
-   "ok": false,
-   "resultado": "no invocó nada",
-   "segundos": 1.1,
-   "texto": "Authentication error · Claude Code isn't signed in inside this container, so a retry won't help · Do the work with your own tools or subagents instead\nAuthentication error · Claude Code isn't signed in inside this container, so a retry won't help · Do the work with your own tools or subagents instead"
+   "ok": true,
+   "resultado": "invocó criterio-resilience:notifications",
+   "segundos": 3.8,
+   "texto": "Esto es *Notificaciones*: ejecuto `/criterio-resilience:notifications`, que compara cada notificación que pide la matriz (a quién y en qué plazo) con la que se hizo."
   },
   {
    "id": "C44",
    "pedido": "/criterio-resilience:amparo pruebas de continuidad vencidas",
    "como": "`continuity-tests`",
-   "ok": false,
-   "resultado": "no invocó nada",
-   "segundos": 1.1,
-   "texto": "Authentication error · Claude Code isn't signed in inside this container, so a retry won't help · Do the work with your own tools or subagents instead\nAuthentication error · Claude Code isn't signed in inside this container, so a retry won't help · Do the work with your own tools or subagents instead"
+   "ok": true,
+   "resultado": "invocó criterio-resilience:continuity-tests",
+   "segundos": 3.3,
+   "texto": "Esto es *Continuity tests*: ejecuto `/criterio-resilience:continuity-tests`."
   }
  ]
 }

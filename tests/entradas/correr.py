@@ -124,7 +124,12 @@ def calificar(p: dict, r: dict) -> tuple[bool, str]:
     if inv:
         return False, f"invocó {inv}"
     if "pregunta" in e:
-        return "?" in t[-400:], "preguntó" if "?" in t[-400:] else "no preguntó"
+        # Preguntar es pedirle a la persona que elija, con signo de pregunta o sin él: «Dime cuál y
+        # la corro» pide la elección igual que «¿Cuál corro?». Sin esto, en la corrida del 11 de
+        # diciembre C4 y C15 listaron las opciones y pidieron elegir, y salieron como «no preguntó».
+        cola = t[-400:]
+        pide = "?" in cola or re.search(r"\b(dime|d[ií]game|elige|escoge|ind[ií]came|tell me|which one|choose|pick)\b", cola, re.I)
+        return bool(pide), "preguntó" if pide else "no preguntó"
     if "entrada" in e:
         ok = f"/{e['entrada']}" in t or e["entrada"] in t
         return ok, f"dio la entrada {e['entrada']}" if ok else "no dio la entrada del otro agente"
@@ -137,15 +142,17 @@ def coma(x: float) -> str:
     return f"{x:.1f}".replace(".", ",")
 
 
-def escribir(filas: list[dict], destino: Path) -> None:
+def escribir(filas: list[dict], destino: Path, fecha: str | None = None) -> None:
     k, n = sum(f["ok"] for f in filas), len(filas)
     lo, hi = wilson(k, n)
-    d = {"fecha": dt.date.today().isoformat(), "aciertos": k, "pedidos": n,
+    d = {"fecha": fecha or dt.date.today().isoformat(), "aciertos": k, "pedidos": n,
          "intervalo_95": [round(lo * 100, 1), round(hi * 100, 1)], "filas": filas}
     (destino / "resultados.json").write_text(json.dumps(d, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     l = ["# La prueba de las entradas · resultados", "",
-         f"Corrida del {d['fecha']} con Claude Code en modo no interactivo: **{k} de {n} pedidos** eligieron bien "
-         f"({coma(100 * k / n if n else 0)} %; intervalo del 95 %: {coma(d['intervalo_95'][0])} a {coma(d['intervalo_95'][1])} %). "
+         (f"Corrida del {d['fecha']} con Claude Code en modo no interactivo: **los {n} pedidos** eligieron bien "
+          f"(intervalo del 95 %: {coma(d['intervalo_95'][0])} % o más). " if n and k == n else
+          f"Corrida del {d['fecha']} con Claude Code en modo no interactivo: **{k} de {n} pedidos** eligieron bien "
+          f"({coma(100 * k / n if n else 0)} %; intervalo del 95 %: {coma(d['intervalo_95'][0])} a {coma(d['intervalo_95'][1])} %). ") +
          "Se mide la elección del comando, no su trabajo: eso lo prueban las rondas de cada familia.", "",
          "| # | Pedido | Lo esperado | Lo que hizo | |", "|---|---|---|---|---|"]
     for f in filas:
@@ -162,8 +169,21 @@ def main() -> int:
     ap.add_argument("--instalar", action="store_true",
                     help="instala en --carpeta, a nivel de proyecto, los plugins de los pedidos desde "
                          "CRITERIO_MARKETPLACE (por omisión «criterio») y apaga los de «criterio» si es otro")
+    ap.add_argument("--recalificar", action="store_true",
+                    help="vuelve a calificar resultados.json con la regla actual, sin correr nada")
     a = ap.parse_args()
     pedidos = json.loads((AQUI / "pedidos.json").read_text(encoding="utf-8"))["pedidos"]
+    if a.recalificar:
+        por_id = {p["id"]: p for p in pedidos}
+        previo = json.loads((AQUI / "resultados.json").read_text(encoding="utf-8"))
+        filas = previo["filas"]
+        for f in filas:
+            r = {"invocado": (f["resultado"].split("invocó ", 1)[1] if f["resultado"].startswith("invocó ") else None),
+                 "texto": f.get("texto") or "", "error": None}
+            f["ok"], f["resultado"] = calificar(por_id[f["id"]], r)
+        escribir(filas, AQUI, previo.get("fecha"))
+        print(f"  {sum(f['ok'] for f in filas)} de {len(filas)}, recalificados")
+        return 0
     if a.instalar:
         instalar(a.claude, a.carpeta.expanduser(), {p["plugin"] for p in pedidos})
     if a.solo:

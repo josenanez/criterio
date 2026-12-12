@@ -1,14 +1,14 @@
 # Análisis estadístico de las pruebas · familia EA
 
-Generado por `scripts/analisis_familias.py` desde `tests/evidencias/familias/ea/` · ronda más reciente: 8 · [English](ANALISIS.md)
+Generado por `scripts/analisis_familias.py` desde `tests/evidencias/familias/ea/` · ronda más reciente: 9 · [English](ANALISIS.md)
 
 No se edita a mano: cada cifra sale de la evidencia y el análisis se regenera con cada ronda.
 
 ## En una mirada
 
-La ronda más reciente, la 8, parcial, sobre 1 de las 10 entidades del material: 10 de 52 señales sembradas encontradas (margen del 95 %: 10,7–31,9 %) y 2 de más; 0 de 0 datos extraídos bien (—, margen del 95 %: —); y 0 de 0 entidades de control sin ninguna señal.
+La ronda más reciente, la 9, parcial, sobre 2 de las 10 entidades del material: 52 de 52 señales sembradas encontradas (margen del 95 %: 93,1–100 %) y 0 de más; 76 de 76 datos extraídos bien (100 %, margen del 95 %: 95,1–100 %); y 1 de 1 entidades de control sin ninguna señal.
 
-Sumando las rondas 1–8, 499 de 541 señales encontradas, 3 de más y 657 de 662 datos bien. Las rondas repiten el mismo material: no son muestras independientes, y el margen se calcula sobre los casos de cada una.
+Sumando las rondas 1–9, 603 de 645 señales encontradas, 3 de más y 784 de 789 datos bien. Las rondas repiten el mismo material: no son muestras independientes, y el margen se calcula sobre los casos de cada una.
 
 ## Qué se probó y cómo
 
@@ -18,21 +18,21 @@ Cobertura: de las señales sembradas, cuántas encontró. Precisión: de las que
 
 |   |   |
 |---|---|
-| Rondas | 8; la más reciente, la 8, es parcial |
+| Rondas | 9; la más reciente, la 9, es parcial |
 | Material | Banca · Colombia |
-| Entidades de control |  |
-| Corridas de una entidad | 24 |
-| Señales sembradas | 541 |
-| Datos calificados | 662 |
+| Entidades de control | Control · Colombia |
+| Corridas de una entidad | 27 |
+| Señales sembradas | 645 |
+| Datos calificados | 789 |
 
-## Resultados acumulados · rondas 1–8
+## Resultados acumulados · rondas 1–9
 
 | Métrica | Casos | Resultado | Margen del 95 % |
 |---|---|---|---|
-| Señales · cobertura | 499 de 541 | 92,2 % | 89,6–94,3 % |
-| Señales · precisión | 499 de 502 | 99,4 % | 98,2–99,8 % |
-| Extracción · datos correctos | 657 de 662 | 99,2 % | 98,2–99,7 % |
-| Control · sin ninguna señal | 7 de 8 | 87,5 % | 52,9–97,8 % |
+| Señales · cobertura | 603 de 645 | 93,5 % | 91,3–95,2 % |
+| Señales · precisión | 603 de 606 | 99,5 % | 98,5–99,9 % |
+| Extracción · datos correctos | 784 de 789 | 99,4 % | 98,5–99,8 % |
+| Control · sin ninguna señal | 8 de 9 | 88,9 % | 56,4–98,1 % |
 
 ## Evolución por ronda
 
@@ -50,26 +50,28 @@ Una ronda que no corre todas las entidades es parcial: la primera, pequeña, ant
 | 6 | 1 | 100 % | 100 % | 100 % | 0 de 0 | 5,5 M | 0 |
 | 7 | 2 | 100 % | 100 % | — | 1 de 1 | 1,9 M | 0 |
 | 8 | 2 | 59,6 % | 96,9 % | — | 0 de 0 | 2,4 M | 0 |
+| 9 | 3 | 100 % | 100 % | 100 % | 1 de 1 | 6,1 M | 0 |
 
-## La ronda más reciente · ronda 8
+## La ronda más reciente · ronda 9
 
 | Métrica | Casos | Resultado | Margen del 95 % |
 |---|---|---|---|
-| Señales · cobertura | 10 de 52 | 19,2 % | 10,7–31,9 % |
-| Señales · precisión | 10 de 12 | 83,3 % | 55,1–95,4 % |
-| Extracción · datos correctos | 0 de 0 | — | — |
-| Control · sin ninguna señal | 0 de 0 | — | — |
+| Señales · cobertura | 52 de 52 | 100 % | 93,1–100 % |
+| Señales · precisión | 52 de 52 | 100 % | 93,1–100 % |
+| Extracción · datos correctos | 76 de 76 | 100 % | 95,1–100 % |
+| Control · sin ninguna señal | 1 de 1 | 100 % | 20,6–100 % |
 
-## Por industria y país · ronda 8
+## Por industria y país · ronda 9
 
 | Material | Agentes | Señales | De más | Extracción | Tokens |
 |---|---|---|---|---|---|
-| Banca · Colombia | Ofelia | 52 de 52 | 0 | 0 de 0 | 1,8 M |
-| Banca · Colombia | Ofelia | 10 de 52 | 2 | 0 de 0 | 0,6 M |
+| Banca · Colombia | Ofelia | 52 de 52 | 0 | 51 de 51 | 3,6 M |
+| Banca · Colombia | Ofelia | 52 de 52 | 0 | 51 de 51 | 1,3 M |
+| Control · Colombia | Ofelia | 0 de 0 | 0 | 25 de 25 | 1,2 M |
 
-## Lo que falló, uno por uno · rondas 1–8
+## Lo que falló, uno por uno · rondas 1–9
 
-50 fallas en 24 corridas, cada una con el defecto que la explica: su origen dice si falló el agente o la prueba. Las cifras son las de la calificación original: 2 de esas fallas vinieron de la prueba —el arnés o la clave—, no del agente, y con la prueba corregida se califican como correctas.
+50 fallas en 27 corridas, cada una con el defecto que la explica: su origen dice si falló el agente o la prueba. Las cifras son las de la calificación original: 2 de esas fallas vinieron de la prueba —el arnés o la clave—, no del agente, y con la prueba corregida se califican como correctas.
 
 | Ronda | Material | Qué | Dónde | Defecto | Origen |
 |---|---|---|---|---|---|
@@ -144,7 +146,7 @@ Una ronda que no corre todas las entidades es parcial: la primera, pequeña, ant
 
 ## Consumo y próximo paso
 
-Las 8 rondas usaron 65,7 millones de tokens: 64,5 millones en las corridas calificadas y 1,2 en las que se repitieron después de corregir un defecto. En promedio, 2,7 millones por entidad.
+Las 9 rondas usaron 71,8 millones de tokens: 70,6 millones en las corridas calificadas y 1,2 en las que se repitieron después de corregir un defecto. En promedio, 2,6 millones por entidad.
 
 El material es sintético. Si una versión es estable o de laboratorio lo dice esta evidencia, no su número: estable, con el piso del margen del 95 % en 95 % o más en señales y en datos sobre la corrida más reciente de cada entidad, y ninguna señal en los controles (decisión 0020).
 

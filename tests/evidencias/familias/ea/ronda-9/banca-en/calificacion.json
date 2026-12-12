@@ -1,0 +1,26 @@
+{
+  "entidad": "Banco Andino",
+  "agentes": [
+    "ofelia"
+  ],
+  "tokens": 1336466,
+  "senales": {
+    "esperadas": 52,
+    "acertadas": 52,
+    "de_mas": [],
+    "faltantes": []
+  },
+  "extraccion": {
+    "campos": 51,
+    "bien": 51,
+    "mal": []
+  },
+  "idioma": {
+    "pedido": "en",
+    "configuracion": [
+      "en"
+    ],
+    "reportes": 2,
+    "en_ingles": 2
+  }
+}
