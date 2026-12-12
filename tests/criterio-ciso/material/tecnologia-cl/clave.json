@@ -415,6 +415,10 @@
    "key": "riesgo:r_03"
   },
   {
+   "signal": "ai_agent_without_controls",
+   "key": "agente:bot_de_conciliacion"
+  },
+  {
    "signal": "vuln_past_sla",
    "key": "sla:nub_web_01:CVE-2099-12001"
   },
@@ -449,6 +453,10 @@
   {
    "signal": "asset_not_scanned",
    "key": "cobertura:nub_ws_finanzas_01"
+  },
+  {
+   "signal": "asset_not_in_inventory",
+   "key": "inventario:nub_prueba_07"
   },
   {
    "signal": "incident_response_late",

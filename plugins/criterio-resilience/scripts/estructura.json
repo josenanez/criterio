@@ -38,7 +38,9 @@
             "^access_review",
             "^usuarios",
             "^invitados",
-            "^facultades_pago"
+            "^facultades_pago",
+            "^accesos_remotos",
+            "^agentes_ia"
           ]
         },
         {

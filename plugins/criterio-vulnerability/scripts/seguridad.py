@@ -494,7 +494,7 @@ DEFECTOS = {
     "report": {"language": "es"},
 }
 SEVERIDAD = {
-    "asset_end_of_life": 1, "kev_mitigated_without_evidence": 1,
+    "asset_end_of_life": 1, "kev_mitigated_without_evidence": 1, "asset_not_in_inventory": 2,
     "intrusion_dwell_over_threshold": 2, "exfiltration_scope_undetermined": 1, "extortion_deadline_without_decision": 1, "containment_without_continuity_plan": 2,
     "kev_past_due": 1, "incident_notification_late": 1, "control_without_evidence": 1, "vuln_past_sla": 1,
     "incident_response_late": 2, "risk_acceptance_expired": 2, "vuln_exception_expired": 2, "restore_test_overdue": 2,
@@ -503,7 +503,7 @@ SEVERIDAD = {
     "incident_without_review": 3,
     "backup_gap_over_rpo": 1, "pentest_finding_past_sla": 1, "pentest_closed_without_retest": 2,
     "exception_expired": 1, "exception_without_approval": 2, "exception_without_owner": 3,
-    "guest_account_inactive": 2, "guest_account_unowned": 2, "payment_sod_conflict": 1,
+    "guest_account_inactive": 2, "guest_account_unowned": 2, "payment_sod_conflict": 1, "vendor_remote_access_uncontrolled": 1, "ai_agent_without_controls": 2,
 }
 N.SEVERIDAD.update(SEVERIDAD)
 
@@ -810,7 +810,8 @@ def alexis(cfg: dict, periodo: str, hoy: dt.date) -> dict:
         "third-parties": {"terceros": terceros},
         "risk-register": {"riesgos": riesgos},
         "exceptions-check": {"excepciones": exc_["excepciones"]},
-        "identity-check": {"invitados": idn_["invitados"], "conflictos": idn_["conflictos"], "sin": idn_["sin"]},
+        "identity-check": {"invitados": idn_["invitados"], "conflictos": idn_["conflictos"], "sin": idn_["sin"],
+                           "remotos": idn_["remotos"], "agentes": idn_["agentes"]},
     }
     vence = sorted(({"fecha": c["vence"], "que": tx('{0} · la evidencia vence', c['control']), "caso": c["control"], "estado": "pendiente", "comando": "control-evidence"}
                     for c in controles if c["vence"] and 0 <= (fecha(c["vence"]) - hoy).days <= 30)
@@ -884,7 +885,14 @@ def excepciones(cfg: dict, hoy: dt.date) -> dict:
 
 # Las identidades de afuera (external-identities): la exportación de usuarios del directorio —la
 # de Microsoft Entra ID, F-12—, el registro de invitados y las facultades de pago, en `20-accesos/`.
-IDENTIDADES_ARCHIVOS = ("usuarios", "invitados", "facultades_pago")
+IDENTIDADES_ARCHIVOS = ("usuarios", "invitados", "facultades_pago", "accesos_remotos", "agentes_ia")
+ALIAS_REMOTOS = {"tercero": ["tercero", "proveedor", "vendor", "third_party"], "sistema": ["sistema", "equipo", "activo", "system", "asset"],
+                 "tipo": ["tipo", "type", "entorno"], "habilitado": ["habilitado", "activo", "enabled", "estado"],
+                 "aprobado_por": ["aprobado_por", "aprobo", "approved_by", "autorizado_por"], "vence": ["vence", "vencimiento", "hasta", "expiry", "expira"]}
+ALIAS_AGENTES = {"agente": ["agente", "agent", "nombre", "agente_ia"], "dueno": ["dueno", "responsable", "owner", "propietario"],
+                 "identidad": ["identidad", "cuenta", "identity", "service_principal", "cuenta_de_servicio"],
+                 "permisos": ["permisos", "alcance", "scopes", "permissions"], "registro": ["registro_actividad", "registro", "logs", "bitacora", "activity_log"],
+                 "estado": ["estado", "status"]}
 ALIAS_USUARIOS = {"cuenta": ["userprincipalname", "user_principal_name", "cuenta", "usuario", "upn", "correo"],
                   "tipo": ["usertype", "user_type", "tipo", "tipo_de_usuario"],
                   "nombre": ["displayname", "display_name", "nombre"],
@@ -972,6 +980,40 @@ def identidades(cfg: dict, hoy: dt.date) -> dict:
                                                  clave=f"pagos:{norm(x['identidad'])}:{norm(sis)}"))
     else:
         out["sin"].append("facultades-pago")
+    # El acceso remoto de un tercero a un sistema —incluidos los equipos operativos y conectados—.
+    out["remotos"], out["agentes"] = [], []
+    fr = N.buscar(docs / "20-accesos", "accesos_remotos")
+    if fr:
+        t = Hoja(fr[0], ["tercero", "sistema"], ["tipo", "habilitado", "aprobado_por", "vence"], ALIAS_REMOTOS, cols.get("vendor_remote_access"))
+        if t.faltan:
+            out["no_procesado"].append({"archivo": rel(t.ruta, docs), "motivo": tx('faltan las columnas {0}', ', '.join(t.faltan))})
+        else:
+            for x in t.filas:
+                if norm(x.get("habilitado") or "si") in ("no", "false", "falso", "0", "deshabilitado", "inactivo", "revocado"):
+                    continue
+                ve, apr = fecha(x.get("vence")), (x.get("aprobado_por") or "").strip()
+                out["remotos"].append({"tercero": x["tercero"], "sistema": x["sistema"], "tipo": x.get("tipo") or "", "aprobado_por": apr or None, "vence": iso(ve)})
+                faltas = ([tx('sin quién lo aprobó')] if not apr else []) + ([tx('sin vencimiento')] if not ve else []) + ([tx('vencido el {0}', iso(ve))] if ve and ve < hoy else [])
+                if faltas:
+                    out["alertas"].append(alerta("vendor_remote_access_uncontrolled", tx('{0} → {1}{2}: acceso remoto habilitado {3}', x['tercero'], x['sistema'], f" ({x['tipo']})" if x.get('tipo') else '', ', '.join(faltas)),
+                                                 t.cita(x, docs), dias=(hoy - ve).days if ve and ve < hoy else None, clave=f"remoto:{norm(x['tercero'])}:{norm(x['sistema'])}"))
+    # Los agentes de IA de la organización: cada uno con su dueño, su identidad propia y su registro de actividad.
+    fa = N.buscar(docs / "20-accesos", "agentes_ia")
+    if fa:
+        t = Hoja(fa[0], ["agente"], ["dueno", "identidad", "permisos", "registro", "estado"], ALIAS_AGENTES, cols.get("ai_agents"))
+        if t.faltan:
+            out["no_procesado"].append({"archivo": rel(t.ruta, docs), "motivo": tx('faltan las columnas {0}', ', '.join(t.faltan))})
+        else:
+            for x in t.filas:
+                if norm(x.get("estado") or "").startswith(("retirad", "inactiv", "baja", "retired")):
+                    continue
+                dueno, ident = (x.get("dueno") or "").strip(), (x.get("identidad") or "").strip()
+                reg = norm(x.get("registro") or "") in SI
+                out["agentes"].append({"agente": x["agente"], "dueno": dueno or None, "identidad": ident or None, "permisos": x.get("permisos") or None, "registro": reg})
+                faltas = ([tx('sin dueño')] if not dueno else []) + ([tx('sin identidad propia')] if not ident else []) + ([tx('sin registro de su actividad')] if not reg else [])
+                if faltas:
+                    out["alertas"].append(alerta("ai_agent_without_controls", tx('{0}: agente de IA en uso {1}', x['agente'], ', '.join(faltas)), t.cita(x, docs),
+                                                 responsable=dueno or None, clave=f"agente:{norm(x['agente'])}"))
     return out
 
 
@@ -1205,6 +1247,22 @@ def guillermo(cfg: dict, periodo: str, hoy: dt.date) -> dict:
                              + tx('; la ventana es de {0} días', ventana), inv.cita(x, docs), responsable=x.get("responsable") or None,
                              dias=(hoy - visto).days if visto else None, clave=f"cobertura:{a}"))
     fuera = sorted({x["activo"] for e in scans for x in e["filas"] if x["a"] not in inventariados}) if inv else []
+    # Un activo que la red tiene y el inventario no: lo encontró un escaneo de la ventana y nadie lo
+    # registró —el sistema heredado de una adquisición, el equipo que alguien conectó—.
+    if inv:
+        vistos = {}
+        for e in scans:
+            if e["fecha"] < desde:
+                continue
+            codigos = {}
+            for k_, v_ in (e.get("ids") or {}).items():          # el nombre del escáner y el código del inventario (CISO-14)
+                codigos.setdefault(v_, set()).add(k_)
+            for x in e["filas"]:
+                if x["a"] not in inventariados and not (codigos.get(x["a"], set()) & inventariados):
+                    vistos.setdefault(x["a"], (x["activo"], e))
+        for a_, (nom, e) in sorted(vistos.items()):
+            al.append(alerta("asset_not_in_inventory", tx('{0}: el escaneo del {1} lo encontró en la red y no está en el inventario de activos', nom, iso(e['fecha'])),
+                             [{"archivo": e["archivo"]}, inv.cita(inv.filas[0], docs) if inv.filas else {"archivo": rel(inv.ruta, docs)}], clave=f"inventario:{a_}"))
 
     # 6 · Lo que no tendrá parche: las mitigaciones KEV sin evidencia y los activos fuera de soporte.
     sin_parche = {"mitigaciones": [], "fin_soporte": [], "sin_referencia": False}
@@ -1620,14 +1678,14 @@ SENALES_DE = {
     "vuln-sla": {"vuln_past_sla", "vuln_exception_expired"},
     "kev-check": {"kev_past_due"},
     "unpatchable-check": {"asset_end_of_life", "kev_mitigated_without_evidence"},
-    "scan-coverage": {"asset_not_scanned", "vuln_closed_without_rescan"},
+    "scan-coverage": {"asset_not_scanned", "vuln_closed_without_rescan", "asset_not_in_inventory"},
     "incident-timeline": {"incident_response_late", "incident_without_review"},
     "notifications": {"incident_notification_late"},
     "continuity-tests": {"continuity_test_overdue", "restore_test_overdue"},
     "breach-check": {"intrusion_dwell_over_threshold", "exfiltration_scope_undetermined", "extortion_deadline_without_decision", "containment_without_continuity_plan"},
     "pentest-check": {"pentest_finding_past_sla", "pentest_closed_without_retest"},
     "exceptions-check": {"exception_expired", "exception_without_approval", "exception_without_owner"},
-    "identity-check": {"guest_account_inactive", "guest_account_unowned", "payment_sod_conflict"},
+    "identity-check": {"guest_account_inactive", "guest_account_unowned", "payment_sod_conflict", "vendor_remote_access_uncontrolled", "ai_agent_without_controls"},
     "backup-check": {"backup_gap_over_rpo"},
 }
 
@@ -1674,6 +1732,14 @@ def _cuerpo(r: dict, comando: str, p: dict | None) -> list[str]:
         if p["conflictos"]:
             l += [tx('| Identidad | Sistema | Inicia y aprueba pagos |'), "|---|---|---|"]
             l += [f"| {x['identidad']} | {x['sistema']} | {tv('sí')} |" for x in p["conflictos"]]
+            l.append("")
+        if p.get("remotos"):
+            l += [tx('| Tercero | Sistema | Tipo | Aprobado por | Vence |'), "|---|---|---|---|---|"]
+            l += [f"| {x['tercero']} | {x['sistema']} | {x['tipo'] or '—'} | {x['aprobado_por'] or '—'} | {x['vence'] or '—'} |" for x in p["remotos"]]
+            l.append("")
+        if p.get("agentes"):
+            l += [tx('| Agente de IA | Dueño | Identidad | Permisos | Registro de actividad |'), "|---|---|---|---|---|"]
+            l += [f"| {x['agente']} | {x['dueno'] or '—'} | {x['identidad'] or '—'} | {x['permisos'] or '—'} | {tv('sí') if x['registro'] else tv('no')} |" for x in p["agentes"]]
             l.append("")
         if p["sin"]:
             l += [tx('Sin {0} en `20-accesos/`: eso no se compara.', ', '.join(tv(s) for s in p['sin'])), ""]
@@ -2054,6 +2120,11 @@ def selftest() -> int:
         (ref / "inventario-activos.csv").write_text(inv_, encoding="utf-8")
         (docs / "60-remediacion" / "seguimiento.csv").write_text(seg_, encoding="utf-8")
         (ref / "fin-de-soporte.csv").unlink()
+        inv_ = (ref / "inventario-activos.csv").read_text(encoding="utf-8")
+        (ref / "inventario-activos.csv").write_text("\n".join(l for l in inv_.splitlines() if not l.startswith("srv-02")) + "\n", encoding="utf-8")
+        ok("Guillermo: lo que un escaneo de la ventana encontró y el inventario no tiene",
+           [a["key"] for a in guillermo(cfg, "2026-10", hoy)["alertas"] if a["signal"] == "asset_not_in_inventory"], ["inventario:srv_02"])
+        (ref / "inventario-activos.csv").write_text(inv_, encoding="utf-8")
         ok("Guillermo: lo que el último escaneo no encontró ya no está abierto",
            sorted((x["activo"], x["vulnerabilidad"]) for x in r["partes"]["vuln-sla"]["abiertas"]),
            [("srv-01", "CVE-2024-3400"), ("srv-02", "CVE-2025-5555"), ("srv-03", "CVE-2022-2222")])
@@ -2210,7 +2281,21 @@ def selftest() -> int:
         ri_ = identidades({"_docs": ds}, dt.date(2026, 10, 1))
         ok("identidades: sin la columna del último inicio de sesión no se compara la inactividad, y lo dice; el que no está en el registro sí",
            ([(a["signal"], a["key"]) for a in ri_["alertas"] if a["signal"] != "payment_sod_conflict"], len(ri_["no_procesado"])), ([("guest_account_unowned", "invitado:sin_registro_ext_banco_test")], 1))
-        for f in ("usuarios.csv", "invitados.csv", "facultades-pago.csv"):
+        (ds / "20-accesos" / "accesos-remotos.csv").write_text("tercero;sistema;tipo;habilitado;aprobado_por;vence\n"
+                                                                "Frío Industrial;Cuartos fríos;OT;sí;Gerente de operaciones;2027-01-31\n"
+                                                                "Soporte ERP;ERP;TI;sí;;2027-02-28\nMantenimiento ATM;Cajeros;OT;sí;Jefe de canales;\n"
+                                                                "Proveedor anterior;Core;TI;sí;CISO;2026-09-30\nAuditor;Core;TI;no;;\n", encoding="utf-8")
+        (ds / "20-accesos" / "agentes-ia.csv").write_text("agente;dueno;identidad;permisos;registro_actividad;estado\n"
+                                                          "Asistente de cartera;Gerente de cartera;svc-agente-cartera;lectura de cartera;sí;en uso\n"
+                                                          "Bot de conciliación;;svc-bot-conc;escritura contable;sí;en uso\n"
+                                                          "Agente de soporte;Mesa de ayuda;;tickets;no;en uso\nPiloto viejo;;;;no;retirado\n", encoding="utf-8")
+        ri_ = identidades({"_docs": ds}, dt.date(2026, 10, 1))
+        ok("identidades: el acceso remoto sin aprobación, sin vencimiento o vencido; el agente de IA sin dueño, identidad o registro; el revocado y el retirado no",
+           sorted((a["signal"], a["key"]) for a in ri_["alertas"] if a["signal"] in ("vendor_remote_access_uncontrolled", "ai_agent_without_controls")),
+           [("ai_agent_without_controls", "agente:agente_de_soporte"), ("ai_agent_without_controls", "agente:bot_de_conciliacion"),
+            ("vendor_remote_access_uncontrolled", "remoto:mantenimiento_atm:cajeros"), ("vendor_remote_access_uncontrolled", "remoto:proveedor_anterior:core"),
+            ("vendor_remote_access_uncontrolled", "remoto:soporte_erp:erp")])
+        for f in ("usuarios.csv", "invitados.csv", "facultades-pago.csv", "accesos-remotos.csv", "agentes-ia.csv"):
             (ds / "20-accesos" / f).unlink()
         rp_ = pentest({"_docs": ds, "vulnerability": {"sla_days": {"critica": 15, "alta": 30, "media": 90}}}, dt.date(2026, 10, 1))
         ok("pentest: el crítico vencido y el cerrado sin retest", sorted((a["signal"], a["key"]) for a in rp_["alertas"]),

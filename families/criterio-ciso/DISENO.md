@@ -103,6 +103,8 @@ the engine lists them and every report says which it excluded.
 | `guest_account_inactive` | An enabled guest account has not signed in for longer than the threshold, or never did |
 | `guest_account_unowned` | An enabled guest account is not in the guest register, has no sponsor or has expired |
 | `payment_sod_conflict` | The same identity can initiate and approve payments in the same system |
+| `vendor_remote_access_uncontrolled` | A third party's remote access to a system is still enabled with no approver, no expiry or past its expiry |
+| `ai_agent_without_controls` | An AI agent in use has no owner, no identity of its own or no log of its activity |
 
 **Guillermo · Vulnerabilities**
 
@@ -117,6 +119,7 @@ the engine lists them and every report says which it excluded.
 | `pentest_closed_without_retest` | A penetration test finding was closed with no retest confirming it |
 | `asset_end_of_life` | An in-scope asset runs a product whose vendor end of support has passed, per the table with its source |
 | `kev_mitigated_without_evidence` | A KEV vulnerability shows as mitigated with no evidence of the mitigation on that asset |
+| `asset_not_in_inventory` | A scan within the window found an asset on the network that is not in the inventory |
 
 **Amparo · Response and recovery**
 

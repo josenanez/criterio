@@ -1702,7 +1702,7 @@ Este manual se genera con `scripts/manual.py` desde la tabla del README de cada 
 
 **Argumento.** `[AAAA-MM] o vacío`
 
-**Procesa.** config; `20-accesos/usuarios`; `20-accesos/invitados`; `20-accesos/facultades-pago`
+**Procesa.** config; `20-accesos/usuarios`; `20-accesos/invitados`; `20-accesos/facultades-pago`; `20-accesos/accesos-remotos`; `20-accesos/agentes-ia`
 
 **Muestra.** Cada invitado con su patrocinador, su vencimiento y su último inicio de sesión, y cada identidad que inicia y aprueba pagos
 

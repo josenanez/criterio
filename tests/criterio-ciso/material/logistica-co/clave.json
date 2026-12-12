@@ -453,6 +453,10 @@
    "key": "cobertura:olc_ws_finanzas_01"
   },
   {
+   "signal": "asset_not_in_inventory",
+   "key": "inventario:olc_prueba_07"
+  },
+  {
    "signal": "incident_response_late",
    "key": "contencion:INC-OLC-102"
   },

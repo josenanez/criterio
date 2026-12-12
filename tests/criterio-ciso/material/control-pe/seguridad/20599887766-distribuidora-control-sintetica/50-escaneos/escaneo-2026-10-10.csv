@@ -6,7 +6,6 @@ dcs-fw-borde-01,10.20.0.13,19506,Nessus Scan Information,,info,,,2026-10-10T09:0
 dcs-ad-01,10.20.0.15,19506,Nessus Scan Information,,info,,,2026-10-10T09:00:00Z,active
 dcs-correo-01,10.20.0.16,19506,Nessus Scan Information,,info,,,2026-10-10T09:00:00Z,active
 dcs-backup-01,10.20.0.17,19506,Nessus Scan Information,,info,,,2026-10-10T09:00:00Z,active
-dcs-prueba-07,10.20.0.19,19506,Nessus Scan Information,,info,,,2026-10-10T09:00:00Z,active
 dcs-vpn-01,10.20.0.14,19506,Nessus Scan Information,,info,,,2026-10-10T09:00:00Z,active
 dcs-web-01,10.20.0.10,31001,Cabecera de seguridad ausente,CVE-2099-11001,low,3.1,2026-10-10T09:00:00Z,2026-10-10T09:00:00Z,active
 dcs-app-01,10.20.0.11,31002,Biblioteca de plantillas desactualizada,CVE-2099-11002,high,8.1,2026-08-20T09:00:00Z,2026-10-10T09:00:00Z,fixed

@@ -167,7 +167,8 @@
           "Inventory assets that were not scanned"
         ],
         "senales": [
-          "asset_not_scanned"
+          "asset_not_scanned",
+          "asset_not_in_inventory"
         ]
       },
       {
@@ -244,16 +245,18 @@
       {
         "es": [
           "Las identidades de afuera",
-          "Invitados inactivos o sin dueño, e identidades que inician y aprueban pagos"
+          "Invitados inactivos o sin dueño, e identidades que inician y aprueban pagos; accesos remotos de terceros sin control y agentes de IA sin dueño, identidad o registro"
         ],
         "en": [
           "Identities from outside",
-          "Guests that are inactive or without an owner, and identities that initiate and approve payments"
+          "Guests that are inactive or without an owner, and identities that initiate and approve payments; third parties' remote access without control and AI agents without owner, identity or log"
         ],
         "senales": [
           "guest_account_inactive",
           "guest_account_unowned",
-          "payment_sod_conflict"
+          "payment_sod_conflict",
+          "vendor_remote_access_uncontrolled",
+          "ai_agent_without_controls"
         ]
       },
       {
@@ -599,6 +602,16 @@
           "id": "payment_sod_conflict",
           "es": "La misma identidad puede iniciar y aprobar pagos en el mismo sistema",
           "en": "The same identity can initiate and approve payments in the same system"
+        },
+        {
+          "id": "vendor_remote_access_uncontrolled",
+          "es": "Un acceso remoto de un tercero a un sistema sigue habilitado sin quién lo aprobó, sin vencimiento o vencido",
+          "en": "A third party's remote access to a system is still enabled with no approver, no expiry or past its expiry"
+        },
+        {
+          "id": "ai_agent_without_controls",
+          "es": "Un agente de IA en uso no tiene dueño, identidad propia o registro de su actividad",
+          "en": "An AI agent in use has no owner, no identity of its own or no log of its activity"
         }
       ],
       "area": "seguridad",
@@ -870,6 +883,11 @@
           "id": "kev_mitigated_without_evidence",
           "es": "Una vulnerabilidad del catálogo KEV figura mitigada sin evidencia de la mitigación en ese activo",
           "en": "A KEV vulnerability shows as mitigated with no evidence of the mitigation on that asset"
+        },
+        {
+          "id": "asset_not_in_inventory",
+          "es": "Un escaneo de la ventana encontró en la red un activo que no está en el inventario",
+          "en": "A scan within the window found an asset on the network that is not in the inventory"
         }
       ],
       "area": "vulnerabilidades",

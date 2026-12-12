@@ -425,6 +425,10 @@
    "key": "invitado:agencia_digital_ena_test_ext_ena_test"
   },
   {
+   "signal": "vendor_remote_access_uncontrolled",
+   "key": "remoto:mantenimiento_de_climatizacion:centro_de_datos"
+  },
+  {
    "signal": "asset_end_of_life",
    "key": "fin_soporte:ena_correo_01"
   },
@@ -463,6 +467,10 @@
   {
    "signal": "asset_not_scanned",
    "key": "cobertura:ena_ws_finanzas_01"
+  },
+  {
+   "signal": "asset_not_in_inventory",
+   "key": "inventario:ena_prueba_07"
   },
   {
    "signal": "incident_response_late",

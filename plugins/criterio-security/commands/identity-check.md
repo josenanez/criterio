@@ -1,5 +1,5 @@
 ---
-description: Guest accounts that are inactive or without an owner, and identities that can both initiate and approve payments
+description: Guest accounts that are inactive or without an owner, identities that can both initiate and approve payments, third-party remote access without control and AI agents without owner, identity or log
 argument-hint: "[AAAA-MM] o vacío"
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash(python3:*), Bash(ls:*), Bash(mkdir:*)
 model: sonnet
@@ -17,7 +17,7 @@ model: sonnet
 
 > **Antes de producir nada:** corre `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/seguridad.py" terminos --config <config>`. Si no está vigente, muestra tal cual su `en_corto` con el enlace a la nota legal y pide correr `/criterio-security:security-setup`, que registra la aceptación: este comando no produce nada sin ella.
 
-The directory export, the guest register and the payment authority matrix in `20-accesos/`. Aplica **external-identities**.
+The directory export, the guest register, the payment authority matrix, third parties' remote access and the AI agents in `20-accesos/`. Aplica **external-identities**.
 
 ## Flujo
 

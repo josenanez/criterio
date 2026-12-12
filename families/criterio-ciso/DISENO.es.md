@@ -103,6 +103,8 @@ fuera por omisión: el motor los lista y cada reporte dice cuáles excluyó.
 | `guest_account_inactive` | Una cuenta de invitado habilitada no inicia sesión hace más del umbral, o nunca lo hizo |
 | `guest_account_unowned` | Una cuenta de invitado habilitada no está en el registro de invitados, no tiene patrocinador o ya venció |
 | `payment_sod_conflict` | La misma identidad puede iniciar y aprobar pagos en el mismo sistema |
+| `vendor_remote_access_uncontrolled` | Un acceso remoto de un tercero a un sistema sigue habilitado sin quién lo aprobó, sin vencimiento o vencido |
+| `ai_agent_without_controls` | Un agente de IA en uso no tiene dueño, identidad propia o registro de su actividad |
 
 **Guillermo · Las vulnerabilidades**
 
@@ -117,6 +119,7 @@ fuera por omisión: el motor los lista y cada reporte dice cuáles excluyó.
 | `pentest_closed_without_retest` | Un hallazgo de una prueba de penetración se cerró sin una nueva prueba que lo confirme |
 | `asset_end_of_life` | Un activo en alcance tiene un producto cuyo fin de soporte del fabricante ya pasó, según la tabla con su fuente |
 | `kev_mitigated_without_evidence` | Una vulnerabilidad del catálogo KEV figura mitigada sin evidencia de la mitigación en ese activo |
+| `asset_not_in_inventory` | Un escaneo de la ventana encontró en la red un activo que no está en el inventario |
 
 **Amparo · La respuesta y la recuperación**
 

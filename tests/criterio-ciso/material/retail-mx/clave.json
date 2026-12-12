@@ -420,6 +420,10 @@
    "key": "invitado:agencia_digital_tda_test_ext_tda_test"
   },
   {
+   "signal": "ai_agent_without_controls",
+   "key": "agente:bot_de_conciliacion"
+  },
+  {
    "signal": "vuln_past_sla",
    "key": "sla:tda_web_01:CVE-2099-12001"
   },
@@ -454,6 +458,10 @@
   {
    "signal": "asset_not_scanned",
    "key": "cobertura:tda_ws_finanzas_01"
+  },
+  {
+   "signal": "asset_not_in_inventory",
+   "key": "inventario:tda_prueba_07"
   },
   {
    "signal": "incident_response_late",

@@ -433,6 +433,10 @@
    "key": "pagos:jefe_tesoreria:banca_empresarial"
   },
   {
+   "signal": "ai_agent_without_controls",
+   "key": "agente:bot_de_conciliacion"
+  },
+  {
    "signal": "kev_mitigated_without_evidence",
    "key": "mitigada:seg_fw_borde_01:CVE-2099-12002"
   },

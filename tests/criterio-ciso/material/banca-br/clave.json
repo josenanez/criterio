@@ -458,6 +458,10 @@
    "key": "cobertura:bps_ws_finanzas_01"
   },
   {
+   "signal": "asset_not_in_inventory",
+   "key": "inventario:bps_prueba_07"
+  },
+  {
    "signal": "incident_response_late",
    "key": "contencion:INC-BPS-102"
   },

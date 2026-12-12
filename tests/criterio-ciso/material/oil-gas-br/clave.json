@@ -458,6 +458,10 @@
    "key": "cobertura:pbs_ws_finanzas_01"
   },
   {
+   "signal": "asset_not_in_inventory",
+   "key": "inventario:pbs_prueba_07"
+  },
+  {
    "signal": "incident_response_late",
    "key": "contencion:INC-PBS-102"
   },

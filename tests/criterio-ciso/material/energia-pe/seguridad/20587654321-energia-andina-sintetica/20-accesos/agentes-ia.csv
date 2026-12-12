@@ -1,0 +1,3 @@
+agente;dueno;identidad;permisos;registro_actividad;estado
+Asistente de reportes;Gerente de riesgos;svc-agente-reportes@ena.test;lectura de reportes;sí;en uso
+Piloto de atención;;;;no;retirado

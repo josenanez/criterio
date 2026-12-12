@@ -423,7 +423,9 @@
      "config",
      "20-accesos/usuarios",
      "20-accesos/invitados",
-     "20-accesos/facultades-pago"
+     "20-accesos/facultades-pago",
+     "20-accesos/accesos-remotos",
+     "20-accesos/agentes-ia"
     ]
    },
    "salida": {
@@ -501,12 +503,14 @@
    ]
   },
   "external-identities": {
-   "decide": "Qué invitado está inactivo o sin dueño, y qué identidad inicia y aprueba pagos.",
+   "decide": "Qué invitado está inactivo o sin dueño, qué identidad inicia y aprueba pagos, qué acceso remoto de un tercero está sin control y qué agente de IA no tiene dueño, identidad o registro.",
    "escribe": [],
    "alimenta": [
     "guest_account_inactive",
     "guest_account_unowned",
-    "payment_sod_conflict"
+    "payment_sod_conflict",
+    "vendor_remote_access_uncontrolled",
+    "ai_agent_without_controls"
    ]
   }
  },

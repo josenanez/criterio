@@ -53,14 +53,16 @@
           "agentes": [
             "alexis"
           ],
-          "es": "Las revisiones de acceso de cada sistema, con el sistema y la fecha en el nombre; la exportación de usuarios del directorio, el registro de invitados y las facultades de pago",
-          "en": "Each system's access reviews, with the system and the date in the name; the directory's user export, the guest register and the payment authority matrix",
+          "es": "Las revisiones de acceso de cada sistema, con el sistema y la fecha en el nombre; la exportación de usuarios del directorio, el registro de invitados y las facultades de pago; los accesos remotos de terceros y los agentes de IA",
+          "en": "Each system's access reviews, with the system and the date in the name; the directory's user export, the guest register and the payment authority matrix; third parties' remote access and the AI agents",
           "patrones": [
             "^revision_accesos",
             "^access_review",
             "^usuarios",
             "^invitados",
-            "^facultades_pago"
+            "^facultades_pago",
+            "^accesos_remotos",
+            "^agentes_ia"
           ]
         },
         {

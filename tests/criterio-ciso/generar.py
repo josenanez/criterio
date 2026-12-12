@@ -231,8 +231,8 @@ PENTEST = {"banca-co": ["pentest_vencido", "pentest_sin_retest"], "salud-pe": ["
 EXCEPCIONES = {"banca-co": ["vencida", "sin_aprobacion"], "retail-mx": ["sin_responsable"], "salud-pe": ["vencida"], "seguros-cl": ["sin_aprobacion", "sin_responsable"],
                "banca-pa": ["vencida"], "energia-pe": ["sin_responsable"]}
 # Las identidades de afuera (external-identities): invitados del directorio, su registro y las facultades de pago.
-IDENTIDADES = {"banca-co": ["inactivo", "pagos"], "retail-mx": ["no_registro"], "salud-pe": ["sin_patrocinador", "nunca"],
-               "seguros-cl": ["vencido", "pagos"], "banca-pa": ["inactivo"], "energia-pe": ["no_registro"]}
+IDENTIDADES = {"banca-co": ["inactivo", "pagos", "remoto"], "retail-mx": ["no_registro", "agente"], "salud-pe": ["sin_patrocinador", "nunca", "remoto"],
+               "seguros-cl": ["vencido", "pagos", "agente"], "banca-pa": ["inactivo"], "energia-pe": ["no_registro", "remoto"], "tecnologia-cl": ["agente"]}
 # Lo que no tendrá parche (end-of-support): el activo con producto fuera de soporte y la mitigación KEV sin evidencia.
 SIN_PARCHE = {"banca-co": ["fin_soporte", "mitigada"], "salud-pe": ["fin_soporte"], "banca-pa": ["mitigada"], "energia-pe": ["fin_soporte"],
               "seguros-cl": ["mitigada"], "oil-gas-co": ["fin_soporte"]}
@@ -405,6 +405,21 @@ def identidades(e: dict, docs: Path, esperado: list) -> None:
     if "pagos" in sx:
         pagos[2][2] = "Sí"
         esperado.append(("payment_sod_conflict", f"pagos:{k('jefe_tesoreria')}:{k('Banca empresarial')}"))
+    remotos = [["tercero", "sistema", "tipo", "habilitado", "aprobado_por", "vence"],
+               ["Soporte del core", e["sistema"], "TI", "sí", "Gerente de tecnología", "2027-03-31"],
+               ["Mantenimiento de climatización", "Centro de datos", "OT", "sí", "Jefe de infraestructura", "2027-01-31"],
+               ["Integrador anterior", e["sistema"], "TI", "no", "Gerente de tecnología", "2026-06-30"]]   # revocado: no es señal
+    agentes = [["agente", "dueno", "identidad", "permisos", "registro_actividad", "estado"],
+               ["Asistente de reportes", "Gerente de riesgos", f"svc-agente-reportes@{dom}", "lectura de reportes", "sí", "en uso"],
+               ["Piloto de atención", "", "", "", "no", "retirado"]]                                      # retirado: no es señal
+    if "remoto" in sx:
+        remotos[2][5] = ""                                                                                # sin vencimiento
+        esperado.append(("vendor_remote_access_uncontrolled", f"remoto:{k('Mantenimiento de climatización')}:{k('Centro de datos')}"))
+    if "agente" in sx:
+        agentes.append(["Bot de conciliación", "", f"svc-bot-conciliacion@{dom}", "escritura contable", "no", "en uso"])
+        esperado.append(("ai_agent_without_controls", f"agente:{k('Bot de conciliación')}"))
+    tabla(docs / "20-accesos" / "accesos-remotos", remotos, e["excel"])
+    tabla(docs / "20-accesos" / "agentes-ia", agentes, not e["excel"])
     S.N.csv_(docs / "20-accesos" / "usuarios.csv", usuarios) if hasattr(S.N, "csv_") else csv_(docs / "20-accesos" / "usuarios.csv", usuarios)
     tabla(docs / "20-accesos" / "invitados", invitados, not e["excel"])
     tabla(docs / "20-accesos" / "facultades-pago", pagos, not e["excel"])
@@ -467,6 +482,8 @@ def guillermo(e: dict, docs: Path) -> tuple[dict, list]:
     if not siembra:
         base[1] = base[1] + ["vpn-01", "ws-finanzas-01"]     # en el control, la VPN y la estación se escanean en la ventana
         base[2] = base[2] + ["vpn-01"]
+        base[1].remove("prueba-07")                           # y en el control no hay equipos fuera del inventario
+        base[2].remove("prueba-07")
     # Defender lista vulnerabilidades, no equipos (F-09): sin filas informativas, y la cobertura no se calcula.
     defender = e["escaner"] == "defender-json"
     hallazgos = [
@@ -509,7 +526,8 @@ def guillermo(e: dict, docs: Path) -> tuple[dict, list]:
                      ("vuln_closed_without_rescan", f"cierre:{n('correo-01')}:{cve(12005)}"),
                      ("vuln_past_sla", f"sla:{n('ad-01')}:{cve(12006)}")]
         if not defender:
-            esperado += [("asset_not_scanned", f"cobertura:{n('vpn-01')}"), ("asset_not_scanned", f"cobertura:{n('ws-finanzas-01')}")]
+            esperado += [("asset_not_scanned", f"cobertura:{n('vpn-01')}"), ("asset_not_scanned", f"cobertura:{n('ws-finanzas-01')}"),
+                         ("asset_not_in_inventory", f"inventario:{n('prueba-07')}")]   # el equipo de pruebas que nadie inventarió
     cab = CABECERAS.get(e["escaner"])
     sev = SEV_TEXTO[e["escaner"]]
     ip = {x: f"10.20.0.{i + 10}" for i, x in enumerate(activos + ["prueba-07"])}
