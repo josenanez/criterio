@@ -2,7 +2,7 @@
 
 # criterio-ciso · the family design
 
-**Status: stable, launched (version 1.0.0).** The twenty-nine commands, the ten skills and the calculation
+**Status: stable, launched (version 1.0.0).** The thirty commands, the eleven skills and the calculation
 engine are built on the common core; the engine passes its deterministic test against the banking,
 retail, healthcare and technology material (`tests/criterio-ciso/`), and the first round with the agents,
 on all six entities, raises 100 of 100 signals and none extra. Scope in [ADR 0023](../../docs/decisions/0023-la-familia-ciso.md) (Spanish).
@@ -100,6 +100,9 @@ the engine lists them and every report says which it excluded.
 | `exception_expired` | A control exception is still active after it expired |
 | `exception_without_approval` | A control exception does not record who approved it |
 | `exception_without_owner` | A control exception has no owner |
+| `guest_account_inactive` | An enabled guest account has not signed in for longer than the threshold, or never did |
+| `guest_account_unowned` | An enabled guest account is not in the guest register, has no sponsor or has expired |
+| `payment_sod_conflict` | The same identity can initiate and approve payments in the same system |
 
 **Guillermo · Vulnerabilities**
 
@@ -158,8 +161,9 @@ does not open credentials, keys or backups.
 | 5 | `third-parties` | The third-party register in `00-referencia/` and the period record | Each critical third party against how often its security must be assessed: the latest assessment in the record, its result and when the next one was due | The critical third parties with an overdue assessment or none at all, with their citation |
 | 6 | `risk-register` | The risk register in `40-riesgos/` | Each risk with its decision; the accepted ones against their review date. The agent never accepts or closes a risk | The acceptances past their review date, with who accepted them and their row |
 | 7 | `exceptions-check` | `10-controles/excepciones`: each exception with its control, owner, approval and expiry | Compares each active exception with its expiry and looks for its approval and owner | Each exception with its control, status and compensating control |
-| 8 | `security-wake` | The state and the new documents | If there are new documents or a week has passed, the full review; if there are open signals, their group's report; a question somebody left in Rostrum | What ran and why, or that nothing was due |
-| 9 | `share-findings` | The local trail of this agent's runs, in `.criterio/corridas/` | The code builds a summary with no data —the plugin and its version, each command with how many times it ran and its median duration, each signal by its code with how many times it came up— and always asks whether you want to share it; nothing is sent (decision 0025) | The summary as is and, with a yes, the link to the repository's finding template, which the person opens |
+| 8 | `identity-check` | `20-accesos/`: the directory's user export, the guest register and the payment authority matrix | Compares each enabled guest with its sponsor, its expiry and its last sign-in, and looks for whoever both initiates and approves payments | Each guest with its owner and its use, and each payment duty conflict |
+| 9 | `security-wake` | The state and the new documents | If there are new documents or a week has passed, the full review; if there are open signals, their group's report; a question somebody left in Rostrum | What ran and why, or that nothing was due |
+| 10 | `share-findings` | The local trail of this agent's runs, in `.criterio/corridas/` | The code builds a summary with no data —the plugin and its version, each command with how many times it ran and its median duration, each signal by its code with how many times it came up— and always asks whether you want to share it; nothing is sent (decision 0025) | The summary as is and, with a yes, the link to the repository's finding template, which the person opens |
 <!-- /ciso:comandos-alexis -->
 
 ## Guillermo's commands, in order of importance

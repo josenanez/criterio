@@ -52,6 +52,7 @@ carry —a period, a project, a path—, the command itself asks for it.
 | Governance and controls · Critical third parties | `/criterio-security:third-parties` | Cada tercero crítico contra la frecuencia de su evaluación de seguridad: la vencida y la que nunca se hizo |
 | Governance and controls · The risk register | `/criterio-security:risk-register` | Cada aceptación de riesgo contra su fecha de revisión: la que venció |
 | Governance and controls · Exceptions | `/criterio-security:exceptions-check` | Las excepciones a los controles vencidas, sin aprobación o sin responsable |
+| Governance and controls · Identities from outside | `/criterio-security:identity-check` | Guest accounts that are inactive or without an owner, and identities that can both initiate and approve payments |
 | Sharing · Share findings | `/criterio-security:share-findings` | Builds a data-free summary of what this agent ran in this folder and asks whether you want to share it; nothing is sent |
 
 ## The other agents of the family

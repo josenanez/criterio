@@ -52,11 +52,14 @@
           "agentes": [
             "alexis"
           ],
-          "es": "Las revisiones de acceso de cada sistema, con el sistema y la fecha en el nombre",
-          "en": "Each system's access reviews, with the system and the date in the name",
+          "es": "Las revisiones de acceso de cada sistema, con el sistema y la fecha en el nombre; la exportación de usuarios del directorio, el registro de invitados y las facultades de pago",
+          "en": "Each system's access reviews, with the system and the date in the name; the directory's user export, the guest register and the payment authority matrix",
           "patrones": [
             "^revision_accesos",
-            "^access_review"
+            "^access_review",
+            "^usuarios",
+            "^invitados",
+            "^facultades_pago"
           ]
         },
         {

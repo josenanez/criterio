@@ -399,6 +399,14 @@
    "key": "responsable:ex_04"
   },
   {
+   "signal": "guest_account_unowned",
+   "key": "invitado:consultor_erp_seg_test_ext_seg_test"
+  },
+  {
+   "signal": "payment_sod_conflict",
+   "key": "pagos:jefe_tesoreria:banca_empresarial"
+  },
+  {
    "signal": "vuln_past_sla",
    "key": "sla:seg_web_01:CVE-2099-12001"
   },

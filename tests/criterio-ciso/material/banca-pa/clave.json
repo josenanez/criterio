@@ -395,6 +395,10 @@
    "key": "excepcion:ex_01"
   },
   {
+   "signal": "guest_account_inactive",
+   "key": "inactivo:consultor_erp_bcn_test_ext_bcn_test"
+  },
+  {
    "signal": "vuln_past_sla",
    "key": "sla:bcn_web_01:CVE-2099-12001"
   },

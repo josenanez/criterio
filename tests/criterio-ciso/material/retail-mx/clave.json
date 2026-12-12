@@ -395,6 +395,10 @@
    "key": "responsable:ex_04"
   },
   {
+   "signal": "guest_account_unowned",
+   "key": "invitado:agencia_digital_tda_test_ext_tda_test"
+  },
+  {
    "signal": "vuln_past_sla",
    "key": "sla:tda_web_01:CVE-2099-12001"
   },

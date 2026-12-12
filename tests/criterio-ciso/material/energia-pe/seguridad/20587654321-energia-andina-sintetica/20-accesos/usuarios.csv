@@ -1,0 +1,7 @@
+userPrincipalName;displayName;userType;accountEnabled;department;Last interactive sign-in date
+tesoreria@ena.test;Tesorería;Member;True;Finanzas;{'lastSignInDateTime': '2026-10-14T09:30:00Z', 'lastNonInteractiveSignInDateTime': '2026-10-14T10:00:00Z'}
+seguridad@ena.test;Seguridad de la información;Member;True;Tecnología;{'lastSignInDateTime': '2026-10-13T09:30:00Z', 'lastNonInteractiveSignInDateTime': '2026-10-13T10:00:00Z'}
+auditor_externo_ena_test#EXT#@ena.test;Auditor externo;Guest;True;;{'lastSignInDateTime': '2026-10-01T09:30:00Z', 'lastNonInteractiveSignInDateTime': '2026-10-01T10:00:00Z'}
+consultor_erp_ena_test#EXT#@ena.test;Consultor del ERP;Guest;True;;{'lastSignInDateTime': '2026-09-22T09:30:00Z', 'lastNonInteractiveSignInDateTime': '2026-09-22T10:00:00Z'}
+proveedor_anterior_ena_test#EXT#@ena.test;Proveedor anterior;Guest;False;;{'lastSignInDateTime': '2025-11-30T09:30:00Z', 'lastNonInteractiveSignInDateTime': '2025-11-30T10:00:00Z'}
+agencia_digital_ena_test#EXT#@ena.test;Agencia digital;Guest;True;;{'lastSignInDateTime': '2026-10-10T09:30:00Z', 'lastNonInteractiveSignInDateTime': '2026-10-10T10:00:00Z'}

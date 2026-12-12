@@ -1,0 +1,6 @@
+userPrincipalName;displayName;userType;accountEnabled;department;Last interactive sign-in date
+tesoreria@acs.test;Tesorería;Member;True;Finanzas;2026-10-14
+seguridad@acs.test;Seguridad de la información;Member;True;Tecnología;2026-10-13
+auditor_externo_acs_test#EXT#@acs.test;Auditor externo;Guest;True;;2026-10-01
+consultor_erp_acs_test#EXT#@acs.test;Consultor del ERP;Guest;True;;2026-09-22
+proveedor_anterior_acs_test#EXT#@acs.test;Proveedor anterior;Guest;False;;2025-11-30

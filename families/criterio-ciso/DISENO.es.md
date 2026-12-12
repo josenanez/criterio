@@ -2,7 +2,7 @@
 
 # criterio-ciso · el diseño de la familia
 
-**Estado: estable, lanzada (versión 1.0.0).** Los veintinueve comandos, los diez skills y el motor de cálculo
+**Estado: estable, lanzada (versión 1.0.0).** Los treinta comandos, los once skills y el motor de cálculo
 se construyen sobre el núcleo común; el motor pasa su prueba determinista contra el material de banca,
 retail, salud y tecnología (`tests/criterio-ciso/`), y la primera ronda con los agentes, sobre las seis
 entidades, levanta 100 de 100 señales y ninguna de más. Alcance en [ADR 0023](../../docs/decisions/0023-la-familia-ciso.md).
@@ -100,6 +100,9 @@ fuera por omisión: el motor los lista y cada reporte dice cuáles excluyó.
 | `exception_expired` | Una excepción a un control sigue vigente después de su vencimiento |
 | `exception_without_approval` | Una excepción a un control no registra quién la aprobó |
 | `exception_without_owner` | Una excepción a un control no tiene responsable |
+| `guest_account_inactive` | Una cuenta de invitado habilitada no inicia sesión hace más del umbral, o nunca lo hizo |
+| `guest_account_unowned` | Una cuenta de invitado habilitada no está en el registro de invitados, no tiene patrocinador o ya venció |
+| `payment_sod_conflict` | La misma identidad puede iniciar y aprobar pagos en el mismo sistema |
 
 **Guillermo · Las vulnerabilidades**
 
@@ -159,8 +162,9 @@ llaves ni respaldos.
 | 5 | `third-parties` | El registro de terceros de `00-referencia/` y la ficha del periodo | Cada tercero crítico contra la frecuencia de su evaluación de seguridad: la última de la ficha, su resultado y cuándo tocaba la siguiente | Los terceros críticos con la evaluación vencida o sin ninguna, con su cita |
 | 6 | `risk-register` | El registro de riesgos de `40-riesgos/` | Cada riesgo con su decisión; los aceptados contra su fecha de revisión. El agente no acepta ni cierra un riesgo | Las aceptaciones que pasaron su fecha de revisión, con quién las aceptó y su fila |
 | 7 | `exceptions-check` | `10-controles/excepciones`: cada excepción con su control, responsable, aprobación y vencimiento | Compara cada excepción vigente con su vencimiento y busca su aprobación y su responsable | Cada excepción con su control, su estado y su control compensatorio |
-| 8 | `security-wake` | El estado y los documentos nuevos | Si hay documentos nuevos o pasó una semana, la revisión completa; si hay señales abiertas, el reporte de su grupo; una pregunta que alguien dejó en Rostrum | Qué corrió y por qué, o que no tocaba nada |
-| 9 | `share-findings` | El rastro local de las corridas de este agente, en `.criterio/corridas/` | El código arma un resumen sin datos —el plugin y su versión, cada comando con cuántas veces corrió y su duración mediana, cada señal por su código con cuántas veces salió— y pregunta siempre si se quiere compartir; nada se envía (decisión 0025) | El resumen tal cual y, con un sí, el enlace a la plantilla de hallazgo del repositorio, que abre la persona |
+| 8 | `identity-check` | `20-accesos/`: la exportación de usuarios del directorio, el registro de invitados y las facultades de pago | Compara cada invitado habilitado con su patrocinador, su vencimiento y su último inicio de sesión, y busca quién inicia y aprueba pagos a la vez | Cada invitado con su dueño y su uso, y cada conflicto de funciones de pago |
+| 9 | `security-wake` | El estado y los documentos nuevos | Si hay documentos nuevos o pasó una semana, la revisión completa; si hay señales abiertas, el reporte de su grupo; una pregunta que alguien dejó en Rostrum | Qué corrió y por qué, o que no tocaba nada |
+| 10 | `share-findings` | El rastro local de las corridas de este agente, en `.criterio/corridas/` | El código arma un resumen sin datos —el plugin y su versión, cada comando con cuántas veces corrió y su duración mediana, cada señal por su código con cuántas veces salió— y pregunta siempre si se quiere compartir; nada se envía (decisión 0025) | El resumen tal cual y, con un sí, el enlace a la plantilla de hallazgo del repositorio, que abre la persona |
 <!-- /ciso:comandos-alexis -->
 
 ## Los comandos de Guillermo, en orden de importancia

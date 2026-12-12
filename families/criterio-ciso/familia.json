@@ -240,6 +240,21 @@
           "exception_without_approval",
           "exception_without_owner"
         ]
+      },
+      {
+        "es": [
+          "Las identidades de afuera",
+          "Invitados inactivos o sin dueño, e identidades que inician y aprueban pagos"
+        ],
+        "en": [
+          "Identities from outside",
+          "Guests that are inactive or without an owner, and identities that initiate and approve payments"
+        ],
+        "senales": [
+          "guest_account_inactive",
+          "guest_account_unowned",
+          "payment_sod_conflict"
+        ]
       }
     ]
   },
@@ -435,8 +450,26 @@
           }
         },
         {
-          "id": "security-wake",
+          "id": "identity-check",
           "n": 8,
+          "es": {
+            "etiqueta": "Las identidades de afuera",
+            "entrada": "`20-accesos/`: la exportación de usuarios del directorio, el registro de invitados y las facultades de pago",
+            "proceso": "Compara cada invitado habilitado con su patrocinador, su vencimiento y su último inicio de sesión, y busca quién inicia y aprueba pagos a la vez",
+            "reporte": "Cada invitado con su dueño y su uso, y cada conflicto de funciones de pago",
+            "entrega": "Ningún invitado sin dueño ni inactivo, y nadie que inicie y apruebe sus propios pagos"
+          },
+          "en": {
+            "etiqueta": "Identities from outside",
+            "entrada": "`20-accesos/`: the directory's user export, the guest register and the payment authority matrix",
+            "proceso": "Compares each enabled guest with its sponsor, its expiry and its last sign-in, and looks for whoever both initiates and approves payments",
+            "reporte": "Each guest with its owner and its use, and each payment duty conflict",
+            "entrega": "No guest without an owner or inactive, and nobody who initiates and approves their own payments"
+          }
+        },
+        {
+          "id": "security-wake",
+          "n": 9,
           "es": {
             "etiqueta": "Qué toca hoy",
             "entrada": "El estado y los documentos nuevos",
@@ -454,7 +487,7 @@
         },
         {
           "id": "share-findings",
-          "n": 9,
+          "n": 10,
           "es": {
             "etiqueta": "Compartir hallazgos",
             "entrada": "El rastro local de las corridas de este agente, en `.criterio/corridas/`",
@@ -521,6 +554,21 @@
           "id": "exception_without_owner",
           "es": "Una excepción a un control no tiene responsable",
           "en": "A control exception has no owner"
+        },
+        {
+          "id": "guest_account_inactive",
+          "es": "Una cuenta de invitado habilitada no inicia sesión hace más del umbral, o nunca lo hizo",
+          "en": "An enabled guest account has not signed in for longer than the threshold, or never did"
+        },
+        {
+          "id": "guest_account_unowned",
+          "es": "Una cuenta de invitado habilitada no está en el registro de invitados, no tiene patrocinador o ya venció",
+          "en": "An enabled guest account is not in the guest register, has no sponsor or has expired"
+        },
+        {
+          "id": "payment_sod_conflict",
+          "es": "La misma identidad puede iniciar y aprobar pagos en el mismo sistema",
+          "en": "The same identity can initiate and approve payments in the same system"
         }
       ],
       "area": "seguridad",
@@ -1001,6 +1049,10 @@
     "control-evidence-record": {
       "es": "Cómo se lleva a la ficha la evidencia de un control, una revisión de accesos y la evaluación de un tercero: qué cuenta como evidencia, la fecha que cubre y la cita",
       "en": "How a control's evidence, an access review and a third-party assessment go into the record: what counts as evidence, the date it covers and the citation"
+    },
+    "external-identities": {
+      "es": "Las cuentas de invitado y las funciones de pago contra su dueño, su uso y la segregación",
+      "en": "Guest accounts and payment duties against their owner, their use and segregation"
     },
     "incident-record": {
       "es": "Cómo se lleva un incidente a la ficha: su severidad, la detección, la contención y el cierre con su hora, los datos personales y los clientes afectados, cada notificación con su constancia y su revisión posterior",

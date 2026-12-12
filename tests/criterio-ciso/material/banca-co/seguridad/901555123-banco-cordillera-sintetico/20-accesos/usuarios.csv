@@ -1,0 +1,6 @@
+userPrincipalName;displayName;userType;accountEnabled;department;Last interactive sign-in date
+tesoreria@bco.test;Tesorería;Member;True;Finanzas;2026-10-14
+seguridad@bco.test;Seguridad de la información;Member;True;Tecnología;2026-10-13
+auditor_externo_bco_test#EXT#@bco.test;Auditor externo;Guest;True;;2026-10-01
+consultor_erp_bco_test#EXT#@bco.test;Consultor del ERP;Guest;True;;2026-05-20
+proveedor_anterior_bco_test#EXT#@bco.test;Proveedor anterior;Guest;False;;2025-11-30

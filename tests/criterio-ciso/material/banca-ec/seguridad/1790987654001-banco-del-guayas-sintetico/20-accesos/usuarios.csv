@@ -1,0 +1,6 @@
+userPrincipalName;displayName;userType;accountEnabled;department;Last interactive sign-in date
+tesoreria@bgs.test;Tesorería;Member;True;Finanzas;{'lastSignInDateTime': '2026-10-14T09:30:00Z', 'lastNonInteractiveSignInDateTime': '2026-10-14T10:00:00Z'}
+seguridad@bgs.test;Seguridad de la información;Member;True;Tecnología;{'lastSignInDateTime': '2026-10-13T09:30:00Z', 'lastNonInteractiveSignInDateTime': '2026-10-13T10:00:00Z'}
+auditor_externo_bgs_test#EXT#@bgs.test;Auditor externo;Guest;True;;{'lastSignInDateTime': '2026-10-01T09:30:00Z', 'lastNonInteractiveSignInDateTime': '2026-10-01T10:00:00Z'}
+consultor_erp_bgs_test#EXT#@bgs.test;Consultor del ERP;Guest;True;;{'lastSignInDateTime': '2026-09-22T09:30:00Z', 'lastNonInteractiveSignInDateTime': '2026-09-22T10:00:00Z'}
+proveedor_anterior_bgs_test#EXT#@bgs.test;Proveedor anterior;Guest;False;;{'lastSignInDateTime': '2025-11-30T09:30:00Z', 'lastNonInteractiveSignInDateTime': '2025-11-30T10:00:00Z'}

@@ -402,6 +402,14 @@
    "key": "excepcion:ex_01"
   },
   {
+   "signal": "guest_account_inactive",
+   "key": "inactivo:soporte_remoto_cli_test_ext_cli_test"
+  },
+  {
+   "signal": "guest_account_unowned",
+   "key": "invitado:auditor_externo_cli_test_ext_cli_test"
+  },
+  {
    "signal": "vuln_past_sla",
    "key": "sla:cli_web_01:CVE-2099-12001"
   },

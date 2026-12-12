@@ -328,6 +328,27 @@
       ]
     },
     {
+      "id": "identidades",
+      "titulo": "Las identidades",
+      "fuentes": [
+        {
+          "id": "F-12",
+          "fuente": "Microsoft Learn · Download a list of users in the Microsoft Entra admin center",
+          "version": "La documentación en línea de Microsoft Entra ID",
+          "enlaces": [
+            [
+              "learn.microsoft.com",
+              "https://learn.microsoft.com/en-us/entra/identity/users/users-bulk-download"
+            ]
+          ],
+          "consultada": "2026-12-12",
+          "estado": "verificada",
+          "nota": "Confirmados los atributos de la descarga de usuarios: userPrincipalName, displayName, objectId, userType, jobTitle, department y accountEnabled, entre otros. La descarga mejorada (en vista previa) permite exportar además «Last interactive sign-in date» y «Last non-interactive sign-in date»; una columna que sale de una propiedad compuesta se exporta como la propiedad entera, así que el último inicio de sesión llega como la propiedad signInActivity con todos sus campos. La descarga no trae el patrocinador de un invitado: el patrocinador sale del registro de invitados de la organización",
+          "uso": "La exportación de usuarios del directorio: Alexis distingue los invitados por userType Guest, descarta las cuentas con accountEnabled falso y toma el último inicio de sesión interactivo"
+        }
+      ]
+    },
+    {
       "id": "paises",
       "titulo": "La normativa de cada país",
       "fuentes": [

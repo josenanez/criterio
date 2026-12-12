@@ -492,6 +492,7 @@ SEVERIDAD = {
     "incident_without_review": 3,
     "backup_gap_over_rpo": 1, "pentest_finding_past_sla": 1, "pentest_closed_without_retest": 2,
     "exception_expired": 1, "exception_without_approval": 2, "exception_without_owner": 3,
+    "guest_account_inactive": 2, "guest_account_unowned": 2, "payment_sod_conflict": 1,
 }
 N.SEVERIDAD.update(SEVERIDAD)
 
@@ -697,6 +698,8 @@ def alexis(cfg: dict, periodo: str, hoy: dt.date) -> dict:
     for f in sorted(carpeta.iterdir()) if carpeta.is_dir() else []:
         if not f.is_file() or f.suffix.lower() not in (".xlsx", ".csv") or f.name.startswith((".", "~$")):
             continue
+        if norm(f.stem).startswith(IDENTIDADES_ARCHIVOS):   # las identidades de afuera tienen su propio lector
+            continue
         t = Hoja(f, ["usuario", "decision"], ["sistema", "fecha_ejecucion", "fecha_revision", "estado", "rol", "revisor"], ALIAS_REVISION_ACCESOS,
                  cols.get("access_reviews"))
         if t.faltan:
@@ -784,6 +787,9 @@ def alexis(cfg: dict, periodo: str, hoy: dt.date) -> dict:
     exc_ = excepciones(cfg, hoy)
     al += exc_["alertas"]
     no_proc += exc_["no_procesado"]
+    idn_ = identidades(cfg, hoy)
+    al += idn_["alertas"]
+    no_proc += idn_["no_procesado"]
     partes = {
         "security-scan": {"evidencia": len(ficha.get("evidence") or []), "revisiones": len(ficha.get("access_reviews") or []),
                           "evaluaciones": len(ficha.get("third_party_assessments") or []), "excluidos": excl},
@@ -793,6 +799,7 @@ def alexis(cfg: dict, periodo: str, hoy: dt.date) -> dict:
         "third-parties": {"terceros": terceros},
         "risk-register": {"riesgos": riesgos},
         "exceptions-check": {"excepciones": exc_["excepciones"]},
+        "identity-check": {"invitados": idn_["invitados"], "conflictos": idn_["conflictos"], "sin": idn_["sin"]},
     }
     vence = sorted(({"fecha": c["vence"], "que": tx('{0} · la evidencia vence', c['control']), "caso": c["control"], "estado": "pendiente", "comando": "control-evidence"}
                     for c in controles if c["vence"] and 0 <= (fecha(c["vence"]) - hoy).days <= 30)
@@ -853,6 +860,99 @@ def excepciones(cfg: dict, hoy: dt.date) -> dict:
                                          responsable=x.get("responsable") or None, clave=f"aprobacion:{k}"))
         if not (x.get("responsable") or "").strip():
             out["alertas"].append(alerta("exception_without_owner", tx('{0} ({1}): no tiene responsable', x['excepcion'], x['control']), cita, clave=f"responsable:{k}"))
+    return out
+
+
+# Las identidades de afuera (external-identities): la exportación de usuarios del directorio —la
+# de Microsoft Entra ID, F-12—, el registro de invitados y las facultades de pago, en `20-accesos/`.
+IDENTIDADES_ARCHIVOS = ("usuarios", "invitados", "facultades_pago")
+ALIAS_USUARIOS = {"cuenta": ["userprincipalname", "user_principal_name", "cuenta", "usuario", "upn", "correo"],
+                  "tipo": ["usertype", "user_type", "tipo", "tipo_de_usuario"],
+                  "nombre": ["displayname", "display_name", "nombre"],
+                  "habilitada": ["accountenabled", "account_enabled", "habilitada", "activa", "enabled"],
+                  "ultimo": ["last_interactive_sign_in_date", "signinactivity", "sign_in_activity", "ultimo_inicio_de_sesion", "ultimo_ingreso"]}
+ALIAS_INVITADOS = {"cuenta": ["cuenta", "usuario", "userprincipalname", "invitado", "correo"],
+                   "patrocinador": ["patrocinador", "sponsor", "responsable", "dueno"],
+                   "vence": ["vence", "vencimiento", "expira", "expiry", "hasta"]}
+ALIAS_FACULTADES = {"identidad": ["identidad", "usuario", "cuenta", "tercero", "identity"],
+                    "sistema": ["sistema", "aplicacion", "system"],
+                    "inicia": ["inicia", "crea", "initiates", "origina"],
+                    "aprueba": ["aprueba", "approves", "autoriza"]}
+SI = ("si", "sí", "s", "x", "yes", "y", "true", "verdadero", "1")
+
+
+def _fecha_dentro(v) -> dt.date | None:
+    """Una fecha, o la primera fecha ISO dentro de un valor compuesto: Entra exporta el último inicio
+    de sesión como la propiedad signInActivity entera."""
+    d = fecha(v)
+    if d or not v:
+        return d
+    m = re.search(r"(\d{4}-\d{2}-\d{2})", str(v))
+    return fecha(m.group(1)) if m else None
+
+
+def identidades(cfg: dict, hoy: dt.date) -> dict:
+    docs = cfg["_docs"]
+    out = {"invitados": [], "conflictos": [], "alertas": [], "no_procesado": [], "sin": []}
+    dias = int((cfg.get("identity") or {}).get("guest_inactive_days", 90))
+    cols = cfg.get("columns") or {}
+    registro = {}
+    fr = N.buscar(docs / "20-accesos", "invitados")
+    if fr:
+        t = Hoja(fr[0], ["cuenta"], ["patrocinador", "vence"], ALIAS_INVITADOS, cols.get("guests"))
+        if t.faltan:
+            out["no_procesado"].append({"archivo": rel(t.ruta, docs), "motivo": tx('faltan las columnas {0}', ', '.join(t.faltan))})
+        for x in t.filas:
+            registro[norm(x["cuenta"])] = (x, t.cita(x, docs))
+    else:
+        out["sin"].append("invitados")
+    fu = N.buscar(docs / "20-accesos", "usuarios")
+    if fu:
+        t = Hoja(fu[0], ["cuenta", "tipo"], ["nombre", "habilitada", "ultimo"], ALIAS_USUARIOS, cols.get("users"))
+        if t.faltan:
+            out["no_procesado"].append({"archivo": rel(t.ruta, docs), "motivo": tx('faltan las columnas {0}', ', '.join(t.faltan))})
+        else:
+            con_ultimo = "ultimo" in t.mapa
+            for x in t.filas:
+                if norm(x.get("tipo") or "") != "guest":
+                    continue
+                if norm(x.get("habilitada") or "true") in ("false", "falso", "no", "0", "deshabilitada"):
+                    continue
+                cuenta, cita, k = x["cuenta"], t.cita(x, docs), norm(x["cuenta"])
+                ult = _fecha_dentro(x.get("ultimo")) if con_ultimo else None
+                reg = registro.get(k)
+                patro = (reg[0].get("patrocinador") or "").strip() if reg else ""
+                ve = fecha(reg[0].get("vence")) if reg else None
+                out["invitados"].append({"cuenta": cuenta, "ultimo": iso(ult), "patrocinador": patro or None, "vence": iso(ve)})
+                if con_ultimo and (not ult or (hoy - ult).days > dias):
+                    texto = (tx('{0}: invitado habilitado sin inicio de sesión desde el {1}; el umbral es de {2} días', cuenta, iso(ult), dias) if ult
+                             else tx('{0}: invitado habilitado que nunca inició sesión', cuenta))
+                    out["alertas"].append(alerta("guest_account_inactive", texto, cita, dias=(hoy - ult).days if ult else None, clave=f"inactivo:{k}"))
+                if not reg:
+                    out["alertas"].append(alerta("guest_account_unowned", tx('{0}: invitado habilitado que no está en el registro de invitados', cuenta), cita, clave=f"invitado:{k}"))
+                elif not patro:
+                    out["alertas"].append(alerta("guest_account_unowned", tx('{0}: invitado sin patrocinador en el registro', cuenta), [cita, reg[1]], clave=f"invitado:{k}"))
+                elif ve and ve < hoy:
+                    out["alertas"].append(alerta("guest_account_unowned", tx('{0}: el registro lo daba de alta hasta el {1} y sigue habilitado', cuenta, iso(ve)),
+                                                 [cita, reg[1]], responsable=patro, dias=(hoy - ve).days, clave=f"invitado:{k}"))
+            if not con_ultimo:
+                out["no_procesado"].append({"archivo": rel(t.ruta, docs), "motivo": tx('la exportación no trae el último inicio de sesión: la inactividad de los invitados no se compara')})
+    else:
+        out["sin"].append("usuarios")
+    ff = N.buscar(docs / "20-accesos", "facultades_pago")
+    if ff:
+        t = Hoja(ff[0], ["identidad", "inicia", "aprueba"], ["sistema"], ALIAS_FACULTADES, cols.get("payment_duties"))
+        if t.faltan:
+            out["no_procesado"].append({"archivo": rel(t.ruta, docs), "motivo": tx('faltan las columnas {0}', ', '.join(t.faltan))})
+        else:
+            for x in t.filas:
+                if norm(x.get("inicia") or "") in SI and norm(x.get("aprueba") or "") in SI:
+                    sis = x.get("sistema") or "—"
+                    out["conflictos"].append({"identidad": x["identidad"], "sistema": sis})
+                    out["alertas"].append(alerta("payment_sod_conflict", tx('{0} puede iniciar y aprobar pagos en {1}', x['identidad'], sis), t.cita(x, docs),
+                                                 clave=f"pagos:{norm(x['identidad'])}:{norm(sis)}"))
+    else:
+        out["sin"].append("facultades-pago")
     return out
 
 
@@ -1417,6 +1517,7 @@ SENALES_DE = {
     "continuity-tests": {"continuity_test_overdue", "restore_test_overdue"},
     "pentest-check": {"pentest_finding_past_sla", "pentest_closed_without_retest"},
     "exceptions-check": {"exception_expired", "exception_without_approval", "exception_without_owner"},
+    "identity-check": {"guest_account_inactive", "guest_account_unowned", "payment_sod_conflict"},
     "backup-check": {"backup_gap_over_rpo"},
 }
 
@@ -1432,6 +1533,18 @@ def _si(b) -> str:
 
 def _cuerpo(r: dict, comando: str, p: dict | None) -> list[str]:
     l: list[str] = []
+    if comando == "identity-check" and p:
+        if p["invitados"]:
+            l += [tx('| Invitado | Último inicio de sesión | Patrocinador | Vence |'), "|---|---|---|---|"]
+            l += [f"| {x['cuenta']} | {x['ultimo'] or '—'} | {x['patrocinador'] or '—'} | {x['vence'] or '—'} |" for x in p["invitados"]]
+            l.append("")
+        if p["conflictos"]:
+            l += [tx('| Identidad | Sistema | Inicia y aprueba pagos |'), "|---|---|---|"]
+            l += [f"| {x['identidad']} | {x['sistema']} | {tv('sí')} |" for x in p["conflictos"]]
+            l.append("")
+        if p["sin"]:
+            l += [tx('Sin {0} en `20-accesos/`: eso no se compara.', ', '.join(tv(s) for s in p['sin'])), ""]
+        return l
     if comando == "exceptions-check" and p:
         if p["excepciones"]:
             l += [tx('| Excepción | Control | Responsable | Aprobada por | Vence | Estado | Control compensatorio |'), "|---|---|---|---|---|---|---|"]
@@ -1901,6 +2014,32 @@ def selftest() -> int:
         ok("excepciones: la vencida, la que no tiene responsable y la que no tiene aprobación; la cerrada no",
            sorted((a["signal"], a["key"]) for a in re_["alertas"]),
            [("exception_expired", "excepcion:ex_1"), ("exception_without_approval", "aprobacion:ex_3"), ("exception_without_owner", "responsable:ex_2")])
+        (ds / "20-accesos").mkdir(exist_ok=True)
+        (ds / "20-accesos" / "usuarios.csv").write_text(
+            "userPrincipalName,displayName,userType,accountEnabled,Last interactive sign-in date\n"
+            "ana@banco.test,Ana,Member,True,\n"
+            "consultor_ext#EXT#@banco.test,Consultor,Guest,True,\"{'lastSignInDateTime': '2026-04-02T10:00:00Z'}\"\n"
+            "auditor_ext#EXT#@banco.test,Auditor,Guest,True,2026-09-20\n"
+            "soporte_ext#EXT#@banco.test,Soporte,Guest,True,2026-09-25\n"
+            "viejo_ext#EXT#@banco.test,Viejo,Guest,False,2025-01-01\n"
+            "nuevo_ext#EXT#@banco.test,Nuevo,Guest,True,\n", encoding="utf-8")
+        (ds / "20-accesos" / "invitados.csv").write_text("cuenta;patrocinador;vence\nconsultor_ext#EXT#@banco.test;Gerente de TI;2027-03-31\n"
+                                                         "auditor_ext#EXT#@banco.test;;2027-01-31\nsoporte_ext#EXT#@banco.test;Operaciones;2026-08-31\n"
+                                                         "nuevo_ext#EXT#@banco.test;Riesgos;2027-06-30\n", encoding="utf-8")
+        (ds / "20-accesos" / "facultades-pago.csv").write_text("identidad;sistema;inicia;aprueba\ntesorero1;banca empresarial;sí;no\n"
+                                                               "jefe_tesoreria;banca empresarial;sí;sí\nproveedor_nomina;ERP;no;sí\n", encoding="utf-8")
+        ri_ = identidades({"_docs": ds}, dt.date(2026, 10, 1))
+        ok("identidades: el invitado inactivo y el que nunca entró, el sin patrocinador, el vencido y el que no está en el registro; quien inicia y aprueba pagos; el deshabilitado no",
+           sorted((a["signal"], a["key"]) for a in ri_["alertas"]),
+           [("guest_account_inactive", "inactivo:consultor_ext_ext_banco_test"), ("guest_account_inactive", "inactivo:nuevo_ext_ext_banco_test"),
+            ("guest_account_unowned", "invitado:auditor_ext_ext_banco_test"), ("guest_account_unowned", "invitado:soporte_ext_ext_banco_test"),
+            ("payment_sod_conflict", "pagos:jefe_tesoreria:banca_empresarial")])
+        (ds / "20-accesos" / "usuarios.csv").write_text("userPrincipalName,userType,accountEnabled\nsin_registro#EXT#@banco.test,Guest,True\n", encoding="utf-8")
+        ri_ = identidades({"_docs": ds}, dt.date(2026, 10, 1))
+        ok("identidades: sin la columna del último inicio de sesión no se compara la inactividad, y lo dice; el que no está en el registro sí",
+           ([(a["signal"], a["key"]) for a in ri_["alertas"] if a["signal"] != "payment_sod_conflict"], len(ri_["no_procesado"])), ([("guest_account_unowned", "invitado:sin_registro_ext_banco_test")], 1))
+        for f in ("usuarios.csv", "invitados.csv", "facultades-pago.csv"):
+            (ds / "20-accesos" / f).unlink()
         rp_ = pentest({"_docs": ds, "vulnerability": {"sla_days": {"critica": 15, "alta": 30, "media": 90}}}, dt.date(2026, 10, 1))
         ok("pentest: el crítico vencido y el cerrado sin retest", sorted((a["signal"], a["key"]) for a in rp_["alertas"]),
            [("pentest_closed_without_retest", "retest:pt_3"), ("pentest_finding_past_sla", "pentest:pt_1")])

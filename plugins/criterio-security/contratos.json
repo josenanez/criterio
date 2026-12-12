@@ -414,6 +414,45 @@
     "sembrado": "tests/criterio-ciso: las excepciones de cada entidad con su clave",
     "esperado": "las señales de la clave del comando, ninguna de más; en los controles, ninguna"
    }
+  },
+  "identity-check": {
+   "funcion": "Cada cuenta de invitado contra su patrocinador, su vencimiento y su último inicio de sesión, y cada identidad contra las funciones de pago que tiene.",
+   "entrada": {
+    "argumento": "[AAAA-MM] o vacío",
+    "lee": [
+     "config",
+     "20-accesos/usuarios",
+     "20-accesos/invitados",
+     "20-accesos/facultades-pago"
+    ]
+   },
+   "salida": {
+    "muestra": "Cada invitado con su patrocinador, su vencimiento y su último inicio de sesión, y cada identidad que inicia y aprueba pagos",
+    "escribe": [
+     "<estado>/seguridad/<AAAA-MM>/resultados.json",
+     "<estado>/seguridad/<AAAA-MM>/reporte-identity-check.md",
+     "<estado>/corridas/salida-identity-check.md"
+    ]
+   },
+   "reglas": {
+    "skills": [
+     "external-identities"
+    ],
+    "script": [
+     "corrida",
+     "reporte",
+     "terminos"
+    ],
+    "calcula": true
+   },
+   "corrida": {
+    "caso": true,
+    "tambien": []
+   },
+   "prueba": {
+    "sembrado": "tests/criterio-ciso: los usuarios, los invitados y las facultades de pago de cada entidad con su clave",
+    "esperado": "las señales de la clave del comando, ninguna de más; en los controles, ninguna"
+   }
   }
  },
  "skills": {
@@ -459,6 +498,15 @@
     "exception_expired",
     "exception_without_approval",
     "exception_without_owner"
+   ]
+  },
+  "external-identities": {
+   "decide": "Qué invitado está inactivo o sin dueño, y qué identidad inicia y aprueba pagos.",
+   "escribe": [],
+   "alimenta": [
+    "guest_account_inactive",
+    "guest_account_unowned",
+    "payment_sod_conflict"
    ]
   }
  },

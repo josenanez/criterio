@@ -230,6 +230,9 @@ PENTEST = {"banca-co": ["pentest_vencido", "pentest_sin_retest"], "salud-pe": ["
 # Las excepciones a los controles (policy-exceptions).
 EXCEPCIONES = {"banca-co": ["vencida", "sin_aprobacion"], "retail-mx": ["sin_responsable"], "salud-pe": ["vencida"], "seguros-cl": ["sin_aprobacion", "sin_responsable"],
                "banca-pa": ["vencida"], "energia-pe": ["sin_responsable"]}
+# Las identidades de afuera (external-identities): invitados del directorio, su registro y las facultades de pago.
+IDENTIDADES = {"banca-co": ["inactivo", "pagos"], "retail-mx": ["no_registro"], "salud-pe": ["sin_patrocinador", "nunca"],
+               "seguros-cl": ["vencido", "pagos"], "banca-pa": ["inactivo"], "energia-pe": ["no_registro"]}
 RESPALDOS = {"banca-co": ["brecha_respaldo"], "retail-mx": ["sistema_sin_respaldo"], "tecnologia-cl": ["brecha_respaldo"], "energia-pe": ["brecha_respaldo", "sistema_sin_respaldo"],
              "banca-pa": ["sistema_sin_respaldo"], "oil-gas-co": ["brecha_respaldo"], "logistica-co": ["sistema_sin_respaldo"]}
 
@@ -345,7 +348,57 @@ def alexis(e: dict, docs: Path) -> tuple[dict, list]:
             exc.append(["EX-04", "A.5.15", "", "Gerente de tecnología", "2027-03-31", "vigente", ""])
             esperado.append(("exception_without_owner", "responsable:ex_04"))
         tabla(docs / "10-controles" / "excepciones", exc, not e["excel"])
+        identidades(e, docs, esperado)
     return ficha, esperado
+
+
+def identidades(e: dict, docs: Path, esperado: list) -> None:
+    """La exportación de usuarios de Entra ID (F-12) siempre en CSV, como la descarga el portal; el
+    registro de invitados y las facultades de pago, en el formato de la entidad. La entidad de Tenable
+    exporta el último inicio de sesión como la propiedad signInActivity entera."""
+    sx = IDENTIDADES.get(e["carpeta"], [])
+    dom = f"{e['pref']}.test"
+    compuesto = e["escaner"] == "tenable-csv"
+    k = lambda c: S.norm(c)  # noqa: E731
+    def ultimo(f):
+        return f"{{'lastSignInDateTime': '{f}T09:30:00Z', 'lastNonInteractiveSignInDateTime': '{f}T10:00:00Z'}}" if (compuesto and f) else f
+    usuarios = [["userPrincipalName", "displayName", "userType", "accountEnabled", "department", "Last interactive sign-in date"],
+                [f"tesoreria@{dom}", "Tesorería", "Member", "True", "Finanzas", ultimo("2026-10-14")],
+                [f"seguridad@{dom}", "Seguridad de la información", "Member", "True", "Tecnología", ultimo("2026-10-13")],
+                [f"auditor_externo_{dom.replace('.', '_')}#EXT#@{dom}", "Auditor externo", "Guest", "True", "", ultimo("2026-10-01")],
+                [f"consultor_erp_{dom.replace('.', '_')}#EXT#@{dom}", "Consultor del ERP", "Guest", "True", "", ultimo("2026-09-22")],
+                [f"proveedor_anterior_{dom.replace('.', '_')}#EXT#@{dom}", "Proveedor anterior", "Guest", "False", "", ultimo("2025-11-30")]]  # deshabilitado: no se compara
+    invitados = [["cuenta", "patrocinador", "vence"],
+                 [usuarios[3][0], "Contraloría", "2027-03-31"],
+                 [usuarios[4][0], "Gerente de tecnología", "2027-01-31"]]
+    pagos = [["identidad", "sistema", "inicia", "aprueba"],
+             ["analista_tesoreria", "Banca empresarial", "Sí", "No"],
+             ["jefe_tesoreria", "Banca empresarial", "No", "Sí"],
+             ["proveedor_nomina", "ERP", "Sí", "No"]]
+    if "inactivo" in sx:
+        usuarios[4][5] = ultimo("2026-05-20")
+        esperado.append(("guest_account_inactive", f"inactivo:{k(usuarios[4][0])}"))
+    if "nunca" in sx:
+        c = f"soporte_remoto_{dom.replace('.', '_')}#EXT#@{dom}"
+        usuarios.append([c, "Soporte remoto", "Guest", "True", "", ""])
+        invitados.append([c, "Operaciones de TI", "2027-02-28"])
+        esperado.append(("guest_account_inactive", f"inactivo:{k(c)}"))
+    if "no_registro" in sx:
+        c = f"agencia_digital_{dom.replace('.', '_')}#EXT#@{dom}"
+        usuarios.append([c, "Agencia digital", "Guest", "True", "", ultimo("2026-10-10")])
+        esperado.append(("guest_account_unowned", f"invitado:{k(c)}"))
+    if "sin_patrocinador" in sx:
+        invitados[1][1] = ""
+        esperado.append(("guest_account_unowned", f"invitado:{k(usuarios[3][0])}"))
+    if "vencido" in sx:
+        invitados[2][2] = "2026-08-31"
+        esperado.append(("guest_account_unowned", f"invitado:{k(usuarios[4][0])}"))
+    if "pagos" in sx:
+        pagos[2][2] = "Sí"
+        esperado.append(("payment_sod_conflict", f"pagos:{k('jefe_tesoreria')}:{k('Banca empresarial')}"))
+    S.N.csv_(docs / "20-accesos" / "usuarios.csv", usuarios) if hasattr(S.N, "csv_") else csv_(docs / "20-accesos" / "usuarios.csv", usuarios)
+    tabla(docs / "20-accesos" / "invitados", invitados, not e["excel"])
+    tabla(docs / "20-accesos" / "facultades-pago", pagos, not e["excel"])
 
 
 # ================================================================ Guillermo

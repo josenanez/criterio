@@ -1,0 +1,6 @@
+userPrincipalName;displayName;userType;accountEnabled;department;Last interactive sign-in date
+tesoreria@ccm.test;Tesorería;Member;True;Finanzas;2026-10-14
+seguridad@ccm.test;Seguridad de la información;Member;True;Tecnología;2026-10-13
+auditor_externo_ccm_test#EXT#@ccm.test;Auditor externo;Guest;True;;2026-10-01
+consultor_erp_ccm_test#EXT#@ccm.test;Consultor del ERP;Guest;True;;2026-09-22
+proveedor_anterior_ccm_test#EXT#@ccm.test;Proveedor anterior;Guest;False;;2025-11-30

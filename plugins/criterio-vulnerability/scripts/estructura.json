@@ -34,7 +34,10 @@
           "carpeta": "20-accesos",
           "patrones": [
             "^revision_accesos",
-            "^access_review"
+            "^access_review",
+            "^usuarios",
+            "^invitados",
+            "^facultades_pago"
           ]
         },
         {

@@ -399,6 +399,14 @@
    "key": "aprobacion:ex_02"
   },
   {
+   "signal": "guest_account_inactive",
+   "key": "inactivo:consultor_erp_bco_test_ext_bco_test"
+  },
+  {
+   "signal": "payment_sod_conflict",
+   "key": "pagos:jefe_tesoreria:banca_empresarial"
+  },
+  {
    "signal": "vuln_past_sla",
    "key": "sla:bco_web_01:CVE-2099-12001"
   },
