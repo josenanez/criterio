@@ -1,0 +1,31 @@
+{
+  "n": 13,
+  "agente": "tomas",
+  "comando": "budget-scan",
+  "argumento": "",
+  "inicio": "2026-12-12T12:52:51",
+  "estado": "success",
+  "error": false,
+  "segundos": 25,
+  "turnos": 12,
+  "tokens": 346282,
+  "tokens_salida": 2655,
+  "costo_usd": 0.16479590000000002,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/corridas/presupuesto/2026-12-12-budget-scan-1.html",
+      ".criterio/corridas/presupuesto/2026-12-12-budget-scan-1.md",
+      ".criterio/en-curso/<sesion>.json",
+      "estado-finanzas/900123456-banco-andino/corridas/2026-10-06-budget-scan-1.md",
+      "estado-finanzas/900123456-banco-andino/corridas/salida-budget-scan.md",
+      "estado-finanzas/900123456-banco-andino/presupuesto/2026/reporte-budget-scan.md"
+    ],
+    "modificados": [
+      ".criterio/corridas/presupuesto/corridas.json",
+      "estado-finanzas/900123456-banco-andino/corridas.json",
+      "estado-finanzas/900123456-banco-andino/indice.json"
+    ],
+    "borrados": []
+  }
+}

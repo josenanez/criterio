@@ -1,0 +1,28 @@
+{
+  "entidad": "Banco Andino",
+  "agentes": [
+    "aurea",
+    "clara",
+    "tomas"
+  ],
+  "tokens": 2289230,
+  "senales": {
+    "esperadas": 23,
+    "acertadas": 23,
+    "de_mas": [],
+    "faltantes": []
+  },
+  "extraccion": {
+    "campos": 8,
+    "bien": 8,
+    "mal": []
+  },
+  "idioma": {
+    "pedido": "en",
+    "configuracion": [
+      "en"
+    ],
+    "reportes": 6,
+    "en_ingles": 6
+  }
+}

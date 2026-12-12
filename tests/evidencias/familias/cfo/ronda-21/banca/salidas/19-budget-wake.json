@@ -1,0 +1,34 @@
+{
+  "n": 19,
+  "agente": "tomas",
+  "comando": "budget-wake",
+  "argumento": "",
+  "inicio": "2026-12-12T12:55:39",
+  "estado": "success",
+  "error": false,
+  "segundos": 24,
+  "turnos": 8,
+  "tokens": 239037,
+  "tokens_salida": 2779,
+  "costo_usd": 0.1417547,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/corridas/presupuesto/2026-12-12-budget-wake-1.html",
+      ".criterio/corridas/presupuesto/2026-12-12-budget-wake-1.md",
+      ".criterio/en-curso/<sesion>.json",
+      "estado-finanzas/900123456-banco-andino/corridas/2026-10-06-budget-scan-2.md",
+      "estado-finanzas/900123456-banco-andino/corridas/2026-10-06-budget-wake-1.md",
+      "estado-finanzas/900123456-banco-andino/corridas/2026-10-06-forecast-2.md",
+      "estado-finanzas/900123456-banco-andino/corridas/2026-10-06-variance-report-2.md",
+      "estado-finanzas/900123456-banco-andino/corridas/salida-budget-wake.md"
+    ],
+    "modificados": [
+      ".criterio/corridas/presupuesto/corridas.json",
+      "estado-finanzas/900123456-banco-andino/corridas.json",
+      "estado-finanzas/900123456-banco-andino/presupuesto/2026/reporte-forecast.md",
+      "estado-finanzas/900123456-banco-andino/presupuesto/2026/reporte-variance-report.md"
+    ],
+    "borrados": []
+  }
+}

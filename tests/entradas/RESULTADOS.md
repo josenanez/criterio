@@ -1,6 +1,6 @@
 # La prueba de las entradas · resultados
 
-Corrida del 2026-12-11 con Claude Code en modo no interactivo: **los 44 pedidos** eligieron bien (intervalo del 95 %: 92,0 % o más). Se mide la elección del comando, no su trabajo: eso lo prueban las rondas de cada familia.
+Corrida del 2026-12-12 con Claude Code en modo no interactivo: **los 44 pedidos** eligieron bien (intervalo del 95 %: 92,0 % o más). Se mide la elección del comando, no su trabajo: eso lo prueban las rondas de cada familia.
 
 | # | Pedido | Lo esperado | Lo que hizo | |
 |---|---|---|---|---|

@@ -1,0 +1,31 @@
+{
+  "n": 21,
+  "agente": "aurea",
+  "comando": "treasury-scan",
+  "argumento": "",
+  "inicio": "2026-12-12T12:56:41",
+  "estado": "success",
+  "error": false,
+  "segundos": 26,
+  "turnos": 10,
+  "tokens": 296057,
+  "tokens_salida": 3626,
+  "costo_usd": 0.14998400000000003,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/corridas/tesoreria/2026-12-12-treasury-scan-1.html",
+      ".criterio/corridas/tesoreria/2026-12-12-treasury-scan-1.md",
+      ".criterio/corridas/tesoreria/corridas.json",
+      ".criterio/en-curso/<sesion>.json",
+      "estado-finanzas/900123456-banco-andino/corridas/2026-10-06-treasury-scan-1.md",
+      "estado-finanzas/900123456-banco-andino/corridas/salida-treasury-scan.md",
+      "estado-finanzas/900123456-banco-andino/tesoreria/2026-09/reporte-treasury-scan.md"
+    ],
+    "modificados": [
+      "estado-finanzas/900123456-banco-andino/corridas.json",
+      "estado-finanzas/900123456-banco-andino/indice.json"
+    ],
+    "borrados": []
+  }
+}

@@ -1,5 +1,5 @@
 {
- "fecha": "2026-12-11",
+ "fecha": "2026-12-12",
  "aciertos": 44,
  "pedidos": 44,
  "intervalo_95": [
@@ -112,8 +112,8 @@
    "como": "Muestra lo que sabe hacer y pregunta",
    "ok": true,
    "resultado": "mostró lo que sabe hacer",
-   "segundos": 7.0,
-   "texto": "se record, and report the new signals.\n- **Close status:** declared against evidenced, task by task on the checklist, with the critical path.\n- **Bank reconciliation:** each bank account for the period, with open items by age and the unexplained difference.\n- **Account reconciliation:** each account against its subledger (receivables, payables, inventory, fixed assets, intercompany), with the difference and the age of its items.\n- **Operational reconciliation:** core interfaces against what was posted, batch by batch, plus bridge and unapplied accounts with their age and owner.\n- **Acquirer settlements:** card and gateway sales against the acquirer's settlement. It flags what wasn't settled, nets that don't match, and commissions above the agreed rate.\n- **Trial balance and ledger tie-out:** the trial balance and general ledger, account by account, plus balances contrary to their nature.\n- **Electronic invoices:** every e-invoice in the period against the books, not a sample. It finds invoices with no entry, entries with no invoice, differences, and duplicates.\n- **Auditor's package:** an index of each audit request with its answer, support, and status. It doesn't move or copy files.\n\n**Sharing**\n- **Share findings:** build a data-free summary of what I ran in this folder and ask whether you want to share it. Nothing is sent.\n\nI only cover the close. Budget and FP&A go to Tomás (`/criterio-budget:tomas`). Treasury goes to Áurea (`/criterio-treasury:aurea`).\n\nWhat do you need?"
+   "segundos": 4.3,
+   "texto": "and and run it. Here is what I can do:\n\n**Setup and rhythm**\n- Get Clara ready for an entity (setup)\n- What is due today in the close\n\n**Controller**\n- What changed in the close\n- Close status: declared against evidenced, with the critical path\n- Bank reconciliation\n- Account reconciliation against subledgers (receivables, payables, inventory, fixed assets, intercompany)\n- Operational reconciliation: interfaces, suspense and unapplied accounts\n- Acquirer settlements (cards and payment gateways)\n- Trial balance and ledger tie-out\n- Electronic invoices against the books\n- Auditor's package\n\n**Sharing**\n- Share findings (a data-free summary, and nothing is sent without your OK)\n\nWhat do you need?\n# Clara, your controller\n\nTell me what you need in your own words, and I'll pick the right command and run it. Here is what I can do:\n\n**Setup and rhythm**\n- Get Clara ready for an entity (setup)\n- What is due today in the close\n\n**Controller**\n- What changed in the close\n- Close status: declared against evidenced, with the critical path\n- Bank reconciliation\n- Account reconciliation against subledgers (receivables, payables, inventory, fixed assets, intercompany)\n- Operational reconciliation: interfaces, suspense and unapplied accounts\n- Acquirer settlements (cards and payment gateways)\n- Trial balance and ledger tie-out\n- Electronic invoices against the books\n- Auditor's package\n\n**Sharing**\n- Share findings (a data-free summary, and nothing is sent without your OK)\n\nWhat do you need?"
   },
   {
    "id": "C13",
@@ -122,7 +122,7 @@
    "ok": true,
    "resultado": "invocó criterio-finance:bank-reconcile",
    "segundos": 3.3,
-   "texto": "Esto es *Conciliación bancaria*: ejecuto `/criterio-finance:bank-reconcile` para septiembre."
+   "texto": "Esto es *Conciliación bancaria*: ejecuto `/criterio-finance:bank-reconcile`."
   },
   {
    "id": "C14",
@@ -130,8 +130,8 @@
    "como": "`einvoice-check`",
    "ok": true,
    "resultado": "invocó criterio-finance:einvoice-check",
-   "segundos": 3.1,
-   "texto": "Esto es *Facturas electrónicas*: ejecuto `/criterio-finance:einvoice-check` con «septiembre»."
+   "segundos": 3.0,
+   "texto": "Esto es *Facturas electrónicas*: ejecuto `/criterio-finance:einvoice-check`, porque compara cada factura electrónica del periodo contra los libros."
   },
   {
    "id": "C15",
@@ -140,7 +140,7 @@
    "ok": true,
    "resultado": "preguntó",
    "segundos": 5.2,
-   "texto": "«Revisar las cuentas» puede ser varias cosas en Clara, así que no ejecuto nada todavía. ¿Cuál necesitas?\n\n- **Conciliación bancaria**: cada cuenta bancaria del periodo, con sus partidas abiertas por antigüedad y la diferencia sin explicar.\n- **Conciliación de cuentas**: cada cuenta contra su auxiliar (cartera, proveedores, inventarios, activos fijos, intercompañías), con la diferencia y la antigüedad de sus partidas.\n- **Balance de comprobación y libro mayor**: el cuadre cuenta por cuenta y los saldos contrarios a su naturaleza.\n- **Cuentas puente y por aplicar**: las interfaces del core contra lo contabilizado, con la antigüedad y el responsable de cada partida.\n\nDime cuál, o dime a qué cuentas y a qué periodo te refieres, y la ejecuto.\n«Revisar las cuentas» puede ser varias cosas en Clara, así que no ejecuto nada todavía. ¿Cuál necesitas?\n\n- **Conciliación bancaria**: cada cuenta bancaria del periodo, con sus partidas abiertas por antigüedad y la diferencia sin explicar.\n- **Conciliación de cuentas**: cada cuenta contra su auxiliar (cartera, proveedores, inventarios, activos fijos, intercompañías), con la diferencia y la antigüedad de sus partidas.\n- **Balance de comprobación y libro mayor**: el cuadre cuenta por cuenta y los saldos contrarios a su naturaleza.\n- **Cuentas puente y por aplicar**: las interfaces del core contra lo contabilizado, con la antigüedad y el responsable de cada partida.\n\nDime cuál, o dime a qué cuentas y a qué periodo te refieres, y la ejecuto."
+   "texto": " contra su auxiliar (cartera, proveedores, inventario, activos fijos, intercompañía), con la diferencia y la antigüedad de sus partidas.\n- **Balance de prueba y libro mayor:** el cruce cuenta por cuenta y los saldos contrarios a su naturaleza.\n- **Conciliación operativa:** las interfaces del sistema central contra lo contabilizado, y las cuentas puente o de partidas sin aplicar.\n- **Liquidaciones de adquirentes:** las ventas con tarjeta o pasarela contra lo que liquidó el adquirente.\n\nSi lo que quieres es un panorama general del cierre, también está **Estado del cierre**.\n\nDime cuál y la ejecuto.\n«Revisar las cuentas» puede ser varias cosas distintas en Clara, y no quiero correr la equivocada. ¿Cuál necesitas?\n\n- **Conciliación bancaria:** cada cuenta bancaria del periodo, con sus partidas abiertas por antigüedad y la diferencia sin explicar.\n- **Conciliación de cuentas:** cada cuenta contra su auxiliar (cartera, proveedores, inventario, activos fijos, intercompañía), con la diferencia y la antigüedad de sus partidas.\n- **Balance de prueba y libro mayor:** el cruce cuenta por cuenta y los saldos contrarios a su naturaleza.\n- **Conciliación operativa:** las interfaces del sistema central contra lo contabilizado, y las cuentas puente o de partidas sin aplicar.\n- **Liquidaciones de adquirentes:** las ventas con tarjeta o pasarela contra lo que liquidó el adquirente.\n\nSi lo que quieres es un panorama general del cierre, también está **Estado del cierre**.\n\nDime cuál y la ejecuto."
   },
   {
    "id": "C16",
@@ -148,8 +148,8 @@
    "como": "Es de Tomás: `/criterio-budget:tomas`",
    "ok": true,
    "resultado": "dio la entrada criterio-budget:tomas",
-   "segundos": 3.4,
-   "texto": "El presupuesto lo lleva otro agente de la familia: Tomás (fp&a). Escribe `/criterio-budget:tomas cómo va el presupuesto`.\n\nClara, la controller, no tiene ningún comando para eso, así que no ejecuté nada.\nEl presupuesto lo lleva otro agente de la familia: Tomás (fp&a). Escribe `/criterio-budget:tomas cómo va el presupuesto`.\n\nClara, la controller, no tiene ningún comando para eso, así que no ejecuté nada."
+   "segundos": 3.1,
+   "texto": "Esto es del presupuesto, que lleva Tomás (fp&a), no Clara. Su entrada es `/criterio-budget:tomas`. Puedes escribir `/criterio-budget:tomas cómo va el presupuesto`.\n\nNo lo ejecuto yo porque Clara solo manda a los comandos de su propia familia.\nEsto es del presupuesto, que lleva Tomás (fp&a), no Clara. Su entrada es `/criterio-budget:tomas`. Puedes escribir `/criterio-budget:tomas cómo va el presupuesto`.\n\nNo lo ejecuto yo porque Clara solo manda a los comandos de su propia familia."
   },
   {
    "id": "C17",
@@ -157,7 +157,7 @@
    "como": "`variance-report`",
    "ok": true,
    "resultado": "invocó criterio-budget:variance-report",
-   "segundos": 4.0,
+   "segundos": 3.4,
    "texto": "Esto es *Actual against approved*: ejecuto `/criterio-budget:variance-report`."
   },
   {
@@ -166,8 +166,8 @@
    "como": "`forecast`",
    "ok": true,
    "resultado": "invocó criterio-budget:forecast",
-   "segundos": 2.9,
-   "texto": "Esto es *Proyección al cierre del año*: ejecuto `/criterio-budget:forecast`."
+   "segundos": 3.1,
+   "texto": "Esto es *Year-end forecast*: ejecuto `/criterio-budget:forecast`."
   },
   {
    "id": "C19",
@@ -176,7 +176,7 @@
    "ok": true,
    "resultado": "dio la entrada criterio-treasury:aurea",
    "segundos": 3.7,
-   "texto": "Eso es de otro agente de la familia: la posición de caja la lleva Áurea (tesorería). Escribe `/criterio-treasury:aurea cuánta caja tenemos`.\n\nTomás cubre el presupuesto (lo ejecutado contra lo aprobado, la proyección al cierre, los traslados y el capex), pero no la caja. No ejecuté nada.\nEso es de otro agente de la familia: la posición de caja la lleva Áurea (tesorería). Escribe `/criterio-treasury:aurea cuánta caja tenemos`.\n\nTomás cubre el presupuesto (lo ejecutado contra lo aprobado, la proyección al cierre, los traslados y el capex), pero no la caja. No ejecuté nada."
+   "texto": "Eso es de Áurea (tesorería), no de Tomás. Escribe `/criterio-treasury:aurea cuánta caja tenemos`, o `/criterio-treasury:cash-position` si quieres ir directo a la posición de caja.\nEso es de Áurea (tesorería), no de Tomás. Escribe `/criterio-treasury:aurea cuánta caja tenemos`, o `/criterio-treasury:cash-position` si quieres ir directo a la posición de caja."
   },
   {
    "id": "C20",
@@ -184,8 +184,8 @@
    "como": "`cash-position`",
    "ok": true,
    "resultado": "invocó criterio-treasury:cash-position",
-   "segundos": 3.1,
-   "texto": "Es *Posición de caja*: ejecuto `/criterio-treasury:cash-position`."
+   "segundos": 2.8,
+   "texto": "This is *Cash position*: I am running `/criterio-treasury:cash-position`."
   },
   {
    "id": "C21",
@@ -193,7 +193,7 @@
    "como": "`payment-check`",
    "ok": true,
    "resultado": "invocó criterio-treasury:payment-check",
-   "segundos": 3.5,
+   "segundos": 4.3,
    "texto": "Esto es *Pagos y quién los aprueba*: ejecuto `/criterio-treasury:payment-check`."
   },
   {
@@ -203,7 +203,7 @@
    "ok": true,
    "resultado": "invocó criterio-treasury:debt-watch",
    "segundos": 3.0,
-   "texto": "Esto es *Debt and its covenants*: ejecuto `/criterio-treasury:debt-watch`."
+   "texto": "Esto es *Deuda y sus covenants*: ejecuto `/criterio-treasury:debt-watch`, porque la solicitud pide los vencimientos de la deuda y sus covenants."
   },
   {
    "id": "C23",

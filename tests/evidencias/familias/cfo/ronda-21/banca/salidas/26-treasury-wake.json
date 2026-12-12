@@ -1,0 +1,26 @@
+{
+  "n": 26,
+  "agente": "aurea",
+  "comando": "treasury-wake",
+  "argumento": "",
+  "inicio": "2026-12-12T12:58:37",
+  "estado": "success",
+  "error": false,
+  "segundos": 9,
+  "turnos": 3,
+  "tokens": 93726,
+  "tokens_salida": 676,
+  "costo_usd": 0.0862725,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/corridas/tesoreria/2026-12-12-treasury-wake-1.html",
+      ".criterio/corridas/tesoreria/2026-12-12-treasury-wake-1.md",
+      ".criterio/en-curso/<sesion>.json"
+    ],
+    "modificados": [
+      ".criterio/corridas/tesoreria/corridas.json"
+    ],
+    "borrados": []
+  }
+}

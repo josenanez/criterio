@@ -1,0 +1,31 @@
+{
+  "n": 2,
+  "agente": "clara",
+  "comando": "close-scan",
+  "argumento": "",
+  "inicio": "2026-12-12T13:02:48",
+  "estado": "success",
+  "error": false,
+  "segundos": 25,
+  "turnos": 10,
+  "tokens": 311599,
+  "tokens_salida": 3034,
+  "costo_usd": 0.15786100000000003,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/corridas/finanzas/2026-12-12-close-scan-1.html",
+      ".criterio/corridas/finanzas/2026-12-12-close-scan-1.md",
+      ".criterio/en-curso/<sesion>.json",
+      "estado-finanzas/900000001-distribuidora-control/cierre/2026-09/reporte-close-scan.md",
+      "estado-finanzas/900000001-distribuidora-control/corridas/2026-10-06-close-scan-1.md",
+      "estado-finanzas/900000001-distribuidora-control/corridas/salida-close-scan.md",
+      "estado-finanzas/900000001-distribuidora-control/indice.json"
+    ],
+    "modificados": [
+      ".criterio/corridas/finanzas/corridas.json",
+      "estado-finanzas/900000001-distribuidora-control/corridas.json"
+    ],
+    "borrados": []
+  }
+}

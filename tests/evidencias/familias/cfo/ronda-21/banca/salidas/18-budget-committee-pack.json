@@ -1,0 +1,30 @@
+{
+  "n": 18,
+  "agente": "tomas",
+  "comando": "budget-committee-pack",
+  "argumento": "",
+  "inicio": "2026-12-12T12:55:03",
+  "estado": "success",
+  "error": false,
+  "segundos": 36,
+  "turnos": 12,
+  "tokens": 352751,
+  "tokens_salida": 5104,
+  "costo_usd": 0.19296400000000002,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/corridas/presupuesto/2026-12-12-budget-committee-pack-1.html",
+      ".criterio/corridas/presupuesto/2026-12-12-budget-committee-pack-1.md",
+      ".criterio/en-curso/<sesion>.json",
+      "estado-finanzas/900123456-banco-andino/corridas/2026-10-06-budget-committee-pack-1.md",
+      "estado-finanzas/900123456-banco-andino/corridas/salida-budget-committee-pack.md",
+      "estado-finanzas/900123456-banco-andino/presupuesto/2026/reporte-budget-committee-pack.md"
+    ],
+    "modificados": [
+      ".criterio/corridas/presupuesto/corridas.json",
+      "estado-finanzas/900123456-banco-andino/corridas.json"
+    ],
+    "borrados": []
+  }
+}

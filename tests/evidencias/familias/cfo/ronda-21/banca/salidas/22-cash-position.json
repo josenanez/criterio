@@ -1,0 +1,29 @@
+{
+  "n": 22,
+  "agente": "aurea",
+  "comando": "cash-position",
+  "argumento": "",
+  "inicio": "2026-12-12T12:57:07",
+  "estado": "success",
+  "error": false,
+  "segundos": 21,
+  "turnos": 9,
+  "tokens": 224274,
+  "tokens_salida": 2483,
+  "costo_usd": 0.1250201,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/corridas/tesoreria/2026-12-12-cash-position-1.html",
+      ".criterio/corridas/tesoreria/2026-12-12-cash-position-1.md",
+      ".criterio/en-curso/<sesion>.json",
+      "estado-finanzas/900123456-banco-andino/corridas/2026-10-06-cash-position-1.md",
+      "estado-finanzas/900123456-banco-andino/corridas/salida-cash-position.md"
+    ],
+    "modificados": [
+      ".criterio/corridas/tesoreria/corridas.json",
+      "estado-finanzas/900123456-banco-andino/corridas.json"
+    ],
+    "borrados": []
+  }
+}

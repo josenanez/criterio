@@ -1,0 +1,30 @@
+{
+  "n": 17,
+  "agente": "tomas",
+  "comando": "capex-check",
+  "argumento": "",
+  "inicio": "2026-12-12T12:54:41",
+  "estado": "success",
+  "error": false,
+  "segundos": 22,
+  "turnos": 7,
+  "tokens": 225021,
+  "tokens_salida": 2695,
+  "costo_usd": 0.12961160000000002,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/corridas/presupuesto/2026-12-12-capex-check-1.html",
+      ".criterio/corridas/presupuesto/2026-12-12-capex-check-1.md",
+      ".criterio/en-curso/<sesion>.json",
+      "estado-finanzas/900123456-banco-andino/corridas/2026-10-06-capex-check-1.md",
+      "estado-finanzas/900123456-banco-andino/corridas/salida-capex-check.md",
+      "estado-finanzas/900123456-banco-andino/presupuesto/2026/reporte-capex-check.md"
+    ],
+    "modificados": [
+      ".criterio/corridas/presupuesto/corridas.json",
+      "estado-finanzas/900123456-banco-andino/corridas.json"
+    ],
+    "borrados": []
+  }
+}

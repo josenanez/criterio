@@ -1,0 +1,30 @@
+{
+  "n": 5,
+  "agente": "clara",
+  "comando": "account-reconcile",
+  "argumento": "",
+  "inicio": "2026-12-12T12:49:29",
+  "estado": "success",
+  "error": false,
+  "segundos": 23,
+  "turnos": 7,
+  "tokens": 227838,
+  "tokens_salida": 2841,
+  "costo_usd": 0.1345835,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/corridas/finanzas/2026-12-12-account-reconcile-1.html",
+      ".criterio/corridas/finanzas/2026-12-12-account-reconcile-1.md",
+      ".criterio/en-curso/<sesion>.json",
+      "estado-finanzas/900123456-banco-andino/cierre/2026-09/reporte-account-reconcile.md",
+      "estado-finanzas/900123456-banco-andino/corridas/2026-10-06-account-reconcile-1.md",
+      "estado-finanzas/900123456-banco-andino/corridas/salida-account-reconcile.md"
+    ],
+    "modificados": [
+      ".criterio/corridas/finanzas/corridas.json",
+      "estado-finanzas/900123456-banco-andino/corridas.json"
+    ],
+    "borrados": []
+  }
+}
