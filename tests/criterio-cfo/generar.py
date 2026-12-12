@@ -393,7 +393,7 @@ def a_excel(origen: Path, destino: Path) -> None:
     S = 'xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"'
     R = 'xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"'
     rel = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships'
-    with zipfile.ZipFile(destino, "w", zipfile.ZIP_DEFLATED) as z:
+    with FMT._zip(destino) as z:
         z.writestr(FMT._fijo("[Content_Types].xml"),
                    '<?xml version="1.0" encoding="UTF-8"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">'
                    '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>'

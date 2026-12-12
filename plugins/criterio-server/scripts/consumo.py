@@ -164,7 +164,7 @@ def selftest() -> int:
     reg = {"agentes": [{"plugin": "criterio-finance", "familia": "cfo", "id": "clara"}],
            "familias": [{"sigla": "cfo"}]}
     with tempfile.TemporaryDirectory() as t:
-        t = Path(t)
+        t = Path(t).resolve()  # en macOS el temporal es un enlace (/var → /private/var)
         raiz = t / "org.trabajo"
         (raiz / "finanzas").mkdir(parents=True)
         base = t / "projects"
