@@ -44,7 +44,7 @@ import formatos as FMT  # noqa: E402  (Word y PDF sin dependencias, los mismos d
 SALIDA = AQUI / "material"
 PERIODO, ANIO, HOY = "2026-09", "2026", "2026-10-06"
 # La tasa del IVA de cada país sale de su registro (paises.json), como todo lo que cambia de un país a otro.
-TASA = {c: f["iva"] for c, f in F.FACTURA.items()}
+TASA = {c: f["iva"] for c, f in F.FACTURA.items() if f}
 
 def ruc(tipo: int, semilla: int, i: int) -> str:
     """Un RUC ficticio de once dígitos con su dígito verificador por módulo 11 (pesos 5 4 3 2 7 6 5 4

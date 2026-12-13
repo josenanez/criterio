@@ -406,6 +406,30 @@
      "fuente": "F-15"
     }
    }
+  },
+  {
+   "codigo": "US",
+   "nombre": {
+    "es": "Estados Unidos",
+    "en": "United States"
+   },
+   "id_fiscal": "EIN",
+   "moneda": "USD",
+   "decimal": ".",
+   "factura": null,
+   "contratacion_publica": null
+  },
+  {
+   "codigo": "CA",
+   "nombre": {
+    "es": "Canadá",
+    "en": "Canada"
+   },
+   "id_fiscal": "BN",
+   "moneda": "CAD",
+   "decimal": ".",
+   "factura": null,
+   "contratacion_publica": null
   }
  ]
 }

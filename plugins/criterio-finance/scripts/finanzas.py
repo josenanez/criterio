@@ -763,8 +763,8 @@ DEFECTOS = {
 # Lo propio de la familia CFO en cada país viene de su registro (paises.json): la factura
 # electrónica —su lector, su fuente técnica, el nombre de su clave única— y la tolerancia de los
 # cuadres. Cada lector dice de qué país es por su nombre, no por un código escrito aquí.
-FACTURA = {c: p["factura"] for c, p in N.PAISES.items()}
-PAIS_DEL_LECTOR = {f["lector"]: c for c, f in FACTURA.items()}
+FACTURA = {c: p.get("factura") or {} for c, p in N.PAISES.items()}
+PAIS_DEL_LECTOR = {f["lector"]: c for c, f in FACTURA.items() if f}
 
 
 def tolerancias(cfg: dict) -> tuple[float, float]:
@@ -3306,7 +3306,7 @@ def selftest() -> int:
         _PAIS[0] = c
         ok(f"las cifras de {p['nombre']['es']} llevan su separador decimal", mon(1234567.891)[-3], p["decimal"])
     _PAIS[0] = N.POR_OMISION
-    ok("cada lector de factura es de un país del registro", sorted(PAIS_DEL_LECTOR.values()), sorted(N.PAISES))
+    ok("cada país del registro con factura electrónica tiene su lector", sorted(PAIS_DEL_LECTOR.values()), sorted(c for c, p in N.PAISES.items() if p.get("factura")))
     ca = clave_acceso("2110201101179214673900110020010000000011234567813")
     ok("la clave del ejemplo es válida", (ca["valida"], ca["tipo"], ca["ruc"], ca["serie"]), (True, "01", "1792146739001", "002001"))
     ok("una clave con un dígito cambiado no", clave_acceso("2110201101179214673900110020010000000011234567814")["valida"], False)
