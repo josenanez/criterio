@@ -23,6 +23,13 @@ Cada fila es una entidad del material corrida por los agentes con `tests/ronda_f
 | ronda-12 | [control-mx](ronda-12/control-mx/) | control · MX | alexis · enfocada: exceptions-check | 0 de 0 · 0 de más | 0 de 0 | 1.72 M |
 | ronda-12 | [seguros-cl](ronda-12/seguros-cl/) | seguros · CL | alexis · enfocada: exceptions-check | 2 de 2 · 0 de más | 0 de 0 | 1.32 M |
 | ronda-13 | [banca-co-en](ronda-13/banca-co-en/) | banca · CO | alexis · enfocada: security-setup · en inglés: 1 de 1 reportes | 10 de 10 · 0 de más | 0 de 0 | 1.58 M |
+| ronda-14 | [banca-co](ronda-14/banca-co/) | banca · CO | alexis, amparo, guillermo · enfocada: breach-check, identity-check, resilience-scan, scan-coverage, unpatchable-check, vuln-scan | 10 de 10 · 0 de más | 0 de 0 | 4.20 M |
+| ronda-14 | [banca-co-en](ronda-14/banca-co-en/) | banca · CO | alexis, amparo, guillermo · enfocada: breach-check, identity-check, resilience-scan, scan-coverage, unpatchable-check, vuln-scan · en inglés: 9 de 9 reportes | 10 de 10 · 0 de más | 0 de 0 | 4.11 M |
+| ronda-14 | [control-co](ronda-14/control-co/) | control · CO | alexis, amparo, guillermo · enfocada: breach-check, identity-check, resilience-scan, scan-coverage, unpatchable-check, vuln-scan | 0 de 0 · 0 de más | 0 de 0 | 3.86 M |
+| ronda-14 | [seguros-cl](ronda-14/seguros-cl/) | seguros · CL | alexis, amparo, guillermo · enfocada: breach-check, identity-check, resilience-scan, scan-coverage, unpatchable-check, vuln-scan | 5 de 5 · 0 de más | 0 de 0 | 3.89 M |
+| ronda-15 | [banca-co](ronda-15/banca-co/) | banca · CO | alexis, amparo, guillermo · enfocada: breach-check, identity-check, resilience-scan, scan-coverage, unpatchable-check, vuln-scan | 10 de 10 · 0 de más | 0 de 0 | 4.19 M |
+| ronda-15 | [banca-co-en](ronda-15/banca-co-en/) | banca · CO | alexis, amparo, guillermo · enfocada: breach-check, identity-check, resilience-scan, scan-coverage, unpatchable-check, vuln-scan · en inglés: 9 de 9 reportes | 10 de 10 · 0 de más | 0 de 0 | 3.80 M |
+| ronda-15 | [control-co](ronda-15/control-co/) | control · CO | alexis, amparo, guillermo · enfocada: breach-check, identity-check, resilience-scan, scan-coverage, unpatchable-check, vuln-scan | 0 de 0 · 0 de más | 0 de 0 | 3.66 M |
 | ronda-2 | [control-cl](ronda-2/control-cl/) | control · CL | alexis, amparo, guillermo | 0 de 0 · 0 de más | 8 de 8 | 4.55 M |
 | ronda-2 | [control-pe](ronda-2/control-pe/) | control · PE | alexis, amparo, guillermo | 0 de 0 · 0 de más | 8 de 8 | 5.19 M |
 | ronda-2 | [energia-pe](ronda-2/energia-pe/) | energia · PE | alexis, amparo, guillermo | 25 de 25 · 0 de más | 8 de 8 | 5.03 M |

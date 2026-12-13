@@ -1,0 +1,27 @@
+{
+  "n": 20,
+  "agente": "amparo",
+  "comando": "resilience-scan",
+  "argumento": "",
+  "inicio": "2026-12-13T15:34:14",
+  "estado": "success",
+  "error": false,
+  "segundos": 34,
+  "turnos": 20,
+  "tokens": 513095,
+  "tokens_salida": 4278,
+  "costo_usd": 0.23576079999999996,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-seguridad/900777888-cooperativa-control-sintetica/corridas/2026-10-15-resilience-scan-1.md",
+      "estado-seguridad/900777888-cooperativa-control-sintetica/corridas/salida-resilience-scan.md",
+      "estado-seguridad/900777888-cooperativa-control-sintetica/resiliencia/2026-10/reporte-resilience-scan.md"
+    ],
+    "modificados": [
+      "estado-seguridad/900777888-cooperativa-control-sintetica/corridas.json"
+    ],
+    "borrados": []
+  }
+}

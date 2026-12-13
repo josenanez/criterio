@@ -1,0 +1,30 @@
+{
+  "n": 16,
+  "agente": "guillermo",
+  "comando": "unpatchable-check",
+  "argumento": "",
+  "inicio": "2026-12-12T21:13:07",
+  "estado": "success",
+  "error": false,
+  "segundos": 22,
+  "turnos": 8,
+  "tokens": 230711,
+  "tokens_salida": 3263,
+  "costo_usd": 0.138565,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/corridas/vulnerabilidades/2026-12-12-unpatchable-check-1.html",
+      ".criterio/corridas/vulnerabilidades/2026-12-12-unpatchable-check-1.md",
+      ".criterio/en-curso/<sesion>.json",
+      "estado-seguridad/901555123-banco-cordillera-sintetico/corridas/2026-10-15-unpatchable-check-1.md",
+      "estado-seguridad/901555123-banco-cordillera-sintetico/corridas/salida-unpatchable-check.md",
+      "estado-seguridad/901555123-banco-cordillera-sintetico/vulnerabilidades/2026-10/reporte-unpatchable-check.md"
+    ],
+    "modificados": [
+      ".criterio/corridas/vulnerabilidades/corridas.json",
+      "estado-seguridad/901555123-banco-cordillera-sintetico/corridas.json"
+    ],
+    "borrados": []
+  }
+}

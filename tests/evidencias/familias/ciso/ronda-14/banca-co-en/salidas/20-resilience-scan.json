@@ -1,0 +1,30 @@
+{
+  "n": 20,
+  "agente": "amparo",
+  "comando": "resilience-scan",
+  "argumento": "",
+  "inicio": "2026-12-12T21:15:12",
+  "estado": "success",
+  "error": false,
+  "segundos": 37,
+  "turnos": 15,
+  "tokens": 415783,
+  "tokens_salida": 5701,
+  "costo_usd": 0.22552369999999997,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/corridas/resiliencia/2026-12-12-resilience-scan-1.html",
+      ".criterio/corridas/resiliencia/2026-12-12-resilience-scan-1.md",
+      ".criterio/corridas/resiliencia/corridas.json",
+      ".criterio/en-curso/<sesion>.json",
+      "estado-seguridad/901555123-banco-cordillera-sintetico/corridas/2026-10-15-resilience-scan-1.md",
+      "estado-seguridad/901555123-banco-cordillera-sintetico/corridas/salida-resilience-scan.md",
+      "estado-seguridad/901555123-banco-cordillera-sintetico/resiliencia/2026-10/reporte-resilience-scan.md"
+    ],
+    "modificados": [
+      "estado-seguridad/901555123-banco-cordillera-sintetico/corridas.json"
+    ],
+    "borrados": []
+  }
+}

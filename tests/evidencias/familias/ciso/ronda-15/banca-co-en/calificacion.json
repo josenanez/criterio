@@ -1,0 +1,36 @@
+{
+  "entidad": "Banco Cordillera Sintético",
+  "agentes": [
+    "alexis",
+    "amparo",
+    "guillermo"
+  ],
+  "tokens": 3798804,
+  "enfocada": [
+    "breach-check",
+    "identity-check",
+    "resilience-scan",
+    "scan-coverage",
+    "unpatchable-check",
+    "vuln-scan"
+  ],
+  "senales": {
+    "esperadas": 10,
+    "acertadas": 10,
+    "de_mas": [],
+    "faltantes": []
+  },
+  "extraccion": {
+    "campos": 0,
+    "bien": 0,
+    "mal": []
+  },
+  "idioma": {
+    "pedido": "en",
+    "configuracion": [
+      "en"
+    ],
+    "reportes": 9,
+    "en_ingles": 9
+  }
+}

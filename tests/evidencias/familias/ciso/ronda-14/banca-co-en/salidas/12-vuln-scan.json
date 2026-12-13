@@ -1,0 +1,31 @@
+{
+  "n": 12,
+  "agente": "guillermo",
+  "comando": "vuln-scan",
+  "argumento": "",
+  "inicio": "2026-12-12T21:12:31",
+  "estado": "success",
+  "error": false,
+  "segundos": 36,
+  "turnos": 13,
+  "tokens": 402798,
+  "tokens_salida": 5338,
+  "costo_usd": 0.211642,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/corridas/vulnerabilidades/2026-12-12-vuln-scan-1.html",
+      ".criterio/corridas/vulnerabilidades/2026-12-12-vuln-scan-1.md",
+      ".criterio/en-curso/<sesion>.json",
+      "estado-seguridad/901555123-banco-cordillera-sintetico/corridas/2026-10-15-vuln-scan-1.md",
+      "estado-seguridad/901555123-banco-cordillera-sintetico/corridas/salida-vuln-scan.md",
+      "estado-seguridad/901555123-banco-cordillera-sintetico/indice.json",
+      "estado-seguridad/901555123-banco-cordillera-sintetico/vulnerabilidades/2026-10/reporte-vuln-scan.md"
+    ],
+    "modificados": [
+      ".criterio/corridas/vulnerabilidades/corridas.json",
+      "estado-seguridad/901555123-banco-cordillera-sintetico/corridas.json"
+    ],
+    "borrados": []
+  }
+}

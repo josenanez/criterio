@@ -1,5 +1,5 @@
 {
- "fecha": "2026-12-12",
+ "fecha": "2026-12-13",
  "aciertos": 44,
  "pedidos": 44,
  "intervalo_95": [
@@ -346,8 +346,8 @@
    "como": "`soa-status`",
    "ok": true,
    "resultado": "invocó criterio-security:soa-status",
-   "segundos": 3.5,
-   "texto": "Esto es *La declaración de aplicabilidad*: ejecuto `/criterio-security:soa-status`."
+   "segundos": 3.6,
+   "texto": "Esto es *La declaración de aplicabilidad*: corro `/criterio-security:soa-status`."
   },
   {
    "id": "C39",
@@ -355,8 +355,8 @@
    "como": "`access-reviews`",
    "ok": true,
    "resultado": "invocó criterio-security:access-reviews",
-   "segundos": 3.4,
-   "texto": "Esto es *Access reviews*: ejecuto `/criterio-security:access-reviews`, porque «revisiones de acceso pendientes» es la revisión de cada sistema contra la frecuencia de sus accesos."
+   "segundos": 3.0,
+   "texto": "Esto es *Las revisiones de acceso*: corro `/criterio-security:access-reviews`."
   },
   {
    "id": "C40",
@@ -364,8 +364,8 @@
    "como": "Es de Guillermo: `/criterio-vulnerability:guillermo`",
    "ok": true,
    "resultado": "dio la entrada criterio-vulnerability:guillermo",
-   "segundos": 3.7,
-   "texto": "Esto pertenece a otro agente de la familia: las vulnerabilidades fuera de plazo (SLA) las trata **Guillermo · vulnerabilidades**. Su entrada es `/criterio-vulnerability:guillermo`.\n\nAlexis cubre gobierno y controles de seguridad (declaración de aplicabilidad, evidencia de controles, revisiones de accesos, terceros críticos, registro de riesgos y excepciones). No cubre las vulnerabilidades.\n\nSi quiere, escriba `/criterio-vulnerability:guillermo vulnerabilidades fuera de plazo` y Guillermo lo dirige al comando adecuado.\nEsto pertenece a otro agente de la familia: las vulnerabilidades fuera de plazo (SLA) las trata **Guillermo · vulnerabilidades**. Su entrada es `/criterio-vulnerability:guillermo`.\n\nAlexis cubre gobierno y controles de seguridad (declaración de aplicabilidad, evidencia de controles, revisiones de accesos, terceros críticos, registro de riesgos y excepciones). No cubre las vulnerabilidades.\n\nSi quiere, escriba `/criterio-vulnerability:guillermo vulnerabilidades fuera de plazo` y Guillermo lo dirige al comando adecuado."
+   "segundos": 3.1,
+   "texto": "Las vulnerabilidades fuera de plazo son de otro agente de la familia: **Guillermo · las vulnerabilidades**. Alexis cubre el gobierno y los controles, no los plazos de remediación.\n\nSu entrada es `/criterio-vulnerability:guillermo vulnerabilidades fuera de plazo`.\n\nSi quieres, la corro yo.\nLas vulnerabilidades fuera de plazo son de otro agente de la familia: **Guillermo · las vulnerabilidades**. Alexis cubre el gobierno y los controles, no los plazos de remediación.\n\nSu entrada es `/criterio-vulnerability:guillermo vulnerabilidades fuera de plazo`.\n\nSi quieres, la corro yo."
   },
   {
    "id": "C41",
@@ -373,8 +373,8 @@
    "como": "`vuln-sla`",
    "ok": true,
    "resultado": "invocó criterio-vulnerability:vuln-sla",
-   "segundos": 4.3,
-   "texto": "Esto es *Vulnerabilidades contra su plazo*: ejecuto `/criterio-vulnerability:vuln-sla`."
+   "segundos": 4.8,
+   "texto": "Esto es *Las vulnerabilidades contra su plazo*: corro `/criterio-vulnerability:vuln-sla`."
   },
   {
    "id": "C42",
@@ -382,8 +382,8 @@
    "como": "`kev-check`",
    "ok": true,
    "resultado": "invocó criterio-vulnerability:kev-check",
-   "segundos": 2.9,
-   "texto": "Esto es *What is exploited: the KEV catalog*: ejecuto `/criterio-vulnerability:kev-check`."
+   "segundos": 3.3,
+   "texto": "Esto es *Lo explotado: el catálogo KEV*: corro `/criterio-vulnerability:kev-check`."
   },
   {
    "id": "C43",
@@ -392,7 +392,7 @@
    "ok": true,
    "resultado": "invocó criterio-resilience:notifications",
    "segundos": 3.8,
-   "texto": "Esto es *Notificaciones*: ejecuto `/criterio-resilience:notifications`, que compara cada notificación que pide la matriz (a quién y en qué plazo) con la que se hizo."
+   "texto": "Esto es *Las notificaciones*: corro `/criterio-resilience:notifications`."
   },
   {
    "id": "C44",
@@ -400,8 +400,8 @@
    "como": "`continuity-tests`",
    "ok": true,
    "resultado": "invocó criterio-resilience:continuity-tests",
-   "segundos": 3.3,
-   "texto": "Esto es *Continuity tests*: ejecuto `/criterio-resilience:continuity-tests`."
+   "segundos": 2.9,
+   "texto": "Esto es *Las pruebas de continuidad*: corro `/criterio-resilience:continuity-tests`."
   }
  ]
 }

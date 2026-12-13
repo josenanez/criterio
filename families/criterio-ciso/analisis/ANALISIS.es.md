@@ -1,14 +1,14 @@
 # Análisis estadístico de las pruebas · familia CISO
 
-Generado por `scripts/analisis_familias.py` desde `tests/evidencias/familias/ciso/` · ronda más reciente: 13 · [English](ANALISIS.md)
+Generado por `scripts/analisis_familias.py` desde `tests/evidencias/familias/ciso/` · ronda más reciente: 15 · [English](ANALISIS.md)
 
 No se edita a mano: cada cifra sale de la evidencia y el análisis se regenera con cada ronda.
 
 ## En una mirada
 
-La ronda más reciente, la 13, parcial, sobre 1 de las 26 entidades del material: 10 de 10 señales sembradas encontradas (margen del 95 %: 72,2–100 %) y 0 de más; 0 de 0 datos extraídos bien (—, margen del 95 %: —); y 0 de 0 entidades de control sin ninguna señal.
+La ronda más reciente, la 15, parcial, sobre 2 de las 26 entidades del material: 10 de 10 señales sembradas encontradas (margen del 95 %: 72,2–100 %) y 0 de más; 0 de 0 datos extraídos bien (—, margen del 95 %: —); y 1 de 1 entidades de control sin ninguna señal.
 
-Sumando las rondas 1–13, 495 de 495 señales encontradas, 0 de más y 1365 de 1365 datos bien. Las rondas repiten el mismo material: no son muestras independientes, y el margen se calcula sobre los casos de cada una.
+Sumando las rondas 1–15, 540 de 540 señales encontradas, 0 de más y 1365 de 1365 datos bien. Las rondas repiten el mismo material: no son muestras independientes, y el margen se calcula sobre los casos de cada una.
 
 ## Qué se probó y cómo
 
@@ -18,21 +18,21 @@ Cobertura: de las señales sembradas, cuántas encontró. Precisión: de las que
 
 |   |   |
 |---|---|
-| Rondas | 13; la más reciente, la 13, es parcial |
+| Rondas | 15; la más reciente, la 15, es parcial |
 | Material | Banca · Colombia |
-| Entidades de control |  |
-| Corridas de una entidad | 32 |
-| Señales sembradas | 495 |
+| Entidades de control | Control · Colombia |
+| Corridas de una entidad | 39 |
+| Señales sembradas | 540 |
 | Datos calificados | 1365 |
 
-## Resultados acumulados · rondas 1–13
+## Resultados acumulados · rondas 1–15
 
 | Métrica | Casos | Resultado | Margen del 95 % |
 |---|---|---|---|
-| Señales · cobertura | 495 de 495 | 100 % | 99,2–100 % |
-| Señales · precisión | 495 de 495 | 100 % | 99,2–100 % |
+| Señales · cobertura | 540 de 540 | 100 % | 99,2–100 % |
+| Señales · precisión | 540 de 540 | 100 % | 99,2–100 % |
 | Extracción · datos correctos | 1365 de 1365 | 100 % | 99,7–100 % |
-| Control · sin ninguna señal | 6 de 6 | 100 % | 60,9–100 % |
+| Control · sin ninguna señal | 8 de 8 | 100 % | 67,5–100 % |
 
 ## Evolución por ronda
 
@@ -55,23 +55,27 @@ Una ronda que no corre todas las entidades es parcial: la primera, pequeña, ant
 | 11 | 2 | 100 % | 100 % | — | 1 de 1 | 4,9 M | 0 |
 | 12 | 3 | 100 % | 100 % | — | 1 de 1 | 4,8 M | 0 |
 | 13 | 1 | 100 % | 100 % | — | 0 de 0 | 1,6 M | 0 |
+| 14 | 4 | 100 % | 100 % | — | 1 de 1 | 16,1 M | 0 |
+| 15 | 3 | 100 % | 100 % | — | 1 de 1 | 11,6 M | 0 |
 
-## La ronda más reciente · ronda 13
+## La ronda más reciente · ronda 15
 
 | Métrica | Casos | Resultado | Margen del 95 % |
 |---|---|---|---|
 | Señales · cobertura | 10 de 10 | 100 % | 72,2–100 % |
 | Señales · precisión | 10 de 10 | 100 % | 72,2–100 % |
 | Extracción · datos correctos | 0 de 0 | — | — |
-| Control · sin ninguna señal | 0 de 0 | — | — |
+| Control · sin ninguna señal | 1 de 1 | 100 % | 20,6–100 % |
 
-## Por industria y país · ronda 13
+## Por industria y país · ronda 15
 
 | Material | Agentes | Señales | De más | Extracción | Tokens |
 |---|---|---|---|---|---|
-| Banca · Colombia | Alexis | 10 de 10 | 0 | 0 de 0 | 1,6 M |
+| Banca · Colombia | Alexis, Amparo, Guillermo | 10 de 10 | 0 | 0 de 0 | 4,2 M |
+| Banca · Colombia | Alexis, Amparo, Guillermo | 10 de 10 | 0 | 0 de 0 | 3,8 M |
+| Control · Colombia | Alexis, Amparo, Guillermo | 0 de 0 | 0 | 0 de 0 | 3,7 M |
 
-## Lo que falló, uno por uno · rondas 1–13
+## Lo que falló, uno por uno · rondas 1–15
 
 Ninguna falla.
 
@@ -99,7 +103,7 @@ Ninguna falla.
 
 ## Consumo y próximo paso
 
-Las 13 rondas usaron 248 millones de tokens: 248 millones en las corridas calificadas y 0 en las que se repitieron después de corregir un defecto. En promedio, 7,7 millones por entidad.
+Las 15 rondas usaron 275,7 millones de tokens: 275,7 millones en las corridas calificadas y 0 en las que se repitieron después de corregir un defecto. En promedio, 7,1 millones por entidad.
 
 El material es sintético. Si una versión es estable o de laboratorio lo dice esta evidencia, no su número: estable, con el piso del margen del 95 % en 95 % o más en señales y en datos sobre la corrida más reciente de cada entidad, y ninguna señal en los controles (decisión 0020).
 

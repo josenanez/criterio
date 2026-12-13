@@ -560,7 +560,7 @@
   {
    "incremento": 19,
    "version": "2.4.0",
-   "estado": "en curso",
+   "estado": "liberada",
    "industrias": [],
    "paises": [],
    "es": {
@@ -570,7 +570,7 @@
      "Los términos se muestran y se aceptan en el idioma de la persona",
      "Las instrucciones vuelven a estar en español: el agente responde y reporta en el idioma de quien le escribe"
     ],
-    "prueba": "Las 107 puertas; la ronda corta con una sesión en inglés sobre las instrucciones en español, pendiente"
+    "prueba": "Las 107 puertas; la ronda 15 del CISO probó una sesión en inglés sobre las instrucciones en español: 10 de 10 señales, ninguna de más"
    },
    "en": {
     "titulo": "Help in both languages",
@@ -579,7 +579,7 @@
      "The terms are shown and accepted in the person's language",
      "The instructions are in Spanish again: the agent replies and reports in the language of whoever writes to it"
     ],
-    "prueba": "The 107 gates; the short round with an English session on the Spanish instructions, pending"
+    "prueba": "The 107 gates; CISO round 15 tested an English session on the Spanish instructions: 10 of 10 signals, none extra"
    }
   }
  ]

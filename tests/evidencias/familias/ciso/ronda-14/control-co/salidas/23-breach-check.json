@@ -1,0 +1,30 @@
+{
+  "n": 23,
+  "agente": "amparo",
+  "comando": "breach-check",
+  "argumento": "",
+  "inicio": "2026-12-12T21:25:49",
+  "estado": "success",
+  "error": false,
+  "segundos": 15,
+  "turnos": 8,
+  "tokens": 226783,
+  "tokens_salida": 1781,
+  "costo_usd": 0.11847719999999999,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/corridas/resiliencia/2026-12-12-breach-check-1.html",
+      ".criterio/corridas/resiliencia/2026-12-12-breach-check-1.md",
+      ".criterio/en-curso/<sesion>.json",
+      "estado-seguridad/900777888-cooperativa-control-sintetica/corridas/2026-10-15-breach-check-1.md",
+      "estado-seguridad/900777888-cooperativa-control-sintetica/corridas/salida-breach-check.md",
+      "estado-seguridad/900777888-cooperativa-control-sintetica/resiliencia/2026-10/reporte-breach-check.md"
+    ],
+    "modificados": [
+      ".criterio/corridas/resiliencia/corridas.json",
+      "estado-seguridad/900777888-cooperativa-control-sintetica/corridas.json"
+    ],
+    "borrados": []
+  }
+}

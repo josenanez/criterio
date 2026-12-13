@@ -1,0 +1,36 @@
+{
+  "n": 11,
+  "agente": "guillermo",
+  "comando": "vuln-setup",
+  "argumento": "seguridad/965123456-seguros-del-sur-sinteticos",
+  "inicio": "2026-12-12T21:17:32",
+  "estado": "success",
+  "error": false,
+  "segundos": 41,
+  "turnos": 15,
+  "tokens": 544844,
+  "tokens_salida": 5638,
+  "costo_usd": 0.25482170000000004,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/corridas/vulnerabilidades/2026-12-12-vuln-setup-1.html",
+      ".criterio/corridas/vulnerabilidades/2026-12-12-vuln-setup-1.md",
+      ".criterio/corridas/vulnerabilidades/corridas.json",
+      ".criterio/en-curso/<sesion>.json",
+      ".criterio/terminos/aceptacion-criterio-vulnerability-2.5.0-2026-10-15.md",
+      ".criterio/terminos/aceptacion-criterio-vulnerability-2.5.0-2026-10-15.pdf",
+      ".criterio/terminos/aceptacion-criterio-vulnerability-2.5.0-2026-10-15.sha256",
+      ".criterio/vulnerabilidades/965123456/config.json",
+      "estado-seguridad/965123456-seguros-del-sur-sinteticos/corridas/2026-10-15-vuln-setup-1.md",
+      "estado-seguridad/965123456-seguros-del-sur-sinteticos/corridas/salida-vuln-setup.md",
+      "estado-seguridad/965123456-seguros-del-sur-sinteticos/vulnerabilidades/2026-10/reporte-vuln-sla.md",
+      "estado-seguridad/965123456-seguros-del-sur-sinteticos/vulnerabilidades/2026-10/resultados.json"
+    ],
+    "modificados": [
+      ".criterio/terminos/aceptaciones.json",
+      "estado-seguridad/965123456-seguros-del-sur-sinteticos/corridas.json"
+    ],
+    "borrados": []
+  }
+}

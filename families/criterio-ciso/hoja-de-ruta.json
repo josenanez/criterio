@@ -611,7 +611,7 @@
   {
    "incremento": 20,
    "version": "2.6.0",
-   "estado": "en curso",
+   "estado": "liberada",
    "industrias": [],
    "paises": [],
    "es": {
@@ -627,7 +627,7 @@
      "Alexis revisa también cada acceso remoto de un tercero —incluidos los equipos operativos y conectados— sin quién lo aprobó, sin vencimiento o vencido, y cada agente de IA en uso sin dueño, identidad propia o registro de su actividad; Guillermo, cada activo que un escaneo encontró en la red y el inventario no tiene",
      "La ayuda en los dos idiomas: el menú «/» describe cada comando en español y en inglés, y los términos se muestran y se aceptan en el idioma de la persona; las instrucciones siguen en español"
     ],
-    "prueba": "El motor contra la clave de las entidades del material, con las doce señales nuevas sembradas y sus casos que no son señal; la ronda con los agentes, pendiente"
+    "prueba": "Ronda 14 (instrucciones en inglés) y ronda 15 (en español): banca-co en español y en inglés, seguros-cl y el control de Colombia; las 12 señales esperadas y ninguna de más. Las entradas de Alexis, Guillermo y Amparo eligieron bien los 44 pedidos"
    },
    "en": {
     "titulo": "Identities from outside, what will not get a patch and detecting late",
@@ -642,7 +642,7 @@
      "Alexis also reviews each third party's remote access —including operational and connected equipment— with no approver, no expiry or past its expiry, and each AI agent in use without an owner, an identity of its own or a log of its activity; Guillermo, each asset a scan found on the network that the inventory does not have",
      "Help in both languages: the «/» menu describes each command in Spanish and in English, and the terms are shown and accepted in the person's language; the instructions stay in Spanish"
     ],
-    "prueba": "The engine against the key of the material's entities, with the twelve new signals seeded and their non-signal cases; the round with the agents, pending"
+    "prueba": "Round 14 (English instructions) and round 15 (Spanish): banca-co in Spanish and in English, seguros-cl and the Colombian control; the 12 expected signals and none extra. The entry commands of Alexis, Guillermo and Amparo chose well on the 44 requests"
    }
   }
  ]

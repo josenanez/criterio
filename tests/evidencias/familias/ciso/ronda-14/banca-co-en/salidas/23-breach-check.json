@@ -1,0 +1,30 @@
+{
+  "n": 23,
+  "agente": "amparo",
+  "comando": "breach-check",
+  "argumento": "",
+  "inicio": "2026-12-12T21:15:49",
+  "estado": "success",
+  "error": false,
+  "segundos": 23,
+  "turnos": 9,
+  "tokens": 263819,
+  "tokens_salida": 3185,
+  "costo_usd": 0.14116199999999998,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/corridas/resiliencia/2026-12-12-breach-check-1.html",
+      ".criterio/corridas/resiliencia/2026-12-12-breach-check-1.md",
+      ".criterio/en-curso/<sesion>.json",
+      "estado-seguridad/901555123-banco-cordillera-sintetico/corridas/2026-10-15-breach-check-1.md",
+      "estado-seguridad/901555123-banco-cordillera-sintetico/corridas/salida-breach-check.md",
+      "estado-seguridad/901555123-banco-cordillera-sintetico/resiliencia/2026-10/reporte-breach-check.md"
+    ],
+    "modificados": [
+      ".criterio/corridas/resiliencia/corridas.json",
+      "estado-seguridad/901555123-banco-cordillera-sintetico/corridas.json"
+    ],
+    "borrados": []
+  }
+}

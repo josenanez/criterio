@@ -1,0 +1,28 @@
+{
+  "entidad": "Seguros del Sur Sintéticos",
+  "agentes": [
+    "alexis",
+    "amparo",
+    "guillermo"
+  ],
+  "tokens": 3893268,
+  "enfocada": [
+    "breach-check",
+    "identity-check",
+    "resilience-scan",
+    "scan-coverage",
+    "unpatchable-check",
+    "vuln-scan"
+  ],
+  "senales": {
+    "esperadas": 5,
+    "acertadas": 5,
+    "de_mas": [],
+    "faltantes": []
+  },
+  "extraccion": {
+    "campos": 0,
+    "bien": 0,
+    "mal": []
+  }
+}

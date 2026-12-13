@@ -1358,6 +1358,16 @@
      "mediana_costo_usd": 0.156,
      "modelo": "claude-sonnet-5-5"
     },
+    "identity-check": {
+     "corridas": 7,
+     "mediana": 233692,
+     "maximo": 303945,
+     "mediana_salida": 2999,
+     "mediana_turnos": 8,
+     "mediana_segundos": 22,
+     "mediana_costo_usd": 0.1417,
+     "modelo": "claude-sonnet-5-5"
+    },
     "risk-register": {
      "corridas": 16,
      "mediana": 360367,
@@ -1379,13 +1389,13 @@
      "modelo": "claude-opus-5-5"
     },
     "security-setup": {
-     "corridas": 30,
-     "mediana": 1179499,
+     "corridas": 37,
+     "mediana": 1098919,
      "maximo": 1583038,
-     "mediana_salida": 12284,
-     "mediana_turnos": 30,
-     "mediana_segundos": 106.0,
-     "mediana_costo_usd": 0.8023,
+     "mediana_salida": 11454,
+     "mediana_turnos": 29,
+     "mediana_segundos": 97,
+     "mediana_costo_usd": 0.516,
      "modelo": "claude-opus-5-5"
     },
     "security-wake": {
@@ -1419,7 +1429,7 @@
      "modelo": "claude-sonnet-5-5"
     }
    },
-   "pasada": 4855765,
+   "pasada": 5008877,
    "indicador": {
     "ronda": "ronda-10",
     "carpeta": "fase3-ar",
@@ -1444,6 +1454,16 @@
      "mediana_turnos": 8,
      "mediana_segundos": 18.0,
      "mediana_costo_usd": 0.1327,
+     "modelo": "claude-sonnet-5-5"
+    },
+    "breach-check": {
+     "corridas": 7,
+     "mediana": 263819,
+     "maximo": 301028,
+     "mediana_salida": 3158,
+     "mediana_turnos": 9,
+     "mediana_segundos": 23,
+     "mediana_costo_usd": 0.1412,
      "modelo": "claude-sonnet-5-5"
     },
     "continuity-tests": {
@@ -1477,23 +1497,23 @@
      "modelo": "claude-sonnet-5-5"
     },
     "resilience-scan": {
-     "corridas": 26,
-     "mediana": 769240,
+     "corridas": 33,
+     "mediana": 744779,
      "maximo": 1150031,
-     "mediana_salida": 5787,
-     "mediana_turnos": 19,
-     "mediana_segundos": 59.0,
-     "mediana_costo_usd": 0.5085,
+     "mediana_salida": 5750,
+     "mediana_turnos": 18,
+     "mediana_segundos": 55,
+     "mediana_costo_usd": 0.3752,
      "modelo": "claude-opus-5-5"
     },
     "resilience-setup": {
-     "corridas": 28,
-     "mediana": 1186026,
+     "corridas": 35,
+     "mediana": 1149831,
      "maximo": 1721794,
-     "mediana_salida": 13107,
+     "mediana_salida": 12297,
      "mediana_turnos": 26,
-     "mediana_segundos": 113.0,
-     "mediana_costo_usd": 0.9201,
+     "mediana_segundos": 107,
+     "mediana_costo_usd": 0.5536,
      "modelo": "claude-opus-5-5"
     },
     "resilience-wake": {
@@ -1507,7 +1527,7 @@
      "modelo": "claude-opus-5-5"
     }
    },
-   "pasada": 4141243,
+   "pasada": 4344406,
    "indicador": {
     "ronda": "ronda-10",
     "carpeta": "fase3-ar",
@@ -1545,33 +1565,43 @@
      "modelo": "claude-sonnet-5-5"
     },
     "scan-coverage": {
-     "corridas": 16,
-     "mediana": 385702,
+     "corridas": 23,
+     "mediana": 357631,
      "maximo": 420626,
-     "mediana_salida": 3146,
+     "mediana_salida": 3231,
      "mediana_turnos": 8,
-     "mediana_segundos": 26.5,
-     "mediana_costo_usd": 0.154,
+     "mediana_segundos": 27,
+     "mediana_costo_usd": 0.1541,
+     "modelo": "claude-sonnet-5-5"
+    },
+    "unpatchable-check": {
+     "corridas": 7,
+     "mediana": 231442,
+     "maximo": 267867,
+     "mediana_salida": 3039,
+     "mediana_turnos": 8,
+     "mediana_segundos": 22,
+     "mediana_costo_usd": 0.1386,
      "modelo": "claude-sonnet-5-5"
     },
     "vuln-scan": {
-     "corridas": 26,
-     "mediana": 456997,
+     "corridas": 33,
+     "mediana": 449055,
      "maximo": 695815,
-     "mediana_salida": 5146,
+     "mediana_salida": 5108,
      "mediana_turnos": 10,
-     "mediana_segundos": 49.5,
-     "mediana_costo_usd": 0.3227,
+     "mediana_segundos": 45,
+     "mediana_costo_usd": 0.233,
      "modelo": "claude-opus-5-5"
     },
     "vuln-setup": {
-     "corridas": 28,
-     "mediana": 762182,
+     "corridas": 35,
+     "mediana": 688154,
      "maximo": 1502899,
-     "mediana_salida": 9480,
-     "mediana_turnos": 22,
-     "mediana_segundos": 86.5,
-     "mediana_costo_usd": 0.646,
+     "mediana_salida": 8553,
+     "mediana_turnos": 19,
+     "mediana_segundos": 69,
+     "mediana_costo_usd": 0.307,
      "modelo": "claude-opus-5-5"
     },
     "vuln-sla": {
@@ -1595,7 +1625,7 @@
      "modelo": "claude-opus-5-5"
     }
    },
-   "pasada": 3347509,
+   "pasada": 3468910,
    "indicador": {
     "ronda": "ronda-10",
     "carpeta": "fase3-ar",
