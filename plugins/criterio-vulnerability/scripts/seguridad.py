@@ -702,6 +702,13 @@ def alexis(cfg: dict, periodo: str, hoy: dt.date) -> dict:
         d = fecha(r.get("date"))
         if d and d <= hoy:
             revs.setdefault(norm(r.get("system")), []).append({"fecha": d, "fuente": r.get("source"), "revisor": r.get("reviewer")})
+        # La revisión que llega como documento trae su decisión por cuenta en `changes`: una revocación o un cambio sin
+        # fecha de ejecución es la misma señal que en la revisión en tabla.
+        for ch in r.get("changes") or []:
+            if norm(ch.get("decision") or "").startswith(CAMBIO_DE_ACCESO) and not fecha(ch.get("executed_on")):
+                sis, usr = r.get("system") or "", ch.get("account") or ""
+                al.append(alerta("access_change_not_executed", tx('{0} · {1}: la revisión del {2} decidió «{3}» y no hay fecha de ejecución', sis, usr, iso(d) or tx('sin fecha'), ch.get('decision')),
+                                 r.get("source"), dias=(hoy - d).days if d else None, clave=f"revocacion:{norm(sis)}:{norm(usr)}"))
     # La revisión que llega como tabla (requerimiento 4.10): una fila por cuenta, con su decisión y la fecha en que se ejecutó.
     # Cuenta como revisión del sistema, y una revocación o un cambio sin fecha de ejecución es una señal.
     cambios = []
@@ -1538,9 +1545,11 @@ def amparo(cfg: dict, periodo: str, hoy: dt.date) -> dict:
                 tx('«{0}» no es todos, crítica, alta o más, datos personales ni clientes afectados', x['cuando']) if not c else
                 tx('el plazo «{0}» no es un número de horas ni de días hábiles', str(x.get('plazo_horas') or x.get('plazo_dias_habiles') or '')[:60]))})
             continue
-        # «Supervisor financiero + CSIRT nacional»: cada destinatario es su propia notificación.
-        for d_ in [z.strip() for z in re.split(r"\s+[+/]\s+|\s*;\s*", str(x["destinatario"])) if z.strip()]:
-            reglas.append({"destinatario": d_, "cuando": c, "horas": h, "dias_habiles": None if h is not None else int(dh),
+        # «Supervisor financiero + CSIRT nacional»: cada destinatario es su propia notificación. «OCC / Federal Banking
+        # Regulator» es uno solo con dos nombres: la notificación a cualquiera de ellos la cumple.
+        for d_ in [z.strip() for z in re.split(r"\s+\+\s+|\s*;\s*", str(x["destinatario"])) if z.strip()]:
+            nombres = [z.strip() for z in re.split(r"\s+/\s+", d_) if z.strip()]
+            reglas.append({"destinatario": d_, "nombres": nombres, "cuando": c, "horas": h, "dias_habiles": None if h is not None else int(dh),
                            "norma": x.get("norma") or "", "cita": t.cita(x, docs)})
 
     def plazo_de(r: dict) -> str:
@@ -1555,8 +1564,10 @@ def amparo(cfg: dict, periodo: str, hoy: dt.date) -> dict:
                 tope = dt.datetime.combine(N.dia_habil(i["det"].date(), r["dias_habiles"], feriados), dt.time(23, 59))
             d = norm(r["destinatario"])
             # El destinatario por sus palabras completas: «ANP» (el regulador del petróleo) no es «ANPD» (el de los datos).
-            dp = set(d.split("_"))
-            es_suya = [n for n in i["notifs"] if dp <= set(norm(n["a"]).split("_")) or set(norm(n["a"]).split("_")) <= dp]
+            def suya(n: dict) -> bool:
+                na = set(norm(n["a"]).split("_"))
+                return any((dp := set(norm(x).split("_"))) <= na or na <= dp for x in r.get("nombres") or [r["destinatario"]])
+            es_suya = [n for n in i["notifs"] if suya(n)]
             hecha = sorted((n for n in es_suya if n["cuando"]), key=lambda n: n["cuando"])
             sin_hora = [n for n in es_suya if not n["cuando"]]
             n = hecha[0] if hecha else None

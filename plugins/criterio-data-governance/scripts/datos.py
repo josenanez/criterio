@@ -196,8 +196,15 @@ ALIAS = {
                      "meses": ["prazo_conservacao_meses", "plazo_conservacion_meses", "plazo_meses", "meses", "months", "retention_months"],
                      "desde": ["contado_desde", "desde", "counted_from", "inicio_del_plazo"],
                      "fuente": ["fonte", "fuente", "norma", "source"]},
+    "usos_ia": {"uso": ["uso", "uso_ia", "uso_de_ia", "id_uso", "uso_id", "caso_de_uso", "id_caso_de_uso", "ai_use", "ai_use_id", "use_case", "use_case_id", "id", "codigo"],
+                "datos_personales": ["datos_personales", "dados_pessoais", "procesa_datos_personales", "personal_data", "pii"],
+                "sistema": ["sistema", "plataforma", "system", "platform"],
+                "datos": ["datos", "dados", "datos_que_procesa", "conjuntos", "data", "datasets"],
+                "base_legal": ["base_legal", "base_juridica", "base_de_licitud", "fundamento_legal", "legal_basis", "lawful_basis"],
+                "evaluacion_impacto": ["evaluacion_impacto", "evaluacion_de_impacto", "eipd", "dpia", "pia", "ripd", "avaliacao_de_impacto", "impact_assessment"],
+                "dueno": ["dueno", "dono", "responsable", "propietario", "owner", "business_owner"]},
 }
-REQ = {"catalogo": ["conjunto"], "registro": ["conjunto"], "glosario": ["termino"], "linaje": ["indicador"],
+REQ = {"usos_ia": ["uso", "datos_personales"], "catalogo": ["conjunto"], "registro": ["conjunto"], "glosario": ["termino"], "linaje": ["indicador"],
        "fuente": ["indicador", "corte", "valor"], "reglas": ["regla", "dato"], "resultados": ["regla", "resultado"], "criticos": ["dato"],
        "operaciones": ["operacion"], "conservacion": ["tipo"]}
 PATRONES = {"catalogo": ("catalogo", "catalog"), "registro": ("registro_de_bases", "registro_bases", "bases_personales", "rnbd"),
@@ -492,7 +499,7 @@ def usos_ia(cfg: dict) -> dict:
     f = N.buscar(docs / "50-ia", "registro") or N.buscar(docs / "50-ia", "usos")
     if not f:
         return out
-    t = N.Tabla(f[0], ["uso", "datos_personales"], ["sistema", "datos", "base_legal", "evaluacion_impacto", "dueno"], (cfg.get("columns") or {}).get("ai_uses"))
+    t = Hoja(f[0], REQ["usos_ia"], [c for c in ALIAS["usos_ia"] if c not in REQ["usos_ia"]], ALIAS["usos_ia"], (cfg.get("columns") or {}).get("ai_uses"))
     if t.faltan:
         out["no_procesado"].append({"archivo": rel(t.ruta, docs), "motivo": tx('faltan las columnas {0}', ', '.join(t.faltan))})
         return out
