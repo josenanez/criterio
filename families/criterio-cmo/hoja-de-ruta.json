@@ -401,6 +401,29 @@
   },
   {
    "incremento": 13,
+   "version": "2.0.0",
+   "estado": "liberada",
+   "industrias": [],
+   "paises": [],
+   "es": {
+    "titulo": "Canadá y los primeros paquetes reales",
+    "entra": [
+     "Canadá y Estados Unidos entran al registro de países",
+     "La familia procesa paquetes reales de 12 empresas en 12 países, generados por ellas desde sus sistemas y anonimizados"
+    ],
+    "prueba": "Paquetes reales de 12 empresas: 360 de 360 situaciones declaradas. Detalle en tests/evidencias/reales"
+   },
+   "en": {
+    "entra": [
+     "Canada and the United States join the country register",
+     "The family processes real packages from 12 companies in 12 countries, produced from their own systems and anonymized by them"
+    ],
+    "titulo": "Canada and the first real packages",
+    "prueba": "Real packages from 12 companies: 360 of 360 declared situations. Details in tests/evidencias/reales"
+   }
+  },
+  {
+   "incremento": 14,
    "version": null,
    "estado": "siguiente",
    "industrias": [],

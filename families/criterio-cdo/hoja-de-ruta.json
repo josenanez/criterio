@@ -466,6 +466,33 @@
   },
   {
    "incremento": 14,
+   "version": "2.1.0",
+   "estado": "liberada",
+   "industrias": [],
+   "paises": [],
+   "es": {
+    "titulo": "Canadá y los primeros paquetes reales",
+    "entra": [
+     "Canadá y Estados Unidos entran al registro de países",
+     "La familia procesa paquetes reales de 9 empresas, generados por ellas desde sus sistemas y anonimizados",
+     "El registro de usos de IA se procesa con las variantes de encabezado de las demás tablas",
+     "El tipo de dato corto del catálogo toma el plazo de la política que lo nombra largo"
+    ],
+    "prueba": "Paquetes reales de 9 empresas: 414 de 414 situaciones declaradas, con la ronda enfocada que comprueba las correcciones de usos de IA y de conservación. Detalle en tests/evidencias/reales"
+   },
+   "en": {
+    "entra": [
+     "Canada and the United States join the country register",
+     "The family processes real packages from 9 companies, produced from their own systems and anonymized by them",
+     "The AI-use register is processed with the same header variants as the other tables",
+     "A short data type in the catalog takes the retention term of the policy that names it in full"
+    ],
+    "titulo": "Canada and the first real packages",
+    "prueba": "Real packages from 9 companies: 414 of 414 declared situations, with the focused round that checks the AI-use and retention fixes. Details in tests/evidencias/reales"
+   }
+  },
+  {
+   "incremento": 15,
    "version": null,
    "estado": "siguiente",
    "industrias": [],

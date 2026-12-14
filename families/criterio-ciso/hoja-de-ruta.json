@@ -644,6 +644,33 @@
     ],
     "prueba": "Round 14 (English instructions) and round 15 (Spanish): banca-co in Spanish and in English, seguros-cl and the Colombian control; the 12 expected signals and none extra. The entry commands of Alexis, Guillermo and Amparo chose well on the 44 requests"
    }
+  },
+  {
+   "incremento": 21,
+   "version": "2.7.0",
+   "estado": "liberada",
+   "industrias": [],
+   "paises": [],
+   "es": {
+    "titulo": "Estados Unidos y los primeros paquetes reales",
+    "entra": [
+     "Estados Unidos entra al registro de países: la entidad se identifica con su EIN",
+     "La familia procesa paquetes reales de 7 empresas (Argentina, Costa Rica, Ecuador, Honduras, México, Paraguay y Estados Unidos), generados por ellas desde sus sistemas y anonimizados",
+     "Una revisión de accesos en documento registra cada cuenta a revocar o cambiar y su ejecución: la decisión sin fecha de ejecución es una alerta",
+     "Un destinatario escrito con barra en la matriz de notificaciones es uno solo, con sus dos nombres"
+    ],
+    "prueba": "Paquetes reales de 7 empresas: 469 de 490 situaciones declaradas, con la ronda enfocada que comprueba los cambios de acceso y la notificación. Las 21 restantes dependen de umbrales que las políticas de las empresas no fijan. Detalle en tests/evidencias/reales"
+   },
+   "en": {
+    "entra": [
+     "The United States joins the country register: the entity is identified by its EIN",
+     "The family processes real packages from 7 companies (Argentina, Costa Rica, Ecuador, Honduras, Mexico, Paraguay and the United States), produced from their own systems and anonymized by them",
+     "An access review in a document records each account to revoke or change and its execution: a decision with no execution date is an alert",
+     "A recipient written with a slash in the notification matrix is one recipient with two names"
+    ],
+    "titulo": "The United States and the first real packages",
+    "prueba": "Real packages from 7 companies: 469 of 490 declared situations, with the focused round that checks access changes and notification. The other 21 depend on thresholds the companies' policies do not set. Details in tests/evidencias/reales"
+   }
   }
  ]
 }

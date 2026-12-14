@@ -1,0 +1,536 @@
+[
+ {
+  "paquete": "CDO-AR-03",
+  "familia": "cdo",
+  "pais": "AR",
+  "industria": "energía",
+  "periodo": "2026-10",
+  "declaradas": 46,
+  "encontradas": 46,
+  "no_encontradas": {},
+  "fuera": {
+   "term_not_in_glossary": 1
+  },
+  "umbrales_sin_politica": [],
+  "ronda_enfocada": true,
+  "tokens_m": 6.05
+ },
+ {
+  "paquete": "CDO-CA-02",
+  "familia": "cdo",
+  "pais": "CA",
+  "industria": "minería",
+  "periodo": "2026-10",
+  "declaradas": 46,
+  "encontradas": 46,
+  "no_encontradas": {},
+  "fuera": {
+   "term_not_in_glossary": 1
+  },
+  "umbrales_sin_politica": [],
+  "ronda_enfocada": true,
+  "tokens_m": 6.09
+ },
+ {
+  "paquete": "CDO-CR-05",
+  "familia": "cdo",
+  "pais": "CR",
+  "industria": "cooperativas",
+  "periodo": "2026-10",
+  "declaradas": 46,
+  "encontradas": 46,
+  "no_encontradas": {},
+  "fuera": {
+   "term_not_in_glossary": 1
+  },
+  "umbrales_sin_politica": [],
+  "ronda_enfocada": true,
+  "tokens_m": 6.19
+ },
+ {
+  "paquete": "CDO-EC-08",
+  "familia": "cdo",
+  "pais": "EC",
+  "industria": "retail",
+  "periodo": "2026-10",
+  "declaradas": 46,
+  "encontradas": 46,
+  "no_encontradas": {},
+  "fuera": {
+   "term_not_in_glossary": 1
+  },
+  "umbrales_sin_politica": [],
+  "ronda_enfocada": true,
+  "tokens_m": 6.12
+ },
+ {
+  "paquete": "CDO-GT-04",
+  "familia": "cdo",
+  "pais": "GT",
+  "industria": "tecnología",
+  "periodo": "2026-10",
+  "declaradas": 46,
+  "encontradas": 46,
+  "no_encontradas": {},
+  "fuera": {
+   "term_not_in_glossary": 1
+  },
+  "umbrales_sin_politica": [],
+  "ronda_enfocada": true,
+  "tokens_m": 6.11
+ },
+ {
+  "paquete": "CDO-HN-06",
+  "familia": "cdo",
+  "pais": "HN",
+  "industria": "seguros",
+  "periodo": "2026-10",
+  "declaradas": 46,
+  "encontradas": 46,
+  "no_encontradas": {},
+  "fuera": {
+   "term_not_in_glossary": 1
+  },
+  "umbrales_sin_politica": [],
+  "ronda_enfocada": true,
+  "tokens_m": 5.8
+ },
+ {
+  "paquete": "CDO-MX-10",
+  "familia": "cdo",
+  "pais": "MX",
+  "industria": "minería",
+  "periodo": "2026-10",
+  "declaradas": 46,
+  "encontradas": 46,
+  "no_encontradas": {},
+  "fuera": {
+   "term_not_in_glossary": 1
+  },
+  "umbrales_sin_politica": [],
+  "ronda_enfocada": true,
+  "tokens_m": 5.8
+ },
+ {
+  "paquete": "CDO-PE-09",
+  "familia": "cdo",
+  "pais": "PE",
+  "industria": "manufactura",
+  "periodo": "2026-10",
+  "declaradas": 46,
+  "encontradas": 46,
+  "no_encontradas": {},
+  "fuera": {
+   "term_not_in_glossary": 1
+  },
+  "umbrales_sin_politica": [],
+  "ronda_enfocada": true,
+  "tokens_m": 6.17
+ },
+ {
+  "paquete": "CDO-PY-07",
+  "familia": "cdo",
+  "pais": "PY",
+  "industria": "sector público",
+  "periodo": "2026-10",
+  "declaradas": 46,
+  "encontradas": 46,
+  "no_encontradas": {},
+  "fuera": {
+   "term_not_in_glossary": 1
+  },
+  "umbrales_sin_politica": [],
+  "ronda_enfocada": false,
+  "tokens_m": 5.16
+ },
+ {
+  "paquete": "CISO-AR-04",
+  "familia": "ciso",
+  "pais": "AR",
+  "industria": "cooperativas",
+  "periodo": "2026-10",
+  "declaradas": 70,
+  "encontradas": 67,
+  "no_encontradas": {
+   "intrusion_dwell_over_threshold": 2,
+   "extortion_deadline_without_decision": 1
+  },
+  "fuera": {
+   "access_review_overdue": 25,
+   "backup_gap_over_rpo": 27,
+   "kev_past_due": 2,
+   "restore_test_overdue": 24,
+   "vuln_past_sla": 8
+  },
+  "umbrales_sin_politica": [
+   "identity.guest_inactive_days",
+   "incident.dwell_days",
+   "incident.scope_days",
+   "incident.extortion_alert_days"
+  ],
+  "ronda_enfocada": false,
+  "tokens_m": 9.7
+ },
+ {
+  "paquete": "CISO-CR-05",
+  "familia": "ciso",
+  "pais": "CR",
+  "industria": "seguros",
+  "periodo": "2026-10",
+  "declaradas": 70,
+  "encontradas": 67,
+  "no_encontradas": {
+   "intrusion_dwell_over_threshold": 2,
+   "extortion_deadline_without_decision": 1
+  },
+  "fuera": {
+   "access_review_overdue": 25,
+   "backup_gap_over_rpo": 27,
+   "kev_past_due": 2,
+   "restore_test_overdue": 24,
+   "vuln_past_sla": 8
+  },
+  "umbrales_sin_politica": [
+   "identity.guest_inactive_days",
+   "incident.dwell_days",
+   "incident.scope_days",
+   "incident.extortion_alert_days"
+  ],
+  "ronda_enfocada": false,
+  "tokens_m": 9.5
+ },
+ {
+  "paquete": "CISO-EC-02",
+  "familia": "ciso",
+  "pais": "EC",
+  "industria": "manufactura",
+  "periodo": "2026-10",
+  "declaradas": 70,
+  "encontradas": 67,
+  "no_encontradas": {
+   "intrusion_dwell_over_threshold": 2,
+   "extortion_deadline_without_decision": 1
+  },
+  "fuera": {
+   "access_review_overdue": 28,
+   "backup_gap_over_rpo": 27,
+   "control_evidence_stale": 4,
+   "kev_past_due": 2,
+   "restore_test_overdue": 24,
+   "third_party_assessment_overdue": 1,
+   "vuln_past_sla": 8
+  },
+  "umbrales_sin_politica": [
+   "identity.guest_inactive_days",
+   "incident.dwell_days",
+   "incident.scope_days",
+   "incident.extortion_alert_days"
+  ],
+  "ronda_enfocada": false,
+  "tokens_m": 9.53
+ },
+ {
+  "paquete": "CISO-HN-06",
+  "familia": "ciso",
+  "pais": "HN",
+  "industria": "sector público",
+  "periodo": "2026-10",
+  "declaradas": 70,
+  "encontradas": 67,
+  "no_encontradas": {
+   "intrusion_dwell_over_threshold": 2,
+   "extortion_deadline_without_decision": 1
+  },
+  "fuera": {
+   "access_review_overdue": 25,
+   "backup_gap_over_rpo": 27,
+   "kev_past_due": 2,
+   "restore_test_overdue": 24,
+   "vuln_past_sla": 8
+  },
+  "umbrales_sin_politica": [
+   "identity.guest_inactive_days",
+   "incident.dwell_days",
+   "incident.scope_days",
+   "incident.extortion_alert_days"
+  ],
+  "ronda_enfocada": false,
+  "tokens_m": 8.73
+ },
+ {
+  "paquete": "CISO-MX-03",
+  "familia": "ciso",
+  "pais": "MX",
+  "industria": "servicios",
+  "periodo": "2026-10",
+  "declaradas": 70,
+  "encontradas": 67,
+  "no_encontradas": {
+   "intrusion_dwell_over_threshold": 2,
+   "extortion_deadline_without_decision": 1
+  },
+  "fuera": {
+   "access_review_overdue": 25,
+   "backup_gap_over_rpo": 27,
+   "kev_past_due": 2,
+   "restore_test_overdue": 24,
+   "vuln_past_sla": 8
+  },
+  "umbrales_sin_politica": [
+   "identity.guest_inactive_days",
+   "incident.dwell_days",
+   "incident.scope_days",
+   "incident.extortion_alert_days"
+  ],
+  "ronda_enfocada": false,
+  "tokens_m": 8.96
+ },
+ {
+  "paquete": "CISO-PY-07",
+  "familia": "ciso",
+  "pais": "PY",
+  "industria": "retail",
+  "periodo": "2026-10",
+  "declaradas": 70,
+  "encontradas": 67,
+  "no_encontradas": {
+   "intrusion_dwell_over_threshold": 2,
+   "extortion_deadline_without_decision": 1
+  },
+  "fuera": {
+   "access_review_overdue": 25,
+   "backup_gap_over_rpo": 27,
+   "kev_past_due": 2,
+   "restore_test_overdue": 24,
+   "vuln_past_sla": 8
+  },
+  "umbrales_sin_politica": [
+   "identity.guest_inactive_days",
+   "incident.dwell_days",
+   "incident.scope_days",
+   "incident.extortion_alert_days"
+  ],
+  "ronda_enfocada": false,
+  "tokens_m": 9.77
+ },
+ {
+  "paquete": "CISO-US-01",
+  "familia": "ciso",
+  "pais": "US",
+  "industria": "banca",
+  "periodo": "2026-10",
+  "declaradas": 70,
+  "encontradas": 67,
+  "no_encontradas": {
+   "intrusion_dwell_over_threshold": 2,
+   "extortion_deadline_without_decision": 1
+  },
+  "fuera": {
+   "access_review_overdue": 27,
+   "backup_gap_over_rpo": 28,
+   "kev_past_due": 2,
+   "restore_test_overdue": 25,
+   "vuln_past_sla": 8
+  },
+  "umbrales_sin_politica": [
+   "identity.guest_inactive_days",
+   "incident.dwell_days",
+   "incident.scope_days",
+   "incident.extortion_alert_days"
+  ],
+  "ronda_enfocada": true,
+  "tokens_m": 12.17
+ },
+ {
+  "paquete": "CMO-AR-03",
+  "familia": "cmo",
+  "pais": "AR",
+  "industria": "construcción",
+  "periodo": "2026-10",
+  "declaradas": 30,
+  "encontradas": 30,
+  "no_encontradas": {},
+  "fuera": {
+   "claim_without_substantiation": 2
+  },
+  "umbrales_sin_politica": [],
+  "ronda_enfocada": false,
+  "tokens_m": 5.35
+ },
+ {
+  "paquete": "CMO-BR-12",
+  "familia": "cmo",
+  "pais": "BR",
+  "industria": "construcción",
+  "periodo": "2026-10",
+  "declaradas": 30,
+  "encontradas": 30,
+  "no_encontradas": {},
+  "fuera": {
+   "claim_without_substantiation": 2
+  },
+  "umbrales_sin_politica": [],
+  "ronda_enfocada": false,
+  "tokens_m": 5.38
+ },
+ {
+  "paquete": "CMO-CA-02",
+  "familia": "cmo",
+  "pais": "CA",
+  "industria": "energía",
+  "periodo": "2026-10",
+  "declaradas": 30,
+  "encontradas": 30,
+  "no_encontradas": {},
+  "fuera": {
+   "claim_without_substantiation": 2
+  },
+  "umbrales_sin_politica": [],
+  "ronda_enfocada": false,
+  "tokens_m": 5.24
+ },
+ {
+  "paquete": "CMO-CL-10",
+  "familia": "cmo",
+  "pais": "CL",
+  "industria": "manufactura",
+  "periodo": "2026-10",
+  "declaradas": 30,
+  "encontradas": 30,
+  "no_encontradas": {},
+  "fuera": {
+   "claim_without_substantiation": 2
+  },
+  "umbrales_sin_politica": [],
+  "ronda_enfocada": false,
+  "tokens_m": 5.26
+ },
+ {
+  "paquete": "CMO-CR-05",
+  "familia": "cmo",
+  "pais": "CR",
+  "industria": "tecnología",
+  "periodo": "2026-10",
+  "declaradas": 30,
+  "encontradas": 30,
+  "no_encontradas": {},
+  "fuera": {
+   "claim_without_substantiation": 2
+  },
+  "umbrales_sin_politica": [],
+  "ronda_enfocada": false,
+  "tokens_m": 5.36
+ },
+ {
+  "paquete": "CMO-EC-08",
+  "familia": "cmo",
+  "pais": "EC",
+  "industria": "cooperativas",
+  "periodo": "2026-10",
+  "declaradas": 30,
+  "encontradas": 30,
+  "no_encontradas": {},
+  "fuera": {
+   "claim_without_substantiation": 1
+  },
+  "umbrales_sin_politica": [],
+  "ronda_enfocada": false,
+  "tokens_m": 5.22
+ },
+ {
+  "paquete": "CMO-GT-04",
+  "familia": "cmo",
+  "pais": "GT",
+  "industria": "logística",
+  "periodo": "2026-10",
+  "declaradas": 30,
+  "encontradas": 30,
+  "no_encontradas": {},
+  "fuera": {
+   "claim_without_substantiation": 3
+  },
+  "umbrales_sin_politica": [],
+  "ronda_enfocada": false,
+  "tokens_m": 5.36
+ },
+ {
+  "paquete": "CMO-HN-06",
+  "familia": "cmo",
+  "pais": "HN",
+  "industria": "salud",
+  "periodo": "2026-10",
+  "declaradas": 30,
+  "encontradas": 30,
+  "no_encontradas": {},
+  "fuera": {
+   "claim_without_substantiation": 2
+  },
+  "umbrales_sin_politica": [],
+  "ronda_enfocada": false,
+  "tokens_m": 5.2
+ },
+ {
+  "paquete": "CMO-MX-11",
+  "familia": "cmo",
+  "pais": "MX",
+  "industria": "energía",
+  "periodo": "2026-10",
+  "declaradas": 30,
+  "encontradas": 30,
+  "no_encontradas": {},
+  "fuera": {
+   "claim_without_substantiation": 3
+  },
+  "umbrales_sin_politica": [],
+  "ronda_enfocada": false,
+  "tokens_m": 5.3
+ },
+ {
+  "paquete": "CMO-PA-13",
+  "familia": "cmo",
+  "pais": "PA",
+  "industria": "logística",
+  "periodo": "2026-10",
+  "declaradas": 30,
+  "encontradas": 30,
+  "no_encontradas": {},
+  "fuera": {
+   "claim_without_substantiation": 3
+  },
+  "umbrales_sin_politica": [],
+  "ronda_enfocada": false,
+  "tokens_m": 5.18
+ },
+ {
+  "paquete": "CMO-PE-09",
+  "familia": "cmo",
+  "pais": "PE",
+  "industria": "seguros",
+  "periodo": "2026-10",
+  "declaradas": 30,
+  "encontradas": 30,
+  "no_encontradas": {},
+  "fuera": {
+   "claim_without_substantiation": 3
+  },
+  "umbrales_sin_politica": [],
+  "ronda_enfocada": false,
+  "tokens_m": 5.65
+ },
+ {
+  "paquete": "CMO-PY-07",
+  "familia": "cmo",
+  "pais": "PY",
+  "industria": "servicios",
+  "periodo": "2026-10",
+  "declaradas": 30,
+  "encontradas": 30,
+  "no_encontradas": {},
+  "fuera": {
+   "claim_without_substantiation": 3
+  },
+  "umbrales_sin_politica": [],
+  "ronda_enfocada": false,
+  "tokens_m": 5.75
+ }
+]

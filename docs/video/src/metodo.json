@@ -117,13 +117,13 @@
   },
   "puertas": {
    "ruta": "scripts/verificar.py",
-   "total": 107
+   "total": 108
   },
   "liberar": {
    "ruta": "registro/versiones.json",
-   "version": "6.2.0",
-   "fecha": "2026-12-13",
-   "huella": "43e33fda08bd74ed"
+   "version": "6.3.0",
+   "fecha": "2026-12-14",
+   "huella": "af166001c3e60c1f"
   }
  },
  "nota": "Generado por docs/video/metodo_datos.py desde el repositorio; no se edita a mano.",
@@ -171,7 +171,7 @@
     "datos": 99.5
    }
   ],
-  "dias": 17,
+  "dias": 18,
   "skills": {
    "fausto": [
     "change-record",
