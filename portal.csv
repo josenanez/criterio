@@ -349,3 +349,12 @@ fecha,pagina,vistas,usuarios
 2026-12-06,/agents,1,1
 2026-12-12,/agents,1,1
 2026-12-12,/es/agents,2,1
+2026-12-13,/agents,8,1
+2026-12-13,/es/agents,1,0
+2026-12-14,/agents,4,1
+2026-12-14,/agents/criterio-ciso,3,1
+2026-12-14,/agents/criterio-ciso/analisis,1,1
+2026-12-14,/agents/criterio-clo,3,1
+2026-12-14,/es/agents,2,1
+2026-12-14,/es/agents/criterio-cfo,2,1
+2026-12-14,/es/agents/criterio-clo,3,1
