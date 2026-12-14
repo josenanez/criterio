@@ -388,8 +388,19 @@ def custodia(cfg: dict, periodo: str, hoy: dt.date) -> dict:
     # Cuando el catálogo no trae el tipo de dato, la ficha dice qué conjuntos cubre cada plazo de la política (`datasets`).
     por_conjunto = {norm(c): norm(x.get("type")) for x in plazos if numero(x.get("months")) is not None for c in (x.get("datasets") or [])}
     conservacion = []
+
+    def _tipo_de_politica(t):
+        # El catálogo suele nombrar el tipo corto («Leads») y la política largo («Prospectos y Leads Comerciales»):
+        # vale el único plazo cuyas palabras contienen todas las del catálogo (prefijo de 5 letras, por variantes de escritura).
+        pal = lambda v: {w[:5] for w in re.split(r"[^a-z0-9]+", v) if len(w) >= 3 and w not in ("de", "del", "los", "las", "and", "the")}
+        q = pal(t)
+        cand = [k for k in meses if q and q <= pal(k)] if t else []
+        return cand[0] if len(cand) == 1 else t
+
     for x in filas:
         tipo, antiguo = norm(x.get("tipo")), fecha(x.get("antiguo"))
+        if tipo and tipo not in meses:
+            tipo = _tipo_de_politica(tipo)
         if tipo not in meses and norm(x["conjunto"]) in por_conjunto:
             tipo = por_conjunto[norm(x["conjunto"])]
             x = {**x, "tipo": next((y.get("type") for y in plazos if norm(y.get("type")) == tipo), x.get("tipo"))}
@@ -919,6 +930,27 @@ def selftest() -> int:
            ["## Lo que hay que atender", "## El resultado", "## Lo que no se pudo procesar", "## Las preguntas que hizo", "## Fuentes"])
         sin_tol = dict(cfg, methodology={})
         ok("la configuración de Ariadna pide la tolerancia", any("tolerance_pct" in x for x in revisar_config(sin_tol, "ariadna")), True)
+
+    # El catálogo nombra el tipo corto («Leads») y la política, largo («Prospectos y Leads Comerciales»).
+    with tempfile.TemporaryDirectory() as tmp:
+        t = Path(tmp)
+        docs, est = t / "datos", t / "estado"
+        _x(docs / "10-catalogo" / "catalogo.xlsx", [
+            ["conjunto", "nombre", "dueno", "clasificacion", "tipo", "datos_personales", "dato_mas_antiguo"],
+            ["DS-1", "leads", "OWN-1", "Confidencial", "Leads", "Sí", "2024-02-01"],
+            ["DS-2", "candidatos", "OWN-2", "Confidencial", "Candidatos", "Sí", "2025-06-01"],
+            ["DS-3", "pagos", "OWN-3", "Interna", "Transacional", "No", "2020-01-01"]])
+        (docs / "00-referencia").mkdir(parents=True)
+        (docs / "00-referencia" / "politica.pdf").write_text("doc", encoding="utf-8")
+        escribir_json(est / "gobierno" / "2026-09" / "ficha.json", {"retention": [
+            {"type": "Prospectos y Leads Comerciales", "months": 12, "source": "00-referencia/politica.pdf"},
+            {"type": "Candidatos de Selección", "months": 24, "source": "00-referencia/politica.pdf"},
+            {"type": "Transaccional Operativo", "months": 84, "source": "00-referencia/politica.pdf"}]})
+        cfg = {"entity": {"id": "1", "name": "Prueba", "country": "PE"}, "period": "2026-09", "_docs": docs, "_estado": est}
+        r = custodia(cfg, "2026-09", dt.date(2026, 10, 15))
+        ok("el tipo corto del catálogo toma el plazo de la política con nombre largo, y solo el que pasó su plazo alerta",
+           ([a["key"] for a in r["alertas"] if a["signal"] == "retention_exceeded"], sorted(x["conjunto"] for x in r["partes"]["retention-check"]["conservacion"])),
+           (["conservacion:DS-1"], ["DS-1", "DS-2", "DS-3"]))
 
     # Brasil: el registro de operaciones de tratamiento (LGPD art. 37) en lugar del registro de bases, la clasificación en portugués,
     # el plazo de la política por conjunto, el término del glosario con otras palabras, y las tablas que traen dos cosas juntas.
