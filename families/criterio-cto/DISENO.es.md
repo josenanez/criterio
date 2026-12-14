@@ -101,3 +101,15 @@ Solo entran las verificadas, con fuente, año y muestra, y están en [`FUENTES.e
 - La disponibilidad se compara con el nivel acordado en el catálogo de servicios: mayor es mejor. El cumplimiento de un proveedor, con el nivel de su contrato, en el mismo sentido.
 - La Circular Externa 005 de 2019 de la Superintendencia Financiera (F-10) se cita solo en una entidad de Colombia con niveles de servicio pactados; ITIL 4, COBIT 2019 y la norma del Perú y de Brasil quedan fuera de la 0.1.0 hasta verificarse.
 - Cada defecto se siembra más de una vez desde la primera versión del material, para que la familia pase de 73 señales (decisión 0020).
+
+<!-- eficiencia · generado por scripts/eficiencia.py desde eficiencia.json y el consumo medido; no se edita a mano -->
+## La eficiencia, en cada cambio
+
+Cada vez que se toca esta familia se mide su costo por comando contra la línea base, se ataca el comando más caro y se anota la palanca con el antes y el después. La puerta `scripts/eficiencia.py --check` falla si un comando cuesta más de 10 % sobre su línea base sin una razón escrita ([decisión 0039](../../docs/decisions/0039-la-eficiencia-en-cada-cambio-de-una-familia.md)).
+
+Línea base del 2026-12-14: 7,75 M tokens por entidad, la suma de la mediana de sus 15 comandos medidos; la instalación es el 20 %.
+
+Lo más caro: `changes-setup` 807 mil · `assets-setup` 760 mil · `assets-scan` 702 mil.
+
+Ninguna palanca registrada desde la línea base.
+<!-- /eficiencia -->

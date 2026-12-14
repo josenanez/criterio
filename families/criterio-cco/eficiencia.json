@@ -1,0 +1,26 @@
+{
+ "nota": "Línea base de costo, palancas y justificaciones de la familia (decisión 0039). La línea base la fija scripts/eficiencia.py --linea-base; lo demás se escribe a mano.",
+ "palancas": [],
+ "justificaciones": {},
+ "fecha": "2026-12-14",
+ "linea_base": {
+  "augusto": {
+   "churn-check": 377055,
+   "forecast-check": 401107,
+   "pipeline-check": 406897,
+   "pipeline-scan": 704503,
+   "sales-setup": 975227,
+   "sales-wake": 683166,
+   "target-check": 455822
+  },
+  "valeria": {
+   "commission-check": 397141,
+   "deal-scan": 672602,
+   "discount-check": 402250,
+   "price-list-check": 351803,
+   "revenue-setup": 705563,
+   "revenue-wake": 616220,
+   "won-to-invoice": 359694
+  }
+ }
+}

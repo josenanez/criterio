@@ -101,3 +101,15 @@ Only verified figures go in, with their source, year and sample; they are in [`F
 - Availability is compared with the level agreed in the service catalogue: higher is better. A vendor's compliance, with its contract level, in the same direction.
 - The Financial Superintendency's External Circular 005 of 2019 (F-10) is cited only for an entity in Colombia with agreed service levels; ITIL 4, COBIT 2019 and the regulation of Peru and Brazil stay out of 0.1.0 until verified.
 - Each defect is planted more than once from the material's first version, so the family passes 73 signals (decision 0020).
+
+<!-- eficiencia · generado por scripts/eficiencia.py desde eficiencia.json y el consumo medido; no se edita a mano -->
+## Efficiency, on every change
+
+Every time this family is touched, its cost per command is measured against the baseline, the most expensive command is worked on and the lever is recorded with its before and after. The `scripts/eficiencia.py --check` gate fails if a command costs more than 10 % over its baseline with no written reason ([decision 0039](../../docs/decisions/0039-la-eficiencia-en-cada-cambio-de-una-familia.md)).
+
+Baseline as of 2026-12-14: 7.75 M tokens per entity, the sum of the median of its 15 measured commands; setup is 20 %.
+
+The most expensive: `changes-setup` 807k · `assets-setup` 760k · `assets-scan` 702k.
+
+No lever recorded since the baseline.
+<!-- /eficiencia -->

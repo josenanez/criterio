@@ -1,0 +1,40 @@
+{
+ "nota": "Línea base de costo, palancas y justificaciones de la familia (decisión 0039). La línea base la fija scripts/eficiencia.py --linea-base; lo demás se escribe a mano.",
+ "palancas": [],
+ "justificaciones": {},
+ "fecha": "2026-12-14",
+ "linea_base": {
+  "alexis": {
+   "access-reviews": 361586,
+   "control-evidence": 409922,
+   "exceptions-check": 407547,
+   "identity-check": 233692,
+   "risk-register": 360367,
+   "security-scan": 773866,
+   "security-setup": 1098919,
+   "security-wake": 649037,
+   "soa-status": 357000,
+   "third-parties": 356941
+  },
+  "amparo": {
+   "backup-check": 351783,
+   "breach-check": 263819,
+   "continuity-tests": 355739,
+   "incident-timeline": 405237,
+   "notifications": 357932,
+   "resilience-scan": 744779,
+   "resilience-setup": 1149831,
+   "resilience-wake": 715286
+  },
+  "guillermo": {
+   "kev-check": 407182,
+   "pentest-check": 405214,
+   "scan-coverage": 357631,
+   "unpatchable-check": 231442,
+   "vuln-scan": 449055,
+   "vuln-setup": 688154,
+   "vuln-sla": 382426,
+   "vuln-wake": 547806
+  }
+ }
+}

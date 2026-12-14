@@ -136,3 +136,15 @@ Only verified figures go in, with their source, year and sample; they are in [`F
 - The Global Internal Audit Standards are cited by number and title: their text has all rights reserved.
 - Each country's regulation supports no signal until verified in its official text: Colombia (F-10) and Brazil (F-12) are verified; Peru (F-11) is not yet. ISO 19011 stays out of 0.1.0 until its current edition is verified.
 - The public sector stays out of 0.1.0.
+
+<!-- eficiencia · generado por scripts/eficiencia.py desde eficiencia.json y el consumo medido; no se edita a mano -->
+## Efficiency, on every change
+
+Every time this family is touched, its cost per command is measured against the baseline, the most expensive command is worked on and the lever is recorded with its before and after. The `scripts/eficiencia.py --check` gate fails if a command costs more than 10 % over its baseline with no written reason ([decision 0039](../../docs/decisions/0039-la-eficiencia-en-cada-cambio-de-una-familia.md)).
+
+Baseline as of 2026-12-14: 12.07 M tokens per entity, the sum of the median of its 23 measured commands; setup is 22 %.
+
+The most expensive: `remediation-setup` 891k · `work-setup` 885k · `plan-setup` 849k.
+
+No lever recorded since the baseline.
+<!-- /eficiencia -->

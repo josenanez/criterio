@@ -1,0 +1,30 @@
+{
+ "nota": "Línea base de costo, palancas y justificaciones de la familia (decisión 0039). La línea base la fija scripts/eficiencia.py --linea-base; lo demás se escribe a mano.",
+ "palancas": [],
+ "justificaciones": {},
+ "fecha": "2026-12-14",
+ "linea_base": {
+  "candido": {
+   "candidate-fit": 364339,
+   "cv-check": 427747,
+   "offer-check": 352228,
+   "privacy-check": 358299,
+   "selection-check": 379334,
+   "talent-scan": 662015,
+   "talent-search": 539762,
+   "talent-setup": 1191511,
+   "talent-wake": 536687,
+   "vacancy-status": 401028
+  },
+  "norma": {
+   "profile-build": 705583,
+   "profile-check": 405340,
+   "profile-language": 407099,
+   "profile-map": 356091,
+   "roles-scan": 721751,
+   "roles-setup": 1027191,
+   "roles-wake": 539157,
+   "salary-check": 381268
+  }
+ }
+}

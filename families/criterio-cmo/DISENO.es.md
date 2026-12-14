@@ -99,3 +99,15 @@ Solo entran las verificadas, con fuente, año y muestra, y están en [`FUENTES.e
 - De una base de contactos se procesa solo su registro: cuántos registros, con qué autorización y desde cuándo; nunca los datos de una persona.
 - Si el soporte de una afirmación basta lo decide legal: la agente dice si hay uno que trate de lo mismo.
 - El Estatuto del Consumidor de Colombia (F-10) se cita solo en una entidad de Colombia; la Ley 2300 de 2023, lo que pide la Ley 1581 para el mercadeo y la ley de publicidad de los demás países quedan fuera de la 0.1.0 hasta verificarse.
+
+<!-- eficiencia · generado por scripts/eficiencia.py desde eficiencia.json y el consumo medido; no se edita a mano -->
+## La eficiencia, en cada cambio
+
+Cada vez que se toca esta familia se mide su costo por comando contra la línea base, se ataca el comando más caro y se anota la palanca con el antes y el después. La puerta `scripts/eficiencia.py --check` falla si un comando cuesta más de 10 % sobre su línea base sin una razón escrita ([decisión 0039](../../docs/decisions/0039-la-eficiencia-en-cada-cambio-de-una-familia.md)).
+
+Línea base del 2026-12-14: 7,67 M tokens por entidad, la suma de la mediana de sus 14 comandos medidos; la instalación es el 22 %.
+
+Lo más caro: `claims-setup` 974 mil · `claims-scan` 717 mil · `campaigns-setup` 682 mil.
+
+Ninguna palanca registrada desde la línea base.
+<!-- /eficiencia -->

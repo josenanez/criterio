@@ -233,3 +233,15 @@ Solo entran las verificadas, con fuente, año y muestra, y están en [`FUENTES.e
 
 1. Un modelo recomendado de matriz de obligaciones por industria, y quién lo revisa antes de
    proponerlo como algo más que un borrador.
+
+<!-- eficiencia · generado por scripts/eficiencia.py desde eficiencia.json y el consumo medido; no se edita a mano -->
+## La eficiencia, en cada cambio
+
+Cada vez que se toca esta familia se mide su costo por comando contra la línea base, se ataca el comando más caro y se anota la palanca con el antes y el después. La puerta `scripts/eficiencia.py --check` falla si un comando cuesta más de 10 % sobre su línea base sin una razón escrita ([decisión 0039](../../docs/decisions/0039-la-eficiencia-en-cada-cambio-de-una-familia.md)).
+
+Línea base del 2026-12-14: 8,28 M tokens por entidad, la suma de la mediana de sus 17 comandos medidos; la instalación es el 24 %.
+
+Lo más caro: `legal-setup` 1.013 mil · `compliance-setup` 935 mil · `contract-scan` 885 mil.
+
+Ninguna palanca registrada desde la línea base.
+<!-- /eficiencia -->

@@ -168,3 +168,15 @@ Solo entran las verificadas, con fuente, año y muestra, y están en [`FUENTES.e
 
 Ninguna para construir el primer incremento. Los viajes y la conexión directa al calendario o al
 correo quedan para el segundo (ADR 0012).
+
+<!-- eficiencia · generado por scripts/eficiencia.py desde eficiencia.json y el consumo medido; no se edita a mano -->
+## La eficiencia, en cada cambio
+
+Cada vez que se toca esta familia se mide su costo por comando contra la línea base, se ataca el comando más caro y se anota la palanca con el antes y el después. La puerta `scripts/eficiencia.py --check` falla si un comando cuesta más de 10 % sobre su línea base sin una razón escrita ([decisión 0039](../../docs/decisions/0039-la-eficiencia-en-cada-cambio-de-una-familia.md)).
+
+Línea base del 2026-12-14: 5,05 M tokens por entidad, la suma de la mediana de sus 10 comandos medidos; la instalación es el 13 %.
+
+Lo más caro: `ea-scan` 928 mil · `ea-minutes` 695 mil · `ea-setup` 651 mil.
+
+Ninguna palanca registrada desde la línea base.
+<!-- /eficiencia -->

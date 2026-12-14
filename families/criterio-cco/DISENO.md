@@ -209,3 +209,15 @@ Only verified figures go in, with their source, year and sample; they are in [`F
 
 1. Microsoft Dynamics and Zoho, each with its verified source, in increment 2.
 2. The price list against each quote's price, as one more signal.
+
+<!-- eficiencia · generado por scripts/eficiencia.py desde eficiencia.json y el consumo medido; no se edita a mano -->
+## Efficiency, on every change
+
+Every time this family is touched, its cost per command is measured against the baseline, the most expensive command is worked on and the lever is recorded with its before and after. The `scripts/eficiencia.py --check` gate fails if a command costs more than 10 % over its baseline with no written reason ([decision 0039](../../docs/decisions/0039-la-eficiencia-en-cada-cambio-de-una-familia.md)).
+
+Baseline as of 2026-12-14: 7.51 M tokens per entity, the sum of the median of its 14 measured commands; setup is 22 %.
+
+The most expensive: `sales-setup` 975k · `revenue-setup` 706k · `pipeline-scan` 705k.
+
+No lever recorded since the baseline.
+<!-- /eficiencia -->

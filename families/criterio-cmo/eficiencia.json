@@ -1,0 +1,26 @@
+{
+ "nota": "Línea base de costo, palancas y justificaciones de la familia (decisión 0039). La línea base la fija scripts/eficiencia.py --linea-base; lo demás se escribe a mano.",
+ "palancas": [],
+ "justificaciones": {},
+ "fecha": "2026-12-14",
+ "linea_base": {
+  "lucia": {
+   "approval-check": 407332,
+   "claim-check": 453997,
+   "claims-scan": 717141,
+   "claims-setup": 973757,
+   "claims-wake": 678277,
+   "price-check": 406212,
+   "promo-check": 457917
+  },
+  "prospero": {
+   "attribution-check": 465580,
+   "budget-check": 355191,
+   "campaigns-scan": 611686,
+   "campaigns-setup": 682009,
+   "campaigns-wake": 658910,
+   "invoice-check": 403505,
+   "result-check": 399294
+  }
+ }
+}

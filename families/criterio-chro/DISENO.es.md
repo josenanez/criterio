@@ -128,3 +128,15 @@ Solo entran las verificadas, con fuente, año y muestra, y están en [`FUENTES.e
 - Los nombres, Norma y Cándido, y la estructura: dos agentes, sus quince señales y sus comandos (decisión 0031).
 - Los estándares de la 0.1.0: la CUOC 2026 y O*NET 31.0, desde su descarga oficial. ESCO entra cuando se verifiquen su descarga y sus términos.
 - SFIA queda fuera hasta confirmar con la SFIA Foundation si una herramienta de código abierto que la cita necesita su licencia de socio.
+
+<!-- eficiencia · generado por scripts/eficiencia.py desde eficiencia.json y el consumo medido; no se edita a mano -->
+## La eficiencia, en cada cambio
+
+Cada vez que se toca esta familia se mide su costo por comando contra la línea base, se ataca el comando más caro y se anota la palanca con el antes y el después. La puerta `scripts/eficiencia.py --check` falla si un comando cuesta más de 10 % sobre su línea base sin una razón escrita ([decisión 0039](../../docs/decisions/0039-la-eficiencia-en-cada-cambio-de-una-familia.md)).
+
+Línea base del 2026-12-14: 9,76 M tokens por entidad, la suma de la mediana de sus 18 comandos medidos; la instalación es el 23 %.
+
+Lo más caro: `talent-setup` 1.192 mil · `roles-setup` 1.027 mil · `roles-scan` 722 mil.
+
+Ninguna palanca registrada desde la línea base.
+<!-- /eficiencia -->

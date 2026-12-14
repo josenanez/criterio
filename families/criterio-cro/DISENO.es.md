@@ -102,3 +102,15 @@ Solo entran las verificadas, con fuente, año y muestra, y están en [`FUENTES.e
 - El sentido de cada límite —máximo o mínimo— y de cada indicador —mayor o menor es peor— lo dice la tabla del marco: un indicador de liquidez se excede por debajo.
 - La norma de supervisión se cita solo en la entidad vigilada de su país: la Superintendencia Financiera en Colombia (F-10), la SBS en el Perú (F-11) y el Consejo Monetario Nacional en Brasil (F-12).
 - COSO ERM 2017 queda fuera de la 0.1.0 hasta verificarse en su texto.
+
+<!-- eficiencia · generado por scripts/eficiencia.py desde eficiencia.json y el consumo medido; no se edita a mano -->
+## La eficiencia, en cada cambio
+
+Cada vez que se toca esta familia se mide su costo por comando contra la línea base, se ataca el comando más caro y se anota la palanca con el antes y el después. La puerta `scripts/eficiencia.py --check` falla si un comando cuesta más de 10 % sobre su línea base sin una razón escrita ([decisión 0039](../../docs/decisions/0039-la-eficiencia-en-cada-cambio-de-una-familia.md)).
+
+Línea base del 2026-12-14: 7,55 M tokens por entidad, la suma de la mediana de sus 14 comandos medidos; la instalación es el 22 %.
+
+Lo más caro: `appetite-setup` 828 mil · `events-setup` 818 mil · `appetite-scan` 710 mil.
+
+Ninguna palanca registrada desde la línea base.
+<!-- /eficiencia -->

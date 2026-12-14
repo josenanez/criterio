@@ -105,3 +105,15 @@ Solo entran las verificadas, con fuente, año y muestra, y están en [`FUENTES.e
 - Procesa exportaciones y nunca se conecta a una base; no procesa los datos personales, solo sus metadatos (decisión 0015, conservada en la 0034).
 - Lo que exige la ley de cada país sobre el registro de bases de datos personales no sostiene ninguna señal hasta verificarse país por país: mientras tanto, Custodia compara el catálogo con el registro de la organización.
 - ISO 8000 queda fuera de la 0.1.0 hasta verificar sus partes vigentes.
+
+<!-- eficiencia · generado por scripts/eficiencia.py desde eficiencia.json y el consumo medido; no se edita a mano -->
+## La eficiencia, en cada cambio
+
+Cada vez que se toca esta familia se mide su costo por comando contra la línea base, se ataca el comando más caro y se anota la palanca con el antes y el después. La puerta `scripts/eficiencia.py --check` falla si un comando cuesta más de 10 % sobre su línea base sin una razón escrita ([decisión 0039](../../docs/decisions/0039-la-eficiencia-en-cada-cambio-de-una-familia.md)).
+
+Línea base del 2026-12-14: 7,21 M tokens por entidad, la suma de la mediana de sus 14 comandos medidos; la instalación es el 22 %.
+
+Lo más caro: `governance-setup` 818 mil · `lineage-setup` 746 mil · `lineage-wake` 679 mil.
+
+Ninguna palanca registrada desde la línea base.
+<!-- /eficiencia -->

@@ -102,3 +102,15 @@ Only verified figures go in, with their source, year and sample; they are in [`F
 - The direction of each limit —maximum or minimum— and of each indicator —higher or lower is worse— is given by the framework's table: a liquidity indicator is breached from below.
 - Supervisory regulation is cited only for a supervised entity in its country: the Financial Superintendency in Colombia (F-10), the SBS in Peru (F-11) and the National Monetary Council in Brazil (F-12).
 - COSO ERM 2017 stays out of 0.1.0 until verified in its text.
+
+<!-- eficiencia · generado por scripts/eficiencia.py desde eficiencia.json y el consumo medido; no se edita a mano -->
+## Efficiency, on every change
+
+Every time this family is touched, its cost per command is measured against the baseline, the most expensive command is worked on and the lever is recorded with its before and after. The `scripts/eficiencia.py --check` gate fails if a command costs more than 10 % over its baseline with no written reason ([decision 0039](../../docs/decisions/0039-la-eficiencia-en-cada-cambio-de-una-familia.md)).
+
+Baseline as of 2026-12-14: 7.55 M tokens per entity, the sum of the median of its 14 measured commands; setup is 22 %.
+
+The most expensive: `appetite-setup` 828k · `events-setup` 818k · `appetite-scan` 710k.
+
+No lever recorded since the baseline.
+<!-- /eficiencia -->

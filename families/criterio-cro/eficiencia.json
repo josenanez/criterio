@@ -1,0 +1,26 @@
+{
+ "nota": "Línea base de costo, palancas y justificaciones de la familia (decisión 0039). La línea base la fija scripts/eficiencia.py --linea-base; lo demás se escribe a mano.",
+ "palancas": [],
+ "justificaciones": {},
+ "fecha": "2026-12-14",
+ "linea_base": {
+  "casandra": {
+   "event-check": 401919,
+   "events-scan": 607296,
+   "events-setup": 818494,
+   "events-wake": 665025,
+   "kri-check": 401402,
+   "pattern-check": 402964,
+   "rcsa-check": 428394
+  },
+  "severo": {
+   "appetite-scan": 709712,
+   "appetite-setup": 827853,
+   "appetite-wake": 681362,
+   "coverage-check": 404866,
+   "framework-check": 381570,
+   "limit-check": 406060,
+   "model-check": 410406
+  }
+ }
+}

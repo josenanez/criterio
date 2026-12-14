@@ -1,0 +1,40 @@
+{
+ "nota": "Línea base de costo, palancas y justificaciones de la familia (decisión 0039). La línea base la fija scripts/eficiencia.py --linea-base; lo demás se escribe a mano.",
+ "palancas": [],
+ "justificaciones": {},
+ "fecha": "2026-12-14",
+ "linea_base": {
+  "aurea": {
+   "cash-position": 405965,
+   "collections-check": 410101,
+   "debt-watch": 409327,
+   "payment-check": 402334,
+   "treasury-scan": 441492,
+   "treasury-setup": 607178,
+   "treasury-wake": 99828
+  },
+  "clara": {
+   "account-reconcile": 355411,
+   "acquirer-check": 417497,
+   "audit-pack": 450440,
+   "bank-reconcile": 355207,
+   "close-scan": 713880,
+   "close-status": 471286,
+   "einvoice-check": 415965,
+   "finance-setup": 793733,
+   "finance-wake": 300902,
+   "ledger-check": 388364,
+   "ops-reconcile": 468368
+  },
+  "tomas": {
+   "budget-committee-pack": 555147,
+   "budget-scan": 669190,
+   "budget-setup": 927546,
+   "budget-wake": 559068,
+   "capex-check": 412631,
+   "forecast": 390978,
+   "transfer-log": 556994,
+   "variance-report": 397871
+  }
+ }
+}

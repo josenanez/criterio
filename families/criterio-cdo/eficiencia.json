@@ -1,0 +1,26 @@
+{
+ "nota": "Línea base de costo, palancas y justificaciones de la familia (decisión 0039). La línea base la fija scripts/eficiencia.py --linea-base; lo demás se escribe a mano.",
+ "palancas": [],
+ "justificaciones": {},
+ "fecha": "2026-12-14",
+ "linea_base": {
+  "ariadna": {
+   "figure-check": 362076,
+   "lineage-check": 351831,
+   "lineage-scan": 618743,
+   "lineage-setup": 745756,
+   "lineage-wake": 679414,
+   "regulatory-reports": 402513,
+   "rule-check": 406472
+  },
+  "custodia": {
+   "ai-use-check": 400938,
+   "catalog-check": 355302,
+   "glossary-check": 356017,
+   "governance-scan": 653599,
+   "governance-setup": 817643,
+   "governance-wake": 655841,
+   "retention-check": 404925
+  }
+ }
+}

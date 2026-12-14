@@ -1,0 +1,51 @@
+{
+ "nota": "Línea base de costo, palancas y justificaciones de la familia (decisión 0039). La línea base la fija scripts/eficiencia.py --linea-base; lo demás se escribe a mano.",
+ "palancas": [],
+ "justificaciones": {},
+ "fecha": "2026-12-14",
+ "linea_base": {
+  "alba": {
+   "product-business-case": 575274,
+   "product-charter": 534074,
+   "product-definition": 531852,
+   "product-discovery": 489968,
+   "product-overlap": 148782,
+   "product-publish": 488822,
+   "product-requirements": 591014,
+   "product-setup": 1356281,
+   "product-spec": 543072,
+   "product-trace": 709842,
+   "product-wake": 749642
+  },
+  "samuel": {
+   "pm-agenda": 683608,
+   "pm-commitments": 556121,
+   "pm-escalate": 617622,
+   "pm-minutes": 626414,
+   "pm-plan": 566002,
+   "pm-publish": 689520,
+   "pm-report": 639481,
+   "pm-setup": 1524497,
+   "pm-wake": 620794
+  },
+  "vera": {
+   "budget-tracking": 600330,
+   "change-control": 625322,
+   "document-index": 468908,
+   "health-check": 906495,
+   "portfolio-report": 722348,
+   "portfolio-scan": 2908302,
+   "portfolio-server": 482444,
+   "portfolio-setup": 1818225,
+   "portfolio-wake": 746240,
+   "product-view": 540600,
+   "project-charter": 491684,
+   "project-closure": 615596,
+   "project-history": 636658,
+   "raid-log": 1174895,
+   "status-report": 544578,
+   "steering-pack": 1028925,
+   "vendor-tracking": 639824
+  }
+ }
+}

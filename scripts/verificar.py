@@ -127,6 +127,8 @@ PUERTAS = [
      "Que las industrias del README salgan de su fuente y que «probada» sea cierto"),
     ("estructura", [sys.executable, str(RAIZ / "scripts/paises_probados.py"), "--check"],
      "Que la tabla de los países probados de la CFO y de la CLO salga de la evidencia de las rondas"),
+    ("estructura", [sys.executable, str(RAIZ / "scripts/eficiencia.py"), "--check"],
+     "Que cada familia tenga su línea base de costo, que ningún comando suba más de 10 % sin razón escrita y que su diseño lo diga (decisión 0039)"),
     ("estructura", [sys.executable, str(RAIZ / "scripts/paquetes_reales.py"), "--check"],
      "Que la evidencia de los paquetes reales salga de su resumen"),
     ("estructura", [sys.executable, str(RAIZ / "scripts/youtube.py"), "--check"],

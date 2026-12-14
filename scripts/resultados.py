@@ -123,6 +123,7 @@ DUENIOS = [
     ("scripts/industrias.py", "La familia"),
     ("scripts/paises_probados.py", "La familia"),
     ("scripts/paquetes_reales.py", "La familia"),
+    ("scripts/eficiencia.py", "La familia"),
     ("scripts/carpetas.py", "La familia"),
     ("scripts/analisis.py", "La familia"),
     ("scripts/analisis_familias.py", "La familia"),

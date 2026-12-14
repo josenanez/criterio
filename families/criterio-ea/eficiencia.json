@@ -1,0 +1,20 @@
+{
+ "nota": "Línea base de costo, palancas y justificaciones de la familia (decisión 0039). La línea base la fija scripts/eficiencia.py --linea-base; lo demás se escribe a mano.",
+ "palancas": [],
+ "justificaciones": {},
+ "fecha": "2026-12-14",
+ "linea_base": {
+  "ofelia": {
+   "ea-agenda": 417019,
+   "ea-commitments": 362572,
+   "ea-mail": 476786,
+   "ea-minutes": 695406,
+   "ea-prep": 498356,
+   "ea-scan": 927722,
+   "ea-setup": 650682,
+   "ea-wake": 303776,
+   "ea-weekly": 362920,
+   "expense-check": 353621
+  }
+ }
+}

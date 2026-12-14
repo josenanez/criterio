@@ -1,0 +1,29 @@
+{
+ "nota": "Línea base de costo, palancas y justificaciones de la familia (decisión 0039). La línea base la fija scripts/eficiencia.py --linea-base; lo demás se escribe a mano.",
+ "palancas": [],
+ "justificaciones": {},
+ "fecha": "2026-12-14",
+ "linea_base": {
+  "constanza": {
+   "compliance-scan": 531455,
+   "compliance-setup": 935260,
+   "compliance-status": 347198,
+   "compliance-wake": 334680,
+   "due-diligence": 403491,
+   "policy-review": 401553,
+   "regulatory-watch": 486277,
+   "reports-cases": 386356
+  },
+  "fidel": {
+   "authority-check": 385389,
+   "board-minutes": 401706,
+   "contract-execution": 354610,
+   "contract-register": 384836,
+   "contract-scan": 884844,
+   "legal-setup": 1013326,
+   "legal-wake": 237281,
+   "litigation-watch": 401345,
+   "obligations-calendar": 386295
+  }
+ }
+}
