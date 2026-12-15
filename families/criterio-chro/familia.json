@@ -84,29 +84,36 @@
         },
         {
           "es": [
-            "Datos de candidatos",
-            "Autorización, conservación y lo que no se trata",
-            "Registro de autorizaciones · exportación del ATS en Excel o CSV"
+            "Vacantes y datos",
+            "Cada vacante contra su plazo; la autorización y la conservación de los datos de cada candidato",
+            "Registros de vacantes y autorizaciones · exportación del ATS"
           ],
           "en": [
-            "Candidate data",
-            "Authorisation, retention and what is not processed",
-            "Authorisation register · ATS export in Excel or CSV"
+            "Vacancies and data",
+            "Every vacancy against its time to fill; each candidate's authorisation and data retention",
+            "Vacancy and authorisation registers · ATS export"
           ],
           "fuentes": []
         },
         {
           "es": [
-            "Vacantes",
-            "Cada vacante contra su plazo de cobertura",
-            "Registro de vacantes en Excel o CSV"
+            "Nómina",
+            "Cada pago, aporte y prestación contra la ley del país",
+            "Maestro, nómina, planilla y provisiones en Excel o CSV"
           ],
           "en": [
-            "Vacancies",
-            "Every vacancy against its time to fill",
-            "Vacancy register in Excel or CSV"
+            "Payroll",
+            "Every payment, contribution and benefit against the country's law",
+            "Master, payroll, filing and provisions in Excel or CSV"
           ],
-          "fuentes": []
+          "fuentes": [
+            "F-30",
+            "F-34",
+            "F-40",
+            "F-42",
+            "F-43",
+            "F-45"
+          ]
         }
       ]
     },
@@ -252,6 +259,65 @@
           "offer_outside_band",
           "offer_without_band"
         ]
+      },
+      {
+        "es": [
+          "Nómina",
+          "Salarios bajo el mínimo, aportes mal calculados, pagos a retirados y pagos repetidos"
+        ],
+        "en": [
+          "Payroll",
+          "Salaries below the minimum, miscalculated contributions, payments to leavers and repeated payments"
+        ],
+        "senales": [
+          "salary_below_minimum",
+          "contribution_miscalculated",
+          "paid_after_termination",
+          "duplicate_payment"
+        ]
+      },
+      {
+        "es": [
+          "Seguridad social",
+          "Empleados fuera de la planilla, días que no coinciden y bases mal declaradas"
+        ],
+        "en": [
+          "Social security",
+          "Employees missing from the filing, days that do not match and wrongly declared bases"
+        ],
+        "senales": [
+          "filing_mismatch",
+          "employee_not_affiliated",
+          "contribution_base_wrong"
+        ]
+      },
+      {
+        "es": [
+          "Prestaciones",
+          "Prestaciones provisionadas de menos o pagadas tarde"
+        ],
+        "en": [
+          "Benefits",
+          "Benefits under-provisioned or paid late"
+        ],
+        "senales": [
+          "benefit_underprovisioned",
+          "benefit_paid_late"
+        ]
+      },
+      {
+        "es": [
+          "Horas extra",
+          "Horas extra fuera de tope o pagadas por debajo de su recargo"
+        ],
+        "en": [
+          "Overtime",
+          "Overtime over the limit or paid below its premium"
+        ],
+        "senales": [
+          "overtime_over_limit",
+          "overtime_rate_wrong"
+        ]
       }
     ]
   },
@@ -259,11 +325,12 @@
     "cifras_en": "norma",
     "intake": {
       "skill": "criterio-roles/talent-intake",
-      "texto": "La referencia tiene un solo lugar, `00-referencia/`, y los dos agentes la usan: Norma procesa los perfiles contra el estándar de ocupaciones y Cándido la selección contra la política."
+      "texto": "La referencia tiene un solo lugar, `00-referencia/`, y los tres agentes la usan: Norma procesa los perfiles contra el estándar de ocupaciones, Cándido la selección contra la política y Mercedes la nómina contra la ley del país."
     },
     "estructuras": [
       "criterio-roles",
-      "criterio-talent"
+      "criterio-talent",
+      "criterio-payroll"
     ],
     "motor": "criterio-roles/scripts/talento.py"
   },
@@ -896,6 +963,286 @@
           "en": "An offer has no band to compare against"
         }
       ]
+    },
+    {
+      "id": "mercedes",
+      "nombre": "Mercedes",
+      "plugin": "criterio-payroll",
+      "rol": {
+        "es": "La nómina",
+        "en": "Payroll"
+      },
+      "titulo": "la nómina",
+      "origen": {
+        "es": "del latín *merces, mercedis*, «la paga por un trabajo». Cada pago de la nómina contra la ley del país",
+        "en": "from the Latin *merces, mercedis*, “the pay for a piece of work”. Every payroll payment against the country's law"
+      },
+      "hace": {
+        "es": "La nómina del periodo contra la ley del país: el salario contra el mínimo, cada aporte contra su tasa y su base, la planilla de la seguridad social contra la nómina, las horas extra contra su tope y su recargo, y las prestaciones contra lo causado y su fecha",
+        "en": "The period's payroll against the country's law: the salary against the minimum, each contribution against its rate and base, the social security filing against the payroll, overtime against its limit and premium, and benefits against what has accrued and their deadline"
+      },
+      "area": "nomina",
+      "ambitos": [
+        "nomina"
+      ],
+      "nunca": {
+        "es": "No liquida ni paga la nómina, no corrige un valor ni presenta una planilla; no calcula con una regla que no esté verificada en su fuente oficial; no adivina qué es un concepto de la nómina: lo pregunta",
+        "en": "It does not run or pay the payroll, correct an amount or submit a filing; it does not calculate with a rule not verified at its official source; it does not guess what a payroll item is: it asks"
+      },
+      "marco": [
+        "F-36",
+        "F-41"
+      ],
+      "comandos": [
+        {
+          "id": "payroll-setup",
+          "n": 0,
+          "es": {
+            "etiqueta": "Instalación",
+            "entrada": "La carpeta raíz. Preguntas: entidad y su identificación fiscal, país, el periodo, el maestro de empleados y la nómina de `80-nomina/` con sus columnas, la equivalencia de cada concepto de la nómina, la planilla de `90-aportes/`, las provisiones de `80-nomina/` y los topes de horas extra de la política",
+            "proceso": "Inventario de lo que hay; reconoce las columnas de cada tabla; propone la equivalencia de cada concepto y la persona la confirma; no crea, mueve ni renombra nada",
+            "reporte": "Configuración guardada; inventario por carpeta; los conceptos y su equivalencia; las reglas del país que se calculan y las que están por verificar; el primer resultado",
+            "entrega": "La configuración y la equivalencia de los conceptos"
+          },
+          "en": {
+            "etiqueta": "Setup",
+            "entrada": "The root folder. Questions: entity and its tax ID, country, the period, the employee master and the payroll in `80-nomina/` with their columns, what each payroll item is, the filing in `90-aportes/`, the provisions in `80-nomina/` and the policy's overtime limits",
+            "proceso": "Inventory of what is there; recognises each table's columns; proposes what each payroll item is and the person confirms it; creates, moves or renames nothing",
+            "reporte": "Configuration saved; inventory by folder; the payroll items and what each one is; the country's rules that are calculated and those pending verification; the first result",
+            "entrega": "The configuration and the payroll items mapped"
+          }
+        },
+        {
+          "id": "payroll-scan",
+          "n": 1,
+          "es": {
+            "etiqueta": "Qué cambió en la nómina",
+            "entrada": "Las carpetas `80-nomina/` y `90-aportes/`",
+            "proceso": "Procesa la nómina del periodo con sus reglas verificadas; recalcula las señales; los conceptos sin equivalencia quedan fuera del cálculo y se dicen",
+            "reporte": "Cuántos empleados y cuántos con pagos; las señales nuevas; lo que no se pudo procesar y por qué",
+            "entrega": "La nómina del periodo revisada"
+          },
+          "en": {
+            "etiqueta": "What changed in payroll",
+            "entrada": "The folders `80-nomina/` and `90-aportes/`",
+            "proceso": "Processes the period's payroll with its verified rules; recalculates the signals; items with no mapping stay out of the calculation and are listed",
+            "reporte": "How many employees and how many were paid; the new signals; what could not be processed and why",
+            "entrega": "The period's payroll reviewed"
+          },
+          "privado": {
+            "config": "payroll.publish",
+            "senales": [
+              "salary_below_minimum",
+              "contribution_miscalculated",
+              "paid_after_termination",
+              "duplicate_payment",
+              "filing_mismatch",
+              "employee_not_affiliated",
+              "contribution_base_wrong",
+              "benefit_underprovisioned",
+              "benefit_paid_late",
+              "overtime_over_limit",
+              "overtime_rate_wrong"
+            ]
+          }
+        },
+        {
+          "id": "payroll-check",
+          "n": 2,
+          "es": {
+            "etiqueta": "La nómina contra la ley",
+            "entrada": "El maestro de empleados y la nómina del periodo",
+            "proceso": "Cada salario contra el mínimo en proporción a la jornada; cada aporte contra su tasa y su base, con su tope y su piso; los pagos a quien ya se retiró y los pagos repetidos",
+            "reporte": "Cada diferencia con su monto, su cita a la fila y su norma",
+            "entrega": "Cada pago de la nómina contra su norma"
+          },
+          "en": {
+            "etiqueta": "Payroll against the law",
+            "entrada": "The employee master and the period's payroll",
+            "proceso": "Every salary against the minimum in proportion to the hours; every contribution against its rate and base, with its cap and floor; payments to people who left and repeated payments",
+            "reporte": "Every difference with its amount, its citation to the row and its rule",
+            "entrega": "Every payroll payment against its rule"
+          },
+          "privado": {
+            "config": "payroll.publish",
+            "senales": [
+              "salary_below_minimum",
+              "contribution_miscalculated",
+              "paid_after_termination",
+              "duplicate_payment"
+            ]
+          }
+        },
+        {
+          "id": "filing-check",
+          "n": 3,
+          "es": {
+            "etiqueta": "La planilla contra la nómina",
+            "entrada": "La planilla de `90-aportes/`, la nómina y el maestro",
+            "proceso": "Cada empleado activo con pagos contra la planilla: el que no aparece, los días que no coinciden y la base declarada que no es la de la nómina",
+            "reporte": "Cada diferencia entre la planilla y la nómina, con las dos citas",
+            "entrega": "La planilla contra la nómina"
+          },
+          "en": {
+            "etiqueta": "Filing against payroll",
+            "entrada": "The filing in `90-aportes/`, the payroll and the master",
+            "proceso": "Every active, paid employee against the filing: the one missing, the days that do not match and the declared base that is not the payroll's",
+            "reporte": "Every difference between the filing and the payroll, with both citations",
+            "entrega": "The filing against the payroll"
+          },
+          "privado": {
+            "config": "payroll.publish",
+            "senales": [
+              "filing_mismatch",
+              "employee_not_affiliated",
+              "contribution_base_wrong"
+            ]
+          }
+        },
+        {
+          "id": "benefits-check",
+          "n": 4,
+          "es": {
+            "etiqueta": "Las prestaciones",
+            "entrada": "El maestro, la nómina y las provisiones de `80-nomina/`",
+            "proceso": "Lo causado de cada prestación verificada del país contra lo provisionado, y su pago contra la fecha límite",
+            "reporte": "Cada prestación provisionada de menos o pagada tarde, con su monto y su norma",
+            "entrega": "Las prestaciones contra lo causado y su fecha"
+          },
+          "en": {
+            "etiqueta": "Benefits",
+            "entrada": "The master, the payroll and the provisions in `80-nomina/`",
+            "proceso": "What has accrued for each of the country's verified benefits against what is provisioned, and its payment against the deadline",
+            "reporte": "Every benefit under-provisioned or paid late, with its amount and its rule",
+            "entrega": "Benefits against what has accrued and their deadline"
+          },
+          "privado": {
+            "config": "payroll.publish",
+            "senales": [
+              "benefit_underprovisioned",
+              "benefit_paid_late"
+            ]
+          }
+        },
+        {
+          "id": "overtime-check",
+          "n": 5,
+          "es": {
+            "etiqueta": "Las horas extra",
+            "entrada": "Las novedades de tiempo de `80-nomina/` y la nómina",
+            "proceso": "Las horas extra de cada semana y de cada día contra su tope legal o de la política, el más bajo; cada hora pagada contra su recargo",
+            "reporte": "Cada semana fuera de tope y cada hora pagada por debajo de su recargo, con su cita",
+            "entrega": "Las horas extra contra su tope y su recargo"
+          },
+          "en": {
+            "etiqueta": "Overtime",
+            "entrada": "The time records in `80-nomina/` and the payroll",
+            "proceso": "Each week's and each day's overtime against its legal or policy limit, whichever is lower; every hour paid against its premium",
+            "reporte": "Every week over the limit and every hour paid below its premium, with its citation",
+            "entrega": "Overtime against its limit and premium"
+          },
+          "privado": {
+            "config": "payroll.publish",
+            "senales": [
+              "overtime_over_limit",
+              "overtime_rate_wrong"
+            ]
+          }
+        },
+        {
+          "id": "payroll-wake",
+          "n": 6,
+          "es": {
+            "etiqueta": "Qué toca hoy",
+            "entrada": "La configuración, el registro de corridas y lo que cambió en la carpeta",
+            "proceso": "Decide si toca la revisión de la nómina, por documentos nuevos o por la revisión semanal, o un reporte con señales abiertas; si no toca nada, se calla",
+            "reporte": "Lo que tocaba y lo que hizo, o una línea si no tocaba nada",
+            "entrega": "Lo que toca hoy en la nómina"
+          },
+          "en": {
+            "etiqueta": "What is due today",
+            "entrada": "The configuration, the run log and what changed in the folder",
+            "proceso": "Decides whether the payroll review is due, because of new documents or the weekly review, or a report with open signals; if nothing is due, it stays quiet",
+            "reporte": "What was due and what it did, or one line if nothing was due",
+            "entrega": "What is due today in payroll"
+          }
+        },
+        {
+          "id": "share-findings",
+          "n": 7,
+          "es": {
+            "etiqueta": "Compartir hallazgos",
+            "entrada": "El rastro de las corridas de este agente en esta carpeta",
+            "proceso": "Arma un resumen sin datos —qué comandos corrieron, cuántas señales, qué no se pudo procesar— y pregunta si se comparte; nada se envía solo",
+            "reporte": "El resumen y la pregunta",
+            "entrega": "Un resumen sin datos, solo si se dice que sí"
+          },
+          "en": {
+            "etiqueta": "Share findings",
+            "entrada": "The trail of this agent's runs in this folder",
+            "proceso": "Builds a summary with no data —which commands ran, how many signals, what could not be processed— and asks whether to share it; nothing is sent on its own",
+            "reporte": "The summary and the question",
+            "entrega": "A summary with no data, only on a yes"
+          }
+        }
+      ],
+      "senales": [
+        {
+          "id": "salary_below_minimum",
+          "es": "Un salario está por debajo del mínimo legal del país, en proporción a la jornada pactada",
+          "en": "A salary is below the country's legal minimum, in proportion to the agreed working hours"
+        },
+        {
+          "id": "contribution_miscalculated",
+          "es": "Un aporte a la seguridad social no es su tasa sobre su base",
+          "en": "A social security contribution is not its rate applied to its base"
+        },
+        {
+          "id": "paid_after_termination",
+          "es": "Alguien recibió pagos después de su retiro, o sin estar en el maestro de empleados",
+          "en": "Someone was paid after leaving, or without being in the employee master"
+        },
+        {
+          "id": "duplicate_payment",
+          "es": "El mismo pago aparece dos veces en el periodo",
+          "en": "The same payment appears twice in the period"
+        },
+        {
+          "id": "filing_mismatch",
+          "es": "La planilla de la seguridad social no reporta los días que dan la nómina y el maestro",
+          "en": "The social security filing does not report the days the payroll and the master give"
+        },
+        {
+          "id": "employee_not_affiliated",
+          "es": "Un empleado activo y con pagos no aparece en la planilla de la seguridad social",
+          "en": "An active, paid employee does not appear in the social security filing"
+        },
+        {
+          "id": "contribution_base_wrong",
+          "es": "La base que declara la planilla no es la que da la nómina",
+          "en": "The base declared in the filing is not the one the payroll gives"
+        },
+        {
+          "id": "benefit_underprovisioned",
+          "es": "Lo provisionado de una prestación es menos que lo causado",
+          "en": "What is provisioned for a benefit is less than what has accrued"
+        },
+        {
+          "id": "benefit_paid_late",
+          "es": "Una prestación no se pagó, o se pagó después de su fecha límite",
+          "en": "A benefit was not paid, or was paid after its deadline"
+        },
+        {
+          "id": "overtime_over_limit",
+          "es": "Las horas extra de una semana o de un día pasan su tope legal o de la política",
+          "en": "A week's or a day's overtime is over its legal or policy limit"
+        },
+        {
+          "id": "overtime_rate_wrong",
+          "es": "Una hora extra, nocturna o dominical se pagó por debajo de su recargo",
+          "en": "An overtime, night or Sunday hour was paid below its premium"
+        }
+      ]
     }
   ],
   "skills": {
@@ -950,6 +1297,30 @@
     "talent-intake": {
       "es": "La estructura recomendada de la carpeta de talento, qué va en cada carpeta y qué agente la usa, cómo se nombran los perfiles, las carpetas de los candidatos y las exportaciones, y qué nunca se pide ni se trata",
       "en": "The recommended structure of the talent folder, what goes in each folder and which agent uses it, how profiles, candidate folders and exports are named, and what is never asked for or processed"
+    },
+    "payroll-intake": {
+      "es": "La carpeta de la nómina: el maestro de empleados, la nómina del periodo, las novedades de tiempo y las provisiones en `80-nomina/`, y la planilla en `90-aportes/`, con sus columnas",
+      "en": "The payroll folder: the employee master, the period's payroll, the time records and the provisions in `80-nomina/`, and the filing in `90-aportes/`, with their columns"
+    },
+    "payroll-concepts": {
+      "es": "Qué es cada concepto de la nómina —básico, aporte, hora extra, prestación—: el motor propone y la persona confirma; lo que no se reconoce no entra al cálculo",
+      "en": "What each payroll item is —base pay, contribution, overtime, benefit—: the engine proposes and the person confirms; what is not recognised stays out of the calculation"
+    },
+    "employee-master": {
+      "es": "El maestro de empleados: el salario, la jornada, el ingreso, el retiro y el sistema de pensión de cada persona",
+      "en": "The employee master: each person's salary, hours, start date, leaving date and pension system"
+    },
+    "social-security-filing": {
+      "es": "La planilla de la seguridad social del país —PILA, IESS o PLAME— con los días y la base de cada empleado",
+      "en": "The country's social security filing —PILA, IESS or PLAME— with each employee's days and base"
+    },
+    "benefits-provisions": {
+      "es": "Las provisiones de las prestaciones y la fecha de pago de cada una",
+      "en": "The benefit provisions and each one's payment date"
+    },
+    "working-time": {
+      "es": "Las novedades de tiempo —horas extra, nocturnas y dominicales— y los topes de la política",
+      "en": "The time records —overtime, night and Sunday hours— and the policy's limits"
     }
   },
   "impresora": {
@@ -957,18 +1328,20 @@
     "bots": [
       "norma",
       "candido",
+      "mercedes",
       "rostrum"
     ],
     "es": {
       "eyebrow": "Criterio · Familia CHRO",
-      "titulo": "Dos agentes para el talento",
+      "titulo": "Tres agentes para el talento",
       "sub": "Procesan los perfiles de cargo, las hojas de vida con sus soportes y los registros de la selección, y dicen qué perfil no corresponde a su ocupación, qué afirmación no tiene soporte y qué vacante pasó su plazo. Ninguna decisión sobre una persona es suya.",
       "ficha": "LAS FICHAS DE LA ENTIDAD",
       "fichaNota": "Norma y Cándido comparten la carpeta y la referencia; cada uno escribe solo su ficha, con su cita.",
       "roles": {
         "norma": "Los perfiles",
         "candido": "La selección",
-        "rostrum": "El portal"
+        "rostrum": "El portal",
+        "mercedes": "La nómina"
       },
       "nota": "Estado de la familia: estable. El motor pasa su prueba determinista y la prueba de sesgo con pares de candidatos contra todo su material, y los dos agentes pasaron sus rondas en Colombia, México, Chile y Perú con una clave que no ven.",
       "guion": [
@@ -990,6 +1363,11 @@
           "texto": "Pone cada afirmación de la hoja de vida al lado de su soporte y cada candidato al lado del perfil, requisito por requisito. No da puntajes, no ordena candidatos y no rechaza a nadie."
         },
         {
+          "quien": "mercedes",
+          "tag": "MERCEDES · LA NÓMINA",
+          "texto": "Pone cada pago, cada aporte y cada prestación de la nómina al lado de la ley del país, con su norma y su fuente. No liquida, no paga y no calcula con una regla sin verificar."
+        },
+        {
           "quien": "rostrum",
           "tag": "ROSTRUM · EL PORTAL",
           "texto": "Publica los perfiles y el estado de las vacantes. Lo de los candidatos no sale ahí salvo que la configuración lo diga. No recalcula nada."
@@ -1007,14 +1385,15 @@
     },
     "en": {
       "eyebrow": "Criterio · CHRO family",
-      "titulo": "Two agents for talent",
+      "titulo": "Three agents for talent",
       "sub": "They process the job profiles, the CVs with their supporting documents and the selection records, and tell you which profile does not match its occupation, which claim has no support and which vacancy is past its deadline. No decision about a person is theirs.",
       "ficha": "THE ENTITY’S RECORDS",
       "fichaNota": "Norma and Cándido share the folder and the reference; each writes only its own record, with its citation.",
       "roles": {
         "norma": "Profiles",
         "candido": "Selection",
-        "rostrum": "The portal"
+        "rostrum": "The portal",
+        "mercedes": "Payroll"
       },
       "nota": "Where the family stands: stable. The engine passes its deterministic test and the bias test with candidate pairs against all its material, and the two agents passed their rounds in Colombia, Mexico, Chile and Peru with a key they never see.",
       "guion": [
@@ -1034,6 +1413,11 @@
           "quien": "candido",
           "tag": "CÁNDIDO · SELECTION",
           "texto": "Puts every claim in the CV next to its supporting document and every candidate next to the profile, requirement by requirement. Gives no scores, ranks no candidates and rejects no one."
+        },
+        {
+          "quien": "mercedes",
+          "tag": "MERCEDES · PAYROLL",
+          "texto": "Puts every payroll payment, contribution and benefit next to the country's law, with its rule and source. It does not run payroll, pay anyone or calculate with an unverified rule."
         },
         {
           "quien": "rostrum",

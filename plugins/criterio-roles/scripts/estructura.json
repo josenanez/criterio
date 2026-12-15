@@ -20,7 +20,9 @@
             "^job_zones",
             "^essential_skills",
             "^transferable_skills",
-            "^knowledge"
+            "^knowledge",
+            "^politica_horas",
+            "^horas_extra"
           ]
         },
         {
@@ -91,6 +93,37 @@
           "patrones": [
             "^bandas",
             "^salarios"
+          ]
+        },
+        {
+          "carpeta": "80-nomina",
+          "patrones": [
+            "^maestro",
+            "^empleados",
+            "^employees",
+            "^personal",
+            "^nomina",
+            "^payroll",
+            "^planilla_de_pago",
+            "^liquidacion_nomina",
+            "^novedades",
+            "^horas_extra",
+            "^overtime",
+            "^tiempo",
+            "^provisiones",
+            "^provision",
+            "^accruals"
+          ]
+        },
+        {
+          "carpeta": "90-aportes",
+          "patrones": [
+            "^planilla",
+            "^pila",
+            "^iess",
+            "^plame",
+            "^aportes",
+            "^seguridad_social"
           ]
         }
       ]

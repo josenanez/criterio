@@ -25,6 +25,7 @@ salen de [`familia.json`](familia.json), [`carpetas.json`](carpetas.json) y [`fu
 |---|---|---|---|
 | Los perfiles de cargo | **Norma** — del latín *norma*, la escuadra del carpintero: cada perfil sobre un estándar | `criterio-roles` | Cada perfil de cargo contra la ocupación de su estándar —la CUOC del DANE u O*NET—: las destrezas y los conocimientos que no recoge, los requisitos sin tarea, lo que la ley del país y la política no permiten pedir, el nivel de estudios contra el nivel de competencia, los perfiles que se solapan y los que pasaron su revisión |
 | La selección | **Cándido** — del latín *candidus*, «blanco»: de ahí *candidato*, el que en Roma vestía la toga blanca para pedir un cargo. Cada afirmación de la hoja de vida contra su soporte | `criterio-talent` | Cada hoja de vida contra sus soportes y cada candidato contra el perfil, requisito por requisito y con la cita; la autorización y la conservación de sus datos; cada vacante contra su plazo, y la búsqueda que corre quien recluta |
+| La nómina | **Mercedes** — del latín *merces, mercedis*, «la paga por un trabajo». Cada pago de la nómina contra la ley del país | `criterio-payroll` | La nómina del periodo contra la ley del país: el salario contra el mínimo, cada aporte contra su tasa y su base, la planilla de la seguridad social contra la nómina, las horas extra contra su tope y su recargo, y las prestaciones contra lo causado y su fecha |
 <!-- /chro:agentes -->
 
 ## Las señales: lo que calcula el código
@@ -73,6 +74,22 @@ salen de [`familia.json`](familia.json), [`carpetas.json`](carpetas.json) y [`fu
 | `candidate_not_answered` | Un candidato de una vacante cerrada no recibió respuesta en el plazo de la política |
 | `offer_outside_band` | Una oferta está fuera de la banda del perfil, sin excepción aprobada |
 | `offer_without_band` | Una oferta no tiene banda contra la cual compararse |
+
+**Mercedes · La nómina**
+
+| Señal | Se levanta cuando |
+|---|---|
+| `salary_below_minimum` | Un salario está por debajo del mínimo legal del país, en proporción a la jornada pactada |
+| `contribution_miscalculated` | Un aporte a la seguridad social no es su tasa sobre su base |
+| `paid_after_termination` | Alguien recibió pagos después de su retiro, o sin estar en el maestro de empleados |
+| `duplicate_payment` | El mismo pago aparece dos veces en el periodo |
+| `filing_mismatch` | La planilla de la seguridad social no reporta los días que dan la nómina y el maestro |
+| `employee_not_affiliated` | Un empleado activo y con pagos no aparece en la planilla de la seguridad social |
+| `contribution_base_wrong` | La base que declara la planilla no es la que da la nómina |
+| `benefit_underprovisioned` | Lo provisionado de una prestación es menos que lo causado |
+| `benefit_paid_late` | Una prestación no se pagó, o se pagó después de su fecha límite |
+| `overtime_over_limit` | Las horas extra de una semana o de un día pasan su tope legal o de la política |
+| `overtime_rate_wrong` | Una hora extra, nocturna o dominical se pagó por debajo de su recargo |
 <!-- /chro:senales -->
 
 ## Los comandos de Norma, en orden de importancia
@@ -108,6 +125,25 @@ salen de [`familia.json`](familia.json), [`carpetas.json`](carpetas.json) y [`fu
 | 9 | `talent-wake` | La configuración, el registro de corridas y lo que cambió en la carpeta | Decide si tocan hojas de vida nuevas, una vacante que vence o un reporte con señales abiertas; si no toca nada, se calla | Lo que tocaba y lo que hizo, o una línea si no tocaba nada |
 | 10 | `share-findings` | El rastro de las corridas de este agente en esta carpeta | Arma un resumen sin datos —qué comandos corrieron, cuántas señales, qué no se pudo procesar— y pregunta si se comparte; nada se envía solo | El resumen y la pregunta |
 <!-- /chro:comandos-candido -->
+
+## Los comandos de Mercedes, en orden de importancia
+
+<!-- chro:comandos-mercedes · generado por scripts/familias.py; no se edita a mano -->
+| # | Comando | Entrada | Proceso (lo calcula el código) | Reporte |
+|---|---|---|---|---|
+| 0 | `payroll-setup` | La carpeta raíz. Preguntas: entidad y su identificación fiscal, país, el periodo, el maestro de empleados y la nómina de `80-nomina/` con sus columnas, la equivalencia de cada concepto de la nómina, la planilla de `90-aportes/`, las provisiones de `80-nomina/` y los topes de horas extra de la política | Inventario de lo que hay; reconoce las columnas de cada tabla; propone la equivalencia de cada concepto y la persona la confirma; no crea, mueve ni renombra nada | Configuración guardada; inventario por carpeta; los conceptos y su equivalencia; las reglas del país que se calculan y las que están por verificar; el primer resultado |
+| 1 | `payroll-scan` | Las carpetas `80-nomina/` y `90-aportes/` | Procesa la nómina del periodo con sus reglas verificadas; recalcula las señales; los conceptos sin equivalencia quedan fuera del cálculo y se dicen | Cuántos empleados y cuántos con pagos; las señales nuevas; lo que no se pudo procesar y por qué |
+| 2 | `payroll-check` | El maestro de empleados y la nómina del periodo | Cada salario contra el mínimo en proporción a la jornada; cada aporte contra su tasa y su base, con su tope y su piso; los pagos a quien ya se retiró y los pagos repetidos | Cada diferencia con su monto, su cita a la fila y su norma |
+| 3 | `filing-check` | La planilla de `90-aportes/`, la nómina y el maestro | Cada empleado activo con pagos contra la planilla: el que no aparece, los días que no coinciden y la base declarada que no es la de la nómina | Cada diferencia entre la planilla y la nómina, con las dos citas |
+| 4 | `benefits-check` | El maestro, la nómina y las provisiones de `80-nomina/` | Lo causado de cada prestación verificada del país contra lo provisionado, y su pago contra la fecha límite | Cada prestación provisionada de menos o pagada tarde, con su monto y su norma |
+| 5 | `overtime-check` | Las novedades de tiempo de `80-nomina/` y la nómina | Las horas extra de cada semana y de cada día contra su tope legal o de la política, el más bajo; cada hora pagada contra su recargo | Cada semana fuera de tope y cada hora pagada por debajo de su recargo, con su cita |
+| 6 | `payroll-wake` | La configuración, el registro de corridas y lo que cambió en la carpeta | Decide si toca la revisión de la nómina, por documentos nuevos o por la revisión semanal, o un reporte con señales abiertas; si no toca nada, se calla | Lo que tocaba y lo que hizo, o una línea si no tocaba nada |
+| 7 | `share-findings` | El rastro de las corridas de este agente en esta carpeta | Arma un resumen sin datos —qué comandos corrieron, cuántas señales, qué no se pudo procesar— y pregunta si se comparte; nada se envía solo | El resumen y la pregunta |
+<!-- /chro:comandos-mercedes -->
+
+## Las reglas de cada país
+
+Mercedes solo calcula con una regla verificada en su fuente oficial. Cada regla de `plugins/criterio-roles/scripts/nomina.json` lleva su norma, su fuente y su estado; la que está «por verificar» no entra al cálculo y el reporte la dice como no procesada, con su norma. Primero Colombia, Ecuador y Perú (decisión de José del 14-dic-2026); Brasil, Chile, México y Panamá en la versión siguiente.
 
 ## La prueba de sesgo
 

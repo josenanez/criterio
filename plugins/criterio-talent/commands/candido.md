@@ -60,3 +60,4 @@ periodo, un proyecto, una ruta—, lo pide el propio comando.
 | Agente | Su entrada |
 |---|---|
 | Norma · los perfiles de cargo | `/criterio-roles:norma` |
+| Mercedes · la nómina | `/criterio-payroll:mercedes` |

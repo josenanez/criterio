@@ -105,7 +105,8 @@
       },
       "agentes": [
         "perfiles",
-        "seleccion"
+        "seleccion",
+        "nomina"
       ]
     },
     {
@@ -1694,6 +1695,132 @@
       ]
     },
     {
+      "id": "mercedes",
+      "nombre": "Mercedes",
+      "plugin": "criterio-payroll",
+      "area": "nomina",
+      "ambitos": [
+        "nomina"
+      ],
+      "familia": "chro",
+      "rol": {
+        "es": "La nómina",
+        "en": "Payroll"
+      },
+      "titulo": "la nómina",
+      "origen": {
+        "es": "del latín *merces, mercedis*, «la paga por un trabajo». Cada pago de la nómina contra la ley del país",
+        "en": "from the Latin *merces, mercedis*, “the pay for a piece of work”. Every payroll payment against the country's law"
+      },
+      "privados": {
+        "payroll-scan": {
+          "config": "payroll.publish",
+          "senales": [
+            "salary_below_minimum",
+            "contribution_miscalculated",
+            "paid_after_termination",
+            "duplicate_payment",
+            "filing_mismatch",
+            "employee_not_affiliated",
+            "contribution_base_wrong",
+            "benefit_underprovisioned",
+            "benefit_paid_late",
+            "overtime_over_limit",
+            "overtime_rate_wrong"
+          ]
+        },
+        "payroll-check": {
+          "config": "payroll.publish",
+          "senales": [
+            "salary_below_minimum",
+            "contribution_miscalculated",
+            "paid_after_termination",
+            "duplicate_payment"
+          ]
+        },
+        "filing-check": {
+          "config": "payroll.publish",
+          "senales": [
+            "filing_mismatch",
+            "employee_not_affiliated",
+            "contribution_base_wrong"
+          ]
+        },
+        "benefits-check": {
+          "config": "payroll.publish",
+          "senales": [
+            "benefit_underprovisioned",
+            "benefit_paid_late"
+          ]
+        },
+        "overtime-check": {
+          "config": "payroll.publish",
+          "senales": [
+            "overtime_over_limit",
+            "overtime_rate_wrong"
+          ]
+        }
+      },
+      "setup": "/criterio-payroll:payroll-setup",
+      "marca": "_CRITERIO_TALENTO.txt",
+      "grupos": [
+        {
+          "titulo": "Arranque y ritmo",
+          "linea": "Instalar y saber qué toca hoy",
+          "comandos": [
+            {
+              "id": "payroll-setup",
+              "etiqueta": "Instalación"
+            },
+            {
+              "id": "mercedes",
+              "etiqueta": "Pídeselo a Mercedes"
+            },
+            {
+              "id": "payroll-wake",
+              "etiqueta": "Qué toca hoy"
+            }
+          ]
+        },
+        {
+          "titulo": "La nómina",
+          "linea": "La nómina del periodo contra la ley del país: el salario contra el mínimo, cada aporte contra su tasa y su base, la planilla de la seguridad social contra la nómina, las horas extra contra su tope y su recargo, y las prestaciones contra lo causado y su fecha",
+          "comandos": [
+            {
+              "id": "payroll-scan",
+              "etiqueta": "Qué cambió en la nómina"
+            },
+            {
+              "id": "payroll-check",
+              "etiqueta": "La nómina contra la ley"
+            },
+            {
+              "id": "filing-check",
+              "etiqueta": "La planilla contra la nómina"
+            },
+            {
+              "id": "benefits-check",
+              "etiqueta": "Las prestaciones"
+            },
+            {
+              "id": "overtime-check",
+              "etiqueta": "Las horas extra"
+            }
+          ]
+        },
+        {
+          "titulo": "Compartir",
+          "linea": "Un resumen sin datos de lo que corrió, solo si dices que sí",
+          "comandos": [
+            {
+              "id": "share-findings",
+              "etiqueta": "Compartir hallazgos"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "prudencia",
       "nombre": "Prudencia",
       "plugin": "criterio-audit-plan",
@@ -2626,6 +2753,8 @@
     "backup_gap_over_rpo": "Un sistema pasó más horas que su RPO sin un respaldo exitoso",
     "balance_contrary_to_nature": "Una cuenta cierra con un saldo contrario a su naturaleza: un banco o un inventario en crédito, un proveedor en débito",
     "bank_unreconciled": "Hay movimientos del extracto sin su registro, o registros sin su movimiento",
+    "benefit_paid_late": "Una prestación no se pagó, o se pagó después de su fecha límite",
+    "benefit_underprovisioned": "Lo provisionado de una prestación es menos que lo causado",
     "breach_plan_overdue": "Una exposición sigue excedida y el plan de acción del exceso venció sin cerrarse",
     "budget_version_mismatch": "El informe usa una versión del presupuesto distinta de la aprobada",
     "campaign_over_budget": "La pauta facturada de una campaña supera su presupuesto más la tolerancia de la política",
@@ -2666,6 +2795,8 @@
     "contract_expiring": "Un contrato vence dentro de los días configurados y no tiene una decisión registrada de renovar o terminar",
     "contract_obligation_not_in_matrix": "Una obligación de cumplimiento de un contrato no está en la matriz",
     "contract_obligation_overdue": "Una obligación del contrato pasó su fecha sin evidencia",
+    "contribution_base_wrong": "La base que declara la planilla no es la que da la nómina",
+    "contribution_miscalculated": "Un aporte a la seguridad social no es su tasa sobre su base",
     "control_evidence_stale": "La evidencia más reciente de un control periódico es anterior a su periodicidad",
     "control_without_evidence": "Un control aplicable de la declaración figura implementado y no tiene ninguna evidencia de que operó",
     "conversion_double_attributed": "Una conversión la cuentan como suya dos o más campañas",
@@ -2688,11 +2819,13 @@
     "deployment_without_change": "Un despliegue en producción no corresponde a ningún cambio registrado",
     "discount_outside_policy": "Un descuento supera el tope de su nivel y no tiene la aprobación que pide la matriz, o ningún nivel lo cubre",
     "due_date_extended_repeatedly": "La fecha de un plan se corrió más veces de las que permite la metodología",
+    "duplicate_payment": "El mismo pago aparece dos veces en el periodo",
     "education_level_inconsistent": "El nivel de estudios que pide el perfil no corresponde al nivel de competencia de su ocupación",
     "einvoice_amount_mismatch": "El valor o el impuesto del XML no es el del registro",
     "einvoice_duplicate": "El mismo CUFE o la misma clave de acceso aparece registrado dos veces",
     "einvoice_not_recorded": "Una factura electrónica emitida o recibida no tiene registro contable",
     "emergency_change_without_review": "Un cambio de emergencia no tiene su revisión posterior en el plazo de la política",
+    "employee_not_affiliated": "Un empleado activo y con pagos no aparece en la planilla de la seguridad social",
     "employment_dates_differ": "Las fechas de un empleo en la hoja de vida no son las de su certificado laboral",
     "engagement_behind_schedule": "Un trabajo del plan pasó su fecha de inicio o de cierre sin estar en curso o terminado",
     "essential_skill_missing": "Una destreza o un conocimiento de la ocupación en el estándar no está en el perfil, ni el perfil dice por qué no aplica",
@@ -2710,6 +2843,7 @@
     "fee_over_rate": "La comisión del adquirente pasa la tarifa pactada",
     "figure_differs_from_source": "La cifra del informe no coincide con la de su fuente al mismo corte, más allá de la tolerancia que fija la organización",
     "figure_without_source": "Una cifra de un informe de dirección no tiene fuente en el linaje ni en las cifras de la fuente exportadas",
+    "filing_mismatch": "La planilla de la seguridad social no reporta los días que dan la nómina y el maestro",
     "finding_element_missing": "Un hallazgo no tiene su criterio, su condición, su efecto o su prioridad, o no tiene su causa raíz ni la razón por la que no se pudo identificar (normas 14.2 y 14.3)",
     "finding_repeated": "La misma condición, en el mismo proceso, vuelve a aparecer después de que su hallazgo se cerró",
     "finding_without_workpaper": "Un hallazgo no cita un papel de trabajo, o cita uno que no existe (norma 14.6)",
@@ -2774,6 +2908,9 @@
     "offer_outside_band": "Una oferta está fuera de la banda del perfil, sin excepción aprobada",
     "offer_without_band": "Una oferta no tiene banda contra la cual compararse",
     "overdue_without_action": "Una factura vencida pasó los días de mora de la política sin gestión de cobro",
+    "overtime_over_limit": "Las horas extra de una semana o de un día pasan su tope legal o de la política",
+    "overtime_rate_wrong": "Una hora extra, nocturna o dominical se pagó por debajo de su recargo",
+    "paid_after_termination": "Alguien recibió pagos después de su retiro, o sin estar en el maestro de empleados",
     "pay_gap_unexplained": "Dos personas del mismo perfil tienen una diferencia mayor que la de la política, sin justificación",
     "payment_after_termination": "Hay pagos con fecha posterior a la terminación del contrato",
     "payment_double_applied": "Un pago está aplicado por más de lo que vale",
@@ -2841,6 +2978,7 @@
     "risk_assessment_outdated": "La evaluación de riesgos que sostiene el plan tiene más de un año (norma 9.4)",
     "risk_unit_not_in_universe": "Un riesgo de la matriz está en una unidad que el universo auditable no tiene",
     "risk_without_limit": "Un riesgo calificado alto o crítico en la matriz no tiene límite ni indicador clave",
+    "salary_below_minimum": "Un salario está por debajo del mínimo legal del país, en proporción a la jornada pactada",
     "salary_outside_band": "Un salario está fuera de la banda de su perfil",
     "sale_unsettled": "Una venta con tarjeta o por pasarela no tiene liquidación después del plazo",
     "sample_below_minimum": "Una muestra está por debajo del mínimo de la metodología",

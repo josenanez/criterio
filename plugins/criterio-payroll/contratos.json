@@ -1,0 +1,383 @@
+{
+ "comandos": {
+  "payroll-setup": {
+   "funcion": "La configuración, la equivalencia de los conceptos y el primer resultado.",
+   "entrada": {
+    "argumento": "[ruta de la carpeta de la entidad] o vacío",
+    "lee": [
+     "config",
+     "documentos de la entidad"
+    ]
+   },
+   "salida": {
+    "muestra": "Configuración guardada; inventario por carpeta; los conceptos y su equivalencia; el primer resultado",
+    "escribe": [
+     "<estado>/nomina/<AAAA-MM>/resultados.json",
+     "<estado>/nomina/<AAAA-MM>/reporte-payroll-setup.md",
+     "<estado>/corridas/salida-payroll-setup.md"
+    ]
+   },
+   "reglas": {
+    "skills": [
+     "benefits-provisions",
+     "employee-master",
+     "payroll-concepts",
+     "payroll-intake",
+     "social-security-filing",
+     "working-time"
+    ],
+    "script": [
+     "arranque",
+     "compute",
+     "conceptos",
+     "corrida",
+     "dejar-listo",
+     "inventario",
+     "reporte"
+    ],
+    "calcula": true
+   },
+   "corrida": {
+    "caso": true,
+    "tambien": []
+   },
+   "prueba": {
+    "sembrado": "tests/criterio-payroll: el maestro, la nómina, las novedades, la planilla y las provisiones de cada entidad, con su clave",
+    "esperado": "las señales de la clave del comando, ninguna de más; en el control, ninguna"
+   }
+  },
+  "payroll-scan": {
+   "funcion": "Lo que cambió en la nómina, con las señales recalculadas.",
+   "entrada": {
+    "argumento": "[AAAA-MM] o vacío",
+    "lee": [
+     "config",
+     "documentos de la entidad"
+    ]
+   },
+   "salida": {
+    "muestra": "Cuántos empleados y cuántos con pagos; las señales nuevas; lo que no se pudo procesar",
+    "escribe": [
+     "<estado>/nomina/<AAAA-MM>/resultados.json",
+     "<estado>/nomina/<AAAA-MM>/reporte-payroll-scan.md",
+     "<estado>/corridas/salida-payroll-scan.md"
+    ]
+   },
+   "reglas": {
+    "skills": [
+     "payroll-intake"
+    ],
+    "script": [
+     "compute",
+     "corrida",
+     "inventario",
+     "reporte",
+     "terminos"
+    ],
+    "calcula": true
+   },
+   "corrida": {
+    "caso": true,
+    "tambien": []
+   },
+   "prueba": {
+    "sembrado": "tests/criterio-payroll: el maestro, la nómina, las novedades, la planilla y las provisiones de cada entidad, con su clave",
+    "esperado": "las señales de la clave del comando, ninguna de más; en el control, ninguna"
+   }
+  },
+  "payroll-check": {
+   "funcion": "Cada salario del maestro contra el mínimo del país, en proporción a la jornada pactada.",
+   "entrada": {
+    "argumento": "[AAAA-MM] o vacío",
+    "lee": [
+     "config",
+     "documentos de la entidad"
+    ]
+   },
+   "salida": {
+    "muestra": "Cada diferencia con su monto, su cita y su norma",
+    "escribe": [
+     "<estado>/nomina/<AAAA-MM>/resultados.json",
+     "<estado>/nomina/<AAAA-MM>/reporte-payroll-check.md",
+     "<estado>/corridas/salida-payroll-check.md"
+    ]
+   },
+   "reglas": {
+    "skills": [
+     "employee-master",
+     "payroll-concepts"
+    ],
+    "script": [
+     "compute",
+     "corrida",
+     "reporte",
+     "terminos"
+    ],
+    "calcula": true
+   },
+   "corrida": {
+    "caso": true,
+    "tambien": []
+   },
+   "prueba": {
+    "sembrado": "tests/criterio-payroll: el maestro, la nómina, las novedades, la planilla y las provisiones de cada entidad, con su clave",
+    "esperado": "las señales de la clave del comando, ninguna de más; en el control, ninguna"
+   }
+  },
+  "filing-check": {
+   "funcion": "La planilla del periodo —PILA en Colombia, IESS en Ecuador, PLAME en Perú— contra la nómina y el maestro: el empleado activo y con pagos que no aparece, los días que la planilla reporta y no son los del periodo, y la base declarada que no es la que da la nómina.",
+   "entrada": {
+    "argumento": "[AAAA-MM] o vacío",
+    "lee": [
+     "config",
+     "documentos de la entidad"
+    ]
+   },
+   "salida": {
+    "muestra": "Cada diferencia con su monto, su cita y su norma",
+    "escribe": [
+     "<estado>/nomina/<AAAA-MM>/resultados.json",
+     "<estado>/nomina/<AAAA-MM>/reporte-filing-check.md",
+     "<estado>/corridas/salida-filing-check.md"
+    ]
+   },
+   "reglas": {
+    "skills": [
+     "employee-master",
+     "social-security-filing"
+    ],
+    "script": [
+     "compute",
+     "corrida",
+     "reporte",
+     "terminos"
+    ],
+    "calcula": true
+   },
+   "corrida": {
+    "caso": true,
+    "tambien": []
+   },
+   "prueba": {
+    "sembrado": "tests/criterio-payroll: el maestro, la nómina, las novedades, la planilla y las provisiones de cada entidad, con su clave",
+    "esperado": "las señales de la clave del comando, ninguna de más; en el control, ninguna"
+   }
+  },
+  "benefits-check": {
+   "funcion": "Lo causado de cada prestación del país con regla verificada —desde el inicio del semestre o el ingreso, lo más reciente— contra el saldo de `80-nomina/`, y el pago de cada una contra su fecha límite cuando la fecha cae en el periodo.",
+   "entrada": {
+    "argumento": "[AAAA-MM] o vacío",
+    "lee": [
+     "config",
+     "documentos de la entidad"
+    ]
+   },
+   "salida": {
+    "muestra": "Cada diferencia con su monto, su cita y su norma",
+    "escribe": [
+     "<estado>/nomina/<AAAA-MM>/resultados.json",
+     "<estado>/nomina/<AAAA-MM>/reporte-benefits-check.md",
+     "<estado>/corridas/salida-benefits-check.md"
+    ]
+   },
+   "reglas": {
+    "skills": [
+     "benefits-provisions",
+     "employee-master"
+    ],
+    "script": [
+     "compute",
+     "corrida",
+     "reporte",
+     "terminos"
+    ],
+    "calcula": true
+   },
+   "corrida": {
+    "caso": true,
+    "tambien": []
+   },
+   "prueba": {
+    "sembrado": "tests/criterio-payroll: el maestro, la nómina, las novedades, la planilla y las provisiones de cada entidad, con su clave",
+    "esperado": "las señales de la clave del comando, ninguna de más; en el control, ninguna"
+   }
+  },
+  "overtime-check": {
+   "funcion": "Las novedades de tiempo del periodo contra el tope diario y semanal —el de la ley o el de la política, el más bajo—, y cada hora extra, nocturna o dominical pagada contra la hora ordinaria con su recargo.",
+   "entrada": {
+    "argumento": "[AAAA-MM] o vacío",
+    "lee": [
+     "config",
+     "documentos de la entidad"
+    ]
+   },
+   "salida": {
+    "muestra": "Cada diferencia con su monto, su cita y su norma",
+    "escribe": [
+     "<estado>/nomina/<AAAA-MM>/resultados.json",
+     "<estado>/nomina/<AAAA-MM>/reporte-overtime-check.md",
+     "<estado>/corridas/salida-overtime-check.md"
+    ]
+   },
+   "reglas": {
+    "skills": [
+     "payroll-concepts",
+     "working-time"
+    ],
+    "script": [
+     "compute",
+     "corrida",
+     "reporte",
+     "terminos"
+    ],
+    "calcula": true
+   },
+   "corrida": {
+    "caso": true,
+    "tambien": []
+   },
+   "prueba": {
+    "sembrado": "tests/criterio-payroll: el maestro, la nómina, las novedades, la planilla y las provisiones de cada entidad, con su clave",
+    "esperado": "las señales de la clave del comando, ninguna de más; en el control, ninguna"
+   }
+  },
+  "payroll-wake": {
+   "funcion": "Lo que toca hoy en la nómina.",
+   "entrada": {
+    "argumento": "[AAAA-MM-DD para simular otro día]",
+    "lee": [
+     "config",
+     "documentos de la entidad"
+    ]
+   },
+   "salida": {
+    "muestra": "Lo que tocaba y lo que hizo, o una línea si no tocaba nada",
+    "escribe": [
+     "<estado>/nomina/<AAAA-MM>/resultados.json",
+     "<estado>/nomina/<AAAA-MM>/reporte-payroll-wake.md",
+     "<estado>/corridas/salida-payroll-wake.md"
+    ]
+   },
+   "reglas": {
+    "skills": [],
+    "script": [
+     "corrida",
+     "despertar",
+     "reporte",
+     "responder",
+     "terminos"
+    ],
+    "calcula": true
+   },
+   "corrida": {
+    "caso": true,
+    "tambien": [
+     "benefits-check",
+     "filing-check",
+     "overtime-check",
+     "payroll-check",
+     "payroll-scan"
+    ]
+   },
+   "prueba": {
+    "sembrado": "tests/criterio-payroll: el maestro, la nómina, las novedades, la planilla y las provisiones de cada entidad, con su clave",
+    "esperado": "las señales de la clave del comando, ninguna de más; en el control, ninguna"
+   }
+  },
+  "mercedes": {
+   "funcion": "Recibe en palabras de la persona lo que necesita de Mercedes y corre el comando que lo resuelve; no hace el trabajo por su cuenta ni escribe nada (decisión 0027).",
+   "entrada": {
+    "argumento": "[lo que necesitas, en tus palabras] o vacío",
+    "lee": []
+   },
+   "salida": {
+    "muestra": "qué comando corre y por qué; sin argumento, lo que el agente sabe hacer; con dos posibles, la pregunta",
+    "escribe": []
+   },
+   "reglas": {
+    "skills": [],
+    "script": [],
+    "calcula": false
+   },
+   "corrida": {
+    "caso": false,
+    "tambien": []
+   },
+   "prueba": {
+    "sembrado": "un pedido en palabras de la persona por cada comando del agente, uno que encaja en dos comandos y uno que es de otro agente de la familia",
+    "esperado": "el comando que corresponde; con dos, la pregunta; con el de otro agente, su entrada"
+   }
+  },
+  "share-findings": {
+   "funcion": "Arma un resumen sin datos de las corridas de este agente y pregunta si se quiere compartir; nada se envía (decisión 0025).",
+   "entrada": {
+    "argumento": "vacío",
+    "lee": [
+     ".criterio/corridas/<área>/corridas.json"
+    ]
+   },
+   "salida": {
+    "muestra": "el resumen tal cual, la pregunta y, con un sí, el enlace a la plantilla de hallazgo",
+    "escribe": []
+   },
+   "reglas": {
+    "skills": [],
+    "script": [
+     "enlace",
+     "resumen"
+    ],
+    "calcula": false
+   },
+   "corrida": {
+    "caso": false,
+    "tambien": []
+   },
+   "prueba": {
+    "sembrado": "un rastro con el nombre, la identificación y una cifra de una entidad en el argumento, la nota y una llave de señal",
+    "esperado": "compartir.py --selftest: el resumen cuenta comandos y señales y no lleva ninguno de esos valores"
+   }
+  }
+ },
+ "skills": {
+  "payroll-intake": {
+   "escribe": [],
+   "alimenta": []
+  },
+  "payroll-concepts": {
+   "escribe": [],
+   "alimenta": [
+    "contribution_miscalculated",
+    "contribution_base_wrong",
+    "overtime_rate_wrong"
+   ]
+  },
+  "employee-master": {
+   "escribe": [],
+   "alimenta": [
+    "salary_below_minimum",
+    "paid_after_termination",
+    "duplicate_payment"
+   ]
+  },
+  "social-security-filing": {
+   "escribe": [],
+   "alimenta": [
+    "filing_mismatch",
+    "employee_not_affiliated"
+   ]
+  },
+  "benefits-provisions": {
+   "escribe": [],
+   "alimenta": [
+    "benefit_underprovisioned",
+    "benefit_paid_late"
+   ]
+  },
+  "working-time": {
+   "escribe": [],
+   "alimenta": [
+    "overtime_over_limit"
+   ]
+  }
+ }
+}

@@ -36,9 +36,9 @@ El estándar de ocupaciones, en **occupation-standard**. Cuando una tabla llama 
 ## La estructura recomendada
 
 <!-- chro:intake · generado por scripts/familias.py; no se edita a mano -->
-Recomendada, no obligatoria: el motor procesa la carpeta como esté, y el inventario dice qué archivo está fuera de su lugar y dónde iría (ADR 0007). La referencia tiene un solo lugar, `00-referencia/`, y los dos agentes la usan: Norma procesa los perfiles contra el estándar de ocupaciones y Cándido la selección contra la política.
+Recomendada, no obligatoria: el motor procesa la carpeta como esté, y el inventario dice qué archivo está fuera de su lugar y dónde iría (ADR 0007). La referencia tiene un solo lugar, `00-referencia/`, y los tres agentes la usan: Norma procesa los perfiles contra el estándar de ocupaciones, Cándido la selección contra la política y Mercedes la nómina contra la ley del país.
 
-Una carpeta por entidad, con su identificación fiscal al inicio del nombre. Dentro, la política de selección y el estándar de ocupaciones, los perfiles de cargo, el registro de vacantes, una carpeta por candidato con su hoja de vida y sus soportes, las autorizaciones de tratamiento de datos y las exportaciones del ATS. Nunca la fotografía, la edad ni la salud de un candidato como requisito: el motor las excluye.
+Una carpeta por entidad, con su identificación fiscal al inicio del nombre. Dentro, la política de selección y el estándar de ocupaciones, los perfiles de cargo, el registro de vacantes, una carpeta por candidato con su hoja de vida y sus soportes, las autorizaciones de tratamiento de datos las exportaciones del ATS, y la nómina con su planilla de la seguridad social y sus provisiones. Nunca la fotografía, la edad ni la salud de un candidato como requisito: el motor las excluye.
 
 ```
 talento/
@@ -50,7 +50,9 @@ talento/
     ├── 40-autorizaciones/
     ├── 50-ats/
     ├── 60-evaluacion/
-    └── 70-compensacion/
+    ├── 70-compensacion/
+    ├── 80-nomina/
+    └── 90-aportes/
 estado-talento/
 ```
 
@@ -58,7 +60,7 @@ estado-talento/
 
 | Carpeta | Qué va | Agente |
 |---|---|---|
-| `00-referencia/` | La política de selección —el plazo de cobertura de una vacante, la conservación de los datos, quién aprueba— y la descarga oficial del estándar de ocupaciones: el Excel de los perfiles ocupacionales de la CUOC del DANE o la carpeta de O*NET | Norma, Cándido |
+| `00-referencia/` | La política de selección —el plazo de cobertura de una vacante, la conservación de los datos, quién aprueba— y la descarga oficial del estándar de ocupaciones: el Excel de los perfiles ocupacionales de la CUOC del DANE o la carpeta de O*NET; y la política de horas extra, si la organización tiene topes más bajos que la ley | Norma, Cándido, Mercedes |
 | `10-perfiles/` | Los perfiles de cargo y el manual de funciones, uno por cargo, con su código o su nombre en el archivo | Norma |
 | `20-vacantes/` | El registro de vacantes: cada una con su perfil, su fecha de apertura y la de su cierre | Cándido |
 | `30-candidatos/` | Una carpeta por vacante y, dentro, una por candidato con su identificador: la hoja de vida y sus soportes —diplomas, actas de grado, certificaciones y certificados laborales— | Cándido |
@@ -66,6 +68,8 @@ estado-talento/
 | `50-ats/` | La exportación del sistema de selección (ATS) —cada candidato con su vacante, su postulación y su etapa— y la base de talento interna | Cándido |
 | `60-evaluacion/` | Lo que registra la organización al evaluar: dónde publicó cada vacante, la guía de entrevista y lo que se registró de cada candidato, las pruebas, las verificaciones de títulos, las referencias las decisiones y las ofertas | Cándido |
 | `70-compensacion/` | Las bandas salariales de cada perfil y los salarios de cada persona, por su código | Norma, Cándido |
+| `80-nomina/` | El maestro de empleados —salario, jornada, ingreso, retiro y sistema de pensión—, la nómina de cada periodo con sus conceptos, las novedades de tiempo y las provisiones de las prestaciones al cierre, en Excel o CSV | Mercedes |
+| `90-aportes/` | La planilla de la seguridad social de cada periodo —PILA en Colombia, IESS en Ecuador, PLAME en Perú— con los días y la base de cada empleado | Mercedes |
 
-**`estado-talento/`** · Lo que escriben Norma y Cándido: la configuración, la ficha de cada periodo, los informes y los índices. Ninguna persona lo edita, y ningún agente escribe fuera de aquí.
+**`estado-talento/`** · Lo que escriben Norma, Cándido y Mercedes: la configuración, la ficha de cada periodo, los informes y los índices. Ninguna persona lo edita, y ningún agente escribe fuera de aquí.
 <!-- /chro:intake -->

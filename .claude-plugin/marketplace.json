@@ -147,6 +147,12 @@
       "category": "people"
     },
     {
+      "name": "criterio-payroll",
+      "description": "Mercedes, la nómina: cada salario contra el mínimo del país, cada aporte contra su tasa y su base, la planilla de la seguridad social contra la nómina, las horas extra contra su tope y su recargo, y las prestaciones contra lo causado y su fecha, en Colombia, Ecuador y Perú. No liquida ni paga, y solo calcula con reglas verificadas en su fuente oficial.",
+      "source": "./plugins/criterio-payroll",
+      "category": "people"
+    },
+    {
       "name": "criterio-audit-plan",
       "description": "Prudencia, el plan de auditoría: el plan contra la matriz de riesgos y el universo auditable, los riesgos altos sin un trabajo, las unidades fuera de su ciclo, los cambios sin acta, los trabajos atrasados, las horas contra la capacidad, el requisito temático vigente y la evaluación externa de calidad, sobre las Normas Globales de Auditoría Interna. Nunca decide qué se audita ni aprueba el plan.",
       "source": "./plugins/criterio-audit-plan",

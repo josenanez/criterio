@@ -1,5 +1,5 @@
 ---
-description: Configura la familia CHRO de una vez — Norma y Cándido — en una sola conversación, con lo común preguntado una sola vez / Sets up the whole CHRO family at once — Norma and Cándido — in one conversation, asking what they share only once
+description: Configura la familia CHRO de una vez — Norma, Cándido y Mercedes — en una sola conversación, con lo común preguntado una sola vez / Sets up the whole CHRO family at once — Norma, Cándido and Mercedes — in one conversation, asking what they share only once
 argument-hint: "[ruta de la carpeta] o vacío / [folder path] or empty"
 allowed-tools: Skill, Read, Glob
 ---
@@ -7,7 +7,7 @@ allowed-tools: Skill, Read, Glob
 
 # /chro-setup — La familia CHRO, de una vez
 
-Instalar `criterio-chro` instaló a Norma (`criterio-roles`) y Cándido (`criterio-talent`), y a Rostrum
+Instalar `criterio-chro` instaló a Norma (`criterio-roles`), Cándido (`criterio-talent`) y Mercedes (`criterio-payroll`), y a Rostrum
 (`criterio-server`). Este comando los deja listos en una sola conversación: lo que comparten se
 pregunta una vez, y cada agente pregunta solo lo suyo.
 
@@ -18,12 +18,13 @@ con su motor y sus validaciones. Aquí solo se ordena el recorrido.
 
 **0. Preséntate, en una línea.**
 
-> Vamos a dejar lista la familia CHRO: Norma, los perfiles de cargo; Cándido, la selección. Lo que comparten te lo pregunto una sola vez.
+> Vamos a dejar lista la familia CHRO: Norma, los perfiles de cargo; Cándido, la selección; Mercedes, la nómina. Lo que comparten te lo pregunto una sola vez.
 
 **1. Corre el setup de cada agente, en este orden**, uno después del otro y en esta misma conversación:
 
 1. **Norma** — `/criterio-roles:roles-setup`
 2. **Cándido** — `/criterio-talent:talent-setup`
+3. **Mercedes** — `/criterio-payroll:payroll-setup`
 
 Invócalos tú, con la herramienta que corre los comandos. Si no puedes invocar un comando, dile a la
 persona exactamente cuál escribir y espera a que termine. Si el argumento trae una ruta, pásasela
@@ -51,7 +52,7 @@ la conversación, `/criterio-server:server-setup` publica lo de la familia en Ro
 **6. El reloj, una tarea para la familia** ([decisión 0028](../../../docs/decisions/0028-el-setup-ofrece-el-reloj.md)).
 Solo con los agentes que quedaron configurados; los saltados no entran. Pregunta:
 
-> ¿Quieres que Norma y Cándido revisen solo lo que toca cada día? Te propongo una tarea programada
+> ¿Quieres que Norma, Cándido y Mercedes revisen solo lo que toca cada día? Te propongo una tarea programada
 > los días hábiles a las 7:00: cada uno decide según su frecuencia si le toca algo y, si no, se calla.
 > Solo procesa y escribe en el estado de Criterio; no envía nada.
 
@@ -59,20 +60,20 @@ Solo con los agentes que quedaron configurados; los saltados no entran. Pregunta
 
 - **Si tienes una herramienta para crear tareas programadas** —en Cowork, la de las tareas
   programadas de la app—, créala para la carpeta raíz, con la hora confirmada y esta instrucción:
-  «En esta carpeta, corre en orden /criterio-roles:roles-wake y /criterio-talent:talent-wake. Solo procesa y escribe en el estado de Criterio; no envíes nada. Si un paso necesita un permiso que no tienes, detente y déjalo dicho.»
+  «En esta carpeta, corre en orden /criterio-roles:roles-wake, /criterio-talent:talent-wake y /criterio-payroll:payroll-wake. Solo procesa y escribe en el estado de Criterio; no envíes nada. Si un paso necesita un permiso que no tienes, detente y déjalo dicho.»
 - **Si no** —Claude Code en una terminal—, usa el programador del equipo. Busca la ruta de Claude
   con `which claude`, crea `.criterio/reloj/` en la carpeta raíz, muestra la línea completa y, con
   un sí, agrégala a `crontab`. El equipo tiene que estar encendido a esa hora.
 
   ```
-  0 7 * * 1-5 cd "<carpeta raíz>" && "<ruta de claude>" -p "En esta carpeta, corre en orden /criterio-roles:roles-wake y /criterio-talent:talent-wake. Solo procesa y escribe en el estado de Criterio; no envíes nada. Si un paso necesita un permiso que no tienes, detente y déjalo dicho." --allowedTools "Skill,Read,Glob,Grep,Write,Edit,Bash(python3:*),Bash(ls:*),Bash(mkdir:*)" >> ".criterio/reloj/chro.log" 2>&1
+  0 7 * * 1-5 cd "<carpeta raíz>" && "<ruta de claude>" -p "En esta carpeta, corre en orden /criterio-roles:roles-wake, /criterio-talent:talent-wake y /criterio-payroll:payroll-wake. Solo procesa y escribe en el estado de Criterio; no envíes nada. Si un paso necesita un permiso que no tienes, detente y déjalo dicho." --allowedTools "Skill,Read,Glob,Grep,Write,Edit,Bash(python3:*),Bash(ls:*),Bash(mkdir:*)" >> ".criterio/reloj/chro.log" 2>&1
   ```
 
 **Si los términos cambian, la tarea se detiene** hasta que alguien acepte el texto nuevo en una
 sesión con la persona presente: una aceptación nunca es desatendida. Una versión nueva con los
 mismos términos sigue sola. Dilo al crearla.
 
-**Si la persona dice que no**, di en una línea cómo se corre a mano: `/criterio-roles:roles-wake` y `/criterio-talent:talent-wake`.
+**Si la persona dice que no**, di en una línea cómo se corre a mano: `/criterio-roles:roles-wake`, `/criterio-talent:talent-wake` y `/criterio-payroll:payroll-wake`.
 Y en la tabla del final, una fila más: la tarea, con su hora y dónde quedó, o «sin reloj».
 
 **7. Cierra con una línea**, después de la tabla y del reloj:

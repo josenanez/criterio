@@ -48,7 +48,7 @@ person's.
 ## The recommended folder structure
 
 <!-- chro:carpetas · generado por scripts/familias.py; no se edita a mano -->
-One folder per entity, with its tax id at the start of the name. Inside it, the selection policy and the occupational standard, the job profiles, the vacancy register, one folder per candidate with their CV and supporting documents, the data-processing authorisations and the ATS exports. Never a candidate's photograph, age or health as a requirement: the engine excludes them.
+One folder per entity, with its tax id at the start of the name. Inside it, the selection policy and the occupational standard, the job profiles, the vacancy register, one folder per candidate with their CV and supporting documents, the data-processing authorisations the ATS exports, and the payroll with its social security filing and provisions. Never a candidate's photograph, age or health as a requirement: the engine excludes them.
 
 ```
 talento/
@@ -60,7 +60,9 @@ talento/
     ├── 40-autorizaciones/
     ├── 50-ats/
     ├── 60-evaluacion/
-    └── 70-compensacion/
+    ├── 70-compensacion/
+    ├── 80-nomina/
+    └── 90-aportes/
 estado-talento/
 ```
 
@@ -68,7 +70,7 @@ estado-talento/
 
 | Folder | What goes in | Agent |
 |---|---|---|
-| `00-referencia/` | The selection policy —the time to fill a vacancy, how long data is kept, who approves— and the official download of the occupational standard: the DANE CUOC occupational profiles workbook or the O*NET folder | Norma, Cándido |
+| `00-referencia/` | The selection policy —the time to fill a vacancy, how long data is kept, who approves— and the official download of the occupational standard: the DANE CUOC occupational profiles workbook or the O*NET folder; and the overtime policy, if the organisation has limits lower than the law | Norma, Cándido, Mercedes |
 | `10-perfiles/` | The job profiles and the duties manual, one per role, with its code or name in the file | Norma |
 | `20-vacantes/` | The vacancy register: each one with its profile, its opening date and its closing date | Cándido |
 | `30-candidatos/` | One folder per vacancy and, inside it, one per candidate with their identifier: the CV and its supporting documents —diplomas, degree certificates, certifications and employment certificates— | Cándido |
@@ -76,8 +78,10 @@ estado-talento/
 | `50-ats/` | The export of the applicant tracking system (ATS) —each candidate with their vacancy, application and stage— and the internal talent base | Cándido |
 | `60-evaluacion/` | What the organisation records while assessing: where each vacancy was posted, the interview guide and what was recorded for each candidate, tests, credential checks, references decisions and offers | Cándido |
 | `70-compensacion/` | Each profile's salary band and each person's salary, by code | Norma, Cándido |
+| `80-nomina/` | The employee master —salary, hours, start and leaving dates and pension system—, each period's payroll with its items, the time records and the benefit provisions at close, in Excel or CSV | Mercedes |
+| `90-aportes/` | Each period's social security filing —PILA in Colombia, IESS in Ecuador, PLAME in Peru— with each employee's days and base | Mercedes |
 
-**`estado-talento/`** · What Norma and Cándido write: the configuration, each period's record, the reports and the indexes. No person edits it, and no agent writes anywhere else.
+**`estado-talento/`** · What Norma, Cándido and Mercedes write: the configuration, each period's record, the reports and the indexes. No person edits it, and no agent writes anywhere else.
 <!-- /chro:carpetas -->
 
 A file without the expected format is not guessed at: it is reported with what it lacks.
@@ -106,23 +110,24 @@ and `/criterio-talent:candido` ([decision 0027](../../docs/decisions/0027-cada-a
 |---|---|---|---|---|
 | **Norma** · job profiles | Every job profile against the occupation in its standard —DANE's CUOC or O*NET—: the skills and knowledge it leaves out, the requirements with no task, what the country's law and the policy do not allow asking for, the level of education against the skill level, the profiles that overlap and the ones past their review | It does not approve a profile, set a salary or a position, assess a person or copy the text of a paid standard | [criterio-roles](../../plugins/criterio-roles/README.md) · 10 commands, 4 skills | [results](../../tests/criterio-roles/RESULTADOS.md) |
 | **Cándido** · selection | Every CV against its supporting documents and every candidate against the profile, requirement by requirement and with its citation; the authorisation and retention of their data; every vacancy against its deadline, and the search the recruiter runs | It does not reject, discard, score or rank candidates by a number; it does not use anyone's photograph, age, sex, origin or health; it does not go into networks or look for people beyond what the organisation provides | [criterio-talent](../../plugins/criterio-talent/README.md) · 12 commands, 10 skills | [results](../../tests/criterio-talent/RESULTADOS.md) |
+| **Mercedes** · payroll | The period's payroll against the country's law: the salary against the minimum, each contribution against its rate and base, the social security filing against the payroll, overtime against its limit and premium, and benefits against what has accrued and their deadline | It does not run or pay the payroll, correct an amount or submit a filing; it does not calculate with a rule not verified at its official source; it does not guess what a payroll item is: it asks | [criterio-payroll](../../plugins/criterio-payroll/README.md) · 9 commands, 6 skills | [results](../../tests/criterio-payroll/RESULTADOS.md) |
 | **Rostrum** · the portal | Publishing what the agents write where the team will see it, and taking the question from whoever will not open a folder | **Never writes the state or recalculates anything**, and decides nothing | [criterio-server](../../plugins/criterio-server/README.md) · 3 commands, one for every family | [results](../../tests/criterio-server/RESULTADOS.md) |
 <!-- /chro:familia-agentes -->
 
 ## How each one is configured and how often it runs
 
 <!-- chro:configuracion · generado por scripts/familias.py; no se edita a mano -->
-| | Norma | Cándido |
-|---|---|---|
-| **Installs as** | `criterio-roles` | `criterio-talent` |
-| **Instances** | One per entity | One per entity |
-| **Configured with** | `/criterio-roles:roles-setup` | `/criterio-talent:talent-setup` |
-| **How long that takes** | Fifteen minutes | Fifteen minutes |
-| **What you have to tell it** | Entity and its tax ID, country, the period, the occupational standard —CUOC or O*NET— and where its official download is in `00-referencia/`, with O*NET the importance threshold, how the organisation's levels of education map to ISCED, how often a profile is reviewed and what the policy forbids asking for | Entity and its tax ID, country, the period, the time to fill a vacancy and the days data is kept under the selection policy, the vacancy register in `20-vacantes/`, the authorisation register in `40-autorizaciones/` and the ATS export in `50-ats/` with its columns |
-| **Where it lands** | `.criterio/perfiles/<entity>/config.json`, written by the command | `.criterio/seleccion/<entity>/config.json`, written by the command |
-| **The one you put on a clock** | `/criterio-roles:roles-wake` | `/criterio-talent:talent-wake` |
-| **What it does each day** | Decides whether new profiles or a report with open signals are due; if nothing is due, it stays quiet | Decides whether new CVs, a vacancy falling due or a report with open signals are due; if nothing is due, it stays quiet |
-| **What wakes it besides the clock** | A question somebody left in Rostrum | A question somebody left in Rostrum |
+| | Norma | Cándido | Mercedes |
+|---|---|---|---|
+| **Installs as** | `criterio-roles` | `criterio-talent` | `criterio-payroll` |
+| **Instances** | One per entity | One per entity | One per entity |
+| **Configured with** | `/criterio-roles:roles-setup` | `/criterio-talent:talent-setup` | `/criterio-payroll:payroll-setup` |
+| **How long that takes** | Fifteen minutes | Fifteen minutes | Fifteen minutes |
+| **What you have to tell it** | Entity and its tax ID, country, the period, the occupational standard —CUOC or O*NET— and where its official download is in `00-referencia/`, with O*NET the importance threshold, how the organisation's levels of education map to ISCED, how often a profile is reviewed and what the policy forbids asking for | Entity and its tax ID, country, the period, the time to fill a vacancy and the days data is kept under the selection policy, the vacancy register in `20-vacantes/`, the authorisation register in `40-autorizaciones/` and the ATS export in `50-ats/` with its columns | Entity and its tax ID, country, the period, the employee master and the payroll in `80-nomina/` with their columns, what each payroll item is, the filing in `90-aportes/`, the provisions in `80-nomina/` and the policy's overtime limits |
+| **Where it lands** | `.criterio/perfiles/<entity>/config.json`, written by the command | `.criterio/seleccion/<entity>/config.json`, written by the command | `.criterio/nomina/<entity>/config.json`, written by the command |
+| **The one you put on a clock** | `/criterio-roles:roles-wake` | `/criterio-talent:talent-wake` | `/criterio-payroll:payroll-wake` |
+| **What it does each day** | Decides whether new profiles or a report with open signals are due; if nothing is due, it stays quiet | Decides whether new CVs, a vacancy falling due or a report with open signals are due; if nothing is due, it stays quiet | Decides whether the payroll review is due, because of new documents or the weekly review, or a report with open signals; if nothing is due, it stays quiet |
+| **What wakes it besides the clock** | A question somebody left in Rostrum | A question somebody left in Rostrum | A question somebody left in Rostrum |
 <!-- /chro:configuracion -->
 
 **Nobody edits a configuration file by hand.** It is said in the conversation and the command rewrites it.
@@ -150,23 +155,29 @@ blocks the version. What is planted and what the material does not test, in [`EV
 ## The family's skills
 
 <!-- chro:skills-familia · generado por scripts/familias.py; no se edita a mano -->
-Thirteen distinct skills across the two agents. **The ones they share are literal copies, not an imported module**: an installed plugin has to run on its own. `scripts/sincronizar.py` copies them and `scripts/sincronizar.py --check` fails if they drift.
+Nineteen distinct skills across the three agents. **The ones they share are literal copies, not an imported module**: an installed plugin has to run on its own. `scripts/sincronizar.py` copies them and `scripts/sincronizar.py --check` fails if they drift.
 
-| Skill | Norma | Cándido |
-|---|:--:|:--:|
-| `assessment-record` | · | ● |
-| `credential-verification` | · | ● |
-| `cv-record` | · | ● |
-| `occupation-standard` | ● | · |
-| `offer-record` | · | ● |
-| `profile-record` | ● | · |
-| `reference-check` | · | ● |
-| `salary-bands` | ● | · |
-| `selection-decision` | · | ● |
-| `selection-policy` | · | ● |
-| `sourcing-channels` | · | ● |
-| `structured-interview` | · | ● |
-| `talent-intake` | ● | ● |
+| Skill | Norma | Cándido | Mercedes |
+|---|:--:|:--:|:--:|
+| `assessment-record` | · | ● | · |
+| `benefits-provisions` | · | · | ● |
+| `credential-verification` | · | ● | · |
+| `cv-record` | · | ● | · |
+| `employee-master` | · | · | ● |
+| `occupation-standard` | ● | · | · |
+| `offer-record` | · | ● | · |
+| `payroll-concepts` | · | · | ● |
+| `payroll-intake` | · | · | ● |
+| `profile-record` | ● | · | · |
+| `reference-check` | · | ● | · |
+| `salary-bands` | ● | · | · |
+| `selection-decision` | · | ● | · |
+| `selection-policy` | · | ● | · |
+| `social-security-filing` | · | · | ● |
+| `sourcing-channels` | · | ● | · |
+| `structured-interview` | · | ● | · |
+| `talent-intake` | ● | ● | · |
+| `working-time` | · | · | ● |
 <!-- /chro:skills-familia -->
 
 ## Status
@@ -176,6 +187,7 @@ Thirteen distinct skills across the two agents. **The ones they share are litera
 |---|---|---|
 | **Norma** · Job profiles | `criterio-roles` · 10 commands, 4 skills | The engine, tested; with the agent, every entitie in the material, up to round 11 · [results](../../tests/criterio-roles/RESULTADOS.md) |
 | **Cándido** · Selection | `criterio-talent` · 12 commands, 10 skills | The engine, tested; with the agent, every entitie in the material, up to round 11 · [results](../../tests/criterio-talent/RESULTADOS.md) |
+| **Mercedes** · Payroll | `criterio-payroll` · 9 commands, 6 skills | The engine, tested; with the agent, every entitie in the material, up to round 11 · [results](../../tests/criterio-payroll/RESULTADOS.md) |
 | **Rostrum** · the portal | `criterio-server` · 3 commands, for every family | — |
 
 Tests use synthetic material built on real company information, anonymised before processing: no name, identifier, figure or personal data that could identify a company or a person is kept or published. What is published from each test is its results, without data.

@@ -67,6 +67,7 @@ DUENIOS = [
     ("criterio-roles/scripts/talento.py", "Norma"),
     ("evaluar.py --agente norma", "Norma"),
     ("evaluar.py --agente candido", "Cándido"),
+    ("criterio-payroll/scripts/talento.py", "Mercedes"),
     ("tests/criterio-chro/", "La familia"),
     ("criterio-audit-plan/scripts/auditoria.py", "Prudencia"),
     ("evaluar.py --agente prudencia", "Prudencia"),
@@ -483,6 +484,7 @@ PLUGIN_DE = {
     "Amparo": "criterio-resilience",
     "Norma": "criterio-roles",
     "Cándido": "criterio-talent",
+    "Mercedes": "criterio-payroll",
     "Prudencia": "criterio-audit-plan",
     "Justo": "criterio-audit-work",
     "Remedios": "criterio-remediation",
@@ -749,6 +751,14 @@ _CHRO_NO_CUBRE = [
 ]
 for _p in ("criterio-roles", "criterio-talent"):
     NO_CUBRE[_p] = list(_CHRO_NO_CUBRE)
+NO_CUBRE["criterio-payroll"] = [
+    ("Todavía no hay material con clave ni ronda con la agente",
+     "El motor pasa su autoprueba con el caso colombiano. El material de Colombia, Ecuador y Perú con una entidad de control y la "
+     "primera ronda vienen antes de la liberación 6.4.0 (intención 0001)."),
+    ("Solo calcula con las reglas verificadas",
+     "Las reglas por verificar en su fuente oficial —parafiscales, cesantías, décimos, fondos de reserva, CTS, asignación familiar— "
+     "no se calculan: el reporte las dice como no procesadas, con su norma."),
+]
 _CAE_NO_CUBRE = [
     ("Todavía no hay una ronda con los agentes",
      "El motor se prueba con la ficha correcta, la de la clave. Que el agente procese las actas, los papeles, los informes y las "
@@ -824,6 +834,7 @@ QUE_ES = {
     "criterio-resilience": ("Amparo", "la agente de la respuesta y la recuperación de la familia CISO"),
     "criterio-roles": ("Norma", "la agente de los perfiles de cargo de la familia CHRO"),
     "criterio-talent": ("Cándido", "el agente de la selección de la familia CHRO"),
+    "criterio-payroll": ("Mercedes", "la agente de la nómina de la familia CHRO"),
     "criterio-audit-plan": ("Prudencia", "la agente del plan de auditoría de la familia CAE"),
     "criterio-audit-work": ("Justo", "el agente de los trabajos de auditoría de la familia CAE"),
     "criterio-remediation": ("Remedios", "la agente del seguimiento de los hallazgos de la familia CAE"),
@@ -846,7 +857,7 @@ EVIDENCIA_DE = {"criterio-finance": "../criterio-cfo/EVIDENCIA.md", "criterio-bu
                 "criterio-sales": "../criterio-cco/EVIDENCIA.md", "criterio-revenue": "../criterio-cco/EVIDENCIA.md",
                 "criterio-security": "../criterio-ciso/EVIDENCIA.md", "criterio-vulnerability": "../criterio-ciso/EVIDENCIA.md",
                 "criterio-resilience": "../criterio-ciso/EVIDENCIA.md",
-                "criterio-roles": "../criterio-chro/EVIDENCIA.md", "criterio-talent": "../criterio-chro/EVIDENCIA.md",
+                "criterio-roles": "../criterio-chro/EVIDENCIA.md", "criterio-talent": "../criterio-chro/EVIDENCIA.md", "criterio-payroll": "../criterio-chro/EVIDENCIA.md",
                 "criterio-audit-plan": "../criterio-cae/EVIDENCIA.md", "criterio-audit-work": "../criterio-cae/EVIDENCIA.md",
                 "criterio-remediation": "../criterio-cae/EVIDENCIA.md",
                 "criterio-data-governance": "../criterio-cdo/EVIDENCIA.md", "criterio-data-quality": "../criterio-cdo/EVIDENCIA.md",

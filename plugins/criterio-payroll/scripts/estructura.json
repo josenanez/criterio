@@ -1,0 +1,132 @@
+{
+  "generado": "por scripts/familias.py desde families/criterio-chro/carpetas.json; no se edita a mano",
+  "niveles": [
+    {
+      "id": "entidad",
+      "ruta": null,
+      "profundidad": 1,
+      "etiqueta": "",
+      "carpetas": [
+        {
+          "carpeta": "00-referencia",
+          "patrones": [
+            "^politica",
+            "^estandar",
+            "^perfilesocupacionales",
+            "^cuoc",
+            "^onet",
+            "^occupation_data",
+            "^task_statements",
+            "^job_zones",
+            "^essential_skills",
+            "^transferable_skills",
+            "^knowledge",
+            "^politica_horas",
+            "^horas_extra"
+          ]
+        },
+        {
+          "carpeta": "10-perfiles",
+          "patrones": [
+            "^perfil",
+            "^pc_",
+            "^manual",
+            "^profile"
+          ]
+        },
+        {
+          "carpeta": "20-vacantes",
+          "patrones": [
+            "^registro_vacantes",
+            "^vacantes",
+            "^requisiciones",
+            "^vacancies"
+          ]
+        },
+        {
+          "carpeta": "30-candidatos",
+          "patrones": [
+            "^hoja_de_vida",
+            "^cv",
+            "^curriculum",
+            "^diploma",
+            "^acta",
+            "^certificado",
+            "^certificacion",
+            "^tarjeta"
+          ]
+        },
+        {
+          "carpeta": "40-autorizaciones",
+          "patrones": [
+            "^registro_autorizaciones",
+            "^autorizaciones",
+            "^consentimientos",
+            "^consents"
+          ]
+        },
+        {
+          "carpeta": "50-ats",
+          "patrones": [
+            "ats",
+            "^postulaciones",
+            "^applications",
+            "^base_interna",
+            "^base_de_talento"
+          ]
+        },
+        {
+          "carpeta": "60-evaluacion",
+          "patrones": [
+            "^publicaciones",
+            "^guia",
+            "^entrevistas",
+            "^pruebas",
+            "^verificaciones",
+            "^referencias",
+            "^decisiones",
+            "^ofertas"
+          ]
+        },
+        {
+          "carpeta": "70-compensacion",
+          "patrones": [
+            "^bandas",
+            "^salarios"
+          ]
+        },
+        {
+          "carpeta": "80-nomina",
+          "patrones": [
+            "^maestro",
+            "^empleados",
+            "^employees",
+            "^personal",
+            "^nomina",
+            "^payroll",
+            "^planilla_de_pago",
+            "^liquidacion_nomina",
+            "^novedades",
+            "^horas_extra",
+            "^overtime",
+            "^tiempo",
+            "^provisiones",
+            "^provision",
+            "^accruals"
+          ]
+        },
+        {
+          "carpeta": "90-aportes",
+          "patrones": [
+            "^planilla",
+            "^pila",
+            "^iess",
+            "^plame",
+            "^aportes",
+            "^seguridad_social"
+          ]
+        }
+      ]
+    }
+  ]
+}

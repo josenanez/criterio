@@ -48,7 +48,7 @@ un candidato y responderle. Los agentes dicen qué falta y dónde; la decisión 
 ## La estructura de carpetas recomendada
 
 <!-- chro:carpetas · generado por scripts/familias.py; no se edita a mano -->
-Una carpeta por entidad, con su identificación fiscal al inicio del nombre. Dentro, la política de selección y el estándar de ocupaciones, los perfiles de cargo, el registro de vacantes, una carpeta por candidato con su hoja de vida y sus soportes, las autorizaciones de tratamiento de datos y las exportaciones del ATS. Nunca la fotografía, la edad ni la salud de un candidato como requisito: el motor las excluye.
+Una carpeta por entidad, con su identificación fiscal al inicio del nombre. Dentro, la política de selección y el estándar de ocupaciones, los perfiles de cargo, el registro de vacantes, una carpeta por candidato con su hoja de vida y sus soportes, las autorizaciones de tratamiento de datos las exportaciones del ATS, y la nómina con su planilla de la seguridad social y sus provisiones. Nunca la fotografía, la edad ni la salud de un candidato como requisito: el motor las excluye.
 
 ```
 talento/
@@ -60,7 +60,9 @@ talento/
     ├── 40-autorizaciones/
     ├── 50-ats/
     ├── 60-evaluacion/
-    └── 70-compensacion/
+    ├── 70-compensacion/
+    ├── 80-nomina/
+    └── 90-aportes/
 estado-talento/
 ```
 
@@ -68,7 +70,7 @@ estado-talento/
 
 | Carpeta | Qué va | Agente |
 |---|---|---|
-| `00-referencia/` | La política de selección —el plazo de cobertura de una vacante, la conservación de los datos, quién aprueba— y la descarga oficial del estándar de ocupaciones: el Excel de los perfiles ocupacionales de la CUOC del DANE o la carpeta de O*NET | Norma, Cándido |
+| `00-referencia/` | La política de selección —el plazo de cobertura de una vacante, la conservación de los datos, quién aprueba— y la descarga oficial del estándar de ocupaciones: el Excel de los perfiles ocupacionales de la CUOC del DANE o la carpeta de O*NET; y la política de horas extra, si la organización tiene topes más bajos que la ley | Norma, Cándido, Mercedes |
 | `10-perfiles/` | Los perfiles de cargo y el manual de funciones, uno por cargo, con su código o su nombre en el archivo | Norma |
 | `20-vacantes/` | El registro de vacantes: cada una con su perfil, su fecha de apertura y la de su cierre | Cándido |
 | `30-candidatos/` | Una carpeta por vacante y, dentro, una por candidato con su identificador: la hoja de vida y sus soportes —diplomas, actas de grado, certificaciones y certificados laborales— | Cándido |
@@ -76,8 +78,10 @@ estado-talento/
 | `50-ats/` | La exportación del sistema de selección (ATS) —cada candidato con su vacante, su postulación y su etapa— y la base de talento interna | Cándido |
 | `60-evaluacion/` | Lo que registra la organización al evaluar: dónde publicó cada vacante, la guía de entrevista y lo que se registró de cada candidato, las pruebas, las verificaciones de títulos, las referencias las decisiones y las ofertas | Cándido |
 | `70-compensacion/` | Las bandas salariales de cada perfil y los salarios de cada persona, por su código | Norma, Cándido |
+| `80-nomina/` | El maestro de empleados —salario, jornada, ingreso, retiro y sistema de pensión—, la nómina de cada periodo con sus conceptos, las novedades de tiempo y las provisiones de las prestaciones al cierre, en Excel o CSV | Mercedes |
+| `90-aportes/` | La planilla de la seguridad social de cada periodo —PILA en Colombia, IESS en Ecuador, PLAME en Perú— con los días y la base de cada empleado | Mercedes |
 
-**`estado-talento/`** · Lo que escriben Norma y Cándido: la configuración, la ficha de cada periodo, los informes y los índices. Ninguna persona lo edita, y ningún agente escribe fuera de aquí.
+**`estado-talento/`** · Lo que escriben Norma, Cándido y Mercedes: la configuración, la ficha de cada periodo, los informes y los índices. Ninguna persona lo edita, y ningún agente escribe fuera de aquí.
 <!-- /chro:carpetas -->
 
 Un archivo sin el formato esperado no se adivina: se reporta con lo que le falta.
@@ -106,23 +110,24 @@ y `/criterio-talent:candido` ([decisión 0027](../../docs/decisions/0027-cada-ag
 |---|---|---|---|---|
 | **Norma** · los perfiles de cargo | Cada perfil de cargo contra la ocupación de su estándar —la CUOC del DANE u O*NET—: las destrezas y los conocimientos que no recoge, los requisitos sin tarea, lo que la ley del país y la política no permiten pedir, el nivel de estudios contra el nivel de competencia, los perfiles que se solapan y los que pasaron su revisión | No aprueba un perfil, no fija un salario ni un cargo, no evalúa a una persona y no copia el texto de una norma de pago | [criterio-roles](../../plugins/criterio-roles/README.es.md) · 10 comandos, 4 skills | [resultados](../../tests/criterio-roles/RESULTADOS.md) |
 | **Cándido** · la selección | Cada hoja de vida contra sus soportes y cada candidato contra el perfil, requisito por requisito y con la cita; la autorización y la conservación de sus datos; cada vacante contra su plazo, y la búsqueda que corre quien recluta | No rechaza, no descarta, no da un puntaje ni ordena candidatos por un número; no usa la fotografía, la edad, el sexo, el origen ni la salud de nadie; no entra a redes ni busca personas fuera de lo que la organización entrega | [criterio-talent](../../plugins/criterio-talent/README.es.md) · 12 comandos, 10 skills | [resultados](../../tests/criterio-talent/RESULTADOS.md) |
+| **Mercedes** · la nómina | La nómina del periodo contra la ley del país: el salario contra el mínimo, cada aporte contra su tasa y su base, la planilla de la seguridad social contra la nómina, las horas extra contra su tope y su recargo, y las prestaciones contra lo causado y su fecha | No liquida ni paga la nómina, no corrige un valor ni presenta una planilla; no calcula con una regla que no esté verificada en su fuente oficial; no adivina qué es un concepto de la nómina: lo pregunta | [criterio-payroll](../../plugins/criterio-payroll/README.es.md) · 9 comandos, 6 skills | [resultados](../../tests/criterio-payroll/RESULTADOS.md) |
 | **Rostrum** · el portal | Publicar lo que escriben los agentes donde el equipo lo vea, y recibir la pregunta de quien no abre una carpeta | **No escribe en el estado ni recalcula nada**, y no decide nada | [criterio-server](../../plugins/criterio-server/README.es.md) · 3 comandos, uno para todas las familias | [resultados](../../tests/criterio-server/RESULTADOS.md) |
 <!-- /chro:familia-agentes -->
 
 ## Cómo se configura y cada cuánto corre cada uno
 
 <!-- chro:configuracion · generado por scripts/familias.py; no se edita a mano -->
-| | Norma | Cándido |
-|---|---|---|
-| **Se instala** | `criterio-roles` | `criterio-talent` |
-| **Instancias** | Una por entidad | Una por entidad |
-| **Se configura con** | `/criterio-roles:roles-setup` | `/criterio-talent:talent-setup` |
-| **Cuánto tarda eso** | Quince minutos | Quince minutos |
-| **Qué le tienes que decir** | Entidad y su identificación fiscal, país, el periodo, el estándar de ocupaciones —la CUOC o O*NET— y dónde está su descarga oficial en `00-referencia/`, con O*NET el umbral de importancia, la equivalencia de los niveles de estudio de la organización con la CINE, cada cuántos meses se revisa un perfil y lo que la política prohíbe pedir | Entidad y su identificación fiscal, país, el periodo, el plazo de cobertura de una vacante y los días de conservación de los datos de la política de selección, el registro de vacantes de `20-vacantes/`, el de autorizaciones de `40-autorizaciones/` y la exportación del ATS de `50-ats/` con sus columnas |
-| **Dónde queda** | `.criterio/perfiles/<entidad>/config.json`, escrito por el comando | `.criterio/seleccion/<entidad>/config.json`, escrito por el comando |
-| **El que se le pone a un reloj** | `/criterio-roles:roles-wake` | `/criterio-talent:talent-wake` |
-| **Qué toca cada día** | Decide si toca procesar perfiles nuevos o un reporte con señales abiertas; si no toca nada, se calla | Decide si tocan hojas de vida nuevas, una vacante que vence o un reporte con señales abiertas; si no toca nada, se calla |
-| **Qué lo despierta además del reloj** | Una pregunta que alguien dejó en Rostrum | Una pregunta que alguien dejó en Rostrum |
+| | Norma | Cándido | Mercedes |
+|---|---|---|---|
+| **Se instala** | `criterio-roles` | `criterio-talent` | `criterio-payroll` |
+| **Instancias** | Una por entidad | Una por entidad | Una por entidad |
+| **Se configura con** | `/criterio-roles:roles-setup` | `/criterio-talent:talent-setup` | `/criterio-payroll:payroll-setup` |
+| **Cuánto tarda eso** | Quince minutos | Quince minutos | Quince minutos |
+| **Qué le tienes que decir** | Entidad y su identificación fiscal, país, el periodo, el estándar de ocupaciones —la CUOC o O*NET— y dónde está su descarga oficial en `00-referencia/`, con O*NET el umbral de importancia, la equivalencia de los niveles de estudio de la organización con la CINE, cada cuántos meses se revisa un perfil y lo que la política prohíbe pedir | Entidad y su identificación fiscal, país, el periodo, el plazo de cobertura de una vacante y los días de conservación de los datos de la política de selección, el registro de vacantes de `20-vacantes/`, el de autorizaciones de `40-autorizaciones/` y la exportación del ATS de `50-ats/` con sus columnas | Entidad y su identificación fiscal, país, el periodo, el maestro de empleados y la nómina de `80-nomina/` con sus columnas, la equivalencia de cada concepto de la nómina, la planilla de `90-aportes/`, las provisiones de `80-nomina/` y los topes de horas extra de la política |
+| **Dónde queda** | `.criterio/perfiles/<entidad>/config.json`, escrito por el comando | `.criterio/seleccion/<entidad>/config.json`, escrito por el comando | `.criterio/nomina/<entidad>/config.json`, escrito por el comando |
+| **El que se le pone a un reloj** | `/criterio-roles:roles-wake` | `/criterio-talent:talent-wake` | `/criterio-payroll:payroll-wake` |
+| **Qué toca cada día** | Decide si toca procesar perfiles nuevos o un reporte con señales abiertas; si no toca nada, se calla | Decide si tocan hojas de vida nuevas, una vacante que vence o un reporte con señales abiertas; si no toca nada, se calla | Decide si toca la revisión de la nómina, por documentos nuevos o por la revisión semanal, o un reporte con señales abiertas; si no toca nada, se calla |
+| **Qué lo despierta además del reloj** | Una pregunta que alguien dejó en Rostrum | Una pregunta que alguien dejó en Rostrum | Una pregunta que alguien dejó en Rostrum |
 <!-- /chro:configuracion -->
 
 **Nadie edita un archivo de configuración a mano.** Se dice en la conversación y el comando lo reescribe.
@@ -150,23 +155,29 @@ la versión. Qué se siembra y qué no prueba el material, en [`EVIDENCIA.md`](.
 ## Los skills de la familia
 
 <!-- chro:skills-familia · generado por scripts/familias.py; no se edita a mano -->
-Trece skills distintos entre los dos agentes. **Los que comparten son copias literales, no un módulo importado**: un plugin instalado tiene que correr solo. `scripts/sincronizar.py` las copia y `scripts/sincronizar.py --check` falla si se separan.
+Diecinueve skills distintos entre los tres agentes. **Los que comparten son copias literales, no un módulo importado**: un plugin instalado tiene que correr solo. `scripts/sincronizar.py` las copia y `scripts/sincronizar.py --check` falla si se separan.
 
-| Skill | Norma | Cándido |
-|---|:--:|:--:|
-| `assessment-record` | · | ● |
-| `credential-verification` | · | ● |
-| `cv-record` | · | ● |
-| `occupation-standard` | ● | · |
-| `offer-record` | · | ● |
-| `profile-record` | ● | · |
-| `reference-check` | · | ● |
-| `salary-bands` | ● | · |
-| `selection-decision` | · | ● |
-| `selection-policy` | · | ● |
-| `sourcing-channels` | · | ● |
-| `structured-interview` | · | ● |
-| `talent-intake` | ● | ● |
+| Skill | Norma | Cándido | Mercedes |
+|---|:--:|:--:|:--:|
+| `assessment-record` | · | ● | · |
+| `benefits-provisions` | · | · | ● |
+| `credential-verification` | · | ● | · |
+| `cv-record` | · | ● | · |
+| `employee-master` | · | · | ● |
+| `occupation-standard` | ● | · | · |
+| `offer-record` | · | ● | · |
+| `payroll-concepts` | · | · | ● |
+| `payroll-intake` | · | · | ● |
+| `profile-record` | ● | · | · |
+| `reference-check` | · | ● | · |
+| `salary-bands` | ● | · | · |
+| `selection-decision` | · | ● | · |
+| `selection-policy` | · | ● | · |
+| `social-security-filing` | · | · | ● |
+| `sourcing-channels` | · | ● | · |
+| `structured-interview` | · | ● | · |
+| `talent-intake` | ● | ● | · |
+| `working-time` | · | · | ● |
 <!-- /chro:skills-familia -->
 
 ## Estado
@@ -176,6 +187,7 @@ Trece skills distintos entre los dos agentes. **Los que comparten son copias lit
 |---|---|---|
 | **Norma** · Los perfiles de cargo | `criterio-roles` · 10 comandos, 4 skills | El motor, probado; con el agente, todas las entidades del material, hasta la ronda 11 · [resultados](../../tests/criterio-roles/RESULTADOS.md) |
 | **Cándido** · La selección | `criterio-talent` · 12 comandos, 10 skills | El motor, probado; con el agente, todas las entidades del material, hasta la ronda 11 · [resultados](../../tests/criterio-talent/RESULTADOS.md) |
+| **Mercedes** · La nómina | `criterio-payroll` · 9 comandos, 6 skills | El motor, probado; con el agente, todas las entidades del material, hasta la ronda 11 · [resultados](../../tests/criterio-payroll/RESULTADOS.md) |
 | **Rostrum** · el portal | `criterio-server` · 3 comandos, para todas las familias | — |
 
 Las pruebas usan material sintético construido sobre información real de empresas, anonimizada antes de procesarse: ningún nombre, identificación, cifra ni dato personal que permita reconocer a una empresa o a una persona se conserva ni se publica. Lo que se publica de cada prueba son sus resultados, sin datos.

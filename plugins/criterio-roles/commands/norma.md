@@ -58,3 +58,4 @@ periodo, un proyecto, una ruta—, lo pide el propio comando.
 | Agente | Su entrada |
 |---|---|
 | Cándido · la selección | `/criterio-talent:candido` |
+| Mercedes · la nómina | `/criterio-payroll:mercedes` |

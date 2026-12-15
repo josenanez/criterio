@@ -117,7 +117,7 @@
   },
   "puertas": {
    "ruta": "scripts/verificar.py",
-   "total": 109
+   "total": 110
   },
   "liberar": {
    "ruta": "registro/versiones.json",
@@ -775,6 +775,36 @@
     "talent-intake"
    ],
    [
+    "chro",
+    "mercedes",
+    "benefits-provisions"
+   ],
+   [
+    "chro",
+    "mercedes",
+    "employee-master"
+   ],
+   [
+    "chro",
+    "mercedes",
+    "payroll-concepts"
+   ],
+   [
+    "chro",
+    "mercedes",
+    "payroll-intake"
+   ],
+   [
+    "chro",
+    "mercedes",
+    "social-security-filing"
+   ],
+   [
+    "chro",
+    "mercedes",
+    "working-time"
+   ],
+   [
     "cae",
     "prudencia",
     "audit-intake"
@@ -995,8 +1025,8 @@
     "vendor-record"
    ]
   ],
-  "agentes": 27,
-  "skills": 128,
+  "agentes": 28,
+  "skills": 134,
   "compartidas": 24,
   "roles": 12
  },

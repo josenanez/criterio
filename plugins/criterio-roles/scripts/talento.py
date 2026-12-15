@@ -63,7 +63,7 @@ from nucleo import (  # noqa: E402
 )
 
 ESTRUCTURA = AQUI / "estructura.json"
-SUB = {"norma": "perfiles", "candido": "seleccion"}
+SUB = {"norma": "perfiles", "candido": "seleccion", "mercedes": "nomina"}
 SENSIBLES = AQUI / "datos_sensibles.json"
 
 # ================================================================ las tablas
@@ -483,6 +483,8 @@ def revisar_config(cfg: dict, rol: str) -> list[str]:
             p.append(tx('standard.file: la descarga oficial del estándar en la carpeta de referencia (el Excel de los perfiles ocupacionales de la CUOC, la carpeta de O*NET o la descarga de la CBO)'))
         if norm(est.get("name")) == "onet" and numero(est.get("importance_threshold")) is None:
             p.append(tx('standard.importance_threshold: O*NET da la importancia de cada destreza de 1 a 5; desde qué valor es exigible lo fija la organización'))
+    if rol == "mercedes" and N.pais_de(cfg) not in ((leer_json(NOMINA, {}) or {}).get("paises") or {}):
+        p.append(tx('entity.country: Mercedes tiene hoy las reglas de la nómina de {0}', ', '.join(sorted(((leer_json(NOMINA, {}) or {}).get("paises") or {})))))
     if rol == "candido":
         sel = cfg.get("selection") or {}
         if numero((sel.get("vacancy") or {}).get("target_days")) is None:
@@ -1297,9 +1299,384 @@ def sesgo(r: dict, pares: list[tuple[str, str]]) -> list[str]:
     return fallas
 
 
+# ================================================================ Mercedes: la nómina
+
+# Las reglas de cada país, con su norma y su fuente (nomina.json). Mercedes solo calcula con una regla
+# «verificada»; la que está por verificar queda en lo que no se procesó, con su norma.
+NOMINA = AQUI / "nomina.json"
+SALARIALES = {"basico", "salarial", "extra_diurna", "extra_nocturna", "dominical", "recargo_nocturno", "suplementaria",
+              "extraordinaria", "extra_primeras_dos", "extra_siguientes", "asignacion_familiar"}
+EXTRAS = {"extra_diurna", "extra_nocturna", "dominical", "suplementaria", "extraordinaria", "extra_primeras_dos", "extra_siguientes"}
+PAGOS_DE_PRESTACION = {"prima", "cesantias", "intereses_cesantias", "decimo_tercero", "decimo_cuarto", "fondos_reserva",
+                       "gratificacion", "bonificacion_extraordinaria", "cts", "vacaciones", "liquidacion"}
+ROLES_NOMINA = SALARIALES | PAGOS_DE_PRESTACION | {"no_salarial", "auxilio_transporte", "afp_comision"}
+ALIAS_MAESTRO = {"empleado": ["empleado", "id_empleado", "codigo", "cedula", "documento", "id", "employee_id", "colaborador"],
+                 "ingreso": ["ingreso", "fecha_ingreso", "fecha_de_ingreso", "hire_date", "inicio"],
+                 "retiro": ["retiro", "fecha_retiro", "fecha_de_retiro", "termination_date", "fin", "cese", "fecha_cese"],
+                 "salario": ["salario", "salario_basico", "sueldo", "remuneracion", "remuneracion_basica", "basic_salary", "salary"],
+                 "jornada": ["jornada", "jornada_semanal", "horas_semanales", "weekly_hours"],
+                 "sistema": ["sistema", "sistema_pensiones", "regimen_pensionario", "pension_system"],
+                 "afp": ["afp", "administradora", "fondo"], "region": ["region", "regimen_region"],
+                 "auxilio": ["auxilio", "auxilio_transporte", "recibe_auxilio"]}
+ALIAS_NOMINA = {"empleado": ALIAS_MAESTRO["empleado"], "concepto": ["concepto", "codigo_concepto", "rubro", "concept", "item"],
+                "cantidad": ["cantidad", "horas", "dias", "unidades", "quantity"], "valor": ["valor", "importe", "monto", "amount", "total"],
+                "fecha_pago": ["fecha_pago", "fecha_de_pago", "pago", "payment_date"]}
+ALIAS_NOVEDADES = {"empleado": ALIAS_MAESTRO["empleado"], "fecha": ["fecha", "dia", "date"], "tipo": ["tipo", "concepto", "novedad", "type"],
+                   "horas": ["horas", "cantidad", "hours"]}
+ALIAS_PLANILLA = {"empleado": ALIAS_MAESTRO["empleado"], "dias": ["dias", "dias_cotizados", "dias_laborados", "days"],
+                  "base": ["base", "ibc", "ingreso_base", "remuneracion_asegurable", "materia_gravada", "base_cotizacion", "sbc"]}
+ALIAS_PROVISIONES = {"empleado": ALIAS_MAESTRO["empleado"], "concepto": ["concepto", "prestacion", "rubro"], "saldo": ["saldo", "valor", "provision", "balance"]}
+
+N.SEVERIDAD.update({"salary_below_minimum": 1, "employee_not_affiliated": 1, "benefit_paid_late": 1, "paid_after_termination": 1,
+                    "contribution_miscalculated": 2, "contribution_base_wrong": 2, "filing_mismatch": 2, "benefit_underprovisioned": 2,
+                    "overtime_over_limit": 2, "overtime_rate_wrong": 2, "duplicate_payment": 2})
+
+
+def reglas_pais(pais: str) -> dict | None:
+    return ((leer_json(NOMINA, {}) or {}).get("paises") or {}).get(pais)
+
+
+def vigente(lista: list | None, dia: dt.date) -> dict | None:
+    """La regla que rige un día: la de «desde» más reciente que no pasa de ese día."""
+    c = [x for x in lista or [] if fecha(x.get("desde")) and fecha(x["desde"]) <= dia]
+    return max(c, key=lambda x: fecha(x["desde"])) if c else None
+
+
+def _verificada(regla: dict | None, que: str, no_proc: list) -> bool:
+    if regla and regla.get("estado") == "verificada":
+        return True
+    if regla:
+        no_proc.append({"archivo": "nomina.json", "motivo": tx('{0}: la regla ({1}) está por verificar en su fuente oficial; no se calcula', que, regla.get('norma') or '—')})
+    return False
+
+
+def _norma(regla: dict) -> dict:
+    return {"archivo": regla.get("norma"), "fuente": regla.get("fuente")}
+
+
+def _dias360(a: dt.date, b: dt.date) -> int:
+    """Los días entre dos fechas con el año de 360 (meses de 30), incluidos los dos extremos."""
+    d1, d2 = min(a.day, 30), min(b.day, 30)
+    return (b.year - a.year) * 360 + (b.month - a.month) * 30 + (d2 - d1) + 1
+
+
+def _rol_concepto(cfg: dict, codigo: str) -> str | None:
+    mapa = {norm(k): norm(v) for k, v in ((cfg.get("payroll") or {}).get("concepts") or {}).items()}
+    r = mapa.get(norm(codigo)) or norm(codigo)
+    return r if r in ROLES_NOMINA or r.endswith(("_empleado", "_empleador")) or r in ("onp", "afp_aporte", "afp_prima", "essalud",
+                                                                                     "iess_personal", "iess_patronal") else None
+
+
+def _fin_de_mes(periodo: str) -> tuple[dt.date, dt.date]:
+    y, m = int(periodo[:4]), int(periodo[5:7])
+    d0 = dt.date(y, m, 1)
+    d1 = (dt.date(y + (m == 12), m % 12 + 1, 1) - dt.timedelta(days=1))
+    return d0, d1
+
+
+def mercedes(cfg: dict, periodo: str, hoy: dt.date) -> dict:
+    """La nómina del periodo contra la ley del país: el salario contra el mínimo, cada aporte contra su tasa
+    y su base, la planilla de la seguridad social contra la nómina, las horas extra contra su tope y su
+    recargo, las prestaciones contra lo causado y su fecha, y los pagos que no debían salir."""
+    _pais(cfg)
+    docs = cfg["_docs"]
+    pais = N.pais_de(cfg)
+    R = reglas_pais(pais)
+    no_proc: list[dict] = []
+    al: list[dict] = []
+    d0, d1 = _fin_de_mes(periodo)
+    cols = cfg.get("columns") or {}
+    vacio = {"agente": "mercedes", "entidad": cfg.get("entity"), "periodo": periodo, "corte": iso(hoy), "hoy": iso(hoy),
+             "partes": {}, "alertas": [], "no_procesado": no_proc, "record_issues": [], "preguntas": [], "vence": []}
+    if not R:
+        no_proc.append({"archivo": "nomina.json", "motivo": tx('{0}: Mercedes todavía no tiene las reglas de la nómina de este país', pais)})
+        return vacio
+    ma = leer_tabla(docs, "80-nomina", ("maestro", "empleados", "employees", "personal"), ["empleado", "salario"],
+                    ["ingreso", "retiro", "jornada", "sistema", "afp", "region", "auxilio"], ALIAS_MAESTRO, cols.get("employees"), no_proc, tx('el maestro de empleados'))
+    nm = leer_tabla(docs, "80-nomina", ("nomina", "payroll", "planilla_de_pago", "liquidacion_nomina"), ["empleado", "concepto", "valor"],
+                    ["cantidad", "fecha_pago"], ALIAS_NOMINA, cols.get("payroll"), no_proc, tx('la nómina del periodo'))
+    nv = leer_tabla(docs, "80-nomina", ("novedades", "horas_extra", "overtime", "tiempo"), ["empleado", "fecha", "tipo", "horas"], [],
+                    ALIAS_NOVEDADES, cols.get("overtime"), no_proc, tx('las novedades de tiempo'))
+    pl = leer_tabla(docs, "90-aportes", ("planilla", "pila", "iess", "plame", "aportes", "seguridad_social"), ["empleado", "base"], ["dias"],
+                    ALIAS_PLANILLA, cols.get("filing"), no_proc, tx('la planilla de la seguridad social'))
+    pv = leer_tabla(docs, "80-nomina", ("provisiones", "provision", "accruals"), ["empleado", "concepto", "saldo"], [],
+                    ALIAS_PROVISIONES, cols.get("provisions"), no_proc, tx('las provisiones de las prestaciones'))
+    if not ma or not nm:
+        if not ma:
+            no_proc.append({"archivo": "80-nomina", "motivo": tx('falta el maestro de empleados: sin él no se sabe quién está activo ni cuál es su salario')})
+        if not nm:
+            no_proc.append({"archivo": "80-nomina", "motivo": tx('falta la nómina del periodo')})
+        return vacio
+
+    emp = {x["empleado"]: x for x in ma.filas}
+    minimo = vigente(R.get("minimo"), d1)
+    jornada = vigente(R.get("jornada"), d1)
+    smin = minimo["mensual"] if _verificada(minimo, tx('el salario mínimo'), no_proc) else None
+    jmax = jornada["semanal"] if jornada and jornada.get("estado") == "verificada" else None
+    horas_mes = (jmax / 6 * 30) if R.get("horas_mes", "").startswith("jornada") and jmax else numero(R.get("horas_mes"))
+
+    # La nómina por empleado y por concepto, con los conceptos que no se reconocen.
+    filas: dict[str, list] = {}
+    sin_rol: set[str] = set()
+    for x in nm.filas:
+        rol = _rol_concepto(cfg, x["concepto"])
+        if not rol:
+            sin_rol.add(x["concepto"])
+            continue
+        filas.setdefault(x["empleado"], []).append({**x, "rol": rol, "v": numero(x["valor"]) or 0.0, "q": numero(x.get("cantidad")),
+                                                    "cita": nm.cita(x, docs)})
+    if sin_rol:
+        no_proc.append({"archivo": rel(nm.ruta, docs), "motivo": tx('conceptos sin equivalencia (payroll.concepts): {0}; no entran al cálculo', ', '.join(sorted(sin_rol)))})
+
+    def activo(e: dict) -> tuple[dt.date, dt.date] | None:
+        i, r = fecha(e.get("ingreso")) or d0, fecha(e.get("retiro"))
+        a, b = max(i, d0), min(r, d1) if r else d1
+        return (a, b) if a <= b else None
+
+    def suma(e: str, roles: set) -> float:
+        return sum(f["v"] for f in filas.get(e, []) if f["rol"] in roles)
+
+    personas, bases = [], {}
+    for eid, e in sorted(emp.items()):
+        cita_e = ma.cita(e, docs)
+        sal, jor = numero(e["salario"]), numero(e.get("jornada")) or jmax
+        rango = activo(e)
+        dias = min(30, _dias360(*rango)) if rango else 0
+        # 1 · El salario contra el mínimo, en proporción a la jornada pactada.
+        if smin and sal is not None and rango:
+            prop = smin * min(1.0, (jor or jmax or 1) / (jmax or jor or 1))
+            if sal + 0.5 < prop:
+                al.append(alerta("salary_below_minimum", tx('{0}: salario de {1:,.0f} para {2:g} horas semanales; el mínimo proporcional es {3:,.0f}', eid, sal, jor or 0, prop),
+                                 [cita_e, _norma(minimo)], monto=prop - sal, clave=f"minimo:{N.norm(eid)}"))
+        if not filas.get(eid):
+            personas.append({"empleado": eid, "dias": dias, "base": None, "pagado": 0})
+            continue
+        # 2 · La base de cotización y cada aporte contra su tasa.
+        base = suma(eid, SALARIALES)
+        ap = R.get("aportes") or {}
+        b = ap.get("base") or {}
+        if smin and b.get("piso_minimos"):
+            base = max(base, smin * b["piso_minimos"] * dias / 30)
+        if smin and b.get("tope_minimos"):
+            base = min(base, smin * b["tope_minimos"])
+        bases[eid] = base
+        sistema = norm(e.get("sistema"))
+        for k, regla in (ap.get("conceptos") or {}).items():
+            if regla.get("si_sistema") and regla["si_sistema"] != sistema:
+                continue
+            if regla.get("estado") != "verificada":
+                continue
+            base_k = min(base, regla["tope"]) if regla.get("tope") else base
+            if regla.get("piso_minimos") and smin:
+                base_k = max(base_k, smin * regla["piso_minimos"] * dias / 30)
+            esperado = round(base_k * regla["tasa"], 2)
+            pagado = suma(eid, {k})
+            if abs(pagado - esperado) > max(1.0, 0.005 * esperado):
+                c = [f["cita"] for f in filas[eid] if f["rol"] == k] or [cita_e]
+                al.append(alerta("contribution_miscalculated", tx('{0} · {1}: se liquidaron {2:,.2f}; con la tasa del {3:g} % sobre la base de {4:,.2f} son {5:,.2f}', eid, k, pagado, regla['tasa'] * 100, base_k, esperado),
+                                 c + [_norma(regla)], monto=esperado - pagado, clave=f"aporte:{N.norm(eid)}:{k}"))
+        if pais == "PE" and sistema == "afp" and (ap.get("comision_afp") or {}).get(norm(e.get("afp"))):
+            tasa = ap["comision_afp"][norm(e.get("afp"))]
+            esperado, pagado = round(min(base, 12672.65) * tasa, 2), suma(eid, {"afp_comision"})
+            if abs(pagado - esperado) > max(1.0, 0.005 * esperado):
+                al.append(alerta("contribution_miscalculated", tx('{0} · comisión de la AFP {1}: se liquidaron {2:,.2f}; con el {3:g} % son {4:,.2f}', eid, e.get('afp'), pagado, tasa * 100, esperado),
+                                 [cita_e, {"archivo": "SBS", "fuente": ap.get("comision_afp_fuente")}], monto=esperado - pagado, clave=f"aporte:{N.norm(eid)}:afp_comision"))
+        # 3 · Pagos que no debían salir: a quien no está activo, o el mismo concepto dos veces.
+        pagos = [f for f in filas[eid] if f["rol"] not in PAGOS_DE_PRESTACION and f["v"] > 0]
+        if not rango and pagos:
+            al.append(alerta("paid_after_termination", tx('{0}: retirado el {1}, recibió {2:,.2f} en la nómina de {3}', eid, e.get('retiro') or '—', sum(f['v'] for f in pagos), periodo),
+                             [cita_e] + [f["cita"] for f in pagos][:3], monto=sum(f["v"] for f in pagos), clave=f"retirado:{N.norm(eid)}"))
+        elif rango and sal and fecha(e.get("retiro")) and suma(eid, {"basico"}) > sal * dias / 30 + 1:
+            exceso = suma(eid, {"basico"}) - sal * dias / 30
+            al.append(alerta("paid_after_termination", tx('{0}: se retiró el {1} y se le pagaron {2:,.2f} de básico, más que los {3} días que trabajó', eid, e.get('retiro'), suma(eid, {'basico'}), dias),
+                             [cita_e] + [f["cita"] for f in filas[eid] if f["rol"] == "basico"], monto=exceso, clave=f"retirado:{N.norm(eid)}"))
+        vistos: dict = {}
+        for f in filas[eid]:
+            k = (f["rol"], norm(f["concepto"]), round(f["v"], 2), f["q"])
+            if f["v"] and k in vistos:
+                al.append(alerta("duplicate_payment", tx('{0} · {1}: el mismo pago de {2:,.2f} aparece dos veces en el periodo', eid, f['concepto'], f['v']),
+                                 [vistos[k], f["cita"]], monto=f["v"], clave=f"doble:{N.norm(eid)}:{norm(f['concepto'])}"))
+            vistos.setdefault(k, f["cita"])
+        # 4 · El recargo de cada hora extra pagada.
+        ex = R.get("extra") or {}
+        if sal and horas_mes and ex.get("estado") == "verificada":
+            hora = sal / horas_mes
+            dom = vigente(ex.get("dominical"), d1)
+            rec = dict(ex.get("recargos") or {})
+            if dom:
+                rec["dominical"] = dom["recargo"]
+            rec.setdefault("extra_primeras_dos", rec.get("primeras_dos"))
+            rec.setdefault("extra_siguientes", rec.get("siguientes"))
+            for f in filas[eid]:
+                r = rec.get(f["rol"])
+                if f["rol"] in EXTRAS and r is not None and f["q"]:
+                    unidad, debe = f["v"] / f["q"], hora * (1 + r)
+                    if unidad < debe * 0.99:
+                        al.append(alerta("overtime_rate_wrong", tx('{0} · {1}: {2:g} horas pagadas a {3:,.2f}; con el recargo del {4:g} % sobre la hora de {5:,.2f} son {6:,.2f} cada una', eid, f['concepto'], f['q'], unidad, r * 100, hora, debe),
+                                         [f["cita"], {"archivo": ex.get("norma_dominical") if f["rol"] == "dominical" else ex.get("norma_recargos"), "fuente": ex.get("fuente")}],
+                                         monto=(debe - unidad) * f["q"], clave=f"recargo:{N.norm(eid)}:{f['rol']}"))
+        personas.append({"empleado": eid, "dias": dias, "base": round(base, 2), "pagado": round(sum(f["v"] for f in filas[eid] if f["v"] > 0), 2)})
+    for eid in sorted(set(filas) - set(emp)):
+        al.append(alerta("paid_after_termination", tx('{0}: recibió pagos en la nómina y no está en el maestro de empleados', eid),
+                         [f["cita"] for f in filas[eid]][:3], monto=sum(f["v"] for f in filas[eid] if f["v"] > 0), clave=f"retirado:{N.norm(eid)}"))
+
+    # 5 · La planilla de la seguridad social contra la nómina.
+    cruce = []
+    if pl:
+        enpl = {x["empleado"]: x for x in pl.filas}
+        for eid, e in sorted(emp.items()):
+            rango = activo(e)
+            pagado = sum(f["v"] for f in filas.get(eid, []) if f["rol"] in SALARIALES)
+            x = enpl.get(eid)
+            if rango and pagado > 0 and not x:
+                al.append(alerta("employee_not_affiliated", tx('{0}: activo y con pagos en {1}, no aparece en la planilla de la seguridad social', eid, periodo),
+                                 [ma.cita(e, docs)] + [f["cita"] for f in filas.get(eid, [])][:2], monto=pagado, clave=f"afiliacion:{N.norm(eid)}"))
+                continue
+            if not x:
+                continue
+            dias = min(30, _dias360(*rango)) if rango else 0
+            dpl = numero(x.get("dias"))
+            if not rango or (dpl is not None and abs(dpl - dias) > 0):
+                al.append(alerta("filing_mismatch", tx('{0}: la planilla reporta {1} días y la nómina y el maestro dan {2}', eid, int(dpl) if dpl is not None else '—', dias),
+                                 [pl.cita(x, docs), ma.cita(e, docs)], clave=f"planilla:{N.norm(eid)}"))
+            bpl, bnom = numero(x.get("base")), bases.get(eid)
+            if bpl is not None and bnom is not None and abs(bpl - bnom) > max(1.0, 0.005 * bnom):
+                al.append(alerta("contribution_base_wrong", tx('{0}: la planilla declara una base de {1:,.2f} y la nómina da {2:,.2f}', eid, bpl, bnom),
+                                 [pl.cita(x, docs)] + [f["cita"] for f in filas.get(eid, []) if f["rol"] in SALARIALES][:3],
+                                 monto=bnom - bpl, clave=f"base:{N.norm(eid)}"))
+            cruce.append({"empleado": eid, "dias_planilla": dpl, "dias": dias, "base_planilla": bpl, "base_nomina": bnom})
+        for eid in sorted(set(enpl) - set(emp)):
+            al.append(alerta("filing_mismatch", tx('{0}: está en la planilla de la seguridad social y no en el maestro de empleados', eid),
+                             pl.cita(enpl[eid], docs), clave=f"planilla:{N.norm(eid)}"))
+
+    # 6 · Las horas extra contra su tope, por día y por semana.
+    ex = R.get("extra") or {}
+    pol = (cfg.get("payroll") or {}).get("overtime") or {}
+    tope_d = min(x for x in (ex.get("tope_diario"), numero(pol.get("daily_max"))) if x is not None) if (ex.get("tope_diario") or pol.get("daily_max")) else None
+    tope_s = min(x for x in (ex.get("tope_semanal"), numero(pol.get("weekly_max"))) if x is not None) if (ex.get("tope_semanal") or pol.get("weekly_max")) else None
+    horas = []
+    if nv and (tope_d or tope_s):
+        dia, sem, cit = {}, {}, {}
+        for x in nv.filas:
+            if _rol_concepto(cfg, x["tipo"]) not in EXTRAS:
+                continue
+            f, h = fecha(x["fecha"]), numero(x["horas"]) or 0
+            if not f or not (d0 <= f <= d1):
+                continue
+            dia[(x["empleado"], f)] = dia.get((x["empleado"], f), 0) + h
+            w = f.isocalendar()[:2]
+            sem[(x["empleado"], w)] = sem.get((x["empleado"], w), 0) + h
+            cit.setdefault((x["empleado"], w), []).append(nv.cita(x, docs))
+        for (eid, w), h in sorted(sem.items()):
+            pico = max((v for (e2, f), v in dia.items() if e2 == eid and f.isocalendar()[:2] == w), default=0)
+            fuera = (tope_s and h > tope_s) or (tope_d and pico > tope_d)
+            horas.append({"empleado": eid, "semana": f"{w[0]}-W{w[1]:02d}", "horas": h, "pico_diario": pico})
+            if fuera:
+                al.append(alerta("overtime_over_limit", tx('{0} · semana {1}-{2:02d}: {3:g} horas extra (tope {4}), con un día de {5:g} (tope {6})', eid, w[0], w[1], h, tope_s or '—', pico, tope_d or '—'),
+                                 cit[(eid, w)][:4] + [{"archivo": ex.get("norma_tope") or tx('la política de horas extra'), "fuente": ex.get("fuente")}],
+                                 clave=f"tope:{N.norm(eid)}:{w[0]}-{w[1]}"))
+
+    # 7 · Las prestaciones: lo causado contra lo provisionado, y su pago a tiempo.
+    prest = []
+    pres = R.get("prestaciones") or {}
+    aux = vigente(R.get("auxilio_transporte"), d1)
+    provis = {}
+    for x in pv.filas if pv else []:
+        provis[(x["empleado"], norm(x["concepto"]))] = (numero(x["saldo"]) or 0, pv.cita(x, docs))
+    for k, regla in pres.items():
+        if regla.get("estado") != "verificada" or not (regla.get("semestres") or regla.get("periodo")):
+            continue
+        if regla.get("dias_por_anio") is None and regla.get("por_semestre") is None:
+            continue
+        for eid, e in sorted(emp.items()):
+            rango, sal = activo(e), numero(e["salario"])
+            # Quien se retira en el periodo recibe lo causado en su liquidación, no en la provisión.
+            if not rango or not sal or (fecha(e.get("retiro")) and fecha(e["retiro"]) <= d1):
+                continue
+            ini_sem = max(fecha(f"{d1.year}-{m}") for m in regla["semestres"] if fecha(f"{d1.year}-{m}") <= d1)
+            ini = max(ini_sem, fecha(e.get("ingreso")) or ini_sem)
+            base_p = sal + (aux["mensual"] if regla.get("incluye_auxilio") and aux and smin and sal <= smin * aux["hasta_minimos"] else 0)
+            if regla.get("dias_por_anio"):
+                causado = base_p * regla["dias_por_anio"] / 30 * _dias360(ini, d1) / 360
+            else:
+                meses = (d1.year - ini.year) * 12 + d1.month - ini.month + (1 if ini.day == 1 else 0)
+                causado = base_p * regla["por_semestre"] * meses / 6
+            # El pago del semestre en el mes de su fecha límite.
+            for limite in (fecha(f"{d1.year}-{m}") for m in regla.get("pago") or []):
+                if limite and d0 <= limite <= d1 and hoy > limite:
+                    pag = [f for f in filas.get(eid, []) if f["rol"] == k]
+                    tarde = [f for f in pag if fecha(f.get("fecha_pago")) and fecha(f["fecha_pago"]) > limite]
+                    if not pag or tarde:
+                        al.append(alerta("benefit_paid_late", tx('{0} · {1}: la fecha límite era el {2} y {3}', eid, k, iso(limite), tx('no aparece el pago') if not pag else tx('se pagó el {0}', tarde[0]['fecha_pago'])),
+                                         ([f["cita"] for f in pag] or [ma.cita(e, docs)]) + [_norma(regla)], monto=causado if not pag else None,
+                                         dias=(hoy - limite).days, clave=f"pago:{N.norm(eid)}:{k}:{iso(limite)}"))
+                    causado = 0
+            if pv and causado > 0:
+                saldo, cita = provis.get((eid, k), (0.0, None))
+                if saldo < causado * 0.98:
+                    al.append(alerta("benefit_underprovisioned", tx('{0} · {1}: provisionado {2:,.2f}; lo causado desde el {3} es {4:,.2f}', eid, k, saldo, iso(ini), causado),
+                                     [c for c in (cita, ma.cita(e, docs)) if c] + [_norma(regla)], monto=causado - saldo, clave=f"provision:{N.norm(eid)}:{k}"))
+                prest.append({"empleado": eid, "prestacion": k, "desde": iso(ini), "causado": round(causado, 2), "provisionado": round(saldo, 2)})
+    for k, regla in pres.items():
+        if regla.get("estado") != "verificada" and regla.get("norma"):
+            no_proc.append({"archivo": "nomina.json", "motivo": tx('{0}: la regla ({1}) está por verificar en su fuente oficial; no se calcula', k, regla['norma'])})
+    for k, regla in ((R.get("aportes") or {}).get("conceptos") or {}).items():
+        if regla.get("estado") != "verificada":
+            no_proc.append({"archivo": "nomina.json", "motivo": tx('{0}: la regla ({1}) está por verificar en su fuente oficial; no se calcula', k, regla.get('norma') or '—')})
+
+    partes = {
+        "payroll-check": {"personas": personas, "minimo": smin, "jornada": jmax, "pais": pais},
+        "filing-check": {"cruce": cruce, "planilla": bool(pl)},
+        "benefits-check": {"prestaciones": prest, "provisiones": bool(pv)},
+        "overtime-check": {"semanas": horas, "tope_diario": tope_d, "tope_semanal": tope_s},
+        "payroll-scan": {"empleados": len(emp), "con_pagos": len(filas), "pais": pais},
+    }
+    return {**vacio, "partes": partes, "alertas": ordenar(al),
+            "no_procesado": list({(x['archivo'], x['motivo']): x for x in no_proc}.values())}
+
+
+# Las palabras con que una nómina suele nombrar cada concepto: una propuesta para el setup, que la persona
+# confirma. Lo que no encaja queda sin propuesta y se pregunta; nunca se adivina.
+PISTAS_CONCEPTO = [
+    ("auxilio_transporte", ("auxilio de transporte", "aux transporte", "auxilio transporte", "subsidio de transporte", "auxilio de conectividad")),
+    ("extra_diurna", ("extra diurna", "hed", "horas extra diurnas")), ("extra_nocturna", ("extra nocturna", "hen", "horas extra nocturnas")),
+    ("dominical", ("dominical", "festivo", "domingo")), ("recargo_nocturno", ("recargo nocturno", "rn")),
+    ("suplementaria", ("suplementaria", "horas suplementarias")), ("extraordinaria", ("extraordinaria", "horas extraordinarias")),
+    ("extra_primeras_dos", ("sobretiempo 25", "he 25", "horas extra 25")), ("extra_siguientes", ("sobretiempo 35", "he 35", "horas extra 35")),
+    ("asignacion_familiar", ("asignacion familiar",)), ("gratificacion", ("gratificacion",)), ("bonificacion_extraordinaria", ("bonificacion extraordinaria", "bonif ext")),
+    ("cts", ("cts", "compensacion por tiempo de servicios")), ("prima", ("prima de servicios", "prima legal")), ("intereses_cesantias", ("intereses de cesantias", "intereses cesantias")),
+    ("cesantias", ("cesantias",)), ("decimo_tercero", ("decimo tercer", "decimotercer", "xiii")), ("decimo_cuarto", ("decimo cuarto", "decimocuarto", "xiv")),
+    ("fondos_reserva", ("fondos de reserva", "fondo de reserva")), ("vacaciones", ("vacaciones",)), ("liquidacion", ("liquidacion", "finiquito")),
+    ("onp", ("onp", "snp")), ("afp_prima", ("prima de seguro", "prima seguro afp")), ("afp_comision", ("comision afp", "comision")), ("afp_aporte", ("aporte afp", "afp")),
+    ("essalud", ("essalud",)), ("iess_personal", ("aporte personal", "iess personal")), ("iess_patronal", ("aporte patronal", "iess patronal")),
+    ("basico", ("sueldo basico", "salario basico", "basico", "sueldo", "salario")),
+]
+
+
+def conceptos(cfg: dict) -> dict:
+    """Los conceptos de la nómina con cuántas filas tiene cada uno y la equivalencia que se propone. El
+    setup la muestra; la persona la confirma o la corrige, y queda en payroll.concepts."""
+    no_proc: list = []
+    nm = leer_tabla(cfg["_docs"], "80-nomina", ("nomina", "payroll", "planilla_de_pago", "liquidacion_nomina"), ["empleado", "concepto", "valor"],
+                    ["cantidad"], ALIAS_NOMINA, (cfg.get("columns") or {}).get("payroll"), no_proc, tx('la nómina del periodo'))
+    if not nm:
+        return {"ok": False, "no_procesado": no_proc or [{"archivo": "80-nomina", "motivo": tx('falta la nómina del periodo')}]}
+    hechos = {norm(k): v for k, v in ((cfg.get("payroll") or {}).get("concepts") or {}).items()}
+    cuenta: dict[str, int] = {}
+    for x in nm.filas:
+        cuenta[x["concepto"]] = cuenta.get(x["concepto"], 0) + 1
+    out = []
+    for c, n in sorted(cuenta.items()):
+        t = " " + _texto_plano(c).replace("_", " ") + " "
+        prop = hechos.get(norm(c)) or (norm(c) if norm(c) in ROLES_NOMINA else None) or \
+            next((r for r, ps in PISTAS_CONCEPTO if any(f" {p} " in t for p in ps)), None)
+        out.append({"concepto": c, "filas": n, "propuesta": prop, "confirmado": norm(c) in hechos})
+    return {"ok": True, "archivo": rel(nm.ruta, cfg["_docs"]), "conceptos": out, "roles": sorted(ROLES_NOMINA)}
+
+
 # ================================================================ el reporte
 
-NOMBRE = {"norma": "Norma", "candido": "Cándido"}
+NOMBRE = {"norma": "Norma", "candido": "Cándido", "mercedes": "Mercedes"}
 SENALES_DE = {
     "profile-check": {"profile_without_occupation", "essential_skill_missing", "requirement_without_task", "education_level_inconsistent",
                       "profile_review_overdue"},
@@ -1311,6 +1688,10 @@ SENALES_DE = {
     "vacancy-status": {"vacancy_past_target", "vacancy_filled_late", "vacancy_without_approval"},
     "salary-check": {"salary_outside_band", "profile_without_band", "pay_gap_unexplained"},
     "offer-check": {"offer_outside_band", "offer_without_band"},
+    "payroll-check": {"salary_below_minimum", "contribution_miscalculated", "paid_after_termination", "duplicate_payment"},
+    "filing-check": {"filing_mismatch", "employee_not_affiliated", "contribution_base_wrong"},
+    "benefits-check": {"benefit_underprovisioned", "benefit_paid_late"},
+    "overtime-check": {"overtime_over_limit", "overtime_rate_wrong"},
     "selection-check": {"vacancy_single_channel", "interview_without_guide", "interview_off_guide", "interview_requirement_missing",
                         "interview_protected_question", "assessment_inconsistent", "credential_not_found", "credential_not_verified",
                         "reference_without_consent", "reference_contradicts_cv", "decision_without_record", "candidate_not_answered"},
@@ -1420,13 +1801,14 @@ def despertar(cfg: dict, rol: str, hoy: dt.date) -> dict:
         return {"toca": [], "motivo": [tx('falta el periodo en la configuración')], "hoy": iso(hoy), "callado": False}
     docs = cfg["_docs"]
     nueva = lambda carpeta, desde: [p for p in carpeta_de(docs, carpeta).rglob("*") if p.is_file() and (not desde or dt.date.fromtimestamp(p.stat().st_mtime) >= desde)] if carpeta_de(docs, carpeta).is_dir() else []  # noqa: E731
-    scan = {"norma": "roles-scan", "candido": "talent-scan"}[rol]
-    carpetas = {"norma": ("10-perfiles",), "candido": ("20-vacantes", "30-candidatos", "40-autorizaciones", "50-ats")}[rol]
+    scan = {"norma": "roles-scan", "candido": "talent-scan", "mercedes": "payroll-scan"}[rol]
+    carpetas = {"norma": ("10-perfiles",), "candido": ("20-vacantes", "30-candidatos", "40-autorizaciones", "50-ats"),
+                "mercedes": ("80-nomina", "90-aportes")}[rol]
     u = ultima(scan)
     if not u or (hoy - u).days >= 7 or any(nueva(c, u) for c in carpetas) or nueva("00-referencia", u):
         toca.append(scan)
         motivo.append(tx('documentos nuevos o la revisión semanal'))
-    r = {"norma": norma, "candido": candido}[rol](cfg, periodo, hoy)
+    r = {"norma": norma, "candido": candido, "mercedes": mercedes}[rol](cfg, periodo, hoy)
     for cmd, senales in SENALES_DE.items():
         if cmd in r["partes"] and any(a["signal"] in senales for a in r["alertas"]) and ultima(cmd) != hoy:
             toca.append(cmd)
@@ -1437,7 +1819,7 @@ def despertar(cfg: dict, rol: str, hoy: dt.date) -> dict:
 # ================================================================ la línea de comandos
 
 def _rol() -> str:
-    return {"criterio-talent": "candido"}.get(N.plugin(AQUI)["name"], "norma")
+    return {"criterio-talent": "candido", "criterio-payroll": "mercedes"}.get(N.plugin(AQUI)["name"], "norma")
 
 
 def calcular(cfg: dict, rol: str, a) -> tuple[dict, Path]:
@@ -1445,7 +1827,7 @@ def calcular(cfg: dict, rol: str, a) -> tuple[dict, Path]:
     periodo = a.period or cfg.get("period")
     if not periodo:
         raise SystemExit(tx('falta el periodo: --period AAAA-MM o `period` en la configuración'))
-    r = {"norma": norma, "candido": candido}[rol](cfg, periodo, hoy)
+    r = {"norma": norma, "candido": candido, "mercedes": mercedes}[rol](cfg, periodo, hoy)
     destino = cfg["_estado"] / SUB[rol] / periodo / "resultados.json"
     escribir_json(destino, r)
     return r, destino
@@ -1455,10 +1837,16 @@ def main() -> int:
     ap = N.argumentos(tx('El motor de Norma y Cándido.'))
     ap.add_argument("action", choices=["init", "config", "terminos", "aceptar", "inventario", "convertir", "ocupacion", "busqueda",
                                        "compute", "reporte", "despertar", "responder", "corrida", "buscar-raiz", "marcar-raiz", "arranque",
-                                       "dejar-listo", "selftest"])
+                                       "dejar-listo", "selftest", "conceptos"])
     a = ap.parse_args()
     if a.action == "selftest":
         return selftest()
+    if a.action == "conceptos":
+        if not a.config:
+            ap.error("--config")
+        cfg, _ = N.cargar_config(a.config)
+        print(json.dumps(conceptos(cfg), ensure_ascii=False, indent=2))
+        return 0
     if a.action in ("ocupacion", "busqueda"):
         if not (a.config and a.id):
             ap.error("--config y --id (el código de la ocupación, o la vacante)")
@@ -1789,6 +2177,45 @@ def selftest() -> int:
         ro, alo = ofertas({"_docs": dc}, {"VAC-01": {"perfil": "PC-01"}, "VAC-02": {"perfil": "PC-02"}, "VAC-03": {"perfil": "PC-09"}}, np_)
         ok("offer-check: la oferta fuera de banda sin excepción y la que no tiene banda; la excepción aprobada no es señal",
            sorted((a["signal"], a["key"]) for a in alo), [("offer_outside_band", "oferta:can_001"), ("offer_without_band", "oferta_sin_banda:can_010")])
+
+    # Mercedes · la nómina de Colombia: cada señal con su caso sembrado, y ninguna de más.
+    with tempfile.TemporaryDirectory() as tmp:
+        t = Path(tmp)
+        dn, en = t / "docs", t / "estado"
+        maestro = [["empleado", "ingreso", "retiro", "salario", "jornada"], ["E1", "2024-01-10", "", "1700000", "42"],
+                   ["E2", "2023-05-01", "", "3000000", "42"], ["E3", "2022-01-01", "2026-11-15", "2500000", "42"], ["E4", "2025-02-01", "", "2000000", "42"]]
+        _csv(dn / "80-nomina" / "maestro.csv", maestro)
+        _csv(dn / "80-nomina" / "nomina-2026-11.csv", [["empleado", "concepto", "cantidad", "valor", "fecha_pago"],
+             ["E1", "basico", "30", "1750905", ""], ["E1", "auxilio_transporte", "30", "249095", ""],
+             ["E1", "salud_empleado", "", "70036.2", ""], ["E1", "pension_empleado", "", "70036.2", ""], ["E1", "salud_empleador", "", "148826.93", ""],
+             ["E1", "pension_empleador", "", "210108.6", ""], ["E2", "basico", "30", "3000000", ""], ["E2", "extra_diurna", "10", "150000", ""],
+             ["E2", "salud_empleado", "", "126000", ""], ["E2", "pension_empleado", "", "120000", ""], ["E2", "salud_empleador", "", "267750", ""],
+             ["E2", "pension_empleador", "", "378000", ""], ["E4", "basico", "30", "2000000", ""], ["E4", "salud_empleado", "", "80000", ""],
+             ["E4", "pension_empleado", "", "80000", ""], ["E4", "salud_empleador", "", "170000", ""], ["E4", "pension_empleador", "", "240000", ""],
+             ["E4", "bono", "", "50000", ""], ["E4", "bono", "", "50000", ""]])
+        _csv(dn / "80-nomina" / "novedades.csv", [["empleado", "fecha", "tipo", "horas"], ["E2", "2026-11-03", "extra_diurna", "3"], ["E2", "2026-11-04", "extra_diurna", "2"]])
+        _csv(dn / "90-aportes" / "pila.csv", [["empleado", "dias", "ibc"], ["E1", "30", "1750905"], ["E2", "30", "3000000"], ["E5", "30", "1750905"]])
+        _csv(dn / "80-nomina" / "provisiones.csv", [["empleado", "concepto", "saldo"], ["E1", "prima", "100000"], ["E2", "prima", "1353790"], ["E4", "prima", "937123"]])
+        cfg = {"entity": {"id": "1", "name": "Prueba", "country": "CO"}, "period": "2026-11", "_docs": dn, "_estado": en,
+               "payroll": {"concepts": {"bono": "no_salarial"}}}
+        r = mercedes(cfg, "2026-11", dt.date(2026, 12, 1))
+        ok("Mercedes · Colombia: mínimo, aporte, base, afiliación, planilla, tope y recargo de horas extra, provisión y pago doble",
+           sorted((a["signal"], a["key"]) for a in r["alertas"]),
+           [("benefit_underprovisioned", "provision:e1:prima"), ("contribution_base_wrong", "base:e2"), ("contribution_miscalculated", "aporte:e2:pension_empleado"),
+            ("duplicate_payment", "doble:e4:bono"), ("employee_not_affiliated", "afiliacion:e4"), ("filing_mismatch", "planilla:e5"),
+            ("overtime_over_limit", "tope:e2:2026-45"), ("overtime_rate_wrong", "recargo:e2:extra_diurna"), ("salary_below_minimum", "minimo:e1")])
+        ok("Mercedes · lo que está por verificar en su fuente no se calcula, y lo dice",
+           any("cesantias" in x["motivo"] for x in r["no_procesado"]) and any("caja_empleador" in x["motivo"] for x in r["no_procesado"]), True)
+        (dn / "80-nomina" / "nomina-2026-11.csv").unlink()
+        _csv(dn / "80-nomina" / "nomina-2026-12.csv", [["empleado", "concepto", "cantidad", "valor", "fecha_pago"],
+             ["E1", "basico", "30", "1750905", "2026-12-30"], ["E1", "prima", "", "1000000", "2026-12-15"], ["E2", "basico", "30", "3000000", "2026-12-30"],
+             ["E2", "prima", "", "1575000", "2026-12-22"], ["E3", "basico", "30", "2500000", "2026-12-30"]])
+        r = mercedes({**cfg, "period": "2026-12"}, "2026-12", dt.date(2026, 12, 28))
+        ok("Mercedes · la prima pagada tarde o sin pagar, y el pago a quien ya se retiró",
+           sorted((a["signal"], a["key"]) for a in r["alertas"] if a["signal"] in ("benefit_paid_late", "paid_after_termination")),
+           [("benefit_paid_late", "pago:e2:prima:2026-12-20"), ("benefit_paid_late", "pago:e4:prima:2026-12-20"), ("paid_after_termination", "retirado:e3")])
+        r = mercedes({**cfg, "entity": {"id": "1", "name": "Prueba", "country": "BR"}}, "2026-12", dt.date(2026, 12, 28))
+        ok("Mercedes · un país sin reglas de nómina no se calcula y lo dice", (r["alertas"], bool(r["no_procesado"])), ([], True))
     print(f"\n{'todo en orden' if not fallas else str(len(fallas)) + ' fallas'}")
     return 1 if fallas else 0
 

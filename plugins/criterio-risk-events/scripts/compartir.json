@@ -14,6 +14,7 @@
     "criterio-data-quality": "Criterio CDO · Custodia, Ariadna",
     "criterio-finance": "Criterio CFO · Clara, Tomás, Áurea",
     "criterio-legal": "Criterio CLO · Fidel, Constanza",
+    "criterio-payroll": "Criterio CHRO · Norma, Cándido, Mercedes",
     "criterio-portfolio": "Criterio PMO · Vera, Samuel, Alba",
     "criterio-product": "Criterio PMO · Vera, Samuel, Alba",
     "criterio-project": "Criterio PMO · Vera, Samuel, Alba",
@@ -22,10 +23,10 @@
     "criterio-revenue": "Criterio CCO · Augusto, Valeria",
     "criterio-risk-appetite": "Criterio CRO · Severo, Casandra",
     "criterio-risk-events": "Criterio CRO · Severo, Casandra",
-    "criterio-roles": "Criterio CHRO · Norma, Cándido",
+    "criterio-roles": "Criterio CHRO · Norma, Cándido, Mercedes",
     "criterio-sales": "Criterio CCO · Augusto, Valeria",
     "criterio-security": "Criterio CISO · Alexis, Guillermo, Amparo",
-    "criterio-talent": "Criterio CHRO · Norma, Cándido",
+    "criterio-talent": "Criterio CHRO · Norma, Cándido, Mercedes",
     "criterio-treasury": "Criterio CFO · Clara, Tomás, Áurea",
     "criterio-vulnerability": "Criterio CISO · Alexis, Guillermo, Amparo"
   }

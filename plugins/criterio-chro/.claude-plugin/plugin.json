@@ -1,7 +1,7 @@
 {
   "name": "criterio-chro",
   "version": "2.0.2",
-  "description": "La familia CHRO completa —el talento—: instala de una vez a Norma y Cándido y a Rostrum, el portal de todas las familias, y los configura en una sola conversación con /criterio-chro:chro-setup.",
+  "description": "La familia CHRO completa —el talento—: instala de una vez a Norma, Cándido y Mercedes y a Rostrum, el portal de todas las familias, y los configura en una sola conversación con /criterio-chro:chro-setup.",
   "author": {
     "name": "José Francisco Ñáñez",
     "url": "https://josenanez.com"
@@ -16,6 +16,7 @@
   "dependencies": [
     "criterio-roles",
     "criterio-talent",
+    "criterio-payroll",
     "criterio-server"
   ]
 }

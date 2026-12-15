@@ -1,0 +1,22 @@
+{
+  "name": "criterio-payroll",
+  "version": "2.0.2",
+  "description": "Mercedes, la nómina: cada salario contra el mínimo del país, cada aporte contra su tasa y su base, la planilla de la seguridad social contra la nómina, las horas extra contra su tope y su recargo, y las prestaciones contra lo causado y su fecha, en Colombia, Ecuador y Perú. No liquida ni paga, y solo calcula con reglas verificadas en su fuente oficial.",
+  "author": {
+    "name": "José Francisco Ñáñez",
+    "url": "https://josenanez.com"
+  },
+  "keywords": [
+    "nomina",
+    "payroll",
+    "chro",
+    "seguridad-social",
+    "prestaciones",
+    "horas-extra",
+    "pila",
+    "iess",
+    "plame"
+  ],
+  "homepage": "https://josenanez.com/agents/criterio-chro",
+  "license": "Apache-2.0"
+}

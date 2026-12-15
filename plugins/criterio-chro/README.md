@@ -10,6 +10,7 @@ family's agents and Rostrum, the portal for every family, as dependencies
 |---|---|---|
 | **Norma** | `criterio-roles` | `/criterio-roles:roles-setup` |
 | **Cándido** | `criterio-talent` | `/criterio-talent:talent-setup` |
+| **Mercedes** | `criterio-payroll` | `/criterio-payroll:payroll-setup` |
 | **Rostrum** | `criterio-server` | `/criterio-server:server-setup` |
 
 ## Install

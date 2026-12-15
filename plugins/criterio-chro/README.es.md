@@ -10,6 +10,7 @@ dependencias a los de la familia y a Rostrum, el portal de todas las familias
 |---|---|---|---|
 | **Norma** | los perfiles de cargo | `criterio-roles` | `/criterio-roles:roles-setup` |
 | **Cándido** | la selección | `criterio-talent` | `/criterio-talent:talent-setup` |
+| **Mercedes** | la nómina | `criterio-payroll` | `/criterio-payroll:payroll-setup` |
 | **Rostrum** | el portal de todas las familias | `criterio-server` | `/criterio-server:server-setup` |
 
 ## Instalación

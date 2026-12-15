@@ -29,7 +29,7 @@ PLUGINS = {"criterio-portfolio": "portafolio.py", "criterio-project": "portafoli
            "criterio-legal": "legal.py", "criterio-compliance": "legal.py", "criterio-assistant": "asistente.py",
            "criterio-server": "mapa.py", "criterio-sales": "ventas.py", "criterio-revenue": "ventas.py",
            "criterio-security": "seguridad.py", "criterio-vulnerability": "seguridad.py", "criterio-resilience": "seguridad.py",
-           "criterio-roles": "talento.py", "criterio-talent": "talento.py",
+           "criterio-roles": "talento.py", "criterio-talent": "talento.py", "criterio-payroll": "talento.py",
            "criterio-audit-plan": "auditoria.py", "criterio-audit-work": "auditoria.py", "criterio-remediation": "auditoria.py",
            "criterio-data-governance": "datos.py", "criterio-data-quality": "datos.py",
            "criterio-risk-appetite": "riesgos.py", "criterio-risk-events": "riesgos.py",

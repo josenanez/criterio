@@ -25,6 +25,7 @@ here: they come from [`familia.json`](familia.json), [`carpetas.json`](carpetas.
 |---|---|---|---|
 | Job profiles | **Norma** — from the Latin *norma*, the carpenter's square: every profile on a standard | `criterio-roles` | Every job profile against the occupation in its standard —DANE's CUOC or O*NET—: the skills and knowledge it leaves out, the requirements with no task, what the country's law and the policy do not allow asking for, the level of education against the skill level, the profiles that overlap and the ones past their review |
 | Selection | **Cándido** — from the Latin *candidus*, “white”: hence *candidate*, the one who wore the white toga in Rome to seek office. Every claim in the CV against its supporting document | `criterio-talent` | Every CV against its supporting documents and every candidate against the profile, requirement by requirement and with its citation; the authorisation and retention of their data; every vacancy against its deadline, and the search the recruiter runs |
+| Payroll | **Mercedes** — from the Latin *merces, mercedis*, “the pay for a piece of work”. Every payroll payment against the country's law | `criterio-payroll` | The period's payroll against the country's law: the salary against the minimum, each contribution against its rate and base, the social security filing against the payroll, overtime against its limit and premium, and benefits against what has accrued and their deadline |
 <!-- /chro:agentes -->
 
 ## The signals: what the code calculates
@@ -73,6 +74,22 @@ here: they come from [`familia.json`](familia.json), [`carpetas.json`](carpetas.
 | `candidate_not_answered` | A candidate of a closed vacancy got no response within the policy's deadline |
 | `offer_outside_band` | An offer is outside the profile's band, with no approved exception |
 | `offer_without_band` | An offer has no band to compare against |
+
+**Mercedes · Payroll**
+
+| Signal | Raised when |
+|---|---|
+| `salary_below_minimum` | A salary is below the country's legal minimum, in proportion to the agreed working hours |
+| `contribution_miscalculated` | A social security contribution is not its rate applied to its base |
+| `paid_after_termination` | Someone was paid after leaving, or without being in the employee master |
+| `duplicate_payment` | The same payment appears twice in the period |
+| `filing_mismatch` | The social security filing does not report the days the payroll and the master give |
+| `employee_not_affiliated` | An active, paid employee does not appear in the social security filing |
+| `contribution_base_wrong` | The base declared in the filing is not the one the payroll gives |
+| `benefit_underprovisioned` | What is provisioned for a benefit is less than what has accrued |
+| `benefit_paid_late` | A benefit was not paid, or was paid after its deadline |
+| `overtime_over_limit` | A week's or a day's overtime is over its legal or policy limit |
+| `overtime_rate_wrong` | An overtime, night or Sunday hour was paid below its premium |
 <!-- /chro:senales -->
 
 ## Norma's commands, in order of importance
@@ -108,6 +125,25 @@ here: they come from [`familia.json`](familia.json), [`carpetas.json`](carpetas.
 | 9 | `talent-wake` | The configuration, the run log and what changed in the folder | Decides whether new CVs, a vacancy falling due or a report with open signals are due; if nothing is due, it stays quiet | What was due and what it did, or one line if nothing was due |
 | 10 | `share-findings` | The trail of this agent's runs in this folder | Builds a summary with no data —which commands ran, how many signals, what could not be processed— and asks whether to share it; nothing is sent on its own | The summary and the question |
 <!-- /chro:comandos-candido -->
+
+## Mercedes's commands, in order of importance
+
+<!-- chro:comandos-mercedes · generado por scripts/familias.py; no se edita a mano -->
+| # | Command | Input | Process (calculated by the code) | Report |
+|---|---|---|---|---|
+| 0 | `payroll-setup` | The root folder. Questions: entity and its tax ID, country, the period, the employee master and the payroll in `80-nomina/` with their columns, what each payroll item is, the filing in `90-aportes/`, the provisions in `80-nomina/` and the policy's overtime limits | Inventory of what is there; recognises each table's columns; proposes what each payroll item is and the person confirms it; creates, moves or renames nothing | Configuration saved; inventory by folder; the payroll items and what each one is; the country's rules that are calculated and those pending verification; the first result |
+| 1 | `payroll-scan` | The folders `80-nomina/` and `90-aportes/` | Processes the period's payroll with its verified rules; recalculates the signals; items with no mapping stay out of the calculation and are listed | How many employees and how many were paid; the new signals; what could not be processed and why |
+| 2 | `payroll-check` | The employee master and the period's payroll | Every salary against the minimum in proportion to the hours; every contribution against its rate and base, with its cap and floor; payments to people who left and repeated payments | Every difference with its amount, its citation to the row and its rule |
+| 3 | `filing-check` | The filing in `90-aportes/`, the payroll and the master | Every active, paid employee against the filing: the one missing, the days that do not match and the declared base that is not the payroll's | Every difference between the filing and the payroll, with both citations |
+| 4 | `benefits-check` | The master, the payroll and the provisions in `80-nomina/` | What has accrued for each of the country's verified benefits against what is provisioned, and its payment against the deadline | Every benefit under-provisioned or paid late, with its amount and its rule |
+| 5 | `overtime-check` | The time records in `80-nomina/` and the payroll | Each week's and each day's overtime against its legal or policy limit, whichever is lower; every hour paid against its premium | Every week over the limit and every hour paid below its premium, with its citation |
+| 6 | `payroll-wake` | The configuration, the run log and what changed in the folder | Decides whether the payroll review is due, because of new documents or the weekly review, or a report with open signals; if nothing is due, it stays quiet | What was due and what it did, or one line if nothing was due |
+| 7 | `share-findings` | The trail of this agent's runs in this folder | Builds a summary with no data —which commands ran, how many signals, what could not be processed— and asks whether to share it; nothing is sent on its own | The summary and the question |
+<!-- /chro:comandos-mercedes -->
+
+## Each country's rules
+
+Mercedes only calculates with a rule verified at its official source. Every rule in `plugins/criterio-roles/scripts/nomina.json` carries its legal source, its link and its status; a rule "to be verified" stays out of the calculation and the report lists it as not processed, with its legal source. Colombia, Ecuador and Peru first (José's decision of 14 Dec 2026); Brazil, Chile, Mexico and Panama in the next version.
 
 ## The bias test
 

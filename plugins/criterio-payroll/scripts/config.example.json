@@ -1,0 +1,30 @@
+{
+  "version": "0.1",
+  "role": "nomina",
+  "entity": {
+    "id": "900123456",
+    "name": "Entidad de ejemplo",
+    "country": "CO",
+    "currency": "COP"
+  },
+  "paths": {
+    "documents": "talento/900123456-entidad-de-ejemplo",
+    "state": "estado-talento/900123456-entidad-de-ejemplo"
+  },
+  "period": "2026-11",
+  "payroll": {
+    "concepts": {},
+    "overtime": {
+      "daily_max": null,
+      "weekly_max": null
+    },
+    "publish": false
+  },
+  "columns": {},
+  "report": {
+    "language": "es"
+  },
+  "execution": {
+    "workers": 1
+  }
+}

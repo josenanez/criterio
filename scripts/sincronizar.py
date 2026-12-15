@@ -56,7 +56,7 @@ SCRIPTS = {
 # La fuente de `finanzas.py` y de `finance-intake` es criterio-finance, donde se editan.
 for _p in ("criterio-finance", "criterio-budget", "criterio-treasury", "criterio-legal", "criterio-compliance", "criterio-assistant",
            "criterio-sales", "criterio-revenue", "criterio-security", "criterio-vulnerability", "criterio-resilience",
-           "criterio-roles", "criterio-talent", "criterio-audit-plan", "criterio-audit-work", "criterio-remediation",
+           "criterio-roles", "criterio-talent", "criterio-payroll", "criterio-audit-plan", "criterio-audit-work", "criterio-remediation",
            "criterio-data-governance", "criterio-data-quality",
            "criterio-risk-appetite", "criterio-risk-events",
            "criterio-claims", "criterio-campaigns",
@@ -85,7 +85,7 @@ COMANDO_COMPARTIR = RAIZ / "plugins" / "criterio-portfolio" / "commands" / "shar
 # El arnés de cada agente: el mismo `hooks.json` que llama a su copia de `rastro.py`.
 HOOKS = ("criterio-finance", "criterio-budget", "criterio-treasury", "criterio-legal", "criterio-compliance", "criterio-assistant",
          "criterio-sales", "criterio-revenue", "criterio-security", "criterio-vulnerability", "criterio-resilience",
-           "criterio-roles", "criterio-talent", "criterio-audit-plan", "criterio-audit-work", "criterio-remediation",
+           "criterio-roles", "criterio-talent", "criterio-payroll", "criterio-audit-plan", "criterio-audit-work", "criterio-remediation",
            "criterio-data-governance", "criterio-data-quality",
            "criterio-risk-appetite", "criterio-risk-events",
            "criterio-claims", "criterio-campaigns",
@@ -104,7 +104,7 @@ SCRIPTS_CFO = {
     },
 }
 for _p in ("criterio-legal", "criterio-compliance", "criterio-assistant", "criterio-sales", "criterio-revenue",
-           "criterio-security", "criterio-vulnerability", "criterio-resilience", "criterio-roles", "criterio-talent",
+           "criterio-security", "criterio-vulnerability", "criterio-resilience", "criterio-roles", "criterio-talent", "criterio-payroll",
            "criterio-audit-plan", "criterio-audit-work", "criterio-remediation", "criterio-data-governance", "criterio-data-quality",
            "criterio-risk-appetite", "criterio-risk-events",
            "criterio-claims", "criterio-campaigns",
@@ -156,6 +156,11 @@ SCRIPTS_CHRO = {
         "talento.py": "el motor de los dos: Cándido contrasta cada candidato con los perfiles que procesó Norma",
         "datos_sensibles.json": "lo que no se pide ni se trata, igual para los perfiles y para los candidatos",
     },
+}
+SCRIPTS_CHRO["criterio-payroll"] = {
+    "talento.py": "el motor de los tres: Mercedes procesa la nómina de la misma carpeta de talento",
+    "datos_sensibles.json": "lo que no se pide ni se trata, igual para los perfiles, los candidatos y la nómina",
+    "nomina.json": "las reglas de la nómina de cada país, con su norma, su fuente y su estado",
 }
 SKILLS_CHRO = {
     "criterio-talent": {"talent-intake": "los mismos documentos y la misma estructura"},
@@ -222,7 +227,7 @@ RAIZ_A_PLUGINS = {
 PLUGINS_FAMILIA = ("criterio-portfolio", "criterio-project", "criterio-product", "criterio-finance", "criterio-budget",
                    "criterio-treasury", "criterio-legal", "criterio-compliance", "criterio-assistant", "criterio-server",
                    "criterio-sales", "criterio-revenue", "criterio-security", "criterio-vulnerability", "criterio-resilience",
-           "criterio-roles", "criterio-talent", "criterio-audit-plan", "criterio-audit-work", "criterio-remediation",
+           "criterio-roles", "criterio-talent", "criterio-payroll", "criterio-audit-plan", "criterio-audit-work", "criterio-remediation",
            "criterio-data-governance", "criterio-data-quality",
            "criterio-risk-appetite", "criterio-risk-events",
            "criterio-claims", "criterio-campaigns",

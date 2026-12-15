@@ -2,8 +2,8 @@
   "nota": "Fuente única de la estructura de carpetas recomendada de la familia CHRO: scripts/familias.py la escribe en DISENO.es.md, en el skill talent-intake y en la estructura que usa el motor; el portal la publica con scripts/criterio-familias.mjs. Es una recomendación (ADR 0007): los agentes procesan la carpeta como esté y los comandos de setup la sugieren, sin crear, mover ni renombrar nada.",
   "raiz": {
     "carpeta": "talento/",
-    "es": "Una carpeta por entidad, con su identificación fiscal al inicio del nombre. Dentro, la política de selección y el estándar de ocupaciones, los perfiles de cargo, el registro de vacantes, una carpeta por candidato con su hoja de vida y sus soportes, las autorizaciones de tratamiento de datos y las exportaciones del ATS. Nunca la fotografía, la edad ni la salud de un candidato como requisito: el motor las excluye.",
-    "en": "One folder per entity, with its tax id at the start of the name. Inside it, the selection policy and the occupational standard, the job profiles, the vacancy register, one folder per candidate with their CV and supporting documents, the data-processing authorisations and the ATS exports. Never a candidate's photograph, age or health as a requirement: the engine excludes them."
+    "es": "Una carpeta por entidad, con su identificación fiscal al inicio del nombre. Dentro, la política de selección y el estándar de ocupaciones, los perfiles de cargo, el registro de vacantes, una carpeta por candidato con su hoja de vida y sus soportes, las autorizaciones de tratamiento de datos las exportaciones del ATS, y la nómina con su planilla de la seguridad social y sus provisiones. Nunca la fotografía, la edad ni la salud de un candidato como requisito: el motor las excluye.",
+    "en": "One folder per entity, with its tax id at the start of the name. Inside it, the selection policy and the occupational standard, the job profiles, the vacancy register, one folder per candidate with their CV and supporting documents, the data-processing authorisations the ATS exports, and the payroll with its social security filing and provisions. Never a candidate's photograph, age or health as a requirement: the engine excludes them."
   },
   "niveles": [
     {
@@ -16,10 +16,11 @@
           "carpeta": "00-referencia",
           "agentes": [
             "norma",
-            "candido"
+            "candido",
+            "mercedes"
           ],
-          "es": "La política de selección —el plazo de cobertura de una vacante, la conservación de los datos, quién aprueba— y la descarga oficial del estándar de ocupaciones: el Excel de los perfiles ocupacionales de la CUOC del DANE o la carpeta de O*NET",
-          "en": "The selection policy —the time to fill a vacancy, how long data is kept, who approves— and the official download of the occupational standard: the DANE CUOC occupational profiles workbook or the O*NET folder",
+          "es": "La política de selección —el plazo de cobertura de una vacante, la conservación de los datos, quién aprueba— y la descarga oficial del estándar de ocupaciones: el Excel de los perfiles ocupacionales de la CUOC del DANE o la carpeta de O*NET; y la política de horas extra, si la organización tiene topes más bajos que la ley",
+          "en": "The selection policy —the time to fill a vacancy, how long data is kept, who approves— and the official download of the occupational standard: the DANE CUOC occupational profiles workbook or the O*NET folder; and the overtime policy, if the organisation has limits lower than the law",
           "patrones": [
             "^politica",
             "^estandar",
@@ -31,7 +32,9 @@
             "^job_zones",
             "^essential_skills",
             "^transferable_skills",
-            "^knowledge"
+            "^knowledge",
+            "^politica_horas",
+            "^horas_extra"
           ]
         },
         {
@@ -139,13 +142,54 @@
             "^bandas",
             "^salarios"
           ]
+        },
+        {
+          "carpeta": "80-nomina",
+          "agentes": [
+            "mercedes"
+          ],
+          "es": "El maestro de empleados —salario, jornada, ingreso, retiro y sistema de pensión—, la nómina de cada periodo con sus conceptos, las novedades de tiempo y las provisiones de las prestaciones al cierre, en Excel o CSV",
+          "en": "The employee master —salary, hours, start and leaving dates and pension system—, each period's payroll with its items, the time records and the benefit provisions at close, in Excel or CSV",
+          "patrones": [
+            "^maestro",
+            "^empleados",
+            "^employees",
+            "^personal",
+            "^nomina",
+            "^payroll",
+            "^planilla_de_pago",
+            "^liquidacion_nomina",
+            "^novedades",
+            "^horas_extra",
+            "^overtime",
+            "^tiempo",
+            "^provisiones",
+            "^provision",
+            "^accruals"
+          ]
+        },
+        {
+          "carpeta": "90-aportes",
+          "agentes": [
+            "mercedes"
+          ],
+          "es": "La planilla de la seguridad social de cada periodo —PILA en Colombia, IESS en Ecuador, PLAME en Perú— con los días y la base de cada empleado",
+          "en": "Each period's social security filing —PILA in Colombia, IESS in Ecuador, PLAME in Peru— with each employee's days and base",
+          "patrones": [
+            "^planilla",
+            "^pila",
+            "^iess",
+            "^plame",
+            "^aportes",
+            "^seguridad_social"
+          ]
         }
       ]
     }
   ],
   "estado": {
     "carpeta": "estado-talento/",
-    "es": "Lo que escriben Norma y Cándido: la configuración, la ficha de cada periodo, los informes y los índices. Ninguna persona lo edita, y ningún agente escribe fuera de aquí",
-    "en": "What Norma and Cándido write: the configuration, each period's record, the reports and the indexes. No person edits it, and no agent writes anywhere else"
+    "es": "Lo que escriben Norma, Cándido y Mercedes: la configuración, la ficha de cada periodo, los informes y los índices. Ninguna persona lo edita, y ningún agente escribe fuera de aquí",
+    "en": "What Norma, Cándido and Mercedes write: the configuration, each period's record, the reports and the indexes. No person edits it, and no agent writes anywhere else"
   }
 }

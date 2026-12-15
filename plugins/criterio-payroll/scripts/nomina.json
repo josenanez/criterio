@@ -1,0 +1,405 @@
+{
+ "nota": "Las reglas de la nómina por país, con la norma y la fuente de cada una. Mercedes no calcula con una regla cuyo estado no sea «verificada»: la deja en lo que no se procesó y dice por qué. Las que cambian dentro del año llevan «desde».",
+ "paises": {
+  "CO": {
+   "moneda": "COP",
+   "minimo": [
+    {
+     "desde": "2026-01-01",
+     "mensual": 1750905,
+     "norma": "Decreto 1469 de 2025; Decreto 0159 de 2026 (transitorio, mismo valor)",
+     "fuente": "https://normativa.colpensiones.gov.co/colpensiones/compilacion/docs/decreto_0159_2026.htm",
+     "estado": "verificada"
+    }
+   ],
+   "auxilio_transporte": [
+    {
+     "desde": "2026-01-01",
+     "mensual": 249095,
+     "hasta_minimos": 2,
+     "norma": "Decreto 1470 de 2025",
+     "fuente": "https://normativa.colpensiones.gov.co/compilacion/docs/decreto_1470_2025.htm",
+     "estado": "verificada"
+    }
+   ],
+   "jornada": [
+    {
+     "desde": "2025-07-15",
+     "semanal": 44,
+     "norma": "Ley 2101 de 2021",
+     "fuente": null,
+     "estado": "por verificar"
+    },
+    {
+     "desde": "2026-07-15",
+     "semanal": 42,
+     "norma": "Ley 2101 de 2021; Ley 2466 de 2025 art. 11 (CST art. 161)",
+     "fuente": "https://sidn.ramajudicial.gov.co/SIDN//NORMATIVA/TEXTOS_COMPLETOS/7_LEYES/LEYES%202025/Ley%202466%20de%202025.pdf",
+     "estado": "verificada"
+    }
+   ],
+   "horas_mes": "jornada_semanal / 6 * 30",
+   "extra": {
+    "tope_diario": 2,
+    "tope_semanal": 12,
+    "norma_tope": "Ley 50 de 1990 art. 22, modificado por la Ley 2466 de 2025 art. 13",
+    "recargos": {
+     "extra_diurna": 0.25,
+     "extra_nocturna": 0.75,
+     "nocturno": 0.35
+    },
+    "norma_recargos": "CST art. 168 (Ley 50 de 1990 art. 24)",
+    "dominical": [
+     {
+      "desde": "2025-07-01",
+      "recargo": 0.8
+     },
+     {
+      "desde": "2026-07-01",
+      "recargo": 0.9
+     },
+     {
+      "desde": "2027-07-01",
+      "recargo": 1.0
+     }
+    ],
+    "norma_dominical": "CST art. 179, modificado por la Ley 2466 de 2025 art. 14 (parágrafo transitorio)",
+    "fuente": "https://sidn.ramajudicial.gov.co/SIDN//NORMATIVA/TEXTOS_COMPLETOS/7_LEYES/LEYES%202025/Ley%202466%20de%202025.pdf",
+    "estado": "verificada"
+   },
+   "aportes": {
+    "base": {
+     "piso_minimos": 1,
+     "tope_minimos": 25,
+     "excluye": [
+      "auxilio_transporte",
+      "no_salarial"
+     ],
+     "norma": "Ley 100 de 1993 art. 18, modificado por la Ley 797 de 2003 art. 5; art. 17 (tope de 25 SMMLV), modificado por la Ley 797 de 2003 art. 4",
+     "fuente": "https://apps.procuraduria.gov.co/Normograma/compilacion/docs/ley_0797_2003.htm",
+     "estado": "verificada"
+    },
+    "conceptos": {
+     "salud_empleado": {
+      "tasa": 0.04,
+      "de": "empleado",
+      "norma": "Ley 100 de 1993 art. 204, modificado por la Ley 1122 de 2007 art. 10 (12,5 %: 8,5 % empleador, 4 % trabajador)",
+      "fuente": "https://www.corteconstitucional.gov.co/relatoria/2007/C-1000-07.htm",
+      "estado": "verificada"
+     },
+     "pension_empleado": {
+      "tasa": 0.04,
+      "de": "empleado",
+      "norma": "Ley 100 de 1993 art. 20, modificado por la Ley 797 de 2003 art. 7 (75 % empleador, 25 % trabajador); Decreto 4982 de 2007 (16 %)",
+      "fuente": "https://www.cancilleria.gov.co/sites/default/files/Normograma/docs/pdf/decreto_4982_2007.pdf",
+      "estado": "verificada"
+     },
+     "salud_empleador": {
+      "tasa": 0.085,
+      "de": "empleador",
+      "exonerable": true,
+      "norma": "Ley 100 de 1993 art. 204, modificado por la Ley 1122 de 2007 art. 10 (12,5 %: 8,5 % empleador, 4 % trabajador)",
+      "fuente": "https://www.corteconstitucional.gov.co/relatoria/2007/C-1000-07.htm",
+      "estado": "verificada"
+     },
+     "pension_empleador": {
+      "tasa": 0.12,
+      "de": "empleador",
+      "norma": "Ley 100 de 1993 art. 20, modificado por la Ley 797 de 2003 art. 7 (75 % empleador, 25 % trabajador); Decreto 4982 de 2007 (16 %)",
+      "fuente": "https://www.cancilleria.gov.co/sites/default/files/Normograma/docs/pdf/decreto_4982_2007.pdf",
+      "estado": "verificada"
+     },
+     "caja_empleador": {
+      "tasa": 0.04,
+      "de": "empleador",
+      "norma": "Ley 21 de 1982 (caja); Ley 89 de 1988 (ICBF); Ley 119 de 1994 (SENA); ET art. 114-1 (exoneración)",
+      "estado": "por verificar"
+     },
+     "icbf_empleador": {
+      "tasa": 0.03,
+      "de": "empleador",
+      "exonerable": true,
+      "norma": "Ley 21 de 1982 (caja); Ley 89 de 1988 (ICBF); Ley 119 de 1994 (SENA); ET art. 114-1 (exoneración)",
+      "estado": "por verificar"
+     },
+     "sena_empleador": {
+      "tasa": 0.02,
+      "de": "empleador",
+      "exonerable": true,
+      "norma": "Ley 21 de 1982 (caja); Ley 89 de 1988 (ICBF); Ley 119 de 1994 (SENA); ET art. 114-1 (exoneración)",
+      "estado": "por verificar"
+     }
+    },
+    "exoneracion": {
+     "menos_de_minimos": 10,
+     "norma": "Estatuto Tributario art. 114-1"
+    }
+   },
+   "prestaciones": {
+    "prima": {
+     "dias_por_anio": 30,
+     "semestres": [
+      "01-01",
+      "07-01"
+     ],
+     "pago": [
+      "06-30",
+      "12-20"
+     ],
+     "incluye_auxilio": true,
+     "norma": "CST art. 306 (Ley 1788 de 2016)",
+     "fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=159296",
+     "estado": "verificada"
+    },
+    "cesantias": {
+     "dias_por_anio": 30,
+     "periodo": "01-01",
+     "consignacion": "02-14",
+     "incluye_auxilio": true,
+     "norma": "CST art. 249; Ley 50 de 1990 art. 99",
+     "estado": "por verificar"
+    },
+    "intereses_cesantias": {
+     "tasa_anual": 0.12,
+     "pago": "01-31",
+     "norma": "Ley 52 de 1975",
+     "estado": "por verificar"
+    },
+    "vacaciones": {
+     "dias_habiles_por_anio": 15,
+     "norma": "CST art. 186",
+     "estado": "por verificar"
+    }
+   },
+   "planilla": "PILA"
+  },
+  "EC": {
+   "moneda": "USD",
+   "minimo": [
+    {
+     "desde": "2026-01-01",
+     "mensual": 482,
+     "norma": "Acuerdo Ministerial MDT-2025-195 (RO Supl. 187, 18-dic-2025)",
+     "fuente": "https://www.trabajo.gob.ec/wp-content/uploads/2026/03/Anexo-Fijacion-Salario-Basico-Planta-Central-2025.pdf",
+     "estado": "verificada"
+    }
+   ],
+   "jornada": [
+    {
+     "desde": "2005-12-16",
+     "semanal": 40,
+     "norma": "Código del Trabajo art. 47",
+     "fuente": "https://www.trabajo.gob.ec/wp-content/uploads/2024/01/CODIGO_DEL_TRABAJO-CT.pdf",
+     "estado": "verificada"
+    }
+   ],
+   "horas_mes": "240",
+   "extra": {
+    "tope_diario": 4,
+    "tope_semanal": 12,
+    "norma_tope": "Código del Trabajo art. 55",
+    "recargos": {
+     "suplementaria": 0.5,
+     "extraordinaria": 1.0,
+     "nocturno": 0.25
+    },
+    "norma_recargos": "Código del Trabajo arts. 49 y 55",
+    "fuente": "https://www.trabajo.gob.ec/wp-content/uploads/2024/01/CODIGO_DEL_TRABAJO-CT.pdf",
+    "estado": "verificada"
+   },
+   "aportes": {
+    "base": {
+     "excluye": [
+      "no_salarial",
+      "decimo_tercero",
+      "decimo_cuarto",
+      "fondos_reserva"
+     ]
+    },
+    "conceptos": {
+     "iess_personal": {
+      "tasa": 0.0945,
+      "de": "empleado",
+      "norma": "Resolución IESS C.D. 501 (total 20,60 %)",
+      "fuente": "https://iess.gob.ec/documents/10162/33703/C.D.+501",
+      "estado": "verificada"
+     },
+     "iess_patronal": {
+      "tasa": 0.1115,
+      "de": "empleador",
+      "norma": "Resolución IESS C.D. 501 (total 20,60 %)",
+      "fuente": "https://iess.gob.ec/documents/10162/33703/C.D.+501",
+      "estado": "verificada"
+     }
+    }
+   },
+   "prestaciones": {
+    "decimo_tercero": {
+     "fraccion": 0.0833333333,
+     "periodo": "12-01",
+     "pago": [
+      "12-24"
+     ],
+     "mensualizable": true,
+     "norma": "Código del Trabajo art. 111",
+     "estado": "por verificar"
+    },
+    "decimo_cuarto": {
+     "en_minimos": 1,
+     "periodo_region": {
+      "costa": "03-01",
+      "sierra": "08-01"
+     },
+     "pago_region": {
+      "costa": "03-15",
+      "sierra": "08-15"
+     },
+     "mensualizable": true,
+     "norma": "Código del Trabajo art. 113",
+     "estado": "por verificar"
+    },
+    "fondos_reserva": {
+     "tasa": 0.0833,
+     "desde_mes": 13,
+     "norma": "Ley de Seguridad Social",
+     "estado": "por verificar"
+    },
+    "vacaciones": {
+     "dias_por_anio": 15,
+     "norma": "Código del Trabajo art. 69",
+     "fuente": "https://www.trabajo.gob.ec/wp-content/uploads/2024/01/CODIGO_DEL_TRABAJO-CT.pdf",
+     "estado": "verificada"
+    }
+   },
+   "planilla": "IESS"
+  },
+  "PE": {
+   "moneda": "PEN",
+   "minimo": [
+    {
+     "desde": "2025-01-01",
+     "mensual": 1130,
+     "norma": "Decreto Supremo 006-2024-TR",
+     "estado": "por verificar"
+    },
+    {
+     "desde": "2026-10-01",
+     "mensual": 1230,
+     "norma": "Decreto Supremo 015-2026-TR (El Peruano, 28-sep-2026)",
+     "fuente": "https://busquedas.elperuano.pe/dispositivo/EX/2559163-1",
+     "estado": "verificada"
+    }
+   ],
+   "jornada": [
+    {
+     "desde": "2002-07-04",
+     "semanal": 48,
+     "norma": "TUO de la Ley de Jornada de Trabajo, DS 007-2002-TR",
+     "estado": "por verificar"
+    }
+   ],
+   "horas_mes": "240",
+   "extra": {
+    "recargos": {
+     "primeras_dos": 0.25,
+     "siguientes": 0.35,
+     "nocturno_minimo": 0.35
+    },
+    "norma_recargos": "DS 007-2002-TR arts. 8 y 10",
+    "fuente": "https://cdn.www.gob.pe/uploads/document/file/461384/Principales_conceptos_Afectos_a_EsSalud.pdf",
+    "estado": "verificada"
+   },
+   "aportes": {
+    "base": {
+     "excluye": [
+      "no_salarial",
+      "gratificacion",
+      "bonificacion_extraordinaria"
+     ]
+    },
+    "conceptos": {
+     "onp": {
+      "tasa": 0.13,
+      "de": "empleado",
+      "si_sistema": "onp",
+      "norma": "DL 19990; SUNAT, tasa del aporte al SNP (13 %)",
+      "fuente": "https://orientacion.sunat.gob.pe/08-tasa-y-calculo-del-aporte-al-snp-onp",
+      "estado": "verificada"
+     },
+     "afp_aporte": {
+      "tasa": 0.1,
+      "de": "empleado",
+      "si_sistema": "afp",
+      "norma": "SBS, comisiones y primas del SPP (devengue 2026-07)",
+      "fuente": "https://www.sbs.gob.pe/app/spp/empleadores/comisiones_spp/paginas/comision_prima.aspx",
+      "estado": "verificada"
+     },
+     "afp_prima": {
+      "tasa": 0.0137,
+      "de": "empleado",
+      "si_sistema": "afp",
+      "tope": 12672.65,
+      "norma": "SBS, comisiones y primas del SPP (devengue 2026-07)",
+      "fuente": "https://www.sbs.gob.pe/app/spp/empleadores/comisiones_spp/paginas/comision_prima.aspx",
+      "estado": "verificada"
+     },
+     "essalud": {
+      "tasa": 0.09,
+      "de": "empleador",
+      "norma": "Ley 26790 art. 6; SUNAT, tasa del aporte a EsSalud (9 %, base no menor que la RMV)",
+      "fuente": "https://orientacion.sunat.gob.pe/07-tasa-y-calculo-del-aporte-al-essalud",
+      "estado": "verificada",
+      "piso_minimos": 1
+     }
+    },
+    "comision_afp": {
+     "habitat": 0.0147,
+     "integra": 0.0155,
+     "prima": 0.016
+    },
+    "comision_afp_fuente": "https://www.sbs.gob.pe/app/spp/empleadores/comisiones_spp/paginas/comision_prima.aspx"
+   },
+   "prestaciones": {
+    "gratificacion": {
+     "por_semestre": 1,
+     "semestres": [
+      "01-01",
+      "07-01"
+     ],
+     "pago": [
+      "07-15",
+      "12-15"
+     ],
+     "bonificacion": 0.09,
+     "norma": "Ley 27735; DS 005-2002-TR art. 4; Ley 30334",
+     "fuente": "https://cdn.www.gob.pe/uploads/document/file/3321103/guia_gratificaciones.pdf",
+     "estado": "verificada"
+    },
+    "cts": {
+     "semestres": [
+      "11-01",
+      "05-01"
+     ],
+     "deposito": [
+      "05-15",
+      "11-15"
+     ],
+     "sexto_gratificacion": true,
+     "norma": "DS 001-97-TR",
+     "estado": "por verificar"
+    },
+    "vacaciones": {
+     "dias_por_anio": 30,
+     "norma": "DL 713",
+     "estado": "por verificar"
+    }
+   },
+   "asignacion_familiar": {
+    "fraccion_minimo": 0.1,
+    "norma": "Ley 25129",
+    "estado": "por verificar"
+   },
+   "planilla": "PLAME"
+  }
+ }
+}
