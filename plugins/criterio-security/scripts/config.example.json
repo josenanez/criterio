@@ -12,6 +12,9 @@
     "state": "estado-seguridad/900123456-entidad-de-ejemplo"
   },
   "period": "2026-10",
+  "identity": {
+    "guest_inactive_days": 90
+  },
   "exclude": {
     "extensions": []
   },

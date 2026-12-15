@@ -19,7 +19,10 @@
       "media": 72,
       "baja": 168
     },
-    "review_days": 15
+    "review_days": 15,
+    "dwell_days": 30,
+    "scope_days": 10,
+    "extortion_alert_days": 7
   },
   "exclude": {
     "extensions": []
