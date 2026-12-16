@@ -170,7 +170,7 @@ Solo entran las verificadas, con fuente, año y muestra, y están en [`FUENTES.e
 
 Cada vez que se toca esta familia se mide su costo por comando contra la línea base, se ataca el comando más caro y se anota la palanca con el antes y el después. La puerta `scripts/eficiencia.py --check` falla si un comando cuesta más de 10 % sobre su línea base sin una razón escrita ([decisión 0039](../../docs/decisions/0039-la-eficiencia-en-cada-cambio-de-una-familia.md)).
 
-Línea base del 2026-12-14: 9,76 M tokens por entidad, la suma de la mediana de sus 18 comandos medidos; la instalación es el 23 %.
+Línea base del 2026-12-16: 11,96 M tokens por entidad, la suma de la mediana de sus 25 comandos medidos; la instalación es el 22 %.
 
 Lo más caro: `talent-setup` 1.192 mil · `roles-setup` 1.027 mil · `roles-scan` 722 mil.
 

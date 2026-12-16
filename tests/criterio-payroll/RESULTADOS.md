@@ -2,7 +2,7 @@
 
 **la agente de la nómina de la familia CHRO** · plugin `criterio-payroll`
 
-Corrida del 2026-12-15, sobre el commit `58814869`, con cambios en el árbol todavía sin confirmar. **1 puertas · 40 comprobaciones · todas en verde.**
+Corrida del 2026-12-16, sobre el commit `c9534496`, con cambios en el árbol todavía sin confirmar. **2 puertas · 56 comprobaciones · todas en verde.**
 
 > Este archivo lo escribe `python3 scripts/resultados.py` desde una corrida real. No se edita a mano: la corrida siguiente lo reemplaza.
 
@@ -10,7 +10,8 @@ Corrida del 2026-12-15, sobre el commit `58814869`, con cambios en el árbol tod
 
 | Puerta | Qué prueba | Comprob. | Tiempo | |
 |---|---|---:|---:|---|
-| `criterio-payroll/talento.py selftest` | El motor de Mercedes, en la copia de su plugin: la nómina contra las reglas verificadas de cada país, la planilla, las prestaciones y las horas extra | 40 | 150 ms | verde |
+| `criterio-chro/evaluar.py` | Que Mercedes levante cada señal sembrada en la nómina de Colombia, Ecuador y Perú, y ninguna en el control | 14 | 93 ms | verde |
+| `criterio-payroll/talento.py selftest` | El motor de Mercedes, en la copia de su plugin: la nómina contra las reglas verificadas de cada país, la planilla, las prestaciones y las horas extra | 42 | 162 ms | verde |
 
 Una puerta sin comprobaciones no es una puerta vacía: **genera el material sintético** o verifica una estructura completa, y falla entera si algo no está.
 
@@ -18,7 +19,7 @@ Una puerta sin comprobaciones no es una puerta vacía: **genera el material sint
 
 Va aquí y no en un anexo. Un resultado de pruebas que solo dice lo que pasó es publicidad; lo que lo vuelve auditable es lo que dice que todavía no se sabe.
 
-- **Todavía no hay material con clave ni ronda con la agente.** El motor pasa su autoprueba con el caso colombiano. El material de Colombia, Ecuador y Perú con una entidad de control y la primera ronda vienen antes de la liberación 6.4.0 (intención 0001).
+- **Todavía no hay nóminas reales.** El motor y la ronda 15 con la agente se probaron con el material sintético de Colombia (junio), Ecuador y Perú (noviembre) y una entidad de control, con su clave: 19 de 19. La nómina de una organización concreta llega con los paquetes reales de nómina.
 - **Solo calcula con las reglas verificadas.** Las reglas por verificar en su fuente oficial —parafiscales, cesantías, décimos, fondos de reserva, CTS, asignación familiar— no se calculan: el reporte las dice como no procesadas, con su norma.
 
 ## Los comandos, corridos por un agente de verdad
@@ -58,7 +59,7 @@ El detalle del corpus —qué planta cada proyecto o producto, por qué, y cuál
 | `criterio-portfolio/raiz.py` | La carpeta raíz: encontrarla por su estructura y su marca, y marcarla solo con permiso | 12 | verde |
 | `scripts/registro.py verificar` | El registro de versiones: cada entrada con su huella y la de la anterior, sin huecos | 1 | verde |
 | `scripts/trafico.py` | La cuenta de instalaciones: clonadores únicos de la ventana menos los pushes a main de esa misma ventana | 4 | verde |
-| `tests/coherencia.py` | Que la documentación y el código digan lo mismo | 674 | **4 EN ROJO** |
+| `tests/coherencia.py` | Que la documentación y el código digan lo mismo | 675 | verde |
 | `tests/contratos.py` | Que cada comando y cada skill cumplan su contrato | 1 | verde |
 | `scripts/validate_plugins.py` | Que el marketplace y cada plugin estén completos | — | verde |
 | `scripts/sincronizar.py` | Que las copias compartidas no se hayan separado | — | verde |

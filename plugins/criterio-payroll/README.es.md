@@ -11,7 +11,7 @@ Tú respondes por la nómina. Ella llega con cada salario contra el mínimo, cad
 
 [English](README.md) · `criterio-payroll` · Apache 2.0 · Una instancia por entidad
 
-**Estado: en construcción, con la familia CHRO.** El motor pasa su autoprueba con el caso colombiano; la primera ronda con material de Colombia, Ecuador y Perú está en curso. Solo calcula con las reglas verificadas en su fuente oficial; las demás se dicen como no procesadas, con su norma.
+**Estado: probada, con la familia CHRO.** El motor pasa su autoprueba y su material con clave; con la agente, la ronda 15 sobre Colombia, Ecuador, Perú y una entidad de control encontró 19 de 19 señales sembradas y ninguna de más, con 2,2 M tokens por entidad. Todavía no se ha probado sobre la nómina de una organización concreta. Solo calcula con las reglas verificadas en su fuente oficial; las demás se dicen como no procesadas, con su norma.
 
 **Esta página se lee sola.** Mercedes funciona sin los otros agentes de la familia. La familia está en la [familia criterio-chro](../../families/criterio-chro/README.es.md).
 

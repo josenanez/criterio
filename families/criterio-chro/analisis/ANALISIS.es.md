@@ -1,14 +1,14 @@
 # Análisis estadístico de las pruebas · familia CHRO
 
-Generado por `scripts/analisis_familias.py` desde `tests/evidencias/familias/chro/` · ronda más reciente: 14 · [English](ANALISIS.md)
+Generado por `scripts/analisis_familias.py` desde `tests/evidencias/familias/chro/` · ronda más reciente: 15 · [English](ANALISIS.md)
 
 No se edita a mano: cada cifra sale de la evidencia y el análisis se regenera con cada ronda.
 
 ## En una mirada
 
-La ronda más reciente, la 14, parcial, sobre 1 de las 13 entidades del material: 16 de 16 señales sembradas encontradas (margen del 95 %: 80,6–100 %) y 0 de más; 0 de 0 datos extraídos bien (—, margen del 95 %: —); y 0 de 0 entidades de control sin ninguna señal.
+La ronda más reciente, la 15, parcial, sobre 4 de las 13 entidades del material: 19 de 19 señales sembradas encontradas (margen del 95 %: 83,1–100 %) y 0 de más; 0 de 0 datos extraídos bien (—, margen del 95 %: —); y 1 de 1 entidades de control sin ninguna señal.
 
-Sumando las rondas 1–14, 438 de 439 señales encontradas, 7 de más y 6001 de 6071 datos bien. Las rondas repiten el mismo material: no son muestras independientes, y el margen se calcula sobre los casos de cada una.
+Sumando las rondas 1–15, 457 de 458 señales encontradas, 7 de más y 6001 de 6071 datos bien. Las rondas repiten el mismo material: no son muestras independientes, y el margen se calcula sobre los casos de cada una.
 
 ## Qué se probó y cómo
 
@@ -18,21 +18,21 @@ Cobertura: de las señales sembradas, cuántas encontró. Precisión: de las que
 
 |   |   |
 |---|---|
-| Rondas | 14; la más reciente, la 14, es parcial |
-| Material | Banca · Colombia |
-| Entidades de control |  |
-| Corridas de una entidad | 34 |
-| Señales sembradas | 439 |
+| Rondas | 15; la más reciente, la 15, es parcial |
+| Material | Banca · Colombia, Manufactura · Perú, Retail · Ecuador |
+| Entidades de control | Control · Colombia |
+| Corridas de una entidad | 38 |
+| Señales sembradas | 458 |
 | Datos calificados | 6071 |
 
-## Resultados acumulados · rondas 1–14
+## Resultados acumulados · rondas 1–15
 
 | Métrica | Casos | Resultado | Margen del 95 % |
 |---|---|---|---|
-| Señales · cobertura | 438 de 439 | 99,8 % | 98,7–100 % |
-| Señales · precisión | 438 de 445 | 98,4 % | 96,7–99,3 % |
+| Señales · cobertura | 457 de 458 | 99,8 % | 98,7–100 % |
+| Señales · precisión | 457 de 464 | 98,5 % | 96,9–99,3 % |
 | Extracción · datos correctos | 6001 de 6071 | 98,8 % | 98,5–99,1 % |
-| Control · sin ninguna señal | 6 de 7 | 85,7 % | 48,6–97,5 % |
+| Control · sin ninguna señal | 7 de 8 | 87,5 % | 52,9–97,8 % |
 
 ## Evolución por ronda
 
@@ -56,25 +56,29 @@ Una ronda que no corre todas las entidades es parcial: la primera, pequeña, ant
 | 12 | 8 | 100 % | 100 % | — | 1 de 1 | 10,3 M | 0 |
 | 13 | 4 | 100 % | 100 % | — | 1 de 1 | 11,7 M | 0 |
 | 14 | 1 | 100 % | 100 % | — | 0 de 0 | 1,2 M | 0 |
+| 15 | 4 | 100 % | 100 % | — | 1 de 1 | 9 M | 1 |
 
-## La ronda más reciente · ronda 14
+## La ronda más reciente · ronda 15
 
 | Métrica | Casos | Resultado | Margen del 95 % |
 |---|---|---|---|
-| Señales · cobertura | 16 de 16 | 100 % | 80,6–100 % |
-| Señales · precisión | 16 de 16 | 100 % | 80,6–100 % |
+| Señales · cobertura | 19 de 19 | 100 % | 83,1–100 % |
+| Señales · precisión | 19 de 19 | 100 % | 83,1–100 % |
 | Extracción · datos correctos | 0 de 0 | — | — |
-| Control · sin ninguna señal | 0 de 0 | — | — |
+| Control · sin ninguna señal | 1 de 1 | 100 % | 20,6–100 % |
 
-## Por industria y país · ronda 14
+## Por industria y país · ronda 15
 
 | Material | Agentes | Señales | De más | Extracción | Tokens |
 |---|---|---|---|---|---|
-| Banca · Colombia | Norma | 16 de 16 | 0 | 0 de 0 | 1,2 M |
+| Banca · Colombia | Mercedes | 9 de 9 | 0 | 0 de 0 | 2,3 M |
+| Manufactura · Perú | Mercedes | 5 de 5 | 0 | 0 de 0 | 2,2 M |
+| Retail · Ecuador | Mercedes | 5 de 5 | 0 | 0 de 0 | 2,2 M |
+| Control · Colombia | Mercedes | 0 de 0 | 0 | 0 de 0 | 2,3 M |
 
-## Lo que falló, uno por uno · rondas 1–14
+## Lo que falló, uno por uno · rondas 1–15
 
-78 fallas en 34 corridas, cada una con el defecto que la explica: su origen dice si falló el agente o la prueba. Las cifras son las de la calificación original: 16 de esas fallas vinieron de la prueba —el arnés o la clave—, no del agente, y con la prueba corregida se califican como correctas.
+78 fallas en 38 corridas, cada una con el defecto que la explica: su origen dice si falló el agente o la prueba. Las cifras son las de la calificación original: 16 de esas fallas vinieron de la prueba —el arnés o la clave—, no del agente, y con la prueba corregida se califican como correctas.
 
 | Ronda | Material | Qué | Dónde | Defecto | Origen |
 |---|---|---|---|---|---|
@@ -161,7 +165,7 @@ Una ronda que no corre todas las entidades es parcial: la primera, pequeña, ant
 
 ![Defectos](defectos-es.svg)
 
-14 defectos registrados, cada uno con su origen, su corrección y la corrida que la verificó: 14 verificados y 0 por verificar. 9 vinieron del material, la clave o el arnés de pruebas, no de los agentes.
+15 defectos registrados, cada uno con su origen, su corrección y la corrida que la verificó: 15 verificados y 0 por verificar. 9 vinieron del material, la clave o el arnés de pruebas, no de los agentes.
 
 | Origen | Defectos |
 |---|---|
@@ -170,15 +174,17 @@ Una ronda que no corre todas las entidades es parcial: la primera, pequeña, ant
 | Clave de calificación | 3 |
 | Arnés de pruebas | 2 |
 | Comportamiento del modelo | 1 |
+| Código | 1 |
 
 | Agente | Defectos |
 |---|---|
 | Cándido | 9 |
 | Norma | 6 |
+| Mercedes | 1 |
 
 ## Consumo y próximo paso
 
-Las 14 rondas usaron 185,9 millones de tokens: 185,9 millones en las corridas calificadas y 0 en las que se repitieron después de corregir un defecto. En promedio, 5,5 millones por entidad.
+Las 15 rondas usaron 194,9 millones de tokens: 194,9 millones en las corridas calificadas y 0 en las que se repitieron después de corregir un defecto. En promedio, 5,1 millones por entidad.
 
 El material es sintético. Si una versión es estable o de laboratorio lo dice esta evidencia, no su número: estable, con el piso del margen del 95 % en 95 % o más en señales y en datos sobre la corrida más reciente de cada entidad, y ninguna señal en los controles (decisión 0020).
 

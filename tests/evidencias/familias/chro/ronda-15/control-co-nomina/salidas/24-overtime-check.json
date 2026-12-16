@@ -1,0 +1,28 @@
+{
+  "n": 24,
+  "agente": "mercedes",
+  "comando": "overtime-check",
+  "argumento": "",
+  "inicio": "2026-12-16T15:41:20",
+  "estado": "success",
+  "error": false,
+  "segundos": 25,
+  "turnos": 12,
+  "tokens": 381687,
+  "tokens_salida": 2400,
+  "costo_usd": 0.0961852,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-talento/900777888-cooperativa-control-sintetica/corridas/2026-11-16-overtime-check-1.md",
+      "estado-talento/900777888-cooperativa-control-sintetica/corridas/salida-overtime-check.md",
+      "estado-talento/900777888-cooperativa-control-sintetica/nomina/2026-06/reporte-overtime-check.md"
+    ],
+    "modificados": [
+      ".criterio/rastro-errores.log",
+      "estado-talento/900777888-cooperativa-control-sintetica/corridas.json"
+    ],
+    "borrados": []
+  }
+}

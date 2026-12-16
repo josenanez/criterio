@@ -2,7 +2,7 @@
 
 **el agente de los cambios y el servicio de la familia CTO** · plugin `criterio-changes`
 
-Corrida del 2026-12-15, sobre el commit `58814869`, con cambios en el árbol todavía sin confirmar. **2 puertas · 28 comprobaciones · todas en verde.**
+Corrida del 2026-12-16, sobre el commit `c9534496`, con cambios en el árbol todavía sin confirmar. **2 puertas · 28 comprobaciones · todas en verde.**
 
 > Este archivo lo escribe `python3 scripts/resultados.py` desde una corrida real. No se edita a mano: la corrida siguiente lo reemplaza.
 
@@ -10,8 +10,8 @@ Corrida del 2026-12-15, sobre el commit `58814869`, con cambios en el árbol tod
 
 | Puerta | Qué prueba | Comprob. | Tiempo | |
 |---|---|---:|---:|---|
-| `criterio-changes/tecnologia.py selftest` | El motor de Fausto y Domingo: cada cambio contra su aprobación y cada servicio contra su nivel, y cada activo, licencia, proveedor y cuenta de la nube contra lo que le corresponde | 9 | 82 ms | verde |
-| `criterio-cto/evaluar.py` | Que Fausto levante cada señal sembrada en los cambios, los incidentes y el servicio, y ninguna en los controles | 19 | 165 ms | verde |
+| `criterio-changes/tecnologia.py selftest` | El motor de Fausto y Domingo: cada cambio contra su aprobación y cada servicio contra su nivel, y cada activo, licencia, proveedor y cuenta de la nube contra lo que le corresponde | 9 | 58 ms | verde |
+| `criterio-cto/evaluar.py` | Que Fausto levante cada señal sembrada en los cambios, los incidentes y el servicio, y ninguna en los controles | 19 | 166 ms | verde |
 
 Una puerta sin comprobaciones no es una puerta vacía: **genera el material sintético** o verifica una estructura completa, y falla entera si algo no está.
 
@@ -60,7 +60,7 @@ El detalle del corpus —qué planta cada proyecto o producto, por qué, y cuál
 | `criterio-portfolio/raiz.py` | La carpeta raíz: encontrarla por su estructura y su marca, y marcarla solo con permiso | 12 | verde |
 | `scripts/registro.py verificar` | El registro de versiones: cada entrada con su huella y la de la anterior, sin huecos | 1 | verde |
 | `scripts/trafico.py` | La cuenta de instalaciones: clonadores únicos de la ventana menos los pushes a main de esa misma ventana | 4 | verde |
-| `tests/coherencia.py` | Que la documentación y el código digan lo mismo | 674 | **4 EN ROJO** |
+| `tests/coherencia.py` | Que la documentación y el código digan lo mismo | 675 | verde |
 | `tests/contratos.py` | Que cada comando y cada skill cumplan su contrato | 1 | verde |
 | `scripts/validate_plugins.py` | Que el marketplace y cada plugin estén completos | — | verde |
 | `scripts/sincronizar.py` | Que las copias compartidas no se hayan separado | — | verde |

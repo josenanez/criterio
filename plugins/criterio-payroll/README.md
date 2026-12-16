@@ -11,7 +11,7 @@ You are accountable for payroll. She brings every salary against the minimum, ev
 
 [Español](README.es.md) · `criterio-payroll` · Apache 2.0 · One instance per entity
 
-**Status: under construction, with the CHRO family.** The engine passes its self-test with the Colombian case; the first round with material from Colombia, Ecuador and Peru is under way. It only calculates with rules verified at their official source; the rest are reported as not processed, with their rule.
+**Status: tested, with the CHRO family.** The engine passes its self-test and its keyed material; with the agent, round 15 on Colombia, Ecuador, Peru and a control entity found 19 of 19 planted signals and none extra, at 2.2 M tokens per entity. It has not yet been tested on a real organisation's payroll. It only calculates with rules verified at their official source; the rest are reported as not processed, with their rule.
 
 **This page stands on its own.** Mercedes works without the family's other agents. The family is in the [criterio-chro family](../../families/criterio-chro/README.md).
 

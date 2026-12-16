@@ -1031,12 +1031,12 @@
   "roles": 12
  },
  "defectos": {
-  "total": 138,
+  "total": 139,
   "agente": 2
  },
  "costo": {
-  "consulta_usd": 0.16,
-  "consulta_s": 33,
+  "consulta_usd": 0.15,
+  "consulta_s": 31,
   "reloj_antes": 300000,
   "reloj_ahora": 77470
  }

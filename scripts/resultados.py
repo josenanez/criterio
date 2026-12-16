@@ -753,9 +753,9 @@ _CHRO_NO_CUBRE = [
 for _p in ("criterio-roles", "criterio-talent"):
     NO_CUBRE[_p] = list(_CHRO_NO_CUBRE)
 NO_CUBRE["criterio-payroll"] = [
-    ("Todavía no hay ronda con la agente",
-     "El motor se prueba con el material de Colombia (junio), Ecuador y Perú (noviembre) y una entidad de control, con su clave. "
-     "Que la agente procese las tablas y confirme los conceptos lo prueba la primera ronda, antes de la liberación 6.4.0 (intención 0001)."),
+    ("Todavía no hay nóminas reales",
+     "El motor y la ronda 15 con la agente se probaron con el material sintético de Colombia (junio), Ecuador y Perú (noviembre) y una "
+     "entidad de control, con su clave: 19 de 19. La nómina de una organización concreta llega con los paquetes reales de nómina."),
     ("Solo calcula con las reglas verificadas",
      "Las reglas por verificar en su fuente oficial —parafiscales, cesantías, décimos, fondos de reserva, CTS, asignación familiar— "
      "no se calculan: el reporte las dice como no procesadas, con su norma."),

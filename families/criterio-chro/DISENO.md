@@ -169,7 +169,7 @@ Only verified figures go in, with their source, year and sample; they are in [`F
 
 Every time this family is touched, its cost per command is measured against the baseline, the most expensive command is worked on and the lever is recorded with its before and after. The `scripts/eficiencia.py --check` gate fails if a command costs more than 10 % over its baseline with no written reason ([decision 0039](../../docs/decisions/0039-la-eficiencia-en-cada-cambio-de-una-familia.md)).
 
-Baseline as of 2026-12-14: 9.76 M tokens per entity, the sum of the median of its 18 measured commands; setup is 23 %.
+Baseline as of 2026-12-16: 11.96 M tokens per entity, the sum of the median of its 25 measured commands; setup is 22 %.
 
 The most expensive: `talent-setup` 1,192k · `roles-setup` 1,027k · `roles-scan` 722k.
 

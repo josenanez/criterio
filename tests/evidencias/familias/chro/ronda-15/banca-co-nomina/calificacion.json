@@ -1,0 +1,18 @@
+{
+  "entidad": "Banco Cordillera Sintético",
+  "agentes": [
+    "mercedes"
+  ],
+  "tokens": 2257955,
+  "senales": {
+    "esperadas": 9,
+    "acertadas": 9,
+    "de_mas": [],
+    "faltantes": []
+  },
+  "extraccion": {
+    "campos": 0,
+    "bien": 0,
+    "mal": []
+  }
+}

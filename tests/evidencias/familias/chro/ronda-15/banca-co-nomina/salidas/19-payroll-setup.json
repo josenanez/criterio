@@ -1,0 +1,33 @@
+{
+  "n": 19,
+  "agente": "mercedes",
+  "comando": "payroll-setup",
+  "argumento": "talento/901555123-banco-cordillera-sintetico",
+  "inicio": "2026-12-16T15:30:57",
+  "estado": "success",
+  "error": false,
+  "segundos": 55,
+  "turnos": 16,
+  "tokens": 403490,
+  "tokens_salida": 7794,
+  "costo_usd": 0.1736609,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      ".criterio/nomina/901555123/config.json",
+      ".criterio/rastro-errores.log",
+      ".criterio/terminos/aceptacion-criterio-payroll-2.0.2-2026-11-16.md",
+      ".criterio/terminos/aceptacion-criterio-payroll-2.0.2-2026-11-16.pdf",
+      ".criterio/terminos/aceptacion-criterio-payroll-2.0.2-2026-11-16.sha256",
+      ".criterio/terminos/aceptaciones.json",
+      "estado-talento/901555123-banco-cordillera-sintetico/corridas.json",
+      "estado-talento/901555123-banco-cordillera-sintetico/corridas/2026-11-16-payroll-setup-1.md",
+      "estado-talento/901555123-banco-cordillera-sintetico/corridas/salida-payroll-setup.md",
+      "estado-talento/901555123-banco-cordillera-sintetico/nomina/2026-06/reporte-payroll-scan.md",
+      "estado-talento/901555123-banco-cordillera-sintetico/nomina/2026-06/resultados.json"
+    ],
+    "modificados": [],
+    "borrados": []
+  }
+}

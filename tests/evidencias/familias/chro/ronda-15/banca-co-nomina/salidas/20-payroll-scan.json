@@ -1,0 +1,28 @@
+{
+  "n": 20,
+  "agente": "mercedes",
+  "comando": "payroll-scan",
+  "argumento": "",
+  "inicio": "2026-12-16T15:31:53",
+  "estado": "success",
+  "error": false,
+  "segundos": 39,
+  "turnos": 9,
+  "tokens": 284258,
+  "tokens_salida": 6494,
+  "costo_usd": 0.1398822,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-talento/901555123-banco-cordillera-sintetico/corridas/2026-11-16-payroll-scan-1.md",
+      "estado-talento/901555123-banco-cordillera-sintetico/corridas/salida-payroll-scan.md",
+      "estado-talento/901555123-banco-cordillera-sintetico/indice.json"
+    ],
+    "modificados": [
+      ".criterio/rastro-errores.log",
+      "estado-talento/901555123-banco-cordillera-sintetico/corridas.json"
+    ],
+    "borrados": []
+  }
+}

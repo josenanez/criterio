@@ -447,6 +447,42 @@
           "seleccion · candidates[CND-032].evidence[R2]"
         ]
       ]
+    },
+    {
+      "id": "CHRO-15",
+      "ronda": 15,
+      "carpeta": "banca-co-nomina",
+      "agentes": [
+        "mercedes"
+      ],
+      "origen": "codigo",
+      "commit": "c9534496",
+      "estado": "verificado",
+      "es": {
+        "que": "En la primera corrida, el setup sin nadie que respondiera dejó sin equivalencia los aportes de Colombia y dos bonificaciones. El motor tomó esos aportes como no pagados y calculó la base sin las bonificaciones: 44 señales de más en el banco y otras 44 en el control, y 3 de más y 1 faltante en Perú.",
+        "correccion": "El motor compara un aporte solo si la nómina lo trae, no compara aportes ni base de quien tiene un concepto sin equivalencia y lo dice, y ve el pago repetido en la fila misma; el setup propone los aportes de Colombia. Verificado repitiendo la ronda en las tres entidades: 9 de 9, 5 de 5 y ninguna en el control."
+      },
+      "en": {
+        "que": "On the first run, the setup with nobody answering left the Colombian contributions and two bonuses unmapped. The engine treated those contributions as unpaid and computed the base without the bonuses: 44 extra signals in the bank and 44 in the control, and 3 extra and 1 missing in Peru.",
+        "correccion": "The engine compares a contribution only if the payroll carries it, skips the contributions and base of anyone with an unmapped item and says so, and detects a repeated payment on the row itself; the setup proposes the Colombian contributions. Verified by repeating the round on the three entities: 9 of 9, 5 of 5 and nothing in the control."
+      },
+      "fallas": [
+        [
+          15,
+          "banca-co-nomina",
+          "44 señales de más y 1 faltante"
+        ],
+        [
+          15,
+          "manufactura-pe-nomina",
+          "3 señales de más y 1 faltante"
+        ],
+        [
+          15,
+          "control-co-nomina",
+          "44 señales de más"
+        ]
+      ]
     }
   ]
 }

@@ -1212,6 +1212,94 @@
     }
    }
   },
+  "mercedes": {
+   "familia": "chro",
+   "comandos": {
+    "benefits-check": {
+     "corridas": 4,
+     "mediana": 274428,
+     "maximo": 300149,
+     "mediana_salida": 3307,
+     "mediana_turnos": 9,
+     "mediana_segundos": 28.5,
+     "mediana_costo_usd": 0.1042,
+     "modelo": "claude-sonnet-5-5"
+    },
+    "filing-check": {
+     "corridas": 4,
+     "mediana": 230474,
+     "maximo": 268362,
+     "mediana_salida": 2447,
+     "mediana_turnos": 8,
+     "mediana_segundos": 21.0,
+     "mediana_costo_usd": 0.0747,
+     "modelo": "claude-sonnet-5-5"
+    },
+    "overtime-check": {
+     "corridas": 4,
+     "mediana": 267417,
+     "maximo": 381687,
+     "mediana_salida": 2498,
+     "mediana_turnos": 9,
+     "mediana_segundos": 24.0,
+     "mediana_costo_usd": 0.0896,
+     "modelo": "claude-sonnet-5-5"
+    },
+    "payroll-check": {
+     "corridas": 4,
+     "mediana": 289716,
+     "maximo": 337869,
+     "mediana_salida": 3096,
+     "mediana_turnos": 10,
+     "mediana_segundos": 26.0,
+     "mediana_costo_usd": 0.0851,
+     "modelo": "claude-sonnet-5-5"
+    },
+    "payroll-scan": {
+     "corridas": 4,
+     "mediana": 276307,
+     "maximo": 284258,
+     "mediana_salida": 3559,
+     "mediana_turnos": 9,
+     "mediana_segundos": 28.0,
+     "mediana_costo_usd": 0.1167,
+     "modelo": "claude-sonnet-5-5"
+    },
+    "payroll-setup": {
+     "corridas": 4,
+     "mediana": 434446,
+     "maximo": 524771,
+     "mediana_salida": 5794,
+     "mediana_turnos": 16,
+     "mediana_segundos": 42.5,
+     "mediana_costo_usd": 0.1728,
+     "modelo": "claude-sonnet-5-5"
+    },
+    "payroll-wake": {
+     "corridas": 4,
+     "mediana": 426414,
+     "maximo": 452530,
+     "mediana_salida": 6265,
+     "mediana_turnos": 15,
+     "mediana_segundos": 42.5,
+     "mediana_costo_usd": 0.1709,
+     "modelo": "claude-sonnet-5-5"
+    }
+   },
+   "pasada": 2199202,
+   "indicador": {
+    "ronda": "ronda-15",
+    "carpeta": "banca-co-nomina",
+    "material": "banca-co",
+    "modelo_sesion": "claude-sonnet-5-5",
+    "comandos": 7,
+    "tokens": 2257955,
+    "costo_usd": 0.8507,
+    "segundos": 261,
+    "sin_pendientes": null,
+    "contra": null
+   }
+  },
   "norma": {
    "familia": "chro",
    "comandos": {

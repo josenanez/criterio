@@ -1,0 +1,33 @@
+{
+  "n": 19,
+  "agente": "mercedes",
+  "comando": "payroll-setup",
+  "argumento": "talento/900777888-cooperativa-control-sintetica",
+  "inicio": "2026-12-16T15:38:52",
+  "estado": "success",
+  "error": false,
+  "segundos": 42,
+  "turnos": 16,
+  "tokens": 392889,
+  "tokens_salida": 5589,
+  "costo_usd": 0.1353741,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      ".criterio/nomina/900777888/config.json",
+      ".criterio/rastro-errores.log",
+      ".criterio/terminos/aceptacion-criterio-payroll-2.0.2-2026-11-16.md",
+      ".criterio/terminos/aceptacion-criterio-payroll-2.0.2-2026-11-16.pdf",
+      ".criterio/terminos/aceptacion-criterio-payroll-2.0.2-2026-11-16.sha256",
+      ".criterio/terminos/aceptaciones.json",
+      "estado-talento/900777888-cooperativa-control-sintetica/corridas.json",
+      "estado-talento/900777888-cooperativa-control-sintetica/corridas/2026-11-16-payroll-setup-1.md",
+      "estado-talento/900777888-cooperativa-control-sintetica/corridas/salida-payroll-setup.md",
+      "estado-talento/900777888-cooperativa-control-sintetica/nomina/2026-06/reporte-payroll-scan.md",
+      "estado-talento/900777888-cooperativa-control-sintetica/nomina/2026-06/resultados.json"
+    ],
+    "modificados": [],
+    "borrados": []
+  }
+}

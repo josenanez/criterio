@@ -1,0 +1,28 @@
+{
+  "n": 24,
+  "agente": "mercedes",
+  "comando": "overtime-check",
+  "argumento": "",
+  "inicio": "2026-12-16T15:03:42",
+  "estado": "success",
+  "error": false,
+  "segundos": 23,
+  "turnos": 7,
+  "tokens": 230329,
+  "tokens_salida": 2447,
+  "costo_usd": 0.1289196,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-talento/1792345678001-almacenes-del-pacifico-sinteticos/corridas/2026-11-16-overtime-check-1.md",
+      "estado-talento/1792345678001-almacenes-del-pacifico-sinteticos/corridas/salida-overtime-check.md",
+      "estado-talento/1792345678001-almacenes-del-pacifico-sinteticos/nomina/2026-10/reporte-overtime-check.md"
+    ],
+    "modificados": [
+      ".criterio/rastro-errores.log",
+      "estado-talento/1792345678001-almacenes-del-pacifico-sinteticos/corridas.json"
+    ],
+    "borrados": []
+  }
+}

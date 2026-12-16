@@ -1,0 +1,29 @@
+{
+  "n": 21,
+  "agente": "mercedes",
+  "comando": "payroll-check",
+  "argumento": "",
+  "inicio": "2026-12-16T15:39:57",
+  "estado": "success",
+  "error": false,
+  "segundos": 28,
+  "turnos": 11,
+  "tokens": 337869,
+  "tokens_salida": 3113,
+  "costo_usd": 0.0783443,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-talento/900777888-cooperativa-control-sintetica/corridas/2026-11-16-payroll-check-1.md",
+      "estado-talento/900777888-cooperativa-control-sintetica/corridas/salida-payroll-check.md",
+      "estado-talento/900777888-cooperativa-control-sintetica/nomina/2026-06/reporte-payroll-check.md",
+      "estado-talento/900777888-cooperativa-control-sintetica/nomina/2026-10/resultados.json"
+    ],
+    "modificados": [
+      ".criterio/rastro-errores.log",
+      "estado-talento/900777888-cooperativa-control-sintetica/corridas.json"
+    ],
+    "borrados": []
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "n": 24,
+  "agente": "mercedes",
+  "comando": "overtime-check",
+  "argumento": "",
+  "inicio": "2026-12-16T15:33:57",
+  "estado": "success",
+  "error": false,
+  "segundos": 26,
+  "turnos": 10,
+  "tokens": 304130,
+  "tokens_salida": 3210,
+  "costo_usd": 0.0830483,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-talento/901555123-banco-cordillera-sintetico/corridas/2026-11-16-overtime-check-1.md",
+      "estado-talento/901555123-banco-cordillera-sintetico/corridas/salida-overtime-check.md",
+      "estado-talento/901555123-banco-cordillera-sintetico/nomina/2026-11/reporte-overtime-check.md"
+    ],
+    "modificados": [
+      ".criterio/rastro-errores.log",
+      "estado-talento/901555123-banco-cordillera-sintetico/corridas.json"
+    ],
+    "borrados": []
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "n": 21,
+  "agente": "mercedes",
+  "comando": "payroll-check",
+  "argumento": "",
+  "inicio": "2026-12-16T15:02:32",
+  "estado": "success",
+  "error": false,
+  "segundos": 25,
+  "turnos": 10,
+  "tokens": 307933,
+  "tokens_salida": 3005,
+  "costo_usd": 0.1525507,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-talento/1792345678001-almacenes-del-pacifico-sinteticos/corridas/2026-11-16-payroll-check-1.md",
+      "estado-talento/1792345678001-almacenes-del-pacifico-sinteticos/corridas/salida-payroll-check.md",
+      "estado-talento/1792345678001-almacenes-del-pacifico-sinteticos/nomina/2026-11/reporte-payroll-check.md"
+    ],
+    "modificados": [
+      ".criterio/rastro-errores.log",
+      "estado-talento/1792345678001-almacenes-del-pacifico-sinteticos/corridas.json"
+    ],
+    "borrados": []
+  }
+}

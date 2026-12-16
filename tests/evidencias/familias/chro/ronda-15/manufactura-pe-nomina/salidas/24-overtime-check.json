@@ -1,0 +1,28 @@
+{
+  "n": 24,
+  "agente": "mercedes",
+  "comando": "overtime-check",
+  "argumento": "",
+  "inicio": "2026-12-16T15:37:43",
+  "estado": "success",
+  "error": false,
+  "segundos": 22,
+  "turnos": 8,
+  "tokens": 230704,
+  "tokens_salida": 2550,
+  "costo_usd": 0.0618204,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-talento/20608765432-ensambladora-del-callao-sintetica/corridas/2026-11-16-overtime-check-1.md",
+      "estado-talento/20608765432-ensambladora-del-callao-sintetica/corridas/salida-overtime-check.md",
+      "estado-talento/20608765432-ensambladora-del-callao-sintetica/nomina/2026-10/reporte-overtime-check.md"
+    ],
+    "modificados": [
+      ".criterio/rastro-errores.log",
+      "estado-talento/20608765432-ensambladora-del-callao-sintetica/corridas.json"
+    ],
+    "borrados": []
+  }
+}

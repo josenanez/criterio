@@ -1,0 +1,33 @@
+{
+  "n": 19,
+  "agente": "mercedes",
+  "comando": "payroll-setup",
+  "argumento": "talento/1792345678001-almacenes-del-pacifico-sinteticos",
+  "inicio": "2026-12-16T15:01:22",
+  "estado": "success",
+  "error": false,
+  "segundos": 43,
+  "turnos": 14,
+  "tokens": 465401,
+  "tokens_salida": 5999,
+  "costo_usd": 0.2440944,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      ".criterio/nomina/1792345678001/config.json",
+      ".criterio/rastro-errores.log",
+      ".criterio/terminos/aceptacion-criterio-payroll-2.0.2-2026-11-16.md",
+      ".criterio/terminos/aceptacion-criterio-payroll-2.0.2-2026-11-16.pdf",
+      ".criterio/terminos/aceptacion-criterio-payroll-2.0.2-2026-11-16.sha256",
+      ".criterio/terminos/aceptaciones.json",
+      "estado-talento/1792345678001-almacenes-del-pacifico-sinteticos/corridas.json",
+      "estado-talento/1792345678001-almacenes-del-pacifico-sinteticos/corridas/2026-11-16-payroll-setup-1.md",
+      "estado-talento/1792345678001-almacenes-del-pacifico-sinteticos/corridas/salida-payroll-setup.md",
+      "estado-talento/1792345678001-almacenes-del-pacifico-sinteticos/nomina/2026-11/reporte-payroll-scan.md",
+      "estado-talento/1792345678001-almacenes-del-pacifico-sinteticos/nomina/2026-11/resultados.json"
+    ],
+    "modificados": [],
+    "borrados": []
+  }
+}

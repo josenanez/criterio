@@ -1,0 +1,18 @@
+{
+  "entidad": "Almacenes del Pacífico Sintéticos",
+  "agentes": [
+    "mercedes"
+  ],
+  "tokens": 2217838,
+  "senales": {
+    "esperadas": 5,
+    "acertadas": 5,
+    "de_mas": [],
+    "faltantes": []
+  },
+  "extraccion": {
+    "campos": 0,
+    "bien": 0,
+    "mal": []
+  }
+}
