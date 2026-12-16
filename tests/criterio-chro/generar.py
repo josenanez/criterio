@@ -51,6 +51,8 @@ sys.path.insert(0, str(RAIZ / "tests" / "sintetico"))
 import formatos as FMT  # noqa: E402  (Word, Excel y PDF sin dependencias y con fecha fija, los mismos de las demás familias)
 
 SALIDA = AQUI / "material"
+sys.path.insert(0, str(AQUI))
+import nomina_material  # noqa: E402
 HOY, PERIODO = dt.date(2026, 11, 16), "2026-11"
 JPG = b"\xff\xd8\xff\xe0\x00\x10JFIF\x00\x01\x01\x00\x00\x01\x00\x01\x00\x00\xff\xd9"
 
@@ -1138,6 +1140,11 @@ Ninguna hoja de vida se procesa sin la autorización de tratamiento de datos del
                                              "answer_days": sel_ev["answer_days"], "publish": False})}
     if e.get("aprobaciones"):
         cfg["candido"]["selection"]["vacancy"].update(approvals_required=e["aprobaciones"], required_approvers=e["aprobadores"])
+    # La nómina de Mercedes, en las entidades que la traen (nomina_material.py, intención 0001).
+    nm = nomina_material.nomina(e["carpeta"], docs)
+    if nm:
+        cfg["mercedes"] = dict(comun, **nm[0])
+        esperado += nm[1]
     clave = {"entidad": e["nombre"], "industria": e["industria"], "pais": e["pais"], "estandar": e["est"], "ocupaciones": len(e["ocupaciones"]),
              "hoy": HOY.isoformat(), "periodo": PERIODO,
              "siembra": bool(e["siembra"]), "config": cfg, "extraccion": {"perfiles": {"profiles": perfiles}, "seleccion": {"candidates": fichas}},

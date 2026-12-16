@@ -1,0 +1,73 @@
+empleado;concepto;cantidad;valor;fecha_pago
+E01;Sueldo básico;;3000000;2026-06-30
+E01;Aporte salud trabajador;;120000.0;2026-06-30
+E01;Aporte pensión trabajador;;120000.0;2026-06-30
+E01;Aporte salud empleador;;255000.0;2026-06-30
+E01;Aporte pensión empleador;;360000.0;2026-06-30
+E01;Auxilio de transporte;;249095;2026-06-30
+E01;Prima de servicios;;1624547.5;2026-06-30
+E02;Sueldo básico;;1700000;2026-06-30
+E02;Aporte salud trabajador;;70036.2;2026-06-30
+E02;Aporte pensión trabajador;;70036.2;2026-06-30
+E02;Aporte salud empleador;;148826.93;2026-06-30
+E02;Aporte pensión empleador;;210108.6;2026-06-30
+E02;Auxilio de transporte;;249095;2026-06-30
+E02;Prima de servicios;;974547.5;2026-06-30
+E03;Sueldo básico;;2500000;2026-06-30
+E03;Aporte salud trabajador;;90000.0;2026-06-30
+E03;Aporte pensión trabajador;;100000.0;2026-06-30
+E03;Aporte salud empleador;;212500.0;2026-06-30
+E03;Aporte pensión empleador;;300000.0;2026-06-30
+E03;Auxilio de transporte;;249095;2026-06-30
+E03;Prima de servicios;;1374547.5;2026-06-30
+E04;Sueldo básico;;2000000;2026-06-30
+E04;Aporte salud trabajador;;80000.0;2026-06-30
+E04;Aporte pensión trabajador;;80000.0;2026-06-30
+E04;Aporte salud empleador;;170000.0;2026-06-30
+E04;Aporte pensión empleador;;240000.0;2026-06-30
+E04;Auxilio de transporte;;249095;2026-06-30
+E05;Sueldo básico;;2200000;2026-06-30
+E05;Bonificación por desempeño;;300000;2026-06-30
+E05;Bonificación por desempeño;;300000;2026-06-30
+E05;Aporte salud trabajador;;112000.0;2026-06-30
+E05;Aporte pensión trabajador;;112000.0;2026-06-30
+E05;Aporte salud empleador;;238000.0;2026-06-30
+E05;Aporte pensión empleador;;336000.0;2026-06-30
+E05;Auxilio de transporte;;249095;2026-06-30
+E05;Prima de servicios;;1224547.5;2026-06-30
+E06;Sueldo básico;;2600000;2026-06-30
+E06;Aporte salud trabajador;;104000.0;2026-06-30
+E06;Aporte pensión trabajador;;104000.0;2026-06-30
+E06;Aporte salud empleador;;221000.0;2026-06-30
+E06;Aporte pensión empleador;;312000.0;2026-06-30
+E06;Auxilio de transporte;;249095;2026-06-30
+E06;Prima de servicios;;1424547.5;2026-06-30
+E07;Sueldo básico;;2100000;2026-06-30
+E07;Aporte salud trabajador;;84000.0;2026-06-30
+E07;Aporte pensión trabajador;;84000.0;2026-06-30
+E07;Aporte salud empleador;;178500.0;2026-06-30
+E07;Aporte pensión empleador;;252000.0;2026-06-30
+E07;Auxilio de transporte;;249095;2026-06-30
+E07;Prima de servicios;;1174547.5;2026-06-30
+E08;Sueldo básico;;2400000;2026-06-30
+E08;Aporte salud trabajador;;96000.0;2026-06-30
+E08;Aporte pensión trabajador;;96000.0;2026-06-30
+E08;Aporte salud empleador;;204000.0;2026-06-30
+E08;Aporte pensión empleador;;288000.0;2026-06-30
+E08;Auxilio de transporte;;249095;2026-06-30
+E08;Prima de servicios;;1324547.5;2026-06-30
+E09;Sueldo básico;;2300000;2026-06-30
+E09;Horas extra diurnas;15;179687.5;2026-06-30
+E09;Aporte salud trabajador;;99187.5;2026-06-30
+E09;Aporte pensión trabajador;;99187.5;2026-06-30
+E09;Aporte salud empleador;;210773.44;2026-06-30
+E09;Aporte pensión empleador;;297562.5;2026-06-30
+E09;Auxilio de transporte;;249095;2026-06-30
+E09;Prima de servicios;;1274547.5;2026-06-30
+E10;Sueldo básico;;1900000;2026-06-30
+E10;Aporte salud trabajador;;76000.0;2026-06-30
+E10;Aporte pensión trabajador;;76000.0;2026-06-30
+E10;Aporte salud empleador;;161500.0;2026-06-30
+E10;Aporte pensión empleador;;228000.0;2026-06-30
+E10;Auxilio de transporte;;249095;2026-06-30
+E10;Prima de servicios;;1074547.5;2026-07-03

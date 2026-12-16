@@ -199,6 +199,8 @@ PUERTAS = [
      "Que Norma levante cada señal sembrada en los perfiles, y ninguna de más"),
     ("material", [sys.executable, str(RAIZ / "tests/criterio-chro/evaluar.py"), "--agente", "candido"],
      "Que Cándido levante cada señal sembrada en la selección, ninguna de más, y que cada par de sesgo dé exactamente lo mismo"),
+    ("material", [sys.executable, str(RAIZ / "tests/criterio-chro/evaluar.py"), "--agente", "mercedes"],
+     "Que Mercedes levante cada señal sembrada en la nómina de Colombia, Ecuador y Perú, y ninguna en el control"),
     ("código", [sys.executable, str(RAIZ / "plugins/criterio-payroll/scripts/talento.py"), "selftest"],
      "El motor de Mercedes, en la copia de su plugin: la nómina contra las reglas verificadas de cada país, la planilla, las prestaciones y las horas extra"),
     ("código", [sys.executable, str(RAIZ / "plugins/criterio-audit-plan/scripts/auditoria.py"), "selftest"],

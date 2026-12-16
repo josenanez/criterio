@@ -78,6 +78,38 @@
     "answer_days": 3650,
     "publish": false
    }
+  },
+  "mercedes": {
+   "entity": {
+    "id": "901555123",
+    "name": "Banco Cordillera Sintético",
+    "country": "CO",
+    "currency": "COP"
+   },
+   "paths": {
+    "documents": "talento/901555123-banco-cordillera-sintetico",
+    "state": "estado-talento/901555123-banco-cordillera-sintetico"
+   },
+   "period": "2026-06",
+   "standard": {
+    "name": "cuoc",
+    "file": "00-referencia/estandar/PerfilesOcupacionales-Excel-CUOC-2026-sintetico.xlsx"
+   },
+   "payroll": {
+    "concepts": {
+     "Sueldo básico": "basico",
+     "Aporte salud trabajador": "salud_empleado",
+     "Aporte pensión trabajador": "pension_empleado",
+     "Aporte salud empleador": "salud_empleador",
+     "Aporte pensión empleador": "pension_empleador",
+     "Auxilio de transporte": "auxilio_transporte",
+     "Prima de servicios": "prima",
+     "Horas extra diurnas": "extra_diurna",
+     "Bonificación por desempeño": "salarial"
+    },
+    "overtime": {},
+    "publish": false
+   }
   }
  },
  "extraccion": {
@@ -1121,6 +1153,42 @@
   {
    "signal": "pay_gap_unexplained",
    "key": "brecha:pc_02"
+  },
+  {
+   "signal": "salary_below_minimum",
+   "key": "minimo:e02"
+  },
+  {
+   "signal": "contribution_miscalculated",
+   "key": "aporte:e03:salud_empleado"
+  },
+  {
+   "signal": "paid_after_termination",
+   "key": "retirado:e04"
+  },
+  {
+   "signal": "duplicate_payment",
+   "key": "doble:e05:bonificacion_por_desempeno"
+  },
+  {
+   "signal": "employee_not_affiliated",
+   "key": "afiliacion:e06"
+  },
+  {
+   "signal": "filing_mismatch",
+   "key": "planilla:e07"
+  },
+  {
+   "signal": "contribution_base_wrong",
+   "key": "base:e08"
+  },
+  {
+   "signal": "overtime_over_limit",
+   "key": "tope:e09:2026-25"
+  },
+  {
+   "signal": "benefit_paid_late",
+   "key": "pago:e10:prima:2026-06-30"
   }
  ]
 }

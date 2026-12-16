@@ -75,6 +75,38 @@
     "answer_days": 3650,
     "publish": false
    }
+  },
+  "mercedes": {
+   "entity": {
+    "id": "20608765432",
+    "name": "Ensambladora del Callao Sintética",
+    "country": "PE",
+    "currency": "PEN"
+   },
+   "paths": {
+    "documents": "talento/20608765432-ensambladora-del-callao-sintetica",
+    "state": "estado-talento/20608765432-ensambladora-del-callao-sintetica"
+   },
+   "period": "2026-11",
+   "standard": {
+    "name": "onet",
+    "file": "00-referencia/onet-31-0-sintetico",
+    "importance_threshold": 3.5
+   },
+   "payroll": {
+    "concepts": {
+     "Remuneración básica": "basico",
+     "Aporte ONP": "onp",
+     "AFP aporte obligatorio": "afp_aporte",
+     "AFP prima de seguro": "afp_prima",
+     "AFP comisión": "afp_comision",
+     "EsSalud": "essalud",
+     "Horas extras 25%": "extra_primeras_dos",
+     "Bono de producción": "salarial"
+    },
+    "overtime": {},
+    "publish": false
+   }
   }
  },
  "extraccion": {
@@ -756,6 +788,26 @@
   {
    "signal": "offer_outside_band",
    "key": "oferta:can_801"
+  },
+  {
+   "signal": "contribution_miscalculated",
+   "key": "aporte:p03:essalud"
+  },
+  {
+   "signal": "overtime_rate_wrong",
+   "key": "recargo:p04:extra_primeras_dos"
+  },
+  {
+   "signal": "benefit_underprovisioned",
+   "key": "provision:p05:gratificacion"
+  },
+  {
+   "signal": "duplicate_payment",
+   "key": "doble:p06:bono_de_produccion"
+  },
+  {
+   "signal": "filing_mismatch",
+   "key": "planilla:p07"
   }
  ]
 }

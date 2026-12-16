@@ -1,0 +1,21 @@
+empleado;concepto;cantidad;valor
+X01;Sueldo;;800
+X01;Aporte personal IESS;;75.6
+X01;Aporte patronal IESS;;89.2
+X02;Sueldo;;450
+X02;Aporte personal IESS;;42.53
+X02;Aporte patronal IESS;;50.18
+X03;Sueldo;;900
+X03;Aporte personal IESS;;85.05
+X03;Aporte patronal IESS;;91.35
+X04;Sueldo;;800
+X04;Horas suplementarias;10;41.67
+X04;Aporte personal IESS;;79.54
+X04;Aporte patronal IESS;;93.85
+X05;Sueldo;;960
+X05;Horas suplementarias;5;30.0
+X05;Aporte personal IESS;;93.56
+X05;Aporte patronal IESS;;110.39
+X06;Sueldo;;700
+X06;Aporte personal IESS;;66.15
+X06;Aporte patronal IESS;;78.05

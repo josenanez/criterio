@@ -68,6 +68,7 @@ DUENIOS = [
     ("evaluar.py --agente norma", "Norma"),
     ("evaluar.py --agente candido", "Cándido"),
     ("criterio-payroll/scripts/talento.py", "Mercedes"),
+    ("evaluar.py --agente mercedes", "Mercedes"),
     ("tests/criterio-chro/", "La familia"),
     ("criterio-audit-plan/scripts/auditoria.py", "Prudencia"),
     ("evaluar.py --agente prudencia", "Prudencia"),
@@ -752,9 +753,9 @@ _CHRO_NO_CUBRE = [
 for _p in ("criterio-roles", "criterio-talent"):
     NO_CUBRE[_p] = list(_CHRO_NO_CUBRE)
 NO_CUBRE["criterio-payroll"] = [
-    ("Todavía no hay material con clave ni ronda con la agente",
-     "El motor pasa su autoprueba con el caso colombiano. El material de Colombia, Ecuador y Perú con una entidad de control y la "
-     "primera ronda vienen antes de la liberación 6.4.0 (intención 0001)."),
+    ("Todavía no hay ronda con la agente",
+     "El motor se prueba con el material de Colombia (junio), Ecuador y Perú (noviembre) y una entidad de control, con su clave. "
+     "Que la agente procese las tablas y confirme los conceptos lo prueba la primera ronda, antes de la liberación 6.4.0 (intención 0001)."),
     ("Solo calcula con las reglas verificadas",
      "Las reglas por verificar en su fuente oficial —parafiscales, cesantías, décimos, fondos de reserva, CTS, asignación familiar— "
      "no se calculan: el reporte las dice como no procesadas, con su norma."),

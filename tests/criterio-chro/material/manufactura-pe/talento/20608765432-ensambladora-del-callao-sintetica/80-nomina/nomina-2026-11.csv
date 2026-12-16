@@ -1,0 +1,31 @@
+empleado;concepto;cantidad;valor
+P01;Remuneración básica;;2000
+P01;Aporte ONP;;260.0
+P01;EsSalud;;180.0
+P02;Remuneración básica;;3000
+P02;AFP aporte obligatorio;;300.0
+P02;AFP prima de seguro;;41.1
+P02;AFP comisión;;46.5
+P02;EsSalud;;270.0
+P03;Remuneración básica;;2500
+P03;Aporte ONP;;325.0
+P03;EsSalud;;200.0
+P04;Remuneración básica;;2400
+P04;Horas extras 25%;10;110
+P04;Aporte ONP;;326.3
+P04;EsSalud;;225.9
+P05;Remuneración básica;;1800
+P05;AFP aporte obligatorio;;180.0
+P05;AFP prima de seguro;;24.66
+P05;AFP comisión;;28.8
+P05;EsSalud;;162.0
+P06;Remuneración básica;;2200
+P06;Bono de producción;;150
+P06;Bono de producción;;150
+P06;Aporte ONP;;325.0
+P06;EsSalud;;225.0
+P07;Remuneración básica;;2100
+P07;AFP aporte obligatorio;;210.0
+P07;AFP prima de seguro;;28.77
+P07;AFP comisión;;30.87
+P07;EsSalud;;189.0

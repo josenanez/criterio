@@ -75,6 +75,34 @@
     "answer_days": 3650,
     "publish": false
    }
+  },
+  "mercedes": {
+   "entity": {
+    "id": "1792345678001",
+    "name": "Almacenes del Pacífico Sintéticos",
+    "country": "EC",
+    "currency": "USD"
+   },
+   "paths": {
+    "documents": "talento/1792345678001-almacenes-del-pacifico-sinteticos",
+    "state": "estado-talento/1792345678001-almacenes-del-pacifico-sinteticos"
+   },
+   "period": "2026-11",
+   "standard": {
+    "name": "onet",
+    "file": "00-referencia/onet-31-0-sintetico",
+    "importance_threshold": 3.5
+   },
+   "payroll": {
+    "concepts": {
+     "Sueldo": "basico",
+     "Aporte personal IESS": "iess_personal",
+     "Aporte patronal IESS": "iess_patronal",
+     "Horas suplementarias": "suplementaria"
+    },
+    "overtime": {},
+    "publish": false
+   }
   }
  },
  "extraccion": {
@@ -752,6 +780,26 @@
   {
    "signal": "pay_gap_unexplained",
    "key": "brecha:pt_02"
+  },
+  {
+   "signal": "salary_below_minimum",
+   "key": "minimo:x02"
+  },
+  {
+   "signal": "contribution_miscalculated",
+   "key": "aporte:x03:iess_patronal"
+  },
+  {
+   "signal": "overtime_rate_wrong",
+   "key": "recargo:x04:suplementaria"
+  },
+  {
+   "signal": "overtime_over_limit",
+   "key": "tope:x05:2026-45"
+  },
+  {
+   "signal": "employee_not_affiliated",
+   "key": "afiliacion:x06"
   }
  ]
 }

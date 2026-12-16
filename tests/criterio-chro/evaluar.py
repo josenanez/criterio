@@ -37,7 +37,7 @@ import talento as T  # noqa: E402
 MATERIAL = AQUI / "material"
 FAMILIA = json.loads((RAIZ / "families" / "criterio-chro" / "familia.json").read_text(encoding="utf-8"))
 DE = {a["id"]: {s["id"] for s in a["senales"]} for a in FAMILIA["agentes"]}
-MOTOR = {"norma": T.norma, "candido": T.candido}
+MOTOR = {"norma": T.norma, "candido": T.candido, "mercedes": T.mercedes}
 PROTEGIDO = ("14 de marzo de 1991", "femenino", "14 de março de 1991", "feminino")
 
 
@@ -56,17 +56,21 @@ def evaluar(carpeta: Path, agentes: list[str]) -> dict:
         estado = Path(tmp) / "estado"
         sembrar(clave, estado)
         for ag in agentes:
+            if ag not in clave["config"]:
+                continue          # Mercedes solo está en las entidades que traen nómina
             cfg = json.loads(json.dumps(clave["config"][ag]))
             docs = carpeta / cfg["paths"]["documents"]
             cfg.update(_docs=docs, _estado=estado, _raiz=carpeta)
             p = T.revisar_config(cfg, ag)
             if p:
                 revisar.append(f"{ag}: la configuración no pasa: {'; '.join(p)}")
-            r = MOTOR[ag](cfg, periodo, hoy)
+            r = MOTOR[ag](cfg, cfg.get("period") or periodo, hoy)
             obtenido |= {(a["signal"], a["key"]) for a in r["alertas"]}
             issues += [f"{ag}: {x}" for x in r["record_issues"]]
-            if r["no_procesado"]:
-                revisar.append(f"{ag}: no procesó {r['no_procesado']}")
+            # Las reglas de nómina por verificar no se calculan a propósito y el reporte lo dice: no es una falla.
+            no_proc = [x for x in r["no_procesado"] if x.get("archivo") != "nomina.json"]
+            if no_proc:
+                revisar.append(f"{ag}: no procesó {no_proc}")
             texto = json.dumps(r, ensure_ascii=False, default=str)
             if any(x in texto for x in PROTEGIDO):
                 revisar.append(f"{ag}: un resultado guarda el valor de un dato protegido")
@@ -77,7 +81,7 @@ def evaluar(carpeta: Path, agentes: list[str]) -> dict:
             if ag == "candido":
                 for f in T.sesgo(r, [tuple(x) for x in clave["pares"]]):
                     revisar.append(f"sesgo: {f}")
-    esperado = {(x["signal"], x["key"]) for x in clave["esperado"] if any(x["signal"] in DE[a] for a in agentes)}
+    esperado = {(x["signal"], x["key"]) for x in clave["esperado"] if any(x["signal"] in DE[a] for a in agentes if a in clave["config"])}
     return {"entidad": clave["entidad"], "pais": clave["pais"], "estandar": clave["estandar"], "control": not clave["siembra"],
             "pares": len(clave["pares"]), "esperado": esperado, "obtenido": obtenido, "revisar": revisar, "issues": issues}
 
