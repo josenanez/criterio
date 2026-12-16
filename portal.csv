@@ -358,7 +358,9 @@ fecha,pagina,vistas,usuarios
 2026-12-14,/es/agents,2,1
 2026-12-14,/es/agents/criterio-cfo,2,1
 2026-12-14,/es/agents/criterio-clo,3,1
-2026-12-15,/agents,1,0
+2026-12-15,/,1,1
+2026-12-15,/agents,4,2
 2026-12-15,/agents/criterio-ciso,0,1
 2026-12-15,/agents/criterio-ciso/analisis,0,1
 2026-12-15,/es/agents/criterio-cfo,1,1
+2026-12-16,/agents,1,1
