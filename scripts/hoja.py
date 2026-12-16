@@ -58,6 +58,18 @@ FAMILIAS = [
                      "en": ("README.md", "## Roadmap", "## The family's eight skills")}),
     _familia("ciso", {"es": ("README.es.md", "## Hoja de ruta", "## Los siete skills de la familia"),
                       "en": ("README.md", "## Roadmap", "## The family's seven skills")}),
+    _familia("chro", {"es": ("README.es.md", "## Hoja de ruta", "## Los skills de la familia"),
+                     "en": ("README.md", "## Roadmap", "## The family's skills")}),
+    _familia("cae", {"es": ("README.es.md", "## Hoja de ruta", "## Los skills de la familia"),
+                     "en": ("README.md", "## Roadmap", "## The family's skills")}),
+    _familia("cdo", {"es": ("README.es.md", "## Hoja de ruta", "## Los skills de la familia"),
+                     "en": ("README.md", "## Roadmap", "## The family's skills")}),
+    _familia("cro", {"es": ("README.es.md", "## Hoja de ruta", "## Los skills de la familia"),
+                     "en": ("README.md", "## Roadmap", "## The family's skills")}),
+    _familia("cmo", {"es": ("README.es.md", "## Hoja de ruta", "## Los skills de la familia"),
+                     "en": ("README.md", "## Roadmap", "## The family's skills")}),
+    _familia("cto", {"es": ("README.es.md", "## Hoja de ruta", "## Los skills de la familia"),
+                     "en": ("README.md", "## Roadmap", "## The family's skills")}),
 ]
 
 

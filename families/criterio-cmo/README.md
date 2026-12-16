@@ -130,6 +130,26 @@ many counts the same as one too few.** What is planted and what the material doe
 ## Roadmap
 
 <!-- hoja de ruta: generado por scripts/hoja.py desde hoja-de-ruta.json; no se edita a mano -->
+
+The family grows in increments. Each one is a version with its full test and its statistical analysis published, with the same metrics, so the evolution can be compared.
+
+| Version | Status | What goes in | Test |
+|---|---|---|---|
+| 0.1.0 | Released | **Lucía and Próspero, built, with the engine tested**<br>· The commands, their four skills and the engine, with the eleven signals: Lucía's each claim against its substantiation, each promotion against its terms and each piece and base against its approval; Próspero's each campaign against its budget, invoice, goal and platform result<br>· The ICC Code (F-01), the MRC standards (F-02) and Colombia's Consumer Statute (F-10)<br>· Retail material in Colombia, banking in Peru and consumer goods in Mexico, with two control entities | The engine against the key of all the material, with no alarm on the controls |
+| 0.2.0 | Released | **The round with the two agents**<br>· The rounds with Lucía and Próspero on all the material, with a key they never see | Each agent against the key, with the Wilson floor of decision 0020 |
+| 1.0.0 | Released | **Stable, and the launch**<br>· Round 2 with both agents on expanded material: each seeded defect more than once<br>· Extraction graded record by record<br>· The launch: stable with round 2, it opens its 1.0.0 (decision 0021) | Round 2 in Colombia, Peru and Mexico: 88 of 88 signals, 380 of 380 data items and no control with a signal |
+| 1.1.0 | Released | **Chile**<br>· An entity in insurance in Chile, with every signal seeded, run by Lucía and Próspero | Round 3 in Chile: 22 of 22 signals and 76 of 76 data items |
+| 1.2.0 | Released | **Panama**<br>· An entity in retail in Panama, with every signal seeded, run by Lucía and Próspero | Round 4 in Panama: 22 of 22 signals and 76 of 76 data items |
+| 1.3.0 | Released | **Brazil, in Portuguese**<br>· A retail entity in Brazil, in Portuguese —piece register, marketing plan, media invoices, pieces and promotion rules—, with every signal seeded, run by Lucía and Próspero | Round 5 in Brazil, in Portuguese: 22 of 22 signals and 76 of 76 data items |
+| 1.4.0 | Released | **Ecuador**<br>· A banking entity in Ecuador, with every signal seeded, run by Lucía and Próspero | Round 6 in Ecuador: 22 of 22 signals and 76 of 76 data items |
+| 1.5.0 | Released | **Google Ads, Meta and LinkedIn**<br>· Google Ads, Meta and LinkedIn Campaign Manager performance exports, media purchase orders and uploaded audiences, from real exports<br>· Platform spend against the approved budget and against what was invoiced; an uploaded audience is checked for consent even if no campaign names it | Lucía and Próspero: all three platforms over their purchase order, invoiced amounts that differ from each platform and 1 audience without consent; exactly the analyst's key; José's test with synthesised real exports (2026-12-01) |
+| 1.6.0 | Released | **More industries: telecommunications**<br>· Test material for telecommunications in Colombia, with their documents, figures and situations<br>· An operator's vocabulary in tables, documents and file names | Lucía and Próspero: 22 of 22 signals, none extra |
+| 1.7.0 | Released | **Published prices**<br>· Lucía compares every rate, cost or fee a piece publishes with the rate sheet in force on the publication date<br>· The price-check command, with its pricing-disclosure skill | The engine against the key for the entities: 205 signals raised, none missed; the round with the agent is pending |
+| 1.8.0 | Released | **Conversion attribution**<br>· Próspero attributes each conversion to a single campaign under the policy's rule —last or first touch— and flags a conversion two campaigns claim and one with no campaign from the plan<br>· The attribution-check command, with its attribution-record skill; campaigns-setup asks for the rule | The engine against the key of the material's entities, with seeded conversions; focused round with the agents |
+| 1.9.0 | Released | **The report in English**<br>· With report.language set to en, the engine writes the report in English: the text, the tables, the signal names and the statuses. Signals, amounts and keys do not change language<br>· The setup takes the language from the conversation and states it in the summary; it is not one more question | The material evaluations in English, identical to Spanish (tests/idioma.py), and a round with the session in English |
+| 2.0.0 | Released | **Canada and the first real packages**<br>· Canada and the United States join the country register<br>· The family processes real packages from 12 companies in 12 countries, produced from their own systems and anonymized by them | Real packages from 12 companies: 360 of 360 declared situations. Details in tests/evidencias/reales |
+| Increment 14 | Next | **Each country's law**<br>· Law 2300 of 2023, what Law 1581 requires for marketing, and the advertising law of Mexico, Peru and Brazil, verified | Their material and their round |
+
 <!-- /hoja de ruta -->
 
 ## The family's skills
