@@ -146,11 +146,45 @@ def escribir(check: bool) -> int:
     return 1 if malos else 0
 
 
+def evolucion(minimo: int = 12) -> list[dict]:
+    """El costo del mismo comando sobre la misma entidad, de su primera corrida publicada a la última.
+
+    Por familia: la mediana del cambio entre pares (comando, carpeta) que corrieron en dos rondas distintas, y
+    las medianas de tokens de la primera y de la última. Cuenta solo la primera corrida de cada comando en su
+    ronda (no `repetidas/`) y solo las que terminaron bien. Una familia con menos de `minimo` pares no tiene
+    comparación suficiente y sale sin cambio.
+    """
+    import re
+    import statistics as st
+    out = []
+    for d in sorted((RAIZ / "tests" / "evidencias" / "familias").iterdir()):
+        corr: dict = {}
+        for f in d.glob("ronda-*/*/salidas/*.json"):
+            r = int(re.search(r"ronda-(\d+)", str(f)).group(1))
+            try:
+                x = json.loads(f.read_text(encoding="utf-8"))
+            except ValueError:
+                continue
+            if x.get("estado") == "success" and x.get("tokens"):
+                corr.setdefault((x["comando"], f.parent.parent.name), []).append((r, x["tokens"]))
+        pares = [(v[0][1], v[-1][1]) for v in (sorted(v) for v in corr.values()) if v[0][0] != v[-1][0]]
+        fila = {"familia": d.name, "pares": len(pares)}
+        if len(pares) >= minimo:
+            fila |= {"cambio_pct": round(100 * (st.median(b / a for a, b in pares) - 1)),
+                     "primera": round(st.median(a for a, _ in pares)), "ultima": round(st.median(b for _, b in pares))}
+        out.append(fila)
+    return out
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--check", action="store_true")
     ap.add_argument("--linea-base", metavar="FAMILIA")
+    ap.add_argument("--evolucion", action="store_true", help="el costo del mismo comando, de la primera ronda a la última")
     a = ap.parse_args()
+    if a.evolucion:
+        print(json.dumps(evolucion(), ensure_ascii=False, indent=1))
+        sys.exit(0)
     if a.linea_base:
         fam = RAIZ / "families" / f"criterio-{a.linea_base}"
         if not (fam / "familia.json").is_file():
