@@ -144,6 +144,22 @@
   "tokens_m": 5.16
  },
  {
+  "paquete": "CDO-US-01",
+  "familia": "cdo",
+  "pais": "US",
+  "industria": "manufactura",
+  "periodo": "2026-10",
+  "declaradas": 46,
+  "encontradas": 46,
+  "no_encontradas": {},
+  "fuera": {
+   "term_not_in_glossary": 1
+  },
+  "umbrales_sin_politica": [],
+  "ronda_enfocada": false,
+  "tokens_m": 5.18
+ },
+ {
   "paquete": "CISO-AR-04",
   "familia": "ciso",
   "pais": "AR",
@@ -170,6 +186,32 @@
   ],
   "ronda_enfocada": false,
   "tokens_m": 9.7
+ },
+ {
+  "paquete": "CISO-CA-01",
+  "familia": "ciso",
+  "pais": "CA",
+  "industria": "cooperativas",
+  "periodo": "2026-10",
+  "declaradas": 70,
+  "encontradas": 70,
+  "no_encontradas": {},
+  "fuera": {
+   "access_review_overdue": 25,
+   "backup_gap_over_rpo": 27,
+   "control_without_evidence": 1,
+   "kev_past_due": 2,
+   "restore_test_overdue": 24,
+   "vuln_past_sla": 8
+  },
+  "umbrales_sin_politica": [
+   "identity.guest_inactive_days",
+   "incident.dwell_days",
+   "incident.scope_days",
+   "incident.extortion_alert_days"
+  ],
+  "ronda_enfocada": true,
+  "tokens_m": 11.49
  },
  {
   "paquete": "CISO-CR-05",
@@ -532,5 +574,21 @@
   "umbrales_sin_politica": [],
   "ronda_enfocada": false,
   "tokens_m": 5.75
+ },
+ {
+  "paquete": "CMO-US-01",
+  "familia": "cmo",
+  "pais": "US",
+  "industria": "cooperativas",
+  "periodo": "2026-10",
+  "declaradas": 30,
+  "encontradas": 30,
+  "no_encontradas": {},
+  "fuera": {
+   "claim_without_substantiation": 12
+  },
+  "umbrales_sin_politica": [],
+  "ronda_enfocada": false,
+  "tokens_m": 5.52
  }
 ]

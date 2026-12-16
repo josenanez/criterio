@@ -114,3 +114,15 @@ The most expensive: `appetite-setup` 828k · `events-setup` 818k · `appetite-sc
 
 No lever recorded since the baseline.
 <!-- /eficiencia -->
+
+<!-- cobertura · generado por scripts/cobertura.py desde la evidencia (decisión 0040); no se edita a mano -->
+## Coverage, in every test
+
+Every test of this family opens at least one country or industry its agents had not tested, in the order of the pyramid across all families: what the fewest families have comes first ([decision 0040](../../docs/decisions/0040-la-cobertura-en-cada-prueba.md)). A round that opens nothing —a verification, a fix— carries its justification in `cobertura.json`, or verification fails.
+
+- **Countries tested:** 12 of 14: Colombia, Ecuador, Peru, Chile, Mexico, Brazil, Argentina, Panama, Guatemala, Costa Rica, Honduras, Paraguay.
+- **Industries tested:** 6 of 15: banking, credit unions, insurance, mining, oil & gas, energy.
+- **Missing, in pyramid order:** United States (3 of 11 families), Canada (3 of 11 families); public sector (5 of 11), telecommunications (5 of 11), construction (6 of 11), logistics (6 of 11), health (6 of 11), manufacturing (7 of 11), technology (7 of 11), services (7 of 11), retail (9 of 11).
+- **The next test includes at least one of these cells:** United States · public sector; Canada · telecommunications; United States · construction.
+
+<!-- /cobertura -->

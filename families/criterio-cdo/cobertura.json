@@ -1,0 +1,6 @@
+{
+ "nota": "La regla de la decisión 0040: desde esta ronda, cada ronda de la familia abre al menos un país o una industria que sus agentes no habían probado, o trae su justificación aquí, por número de ronda. La pirámide y la sección del DISENO las escribe scripts/cobertura.py.",
+ "desde_ronda": 13,
+ "fecha": "2026-12-16",
+ "justificaciones": {}
+}

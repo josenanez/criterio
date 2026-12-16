@@ -111,3 +111,15 @@ Lo más caro: `claims-setup` 974 mil · `claims-scan` 717 mil · `campaigns-setu
 
 Ninguna palanca registrada desde la línea base.
 <!-- /eficiencia -->
+
+<!-- cobertura · generado por scripts/cobertura.py desde la evidencia (decisión 0040); no se edita a mano -->
+## La cobertura, en cada prueba
+
+Cada prueba de esta familia abre al menos un país o una industria que sus agentes no habían probado, en el orden de la pirámide de todas las familias: primero lo que menos familias tienen ([decisión 0040](../../docs/decisions/0040-la-cobertura-en-cada-prueba.md)). Una ronda que no abre nada —una verificación, una corrección— lleva su justificación en `cobertura.json`, o la verificación falla.
+
+- **Países probados:** 14 de 14: Colombia, Ecuador, Perú, Chile, México, Brasil, Argentina, Panamá, Guatemala, Costa Rica, Honduras, Paraguay, Estados Unidos, Canadá.
+- **Industrias probadas:** 12 de 15: banca, cooperativas, seguros, retail, manufactura, energía, construcción, logística, telecomunicaciones, tecnología, salud, servicios.
+- **Faltan, en el orden de la pirámide:** ningún país; sector público (5 de 11), minería (6 de 11), oil & gas (7 de 11).
+- **La próxima prueba lleva al menos una de estas celdas:** Estados Unidos · sector público; Canadá · minería; Argentina · oil & gas.
+
+<!-- /cobertura -->

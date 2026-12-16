@@ -148,3 +148,15 @@ The most expensive: `remediation-setup` 891k · `work-setup` 885k · `plan-setup
 
 No lever recorded since the baseline.
 <!-- /eficiencia -->
+
+<!-- cobertura · generado por scripts/cobertura.py desde la evidencia (decisión 0040); no se edita a mano -->
+## Coverage, in every test
+
+Every test of this family opens at least one country or industry its agents had not tested, in the order of the pyramid across all families: what the fewest families have comes first ([decision 0040](../../docs/decisions/0040-la-cobertura-en-cada-prueba.md)). A round that opens nothing —a verification, a fix— carries its justification in `cobertura.json`, or verification fails.
+
+- **Countries tested:** 7 of 14: Colombia, Ecuador, Peru, Chile, Mexico, Brazil, Panama.
+- **Industries tested:** 7 of 15: banking, credit unions, insurance, public sector, manufacturing, mining, energy.
+- **Missing, in pyramid order:** United States (3 of 11 families), Canada (3 of 11 families), Argentina (6 of 11 families), Guatemala (6 of 11 families), Costa Rica (6 of 11 families), Honduras (6 of 11 families), Paraguay (6 of 11 families); telecommunications (5 of 11), construction (6 of 11), logistics (6 of 11), health (6 of 11), oil & gas (7 of 11), technology (7 of 11), services (7 of 11), retail (9 of 11).
+- **The next test includes at least one of these cells:** United States · telecommunications; Canada · construction; Argentina · logistics.
+
+<!-- /cobertura -->

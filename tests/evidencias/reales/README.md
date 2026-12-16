@@ -11,10 +11,10 @@ Fuente de todas las cifras: [resumen.json](resumen.json), que sale de la calific
 
 | Familia | Paquetes | Países | Industrias | Encontradas | Fuera de la declaración | Tokens |
 |---|---:|---:|---:|---:|---:|---:|
-| CDO | 9 | 9 | 8 | 414 de 414 | 9 | 53,49 M |
-| CISO | 7 | 7 | 7 | 469 de 490 | 614 | 68,36 M |
-| CMO | 12 | 12 | 9 | 360 de 360 | 28 | 64,25 M |
-| **Total** | **28** | **13** | **13** | **1.243 de 1.264** | **651** | **186,10 M** |
+| CDO | 10 | 10 | 8 | 460 de 460 | 10 | 58,67 M |
+| CISO | 8 | 8 | 7 | 539 de 560 | 701 | 79,85 M |
+| CMO | 13 | 13 | 9 | 390 de 390 | 40 | 69,77 M |
+| **Total** | **31** | **13** | **13** | **1.389 de 1.410** | **751** | **208,29 M** |
 
 ## Por paquete
 
@@ -29,7 +29,9 @@ Fuente de todas las cifras: [resumen.json](resumen.json), que sale de la calific
 | CDO-MX-10 | México | minería | 46 de 46 | — | 1 | 5,80 M |
 | CDO-PE-09 | Perú | manufactura | 46 de 46 | — | 1 | 6,17 M |
 | CDO-PY-07 | Paraguay | sector público | 46 de 46 | — | 1 | 5,16 M |
+| CDO-US-01 | Estados Unidos | manufactura | 46 de 46 | — | 1 | 5,18 M |
 | CISO-AR-04 | Argentina | cooperativas | 67 de 70 | `extortion_deadline_without_decision` (1), `intrusion_dwell_over_threshold` (2) | 86 | 9,70 M |
+| CISO-CA-01 | Canadá | cooperativas | 70 de 70 | — | 87 | 11,49 M |
 | CISO-CR-05 | Costa Rica | seguros | 67 de 70 | `extortion_deadline_without_decision` (1), `intrusion_dwell_over_threshold` (2) | 86 | 9,50 M |
 | CISO-EC-02 | Ecuador | manufactura | 67 de 70 | `extortion_deadline_without_decision` (1), `intrusion_dwell_over_threshold` (2) | 94 | 9,53 M |
 | CISO-HN-06 | Honduras | sector público | 67 de 70 | `extortion_deadline_without_decision` (1), `intrusion_dwell_over_threshold` (2) | 86 | 8,73 M |
@@ -48,6 +50,7 @@ Fuente de todas las cifras: [resumen.json](resumen.json), que sale de la calific
 | CMO-PA-13 | Panamá | logística | 30 de 30 | — | 3 | 5,18 M |
 | CMO-PE-09 | Perú | seguros | 30 de 30 | — | 3 | 5,65 M |
 | CMO-PY-07 | Paraguay | servicios | 30 de 30 | — | 3 | 5,75 M |
+| CMO-US-01 | Estados Unidos | cooperativas | 30 de 30 | — | 12 | 5,52 M |
 
 ## Lo declarado que no salió, y por qué
 
@@ -62,12 +65,13 @@ Cada hallazgo cita su archivo y su fila, y vuelve a su empresa para que confirme
 
 | Familia | Señal | Hallazgos | Paquetes |
 |---|---|---:|---:|
-| CDO | `term_not_in_glossary` | 9 | 9 |
-| CISO | `backup_gap_over_rpo` | 190 | 7 |
-| CISO | `access_review_overdue` | 180 | 7 |
-| CISO | `restore_test_overdue` | 169 | 7 |
-| CISO | `vuln_past_sla` | 56 | 7 |
-| CISO | `kev_past_due` | 14 | 7 |
+| CDO | `term_not_in_glossary` | 10 | 10 |
+| CISO | `backup_gap_over_rpo` | 217 | 8 |
+| CISO | `access_review_overdue` | 205 | 8 |
+| CISO | `restore_test_overdue` | 193 | 8 |
+| CISO | `vuln_past_sla` | 64 | 8 |
+| CISO | `kev_past_due` | 16 | 8 |
 | CISO | `control_evidence_stale` | 4 | 1 |
+| CISO | `control_without_evidence` | 1 | 1 |
 | CISO | `third_party_assessment_overdue` | 1 | 1 |
-| CMO | `claim_without_substantiation` | 28 | 12 |
+| CMO | `claim_without_substantiation` | 40 | 13 |

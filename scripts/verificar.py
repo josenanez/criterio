@@ -131,6 +131,8 @@ PUERTAS = [
      "Que cada familia tenga su línea base de costo, que ningún comando suba más de 10 % sin razón escrita y que su diseño lo diga (decisión 0039)"),
     ("estructura", [sys.executable, str(RAIZ / "scripts/paquetes_reales.py"), "--check"],
      "Que la evidencia de los paquetes reales salga de su resumen"),
+    ("estructura", [sys.executable, str(RAIZ / "scripts/cobertura.py"), "--check"],
+     "Que cada ronda abra un país o una industria nueva para su familia, o lo justifique, y que el diseño de cada familia muestre su pirámide (decisión 0040)"),
     ("estructura", [sys.executable, str(RAIZ / "scripts/youtube.py"), "--check"],
      "Que el catálogo de YouTube salga de los videos publicados, sus transcripciones y las familias, y cumpla las reglas de YouTube"),
     ("estructura", [sys.executable, str(RAIZ / "scripts/carpetas.py"), "--check"],

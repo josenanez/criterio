@@ -229,7 +229,24 @@ def armar(a) -> int:
         if getattr(a, nombre):
             (carpeta / f"{nombre}.txt").write_text("\n".join(getattr(a, nombre)) + "\n", encoding="utf-8")
     print(f"armado: {a.entidad} en {espacio}")
+    print(celda(a.familia, json.loads((origen / "clave.json").read_text(encoding="utf-8"))))
     return 0
+
+
+def celda(sigla: str, clave: dict) -> str:
+    """Lo que abre la ronda en la pirámide de su familia (decisión 0040): el país o la industria que la familia no tenía."""
+    if sigla == "pmo":
+        return "cobertura: la PMO va por muestreo (decisión 0040)"
+    sys.path.insert(0, str(RAIZ / "scripts"))
+    import cobertura as C
+    f = C.piramide()["familias"][sigla]
+    ind = C.industria(clave.get("industria"))
+    abre = [x for x, tiene in ((clave.get("pais"), f["paises"]), (ind, f["industrias"])) if x and x not in tiene]
+    if abre:
+        return f"cobertura: abre {' y '.join(abre)} para {sigla.upper()}"
+    sig = ", ".join(f"{c} · {i}" for c, i in C.siguiente(C.piramide(), sigla))
+    return (f"cobertura: no abre ninguna celda de {sigla.upper()}; si la ronda no trae otra entidad que la abra, escribe su "
+            f"justificación en families/criterio-{sigla}/cobertura.json. Lo siguiente: {sig}")
 
 
 # El marketplace de donde se instala la ronda. Por omisión, «criterio»; para probar una rama sin

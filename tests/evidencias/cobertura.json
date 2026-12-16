@@ -1,0 +1,462 @@
+{
+ "familias": {
+  "cae": {
+   "paises": [
+    "CO",
+    "EC",
+    "PE",
+    "CL",
+    "MX",
+    "BR",
+    "PA"
+   ],
+   "industrias": [
+    "banca",
+    "cooperativas",
+    "seguros",
+    "publica",
+    "manufactura",
+    "mineria",
+    "energia"
+   ],
+   "faltan_paises": [
+    "US",
+    "CA",
+    "AR",
+    "GT",
+    "CR",
+    "HN",
+    "PY"
+   ],
+   "faltan_industrias": [
+    "telecomunicaciones",
+    "construccion",
+    "logistica",
+    "salud",
+    "oil-gas",
+    "tecnologia",
+    "servicios",
+    "retail"
+   ]
+  },
+  "cco": {
+   "paises": [
+    "CO",
+    "EC",
+    "PE",
+    "CL",
+    "MX",
+    "BR",
+    "PA"
+   ],
+   "industrias": [
+    "retail",
+    "manufactura",
+    "logistica",
+    "telecomunicaciones",
+    "tecnologia",
+    "servicios"
+   ],
+   "faltan_paises": [
+    "US",
+    "CA",
+    "AR",
+    "GT",
+    "CR",
+    "HN",
+    "PY"
+   ],
+   "faltan_industrias": [
+    "seguros",
+    "publica",
+    "mineria",
+    "construccion",
+    "salud",
+    "oil-gas",
+    "energia",
+    "cooperativas",
+    "banca"
+   ]
+  },
+  "cdo": {
+   "paises": [
+    "CO",
+    "EC",
+    "PE",
+    "CL",
+    "MX",
+    "BR",
+    "AR",
+    "PA",
+    "GT",
+    "CR",
+    "HN",
+    "PY",
+    "US",
+    "CA"
+   ],
+   "industrias": [
+    "banca",
+    "cooperativas",
+    "seguros",
+    "publica",
+    "retail",
+    "manufactura",
+    "mineria",
+    "oil-gas",
+    "energia",
+    "construccion",
+    "logistica",
+    "telecomunicaciones",
+    "tecnologia",
+    "salud",
+    "servicios"
+   ],
+   "faltan_paises": [],
+   "faltan_industrias": []
+  },
+  "cfo": {
+   "paises": [
+    "CO",
+    "EC",
+    "PE",
+    "CL",
+    "MX",
+    "BR",
+    "AR",
+    "PA",
+    "GT",
+    "CR",
+    "HN",
+    "PY"
+   ],
+   "industrias": [
+    "banca",
+    "cooperativas",
+    "retail",
+    "mineria",
+    "oil-gas",
+    "energia",
+    "construccion",
+    "logistica",
+    "servicios"
+   ],
+   "faltan_paises": [
+    "US",
+    "CA"
+   ],
+   "faltan_industrias": [
+    "seguros",
+    "publica",
+    "telecomunicaciones",
+    "salud",
+    "manufactura",
+    "tecnologia"
+   ]
+  },
+  "chro": {
+   "paises": [
+    "CO",
+    "EC",
+    "PE",
+    "CL",
+    "MX",
+    "BR",
+    "PA"
+   ],
+   "industrias": [
+    "banca",
+    "retail",
+    "manufactura",
+    "oil-gas",
+    "tecnologia",
+    "salud",
+    "servicios"
+   ],
+   "faltan_paises": [
+    "US",
+    "CA",
+    "AR",
+    "GT",
+    "CR",
+    "HN",
+    "PY"
+   ],
+   "faltan_industrias": [
+    "seguros",
+    "publica",
+    "telecomunicaciones",
+    "mineria",
+    "construccion",
+    "logistica",
+    "energia",
+    "cooperativas"
+   ]
+  },
+  "ciso": {
+   "paises": [
+    "CO",
+    "EC",
+    "PE",
+    "CL",
+    "MX",
+    "BR",
+    "AR",
+    "PA",
+    "GT",
+    "CR",
+    "HN",
+    "PY",
+    "US",
+    "CA"
+   ],
+   "industrias": [
+    "banca",
+    "cooperativas",
+    "seguros",
+    "publica",
+    "retail",
+    "manufactura",
+    "mineria",
+    "oil-gas",
+    "energia",
+    "construccion",
+    "logistica",
+    "telecomunicaciones",
+    "tecnologia",
+    "salud",
+    "servicios"
+   ],
+   "faltan_paises": [],
+   "faltan_industrias": []
+  },
+  "clo": {
+   "paises": [
+    "CO",
+    "EC",
+    "PE",
+    "CL",
+    "MX",
+    "BR",
+    "AR",
+    "PA",
+    "GT",
+    "CR",
+    "HN",
+    "PY"
+   ],
+   "industrias": [
+    "banca",
+    "cooperativas",
+    "publica",
+    "retail",
+    "mineria",
+    "oil-gas",
+    "construccion",
+    "salud"
+   ],
+   "faltan_paises": [
+    "US",
+    "CA"
+   ],
+   "faltan_industrias": [
+    "seguros",
+    "telecomunicaciones",
+    "logistica",
+    "manufactura",
+    "energia",
+    "tecnologia",
+    "servicios"
+   ]
+  },
+  "cmo": {
+   "paises": [
+    "CO",
+    "EC",
+    "PE",
+    "CL",
+    "MX",
+    "BR",
+    "AR",
+    "PA",
+    "GT",
+    "CR",
+    "HN",
+    "PY",
+    "US",
+    "CA"
+   ],
+   "industrias": [
+    "banca",
+    "cooperativas",
+    "seguros",
+    "retail",
+    "manufactura",
+    "energia",
+    "construccion",
+    "logistica",
+    "telecomunicaciones",
+    "tecnologia",
+    "salud",
+    "servicios"
+   ],
+   "faltan_paises": [],
+   "faltan_industrias": [
+    "publica",
+    "mineria",
+    "oil-gas"
+   ]
+  },
+  "cro": {
+   "paises": [
+    "CO",
+    "EC",
+    "PE",
+    "CL",
+    "MX",
+    "BR",
+    "AR",
+    "PA",
+    "GT",
+    "CR",
+    "HN",
+    "PY"
+   ],
+   "industrias": [
+    "banca",
+    "cooperativas",
+    "seguros",
+    "mineria",
+    "oil-gas",
+    "energia"
+   ],
+   "faltan_paises": [
+    "US",
+    "CA"
+   ],
+   "faltan_industrias": [
+    "publica",
+    "telecomunicaciones",
+    "construccion",
+    "logistica",
+    "salud",
+    "manufactura",
+    "tecnologia",
+    "servicios",
+    "retail"
+   ]
+  },
+  "cto": {
+   "paises": [
+    "CO",
+    "EC",
+    "PE",
+    "CL",
+    "MX",
+    "BR",
+    "PA"
+   ],
+   "industrias": [
+    "banca",
+    "publica",
+    "retail",
+    "oil-gas",
+    "energia",
+    "construccion",
+    "logistica",
+    "telecomunicaciones",
+    "tecnologia",
+    "salud",
+    "servicios"
+   ],
+   "faltan_paises": [
+    "US",
+    "CA",
+    "AR",
+    "GT",
+    "CR",
+    "HN",
+    "PY"
+   ],
+   "faltan_industrias": [
+    "seguros",
+    "mineria",
+    "manufactura",
+    "cooperativas"
+   ]
+  },
+  "ea": {
+   "paises": [
+    "CO",
+    "EC",
+    "PE",
+    "CL",
+    "MX",
+    "BR",
+    "PA"
+   ],
+   "industrias": [
+    "banca",
+    "cooperativas",
+    "retail",
+    "manufactura",
+    "tecnologia"
+   ],
+   "faltan_paises": [
+    "US",
+    "CA",
+    "AR",
+    "GT",
+    "CR",
+    "HN",
+    "PY"
+   ],
+   "faltan_industrias": [
+    "seguros",
+    "publica",
+    "telecomunicaciones",
+    "mineria",
+    "construccion",
+    "logistica",
+    "salud",
+    "oil-gas",
+    "energia",
+    "servicios"
+   ]
+  }
+ },
+ "por_pais": {
+  "CO": 11,
+  "EC": 11,
+  "PE": 11,
+  "CL": 11,
+  "MX": 11,
+  "BR": 11,
+  "AR": 6,
+  "PA": 11,
+  "GT": 6,
+  "CR": 6,
+  "HN": 6,
+  "PY": 6,
+  "US": 3,
+  "CA": 3
+ },
+ "por_industria": {
+  "banca": 10,
+  "cooperativas": 8,
+  "seguros": 5,
+  "publica": 5,
+  "retail": 9,
+  "manufactura": 7,
+  "mineria": 6,
+  "oil-gas": 7,
+  "energia": 7,
+  "construccion": 6,
+  "logistica": 6,
+  "telecomunicaciones": 5,
+  "tecnologia": 7,
+  "salud": 6,
+  "servicios": 7
+ },
+ "total_familias": 11
+}

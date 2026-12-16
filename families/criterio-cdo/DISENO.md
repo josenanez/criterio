@@ -117,3 +117,15 @@ The most expensive: `governance-setup` 818k · `lineage-setup` 746k · `lineage-
 
 No lever recorded since the baseline.
 <!-- /eficiencia -->
+
+<!-- cobertura · generado por scripts/cobertura.py desde la evidencia (decisión 0040); no se edita a mano -->
+## Coverage, in every test
+
+Every test of this family opens at least one country or industry its agents had not tested, in the order of the pyramid across all families: what the fewest families have comes first ([decision 0040](../../docs/decisions/0040-la-cobertura-en-cada-prueba.md)). A round that opens nothing —a verification, a fix— carries its justification in `cobertura.json`, or verification fails.
+
+- **Countries tested:** 14 of 14: Colombia, Ecuador, Peru, Chile, Mexico, Brazil, Argentina, Panama, Guatemala, Costa Rica, Honduras, Paraguay, United States, Canada.
+- **Industries tested:** 15 of 15: banking, credit unions, insurance, public sector, retail, manufacturing, mining, oil & gas, energy, construction, logistics, telecommunications, technology, health, services.
+- **Missing, in pyramid order:** no country; no industry.
+- **The next test includes at least one of these cells:** United States · insurance; Canada · public sector; Argentina · telecommunications.
+
+<!-- /cobertura -->

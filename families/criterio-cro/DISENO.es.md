@@ -114,3 +114,15 @@ Lo más caro: `appetite-setup` 828 mil · `events-setup` 818 mil · `appetite-sc
 
 Ninguna palanca registrada desde la línea base.
 <!-- /eficiencia -->
+
+<!-- cobertura · generado por scripts/cobertura.py desde la evidencia (decisión 0040); no se edita a mano -->
+## La cobertura, en cada prueba
+
+Cada prueba de esta familia abre al menos un país o una industria que sus agentes no habían probado, en el orden de la pirámide de todas las familias: primero lo que menos familias tienen ([decisión 0040](../../docs/decisions/0040-la-cobertura-en-cada-prueba.md)). Una ronda que no abre nada —una verificación, una corrección— lleva su justificación en `cobertura.json`, o la verificación falla.
+
+- **Países probados:** 12 de 14: Colombia, Ecuador, Perú, Chile, México, Brasil, Argentina, Panamá, Guatemala, Costa Rica, Honduras, Paraguay.
+- **Industrias probadas:** 6 de 15: banca, cooperativas, seguros, minería, oil & gas, energía.
+- **Faltan, en el orden de la pirámide:** Estados Unidos (3 de 11 familias), Canadá (3 de 11 familias); sector público (5 de 11), telecomunicaciones (5 de 11), construcción (6 de 11), logística (6 de 11), salud (6 de 11), manufactura (7 de 11), tecnología (7 de 11), servicios (7 de 11), retail (9 de 11).
+- **La próxima prueba lleva al menos una de estas celdas:** Estados Unidos · sector público; Canadá · telecomunicaciones; Estados Unidos · construcción.
+
+<!-- /cobertura -->

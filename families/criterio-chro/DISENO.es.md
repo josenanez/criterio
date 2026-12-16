@@ -176,3 +176,15 @@ Lo más caro: `talent-setup` 1.192 mil · `roles-setup` 1.027 mil · `roles-scan
 
 Ninguna palanca registrada desde la línea base.
 <!-- /eficiencia -->
+
+<!-- cobertura · generado por scripts/cobertura.py desde la evidencia (decisión 0040); no se edita a mano -->
+## La cobertura, en cada prueba
+
+Cada prueba de esta familia abre al menos un país o una industria que sus agentes no habían probado, en el orden de la pirámide de todas las familias: primero lo que menos familias tienen ([decisión 0040](../../docs/decisions/0040-la-cobertura-en-cada-prueba.md)). Una ronda que no abre nada —una verificación, una corrección— lleva su justificación en `cobertura.json`, o la verificación falla.
+
+- **Países probados:** 7 de 14: Colombia, Ecuador, Perú, Chile, México, Brasil, Panamá.
+- **Industrias probadas:** 7 de 15: banca, retail, manufactura, oil & gas, tecnología, salud, servicios.
+- **Faltan, en el orden de la pirámide:** Estados Unidos (3 de 11 familias), Canadá (3 de 11 familias), Argentina (6 de 11 familias), Guatemala (6 de 11 familias), Costa Rica (6 de 11 familias), Honduras (6 de 11 familias), Paraguay (6 de 11 familias); seguros (5 de 11), sector público (5 de 11), telecomunicaciones (5 de 11), minería (6 de 11), construcción (6 de 11), logística (6 de 11), energía (7 de 11), cooperativas (8 de 11).
+- **La próxima prueba lleva al menos una de estas celdas:** Estados Unidos · seguros; Canadá · sector público; Argentina · telecomunicaciones.
+
+<!-- /cobertura -->

@@ -273,3 +273,15 @@ Lo más caro: `resilience-setup` 1.150 mil · `security-setup` 1.099 mil · `sec
 
 Ninguna palanca registrada desde la línea base.
 <!-- /eficiencia -->
+
+<!-- cobertura · generado por scripts/cobertura.py desde la evidencia (decisión 0040); no se edita a mano -->
+## La cobertura, en cada prueba
+
+Cada prueba de esta familia abre al menos un país o una industria que sus agentes no habían probado, en el orden de la pirámide de todas las familias: primero lo que menos familias tienen ([decisión 0040](../../docs/decisions/0040-la-cobertura-en-cada-prueba.md)). Una ronda que no abre nada —una verificación, una corrección— lleva su justificación en `cobertura.json`, o la verificación falla.
+
+- **Países probados:** 14 de 14: Colombia, Ecuador, Perú, Chile, México, Brasil, Argentina, Panamá, Guatemala, Costa Rica, Honduras, Paraguay, Estados Unidos, Canadá.
+- **Industrias probadas:** 15 de 15: banca, cooperativas, seguros, sector público, retail, manufactura, minería, oil & gas, energía, construcción, logística, telecomunicaciones, tecnología, salud, servicios.
+- **Faltan, en el orden de la pirámide:** ningún país; ninguna industria.
+- **La próxima prueba lleva al menos una de estas celdas:** Estados Unidos · seguros; Canadá · sector público; Argentina · telecomunicaciones.
+
+<!-- /cobertura -->
