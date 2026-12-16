@@ -1426,16 +1426,29 @@ def mercedes(cfg: dict, periodo: str, hoy: dt.date) -> dict:
 
     # La nómina por empleado y por concepto, con los conceptos que no se reconocen.
     filas: dict[str, list] = {}
+    crudas: dict[str, list] = {}      # las filas de conceptos sin equivalencia, por empleado
     sin_rol: set[str] = set()
     for x in nm.filas:
         rol = _rol_concepto(cfg, x["concepto"])
         if not rol:
             sin_rol.add(x["concepto"])
+            crudas.setdefault(x["empleado"], []).append({**x, "v": numero(x["valor"]) or 0.0, "q": numero(x.get("cantidad")), "cita": nm.cita(x, docs)})
             continue
         filas.setdefault(x["empleado"], []).append({**x, "rol": rol, "v": numero(x["valor"]) or 0.0, "q": numero(x.get("cantidad")),
                                                     "cita": nm.cita(x, docs)})
     if sin_rol:
         no_proc.append({"archivo": rel(nm.ruta, docs), "motivo": tx('conceptos sin equivalencia (payroll.concepts): {0}; no entran al cálculo', ', '.join(sorted(sin_rol)))})
+
+    # Un aporte se compara solo si la nómina lo trae: hay exportaciones que dejan los del empleador solo
+    # en la planilla. Y a quien tiene un concepto sin equivalencia no se le comparan los aportes ni la
+    # base, porque ese concepto puede ser salario o no.
+    presentes = {f["rol"] for fs in filas.values() for f in fs}
+    dudosos = set(crudas)
+    ausentes = sorted(k for k, r_ in ((R.get("aportes") or {}).get("conceptos") or {}).items() if r_.get("estado") == "verificada" and k not in presentes)
+    if ausentes:
+        no_proc.append({"archivo": rel(nm.ruta, docs), "motivo": tx('la nómina no trae estos aportes, así que no se comparan: {0}', ', '.join(ausentes))})
+    if dudosos:
+        no_proc.append({"archivo": rel(nm.ruta, docs), "motivo": tx('{0}: tienen conceptos sin equivalencia; no se comparan sus aportes ni su base de cotización', ', '.join(sorted(dudosos)))})
 
     def activo(e: dict) -> tuple[dt.date, dt.date] | None:
         i, r = fecha(e.get("ingreso")) or d0, fecha(e.get("retiro"))
@@ -1471,7 +1484,8 @@ def mercedes(cfg: dict, periodo: str, hoy: dt.date) -> dict:
             base = max(base, smin * b["piso_minimos"] * dias / 30)
         if smin and b.get("tope_minimos"):
             base = min(base, smin * b["tope_minimos"])
-        bases[eid] = base
+        if eid not in dudosos:
+            bases[eid] = base
         sistema = norm(e.get("sistema"))
         # La exoneración (Colombia, E.T. art. 114-1): por quien devenga menos de 10 SMMLV, la entidad
         # exonerada no paga salud del empleador, SENA ni ICBF. Si no se sabe si lo está, no se comparan.
@@ -1485,7 +1499,7 @@ def mercedes(cfg: dict, periodo: str, hoy: dt.date) -> dict:
         for k, regla in (ap.get("conceptos") or {}).items():
             if regla.get("si_sistema") and regla["si_sistema"] != sistema:
                 continue
-            if regla.get("estado") != "verificada" or k in exento:
+            if regla.get("estado") != "verificada" or k in exento or k not in presentes or eid in dudosos:
                 continue
             base_k = min(base, regla["tope"]) if regla.get("tope") else base
             if regla.get("base") == "nomina":
@@ -1500,7 +1514,7 @@ def mercedes(cfg: dict, periodo: str, hoy: dt.date) -> dict:
                 c = [f["cita"] for f in filas[eid] if f["rol"] == k] or [cita_e]
                 al.append(alerta("contribution_miscalculated", tx('{0} · {1}: se liquidaron {2:,.2f}; con la tasa del {3:g} % sobre la base de {4:,.2f} son {5:,.2f}', eid, k, pagado, regla['tasa'] * 100, base_k, esperado),
                                  c + [_norma(regla)], monto=esperado - pagado, clave=f"aporte:{N.norm(eid)}:{k}"))
-        if pais == "PE" and sistema == "afp" and (ap.get("comision_afp") or {}).get(norm(e.get("afp"))):
+        if pais == "PE" and sistema == "afp" and "afp_comision" in presentes and eid not in dudosos and (ap.get("comision_afp") or {}).get(norm(e.get("afp"))):
             tasa = ap["comision_afp"][norm(e.get("afp"))]
             esperado, pagado = round(min(base, 12672.65) * tasa, 2), suma(eid, {"afp_comision"})
             if abs(pagado - esperado) > max(1.0, 0.005 * esperado):
@@ -1516,8 +1530,9 @@ def mercedes(cfg: dict, periodo: str, hoy: dt.date) -> dict:
             al.append(alerta("paid_after_termination", tx('{0}: se retiró el {1} y se le pagaron {2:,.2f} de básico, más que los {3} días que trabajó', eid, e.get('retiro'), suma(eid, {'basico'}), dias),
                              [cita_e] + [f["cita"] for f in filas[eid] if f["rol"] == "basico"], monto=exceso, clave=f"retirado:{N.norm(eid)}"))
         vistos: dict = {}
-        for f in filas[eid]:
-            k = (f["rol"], norm(f["concepto"]), round(f["v"], 2), f["q"])
+        # El pago repetido se ve en la fila misma, tenga o no equivalencia su concepto.
+        for f in filas[eid] + crudas.get(eid, []):
+            k = (norm(f["concepto"]), round(f["v"], 2), f["q"])
             if f["v"] and k in vistos:
                 al.append(alerta("duplicate_payment", tx('{0} · {1}: el mismo pago de {2:,.2f} aparece dos veces en el periodo', eid, f['concepto'], f['v']),
                                  [vistos[k], f["cita"]], monto=f["v"], clave=f"doble:{N.norm(eid)}:{norm(f['concepto'])}"))
@@ -1674,7 +1689,11 @@ PISTAS_CONCEPTO = [
     ("fondos_reserva", ("fondos de reserva", "fondo de reserva")), ("vacaciones", ("vacaciones",)), ("liquidacion", ("liquidacion", "finiquito")),
     ("onp", ("onp", "snp")), ("afp_prima", ("prima de seguro", "prima seguro afp")), ("afp_comision", ("comision afp", "comision")), ("afp_aporte", ("aporte afp", "afp")),
     ("essalud", ("essalud",)), ("iess_personal", ("aporte personal", "iess personal")), ("iess_patronal", ("aporte patronal", "iess patronal")),
-    ("basico", ("sueldo basico", "salario basico", "basico", "sueldo", "salario")),
+    ("salud_empleado", ("salud trabajador", "salud empleado", "eps trabajador", "eps empleado")), ("pension_empleado", ("pension trabajador", "pension empleado")),
+    ("salud_empleador", ("salud empleador", "eps empleador", "salud empresa")), ("pension_empleador", ("pension empleador", "pension empresa")),
+    ("caja_empleador", ("caja de compensacion", "ccf")), ("sena_empleador", ("sena",)), ("icbf_empleador", ("icbf",)),
+    ("auxilio_transporte", ("auxilio de transporte",)), ("extra_primeras_dos", ("horas extras 25%", "horas extras 25", "he 25")), ("extra_siguientes", ("horas extras 35%", "horas extras 35")),
+    ("basico", ("sueldo basico", "salario basico", "remuneracion basica", "basico", "basica", "sueldo", "salario")),
 ]
 
 
@@ -2232,10 +2251,15 @@ def selftest() -> int:
             ("overtime_over_limit", "tope:e2:2026-45"), ("overtime_rate_wrong", "recargo:e2:extra_diurna"), ("salary_below_minimum", "minimo:e1")])
         ok("Mercedes · lo que está por verificar en su fuente no se calcula, y lo dice",
            any("cesantias" in x["motivo"] for x in r["no_procesado"]) and not any("caja_empleador" in x["motivo"] for x in r["no_procesado"]), True)
+        ruta_n = dn / "80-nomina" / "nomina-2026-11.csv"
+        original = ruta_n.read_text(encoding="utf-8")
+        ruta_n.write_text(original + "E1;sena_empleador;;35018.1;\r\n", encoding="utf-8")
         r2 = mercedes({**cfg, "payroll": {"concepts": {"bono": "no_salarial"}, "exonerated": False}}, "2026-11", dt.date(2026, 12, 1))
-        ok("Mercedes · sin exoneración, el SENA y el ICBF se exigen sobre la nómina de salarios",
-           sorted(a["key"] for a in r2["alertas"] if a["signal"] == "contribution_miscalculated" and a["key"].endswith(("sena_empleador", "icbf_empleador"))),
-           ["aporte:e1:icbf_empleador", "aporte:e1:sena_empleador", "aporte:e2:icbf_empleador", "aporte:e2:sena_empleador", "aporte:e4:icbf_empleador", "aporte:e4:sena_empleador"])
+        ok("Mercedes · sin exoneración, el SENA se exige sobre la nómina de salarios; el ICBF, que la nómina no trae, no se compara y se dice",
+           (sorted(a["key"] for a in r2["alertas"] if a["signal"] == "contribution_miscalculated" and a["key"].endswith(("sena_empleador", "icbf_empleador"))),
+            any("icbf_empleador" in x["motivo"] for x in r2["no_procesado"])),
+           (["aporte:e2:sena_empleador", "aporte:e4:sena_empleador"], True))
+        ruta_n.write_text(original, encoding="utf-8")
         r3 = mercedes({**cfg, "payroll": {"concepts": {"bono": "no_salarial"}}}, "2026-11", dt.date(2026, 12, 1))
         ok("Mercedes · sin saber si está exonerada, no compara salud del empleador, SENA ni ICBF, y lo dice",
            (any(a["key"].endswith(("salud_empleador", "sena_empleador", "icbf_empleador")) for a in r3["alertas"]),
