@@ -1631,11 +1631,18 @@ def amparo(cfg: dict, periodo: str, hoy: dt.date) -> dict:
         if tope:
             dec = fecha(i["decision"].get("date"))
             fila["plazo_publicacion"], fila["decision"] = iso(tope), iso(dec)
-            if (not dec or dec > tope) and (tope - hoy).days <= ext_d:
+            # Toda amenaza con fecha y sin decisión del comité es señal, falte lo que falte (decisión de José,
+            # 16-dic-2026, por CISO-CA-01): la ventana de la política (`incident.extortion_alert_days`) solo
+            # decide la urgencia. Fuera de ella la señal baja un escalón y dice cuántos días quedan.
+            if not dec or dec > tope:
+                faltan = (tope - hoy).days
                 txt = (tx('{0}: amenaza de publicación con fecha del {1} y la decisión del comité de crisis es del {2}, después', i['id'], iso(tope), iso(dec)) if dec else
                        tx('{0}: amenaza de publicación con fecha del {1} y sin decisión registrada del comité de crisis', i['id'], iso(tope)))
+                if faltan > ext_d:
+                    txt += tx('; faltan {0} días y la política escala a {1} días del plazo', faltan, ext_d)
                 al.append(alerta("extortion_deadline_without_decision", txt, [cita] + ([{"archivo": i["extorsion"]["source"]}] if i["extorsion"].get("source") else []),
-                                 dias=(hoy - tope).days if tope < hoy else None, clave=f"extorsion:{i['id']}"))
+                                 dias=(hoy - tope).days if tope < hoy else None, severidad=2 if faltan > ext_d else None,
+                                 clave=f"extorsion:{i['id']}"))
         for s_ in i["restringidos"]:
             plan = norm(s_) in con_plan
             fila["restringidos"].append({"servicio": s_, "plan": plan})

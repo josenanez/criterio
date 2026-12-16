@@ -185,7 +185,8 @@
   "| Ticket | Activo | Vulnerabilidad | Cerrada | Escaneo posterior | La sigue encontrando |": "| Ticket | Asset | Vulnerability | Closed | Later scan | Still finds it |",
   "| {0} | {1} días | {2} | {3} | {4} |": "| {0} | {1} days | {2} | {3} | {4} |",
   "| {0} | {1} | {2} | {3} días | {4} | {5} | {6} |": "| {0} | {1} | {2} | {3} days | {4} | {5} | {6} |",
-  "«{0}» no es todos, crítica, alta o más, datos personales ni clientes afectados": "«{0}» is not todos, crítica, alta o más, datos personales or clientes afectados"
+  "«{0}» no es todos, crítica, alta o más, datos personales ni clientes afectados": "«{0}» is not todos, crítica, alta o más, datos personales or clientes afectados",
+  "; faltan {0} días y la política escala a {1} días del plazo": "; {0} days remain and the policy escalates {1} days before the deadline"
  },
  "valores": {
   " hábiles": " business",
