@@ -422,6 +422,32 @@
   },
   {
    "incremento": 14,
+   "version": "2.1.0",
+   "estado": "liberada",
+   "industrias": [],
+   "es": {
+    "titulo": "La nómina: Mercedes",
+    "entra": [
+     "Mercedes, tercera agente de la familia (plugin criterio-payroll): la nómina del periodo contra la ley de Colombia, Ecuador y Perú, con 11 señales",
+     "El salario contra el mínimo, cada aporte contra su tasa y su base, los pagos a retirados y los repetidos; la planilla de la seguridad social contra la nómina; las prestaciones contra lo causado y su fecha; las horas extra contra su tope y su recargo",
+     "Solo calcula con reglas verificadas en su fuente oficial; las demás se dicen como no procesadas, con su norma. La exoneración del E.T. art. 114-1 la confirma la persona en el setup",
+     "Lo que la nómina no trae o no tiene equivalencia no se compara, y el reporte lo dice"
+    ],
+    "prueba": "Ronda 15: banca de Colombia, retail de Ecuador, manufactura de Perú y un control, con su clave: 19 de 19 señales y ninguna de más"
+   },
+   "en": {
+    "titulo": "Payroll: Mercedes",
+    "entra": [
+     "Mercedes, the family's third agent (plugin criterio-payroll): the period's payroll against the law of Colombia, Ecuador and Peru, with 11 signals",
+     "Salary against the minimum, every contribution against its rate and base, payments to leavers and repeated payments; the social security filing against the payroll; benefits against what has accrued and their deadline; overtime against its limit and premium",
+     "It only calculates with rules verified at their official source; the rest are reported as not processed, with their rule. The Tax Code art. 114-1 exemption is confirmed by the person in the setup",
+     "What the payroll does not carry or has no mapping for is not compared, and the report says so"
+    ],
+    "prueba": "Round 15: banking in Colombia, retail in Ecuador, manufacturing in Peru and a control, with its key: 19 of 19 signals and none extra"
+   }
+  },
+  {
+   "incremento": 15,
    "version": null,
    "estado": "siguiente",
    "industrias": [],

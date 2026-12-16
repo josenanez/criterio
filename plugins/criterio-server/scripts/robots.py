@@ -33,7 +33,7 @@ ORDEN_CLO = ("fidel", "constanza")
 ORDEN_EA = ("ofelia",)
 ORDEN_CCO = ("augusto", "valeria")
 ORDEN_CISO = ("alexis", "guillermo", "amparo")
-ORDEN_CHRO = ("norma", "candido")
+ORDEN_CHRO = ("norma", "candido", "mercedes")
 ORDEN_CAE = ("prudencia", "justo", "remedios")
 ORDEN_CDO = ("custodia", "ariadna")
 ORDEN_CRO = ("severo", "casandra")
@@ -42,7 +42,7 @@ ORDEN_CTO = ("fausto", "domingo")
 AGENTE = {"vera": "portafolio", "samuel": "proyecto", "alba": "producto", "rostrum": None,
           "clara": "finanzas", "tomas": "presupuesto", "aurea": "tesoreria", "fidel": "legal", "constanza": "cumplimiento",
           "ofelia": "direccion", "augusto": "comercial", "valeria": "ingresos", "alexis": "seguridad",
-          "guillermo": "vulnerabilidades", "amparo": "resiliencia", "norma": "perfiles", "candido": "seleccion",
+          "guillermo": "vulnerabilidades", "amparo": "resiliencia", "norma": "perfiles", "candido": "seleccion", "mercedes": "nomina",
           "prudencia": "plan", "justo": "trabajos", "remedios": "seguimiento",
           "custodia": "gobierno", "ariadna": "calidad", "severo": "apetito", "casandra": "eventos", "lucia": "piezas", "prospero": "campanas",
           "fausto": "cambios", "domingo": "activos"}
@@ -238,6 +238,20 @@ _PIEZAS = {
         ("ln", "rect", dict(x=36, y=92, width=22, height=32, rx=2)), ("ln", "rect", dict(x=62, y=92, width=22, height=32, rx=2)),
         ("ln", "line", dict(x1=40, y1=102, x2=54, y2=102), "coteja.0"), ("ln", "line", dict(x1=66, y1=102, x2=80, y2=102), "coteja.1"),
         ("ln", "line", dict(x1=40, y1=112, x2=54, y2=112), "coteja.2"), ("ln", "line", dict(x1=66, y1=112, x2=80, y2=112), "coteja.3"),
+        ("ln", "line", dict(x1=30, y1=96, x2=12, y2=112)), ("ln", "line", dict(x1=90, y1=96, x2=108, y2=112)),
+    ] + [("ln", t, a) for t, a in _PIERNAS],
+    # Mercedes: la colilla de pago en el pecho, renglón por renglón, y al lado las monedas, contadas una a una
+    "mercedes": [
+        ("ln", "line", dict(x1=60, y1=8, x2=60, y2=22)), ("led", "circle", dict(cx=60, cy=6, r=4)),
+        ("ln", "rect", dict(x=22, y=22, width=76, height=56, rx=6)),
+        ("ojo", "circle", dict(cx=45, cy=46, r=6)), ("ojo", "circle", dict(cx=75, cy=46, r=6)),
+        ("ln", "path", dict(d="M48 62 Q60 68 72 62")),
+        ("ln", "rect", dict(x=30, y=84, width=60, height=50, rx=4)),
+        ("ln", "rect", dict(x=36, y=92, width=28, height=34, rx=2)),
+        ("ln", "line", dict(x1=40, y1=100, x2=60, y2=100)), ("ln", "line", dict(x1=40, y1=108, x2=60, y2=108)),
+        ("ln", "line", dict(x1=40, y1=116, x2=54, y2=116)),
+    ] + [p for i, y in enumerate((122, 112, 102)) for p in (
+        ("ln", "circle", dict(cx=76, cy=y, r=4.5)), ("led", "circle", dict(cx=76, cy=y, r=1.8), f"paga.{i}"))] + [
         ("ln", "line", dict(x1=30, y1=96, x2=12, y2=112)), ("ln", "line", dict(x1=90, y1=96, x2=108, y2=112)),
     ] + [("ln", t, a) for t, a in _PIERNAS],
     # Prudencia: el universo auditable en el pecho, y cada unidad se enciende cuando el plan la mira
@@ -459,6 +473,7 @@ GESTOS = {
     "coteja":   {"tipo": "opacidad", "dura": 2.4, "paso": .3, "claves": [(0, .3), (.15, 1), (.8, 1), (.85, .3), (1, .3)]},
     # Prudencia: cada unidad del universo se enciende, una detrás de otra
     "recorre":  {"tipo": "opacidad", "dura": 2.4, "paso": .3, "claves": [(0, .3), (.15, 1), (.7, 1), (.8, .3), (1, .3)]},
+    "paga":     {"tipo": "opacidad", "dura": 2.4, "paso": .4, "claves": [(0, .25), (.2, 1), (.85, 1), (.9, .25), (1, .25)]},
     # Justo: los platillos de la balanza pesan, uno y después el otro
     "pesa":     {"tipo": "xy", "dura": 2.4, "paso": 1.2, "claves": [(0, (0, 0)), (.25, (0, 4)), (.5, (0, 0)), (1, (0, 0))]},
     # Remedios: el ciclo se cierra y, cerrado, se traza la marca de lo resuelto

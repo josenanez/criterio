@@ -2,7 +2,7 @@
 
 **la agente del gobierno de los datos de la familia CDO** · plugin `criterio-data-governance`
 
-Corrida del 2026-12-16, sobre el commit `c9534496`, con cambios en el árbol todavía sin confirmar. **2 puertas · 38 comprobaciones · todas en verde.**
+Corrida del 2026-12-16, sobre el commit `2d72f9df`, con cambios en el árbol todavía sin confirmar. **2 puertas · 38 comprobaciones · todas en verde.**
 
 > Este archivo lo escribe `python3 scripts/resultados.py` desde una corrida real. No se edita a mano: la corrida siguiente lo reemplaza.
 
@@ -10,8 +10,8 @@ Corrida del 2026-12-16, sobre el commit `c9534496`, con cambios en el árbol tod
 
 | Puerta | Qué prueba | Comprob. | Tiempo | |
 |---|---|---:|---:|---|
-| `criterio-data-governance/datos.py selftest` | El motor de Custodia y Ariadna: el catálogo contra sus dueños, sus políticas y su registro, y cada cifra contra su fuente, su corte y su linaje | 20 | 85 ms | verde |
-| `criterio-cdo/evaluar.py` | Que Custodia levante cada señal sembrada en el gobierno de los datos, y ninguna en los controles | 18 | 180 ms | verde |
+| `criterio-data-governance/datos.py selftest` | El motor de Custodia y Ariadna: el catálogo contra sus dueños, sus políticas y su registro, y cada cifra contra su fuente, su corte y su linaje | 20 | 114 ms | verde |
+| `criterio-cdo/evaluar.py` | Que Custodia levante cada señal sembrada en el gobierno de los datos, y ninguna en los controles | 18 | 191 ms | verde |
 
 Una puerta sin comprobaciones no es una puerta vacía: **genera el material sintético** o verifica una estructura completa, y falla entera si algo no está.
 
@@ -53,7 +53,7 @@ El detalle del corpus —qué planta cada proyecto o producto, por qué, y cuál
 | `sintetico/funcionalidades.py` | Que cada comando declare qué produce y qué deja escrito | 1 | verde |
 | `tests/setup_corto.py` | El setup en dos llamadas: arranque antes de la primera pregunta y dejar-listo después de la última, en cada agente | 78 | verde |
 | `tests/reloj_corto.py` | El reloj por el camino corto: si no toca nada, el motor deja la corrida registrada en una sola llamada | 6 | verde |
-| `video/metodo_datos.py` | Que los datos del video del método salgan del registro, las skills, los defectos y el consumo | — | verde |
+| `video/metodo_datos.py` | Que los datos del video del método salgan del registro, las skills, los defectos y el consumo | — | **0 EN ROJO** |
 | `criterio-portfolio/rastro.py` | Que el arnés deje la página de cada corrida, con lo que el agente mostró y sus cifras | 21 | verde |
 | `criterio-portfolio/compartir.py` | Compartir hallazgos: el resumen cuenta comandos y señales del rastro y no lleva ningún dato de una entidad (decisión 0025) | 6 | verde |
 | `criterio-portfolio/terminos.py` | Los términos: una aceptación mientras su texto no cambie, con comprobante en Markdown y PDF y su huella SHA-256 | 15 | verde |

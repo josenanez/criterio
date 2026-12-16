@@ -13221,6 +13221,197 @@
       "aceptacion": "una aceptación mientras los términos no cambien, con comprobante en Markdown y PDF, huella SHA-256 de los términos y del comprobante, y bitácora encadenada",
       "anterior": "43e33fda08bd74edcd0a889ddd7bd9f03d01cf781cbfb8f1119985f402cc554b",
       "sha256": "af166001c3e60c1fcbaad556384a673c7146a80e4370e90a66d11985b1e85a7b"
+    },
+    {
+      "version": "6.4.0",
+      "fecha": "2026-12-16",
+      "commit": null,
+      "base": "2d72f9df",
+      "etiqueta": "v6.4.0",
+      "familias": {
+        "cae": "1.9.2",
+        "cco": "2.0.2",
+        "cdo": "2.1.0",
+        "cfo": "2.4.1",
+        "chro": "2.1.0",
+        "ciso": "2.7.1",
+        "clo": "2.2.2",
+        "cmo": "2.0.0",
+        "cro": "2.1.2",
+        "cto": "1.1.2",
+        "ea": "2.1.1",
+        "pmo": "1.6.2",
+        "rostrum": "1.7.2"
+      },
+      "liberadas": [
+        "chro",
+        "ciso"
+      ],
+      "versiones": {
+        "criterio-audit-plan": "1.9.2",
+        "criterio-audit-work": "1.9.2",
+        "criterio-cae": "1.9.2",
+        "criterio-remediation": "1.9.2",
+        "criterio-cco": "2.0.2",
+        "criterio-revenue": "2.0.2",
+        "criterio-sales": "2.0.2",
+        "criterio-cdo": "2.1.0",
+        "criterio-data-governance": "2.1.0",
+        "criterio-data-quality": "2.1.0",
+        "criterio-budget": "2.4.1",
+        "criterio-cfo": "2.4.1",
+        "criterio-finance": "2.4.1",
+        "criterio-treasury": "2.4.1",
+        "criterio-chro": "2.1.0",
+        "criterio-payroll": "2.1.0",
+        "criterio-roles": "2.1.0",
+        "criterio-talent": "2.1.0",
+        "criterio-ciso": "2.7.1",
+        "criterio-resilience": "2.7.1",
+        "criterio-security": "2.7.1",
+        "criterio-vulnerability": "2.7.1",
+        "criterio-clo": "2.2.2",
+        "criterio-compliance": "2.2.2",
+        "criterio-legal": "2.2.2",
+        "criterio-campaigns": "2.0.0",
+        "criterio-claims": "2.0.0",
+        "criterio-cmo": "2.0.0",
+        "criterio-cro": "2.1.2",
+        "criterio-risk-appetite": "2.1.2",
+        "criterio-risk-events": "2.1.2",
+        "criterio-assets": "1.1.2",
+        "criterio-changes": "1.1.2",
+        "criterio-cto": "1.1.2",
+        "criterio-assistant": "2.1.1",
+        "criterio-ea": "2.1.1",
+        "criterio-pmo": "1.6.2",
+        "criterio-portfolio": "1.6.2",
+        "criterio-product": "1.6.2",
+        "criterio-project": "1.6.2",
+        "criterio-server": "1.7.2"
+      },
+      "calidad": {
+        "chro": {
+          "etiqueta": "estable",
+          "ronda": 15,
+          "rondas": [
+            3,
+            6,
+            9,
+            12,
+            13,
+            15
+          ],
+          "casos": {
+            "señales": 90,
+            "datos": 933
+          },
+          "version_medida": null,
+          "pisos": {
+            "Señales · cobertura": 95.9,
+            "Datos extraídos": 99.5
+          },
+          "motivo": [],
+          "umbral": 95,
+          "casos_minimos": 73
+        },
+        "ciso": {
+          "etiqueta": "estable",
+          "ronda": 15,
+          "rondas": [
+            1,
+            2,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            12,
+            14,
+            15
+          ],
+          "casos": {
+            "señales": 420,
+            "datos": 1325
+          },
+          "version_medida": null,
+          "pisos": {
+            "Señales · cobertura": 99,
+            "Datos extraídos": 99.7
+          },
+          "motivo": [],
+          "umbral": 95,
+          "casos_minimos": 73
+        }
+      },
+      "terminos": {
+        "version": "1.6",
+        "fecha": "2026-11-16",
+        "sha256": {
+          "es": "9926ba27f936402177da9036b3eb64878c262183c0775b193061b22a8ded1561",
+          "en": "a4a1df234745cd8fe495e179cc081712ab709cd51684699df5baa5ba960f4fd6"
+        }
+      },
+      "plugins": {
+        "criterio-assets": "b933c76b87ca101a44fc5bf3310c87a6251c306632b0bce96d712adfcba0a9c3",
+        "criterio-assistant": "640886e37eaab54dd7f5e78922b7e3115ca03fbf7fecfdc67df420e910c63a67",
+        "criterio-audit-plan": "f02390113f8a784afad8c2a97c1140e67642790ac1e6f566a5f88c43febd5097",
+        "criterio-audit-work": "0066f93399b6e5fd7d7a9b83f8221fcc4c26d2b5f43f6c1dd75a34f20f21062a",
+        "criterio-budget": "d342fcec413504c1fc4fd8b657a22c6e1dc9403ef109f51ac8cf4abd7818d175",
+        "criterio-cae": "0b8d1c512507f4c3fb9444c94dfe08d6ff4854ced194108d30d0c30524c67ef0",
+        "criterio-campaigns": "7b4767aeeb77c100e37883fd3ac328915ec25d1a2b2911a53d3cccec12df2f33",
+        "criterio-cco": "279de4bcb3952224192f2e010e0de540114c353b47d898b89eb695bce6dc5de2",
+        "criterio-cdo": "4ac438b13e896cd542d21bb5e7eb0919c2d86cd3d9a0a1372b07b4f540a9876b",
+        "criterio-cfo": "65cf709e5cc6583df325f40f078aeff647889e4c35b000c96e89c2e336bb688b",
+        "criterio-changes": "bfba51184ff239b4b3b0fce72361018dda6fc626ec01ec2b9f64ecbb4ac4ca4a",
+        "criterio-chro": "fdbac87053a732a187d228e95a5a1bece86954e37729e73c0152866147c5d900",
+        "criterio-ciso": "ed5b3988b758724be3483e58c4aa86a4aedc29a70be36d379d301c994bf9d4b7",
+        "criterio-claims": "8a4e2277efecc054235063847393edde66fae558f1e4df2b63f5c9c32d9111b1",
+        "criterio-clo": "535a00145cb68c052dd228bd2058c003b0c77518b128b86d4dd638e4243422f5",
+        "criterio-cmo": "268c1e503097dabf956f4dd568c4b73c591fb485cd6b4992b32b236c40816cc5",
+        "criterio-compliance": "8886f7c273e446f3e218eb43b7889bfa25dcf8ab5205c461f32f3f7d0a55721b",
+        "criterio-cro": "df899793f28ea57c9e9508e883ea89505bb94e76a898ed37685d3f17a0a32449",
+        "criterio-cto": "04ed8c6db0d2235d5c5e93c309192ff5ae87f43214ee5f7fba05a88d522ea6c9",
+        "criterio-data-governance": "6965b16c2317dceb9e811f135bbc21838a8b0d986a4c241a2dd75f17d0c49c2e",
+        "criterio-data-quality": "bd6bc283d21353ab09d6f7186415276bfe0d131a71bc652668346f82598c0875",
+        "criterio-finance": "113407d7798617d8747e023c19d0bfe2dd07f9f54d8b2d5437b472f72fe54152",
+        "criterio-legal": "78ef539bff3d9bcf68154e9cecfb0f0b737f4281ed40c477bb27f4fbaf193f2c",
+        "criterio-payroll": "96e1cf0832e20cb45e9e4d13619dad24cb334a587203dee3d03c6bdc3a448d39",
+        "criterio-pmo": "257627cca3b286c8c367948651e1d233c0d9c40d9602d11405907ab07415518f",
+        "criterio-portfolio": "804de960c8d4bda6401302e5a6a1dc0c326c454926016b08e5700881c3c148a3",
+        "criterio-product": "4572986f60adf02085d68d625fc144b0dc8f4121409ec44477466f68250bad3e",
+        "criterio-project": "32a8344fd25f6cfd497c6d176c4af3001841cf7899c3e28a1c3ee30054465b03",
+        "criterio-remediation": "0e12b863d3a388906498fbf85333484993f25ad6b3e070e352761d2945c74906",
+        "criterio-resilience": "fe9ef49a9b61219ba57fe86461cac8eda36017209b0b63582d42792101be40c7",
+        "criterio-revenue": "2f5f35932e8088be67be062293710aab23a9bd2c6d78ab2ed237fe43ed79ed8d",
+        "criterio-risk-appetite": "8ff607a0275a123ace61cd9565f06bfa28be5c65a15b47a2eec11eda4129a867",
+        "criterio-risk-events": "50092355c5567b223b79d58626861cc7da549b4cc71a99ab8e5e08780de6f3ae",
+        "criterio-roles": "b6bbf20f66a5d858da38b004d0157ad045f5860158c66d5ba2e0fb1488ed0cea",
+        "criterio-sales": "d01982700d4491da93415b3fb386b1ec611e2e02f8cc655deb1613b8bdaa06db",
+        "criterio-security": "4529f816bb14c1959013c20c768092d2f59ad6a50be2d0a3e00b92f197648cf9",
+        "criterio-server": "0b9deeb9d4bf56842d39db238eb690a365f44668c66ab10bb612a923e3ec8465",
+        "criterio-talent": "955111c5ded806831db99ea78b78e9d0f2b72e87e3adc08911aab0c23d52f2af",
+        "criterio-treasury": "fca4b5073502586b5b73734b51ebbc20c9cf427faeac82f912bcba2c2ec43413",
+        "criterio-vulnerability": "f1745189d3ce55485ec4ee6f558d3eab37ef98990c459ecaf3ec141d413ad3c5"
+      },
+      "destacados": [
+        "Mercedes, la nómina de Colombia, Ecuador y Perú: tercera agente de la familia CHRO, con 19 de 19 señales en su primera ronda"
+      ],
+      "cambios": [
+        "Efficiency on every change of a family (decision 0039)",
+        "CISO setups ask for the intrusion and guest-account thresholds",
+        "Mercedes, the CHRO payroll agent (intention 0001), built",
+        "Every open extortion threat without a crisis decision is a signal",
+        "Mercedes test material: Colombia, Ecuador, Peru and a control (intention 0001, step 3)",
+        "Payroll rules verified at their official source (intention 0001, step 5)",
+        "Mercedes compares only what the payroll carries and what is mapped",
+        "Mercedes round 15: 19 of 19 planted signals, none extra; cost baseline set"
+      ],
+      "aceptacion": "una aceptación mientras los términos no cambien, con comprobante en Markdown y PDF, huella SHA-256 de los términos y del comprobante, y bitácora encadenada",
+      "anterior": "af166001c3e60c1fcbaad556384a673c7146a80e4370e90a66d11985b1e85a7b",
+      "sha256": "fcc6bfe3b2d4ccaca8f0269fe9ac2b72bcb88b70a21d2a9215bb3faba1ad2cdf"
     }
   ]
 }
