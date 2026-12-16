@@ -1437,6 +1437,9 @@ def mercedes(cfg: dict, periodo: str, hoy: dt.date) -> dict:
         return sum(f["v"] for f in filas.get(e, []) if f["rol"] in roles)
 
     personas, bases = [], {}
+    exonerada = (cfg.get("payroll") or {}).get("exonerated")
+    if (R.get("aportes") or {}).get("exoneracion", {}).get("estado") == "verificada" and exonerada is None:
+        no_proc.append({"archivo": "config", "motivo": tx('falta decir si la entidad está exonerada de los aportes a salud, SENA e ICBF (payroll.exonerated, E.T. art. 114-1): esos aportes no se comparan')})
     for eid, e in sorted(emp.items()):
         cita_e = ma.cita(e, docs)
         sal, jor = numero(e["salario"]), numero(e.get("jornada")) or jmax
@@ -1461,12 +1464,25 @@ def mercedes(cfg: dict, periodo: str, hoy: dt.date) -> dict:
             base = min(base, smin * b["tope_minimos"])
         bases[eid] = base
         sistema = norm(e.get("sistema"))
+        # La exoneración (Colombia, E.T. art. 114-1): por quien devenga menos de 10 SMMLV, la entidad
+        # exonerada no paga salud del empleador, SENA ni ICBF. Si no se sabe si lo está, no se comparan.
+        exo = ap.get("exoneracion") or {}
+        exento = set()
+        if exo.get("estado") == "verificada":
+            if exonerada is None:
+                exento = set(exo["conceptos"])
+            elif exonerada and smin and suma(eid, SALARIALES) < smin * exo["menos_de_minimos"]:
+                exento = set(exo["conceptos"])
         for k, regla in (ap.get("conceptos") or {}).items():
             if regla.get("si_sistema") and regla["si_sistema"] != sistema:
                 continue
-            if regla.get("estado") != "verificada":
+            if regla.get("estado") != "verificada" or k in exento:
                 continue
             base_k = min(base, regla["tope"]) if regla.get("tope") else base
+            if regla.get("base") == "nomina":
+                # Los parafiscales van sobre la nómina mensual de salarios (Ley 21 de 1982, art. 17), sin el
+                # piso ni el tope de la seguridad social.
+                base_k = suma(eid, SALARIALES)
             if regla.get("piso_minimos") and smin:
                 base_k = max(base_k, smin * regla["piso_minimos"] * dias / 30)
             esperado = round(base_k * regla["tasa"], 2)
@@ -2192,12 +2208,13 @@ def selftest() -> int:
              ["E2", "salud_empleado", "", "126000", ""], ["E2", "pension_empleado", "", "120000", ""], ["E2", "salud_empleador", "", "267750", ""],
              ["E2", "pension_empleador", "", "378000", ""], ["E4", "basico", "30", "2000000", ""], ["E4", "salud_empleado", "", "80000", ""],
              ["E4", "pension_empleado", "", "80000", ""], ["E4", "salud_empleador", "", "170000", ""], ["E4", "pension_empleador", "", "240000", ""],
-             ["E4", "bono", "", "50000", ""], ["E4", "bono", "", "50000", ""]])
+             ["E4", "bono", "", "50000", ""], ["E4", "bono", "", "50000", ""],
+             ["E1", "caja_empleador", "", "70036.2", ""], ["E2", "caja_empleador", "", "126000", ""], ["E4", "caja_empleador", "", "80000", ""]])
         _csv(dn / "80-nomina" / "novedades.csv", [["empleado", "fecha", "tipo", "horas"], ["E2", "2026-11-03", "extra_diurna", "3"], ["E2", "2026-11-04", "extra_diurna", "2"]])
         _csv(dn / "90-aportes" / "pila.csv", [["empleado", "dias", "ibc"], ["E1", "30", "1750905"], ["E2", "30", "3000000"], ["E5", "30", "1750905"]])
         _csv(dn / "80-nomina" / "provisiones.csv", [["empleado", "concepto", "saldo"], ["E1", "prima", "100000"], ["E2", "prima", "1353790"], ["E4", "prima", "937123"]])
         cfg = {"entity": {"id": "1", "name": "Prueba", "country": "CO"}, "period": "2026-11", "_docs": dn, "_estado": en,
-               "payroll": {"concepts": {"bono": "no_salarial"}}}
+               "payroll": {"concepts": {"bono": "no_salarial"}, "exonerated": True}}
         r = mercedes(cfg, "2026-11", dt.date(2026, 12, 1))
         ok("Mercedes · Colombia: mínimo, aporte, base, afiliación, planilla, tope y recargo de horas extra, provisión y pago doble",
            sorted((a["signal"], a["key"]) for a in r["alertas"]),
@@ -2205,7 +2222,15 @@ def selftest() -> int:
             ("duplicate_payment", "doble:e4:bono"), ("employee_not_affiliated", "afiliacion:e4"), ("filing_mismatch", "planilla:e5"),
             ("overtime_over_limit", "tope:e2:2026-45"), ("overtime_rate_wrong", "recargo:e2:extra_diurna"), ("salary_below_minimum", "minimo:e1")])
         ok("Mercedes · lo que está por verificar en su fuente no se calcula, y lo dice",
-           any("cesantias" in x["motivo"] for x in r["no_procesado"]) and any("caja_empleador" in x["motivo"] for x in r["no_procesado"]), True)
+           any("cesantias" in x["motivo"] for x in r["no_procesado"]) and not any("caja_empleador" in x["motivo"] for x in r["no_procesado"]), True)
+        r2 = mercedes({**cfg, "payroll": {"concepts": {"bono": "no_salarial"}, "exonerated": False}}, "2026-11", dt.date(2026, 12, 1))
+        ok("Mercedes · sin exoneración, el SENA y el ICBF se exigen sobre la nómina de salarios",
+           sorted(a["key"] for a in r2["alertas"] if a["signal"] == "contribution_miscalculated" and a["key"].endswith(("sena_empleador", "icbf_empleador"))),
+           ["aporte:e1:icbf_empleador", "aporte:e1:sena_empleador", "aporte:e2:icbf_empleador", "aporte:e2:sena_empleador", "aporte:e4:icbf_empleador", "aporte:e4:sena_empleador"])
+        r3 = mercedes({**cfg, "payroll": {"concepts": {"bono": "no_salarial"}}}, "2026-11", dt.date(2026, 12, 1))
+        ok("Mercedes · sin saber si está exonerada, no compara salud del empleador, SENA ni ICBF, y lo dice",
+           (any(a["key"].endswith(("salud_empleador", "sena_empleador", "icbf_empleador")) for a in r3["alertas"]),
+            any("payroll.exonerated" in x["motivo"] for x in r3["no_procesado"])), (False, True))
         (dn / "80-nomina" / "nomina-2026-11.csv").unlink()
         _csv(dn / "80-nomina" / "nomina-2026-12.csv", [["empleado", "concepto", "cantidad", "valor", "fecha_pago"],
              ["E1", "basico", "30", "1750905", "2026-12-30"], ["E1", "prima", "", "1000000", "2026-12-15"], ["E2", "basico", "30", "3000000", "2026-12-30"],

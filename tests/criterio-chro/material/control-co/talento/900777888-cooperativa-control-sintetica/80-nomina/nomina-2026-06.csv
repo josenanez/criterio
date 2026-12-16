@@ -1,5 +1,8 @@
 empleado;concepto;cantidad;valor;fecha_pago
 E01;Sueldo básico;;3000000;2026-06-30
+E01;Caja de compensación;;120000.0;2026-06-30
+E01;Aporte SENA;;60000.0;2026-06-30
+E01;Aporte ICBF;;90000.0;2026-06-30
 E01;Aporte salud trabajador;;120000.0;2026-06-30
 E01;Aporte pensión trabajador;;120000.0;2026-06-30
 E01;Aporte salud empleador;;255000.0;2026-06-30
@@ -7,6 +10,9 @@ E01;Aporte pensión empleador;;360000.0;2026-06-30
 E01;Auxilio de transporte;;249095;2026-06-30
 E01;Prima de servicios;;1624547.5;2026-06-30
 E02;Sueldo básico;;1800000;2026-06-30
+E02;Caja de compensación;;72000.0;2026-06-30
+E02;Aporte SENA;;36000.0;2026-06-30
+E02;Aporte ICBF;;54000.0;2026-06-30
 E02;Aporte salud trabajador;;72000.0;2026-06-30
 E02;Aporte pensión trabajador;;72000.0;2026-06-30
 E02;Aporte salud empleador;;153000.0;2026-06-30
@@ -14,6 +20,9 @@ E02;Aporte pensión empleador;;216000.0;2026-06-30
 E02;Auxilio de transporte;;249095;2026-06-30
 E02;Prima de servicios;;1024547.5;2026-06-30
 E03;Sueldo básico;;2500000;2026-06-30
+E03;Caja de compensación;;100000.0;2026-06-30
+E03;Aporte SENA;;50000.0;2026-06-30
+E03;Aporte ICBF;;75000.0;2026-06-30
 E03;Aporte salud trabajador;;100000.0;2026-06-30
 E03;Aporte pensión trabajador;;100000.0;2026-06-30
 E03;Aporte salud empleador;;212500.0;2026-06-30
@@ -21,6 +30,9 @@ E03;Aporte pensión empleador;;300000.0;2026-06-30
 E03;Auxilio de transporte;;249095;2026-06-30
 E03;Prima de servicios;;1374547.5;2026-06-30
 E04;Sueldo básico;;2000000;2026-06-30
+E04;Caja de compensación;;80000.0;2026-06-30
+E04;Aporte SENA;;40000.0;2026-06-30
+E04;Aporte ICBF;;60000.0;2026-06-30
 E04;Aporte salud trabajador;;80000.0;2026-06-30
 E04;Aporte pensión trabajador;;80000.0;2026-06-30
 E04;Aporte salud empleador;;170000.0;2026-06-30
@@ -29,6 +41,9 @@ E04;Auxilio de transporte;;249095;2026-06-30
 E04;Prima de servicios;;1124547.5;2026-06-30
 E05;Sueldo básico;;2200000;2026-06-30
 E05;Bonificación por desempeño;;300000;2026-06-30
+E05;Caja de compensación;;100000.0;2026-06-30
+E05;Aporte SENA;;50000.0;2026-06-30
+E05;Aporte ICBF;;75000.0;2026-06-30
 E05;Aporte salud trabajador;;100000.0;2026-06-30
 E05;Aporte pensión trabajador;;100000.0;2026-06-30
 E05;Aporte salud empleador;;212500.0;2026-06-30
@@ -36,6 +51,9 @@ E05;Aporte pensión empleador;;300000.0;2026-06-30
 E05;Auxilio de transporte;;249095;2026-06-30
 E05;Prima de servicios;;1224547.5;2026-06-30
 E06;Sueldo básico;;2600000;2026-06-30
+E06;Caja de compensación;;104000.0;2026-06-30
+E06;Aporte SENA;;52000.0;2026-06-30
+E06;Aporte ICBF;;78000.0;2026-06-30
 E06;Aporte salud trabajador;;104000.0;2026-06-30
 E06;Aporte pensión trabajador;;104000.0;2026-06-30
 E06;Aporte salud empleador;;221000.0;2026-06-30
@@ -43,6 +61,9 @@ E06;Aporte pensión empleador;;312000.0;2026-06-30
 E06;Auxilio de transporte;;249095;2026-06-30
 E06;Prima de servicios;;1424547.5;2026-06-30
 E07;Sueldo básico;;2100000;2026-06-30
+E07;Caja de compensación;;84000.0;2026-06-30
+E07;Aporte SENA;;42000.0;2026-06-30
+E07;Aporte ICBF;;63000.0;2026-06-30
 E07;Aporte salud trabajador;;84000.0;2026-06-30
 E07;Aporte pensión trabajador;;84000.0;2026-06-30
 E07;Aporte salud empleador;;178500.0;2026-06-30
@@ -50,6 +71,9 @@ E07;Aporte pensión empleador;;252000.0;2026-06-30
 E07;Auxilio de transporte;;249095;2026-06-30
 E07;Prima de servicios;;1174547.5;2026-06-30
 E08;Sueldo básico;;2400000;2026-06-30
+E08;Caja de compensación;;96000.0;2026-06-30
+E08;Aporte SENA;;48000.0;2026-06-30
+E08;Aporte ICBF;;72000.0;2026-06-30
 E08;Aporte salud trabajador;;96000.0;2026-06-30
 E08;Aporte pensión trabajador;;96000.0;2026-06-30
 E08;Aporte salud empleador;;204000.0;2026-06-30
@@ -57,17 +81,32 @@ E08;Aporte pensión empleador;;288000.0;2026-06-30
 E08;Auxilio de transporte;;249095;2026-06-30
 E08;Prima de servicios;;1324547.5;2026-06-30
 E09;Sueldo básico;;2300000;2026-06-30
-E09;Horas extra diurnas;10;119791.67;2026-06-30
-E09;Aporte salud trabajador;;96791.67;2026-06-30
-E09;Aporte pensión trabajador;;96791.67;2026-06-30
-E09;Aporte salud empleador;;205682.29;2026-06-30
-E09;Aporte pensión empleador;;290375.0;2026-06-30
+E09;Horas extra diurnas;10;130681.82;2026-06-30
+E09;Caja de compensación;;97227.27;2026-06-30
+E09;Aporte SENA;;48613.64;2026-06-30
+E09;Aporte ICBF;;72920.45;2026-06-30
+E09;Aporte salud trabajador;;97227.27;2026-06-30
+E09;Aporte pensión trabajador;;97227.27;2026-06-30
+E09;Aporte salud empleador;;206607.95;2026-06-30
+E09;Aporte pensión empleador;;291681.82;2026-06-30
 E09;Auxilio de transporte;;249095;2026-06-30
 E09;Prima de servicios;;1274547.5;2026-06-30
 E10;Sueldo básico;;1900000;2026-06-30
+E10;Caja de compensación;;76000.0;2026-06-30
+E10;Aporte SENA;;38000.0;2026-06-30
+E10;Aporte ICBF;;57000.0;2026-06-30
 E10;Aporte salud trabajador;;76000.0;2026-06-30
 E10;Aporte pensión trabajador;;76000.0;2026-06-30
 E10;Aporte salud empleador;;161500.0;2026-06-30
 E10;Aporte pensión empleador;;228000.0;2026-06-30
 E10;Auxilio de transporte;;249095;2026-06-30
 E10;Prima de servicios;;1074547.5;2026-06-30
+E11;Sueldo básico;;20000000;2026-06-30
+E11;Caja de compensación;;800000.0;2026-06-30
+E11;Aporte SENA;;400000.0;2026-06-30
+E11;Aporte ICBF;;600000.0;2026-06-30
+E11;Aporte salud trabajador;;800000.0;2026-06-30
+E11;Aporte pensión trabajador;;800000.0;2026-06-30
+E11;Aporte salud empleador;;1700000.0;2026-06-30
+E11;Aporte pensión empleador;;2400000.0;2026-06-30
+E11;Prima de servicios;;10000000.0;2026-06-30

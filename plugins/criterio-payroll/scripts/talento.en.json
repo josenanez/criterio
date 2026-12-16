@@ -199,7 +199,8 @@
   "{0}: recibió pagos en la nómina y no está en el maestro de empleados": "{0}: received payroll payments and is not in the employee master file",
   "{0}: retirado el {1}, recibió {2:,.2f} en la nómina de {3}": "{0}: terminated on {1}, received {2:,.2f} in the {3} payroll",
   "{0}: salario de {1:,.0f} para {2:g} horas semanales; el mínimo proporcional es {3:,.0f}": "{0}: salary of {1:,.0f} for {2:g} weekly hours; the proportional minimum is {3:,.0f}",
-  "{0}: se retiró el {1} y se le pagaron {2:,.2f} de básico, más que los {3} días que trabajó": "{0}: left on {1} and was paid {2:,.2f} of base salary, more than the {3} days worked"
+  "{0}: se retiró el {1} y se le pagaron {2:,.2f} de básico, más que los {3} días que trabajó": "{0}: left on {1} and was paid {2:,.2f} of base salary, more than the {3} days worked",
+  "falta decir si la entidad está exonerada de los aportes a salud, SENA e ICBF (payroll.exonerated, E.T. art. 114-1): esos aportes no se comparan": "the configuration does not say whether the entity is exempt from the employer health, SENA and ICBF contributions (payroll.exonerated, Tax Code art. 114-1): those contributions are not compared"
  },
  "valores": {
   "contratado": "hired",

@@ -24,11 +24,25 @@
    ],
    "jornada": [
     {
+     "desde": "2023-07-15",
+     "semanal": 47,
+     "norma": "Ley 2101 de 2021 art. 3 (dos años después de su vigencia)",
+     "fuente": "https://apps.procuraduria.gov.co/Normograma/compilacion/docs/ley_2101_2021.htm",
+     "estado": "verificada"
+    },
+    {
+     "desde": "2024-07-15",
+     "semanal": 46,
+     "norma": "Ley 2101 de 2021 art. 3 (tres años después)",
+     "fuente": "https://apps.procuraduria.gov.co/Normograma/compilacion/docs/ley_2101_2021.htm",
+     "estado": "verificada"
+    },
+    {
      "desde": "2025-07-15",
      "semanal": 44,
-     "norma": "Ley 2101 de 2021",
-     "fuente": null,
-     "estado": "por verificar"
+     "norma": "Ley 2101 de 2021 art. 3 (desde el cuarto año, dos horas por año)",
+     "fuente": "https://apps.procuraduria.gov.co/Normograma/compilacion/docs/ley_2101_2021.htm",
+     "estado": "verificada"
     },
     {
      "desde": "2026-07-15",
@@ -112,27 +126,40 @@
      "caja_empleador": {
       "tasa": 0.04,
       "de": "empleador",
-      "norma": "Ley 21 de 1982 (caja); Ley 89 de 1988 (ICBF); Ley 119 de 1994 (SENA); ET art. 114-1 (exoneración)",
-      "estado": "por verificar"
+      "norma": "Ley 21 de 1982 art. 12, num. 1 (4 % de la nómina mensual de salarios, art. 17)",
+      "estado": "verificada",
+      "fuente": "https://apps.procuraduria.gov.co/Normograma/compilacion/docs/ley_0021_1982.htm",
+      "base": "nomina"
      },
      "icbf_empleador": {
       "tasa": 0.03,
       "de": "empleador",
       "exonerable": true,
-      "norma": "Ley 21 de 1982 (caja); Ley 89 de 1988 (ICBF); Ley 119 de 1994 (SENA); ET art. 114-1 (exoneración)",
-      "estado": "por verificar"
+      "norma": "Ley 89 de 1988 art. 1 (3 % de la nómina mensual de salarios)",
+      "estado": "verificada",
+      "fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma_pdf.php?i=74814",
+      "base": "nomina"
      },
      "sena_empleador": {
       "tasa": 0.02,
       "de": "empleador",
       "exonerable": true,
-      "norma": "Ley 21 de 1982 (caja); Ley 89 de 1988 (ICBF); Ley 119 de 1994 (SENA); ET art. 114-1 (exoneración)",
-      "estado": "por verificar"
+      "norma": "Ley 21 de 1982 art. 12, num. 2 (2 % de la nómina mensual de salarios, art. 17)",
+      "estado": "verificada",
+      "fuente": "https://apps.procuraduria.gov.co/Normograma/compilacion/docs/ley_0021_1982.htm",
+      "base": "nomina"
      }
     },
     "exoneracion": {
      "menos_de_minimos": 10,
-     "norma": "Estatuto Tributario art. 114-1"
+     "conceptos": [
+      "salud_empleador",
+      "sena_empleador",
+      "icbf_empleador"
+     ],
+     "norma": "Estatuto Tributario art. 114-1 (Ley 1819 de 2016 art. 65): exonera de los aportes al SENA, al ICBF y a la salud a las sociedades y personas jurídicas declarantes de renta por los trabajadores que devenguen menos de 10 SMMLV; los pagos no salariales no cuentan para el umbral (DIAN, oficio 8380 de 2024)",
+     "fuente": "https://normograma.dian.gov.co/dian/compilacion/docs/oficio_dian_8380_2024.htm",
+     "estado": "verificada"
     }
    },
    "prestaciones": {
@@ -279,8 +306,9 @@
     {
      "desde": "2025-01-01",
      "mensual": 1130,
-     "norma": "Decreto Supremo 006-2024-TR",
-     "estado": "por verificar"
+     "norma": "Decreto Supremo 006-2024-TR (El Peruano, 28-dic-2024), eficaz desde el 1-ene-2025",
+     "estado": "verificada",
+     "fuente": "https://busquedas.elperuano.pe/dispositivo/NL/2357884-10"
     },
     {
      "desde": "2026-10-01",
@@ -294,8 +322,10 @@
     {
      "desde": "2002-07-04",
      "semanal": 48,
-     "norma": "TUO de la Ley de Jornada de Trabajo, DS 007-2002-TR",
-     "estado": "por verificar"
+     "norma": "Constitución Política del Perú art. 25; TUO aprobado por DS 007-2002-TR art. 1 (8 horas diarias o 48 semanales)",
+     "estado": "verificada",
+     "fuente": "https://www.tc.gob.pe/jurisprudencia/2006/04169-2004-AA.pdf",
+     "diaria": 8
     }
    ],
    "horas_mes": "240",

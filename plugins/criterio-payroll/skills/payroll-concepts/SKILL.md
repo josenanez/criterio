@@ -12,6 +12,7 @@ Cada nómina nombra sus conceptos a su manera. El motor los propone con `concept
 | `basico`, `salarial` | Lo que es salario | Entra a la base de los aportes |
 | `no_salarial`, `auxilio_transporte` | Lo que no es salario | No entra a la base |
 | `extra_diurna`, `extra_nocturna`, `dominical`, `recargo_nocturno`, `suplementaria`, `extraordinaria`, `extra_primeras_dos`, `extra_siguientes` | Horas con recargo | Su recargo sobre la hora ordinaria |
+| `caja_empleador`, `sena_empleador`, `icbf_empleador` | Parafiscales de Colombia | Su tasa sobre la nómina mensual de salarios; SENA e ICBF no se exigen si la entidad está exonerada y la persona devenga menos de 10 SMMLV |
 | `salud_empleado`, `pension_empleado`, `salud_empleador`, `pension_empleador`, `iess_personal`, `iess_patronal`, `onp`, `afp_aporte`, `afp_prima`, `afp_comision`, `essalud` | Aportes | Su tasa sobre su base |
 | `prima`, `cesantias`, `intereses_cesantias`, `vacaciones`, `decimo_tercero`, `decimo_cuarto`, `fondos_reserva`, `cts`, `gratificacion`, `bonificacion_extraordinaria`, `liquidacion` | Prestaciones y liquidación | Lo causado y su fecha |
 

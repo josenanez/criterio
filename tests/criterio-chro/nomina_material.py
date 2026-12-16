@@ -35,19 +35,26 @@ def _politica(ruta: Path, texto: str) -> None:
 # ---------------------------------------------------------------- Colombia, junio de 2026
 SMMLV, AUX = 1750905, 249095
 CO_TASAS = {"salud_empleado": 0.04, "pension_empleado": 0.04, "salud_empleador": 0.085, "pension_empleador": 0.12}
+# Los parafiscales, sobre la nómina mensual de salarios (Ley 21 de 1982 art. 17), sin piso ni tope.
+CO_PARAFISCALES = {"caja_empleador": 0.04, "sena_empleador": 0.02, "icbf_empleador": 0.03}
+# La exoneración del E.T. art. 114-1: por quien devenga menos de 10 SMMLV.
+EXONERABLES = {"salud_empleador", "sena_empleador", "icbf_empleador"}
 CO_NOMBRES = {"basico": "Sueldo básico", "salud_empleado": "Aporte salud trabajador", "pension_empleado": "Aporte pensión trabajador",
               "salud_empleador": "Aporte salud empleador", "pension_empleador": "Aporte pensión empleador",
               "auxilio_transporte": "Auxilio de transporte", "prima": "Prima de servicios", "extra_diurna": "Horas extra diurnas",
-              "salarial": "Bonificación por desempeño"}
+              "salarial": "Bonificación por desempeño", "caja_empleador": "Caja de compensación", "sena_empleador": "Aporte SENA",
+              "icbf_empleador": "Aporte ICBF"}
 
 
 def _co(docs: Path, control: bool) -> tuple[dict, list]:
-    """La nómina de junio de una entidad colombiana. Sin `control`, un defecto por empleado."""
+    """La nómina de junio de una entidad colombiana. Sin `control`, un defecto por empleado. El banco está
+    exonerado (E.T. art. 114-1) y el control no: así se prueban los dos caminos."""
+    exonerada = not control
     esperado = []
     # empleado: salario, ingreso, retiro, extras salariales (concepto, valor, cantidad)
     E = {"E01": dict(sal=3000000), "E02": dict(sal=1700000 if not control else 1800000), "E03": dict(sal=2500000),
          "E04": dict(sal=2000000, retiro="2026-05-31" if not control else None), "E05": dict(sal=2200000),
-         "E06": dict(sal=2600000), "E07": dict(sal=2100000), "E08": dict(sal=2400000), "E09": dict(sal=2300000), "E10": dict(sal=1900000)}
+         "E06": dict(sal=2600000), "E07": dict(sal=2100000), "E08": dict(sal=2400000), "E09": dict(sal=2300000), "E10": dict(sal=1900000), "E11": dict(sal=20000000)}
     maestro = [["empleado", "salario", "fecha_ingreso", "fecha_retiro", "jornada_semanal", "sistema_pensiones"]]
     nomina = [["empleado", "concepto", "cantidad", "valor", "fecha_pago"]]
     planilla = [["empleado", "dias_cotizados", "ibc"]]
@@ -67,10 +74,17 @@ def _co(docs: Path, control: bool) -> tuple[dict, list]:
             dias = ["2026-06-15", "2026-06-16", "2026-06-17", "2026-06-18", "2026-06-19"]
             for d in dias:
                 novedades.append([eid, d, "Horas extra diurnas", horas])
-            filas += [("extra_diurna", horas * len(dias), r2(sal / 240 * 1.25 * horas * len(dias)))]
-        base = sum(v for k, _, v in filas)
-        base = max(base, SMMLV)
+            # La hora ordinaria con la jornada de 44 horas vigente desde el 15-jul-2025: 44 / 6 × 30 = 220 horas al mes.
+            filas += [("extra_diurna", horas * len(dias), r2(sal / 220 * 1.25 * horas * len(dias)))]
+        nomina_sal = sum(v for k, _, v in filas)
+        base = min(max(nomina_sal, SMMLV), 25 * SMMLV)
+        exento = EXONERABLES if (exonerada and nomina_sal < 10 * SMMLV) else set()
+        for k, t in CO_PARAFISCALES.items():
+            if k not in exento:
+                filas.append((k, None, r2(nomina_sal * t)))
         for k, t in CO_TASAS.items():
+            if k in exento:
+                continue
             v = r2(base * t)
             if eid == "E03" and k == "salud_empleado" and not control:
                 v = r2(base * 0.036)          # el aporte a salud del trabajador, mal calculado
@@ -106,7 +120,7 @@ def _co(docs: Path, control: bool) -> tuple[dict, list]:
                     ("contribution_base_wrong", "base:e08"), ("overtime_over_limit", "tope:e09:2026-25"),
                     ("benefit_paid_late", "pago:e10:prima:2026-06-30")]
     conceptos = {v: k for k, v in CO_NOMBRES.items()}
-    return {"period": "2026-06", "payroll": {"concepts": conceptos, "overtime": {}, "publish": False}}, esperado
+    return {"period": "2026-06", "payroll": {"concepts": conceptos, "overtime": {}, "exonerated": exonerada, "publish": False}}, esperado
 
 
 # ---------------------------------------------------------------- Ecuador, noviembre de 2026

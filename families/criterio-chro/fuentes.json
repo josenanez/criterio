@@ -413,6 +413,51 @@
           "uso": "La tasa de cada aporte a pensión"
         },
         {
+          "id": "F-37",
+          "fuente": "Colombia · Ley 2101 de 2021, art. 3, reducción gradual de la jornada",
+          "version": "Normograma de la Procuraduría",
+          "enlaces": [
+            [
+              "apps.procuraduria.gov.co",
+              "https://apps.procuraduria.gov.co/Normograma/compilacion/docs/ley_2101_2021.htm"
+            ]
+          ],
+          "consultada": "2026-12-16",
+          "estado": "verificada",
+          "nota": "47 horas desde el 15-jul-2023, 46 desde el 15-jul-2024, 44 desde el 15-jul-2025 y 42 desde el 15-jul-2026",
+          "uso": "La jornada semanal de cada fecha y la hora ordinaria de las horas extra"
+        },
+        {
+          "id": "F-38",
+          "fuente": "Colombia · Ley 21 de 1982, arts. 12 y 17, y Ley 89 de 1988, art. 1, aportes parafiscales",
+          "version": "Normograma de la Procuraduría y gestor normativo de Función Pública",
+          "enlaces": [
+            [
+              "apps.procuraduria.gov.co",
+              "https://apps.procuraduria.gov.co/Normograma/compilacion/docs/ley_0021_1982.htm"
+            ]
+          ],
+          "consultada": "2026-12-16",
+          "estado": "verificada",
+          "nota": "Caja de compensación 4 %, SENA 2 % e ICBF 3 % de la nómina mensual de salarios",
+          "uso": "La tasa y la base de cada parafiscal"
+        },
+        {
+          "id": "F-39",
+          "fuente": "Colombia · Estatuto Tributario, art. 114-1, exoneración de aportes (DIAN, oficio 8380 de 2024)",
+          "version": "Normograma de la DIAN",
+          "enlaces": [
+            [
+              "normograma.dian.gov.co",
+              "https://normograma.dian.gov.co/dian/compilacion/docs/oficio_dian_8380_2024.htm"
+            ]
+          ],
+          "consultada": "2026-12-16",
+          "estado": "verificada",
+          "nota": "Las personas jurídicas declarantes de renta no pagan salud del empleador, SENA ni ICBF por quien devenga menos de 10 SMMLV; los pagos no salariales no cuentan para el umbral",
+          "uso": "Cuándo no se exigen esos tres aportes"
+        },
+        {
           "id": "F-40",
           "fuente": "Ecuador · Acuerdo Ministerial MDT-2025-195, salario básico unificado 2026",
           "version": "Registro Oficial Suplemento 187, 18-dic-2025",
@@ -531,6 +576,36 @@
           "estado": "verificada",
           "nota": "Las gratificaciones de julio y diciembre y la bonificación extraordinaria",
           "uso": "Lo causado de la gratificación y su fecha límite"
+        },
+        {
+          "id": "F-49",
+          "fuente": "Perú · Decreto Supremo 006-2024-TR, remuneración mínima vital",
+          "version": "El Peruano, 28-dic-2024",
+          "enlaces": [
+            [
+              "busquedas.elperuano.pe",
+              "https://busquedas.elperuano.pe/dispositivo/NL/2357884-10"
+            ]
+          ],
+          "consultada": "2026-12-16",
+          "estado": "verificada",
+          "nota": "S/ 1.130 desde el 1-ene-2025",
+          "uso": "El mínimo de enero a septiembre de 2026"
+        },
+        {
+          "id": "F-50",
+          "fuente": "Perú · Constitución, art. 25, y TUO del DL 854 (DS 007-2002-TR), art. 1, jornada máxima",
+          "version": "Sentencia 04169-2004-AA del Tribunal Constitucional, que los cita",
+          "enlaces": [
+            [
+              "www.tc.gob.pe",
+              "https://www.tc.gob.pe/jurisprudencia/2006/04169-2004-AA.pdf"
+            ]
+          ],
+          "consultada": "2026-12-16",
+          "estado": "verificada",
+          "nota": "8 horas diarias o 48 semanales como máximo",
+          "uso": "La jornada contra la que se mide el mínimo proporcional"
         }
       ]
     }

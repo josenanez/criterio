@@ -104,9 +104,13 @@
      "Auxilio de transporte": "auxilio_transporte",
      "Prima de servicios": "prima",
      "Horas extra diurnas": "extra_diurna",
-     "Bonificación por desempeño": "salarial"
+     "Bonificación por desempeño": "salarial",
+     "Caja de compensación": "caja_empleador",
+     "Aporte SENA": "sena_empleador",
+     "Aporte ICBF": "icbf_empleador"
     },
     "overtime": {},
+    "exonerated": false,
     "publish": false
    }
   }
