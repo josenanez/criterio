@@ -335,7 +335,8 @@ Baseline as of 2026-12-14: 12.38 M tokens per entity, the sum of the median of i
 
 The most expensive: `budget-setup` 928k · `finance-setup` 794k · `close-scan` 714k.
 
-No lever recorded since the baseline.
+Levers applied:
+- 2026-12-16 · `budget-wake, finance-wake, treasury-wake`: The clock processes only what is new in the scan, without writing its report, and writes and records every due report in a single engine call (reporte --what a,b --registrar) (before, 301 mil tokens per command, median; the after is measured in the next round)
 <!-- /eficiencia -->
 
 <!-- cobertura · generado por scripts/cobertura.py desde la evidencia (decisión 0040); no se edita a mano -->

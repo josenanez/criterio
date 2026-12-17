@@ -24,11 +24,7 @@ Aplica **employee-master** y **payroll-concepts**.
 Cada salario del maestro contra el mínimo del país, en proporción a la jornada pactada; cada aporte de la nómina contra su tasa sobre su base, con el piso y el tope que dice la norma; lo que se pagó a quien ya se había retirado o a quien no está en el maestro, y el mismo pago dos veces en el periodo.
 
 ```
-python3 "${CLAUDE_PLUGIN_ROOT}/scripts/talento.py" compute --config <config> --period <AAAA-MM>
-```
-
-```
-python3 "${CLAUDE_PLUGIN_ROOT}/scripts/talento.py" reporte --config <config> --period <AAAA-MM> --what payroll-check
+python3 "${CLAUDE_PLUGIN_ROOT}/scripts/talento.py" reporte --config <config> --period <AAAA-MM> --what payroll-check --revisar
 ```
 
 **El reporte lo escribe el motor**, en el formato común —encabezado, lo que hay que atender, el resultado, lo que no se pudo procesar, las preguntas que hiciste y las fuentes— y queda en `<estado>/nomina/<AAAA-MM>/reporte-payroll-check.md`. Muéstralo tal cual. Lo que agregues va antes del encabezado, en dos o tres líneas, y no lleva cifras ni fechas que el reporte no traiga.

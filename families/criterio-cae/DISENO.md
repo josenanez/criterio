@@ -146,7 +146,9 @@ Baseline as of 2026-12-14: 12.07 M tokens per entity, the sum of the median of i
 
 The most expensive: `remediation-setup` 891k · `work-setup` 885k · `plan-setup` 849k.
 
-No lever recorded since the baseline.
+Levers applied:
+- 2026-12-16 · `plan-scan, plan-setup, remediation-scan, remediation-setup, work-scan, work-setup`: One engine call per report: reporte --revisar instead of compute and reporte (before, 754 mil tokens per command, median; the after is measured in the next round)
+- 2026-12-16 · `plan-wake, remediation-wake, work-wake`: The clock processes only what is new in the scan, without writing its report, and writes and records every due report in a single engine call (reporte --what a,b --registrar) (before, 631 mil tokens per command, median; the after is measured in the next round)
 <!-- /eficiencia -->
 
 <!-- cobertura · generado por scripts/cobertura.py desde la evidencia (decisión 0040); no se edita a mano -->

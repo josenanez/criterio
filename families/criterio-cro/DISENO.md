@@ -112,7 +112,9 @@ Baseline as of 2026-12-14: 7.55 M tokens per entity, the sum of the median of it
 
 The most expensive: `appetite-setup` 828k · `events-setup` 818k · `appetite-scan` 710k.
 
-No lever recorded since the baseline.
+Levers applied:
+- 2026-12-16 · `appetite-scan, appetite-setup, events-scan, events-setup`: One engine call per report: reporte --revisar instead of compute and reporte (before, 764 mil tokens per command, median; the after is measured in the next round)
+- 2026-12-16 · `appetite-wake, events-wake`: The clock processes only what is new in the scan, without writing its report, and writes and records every due report in a single engine call (reporte --what a,b --registrar) (before, 673 mil tokens per command, median; the after is measured in the next round)
 <!-- /eficiencia -->
 
 <!-- cobertura · generado por scripts/cobertura.py desde la evidencia (decisión 0040); no se edita a mano -->

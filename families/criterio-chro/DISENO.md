@@ -173,7 +173,9 @@ Baseline as of 2026-12-16: 11.96 M tokens per entity, the sum of the median of i
 
 The most expensive: `talent-setup` 1,192k · `roles-setup` 1,027k · `roles-scan` 722k.
 
-No lever recorded since the baseline.
+Levers applied:
+- 2026-12-16 · `benefits-check, filing-check, overtime-check, payroll-check, payroll-scan, payroll-setup, roles-scan, roles-setup, talent-scan, talent-setup`: One engine call per report: reporte --revisar instead of compute and reporte (before, 362 mil tokens per command, median; the after is measured in the next round)
+- 2026-12-16 · `payroll-wake, roles-wake, talent-wake`: The clock processes only what is new in the scan, without writing its report, and writes and records every due report in a single engine call (reporte --what a,b --registrar) (before, 537 mil tokens per command, median; the after is measured in the next round)
 <!-- /eficiencia -->
 
 <!-- cobertura · generado por scripts/cobertura.py desde la evidencia (decisión 0040); no se edita a mano -->

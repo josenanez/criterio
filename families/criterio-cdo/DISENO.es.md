@@ -115,7 +115,9 @@ Línea base del 2026-12-14: 7,21 M tokens por entidad, la suma de la mediana de 
 
 Lo más caro: `governance-setup` 818 mil · `lineage-setup` 746 mil · `lineage-wake` 679 mil.
 
-Ninguna palanca registrada desde la línea base.
+Palancas aplicadas:
+- 2026-12-16 · `governance-scan, governance-setup, lineage-scan, lineage-setup`: Una sola llamada al motor por reporte: reporte --revisar en lugar de compute y reporte (antes, 700 mil tokens por comando, en mediana; el después se mide en la próxima ronda)
+- 2026-12-16 · `governance-wake, lineage-wake`: El reloj procesa solo lo nuevo del barrido, sin escribir su reporte, y escribe y registra todos los reportes que tocan en una sola llamada al motor (reporte --what a,b --registrar) (antes, 668 mil tokens por comando, en mediana; el después se mide en la próxima ronda)
 <!-- /eficiencia -->
 
 <!-- cobertura · generado por scripts/cobertura.py desde la evidencia (decisión 0040); no se edita a mano -->

@@ -69,11 +69,7 @@ python3 "${CLAUDE_PLUGIN_ROOT}/scripts/mercadeo.py" convertir --config <config> 
 ```
 
 ```
-python3 "${CLAUDE_PLUGIN_ROOT}/scripts/mercadeo.py" compute --config <config> --period <AAAA-MM>
-```
-
-```
-python3 "${CLAUDE_PLUGIN_ROOT}/scripts/mercadeo.py" reporte --config <config> --period <AAAA-MM> --what budget-check
+python3 "${CLAUDE_PLUGIN_ROOT}/scripts/mercadeo.py" reporte --config <config> --period <AAAA-MM> --what budget-check --revisar
 ```
 
 **El reporte lo escribe el motor**, en el formato común —encabezado, lo que hay que atender, el resultado, lo que no se pudo procesar, las preguntas que hiciste y las fuentes— y queda en `<estado>/campanas/<AAAA-MM>/reporte-budget-check.md`. Muéstralo tal cual. Lo que agregues va antes del encabezado, en dos o tres líneas, y no lleva cifras ni fechas que el reporte no traiga.

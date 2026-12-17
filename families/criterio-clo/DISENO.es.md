@@ -243,7 +243,9 @@ Línea base del 2026-12-14: 8,28 M tokens por entidad, la suma de la mediana de 
 
 Lo más caro: `legal-setup` 1.013 mil · `compliance-setup` 935 mil · `contract-scan` 885 mil.
 
-Ninguna palanca registrada desde la línea base.
+Palancas aplicadas:
+- 2026-12-16 · `compliance-scan, compliance-setup, contract-scan, legal-setup`: Una sola llamada al motor por reporte: reporte --revisar en lugar de compute y reporte (antes, 910 mil tokens por comando, en mediana; el después se mide en la próxima ronda)
+- 2026-12-16 · `compliance-wake, legal-wake`: El reloj procesa solo lo nuevo del barrido, sin escribir su reporte, y escribe y registra todos los reportes que tocan en una sola llamada al motor (reporte --what a,b --registrar) (antes, 286 mil tokens por comando, en mediana; el después se mide en la próxima ronda)
 <!-- /eficiencia -->
 
 <!-- cobertura · generado por scripts/cobertura.py desde la evidencia (decisión 0040); no se edita a mano -->

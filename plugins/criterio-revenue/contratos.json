@@ -31,7 +31,6 @@
     ],
     "script": [
      "arranque",
-     "compute",
      "convertir",
      "corrida",
      "dejar-listo",
@@ -75,7 +74,6 @@
      "sales-intake"
     ],
     "script": [
-     "compute",
      "convertir",
      "corrida",
      "inventario",

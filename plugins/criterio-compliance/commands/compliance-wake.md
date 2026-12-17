@@ -49,7 +49,7 @@ python3 "${CLAUDE_PLUGIN_ROOT}/scripts/legal.py" inventario --config <config>
 **4. Muestra el estado** si hay obligaciones que vencen en la semana o ya vencieron:
 
 ```
-python3 "${CLAUDE_PLUGIN_ROOT}/scripts/legal.py" reporte --config <config> --period <AAAA-MM> --what compliance-status
+python3 "${CLAUDE_PLUGIN_ROOT}/scripts/legal.py" reporte --config <config> --period <AAAA-MM> --what compliance-status --registrar --caso <AAAA-MM>
 ```
 
 **El reporte lo escribe el motor**, en el formato común —encabezado, lo que hay que atender, el resultado, lo que no se pudo procesar, las preguntas que hiciste y las fuentes— y queda en `<estado>/cumplimiento/<AAAA-MM>/reporte-compliance-status.md`. Muéstralo tal cual. Lo que agregues va antes del encabezado, en dos o tres líneas, y no lleva cifras ni fechas que el reporte no traiga.
@@ -66,4 +66,4 @@ python3 "${CLAUDE_PLUGIN_ROOT}/scripts/legal.py" corrida --config <config> --wha
 ```
 
 
-Registra también cada comando que corriste —`compliance-scan`, `compliance-status`— con el mismo `--caso`.
+El paso 4 dejó registrada la corrida de su reporte. Si corrió `compliance-scan`, regístralo con el mismo `--caso`.

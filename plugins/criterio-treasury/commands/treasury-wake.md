@@ -42,15 +42,15 @@ python3 "${CLAUDE_PLUGIN_ROOT}/scripts/finanzas.py" responder --config <config> 
 
 **3. Si toca `treasury-scan`**, aplica **finance-intake**: el reporte del paso 4 calcula por su cuenta.
 
-**4. Muestra lo que toca**, con el reporte del comando que corresponda —`payment-check`, `cash-position` o `debt-watch`—:
+**4. Muestra lo que toca**, en una sola llamada, que además deja registrada la corrida de cada uno, con los comandos que correspondan —`payment-check`, `cash-position` o `debt-watch`—:
 
 ```
-python3 "${CLAUDE_PLUGIN_ROOT}/scripts/finanzas.py" reporte --config <config> --period <AAAA-MM> --what payment-check
+python3 "${CLAUDE_PLUGIN_ROOT}/scripts/finanzas.py" reporte --config <config> --period <AAAA-MM> --what <los comandos de toca, separados por coma> --registrar --caso <AAAA-MM>
 ```
 
 **El reporte lo escribe el motor**, en el formato común —encabezado, lo que hay que atender, el resultado, lo que no se pudo procesar, las preguntas que hiciste y las fuentes— y queda en `<estado>/tesoreria/<AAAA-MM>/reporte-payment-check.md`. Muéstralo tal cual. Lo que agregues va antes del encabezado, en dos o tres líneas, y no lleva cifras que el reporte no traiga.
 
-Registra también cada comando que corriste —`treasury-scan`, `payment-check`, `cash-position`, `debt-watch`— con el mismo `--caso`: así la cadencia sabe qué ya procesó.
+El paso 4 dejó registrada la corrida de su reporte. Si corrió `treasury-scan`, regístralo con el mismo `--caso`.
 
 ## Deja la corrida registrada
 

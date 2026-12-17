@@ -40,12 +40,12 @@ python3 "${CLAUDE_PLUGIN_ROOT}/scripts/talento.py" despertar --config <config>
 python3 "${CLAUDE_PLUGIN_ROOT}/scripts/talento.py" responder --config <config> --id <id de la petición> --respuesta "<lo que respondiste, en dos o tres frases, con su cita>"
 ```
 
-**3. Si toca `payroll-scan`**, haz su flujo completo.
+**3. Si toca `payroll-scan`**, procesa solo los documentos nuevos y lleva a la ficha lo que corresponde sin escribir el reporte del barrido: el reporte del paso 4 calcula por su cuenta.
 
-**4. Muestra lo que toca** —`toca` dice cuál: payroll-check, filing-check, benefits-check u overtime-check—, un reporte por comando:
+**4. Muestra lo que toca** —`toca` dice cuál: payroll-check, filing-check, benefits-check u overtime-check—, todos en una sola llamada, que además deja registrada la corrida de cada uno:
 
 ```
-python3 "${CLAUDE_PLUGIN_ROOT}/scripts/talento.py" reporte --config <config> --period <AAAA-MM> --what <comando>
+python3 "${CLAUDE_PLUGIN_ROOT}/scripts/talento.py" reporte --config <config> --period <AAAA-MM> --what <los comandos de toca, separados por coma> --registrar --caso <AAAA-MM>
 ```
 
 **El reporte lo escribe el motor**, en el formato común —encabezado, lo que hay que atender, el resultado, lo que no se pudo procesar, las preguntas que hiciste y las fuentes— y queda en `<estado>/nomina/<AAAA-MM>/reporte-<comando>.md`. Muéstralo tal cual. Lo que agregues va antes del encabezado, en dos o tres líneas, y no lleva cifras ni fechas que el reporte no traiga.
@@ -62,4 +62,4 @@ python3 "${CLAUDE_PLUGIN_ROOT}/scripts/talento.py" corrida --config <config> --w
 ```
 
 
-Registra también cada comando que corriste —`payroll-scan` y los de `toca`— con el mismo `--caso`.
+Los comandos de `toca` quedaron registrados en el paso 4. Si corrió `payroll-scan`, regístralo con el mismo `--caso`.

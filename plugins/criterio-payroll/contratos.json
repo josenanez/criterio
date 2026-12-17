@@ -28,7 +28,6 @@
     ],
     "script": [
      "arranque",
-     "compute",
      "conceptos",
      "corrida",
      "dejar-listo",
@@ -68,7 +67,6 @@
      "payroll-intake"
     ],
     "script": [
-     "compute",
      "corrida",
      "inventario",
      "reporte",
@@ -108,7 +106,6 @@
      "payroll-concepts"
     ],
     "script": [
-     "compute",
      "corrida",
      "reporte",
      "terminos"
@@ -147,7 +144,6 @@
      "social-security-filing"
     ],
     "script": [
-     "compute",
      "corrida",
      "reporte",
      "terminos"
@@ -186,7 +182,6 @@
      "employee-master"
     ],
     "script": [
-     "compute",
      "corrida",
      "reporte",
      "terminos"
@@ -225,7 +220,6 @@
      "working-time"
     ],
     "script": [
-     "compute",
      "corrida",
      "reporte",
      "terminos"

@@ -333,7 +333,8 @@ Línea base del 2026-12-14: 12,38 M tokens por entidad, la suma de la mediana de
 
 Lo más caro: `budget-setup` 928 mil · `finance-setup` 794 mil · `close-scan` 714 mil.
 
-Ninguna palanca registrada desde la línea base.
+Palancas aplicadas:
+- 2026-12-16 · `budget-wake, finance-wake, treasury-wake`: El reloj procesa solo lo nuevo del barrido, sin escribir su reporte, y escribe y registra todos los reportes que tocan en una sola llamada al motor (reporte --what a,b --registrar) (antes, 301 mil tokens por comando, en mediana; el después se mide en la próxima ronda)
 <!-- /eficiencia -->
 
 <!-- cobertura · generado por scripts/cobertura.py desde la evidencia (decisión 0040); no se edita a mano -->

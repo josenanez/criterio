@@ -112,7 +112,9 @@ Línea base del 2026-12-14: 7,55 M tokens por entidad, la suma de la mediana de 
 
 Lo más caro: `appetite-setup` 828 mil · `events-setup` 818 mil · `appetite-scan` 710 mil.
 
-Ninguna palanca registrada desde la línea base.
+Palancas aplicadas:
+- 2026-12-16 · `appetite-scan, appetite-setup, events-scan, events-setup`: Una sola llamada al motor por reporte: reporte --revisar en lugar de compute y reporte (antes, 764 mil tokens por comando, en mediana; el después se mide en la próxima ronda)
+- 2026-12-16 · `appetite-wake, events-wake`: El reloj procesa solo lo nuevo del barrido, sin escribir su reporte, y escribe y registra todos los reportes que tocan en una sola llamada al motor (reporte --what a,b --registrar) (antes, 673 mil tokens por comando, en mediana; el después se mide en la próxima ronda)
 <!-- /eficiencia -->
 
 <!-- cobertura · generado por scripts/cobertura.py desde la evidencia (decisión 0040); no se edita a mano -->

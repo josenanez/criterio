@@ -174,7 +174,9 @@ Línea base del 2026-12-16: 11,96 M tokens por entidad, la suma de la mediana de
 
 Lo más caro: `talent-setup` 1.192 mil · `roles-setup` 1.027 mil · `roles-scan` 722 mil.
 
-Ninguna palanca registrada desde la línea base.
+Palancas aplicadas:
+- 2026-12-16 · `benefits-check, filing-check, overtime-check, payroll-check, payroll-scan, payroll-setup, roles-scan, roles-setup, talent-scan, talent-setup`: Una sola llamada al motor por reporte: reporte --revisar en lugar de compute y reporte (antes, 362 mil tokens por comando, en mediana; el después se mide en la próxima ronda)
+- 2026-12-16 · `payroll-wake, roles-wake, talent-wake`: El reloj procesa solo lo nuevo del barrido, sin escribir su reporte, y escribe y registra todos los reportes que tocan en una sola llamada al motor (reporte --what a,b --registrar) (antes, 537 mil tokens por comando, en mediana; el después se mide en la próxima ronda)
 <!-- /eficiencia -->
 
 <!-- cobertura · generado por scripts/cobertura.py desde la evidencia (decisión 0040); no se edita a mano -->

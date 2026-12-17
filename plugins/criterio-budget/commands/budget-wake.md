@@ -44,10 +44,10 @@ python3 "${CLAUDE_PLUGIN_ROOT}/scripts/finanzas.py" responder --config <config> 
 python3 "${CLAUDE_PLUGIN_ROOT}/scripts/finanzas.py" inventario --config <config>
 ```
 
-**4. Muestra lo que toca**, con el reporte del comando que corresponda —`variance-report`, `forecast` o `budget-committee-pack`—:
+**4. Muestra lo que toca**, en una sola llamada, que además deja registrada la corrida de cada uno, con los comandos que correspondan —`variance-report`, `forecast` o `budget-committee-pack`—:
 
 ```
-python3 "${CLAUDE_PLUGIN_ROOT}/scripts/finanzas.py" reporte --config <config> --year <AAAA> --period <AAAA-MM> --what variance-report
+python3 "${CLAUDE_PLUGIN_ROOT}/scripts/finanzas.py" reporte --config <config> --year <AAAA> --period <AAAA-MM> --what <los comandos de toca, separados por coma> --registrar --caso <AAAA-MM>
 ```
 
 **El reporte lo escribe el motor**, en el formato común —encabezado, lo que hay que atender, el resultado, lo que no se pudo procesar, las preguntas que hiciste y las fuentes— y queda en `<estado>/presupuesto/<AAAA>/reporte-variance-report.md`. Muéstralo tal cual. Lo que agregues va antes del encabezado, en dos o tres líneas, y no lleva cifras que el reporte no traiga.
@@ -64,4 +64,4 @@ python3 "${CLAUDE_PLUGIN_ROOT}/scripts/finanzas.py" corrida --config <config> --
 ```
 
 
-Registra también cada comando que corriste —`budget-scan`, `variance-report`, `forecast`, `budget-committee-pack`— con el mismo `--caso`: así la cadencia sabe qué periodo ya procesó.
+El paso 4 dejó registrada la corrida de su reporte. Si corrió `budget-scan`, regístralo con el mismo `--caso`.

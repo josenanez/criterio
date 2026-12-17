@@ -1101,6 +1101,15 @@ def selftest() -> int:
         ok("reporte --revisar con una ficha mala: devuelve sus problemas y no escribe el reporte",
            (rv.returncode, "AV1" in rv.stdout, (est / "reporte-ea-scan.md").exists()), (2, True, False))
         ok("reporte sin --revisar escribe el reporte igual", (corre().returncode, (est / "reporte-ea-scan.md").exists()), (0, True))
+        # El reloj en una llamada: varios comandos con --what a,b, cada reporte escrito y, con --registrar,
+        # la corrida de cada uno con su caso (decisión 0039, palanca del reloj).
+        rm = subprocess.run([sys.executable, str(Path(__file__)), "reporte", "--config", str(ruta), "--what", "ea-agenda,ea-weekly",
+                             "--today", "2026-10-26", "--registrar", "--caso", "2026-10"], capture_output=True, text=True)
+        import json as _j
+        cs = [c.get("que") for c in (_j.loads((est / "corridas.json").read_text(encoding="utf-8")) if (est / "corridas.json").exists() else [])]
+        ok("reporte con dos comandos escribe los dos reportes y registra las dos corridas",
+           (rm.returncode, (est / "reporte-ea-agenda.md").exists(), (est / "reporte-ea-weekly.md").exists(),
+            cs.count("ea-agenda"), cs.count("ea-weekly")), (0, True, True, 1, 1))
     import tempfile as _tfg
     with _tfg.TemporaryDirectory() as tg_:
         dg = Path(tg_)

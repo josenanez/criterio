@@ -1229,9 +1229,17 @@ def despachar(a, ap, *, aqui: Path, rol: str, estructura_json: Path, subcarpetas
         if a.revisar and r["record_issues"]:
             print(json.dumps({"record_issues": r["record_issues"], "reporte": None}, ensure_ascii=False, indent=2))
             return 2
-        md = reporte(r, a.what, plugin(aqui)["version"])
-        (destino.parent / tx('reporte-{0}.md', a.what)).write_text(md, encoding="utf-8")
-        print(md)
+        # Varios comandos en una llamada (decisión 0039, palanca del reloj): `--what a,b,c` calcula una
+        # vez y escribe el reporte de cada uno. Con `--registrar`, deja además la corrida de cada comando
+        # con su `--caso`: el reloj ya no llama una vez por reporte y otra por corrida.
+        version = plugin(aqui)["version"]
+        for what in [w.strip() for w in a.what.split(",") if w.strip()]:
+            md = reporte(r, what, version)
+            ruta = destino.parent / tx('reporte-{0}.md', what)
+            ruta.write_text(md, encoding="utf-8")
+            print(md)
+            if a.registrar:
+                corrida(cfg["_estado"], what, ruta, a.caso, a.nota, _hoy(a), r, version)
         return 0
     if a.action == "despertar":
         print(json.dumps(_despertar_uno(Path(a.config), rol, despertar, _hoy(a), a.what, a.registrar, aqui),

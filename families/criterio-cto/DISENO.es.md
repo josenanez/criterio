@@ -111,7 +111,9 @@ Línea base del 2026-12-14: 7,75 M tokens por entidad, la suma de la mediana de 
 
 Lo más caro: `changes-setup` 807 mil · `assets-setup` 760 mil · `assets-scan` 702 mil.
 
-Ninguna palanca registrada desde la línea base.
+Palancas aplicadas:
+- 2026-12-16 · `assets-scan, assets-setup, changes-scan, changes-setup`: Una sola llamada al motor por reporte: reporte --revisar en lugar de compute y reporte (antes, 731 mil tokens por comando, en mediana; el después se mide en la próxima ronda)
+- 2026-12-16 · `assets-wake, changes-wake`: El reloj procesa solo lo nuevo del barrido, sin escribir su reporte, y escribe y registra todos los reportes que tocan en una sola llamada al motor (reporte --what a,b --registrar) (antes, 659 mil tokens por comando, en mediana; el después se mide en la próxima ronda)
 <!-- /eficiencia -->
 
 <!-- cobertura · generado por scripts/cobertura.py desde la evidencia (decisión 0040); no se edita a mano -->

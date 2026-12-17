@@ -39,6 +39,7 @@ T = {
         "caros": "Lo más caro: {l}.",
         "palancas": "Palancas aplicadas:", "ninguna": "Ninguna palanca registrada desde la línea base.",
         "palanca": "- {fecha} · `{comando}`: {que} ({antes} → {despues} tokens)",
+        "palanca_sin": "- {fecha} · `{comando}`: {que} (antes, {antes} tokens por comando, en mediana; el después se mide en la próxima ronda)",
         "mil": lambda v: f"{v / 1000:,.0f} mil".replace(",", "."), "millones": lambda v: f"{v / 1e6:,.2f} M".replace(".", ","),
     },
     "en": {
@@ -52,6 +53,7 @@ T = {
         "caros": "The most expensive: {l}.",
         "palancas": "Levers applied:", "ninguna": "No lever recorded since the baseline.",
         "palanca": "- {fecha} · `{comando}`: {que} ({antes} → {despues} tokens)",
+        "palanca_sin": "- {fecha} · `{comando}`: {que} (before, {antes} tokens per command, median; the after is measured in the next round)",
         "mil": lambda v: f"{v / 1000:,.0f}k", "millones": lambda v: f"{v / 1e6:,.2f} M",
     },
 }
@@ -99,8 +101,9 @@ def seccion(fam: Path, i: str) -> str:
     pal = ef.get("palancas") or []
     if pal:
         L.append(t["palancas"])
-        L += [t["palanca"].format(fecha=p["fecha"], comando=p["comando"], que=p["que"][i] if isinstance(p["que"], dict) else p["que"],
-                                  antes=p["antes"], despues=p["despues"]) for p in pal]
+        L += [t["palanca" if p.get("despues") is not None else "palanca_sin"].format(
+                  fecha=p["fecha"], comando=p["comando"], que=p["que"][i] if isinstance(p["que"], dict) else p["que"],
+                  antes=p["antes"], despues=p.get("despues")) for p in pal]
     else:
         L.append(t["ninguna"])
     return "\n".join(L + [FIN])

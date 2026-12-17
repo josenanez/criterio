@@ -268,7 +268,8 @@ Baseline as of 2026-12-14: 12.82 M tokens per entity, the sum of the median of i
 
 The most expensive: `resilience-setup` 1,150k · `security-setup` 1,099k · `security-scan` 774k.
 
-No lever recorded since the baseline.
+Levers applied:
+- 2026-12-16 · `resilience-wake, security-wake, vuln-wake`: The clock processes only what is new in the scan, without writing its report, and writes and records every due report in a single engine call (reporte --what a,b --registrar) (before, 649 mil tokens per command, median; the after is measured in the next round)
 <!-- /eficiencia -->
 
 <!-- cobertura · generado por scripts/cobertura.py desde la evidencia (decisión 0040); no se edita a mano -->

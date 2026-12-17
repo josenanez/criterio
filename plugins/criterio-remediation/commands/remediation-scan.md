@@ -30,14 +30,10 @@ python3 "${CLAUDE_PLUGIN_ROOT}/scripts/auditoria.py" inventario --config <config
 python3 "${CLAUDE_PLUGIN_ROOT}/scripts/auditoria.py" convertir --config <config> --caso 30-seguimiento
 ```
 
-**3. Calcula y muestra.** Si `record_issues` trae un documento que no está en la ficha, llévalo o anótalo en `reviewed` con su motivo, y vuelve a calcular:
+**3. Calcula y muestra, en una sola llamada.** Si devuelve `record_issues` en vez del reporte —un documento que no está en la ficha—, llévalo o anótalo en `reviewed` con su motivo, y vuelve a correrla:
 
 ```
-python3 "${CLAUDE_PLUGIN_ROOT}/scripts/auditoria.py" compute --config <config> --period <AAAA-MM>
-```
-
-```
-python3 "${CLAUDE_PLUGIN_ROOT}/scripts/auditoria.py" reporte --config <config> --period <AAAA-MM> --what remediation-scan
+python3 "${CLAUDE_PLUGIN_ROOT}/scripts/auditoria.py" reporte --config <config> --period <AAAA-MM> --what remediation-scan --revisar
 ```
 
 **El reporte lo escribe el motor**, en el formato común —encabezado, lo que hay que atender, el resultado, lo que no se pudo procesar, las preguntas que hiciste y las fuentes— y queda en `<estado>/seguimiento/<AAAA-MM>/reporte-remediation-scan.md`. Muéstralo tal cual. Lo que agregues va antes del encabezado, en dos o tres líneas, y no lleva cifras ni fechas que el reporte no traiga.

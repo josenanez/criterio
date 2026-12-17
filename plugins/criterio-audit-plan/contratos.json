@@ -97,7 +97,6 @@
      "plan-record"
     ],
     "script": [
-     "compute",
      "convertir",
      "corrida",
      "inventario",
@@ -140,7 +139,6 @@
     ],
     "script": [
      "arranque",
-     "compute",
      "convertir",
      "corrida",
      "dejar-listo",

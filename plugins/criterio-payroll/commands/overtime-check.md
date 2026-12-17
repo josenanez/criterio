@@ -24,11 +24,7 @@ Aplica **working-time** y **payroll-concepts**.
 Las novedades de tiempo del periodo contra el tope diario y semanal —el de la ley o el de la política, el más bajo—, y cada hora extra, nocturna o dominical pagada contra la hora ordinaria con su recargo.
 
 ```
-python3 "${CLAUDE_PLUGIN_ROOT}/scripts/talento.py" compute --config <config> --period <AAAA-MM>
-```
-
-```
-python3 "${CLAUDE_PLUGIN_ROOT}/scripts/talento.py" reporte --config <config> --period <AAAA-MM> --what overtime-check
+python3 "${CLAUDE_PLUGIN_ROOT}/scripts/talento.py" reporte --config <config> --period <AAAA-MM> --what overtime-check --revisar
 ```
 
 **El reporte lo escribe el motor**, en el formato común —encabezado, lo que hay que atender, el resultado, lo que no se pudo procesar, las preguntas que hiciste y las fuentes— y queda en `<estado>/nomina/<AAAA-MM>/reporte-overtime-check.md`. Muéstralo tal cual. Lo que agregues va antes del encabezado, en dos o tres líneas, y no lleva cifras ni fechas que el reporte no traiga.

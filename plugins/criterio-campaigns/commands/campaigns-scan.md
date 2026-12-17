@@ -30,14 +30,10 @@ python3 "${CLAUDE_PLUGIN_ROOT}/scripts/mercadeo.py" inventario --config <config>
 python3 "${CLAUDE_PLUGIN_ROOT}/scripts/mercadeo.py" convertir --config <config> --caso 50-campanas
 ```
 
-**3. Calcula y muestra.** Si `record_issues` trae un documento que no está en la ficha, llévalo o anótalo en `reviewed` con su motivo, y vuelve a calcular:
+**3. Calcula y muestra, en una sola llamada.** Si devuelve `record_issues` en vez del reporte —un documento que no está en la ficha—, llévalo o anótalo en `reviewed` con su motivo, y vuelve a correrla:
 
 ```
-python3 "${CLAUDE_PLUGIN_ROOT}/scripts/mercadeo.py" compute --config <config> --period <AAAA-MM>
-```
-
-```
-python3 "${CLAUDE_PLUGIN_ROOT}/scripts/mercadeo.py" reporte --config <config> --period <AAAA-MM> --what campaigns-scan
+python3 "${CLAUDE_PLUGIN_ROOT}/scripts/mercadeo.py" reporte --config <config> --period <AAAA-MM> --what campaigns-scan --revisar
 ```
 
 **El reporte lo escribe el motor**, en el formato común —encabezado, lo que hay que atender, el resultado, lo que no se pudo procesar, las preguntas que hiciste y las fuentes— y queda en `<estado>/campanas/<AAAA-MM>/reporte-campaigns-scan.md`. Muéstralo tal cual. Lo que agregues va antes del encabezado, en dos o tres líneas, y no lleva cifras ni fechas que el reporte no traiga.

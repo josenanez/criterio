@@ -1,6 +1,29 @@
 {
  "nota": "Línea base de costo, palancas y justificaciones de la familia (decisión 0039). La línea base la fija scripts/eficiencia.py --linea-base; lo demás se escribe a mano.",
- "palancas": [],
+ "palancas": [
+  {
+   "fecha": "2026-12-16",
+   "comando": "campaigns-scan, campaigns-setup, claims-scan, claims-setup",
+   "que": {
+    "es": "Una sola llamada al motor por reporte: reporte --revisar en lugar de compute y reporte",
+    "en": "One engine call per report: reporte --revisar instead of compute and reporte"
+   },
+   "antes": "700 mil",
+   "despues": null,
+   "intencion": "0002"
+  },
+  {
+   "fecha": "2026-12-16",
+   "comando": "campaigns-wake, claims-wake",
+   "que": {
+    "es": "El reloj procesa solo lo nuevo del barrido, sin escribir su reporte, y escribe y registra todos los reportes que tocan en una sola llamada al motor (reporte --what a,b --registrar)",
+    "en": "The clock processes only what is new in the scan, without writing its report, and writes and records every due report in a single engine call (reporte --what a,b --registrar)"
+   },
+   "antes": "669 mil",
+   "despues": null,
+   "intencion": "0002"
+  }
+ ],
  "justificaciones": {},
  "fecha": "2026-12-14",
  "linea_base": {

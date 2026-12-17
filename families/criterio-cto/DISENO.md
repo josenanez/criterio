@@ -111,7 +111,9 @@ Baseline as of 2026-12-14: 7.75 M tokens per entity, the sum of the median of it
 
 The most expensive: `changes-setup` 807k · `assets-setup` 760k · `assets-scan` 702k.
 
-No lever recorded since the baseline.
+Levers applied:
+- 2026-12-16 · `assets-scan, assets-setup, changes-scan, changes-setup`: One engine call per report: reporte --revisar instead of compute and reporte (before, 731 mil tokens per command, median; the after is measured in the next round)
+- 2026-12-16 · `assets-wake, changes-wake`: The clock processes only what is new in the scan, without writing its report, and writes and records every due report in a single engine call (reporte --what a,b --registrar) (before, 659 mil tokens per command, median; the after is measured in the next round)
 <!-- /eficiencia -->
 
 <!-- cobertura · generado por scripts/cobertura.py desde la evidencia (decisión 0040); no se edita a mano -->

@@ -31,7 +31,6 @@
         ],
         "script": [
           "arranque",
-          "compute",
           "convertir",
           "corrida",
           "dejar-listo",
@@ -77,7 +76,6 @@
           "legal-intake"
         ],
         "script": [
-          "compute",
           "convertir",
           "corrida",
           "inventario",

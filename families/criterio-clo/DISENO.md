@@ -247,7 +247,9 @@ Baseline as of 2026-12-14: 8.28 M tokens per entity, the sum of the median of it
 
 The most expensive: `legal-setup` 1,013k · `compliance-setup` 935k · `contract-scan` 885k.
 
-No lever recorded since the baseline.
+Levers applied:
+- 2026-12-16 · `compliance-scan, compliance-setup, contract-scan, legal-setup`: One engine call per report: reporte --revisar instead of compute and reporte (before, 910 mil tokens per command, median; the after is measured in the next round)
+- 2026-12-16 · `compliance-wake, legal-wake`: The clock processes only what is new in the scan, without writing its report, and writes and records every due report in a single engine call (reporte --what a,b --registrar) (before, 286 mil tokens per command, median; the after is measured in the next round)
 <!-- /eficiencia -->
 
 <!-- cobertura · generado por scripts/cobertura.py desde la evidencia (decisión 0040); no se edita a mano -->

@@ -76,15 +76,13 @@ Sin el sí a la marca, sin `--marcar` ni `--entidad`. Si trae `problemas`, no ac
 python3 "${CLAUDE_PLUGIN_ROOT}/scripts/legal.py" convertir --config <config> --caso contratos
 ```
 
-```
-python3 "${CLAUDE_PLUGIN_ROOT}/scripts/legal.py" compute --config <config>
-```
-
-Si trae `record_issues`, corrige esa parte de la ficha y vuelve a calcular. Después muestra el calendario:
+Muestra el calendario, en una sola llamada que también revisa las fichas:
 
 ```
-python3 "${CLAUDE_PLUGIN_ROOT}/scripts/legal.py" reporte --config <config> --what obligations-calendar
+python3 "${CLAUDE_PLUGIN_ROOT}/scripts/legal.py" reporte --config <config> --what obligations-calendar --revisar
 ```
+
+Si devuelve `record_issues` en vez del calendario, corrige esa parte de la ficha y vuelve a correrla.
 
 **El reporte lo escribe el motor**, en el formato común —encabezado, lo que hay que atender, el resultado, lo que no se pudo procesar, las preguntas que hiciste y las fuentes— y queda en `<estado>/contratos/reporte-obligations-calendar.md`. Muéstralo tal cual. Lo que agregues va antes del encabezado, en dos o tres líneas, y no lleva cifras ni fechas que el reporte no traiga.
 

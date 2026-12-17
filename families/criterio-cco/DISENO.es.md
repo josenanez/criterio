@@ -221,7 +221,9 @@ Línea base del 2026-12-14: 7,51 M tokens por entidad, la suma de la mediana de 
 
 Lo más caro: `sales-setup` 975 mil · `revenue-setup` 706 mil · `pipeline-scan` 705 mil.
 
-Ninguna palanca registrada desde la línea base.
+Palancas aplicadas:
+- 2026-12-16 · `deal-scan, pipeline-scan, revenue-setup, sales-setup`: Una sola llamada al motor por reporte: reporte --revisar en lugar de compute y reporte (antes, 705 mil tokens por comando, en mediana; el después se mide en la próxima ronda)
+- 2026-12-16 · `revenue-wake, sales-wake`: El reloj procesa solo lo nuevo del barrido, sin escribir su reporte, y escribe y registra todos los reportes que tocan en una sola llamada al motor (reporte --what a,b --registrar) (antes, 650 mil tokens por comando, en mediana; el después se mide en la próxima ronda)
 <!-- /eficiencia -->
 
 <!-- cobertura · generado por scripts/cobertura.py desde la evidencia (decisión 0040); no se edita a mano -->

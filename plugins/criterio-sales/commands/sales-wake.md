@@ -49,7 +49,7 @@ python3 "${CLAUDE_PLUGIN_ROOT}/scripts/ventas.py" inventario --config <config>
 **4. Muestra lo que toca** —`toca` dice cuál—:
 
 ```
-python3 "${CLAUDE_PLUGIN_ROOT}/scripts/ventas.py" reporte --config <config> --period <AAAA-MM> --what pipeline-check
+python3 "${CLAUDE_PLUGIN_ROOT}/scripts/ventas.py" reporte --config <config> --period <AAAA-MM> --what pipeline-check --registrar --caso <AAAA-MM>
 ```
 
 **El reporte lo escribe el motor**, en el formato común —encabezado, lo que hay que atender, el resultado, lo que no se pudo procesar, las preguntas que hiciste y las fuentes— y queda en `<estado>/comercial/<AAAA-MM>/reporte-pipeline-check.md`. Muéstralo tal cual. Lo que agregues va antes del encabezado, en dos o tres líneas, y no lleva cifras ni fechas que el reporte no traiga.
@@ -66,4 +66,4 @@ python3 "${CLAUDE_PLUGIN_ROOT}/scripts/ventas.py" corrida --config <config> --wh
 ```
 
 
-Registra también cada comando que corriste —`pipeline-scan`, `pipeline-check`— con el mismo `--caso`.
+El paso 4 dejó registrada la corrida de su reporte. Si corrió `pipeline-scan`, regístralo con el mismo `--caso`.

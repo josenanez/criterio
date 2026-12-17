@@ -109,7 +109,9 @@ Baseline as of 2026-12-14: 7.67 M tokens per entity, the sum of the median of it
 
 The most expensive: `claims-setup` 974k · `claims-scan` 717k · `campaigns-setup` 682k.
 
-No lever recorded since the baseline.
+Levers applied:
+- 2026-12-16 · `campaigns-scan, campaigns-setup, claims-scan, claims-setup`: One engine call per report: reporte --revisar instead of compute and reporte (before, 700 mil tokens per command, median; the after is measured in the next round)
+- 2026-12-16 · `campaigns-wake, claims-wake`: The clock processes only what is new in the scan, without writing its report, and writes and records every due report in a single engine call (reporte --what a,b --registrar) (before, 669 mil tokens per command, median; the after is measured in the next round)
 <!-- /eficiencia -->
 
 <!-- cobertura · generado por scripts/cobertura.py desde la evidencia (decisión 0040); no se edita a mano -->

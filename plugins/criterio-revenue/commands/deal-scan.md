@@ -33,11 +33,7 @@ python3 "${CLAUDE_PLUGIN_ROOT}/scripts/ventas.py" convertir --config <config> --
 **3. Calcula y muestra:**
 
 ```
-python3 "${CLAUDE_PLUGIN_ROOT}/scripts/ventas.py" compute --config <config> --period <AAAA-MM>
-```
-
-```
-python3 "${CLAUDE_PLUGIN_ROOT}/scripts/ventas.py" reporte --config <config> --period <AAAA-MM> --what deal-scan
+python3 "${CLAUDE_PLUGIN_ROOT}/scripts/ventas.py" reporte --config <config> --period <AAAA-MM> --what deal-scan --revisar
 ```
 
 **El reporte lo escribe el motor**, en el formato común —encabezado, lo que hay que atender, el resultado, lo que no se pudo procesar, las preguntas que hiciste y las fuentes— y queda en `<estado>/ingresos/<AAAA-MM>/reporte-deal-scan.md`. Muéstralo tal cual. Lo que agregues va antes del encabezado, en dos o tres líneas, y no lleva cifras ni fechas que el reporte no traiga.

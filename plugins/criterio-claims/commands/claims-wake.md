@@ -40,12 +40,12 @@ python3 "${CLAUDE_PLUGIN_ROOT}/scripts/mercadeo.py" despertar --config <config>
 python3 "${CLAUDE_PLUGIN_ROOT}/scripts/mercadeo.py" responder --config <config> --id <id de la petición> --respuesta "<lo que respondiste, en dos o tres frases, con su cita>"
 ```
 
-**3. Si toca `claims-scan`**, haz su flujo completo: el inventario y lo que va a la ficha.
+**3. Si toca `claims-scan`**, procesa solo los documentos nuevos y lleva a la ficha lo que corresponde, sin escribir el reporte del barrido: el reporte del paso 4 calcula por su cuenta.
 
-**4. Muestra lo que toca** —`toca` dice cuál: claim-check, promo-check o approval-check—, un reporte por comando:
+**4. Muestra lo que toca** —`toca` dice cuál: claim-check, promo-check o approval-check—, todos en una sola llamada, que además deja registrada la corrida de cada uno:
 
 ```
-python3 "${CLAUDE_PLUGIN_ROOT}/scripts/mercadeo.py" reporte --config <config> --period <AAAA-MM> --what <comando>
+python3 "${CLAUDE_PLUGIN_ROOT}/scripts/mercadeo.py" reporte --config <config> --period <AAAA-MM> --what <los comandos de toca, separados por coma> --registrar --caso <AAAA-MM>
 ```
 
 **El reporte lo escribe el motor**, en el formato común —encabezado, lo que hay que atender, el resultado, lo que no se pudo procesar, las preguntas que hiciste y las fuentes— y queda en `<estado>/piezas/<AAAA-MM>/reporte-<comando>.md`. Muéstralo tal cual. Lo que agregues va antes del encabezado, en dos o tres líneas, y no lleva cifras ni fechas que el reporte no traiga.
@@ -62,4 +62,4 @@ python3 "${CLAUDE_PLUGIN_ROOT}/scripts/mercadeo.py" corrida --config <config> --
 ```
 
 
-Registra también cada comando que corriste —`claims-scan` y los de `toca`— con el mismo `--caso`.
+Los comandos de `toca` quedaron registrados en el paso 4. Si corrió `claims-scan`, regístralo con el mismo `--caso`.

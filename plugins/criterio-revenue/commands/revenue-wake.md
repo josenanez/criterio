@@ -49,7 +49,7 @@ python3 "${CLAUDE_PLUGIN_ROOT}/scripts/ventas.py" inventario --config <config>
 **4. Muestra lo que toca** —`toca` dice cuál—:
 
 ```
-python3 "${CLAUDE_PLUGIN_ROOT}/scripts/ventas.py" reporte --config <config> --period <AAAA-MM> --what won-to-invoice
+python3 "${CLAUDE_PLUGIN_ROOT}/scripts/ventas.py" reporte --config <config> --period <AAAA-MM> --what won-to-invoice --registrar --caso <AAAA-MM>
 ```
 
 **El reporte lo escribe el motor**, en el formato común —encabezado, lo que hay que atender, el resultado, lo que no se pudo procesar, las preguntas que hiciste y las fuentes— y queda en `<estado>/ingresos/<AAAA-MM>/reporte-won-to-invoice.md`. Muéstralo tal cual. Lo que agregues va antes del encabezado, en dos o tres líneas, y no lleva cifras ni fechas que el reporte no traiga.
@@ -66,4 +66,4 @@ python3 "${CLAUDE_PLUGIN_ROOT}/scripts/ventas.py" corrida --config <config> --wh
 ```
 
 
-Registra también cada comando que corriste —`deal-scan`, `won-to-invoice`— con el mismo `--caso`.
+El paso 4 dejó registrada la corrida de su reporte. Si corrió `deal-scan`, regístralo con el mismo `--caso`.
