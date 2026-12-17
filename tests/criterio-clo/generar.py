@@ -344,6 +344,16 @@ ENTIDADES = [
      "constanza": ["obligacion_vencida", "sin_responsable", "evidencia_vieja", "cumplida_sin_evidencia", "obligacion_contrato_fuera"]},
     # La construcción en Honduras: una constructora, con su software de obra, sus materiales, la maquinaria
     # alquilada, el diseño, la interventoría y la vigilancia de obra.
+    # Cobertura (decisión 0040): las telecomunicaciones, una de las industrias con menos familias, en Guatemala:
+    # un operador, con su red, sus torres, la interconexión, el espectro y el soporte de su plataforma.
+    {"carpeta": "telecomunicaciones-gt", "industria": "telecomunicaciones", "pais": "GT", "id": nit_gt(6638401), "nombre": "Operador de Telecomunicaciones del Altiplano Sintético", "moneda": "GTQ",
+     "u": 420_000, "n0": 5200,
+     "personas": ("Andrea Cifuentes", "Luis Pérez Ajú", "Mónica Ralda"),
+     "contrapartes": ["Torres y Sitios de Guatemala Sintética, S. A.", "Interconexión Regional Centroamericana Sintética, S. A.", "Arrendadora de Locales del Altiplano Sintética, S. A.",
+                      "Licencias de Plataforma de Facturación Sintética, S. A.", "Consultores en Espectro Radioeléctrico Sintética, S. A.",
+                      "Mantenimiento de Red de Fibra Sintética, S. A.", "Seguridad de Centros de Datos Sintética, S. A."],
+     "fidel": ["preaviso_vencido", "otrosi_sin_facultad", "pagos_de_mas", "sin_garantia", "obligacion_contrato_vencida"],
+     "constanza": ["obligacion_vencida", "sin_responsable", "evidencia_vieja", "cumplida_sin_evidencia", "obligacion_contrato_fuera"]},
     {"carpeta": "construccion-hn", "industria": "construccion", "pais": "HN", "id": rtn_hn(5824631), "nombre": "Constructora del Valle de Sula Sintética", "moneda": "HNL",
      "u": 1_300_000, "n0": 5000,
      "personas": ("Karla Zelaya", "Mario Bográn", "Ingrid Paz"),

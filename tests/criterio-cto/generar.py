@@ -97,6 +97,9 @@ ENTIDADES = [
      "moneda": "COP", "siembra": set(TODAS), "veces": 2, "escala": 1_000_000},
     {"carpeta": "salud-pa", "industria": "salud", "pais": "PA", "id": "155767890-2-2019", "nombre": "Clínica Bahía de Panamá Sintética",
      "moneda": "USD", "siembra": set(TODAS), "veces": 2, "escala": 500},
+    # Cobertura (decisión 0040): Argentina, que la CTO no tenía, con los seguros, una de las industrias con menos familias.
+    {"carpeta": "seguros-ar", "industria": "seguros", "pais": "AR", "id": "30715192843", "nombre": "Aseguradora del Río de la Plata Sintética",
+     "moneda": "ARS", "siembra": set(TODAS), "veces": 3, "escala": 1_000_000},
 ]
 
 # Las repeticiones de cada defecto: la primera vez (1), la segunda (2) y la tercera (3), cada una en su fila.

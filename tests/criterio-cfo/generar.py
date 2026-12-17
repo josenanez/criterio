@@ -182,7 +182,11 @@ ENTIDADES = [
     {"carpeta": "energia-cr", "industria": "energia", "pais": "CR", "id": F.cedula_cr(778341), "nombre": "Generadora Eólica de Guanacaste Sintética", "moneda": "CRC",
      "escala": 900_000, "semilla": 167,
      "siembra": ["balance_descuadrado", "cheque_viejo", "factura_sin_registro", "iva_distinto", "tarea_sin_soporte",
-                 "desviacion", "traslado_sin_acta", "proyeccion_vieja"]},
+                 "desviacion", "traslado_sin_acta", "proyeccion_vieja"]},    # Cobertura (decisión 0040): los seguros, una de las industrias con menos familias, en Costa Rica.
+    {"carpeta": "seguros-cr", "industria": "seguros", "pais": "CR", "id": F.cedula_cr(516239), "nombre": "Aseguradora del Pacífico Central Sintética", "moneda": "CRC",
+     "escala": 1_100_000, "semilla": 173,
+     "siembra": ["balance_descuadrado", "cheque_viejo", "factura_sin_registro", "iva_distinto", "tarea_sin_soporte",
+                 "desviacion", "traslado_sin_acta", "proyeccion_vieja", "area_declara_dentro"]},
 ]
 
 # Las líneas del presupuesto: área, línea, cuenta, centro de costo y el aprobado mensual en
