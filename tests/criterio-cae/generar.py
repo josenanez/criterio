@@ -85,6 +85,12 @@ ENTIDADES = [
      "siembra": {"riesgo", "unidad", "evaluacion", "area:fraude", "area:cumplimiento", "cambio", "atraso", "horas", "tematico", "externa",
                  "programa", "elementos", "papel", "paso", "revision", "informe", "prioridad", "objetividad",
                  "sin_plan", "vencido", "reprogramado", "cierre", "repetido", "aceptado", "externo"}},
+    # Cobertura (decisión 0040): las telecomunicaciones, una de las industrias con menos familias, en el Perú.
+    {"carpeta": "telecomunicaciones-pe", "industria": "telecomunicaciones", "pais": "PE", "id": "20611234567", "nombre": "Operador Móvil del Rímac Sintético", "moneda": "PEN",
+     "textos": "telecomunicaciones",
+     "siembra": {"riesgo", "unidad", "evaluacion", "area:fraude", "area:cumplimiento", "cambio", "atraso", "horas", "tematico", "externa",
+                 "programa", "elementos", "papel", "paso", "revision", "informe", "prioridad", "objetividad",
+                 "sin_plan", "vencido", "reprogramado", "cierre", "repetido", "aceptado", "externo", "muestra"}},
     # Fase 2: el Perú con la minería y Panamá con la energía.
     {"carpeta": "mineria-pe", "industria": "mineria", "pais": "PE", "id": "20608812345", "nombre": "Minera de los Andes Centrales Sintética", "moneda": "PEN",
      "textos": "mineria",
@@ -234,6 +240,45 @@ INDUSTRIA["mineria"] = _derivar([("Inventarios de planta", "Inventarios de la mi
 INDUSTRIA["energia"] = _derivar([("Inventarios de planta", "Inventarios de la central"), ("inventarios-de-planta", "inventarios-de-la-central"),
                                  ("Gerencia de planta", "Gerencia de la central"), ("la planta", "la central de generación"),
                                  ("Centros de distribución", "Subestaciones")])
+# Las telecomunicaciones (cobertura, decisión 0040): un operador. Lo que en el banco es un crédito y su garantía,
+# aquí es la activación de una línea y la validación de identidad del suscriptor; el riesgo de crédito es el
+# fraude de suscripción, y el SARLAFT, la protección de datos de los usuarios ante el regulador del sector.
+INDUSTRIA["telecomunicaciones"] = [
+    ("12 de 60 créditos desembolsados sin garantía constituida", "12 de 60 líneas activadas sin validación de identidad del suscriptor"),
+    ("Créditos desembolsados sin garantía constituida", "Líneas activadas sin validación de identidad del suscriptor"),
+    ("Procedimiento de desembolso con la constancia de la garantía como requisito.", "Procedimiento de activación con la validación de identidad como requisito."),
+    ("Procedimiento de desembolso actualizado", "Procedimiento de activación actualizado"),
+    ("El desembolso no espera la constancia de la garantía", "La activación no espera la validación de identidad"),
+    ("Bloquear el desembolso sin constancia", "Bloquear la activación sin validación"),
+    ("La gerencia no entregó el registro de avalúos a tiempo", "La gerencia no entregó el inventario de equipos en comodato a tiempo"),
+    ("El sistema no avisa el vencimiento del avalúo", "El sistema no avisa los equipos en comodato sin devolver"),
+    ("Avalúos con más de tres años sin actualizar", "Equipos en comodato con más de tres años sin conciliar"),
+    ("Garantías con valor desactualizado", "Equipos en comodato con valor desactualizado"),
+    ("Pérdida esperada sin cobertura", "Pérdida por fraude de suscripción sin provisión"),
+    ("Actualizar los avalúos", "Conciliar los equipos en comodato"),
+    ("Política de crédito, numeral 4.2", "Política de activación de líneas, numeral 4.2"),
+    ("Manual de garantías, numeral 2", "Manual de equipos en comodato, numeral 2"),
+    ("Gerencia de garantías", "Gerencia de logística de equipos"),
+    ("Gerencia de crédito", "Gerencia comercial de líneas"),
+    ("Pérdida por riesgo de crédito", "Pérdida por fraude de suscripción"),
+    ("Ataque a los canales digitales", "Ataque a la red y a la plataforma de facturación"),
+    ("Ciberseguridad de canales", "Ciberseguridad de la red"),
+    ("Pérdida de información de clientes", "Pérdida de información de usuarios y de sus comunicaciones"),
+    ("Cumplimiento; SARLAFT", "Cumplimiento; regulador de telecomunicaciones"),
+    ("Prevención de lavado", "Protección de datos de los usuarios"),
+    ("Lavado de activos", "Sanción del regulador de telecomunicaciones"),
+    ("Revisar las provisiones", "Revisar la provisión de cartera de usuarios"),
+    ("Revisar los castigos", "Revisar las líneas dadas de baja por fraude"),
+    ("No hubo castigos en el periodo", "No hubo bajas por fraude en el periodo"),
+    ("Crédito comercial", "Activación de líneas"),
+    ("credito-comercial", "activacion-de-lineas"),
+    ("Canales físicos", "Tiendas y centros de atención"),
+    ("informe_revisor_fiscal", "informe_auditor_externo"),
+    ("Informe del revisor fiscal", "Informe del auditor externo"),
+    ("Revisor fiscal", "Auditor externo"),
+    ("Garantías", "Equipos en comodato"),
+    ("Crédito", "Suscripción"),
+]
 SUST: list[tuple[str, str]] = []
 
 
