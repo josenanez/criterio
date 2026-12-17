@@ -215,6 +215,10 @@ def armar(a) -> int:
     if not (origen / "clave.json").is_file():
         print(f"no hay material para «{a.entidad}»: corre tests/criterio-{a.familia}/generar.py")
         return 1
+    falta = optimizada(a.familia)
+    if falta:
+        print("no se arma: " + falta)
+        return 1
     carpeta = Path(a.carpeta).expanduser()
     espacio = carpeta / "espacio"
     if espacio.exists():
@@ -231,6 +235,32 @@ def armar(a) -> int:
     print(f"armado: {a.entidad} en {espacio}")
     print(celda(a.familia, json.loads((origen / "clave.json").read_text(encoding="utf-8"))))
     return 0
+
+
+def optimizada(sigla: str) -> str | None:
+    """Ninguna prueba sin la familia optimizada (decisión 0041). Devuelve por qué no se arma, o None.
+
+    Una ronda se arma solo si (1) la familia tiene una palanca registrada en su eficiencia.json con fecha igual o
+    posterior a su línea base, o una justificación escrita para esta fecha, y (2) ninguno de sus comandos llama a
+    `compute` para escribir después el reporte a mano: el reporte lo escribe el motor, en una sola llamada."""
+    fam = RAIZ / "families" / f"criterio-{sigla}"
+    ef_ruta = fam / "eficiencia.json"
+    if not ef_ruta.is_file():
+        return f"la familia {sigla.upper()} no tiene eficiencia.json (decisión 0039)"
+    ef = json.loads(ef_ruta.read_text(encoding="utf-8"))
+    base = ef.get("fecha") or ""
+    hoy = dt.date.today().isoformat()
+    if not any((p.get("fecha") or "") >= base for p in ef.get("palancas") or []) and hoy not in (ef.get("justificaciones") or {}):
+        return (f"{sigla.upper()} no tiene una palanca registrada desde su línea base del {base}: optimízala primero y anótala "
+                f"en families/criterio-{sigla}/eficiencia.json, o escribe por qué no hace falta en justificaciones[\"{hoy}\"]")
+    fa = json.loads((fam / "familia.json").read_text(encoding="utf-8"))
+    plugins = [ag.get("plugin") for ag in fa.get("agentes", []) if ag.get("plugin")]
+    caros = sorted(f"{pl}:{c.stem}" for pl in plugins for c in (RAIZ / "plugins" / pl / "commands").glob("*.md")
+                   if re.search(r'\.py" compute ', c.read_text(encoding="utf-8")))
+    if caros:
+        return (f"{len(caros)} comandos de {sigla.upper()} todavía llaman a compute y escriben el reporte aparte: "
+                f"{', '.join(caros[:5])}{' …' if len(caros) > 5 else ''}")
+    return None
 
 
 def celda(sigla: str, clave: dict) -> str:
