@@ -334,7 +334,7 @@ Línea base del 2026-12-14: 12,38 M tokens por entidad, la suma de la mediana de
 Lo más caro: `budget-setup` 928 mil · `finance-setup` 794 mil · `close-scan` 714 mil.
 
 Palancas aplicadas:
-- 2026-12-16 · `budget-wake, finance-wake, treasury-wake`: El reloj procesa solo lo nuevo del barrido, sin escribir su reporte, y escribe y registra todos los reportes que tocan en una sola llamada al motor (reporte --what a,b --registrar) (antes, 301 mil tokens por comando, en mediana; el después se mide en la próxima ronda)
+- 2026-12-16 · `budget-wake, finance-wake, treasury-wake`: El reloj procesa solo lo nuevo del barrido, sin escribir su reporte, y escribe y registra todos los reportes que tocan en una sola llamada al motor (reporte --what a,b --registrar) (301 mil → 64 mil tokens)
 <!-- /eficiencia -->
 
 <!-- cobertura · generado por scripts/cobertura.py desde la evidencia (decisión 0040); no se edita a mano -->
@@ -343,8 +343,8 @@ Palancas aplicadas:
 Cada prueba de esta familia abre al menos un país o una industria que sus agentes no habían probado, en el orden de la pirámide de todas las familias: primero lo que menos familias tienen ([decisión 0040](../../docs/decisions/0040-la-cobertura-en-cada-prueba.md)). Una ronda que no abre nada —una verificación, una corrección— lleva su justificación en `cobertura.json`, o la verificación falla.
 
 - **Países probados:** 12 de 14: Colombia, Ecuador, Perú, Chile, México, Brasil, Argentina, Panamá, Guatemala, Costa Rica, Honduras, Paraguay.
-- **Industrias probadas:** 9 de 15: banca, cooperativas, retail, minería, oil & gas, energía, construcción, logística, servicios.
-- **Faltan, en el orden de la pirámide:** Estados Unidos (3 de 11 familias), Canadá (3 de 11 familias); seguros (5 de 11), sector público (5 de 11), telecomunicaciones (5 de 11), salud (6 de 11), manufactura (7 de 11), tecnología (7 de 11).
-- **La próxima prueba lleva al menos una de estas celdas:** Estados Unidos · seguros; Canadá · sector público; Estados Unidos · telecomunicaciones.
+- **Industrias probadas:** 10 de 15: banca, cooperativas, seguros, retail, minería, oil & gas, energía, construcción, logística, servicios.
+- **Faltan, en el orden de la pirámide:** Estados Unidos (3 de 11 familias), Canadá (3 de 11 familias); sector público (5 de 11), telecomunicaciones (6 de 11), salud (6 de 11), manufactura (7 de 11), tecnología (7 de 11).
+- **La próxima prueba lleva al menos una de estas celdas:** Estados Unidos · sector público; Canadá · telecomunicaciones; Estados Unidos · salud.
 
 <!-- /cobertura -->

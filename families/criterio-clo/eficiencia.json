@@ -9,8 +9,9 @@
     "en": "One engine call per report: reporte --revisar instead of compute and reporte"
    },
    "antes": "910 mil",
-   "despues": null,
-   "intencion": "0002"
+   "despues": "630 mil",
+   "intencion": "0002",
+   "medido_en": "ronda-20/telecomunicaciones-gt"
   },
   {
    "fecha": "2026-12-16",
@@ -20,8 +21,9 @@
     "en": "The clock processes only what is new in the scan, without writing its report, and writes and records every due report in a single engine call (reporte --what a,b --registrar)"
    },
    "antes": "286 mil",
-   "despues": null,
-   "intencion": "0002"
+   "despues": "97 mil",
+   "intencion": "0002",
+   "medido_en": "ronda-20/telecomunicaciones-gt"
   }
  ],
  "justificaciones": {},

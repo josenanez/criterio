@@ -112,8 +112,8 @@ Baseline as of 2026-12-14: 7.75 M tokens per entity, the sum of the median of it
 The most expensive: `changes-setup` 807k · `assets-setup` 760k · `assets-scan` 702k.
 
 Levers applied:
-- 2026-12-16 · `assets-scan, assets-setup, changes-scan, changes-setup`: One engine call per report: reporte --revisar instead of compute and reporte (before, 731 mil tokens per command, median; the after is measured in the next round)
-- 2026-12-16 · `assets-wake, changes-wake`: The clock processes only what is new in the scan, without writing its report, and writes and records every due report in a single engine call (reporte --what a,b --registrar) (before, 659 mil tokens per command, median; the after is measured in the next round)
+- 2026-12-16 · `assets-scan, assets-setup, changes-scan, changes-setup`: One engine call per report: reporte --revisar instead of compute and reporte (731 mil → 489 mil tokens)
+- 2026-12-16 · `assets-wake, changes-wake`: The clock processes only what is new in the scan, without writing its report, and writes and records every due report in a single engine call (reporte --what a,b --registrar) (659 mil → 433 mil tokens)
 <!-- /eficiencia -->
 
 <!-- cobertura · generado por scripts/cobertura.py desde la evidencia (decisión 0040); no se edita a mano -->
@@ -121,9 +121,9 @@ Levers applied:
 
 Every test of this family opens at least one country or industry its agents had not tested, in the order of the pyramid across all families: what the fewest families have comes first ([decision 0040](../../docs/decisions/0040-la-cobertura-en-cada-prueba.md)). A round that opens nothing —a verification, a fix— carries its justification in `cobertura.json`, or verification fails.
 
-- **Countries tested:** 7 of 14: Colombia, Ecuador, Peru, Chile, Mexico, Brazil, Panama.
-- **Industries tested:** 11 of 15: banking, public sector, retail, oil & gas, energy, construction, logistics, telecommunications, technology, health, services.
-- **Missing, in pyramid order:** United States (3 of 11 families), Canada (3 of 11 families), Argentina (6 of 11 families), Guatemala (6 of 11 families), Costa Rica (6 of 11 families), Honduras (6 of 11 families), Paraguay (6 of 11 families); insurance (5 of 11), mining (6 of 11), manufacturing (7 of 11), credit unions (8 of 11).
-- **The next test includes at least one of these cells:** United States · insurance; Canada · mining; Argentina · manufacturing.
+- **Countries tested:** 8 of 14: Colombia, Ecuador, Peru, Chile, Mexico, Brazil, Argentina, Panama.
+- **Industries tested:** 12 of 15: banking, insurance, public sector, retail, oil & gas, energy, construction, logistics, telecommunications, technology, health, services.
+- **Missing, in pyramid order:** United States (3 of 11 families), Canada (3 of 11 families), Guatemala (6 of 11 families), Costa Rica (6 of 11 families), Honduras (6 of 11 families), Paraguay (6 of 11 families); mining (6 of 11), manufacturing (7 of 11), credit unions (8 of 11).
+- **The next test includes at least one of these cells:** United States · mining; Canada · manufacturing; Guatemala · credit unions.
 
 <!-- /cobertura -->

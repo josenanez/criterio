@@ -1,0 +1,30 @@
+{
+  "n": 3,
+  "agente": "fidel",
+  "comando": "contract-register",
+  "argumento": "",
+  "inicio": "2026-12-17T17:30:29",
+  "estado": "success",
+  "error": false,
+  "segundos": 23,
+  "turnos": 9,
+  "tokens": 261339,
+  "tokens_salida": 2312,
+  "costo_usd": 0.1289095,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/corridas/legal/2026-12-17-contract-register-1.html",
+      ".criterio/corridas/legal/2026-12-17-contract-register-1.md",
+      ".criterio/corridas/legal/corridas.json",
+      ".criterio/en-curso/<sesion>.json",
+      "estado-legal/6638401K-operador-de-telecomunicaciones-del-altip/contratos/reporte-contract-register.md",
+      "estado-legal/6638401K-operador-de-telecomunicaciones-del-altip/corridas/2026-10-06-contract-register-1.md",
+      "estado-legal/6638401K-operador-de-telecomunicaciones-del-altip/corridas/salida-contract-register.md"
+    ],
+    "modificados": [
+      "estado-legal/6638401K-operador-de-telecomunicaciones-del-altip/corridas.json"
+    ],
+    "borrados": []
+  }
+}

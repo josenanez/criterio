@@ -280,6 +280,6 @@ Every test of this family opens at least one country or industry its agents had 
 - **Countries tested:** 14 of 14: Colombia, Ecuador, Peru, Chile, Mexico, Brazil, Argentina, Panama, Guatemala, Costa Rica, Honduras, Paraguay, United States, Canada.
 - **Industries tested:** 15 of 15: banking, credit unions, insurance, public sector, retail, manufacturing, mining, oil & gas, energy, construction, logistics, telecommunications, technology, health, services.
 - **Missing, in pyramid order:** no country; no industry.
-- **The next test includes at least one of these cells:** United States · insurance; Canada · public sector; Argentina · telecommunications.
+- **The next test includes at least one of these cells:** United States · public sector; Canada · mining; Guatemala · construction.
 
 <!-- /cobertura -->

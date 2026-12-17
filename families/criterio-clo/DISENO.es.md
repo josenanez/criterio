@@ -244,8 +244,8 @@ Línea base del 2026-12-14: 8,28 M tokens por entidad, la suma de la mediana de 
 Lo más caro: `legal-setup` 1.013 mil · `compliance-setup` 935 mil · `contract-scan` 885 mil.
 
 Palancas aplicadas:
-- 2026-12-16 · `compliance-scan, compliance-setup, contract-scan, legal-setup`: Una sola llamada al motor por reporte: reporte --revisar en lugar de compute y reporte (antes, 910 mil tokens por comando, en mediana; el después se mide en la próxima ronda)
-- 2026-12-16 · `compliance-wake, legal-wake`: El reloj procesa solo lo nuevo del barrido, sin escribir su reporte, y escribe y registra todos los reportes que tocan en una sola llamada al motor (reporte --what a,b --registrar) (antes, 286 mil tokens por comando, en mediana; el después se mide en la próxima ronda)
+- 2026-12-16 · `compliance-scan, compliance-setup, contract-scan, legal-setup`: Una sola llamada al motor por reporte: reporte --revisar en lugar de compute y reporte (910 mil → 630 mil tokens)
+- 2026-12-16 · `compliance-wake, legal-wake`: El reloj procesa solo lo nuevo del barrido, sin escribir su reporte, y escribe y registra todos los reportes que tocan en una sola llamada al motor (reporte --what a,b --registrar) (286 mil → 97 mil tokens)
 <!-- /eficiencia -->
 
 <!-- cobertura · generado por scripts/cobertura.py desde la evidencia (decisión 0040); no se edita a mano -->
@@ -254,8 +254,8 @@ Palancas aplicadas:
 Cada prueba de esta familia abre al menos un país o una industria que sus agentes no habían probado, en el orden de la pirámide de todas las familias: primero lo que menos familias tienen ([decisión 0040](../../docs/decisions/0040-la-cobertura-en-cada-prueba.md)). Una ronda que no abre nada —una verificación, una corrección— lleva su justificación en `cobertura.json`, o la verificación falla.
 
 - **Países probados:** 12 de 14: Colombia, Ecuador, Perú, Chile, México, Brasil, Argentina, Panamá, Guatemala, Costa Rica, Honduras, Paraguay.
-- **Industrias probadas:** 8 de 15: banca, cooperativas, sector público, retail, minería, oil & gas, construcción, salud.
-- **Faltan, en el orden de la pirámide:** Estados Unidos (3 de 11 familias), Canadá (3 de 11 familias); seguros (5 de 11), telecomunicaciones (5 de 11), logística (6 de 11), manufactura (7 de 11), energía (7 de 11), tecnología (7 de 11), servicios (7 de 11).
-- **La próxima prueba lleva al menos una de estas celdas:** Estados Unidos · seguros; Canadá · telecomunicaciones; Estados Unidos · logística.
+- **Industrias probadas:** 9 de 15: banca, cooperativas, sector público, retail, minería, oil & gas, construcción, telecomunicaciones, salud.
+- **Faltan, en el orden de la pirámide:** Estados Unidos (3 de 11 familias), Canadá (3 de 11 familias); logística (6 de 11), seguros (7 de 11), manufactura (7 de 11), energía (7 de 11), tecnología (7 de 11), servicios (7 de 11).
+- **La próxima prueba lleva al menos una de estas celdas:** Estados Unidos · logística; Canadá · seguros; Estados Unidos · manufactura.
 
 <!-- /cobertura -->

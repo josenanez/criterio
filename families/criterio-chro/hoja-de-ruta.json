@@ -448,6 +448,31 @@
   },
   {
    "incremento": 15,
+   "version": "2.2.0",
+   "estado": "en curso",
+   "industrias": [],
+   "paises": [],
+   "es": {
+    "titulo": "La eficiencia en cada comando",
+    "entra": [
+     "El reloj escribe y deja registrados todos los reportes que tocan en una sola llamada al motor, y del barrido procesa solo lo nuevo",
+     "Los barridos y las instalaciones piden el reporte en una sola llamada al motor (reporte --revisar), en lugar de calcular y después reportar",
+     "Ninguna prueba corre sin la familia optimizada (decisión 0041), y cada prueba abre un país o una industria (decisión 0040)"
+    ],
+    "prueba": "El motor, contra el material de la familia (evaluar.py); el costo nuevo se mide en la próxima ronda publicada, contra la línea base"
+   },
+   "en": {
+    "titulo": "Efficiency in every command",
+    "entra": [
+     "The clock writes and records every due report in a single engine call, and processes only what is new in the scan",
+     "Scans and setups ask for the report in a single engine call (reporte --revisar) instead of computing and then reporting",
+     "No test runs on a family that is not optimized (decision 0041), and every test opens a country or an industry (decision 0040)"
+    ],
+    "prueba": "The engine, against the family's material (evaluar.py); the new cost is measured in the next published round, against the baseline"
+   }
+  },
+  {
+   "incremento": 16,
    "version": null,
    "estado": "siguiente",
    "industrias": [],

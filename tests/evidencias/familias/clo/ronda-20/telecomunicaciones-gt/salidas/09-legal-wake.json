@@ -1,0 +1,29 @@
+{
+  "n": 9,
+  "agente": "fidel",
+  "comando": "legal-wake",
+  "argumento": "",
+  "inicio": "2026-12-17T17:32:39",
+  "estado": "success",
+  "error": false,
+  "segundos": 14,
+  "turnos": 4,
+  "tokens": 130180,
+  "tokens_salida": 990,
+  "costo_usd": 0.09882180000000002,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/corridas/legal/2026-12-17-legal-wake-1.html",
+      ".criterio/corridas/legal/2026-12-17-legal-wake-1.md",
+      ".criterio/en-curso/<sesion>.json",
+      "estado-legal/6638401K-operador-de-telecomunicaciones-del-altip/corridas/2026-10-06-legal-wake-1.md",
+      "estado-legal/6638401K-operador-de-telecomunicaciones-del-altip/corridas/salida-legal-wake.md"
+    ],
+    "modificados": [
+      ".criterio/corridas/legal/corridas.json",
+      "estado-legal/6638401K-operador-de-telecomunicaciones-del-altip/corridas.json"
+    ],
+    "borrados": []
+  }
+}

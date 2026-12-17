@@ -9,8 +9,9 @@
     "en": "One engine call per report: reporte --revisar instead of compute and reporte"
    },
    "antes": "731 mil",
-   "despues": null,
-   "intencion": "0002"
+   "despues": "489 mil",
+   "intencion": "0002",
+   "medido_en": "ronda-11/seguros-ar"
   },
   {
    "fecha": "2026-12-16",
@@ -20,8 +21,9 @@
     "en": "The clock processes only what is new in the scan, without writing its report, and writes and records every due report in a single engine call (reporte --what a,b --registrar)"
    },
    "antes": "659 mil",
-   "despues": null,
-   "intencion": "0002"
+   "despues": "433 mil",
+   "intencion": "0002",
+   "medido_en": "ronda-11/seguros-ar"
   }
  ],
  "justificaciones": {},

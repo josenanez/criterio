@@ -383,7 +383,7 @@ every family, in [`docs/pruebas.md`](../../docs/pruebas.md).
 | **Brazil** | round 6 | banking, retail, public entity, control | 6–7 | 24 of 24 | 548 of 548 | PNCP · published within 20 business days (10 for direct awards) · guarantee up to 5 %, up to 10 % when justified (F-10) |
 | **Argentina** | round 8 | banking, retail, public entity, oil-gas, control | 8, 17–18 | 27 of 27 | 548 of 548 | COMPR.AR · minimum guarantee of 10 % · guarantee lodged within 5 business days (F-11) |
 | **Panama** | round 9 | banking, retail, public entity, control | 9 | 24 of 24 | 569 of 569 | PanamaCompra · guarantee required from 50 000 (F-12) |
-| **Guatemala** | round 10 | banking, retail, public entity, control | 10, 16 | 22 of 22 | 552 of 552 | GUATECOMPRAS · minimum guarantee of 10 % (F-16) |
+| **Guatemala** | round 10 | banking, retail, public entity, telecomunicaciones, control | 10, 16, 20 | 32 of 32 | 684 of 684 | GUATECOMPRAS · minimum guarantee of 10 % (F-16) |
 | **Costa Rica** | round 11 | banking, retail, public entity, salud, control | 11, 17 | 33 of 33 | 701 of 701 | SICOP · minimum guarantee of 5 % · guarantee up to 10 % (F-13) |
 | **Honduras** | round 12 | banking, retail, public entity, construccion, control | 12, 17 | 32 of 32 | 701 of 701 | HonduCompras · minimum guarantee of 15 % (F-14) |
 | **Paraguay** | round 13 | banking, retail, public entity, control | 13–15 | 23 of 23 | 552 of 552 | SICP · minimum guarantee of 5 % · guarantee up to 10 % (F-15) |
@@ -415,6 +415,7 @@ The family grows in increments. Each one is a version with its full test and its
 | 2.0.0 | Released | **More industries: oil and gas, healthcare and construction**<br>· Test material for oil and gas in Argentina, healthcare in Costa Rica and construction in Honduras, with their documents, figures and situations | Constanza and Fidel on the 3 entities: 10 of 10 signals in each, none extra |
 | 2.1.0 | Released | **Due diligence, litigation and corporate books**<br>· Constanza reviews the due diligence of customers, suppliers and employees: each third party's update by risk, sanctions screening, approval of politically exposed persons and alerts with no action, against the deadlines the organisation sets under its country's rules<br>· Fidel watches court and administrative cases —each one's next step, the rating against the provision, and its lawyer— and board and shareholders' minutes against the bylaws' quorum and the registration of reforms<br>· The due-diligence, litigation-watch and board-minutes commands, with their skills aml-due-diligence, litigation-record and corporate-books | The engine against the key for all 51 entities: 332 signals raised, none extra and none missed; the round with the agents is pending |
 | 2.2.0 | Released | **The report in English**<br>· With report.language set to en, the engine writes the report in English: the text, the tables, the signal names and the statuses. Signals, amounts and keys do not change language<br>· The setup takes the language from the conversation and states it in the summary; it is not one more question | The material evaluations in English, identical to Spanish (tests/idioma.py), and a round with the session in English |
+| 2.3.0 | In progress | **Efficiency in every command**<br>· The clock writes and records every due report in a single engine call, and processes only what is new in the scan<br>· Scans and setups ask for the report in a single engine call (reporte --revisar) instead of computing and then reporting<br>· No test runs on a family that is not optimized (decision 0041), and every test opens a country or an industry (decision 0040)<br>· Telecommunications: an operator in Guatemala | Round 20 on the Guatemalan operator: 10 of 10 signals, none extra; 5.19 M tokens for the full entity, against an 8.3 M baseline |
 
 <!-- /hoja de ruta -->
 
@@ -449,8 +450,8 @@ documentation.**
 <!-- clo:estado · generado por scripts/familias.py; no se edita a mano -->
 | Agent | Installs as | Its test |
 |---|---|---|
-| **Fidel** · Contracts | `criterio-legal` · 11 commands, 7 skills | The engine, tested; a first round with the agent; the full one, pending · [results](../../tests/criterio-legal/RESULTADOS.md) |
-| **Constanza** · Compliance | `criterio-compliance` · 10 commands, 7 skills | The engine, tested; a first round with the agent; the full one, pending · [results](../../tests/criterio-compliance/RESULTADOS.md) |
+| **Fidel** · Contracts | `criterio-legal` · 11 commands, 7 skills | The engine, tested; with the agent, every entitie in the material, up to round 20 · [results](../../tests/criterio-legal/RESULTADOS.md) |
+| **Constanza** · Compliance | `criterio-compliance` · 10 commands, 7 skills | The engine, tested; with the agent, every entitie in the material, up to round 20 · [results](../../tests/criterio-compliance/RESULTADOS.md) |
 | **Rostrum** · the portal | `criterio-server` · 3 commands, for every family | — |
 
 Tests use synthetic material built on real company information, anonymised before processing: no name, identifier, figure or personal data that could identify a company or a person is kept or published. What is published from each test is its results, without data.

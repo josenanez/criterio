@@ -188,7 +188,7 @@ Cada prueba de esta familia abre al menos un país o una industria que sus agent
 
 - **Países probados:** 7 de 14: Colombia, Ecuador, Perú, Chile, México, Brasil, Panamá.
 - **Industrias probadas:** 5 de 15: banca, cooperativas, retail, manufactura, tecnología.
-- **Faltan, en el orden de la pirámide:** Estados Unidos (3 de 11 familias), Canadá (3 de 11 familias), Argentina (6 de 11 familias), Guatemala (6 de 11 familias), Costa Rica (6 de 11 familias), Honduras (6 de 11 familias), Paraguay (6 de 11 familias); seguros (5 de 11), sector público (5 de 11), telecomunicaciones (5 de 11), minería (6 de 11), construcción (6 de 11), logística (6 de 11), salud (6 de 11), oil & gas (7 de 11), energía (7 de 11), servicios (7 de 11).
-- **La próxima prueba lleva al menos una de estas celdas:** Estados Unidos · seguros; Canadá · sector público; Argentina · telecomunicaciones.
+- **Faltan, en el orden de la pirámide:** Estados Unidos (3 de 11 familias), Canadá (3 de 11 familias), Guatemala (6 de 11 familias), Costa Rica (6 de 11 familias), Honduras (6 de 11 familias), Paraguay (6 de 11 familias), Argentina (7 de 11 familias); sector público (5 de 11), minería (6 de 11), construcción (6 de 11), logística (6 de 11), telecomunicaciones (6 de 11), salud (6 de 11), seguros (7 de 11), oil & gas (7 de 11), energía (7 de 11), servicios (7 de 11).
+- **La próxima prueba lleva al menos una de estas celdas:** Estados Unidos · sector público; Canadá · minería; Guatemala · construcción.
 
 <!-- /cobertura -->

@@ -581,6 +581,31 @@
     ],
     "prueba": "The 107 gates; CISO round 15 tested an English session on the Spanish instructions: 10 of 10 signals, none extra"
    }
+  },
+  {
+   "incremento": 20,
+   "version": "2.5.0",
+   "estado": "en curso",
+   "industrias": [],
+   "paises": [],
+   "es": {
+    "titulo": "La eficiencia en cada comando",
+    "entra": [
+     "El reloj escribe y deja registrados todos los reportes que tocan en una sola llamada al motor, y del barrido procesa solo lo nuevo",
+     "Ninguna prueba corre sin la familia optimizada (decisión 0041), y cada prueba abre un país o una industria (decisión 0040)",
+     "Los seguros: una aseguradora en Costa Rica"
+    ],
+    "prueba": "Ronda 22 sobre la aseguradora de Costa Rica: 13 de 13 señales y 8 de 8 campos, ninguna de más; 7,56 M tokens por la entidad completa, contra una línea base de 12,4 M"
+   },
+   "en": {
+    "titulo": "Efficiency in every command",
+    "entra": [
+     "The clock writes and records every due report in a single engine call, and processes only what is new in the scan",
+     "No test runs on a family that is not optimized (decision 0041), and every test opens a country or an industry (decision 0040)",
+     "Insurance: an insurer in Costa Rica"
+    ],
+    "prueba": "Round 22 on the Costa Rican insurer: 13 of 13 signals and 8 of 8 fields, none extra; 7.56 M tokens for the full entity, against a 12.4 M baseline"
+   }
   }
  ]
 }

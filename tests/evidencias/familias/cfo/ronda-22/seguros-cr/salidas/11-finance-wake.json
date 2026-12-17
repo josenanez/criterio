@@ -1,0 +1,29 @@
+{
+  "n": 11,
+  "agente": "clara",
+  "comando": "finance-wake",
+  "argumento": "",
+  "inicio": "2026-12-17T17:22:00",
+  "estado": "success",
+  "error": false,
+  "segundos": 7,
+  "turnos": 2,
+  "tokens": 63651,
+  "tokens_salida": 235,
+  "costo_usd": 0.0824365,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/corridas/finanzas/2026-12-17-finance-wake-1.html",
+      ".criterio/corridas/finanzas/2026-12-17-finance-wake-1.md",
+      ".criterio/en-curso/<sesion>.json",
+      "estado-finanzas/3101516239-aseguradora-del-pacifico-central-sintetica/corridas/2026-10-06-finance-wake-1.md",
+      "estado-finanzas/3101516239-aseguradora-del-pacifico-central-sintetica/corridas/salida-finance-wake.md"
+    ],
+    "modificados": [
+      ".criterio/corridas/finanzas/corridas.json",
+      "estado-finanzas/3101516239-aseguradora-del-pacifico-central-sintetica/corridas.json"
+    ],
+    "borrados": []
+  }
+}

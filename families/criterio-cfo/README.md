@@ -385,7 +385,7 @@ family, in [`docs/pruebas.md`](../../docs/pruebas.md).
 | **Argentina** | round 8 | retail, mining, construccion, oil-gas, control | 8, 16–17 | 52 of 52 | 41 of 41 | ARCA · IVA at 21 % (F-24, F-25) |
 | **Panama** | round 9 | banking, retail, control | 9 | 27 of 27 | 24 of 24 | DGI · ITBMS at 7 % (F-27, F-28) |
 | **Guatemala** | round 10 | retail, mining, servicios, control | 10, 16 | 35 of 35 | 33 of 33 | SAT · IVA at 12 % (F-30, F-31, F-32) |
-| **Costa Rica** | round 11 | banking, retail, energia, control | 11, 17 | 40 of 40 | 33 of 33 | Ministerio de Hacienda · IVA at 13 % (F-34, F-35) |
+| **Costa Rica** | round 11 | banking, retail, energia, seguros, control | 11, 17, 22 | 53 of 53 | 41 of 41 | Ministerio de Hacienda · IVA at 13 % (F-34, F-35) |
 | **Honduras** | round 12 | banking, retail, control | 12 | 27 of 27 | 625 of 625 | SAR · ISV at 15 % (F-37, F-38) |
 | **Paraguay** | round 13 | banking, retail, logistica, control | 13, 16 | 38 of 38 | 33 of 33 | DNIT · IVA at 10 % (F-40, F-41) |
 <!-- /países probados -->
@@ -419,6 +419,7 @@ The family grows in increments. Each one is a version with its full test and its
 | 2.2.0 | Released | **The report in English**<br>· With report.language set to en, the engine writes the report in English: the text, the tables, the signal names and the statuses. Signals, amounts and keys do not change language<br>· The setup takes the language from the conversation and states it in the summary; it is not one more question | The material evaluations in English, identical to Spanish (tests/idioma.py), and a round with the session in English |
 | 2.3.0 | Released | **English instructions as the single source**<br>· The 32 commands and the 20 own skills of Clara, Tomás and Áurea, in English as the single source; they answer in the person's language<br>· The sweeps, the setups and the treasury wake-up ask for the report in a single call | Round 21: banca in Spanish with the 26 commands of the three agents, banca with the session in English and the Colombian control, every expected signal and none extra; the entry test of the three, right |
 | 2.4.0 | Released | **Help in both languages**<br>· The «/» menu describes each command of Clara, Tomás and Áurea in Spanish and in English<br>· The terms are shown and accepted in the person's language<br>· The instructions are in Spanish again: the agent replies and reports in the language of whoever writes to it | The 107 gates; CISO round 15 tested an English session on the Spanish instructions: 10 of 10 signals, none extra |
+| 2.5.0 | In progress | **Efficiency in every command**<br>· The clock writes and records every due report in a single engine call, and processes only what is new in the scan<br>· No test runs on a family that is not optimized (decision 0041), and every test opens a country or an industry (decision 0040)<br>· Insurance: an insurer in Costa Rica | Round 22 on the Costa Rican insurer: 13 of 13 signals and 8 of 8 fields, none extra; 7.56 M tokens for the full entity, against a 12.4 M baseline |
 
 <!-- /hoja de ruta -->
 
@@ -460,9 +461,9 @@ documentation.**
 <!-- cfo:estado · generado por scripts/familias.py; no se edita a mano -->
 | Agent | Installs as | Its test |
 |---|---|---|
-| **Clara** · Controller | `criterio-finance` · 13 commands, 10 skills | The engine, tested; a first round with the agent; the full one, pending · [results](../../tests/criterio-finance/RESULTADOS.md) |
-| **Tomás** · FP&A | `criterio-budget` · 10 commands, 7 skills | The engine, tested; a first round with the agent; the full one, pending · [results](../../tests/criterio-budget/RESULTADOS.md) |
-| **Áurea** · Treasury | `criterio-treasury` · 9 commands, 5 skills | The engine, tested; a first round with the agent; the full one, pending · [results](../../tests/criterio-treasury/RESULTADOS.md) |
+| **Clara** · Controller | `criterio-finance` · 13 commands, 10 skills | The engine, tested; with the agent, every entitie in the material, up to round 22 · [results](../../tests/criterio-finance/RESULTADOS.md) |
+| **Tomás** · FP&A | `criterio-budget` · 10 commands, 7 skills | The engine, tested; with the agent, every entitie in the material, up to round 22 · [results](../../tests/criterio-budget/RESULTADOS.md) |
+| **Áurea** · Treasury | `criterio-treasury` · 9 commands, 5 skills | The engine, tested; with the agent, every entitie in the material, up to round 22 · [results](../../tests/criterio-treasury/RESULTADOS.md) |
 | **Rostrum** · the portal | `criterio-server` · 3 commands, for every family | — |
 
 Tests use synthetic material built on real company information, anonymised before processing: no name, identifier, figure or personal data that could identify a company or a person is kept or published. What is published from each test is its results, without data.

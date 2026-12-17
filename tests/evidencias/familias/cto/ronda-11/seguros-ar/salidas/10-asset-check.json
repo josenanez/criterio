@@ -1,0 +1,29 @@
+{
+  "n": 10,
+  "agente": "domingo",
+  "comando": "asset-check",
+  "argumento": "",
+  "inicio": "2026-12-17T17:14:01",
+  "estado": "success",
+  "error": false,
+  "segundos": 30,
+  "turnos": 9,
+  "tokens": 269972,
+  "tokens_salida": 4543,
+  "costo_usd": 0.16434749999999998,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/en-curso/<sesion>.json",
+      "estado-tecnologia/30715192843-aseguradora-del-rio-de-la-plata-sintetica/activos/2026-11/reporte-asset-check.md",
+      "estado-tecnologia/30715192843-aseguradora-del-rio-de-la-plata-sintetica/activos/2026-11/resultados.json",
+      "estado-tecnologia/30715192843-aseguradora-del-rio-de-la-plata-sintetica/corridas/2026-11-25-asset-check-1.md",
+      "estado-tecnologia/30715192843-aseguradora-del-rio-de-la-plata-sintetica/corridas/salida-asset-check.md"
+    ],
+    "modificados": [
+      ".criterio/rastro-errores.log",
+      "estado-tecnologia/30715192843-aseguradora-del-rio-de-la-plata-sintetica/corridas.json"
+    ],
+    "borrados": []
+  }
+}

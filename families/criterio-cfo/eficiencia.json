@@ -9,8 +9,9 @@
     "en": "The clock processes only what is new in the scan, without writing its report, and writes and records every due report in a single engine call (reporte --what a,b --registrar)"
    },
    "antes": "301 mil",
-   "despues": null,
-   "intencion": "0002"
+   "despues": "64 mil",
+   "intencion": "0002",
+   "medido_en": "ronda-22/seguros-cr"
   }
  ],
  "justificaciones": {},

@@ -1,0 +1,36 @@
+{
+  "n": 20,
+  "agente": "aurea",
+  "comando": "treasury-setup",
+  "argumento": "finanzas/3101516239-aseguradora-del-pacifico-central-sintetica",
+  "inicio": "2026-12-17T17:26:15",
+  "estado": "success",
+  "error": false,
+  "segundos": 29,
+  "turnos": 10,
+  "tokens": 296315,
+  "tokens_salida": 3694,
+  "costo_usd": 0.1932478,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/corridas/tesoreria/2026-12-17-treasury-setup-1.html",
+      ".criterio/corridas/tesoreria/2026-12-17-treasury-setup-1.md",
+      ".criterio/corridas/tesoreria/corridas.json",
+      ".criterio/en-curso/<sesion>.json",
+      ".criterio/terminos/aceptacion-criterio-treasury-2.4.2-2026-10-06.md",
+      ".criterio/terminos/aceptacion-criterio-treasury-2.4.2-2026-10-06.pdf",
+      ".criterio/terminos/aceptacion-criterio-treasury-2.4.2-2026-10-06.sha256",
+      ".criterio/tesoreria/3101516239/config.json",
+      "estado-finanzas/3101516239-aseguradora-del-pacifico-central-sintetica/corridas/2026-10-06-treasury-setup-1.md",
+      "estado-finanzas/3101516239-aseguradora-del-pacifico-central-sintetica/corridas/salida-treasury-setup.md",
+      "estado-finanzas/3101516239-aseguradora-del-pacifico-central-sintetica/tesoreria/2026-09/reporte-cash-position.md",
+      "estado-finanzas/3101516239-aseguradora-del-pacifico-central-sintetica/tesoreria/2026-09/resultados.json"
+    ],
+    "modificados": [
+      ".criterio/terminos/aceptaciones.json",
+      "estado-finanzas/3101516239-aseguradora-del-pacifico-central-sintetica/corridas.json"
+    ],
+    "borrados": []
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "n": 17,
+  "agente": "tomas",
+  "comando": "capex-check",
+  "argumento": "",
+  "inicio": "2026-12-17T17:25:00",
+  "estado": "success",
+  "error": false,
+  "segundos": 23,
+  "turnos": 9,
+  "tokens": 263175,
+  "tokens_salida": 2472,
+  "costo_usd": 0.1321084,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/corridas/presupuesto/2026-12-17-capex-check-1.html",
+      ".criterio/corridas/presupuesto/2026-12-17-capex-check-1.md",
+      ".criterio/en-curso/<sesion>.json",
+      "estado-finanzas/3101516239-aseguradora-del-pacifico-central-sintetica/corridas/2026-10-06-capex-check-1.md",
+      "estado-finanzas/3101516239-aseguradora-del-pacifico-central-sintetica/corridas/salida-capex-check.md",
+      "estado-finanzas/3101516239-aseguradora-del-pacifico-central-sintetica/presupuesto/2026/reporte-capex-check.md"
+    ],
+    "modificados": [
+      ".criterio/corridas/presupuesto/corridas.json",
+      "estado-finanzas/3101516239-aseguradora-del-pacifico-central-sintetica/corridas.json"
+    ],
+    "borrados": []
+  }
+}

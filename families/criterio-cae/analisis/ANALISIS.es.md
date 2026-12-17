@@ -6,7 +6,7 @@ No se edita a mano: cada cifra sale de la evidencia y el análisis se regenera c
 
 ## En una mirada
 
-La ronda más reciente, la 11, parcial, sobre 1 de las 13 entidades del material: 11 de 11 señales sembradas encontradas (margen del 95 %: 74,1–100 %) y 0 de más; 0 de 0 datos extraídos bien (—, margen del 95 %: —); y 0 de 0 entidades de control sin ninguna señal.
+La ronda más reciente, la 11, parcial, sobre 1 de las 14 entidades del material: 11 de 11 señales sembradas encontradas (margen del 95 %: 74,1–100 %) y 0 de más; 0 de 0 datos extraídos bien (—, margen del 95 %: —); y 0 de 0 entidades de control sin ninguna señal.
 
 Sumando las rondas 1–11, 351 de 354 señales encontradas, 2 de más y 1238 de 1276 datos bien. Las rondas repiten el mismo material: no son muestras independientes, y el margen se calcula sobre los casos de cada una.
 

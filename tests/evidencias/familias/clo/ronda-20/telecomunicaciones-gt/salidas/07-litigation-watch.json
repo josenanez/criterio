@@ -1,0 +1,30 @@
+{
+  "n": 7,
+  "agente": "fidel",
+  "comando": "litigation-watch",
+  "argumento": "",
+  "inicio": "2026-12-17T17:32:03",
+  "estado": "success",
+  "error": false,
+  "segundos": 17,
+  "turnos": 8,
+  "tokens": 224949,
+  "tokens_salida": 1526,
+  "costo_usd": 0.1138349,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/corridas/legal/2026-12-17-litigation-watch-1.html",
+      ".criterio/corridas/legal/2026-12-17-litigation-watch-1.md",
+      ".criterio/en-curso/<sesion>.json",
+      "estado-legal/6638401K-operador-de-telecomunicaciones-del-altip/contratos/reporte-litigation-watch.md",
+      "estado-legal/6638401K-operador-de-telecomunicaciones-del-altip/corridas/2026-10-06-litigation-watch-1.md",
+      "estado-legal/6638401K-operador-de-telecomunicaciones-del-altip/corridas/salida-litigation-watch.md"
+    ],
+    "modificados": [
+      ".criterio/corridas/legal/corridas.json",
+      "estado-legal/6638401K-operador-de-telecomunicaciones-del-altip/corridas.json"
+    ],
+    "borrados": []
+  }
+}

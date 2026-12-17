@@ -1,0 +1,34 @@
+{
+  "n": 19,
+  "agente": "tomas",
+  "comando": "budget-wake",
+  "argumento": "",
+  "inicio": "2026-12-17T17:25:48",
+  "estado": "success",
+  "error": false,
+  "segundos": 27,
+  "turnos": 7,
+  "tokens": 214343,
+  "tokens_salida": 3861,
+  "costo_usd": 0.15984469999999998,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/corridas/presupuesto/2026-12-17-budget-wake-1.html",
+      ".criterio/corridas/presupuesto/2026-12-17-budget-wake-1.md",
+      ".criterio/en-curso/<sesion>.json",
+      "estado-finanzas/3101516239-aseguradora-del-pacifico-central-sintetica/corridas/2026-10-06-budget-wake-1.md",
+      "estado-finanzas/3101516239-aseguradora-del-pacifico-central-sintetica/corridas/2026-10-06-forecast-2.md",
+      "estado-finanzas/3101516239-aseguradora-del-pacifico-central-sintetica/corridas/2026-10-06-variance-report-2.md",
+      "estado-finanzas/3101516239-aseguradora-del-pacifico-central-sintetica/corridas/salida-budget-wake.md"
+    ],
+    "modificados": [
+      ".criterio/corridas/presupuesto/corridas.json",
+      "estado-finanzas/3101516239-aseguradora-del-pacifico-central-sintetica/corridas.json",
+      "estado-finanzas/3101516239-aseguradora-del-pacifico-central-sintetica/indice.json",
+      "estado-finanzas/3101516239-aseguradora-del-pacifico-central-sintetica/presupuesto/2026/reporte-forecast.md",
+      "estado-finanzas/3101516239-aseguradora-del-pacifico-central-sintetica/presupuesto/2026/reporte-variance-report.md"
+    ],
+    "borrados": []
+  }
+}

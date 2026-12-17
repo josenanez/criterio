@@ -385,7 +385,7 @@ tiene que levantar, con el mismo detalle, **y qué no prueba el material**, en
 | **Argentina** | ronda 8 | retail, minería, construccion, oil-gas, control | 8, 16–17 | 52 de 52 | 41 de 41 | ARCA · CAE · IVA del 21 % (F-24, F-25) |
 | **Panamá** | ronda 9 | banca, retail, control | 9 | 27 de 27 | 24 de 24 | DGI · CUFE · ITBMS del 7 % (F-27, F-28) |
 | **Guatemala** | ronda 10 | retail, minería, servicios, control | 10, 16 | 35 de 35 | 33 de 33 | SAT · número de autorización (UUID) · IVA del 12 % (F-30, F-31, F-32) |
-| **Costa Rica** | ronda 11 | banca, retail, energia, control | 11, 17 | 40 de 40 | 33 de 33 | Ministerio de Hacienda · clave numérica (cincuenta posiciones) · IVA del 13 % (F-34, F-35) |
+| **Costa Rica** | ronda 11 | banca, retail, energia, seguros, control | 11, 17, 22 | 53 de 53 | 41 de 41 | Ministerio de Hacienda · clave numérica (cincuenta posiciones) · IVA del 13 % (F-34, F-35) |
 | **Honduras** | ronda 12 | banca, retail, control | 12 | 27 de 27 | 625 de 625 | SAR · CAI y número correlativo · ISV del 15 % (F-37, F-38) |
 | **Paraguay** | ronda 13 | banca, retail, logistica, control | 13, 16 | 38 de 38 | 33 de 33 | DNIT · CDC (cuarenta y cuatro posiciones) · IVA del 10 % (F-40, F-41) |
 <!-- /países probados -->
@@ -419,6 +419,7 @@ La familia crece por incrementos. Cada uno es una versión con su prueba complet
 | 2.2.0 | Liberada | **El informe en inglés**<br>· Con report.language en en, el motor escribe el reporte en inglés: los textos, las tablas, los nombres de las señales y los estados. Las señales, los montos y las claves no cambian de idioma<br>· El setup toma el idioma de la conversación y lo dice en el resumen; no es una pregunta más | Las evaluaciones del material en inglés, iguales que en español (tests/idioma.py), y una ronda con la sesión en inglés |
 | 2.3.0 | Liberada | **Las instrucciones en inglés como fuente única**<br>· Los 32 comandos y los 20 skills propios de Clara, Tomás y Áurea, en inglés como única fuente; responden en el idioma de la persona<br>· Los barridos, las instalaciones y el despertar de la tesorería piden el reporte en una sola llamada | Ronda 21: banca en español con los 26 comandos de los tres agentes, banca con la sesión en inglés y el control de Colombia, todas las señales esperadas y ninguna de más; la prueba de las entradas de los tres, bien |
 | 2.4.0 | Liberada | **La ayuda en los dos idiomas**<br>· El menú «/» describe cada comando de Clara, Tomás y Áurea en español y en inglés<br>· Los términos se muestran y se aceptan en el idioma de la persona<br>· Las instrucciones vuelven a estar en español: el agente responde y reporta en el idioma de quien le escribe | Las 107 puertas; la ronda 15 del CISO probó una sesión en inglés sobre las instrucciones en español: 10 de 10 señales, ninguna de más |
+| 2.5.0 | En curso | **La eficiencia en cada comando**<br>· El reloj escribe y deja registrados todos los reportes que tocan en una sola llamada al motor, y del barrido procesa solo lo nuevo<br>· Ninguna prueba corre sin la familia optimizada (decisión 0041), y cada prueba abre un país o una industria (decisión 0040)<br>· Los seguros: una aseguradora en Costa Rica | Ronda 22 sobre la aseguradora de Costa Rica: 13 de 13 señales y 8 de 8 campos, ninguna de más; 7,56 M tokens por la entidad completa, contra una línea base de 12,4 M |
 
 <!-- /hoja de ruta -->
 
@@ -460,9 +461,9 @@ sobre la documentación de una organización real.**
 <!-- cfo:estado · generado por scripts/familias.py; no se edita a mano -->
 | Agente | Se instala | Su prueba |
 |---|---|---|
-| **Clara** · Contralor | `criterio-finance` · 13 comandos, 10 skills | El motor, probado; una primera ronda con el agente; la completa, pendiente · [resultados](../../tests/criterio-finance/RESULTADOS.md) |
-| **Tomás** · FP&A | `criterio-budget` · 10 comandos, 7 skills | El motor, probado; una primera ronda con el agente; la completa, pendiente · [resultados](../../tests/criterio-budget/RESULTADOS.md) |
-| **Áurea** · Tesorería | `criterio-treasury` · 9 comandos, 5 skills | El motor, probado; una primera ronda con el agente; la completa, pendiente · [resultados](../../tests/criterio-treasury/RESULTADOS.md) |
+| **Clara** · Contralor | `criterio-finance` · 13 comandos, 10 skills | El motor, probado; con el agente, todas las entidades del material, hasta la ronda 22 · [resultados](../../tests/criterio-finance/RESULTADOS.md) |
+| **Tomás** · FP&A | `criterio-budget` · 10 comandos, 7 skills | El motor, probado; con el agente, todas las entidades del material, hasta la ronda 22 · [resultados](../../tests/criterio-budget/RESULTADOS.md) |
+| **Áurea** · Tesorería | `criterio-treasury` · 9 comandos, 5 skills | El motor, probado; con el agente, todas las entidades del material, hasta la ronda 22 · [resultados](../../tests/criterio-treasury/RESULTADOS.md) |
 | **Rostrum** · el portal | `criterio-server` · 3 comandos, para todas las familias | — |
 
 Las pruebas usan material sintético construido sobre información real de empresas, anonimizada antes de procesarse: ningún nombre, identificación, cifra ni dato personal que permita reconocer a una empresa o a una persona se conserva ni se publica. Lo que se publica de cada prueba son sus resultados, sin datos.

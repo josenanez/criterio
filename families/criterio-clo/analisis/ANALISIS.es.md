@@ -1,14 +1,14 @@
 # Análisis estadístico de las pruebas · familia CLO
 
-Generado por `scripts/analisis_familias.py` desde `tests/evidencias/familias/clo/` · ronda más reciente: 19 · [English](ANALISIS.md)
+Generado por `scripts/analisis_familias.py` desde `tests/evidencias/familias/clo/` · ronda más reciente: 20 · [English](ANALISIS.md)
 
 No se edita a mano: cada cifra sale de la evidencia y el análisis se regenera con cada ronda.
 
 ## En una mirada
 
-La ronda más reciente, la 19, parcial, sobre 1 de las 51 entidades del material: 7 de 7 señales sembradas encontradas (margen del 95 %: 64,5–100 %) y 0 de más; 0 de 0 datos extraídos bien (—, margen del 95 %: —); y 0 de 0 entidades de control sin ninguna señal.
+La ronda más reciente, la 20, parcial, sobre 1 de las 52 entidades del material: 10 de 10 señales sembradas encontradas (margen del 95 %: 72,2–100 %) y 0 de más; 132 de 132 datos extraídos bien (100 %, margen del 95 %: 97,1–100 %); y 0 de 0 entidades de control sin ninguna señal.
 
-Sumando las rondas 1–19, 348 de 348 señales encontradas, 0 de más y 8260 de 8279 datos bien. Las rondas repiten el mismo material: no son muestras independientes, y el margen se calcula sobre los casos de cada una.
+Sumando las rondas 1–20, 358 de 358 señales encontradas, 0 de más y 8392 de 8411 datos bien. Las rondas repiten el mismo material: no son muestras independientes, y el margen se calcula sobre los casos de cada una.
 
 ## Qué se probó y cómo
 
@@ -18,20 +18,20 @@ Cobertura: de las señales sembradas, cuántas encontró. Precisión: de las que
 
 |   |   |
 |---|---|
-| Rondas | 19; la más reciente, la 19, es parcial |
-| Material | Banca · Colombia |
+| Rondas | 20; la más reciente, la 20, es parcial |
+| Material | telecomunicaciones · Guatemala |
 | Entidades de control |  |
-| Corridas de una entidad | 66 |
-| Señales sembradas | 348 |
-| Datos calificados | 8279 |
+| Corridas de una entidad | 67 |
+| Señales sembradas | 358 |
+| Datos calificados | 8411 |
 
-## Resultados acumulados · rondas 1–19
+## Resultados acumulados · rondas 1–20
 
 | Métrica | Casos | Resultado | Margen del 95 % |
 |---|---|---|---|
-| Señales · cobertura | 348 de 348 | 100 % | 98,9–100 % |
-| Señales · precisión | 348 de 348 | 100 % | 98,9–100 % |
-| Extracción · datos correctos | 8260 de 8279 | 99,8 % | 99,6–99,9 % |
+| Señales · cobertura | 358 de 358 | 100 % | 98,9–100 % |
+| Señales · precisión | 358 de 358 | 100 % | 98,9–100 % |
+| Extracción · datos correctos | 8392 de 8411 | 99,8 % | 99,6–99,9 % |
 | Control · sin ninguna señal | 18 de 18 | 100 % | 82,4–100 % |
 
 ## Evolución por ronda
@@ -61,25 +61,26 @@ Una ronda que no corre todas las entidades es parcial: la primera, pequeña, ant
 | 17 | 3 | 100 % | 100 % | 100 % | 0 de 0 | 20,1 M | 0 |
 | 18 | 5 | 100 % | 100 % | — | 1 de 1 | 15,2 M | 1 |
 | 19 | 1 | 100 % | 100 % | — | 0 de 0 | 1 M | 0 |
+| 20 | 1 | 100 % | 100 % | 100 % | 0 de 0 | 5,2 M | 0 |
 
-## La ronda más reciente · ronda 19
+## La ronda más reciente · ronda 20
 
 | Métrica | Casos | Resultado | Margen del 95 % |
 |---|---|---|---|
-| Señales · cobertura | 7 de 7 | 100 % | 64,5–100 % |
-| Señales · precisión | 7 de 7 | 100 % | 64,5–100 % |
-| Extracción · datos correctos | 0 de 0 | — | — |
+| Señales · cobertura | 10 de 10 | 100 % | 72,2–100 % |
+| Señales · precisión | 10 de 10 | 100 % | 72,2–100 % |
+| Extracción · datos correctos | 132 de 132 | 100 % | 97,1–100 % |
 | Control · sin ninguna señal | 0 de 0 | — | — |
 
-## Por industria y país · ronda 19
+## Por industria y país · ronda 20
 
 | Material | Agentes | Señales | De más | Extracción | Tokens |
 |---|---|---|---|---|---|
-| Banca · Colombia | Fidel | 7 de 7 | 0 | 0 de 0 | 1 M |
+| telecomunicaciones · Guatemala | Constanza, Fidel | 10 de 10 | 0 | 132 de 132 | 5,2 M |
 
-## Lo que falló, uno por uno · rondas 1–19
+## Lo que falló, uno por uno · rondas 1–20
 
-19 fallas en 66 corridas, cada una con el defecto que la explica: su origen dice si falló el agente o la prueba. Las cifras son las de la calificación original: 4 de esas fallas vinieron de la prueba —el arnés o la clave—, no del agente, y con la prueba corregida se califican como correctas.
+19 fallas en 67 corridas, cada una con el defecto que la explica: su origen dice si falló el agente o la prueba. Las cifras son las de la calificación original: 4 de esas fallas vinieron de la prueba —el arnés o la clave—, no del agente, y con la prueba corregida se califican como correctas.
 
 | Ronda | Material | Qué | Dónde | Defecto | Origen |
 |---|---|---|---|---|---|
@@ -125,7 +126,7 @@ Una ronda que no corre todas las entidades es parcial: la primera, pequeña, ant
 
 ## Consumo y próximo paso
 
-Las 19 rondas usaron 264,8 millones de tokens: 255,2 millones en las corridas calificadas y 9,6 en las que se repitieron después de corregir un defecto. En promedio, 3,9 millones por entidad.
+Las 20 rondas usaron 270 millones de tokens: 260,3 millones en las corridas calificadas y 9,6 en las que se repitieron después de corregir un defecto. En promedio, 3,9 millones por entidad.
 
 El material es sintético. Si una versión es estable o de laboratorio lo dice esta evidencia, no su número: estable, con el piso del margen del 95 % en 95 % o más en señales y en datos sobre la corrida más reciente de cada entidad, y ninguna señal en los controles (decisión 0020).
 

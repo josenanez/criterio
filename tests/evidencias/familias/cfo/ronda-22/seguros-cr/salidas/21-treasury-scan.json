@@ -1,0 +1,31 @@
+{
+  "n": 21,
+  "agente": "aurea",
+  "comando": "treasury-scan",
+  "argumento": "",
+  "inicio": "2026-12-17T17:26:44",
+  "estado": "success",
+  "error": false,
+  "segundos": 20,
+  "turnos": 9,
+  "tokens": 265464,
+  "tokens_salida": 1946,
+  "costo_usd": 0.1281556,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/corridas/tesoreria/2026-12-17-treasury-scan-1.html",
+      ".criterio/corridas/tesoreria/2026-12-17-treasury-scan-1.md",
+      ".criterio/en-curso/<sesion>.json",
+      "estado-finanzas/3101516239-aseguradora-del-pacifico-central-sintetica/corridas/2026-10-06-treasury-scan-1.md",
+      "estado-finanzas/3101516239-aseguradora-del-pacifico-central-sintetica/corridas/salida-treasury-scan.md",
+      "estado-finanzas/3101516239-aseguradora-del-pacifico-central-sintetica/tesoreria/2026-09/reporte-treasury-scan.md"
+    ],
+    "modificados": [
+      ".criterio/corridas/tesoreria/corridas.json",
+      "estado-finanzas/3101516239-aseguradora-del-pacifico-central-sintetica/corridas.json",
+      "estado-finanzas/3101516239-aseguradora-del-pacifico-central-sintetica/indice.json"
+    ],
+    "borrados": []
+  }
+}

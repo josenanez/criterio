@@ -1,0 +1,30 @@
+{
+  "n": 15,
+  "agente": "constanza",
+  "comando": "reports-cases",
+  "argumento": "",
+  "inicio": "2026-12-17T17:35:28",
+  "estado": "success",
+  "error": false,
+  "segundos": 20,
+  "turnos": 8,
+  "tokens": 228062,
+  "tokens_salida": 2246,
+  "costo_usd": 0.12479590000000002,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/corridas/cumplimiento/2026-12-17-reports-cases-1.html",
+      ".criterio/corridas/cumplimiento/2026-12-17-reports-cases-1.md",
+      ".criterio/en-curso/<sesion>.json",
+      "estado-legal/6638401K-operador-de-telecomunicaciones-del-altip/corridas/2026-10-06-reports-cases-1.md",
+      "estado-legal/6638401K-operador-de-telecomunicaciones-del-altip/corridas/salida-reports-cases.md",
+      "estado-legal/6638401K-operador-de-telecomunicaciones-del-altip/cumplimiento/2026-10/reporte-reports-cases.md"
+    ],
+    "modificados": [
+      ".criterio/corridas/cumplimiento/corridas.json",
+      "estado-legal/6638401K-operador-de-telecomunicaciones-del-altip/corridas.json"
+    ],
+    "borrados": []
+  }
+}

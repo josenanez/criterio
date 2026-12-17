@@ -1,0 +1,29 @@
+{
+  "n": 26,
+  "agente": "aurea",
+  "comando": "treasury-wake",
+  "argumento": "",
+  "inicio": "2026-12-17T17:28:26",
+  "estado": "success",
+  "error": false,
+  "segundos": 6,
+  "turnos": 2,
+  "tokens": 63733,
+  "tokens_salida": 241,
+  "costo_usd": 0.0826601,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/corridas/tesoreria/2026-12-17-treasury-wake-1.html",
+      ".criterio/corridas/tesoreria/2026-12-17-treasury-wake-1.md",
+      ".criterio/en-curso/<sesion>.json",
+      "estado-finanzas/3101516239-aseguradora-del-pacifico-central-sintetica/corridas/2026-10-06-treasury-wake-1.md",
+      "estado-finanzas/3101516239-aseguradora-del-pacifico-central-sintetica/corridas/salida-treasury-wake.md"
+    ],
+    "modificados": [
+      ".criterio/corridas/tesoreria/corridas.json",
+      "estado-finanzas/3101516239-aseguradora-del-pacifico-central-sintetica/corridas.json"
+    ],
+    "borrados": []
+  }
+}

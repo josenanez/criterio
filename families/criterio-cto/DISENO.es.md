@@ -112,8 +112,8 @@ Línea base del 2026-12-14: 7,75 M tokens por entidad, la suma de la mediana de 
 Lo más caro: `changes-setup` 807 mil · `assets-setup` 760 mil · `assets-scan` 702 mil.
 
 Palancas aplicadas:
-- 2026-12-16 · `assets-scan, assets-setup, changes-scan, changes-setup`: Una sola llamada al motor por reporte: reporte --revisar en lugar de compute y reporte (antes, 731 mil tokens por comando, en mediana; el después se mide en la próxima ronda)
-- 2026-12-16 · `assets-wake, changes-wake`: El reloj procesa solo lo nuevo del barrido, sin escribir su reporte, y escribe y registra todos los reportes que tocan en una sola llamada al motor (reporte --what a,b --registrar) (antes, 659 mil tokens por comando, en mediana; el después se mide en la próxima ronda)
+- 2026-12-16 · `assets-scan, assets-setup, changes-scan, changes-setup`: Una sola llamada al motor por reporte: reporte --revisar en lugar de compute y reporte (731 mil → 489 mil tokens)
+- 2026-12-16 · `assets-wake, changes-wake`: El reloj procesa solo lo nuevo del barrido, sin escribir su reporte, y escribe y registra todos los reportes que tocan en una sola llamada al motor (reporte --what a,b --registrar) (659 mil → 433 mil tokens)
 <!-- /eficiencia -->
 
 <!-- cobertura · generado por scripts/cobertura.py desde la evidencia (decisión 0040); no se edita a mano -->
@@ -121,9 +121,9 @@ Palancas aplicadas:
 
 Cada prueba de esta familia abre al menos un país o una industria que sus agentes no habían probado, en el orden de la pirámide de todas las familias: primero lo que menos familias tienen ([decisión 0040](../../docs/decisions/0040-la-cobertura-en-cada-prueba.md)). Una ronda que no abre nada —una verificación, una corrección— lleva su justificación en `cobertura.json`, o la verificación falla.
 
-- **Países probados:** 7 de 14: Colombia, Ecuador, Perú, Chile, México, Brasil, Panamá.
-- **Industrias probadas:** 11 de 15: banca, sector público, retail, oil & gas, energía, construcción, logística, telecomunicaciones, tecnología, salud, servicios.
-- **Faltan, en el orden de la pirámide:** Estados Unidos (3 de 11 familias), Canadá (3 de 11 familias), Argentina (6 de 11 familias), Guatemala (6 de 11 familias), Costa Rica (6 de 11 familias), Honduras (6 de 11 familias), Paraguay (6 de 11 familias); seguros (5 de 11), minería (6 de 11), manufactura (7 de 11), cooperativas (8 de 11).
-- **La próxima prueba lleva al menos una de estas celdas:** Estados Unidos · seguros; Canadá · minería; Argentina · manufactura.
+- **Países probados:** 8 de 14: Colombia, Ecuador, Perú, Chile, México, Brasil, Argentina, Panamá.
+- **Industrias probadas:** 12 de 15: banca, seguros, sector público, retail, oil & gas, energía, construcción, logística, telecomunicaciones, tecnología, salud, servicios.
+- **Faltan, en el orden de la pirámide:** Estados Unidos (3 de 11 familias), Canadá (3 de 11 familias), Guatemala (6 de 11 familias), Costa Rica (6 de 11 familias), Honduras (6 de 11 familias), Paraguay (6 de 11 familias); minería (6 de 11), manufactura (7 de 11), cooperativas (8 de 11).
+- **La próxima prueba lleva al menos una de estas celdas:** Estados Unidos · minería; Canadá · manufactura; Guatemala · cooperativas.
 
 <!-- /cobertura -->

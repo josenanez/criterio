@@ -145,7 +145,8 @@ The family grows in increments. Each one is a version with its full test and its
 | 0.9.0 | Released | **More industries: construction and healthcare**<br>· Test material for a construction company in Colombia and a clinic in Panama, with their services, assets, software, suppliers and accounts | Domingo and Fausto on the 2 entities: 24 of 24 signals in each, none extra, and 61 of 61 fields |
 | 1.0.0 | Released | **Recurring incidents and exit plans**<br>· Fausto flags the service that repeats incidents with no problem looking for the cause, from the number the policy sets<br>· Domingo checks that every critical vendor has its exit plan and has tested it within the policy's deadline<br>· The problem-check and exit-check commands, with their skills problem-record and exit-plan | The engine against the key for the entities: 419 signals raised, none missed; the round with the agents is pending |
 | 1.1.0 | Released | **The report in English**<br>· With report.language set to en, the engine writes the report in English: the text, the tables, the signal names and the statuses. Signals, amounts and keys do not change language<br>· The setup takes the language from the conversation and states it in the summary; it is not one more question | The material evaluations in English, identical to Spanish (tests/idioma.py), and a round with the session in English |
-| Increment 12 | Next | **Each country's standard and the full cloud**<br>· The ITIL 4 guidance, the COBIT 2019 objectives, the SBS rule and CMN Resolution 4,893, verified<br>· Azure and Google Cloud billing with its budget, from a real export | Each export processed against its key |
+| 1.2.0 | In progress | **Efficiency in every command**<br>· The clock writes and records every due report in a single engine call, and processes only what is new in the scan<br>· Scans and setups ask for the report in a single engine call (reporte --revisar) instead of computing and then reporting<br>· No test runs on a family that is not optimized (decision 0041), and every test opens a country or an industry (decision 0040)<br>· Argentina and insurance: an insurer, with 36 planted signals | Round 11 on the Argentine insurer: 36 of 36 signals and 70 of 70 fields, none extra; 5.07 M tokens for the full entity, against a 7.7 M baseline |
+| Increment 13 | Next | **Each country's standard and the full cloud**<br>· The ITIL 4 guidance, the COBIT 2019 objectives, the SBS rule and CMN Resolution 4,893, verified<br>· Azure and Google Cloud billing with its budget, from a real export | Each export processed against its key |
 
 <!-- /hoja de ruta -->
 
@@ -169,8 +170,8 @@ Six distinct skills across the two agents. **The ones they share are literal cop
 <!-- cto:estado · generado por scripts/familias.py; no se edita a mano -->
 | Agent | Installs as | Its test |
 |---|---|---|
-| **Fausto** · Changes and service | `criterio-changes` · 9 commands, 4 skills | The engine, tested; a first round with the agent; the full one, pending · [results](../../tests/criterio-changes/RESULTADOS.md) |
-| **Domingo** · Assets and vendors | `criterio-assets` · 10 commands, 4 skills | The engine, tested; a first round with the agent; the full one, pending · [results](../../tests/criterio-assets/RESULTADOS.md) |
+| **Fausto** · Changes and service | `criterio-changes` · 9 commands, 4 skills | The engine, tested; with the agent, every entitie in the material, up to round 11 · [results](../../tests/criterio-changes/RESULTADOS.md) |
+| **Domingo** · Assets and vendors | `criterio-assets` · 10 commands, 4 skills | The engine, tested; with the agent, every entitie in the material, up to round 11 · [results](../../tests/criterio-assets/RESULTADOS.md) |
 | **Rostrum** · the portal | `criterio-server` · 3 commands, for every family | — |
 
 Tests use synthetic material built on real company information, anonymised before processing: no name, identifier, figure or personal data that could identify a company or a person is kept or published. What is published from each test is its results, without data.

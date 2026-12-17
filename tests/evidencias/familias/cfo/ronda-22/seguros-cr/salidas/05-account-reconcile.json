@@ -1,0 +1,30 @@
+{
+  "n": 5,
+  "agente": "clara",
+  "comando": "account-reconcile",
+  "argumento": "",
+  "inicio": "2026-12-17T17:19:31",
+  "estado": "success",
+  "error": false,
+  "segundos": 25,
+  "turnos": 9,
+  "tokens": 273543,
+  "tokens_salida": 3051,
+  "costo_usd": 0.14927079999999998,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/corridas/finanzas/2026-12-17-account-reconcile-1.html",
+      ".criterio/corridas/finanzas/2026-12-17-account-reconcile-1.md",
+      ".criterio/en-curso/<sesion>.json",
+      "estado-finanzas/3101516239-aseguradora-del-pacifico-central-sintetica/cierre/2026-09/reporte-account-reconcile.md",
+      "estado-finanzas/3101516239-aseguradora-del-pacifico-central-sintetica/corridas/2026-10-06-account-reconcile-1.md",
+      "estado-finanzas/3101516239-aseguradora-del-pacifico-central-sintetica/corridas/salida-account-reconcile.md"
+    ],
+    "modificados": [
+      ".criterio/corridas/finanzas/corridas.json",
+      "estado-finanzas/3101516239-aseguradora-del-pacifico-central-sintetica/corridas.json"
+    ],
+    "borrados": []
+  }
+}

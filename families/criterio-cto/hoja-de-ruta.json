@@ -401,6 +401,33 @@
   },
   {
    "incremento": 12,
+   "version": "1.2.0",
+   "estado": "en curso",
+   "industrias": [],
+   "paises": [],
+   "es": {
+    "titulo": "La eficiencia en cada comando",
+    "entra": [
+     "El reloj escribe y deja registrados todos los reportes que tocan en una sola llamada al motor, y del barrido procesa solo lo nuevo",
+     "Los barridos y las instalaciones piden el reporte en una sola llamada al motor (reporte --revisar), en lugar de calcular y después reportar",
+     "Ninguna prueba corre sin la familia optimizada (decisión 0041), y cada prueba abre un país o una industria (decisión 0040)",
+     "Argentina y los seguros: una aseguradora, con 36 señales sembradas"
+    ],
+    "prueba": "Ronda 11 sobre la aseguradora de Argentina: 36 de 36 señales y 70 de 70 campos, ninguna de más; 5,07 M tokens por la entidad completa, contra una línea base de 7,7 M"
+   },
+   "en": {
+    "titulo": "Efficiency in every command",
+    "entra": [
+     "The clock writes and records every due report in a single engine call, and processes only what is new in the scan",
+     "Scans and setups ask for the report in a single engine call (reporte --revisar) instead of computing and then reporting",
+     "No test runs on a family that is not optimized (decision 0041), and every test opens a country or an industry (decision 0040)",
+     "Argentina and insurance: an insurer, with 36 planted signals"
+    ],
+    "prueba": "Round 11 on the Argentine insurer: 36 of 36 signals and 70 of 70 fields, none extra; 5.07 M tokens for the full entity, against a 7.7 M baseline"
+   }
+  },
+  {
+   "incremento": 13,
    "version": null,
    "estado": "siguiente",
    "industrias": [],

@@ -22,16 +22,16 @@
    "faltan_paises": [
     "US",
     "CA",
-    "AR",
     "GT",
     "CR",
     "HN",
-    "PY"
+    "PY",
+    "AR"
    ],
    "faltan_industrias": [
-    "telecomunicaciones",
     "construccion",
     "logistica",
+    "telecomunicaciones",
     "salud",
     "oil-gas",
     "tecnologia",
@@ -60,18 +60,18 @@
    "faltan_paises": [
     "US",
     "CA",
-    "AR",
     "GT",
     "CR",
     "HN",
-    "PY"
+    "PY",
+    "AR"
    ],
    "faltan_industrias": [
-    "seguros",
     "publica",
     "mineria",
     "construccion",
     "salud",
+    "seguros",
     "oil-gas",
     "energia",
     "cooperativas",
@@ -133,6 +133,7 @@
    "industrias": [
     "banca",
     "cooperativas",
+    "seguros",
     "retail",
     "mineria",
     "oil-gas",
@@ -146,7 +147,6 @@
     "CA"
    ],
    "faltan_industrias": [
-    "seguros",
     "publica",
     "telecomunicaciones",
     "salud",
@@ -176,19 +176,19 @@
    "faltan_paises": [
     "US",
     "CA",
-    "AR",
     "GT",
     "CR",
     "HN",
-    "PY"
+    "PY",
+    "AR"
    ],
    "faltan_industrias": [
-    "seguros",
     "publica",
-    "telecomunicaciones",
     "mineria",
     "construccion",
     "logistica",
+    "telecomunicaciones",
+    "seguros",
     "energia",
     "cooperativas"
    ]
@@ -253,6 +253,7 @@
     "mineria",
     "oil-gas",
     "construccion",
+    "telecomunicaciones",
     "salud"
    ],
    "faltan_paises": [
@@ -260,9 +261,8 @@
     "CA"
    ],
    "faltan_industrias": [
-    "seguros",
-    "telecomunicaciones",
     "logistica",
+    "seguros",
     "manufactura",
     "energia",
     "tecnologia",
@@ -336,9 +336,9 @@
    ],
    "faltan_industrias": [
     "publica",
-    "telecomunicaciones",
     "construccion",
     "logistica",
+    "telecomunicaciones",
     "salud",
     "manufactura",
     "tecnologia",
@@ -354,10 +354,12 @@
     "CL",
     "MX",
     "BR",
+    "AR",
     "PA"
    ],
    "industrias": [
     "banca",
+    "seguros",
     "publica",
     "retail",
     "oil-gas",
@@ -372,14 +374,12 @@
    "faltan_paises": [
     "US",
     "CA",
-    "AR",
     "GT",
     "CR",
     "HN",
     "PY"
    ],
    "faltan_industrias": [
-    "seguros",
     "mineria",
     "manufactura",
     "cooperativas"
@@ -405,20 +405,20 @@
    "faltan_paises": [
     "US",
     "CA",
-    "AR",
     "GT",
     "CR",
     "HN",
-    "PY"
+    "PY",
+    "AR"
    ],
    "faltan_industrias": [
-    "seguros",
     "publica",
-    "telecomunicaciones",
     "mineria",
     "construccion",
     "logistica",
+    "telecomunicaciones",
     "salud",
+    "seguros",
     "oil-gas",
     "energia",
     "servicios"
@@ -432,7 +432,7 @@
   "CL": 11,
   "MX": 11,
   "BR": 11,
-  "AR": 6,
+  "AR": 7,
   "PA": 11,
   "GT": 6,
   "CR": 6,
@@ -444,7 +444,7 @@
  "por_industria": {
   "banca": 10,
   "cooperativas": 8,
-  "seguros": 5,
+  "seguros": 7,
   "publica": 5,
   "retail": 9,
   "manufactura": 7,
@@ -453,7 +453,7 @@
   "energia": 7,
   "construccion": 6,
   "logistica": 6,
-  "telecomunicaciones": 5,
+  "telecomunicaciones": 6,
   "tecnologia": 7,
   "salud": 6,
   "servicios": 7

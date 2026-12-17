@@ -385,7 +385,7 @@ señal que tiene que levantar, con el mismo detalle, **y qué no prueba el mater
 | **Brasil** | ronda 6 | banca, retail, entidad pública, control | 6–7 | 24 de 24 | 548 de 548 | PNCP · publicación en 20 días hábiles (10 en la directa) · garantía hasta el 5 %, hasta el 10 % justificada (F-10) |
 | **Argentina** | ronda 8 | banca, retail, entidad pública, oil-gas, control | 8, 17–18 | 27 de 27 | 548 de 548 | COMPR.AR · garantía mínima del 10 % · garantía entregada en 5 días hábiles (F-11) |
 | **Panamá** | ronda 9 | banca, retail, entidad pública, control | 9 | 24 de 24 | 569 de 569 | PanamaCompra · garantía exigida desde 50 000 (F-12) |
-| **Guatemala** | ronda 10 | banca, retail, entidad pública, control | 10, 16 | 22 de 22 | 552 de 552 | GUATECOMPRAS · garantía mínima del 10 % (F-16) |
+| **Guatemala** | ronda 10 | banca, retail, entidad pública, telecomunicaciones, control | 10, 16, 20 | 32 de 32 | 684 de 684 | GUATECOMPRAS · garantía mínima del 10 % (F-16) |
 | **Costa Rica** | ronda 11 | banca, retail, entidad pública, salud, control | 11, 17 | 33 de 33 | 701 de 701 | SICOP · garantía mínima del 5 % · garantía hasta el 10 % (F-13) |
 | **Honduras** | ronda 12 | banca, retail, entidad pública, construccion, control | 12, 17 | 32 de 32 | 701 de 701 | HonduCompras · garantía mínima del 15 % (F-14) |
 | **Paraguay** | ronda 13 | banca, retail, entidad pública, control | 13–15 | 23 de 23 | 552 de 552 | SICP · garantía mínima del 5 % · garantía hasta el 10 % (F-15) |
@@ -417,6 +417,7 @@ La familia crece por incrementos. Cada uno es una versión con su prueba complet
 | 2.0.0 | Liberada | **Más industrias: petróleo y gas, salud y construcción**<br>· Material de prueba de petróleo y gas en Argentina, salud en Costa Rica y construcción en Honduras, con sus documentos, sus cifras y sus situaciones | Constanza y Fidel en las 3 entidades: 10 de 10 señales en cada una, ninguna de más |
 | 2.1.0 | Liberada | **La debida diligencia, los procesos y los libros societarios**<br>· Constanza revisa la debida diligencia de clientes, proveedores y empleados: la actualización de cada tercero según su riesgo, la consulta en listas restrictivas, la aprobación de las personas expuestas políticamente y las alertas sin gestión, contra los plazos que fija la organización con la norma de su país<br>· Fidel vigila los procesos judiciales y administrativos —la próxima actuación de cada uno, lo calificado contra lo provisionado y su abogado— y las actas de junta y asamblea contra el quórum de los estatutos y la inscripción de las reformas<br>· Los comandos due-diligence, litigation-watch y board-minutes, con sus skills aml-due-diligence, litigation-record y corporate-books | El motor contra la clave de las 51 entidades: 332 señales levantadas, ninguna de más y ninguna sin levantar; falta la ronda con los agentes |
 | 2.2.0 | Liberada | **El informe en inglés**<br>· Con report.language en en, el motor escribe el reporte en inglés: los textos, las tablas, los nombres de las señales y los estados. Las señales, los montos y las claves no cambian de idioma<br>· El setup toma el idioma de la conversación y lo dice en el resumen; no es una pregunta más | Las evaluaciones del material en inglés, iguales que en español (tests/idioma.py), y una ronda con la sesión en inglés |
+| 2.3.0 | En curso | **La eficiencia en cada comando**<br>· El reloj escribe y deja registrados todos los reportes que tocan en una sola llamada al motor, y del barrido procesa solo lo nuevo<br>· Los barridos y las instalaciones piden el reporte en una sola llamada al motor (reporte --revisar), en lugar de calcular y después reportar<br>· Ninguna prueba corre sin la familia optimizada (decisión 0041), y cada prueba abre un país o una industria (decisión 0040)<br>· Las telecomunicaciones: un operador en Guatemala | Ronda 20 sobre el operador de Guatemala: 10 de 10 señales, ninguna de más; 5,19 M tokens por la entidad completa, contra una línea base de 8,3 M |
 
 <!-- /hoja de ruta -->
 
@@ -451,8 +452,8 @@ sobre la documentación de una organización real.**
 <!-- clo:estado · generado por scripts/familias.py; no se edita a mano -->
 | Agente | Se instala | Su prueba |
 |---|---|---|
-| **Fidel** · Contratos | `criterio-legal` · 11 comandos, 7 skills | El motor, probado; una primera ronda con el agente; la completa, pendiente · [resultados](../../tests/criterio-legal/RESULTADOS.md) |
-| **Constanza** · Cumplimiento | `criterio-compliance` · 10 comandos, 7 skills | El motor, probado; una primera ronda con el agente; la completa, pendiente · [resultados](../../tests/criterio-compliance/RESULTADOS.md) |
+| **Fidel** · Contratos | `criterio-legal` · 11 comandos, 7 skills | El motor, probado; con el agente, todas las entidades del material, hasta la ronda 20 · [resultados](../../tests/criterio-legal/RESULTADOS.md) |
+| **Constanza** · Cumplimiento | `criterio-compliance` · 10 comandos, 7 skills | El motor, probado; con el agente, todas las entidades del material, hasta la ronda 20 · [resultados](../../tests/criterio-compliance/RESULTADOS.md) |
 | **Rostrum** · el portal | `criterio-server` · 3 comandos, para todas las familias | — |
 
 Las pruebas usan material sintético construido sobre información real de empresas, anonimizada antes de procesarse: ningún nombre, identificación, cifra ni dato personal que permita reconocer a una empresa o a una persona se conserva ni se publica. Lo que se publica de cada prueba son sus resultados, sin datos.

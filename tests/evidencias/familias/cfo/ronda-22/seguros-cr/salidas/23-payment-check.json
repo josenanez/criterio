@@ -1,0 +1,30 @@
+{
+  "n": 23,
+  "agente": "aurea",
+  "comando": "payment-check",
+  "argumento": "",
+  "inicio": "2026-12-17T17:27:24",
+  "estado": "success",
+  "error": false,
+  "segundos": 21,
+  "turnos": 9,
+  "tokens": 265106,
+  "tokens_salida": 2197,
+  "costo_usd": 0.1299807,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/corridas/tesoreria/2026-12-17-payment-check-1.html",
+      ".criterio/corridas/tesoreria/2026-12-17-payment-check-1.md",
+      ".criterio/en-curso/<sesion>.json",
+      "estado-finanzas/3101516239-aseguradora-del-pacifico-central-sintetica/corridas/2026-10-06-payment-check-1.md",
+      "estado-finanzas/3101516239-aseguradora-del-pacifico-central-sintetica/corridas/salida-payment-check.md",
+      "estado-finanzas/3101516239-aseguradora-del-pacifico-central-sintetica/tesoreria/2026-09/reporte-payment-check.md"
+    ],
+    "modificados": [
+      ".criterio/corridas/tesoreria/corridas.json",
+      "estado-finanzas/3101516239-aseguradora-del-pacifico-central-sintetica/corridas.json"
+    ],
+    "borrados": []
+  }
+}

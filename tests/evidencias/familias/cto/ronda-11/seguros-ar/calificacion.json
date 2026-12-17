@@ -1,0 +1,19 @@
+{
+  "entidad": "Aseguradora del Río de la Plata Sintética",
+  "agentes": [
+    "domingo",
+    "fausto"
+  ],
+  "tokens": 5069554,
+  "senales": {
+    "esperadas": 36,
+    "acertadas": 36,
+    "de_mas": [],
+    "faltantes": []
+  },
+  "extraccion": {
+    "campos": 70,
+    "bien": 70,
+    "mal": []
+  }
+}

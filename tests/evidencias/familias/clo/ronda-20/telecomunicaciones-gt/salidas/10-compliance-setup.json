@@ -1,0 +1,39 @@
+{
+  "n": 10,
+  "agente": "constanza",
+  "comando": "compliance-setup",
+  "argumento": "legal/6638401K-operador-de-telecomunicaciones-del-altip",
+  "inicio": "2026-12-17T17:32:53",
+  "estado": "success",
+  "error": false,
+  "segundos": 48,
+  "turnos": 20,
+  "tokens": 675676,
+  "tokens_salida": 6054,
+  "costo_usd": 0.2901112,
+  "modelo": "claude-sonnet-5-5",
+  "cambios": {
+    "nuevos": [
+      ".criterio/corridas/cumplimiento/2026-12-17-compliance-setup-1.html",
+      ".criterio/corridas/cumplimiento/2026-12-17-compliance-setup-1.md",
+      ".criterio/corridas/cumplimiento/corridas.json",
+      ".criterio/cumplimiento/6638401K/config.json",
+      ".criterio/en-curso/<sesion>.json",
+      ".criterio/terminos/aceptacion-criterio-compliance-2.2.3-2026-10-06.md",
+      ".criterio/terminos/aceptacion-criterio-compliance-2.2.3-2026-10-06.pdf",
+      ".criterio/terminos/aceptacion-criterio-compliance-2.2.3-2026-10-06.sha256",
+      "estado-legal/6638401K-operador-de-telecomunicaciones-del-altip/cache/cumplimiento-2026-09/20-reportes/informe-cumplimiento-2026-09.md.md",
+      "estado-legal/6638401K-operador-de-telecomunicaciones-del-altip/corridas/2026-10-06-compliance-setup-1.md",
+      "estado-legal/6638401K-operador-de-telecomunicaciones-del-altip/corridas/salida-compliance-setup.md",
+      "estado-legal/6638401K-operador-de-telecomunicaciones-del-altip/cumplimiento/2026-09/ficha.json",
+      "estado-legal/6638401K-operador-de-telecomunicaciones-del-altip/cumplimiento/2026-09/reporte-compliance-status.md",
+      "estado-legal/6638401K-operador-de-telecomunicaciones-del-altip/cumplimiento/2026-09/resultados.json"
+    ],
+    "modificados": [
+      ".criterio/terminos/aceptaciones.json",
+      "estado-legal/6638401K-operador-de-telecomunicaciones-del-altip/cache/manifest.json",
+      "estado-legal/6638401K-operador-de-telecomunicaciones-del-altip/corridas.json"
+    ],
+    "borrados": []
+  }
+}

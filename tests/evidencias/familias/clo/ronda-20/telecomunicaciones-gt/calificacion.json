@@ -1,0 +1,19 @@
+{
+  "entidad": "Operador de Telecomunicaciones del Altiplano Sintético",
+  "agentes": [
+    "constanza",
+    "fidel"
+  ],
+  "tokens": 5194087,
+  "senales": {
+    "esperadas": 10,
+    "acertadas": 10,
+    "de_mas": [],
+    "faltantes": []
+  },
+  "extraccion": {
+    "campos": 132,
+    "bien": 132,
+    "mal": []
+  }
+}
