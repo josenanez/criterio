@@ -13,19 +13,19 @@ Todas las familias en un solo documento. Se genera con `scripts/hoja.py` desde l
 
 | Familia | Agentes | Versión | Calidad | Lo siguiente |
 |---|---|---|---|---|
-| Criterio PMO · Gobierno de proyectos | Vera, Samuel, Alba | 1.6.2 | Estable | Incremento 11 · Las reuniones de Claude Meetings |
-| Criterio CFO · El área financiera | Clara, Tomás, Áurea | 2.4.1 | Estable | — |
-| Criterio CLO · Contratos y cumplimiento | Fidel, Constanza | 2.2.2 | Estable | — |
-| Criterio EA · Dirección | Ofelia | 2.1.1 | Estable | Incremento 13 · Las juntas en Claude Meetings |
-| Criterio CCO · El área comercial | Augusto, Valeria | 2.0.2 | Estable | — |
-| Criterio CISO · La seguridad de la información | Alexis, Guillermo, Amparo | 2.7.1 | Estable | — |
-| Criterio CHRO · El talento | Norma, Cándido, Mercedes | 2.1.0 | Estable | Incremento 15 · ESCO |
-| Criterio CAE · La auditoría interna | Prudencia, Justo, Remedios | 1.9.2 | Estable | Incremento 13 · Ideagen y SAP Audit Management |
-| Criterio CDO · Los datos | Custodia, Ariadna | 2.1.0 | Estable | Incremento 15 · Microsoft Purview y el registro de cada país |
-| Criterio CRO · Los riesgos | Severo, Casandra | 2.1.2 | Estable | Incremento 16 · COSO y las exportaciones de los sistemas de riesgo |
-| Criterio CMO · El mercadeo | Lucía, Próspero | 2.0.0 | Estable | Incremento 14 · La ley de cada país |
-| Criterio CTO · La tecnología | Fausto, Domingo | 1.1.2 | Estable | Incremento 12 · La norma de cada país y la nube completa |
-| Rostrum · el portal de todas las familias | — | 1.7.2 | — | — |
+| Criterio PMO · Gobierno de proyectos | Vera, Samuel, Alba | 1.6.3 | Estable | Incremento 11 · Las reuniones de Claude Meetings |
+| Criterio CFO · El área financiera | Clara, Tomás, Áurea | 2.4.2 | Estable | — |
+| Criterio CLO · Contratos y cumplimiento | Fidel, Constanza | 2.2.3 | Estable | — |
+| Criterio EA · Dirección | Ofelia | 2.1.2 | Estable | Incremento 13 · Las juntas en Claude Meetings |
+| Criterio CCO · El área comercial | Augusto, Valeria | 2.0.3 | Estable | — |
+| Criterio CISO · La seguridad de la información | Alexis, Guillermo, Amparo | 2.7.2 | Estable | — |
+| Criterio CHRO · El talento | Norma, Cándido, Mercedes | 2.1.1 | Estable | Incremento 15 · ESCO |
+| Criterio CAE · La auditoría interna | Prudencia, Justo, Remedios | 1.9.3 | Estable | Incremento 13 · Ideagen y SAP Audit Management |
+| Criterio CDO · Los datos | Custodia, Ariadna | 2.1.1 | Estable | Incremento 15 · Microsoft Purview y el registro de cada país |
+| Criterio CRO · Los riesgos | Severo, Casandra | 2.1.3 | Estable | Incremento 16 · COSO y las exportaciones de los sistemas de riesgo |
+| Criterio CMO · El mercadeo | Lucía, Próspero | 2.0.1 | Estable | Incremento 14 · La ley de cada país |
+| Criterio CTO · La tecnología | Fausto, Domingo | 1.1.3 | Estable | Incremento 12 · La norma de cada país y la nube completa |
+| Rostrum · el portal de todas las familias | — | 1.7.3 | — | — |
 
 ## Cada familia, incremento por incremento
 
@@ -156,7 +156,7 @@ Todas las familias en un solo documento. Se genera con `scripts/hoja.py` desde l
 
 | Versión | Estado | Qué entra | Prueba |
 |---|---|---|---|
-| 0.1.0 | Liberada | **Norma y Cándido, construidos, con el motor probado, la prueba de sesgo y la primera ronda con los agentes**<br>· Los comandos, sus cinco skills y el motor, con las quince señales: los perfiles contra su ocupación, lo que no se puede pedir y el mapa de Norma; las hojas de vida contra sus soportes, cada candidato contra el perfil, los datos de los candidatos y las vacantes de Cándido<br>· La CUOC 2026 del DANE (F-03) y O*NET 31.0 (F-02), procesadas desde su descarga oficial<br>· Los datos sensibles de la ley de ocho países, cada uno con su artículo (F-10 a F-17)<br>· La prueba de sesgo: pares de candidatos iguales salvo en un dato protegido tienen que dar exactamente lo mismo<br>· Material de banca, retail y tecnología, con dos entidades de control<br>· Las rondas 1 y 2 con los dos agentes sobre la banca de Colombia y su control, con los pares de la prueba de sesgo: los siete defectos que encontraron, corregidos | El motor contra la clave de todo el material; con los agentes, la banca de Colombia y su control, sin una alarma falsa en el control y cada par de la prueba de sesgo sin una sola diferencia |
+| 0.1.0 | Liberada | **Norma y Cándido, construidos, con el motor probado, la prueba de sesgo y la primera ronda con los agentes**<br>· Los comandos, sus skills y el motor, con las quince señales: los perfiles contra su ocupación, lo que no se puede pedir y el mapa de Norma; las hojas de vida contra sus soportes, cada candidato contra el perfil, los datos de los candidatos y las vacantes de Cándido<br>· La CUOC 2026 del DANE (F-03) y O*NET 31.0 (F-02), procesadas desde su descarga oficial<br>· Los datos sensibles de la ley de ocho países, cada uno con su artículo (F-10 a F-17)<br>· La prueba de sesgo: pares de candidatos iguales salvo en un dato protegido tienen que dar exactamente lo mismo<br>· Material de banca, retail y tecnología, con dos entidades de control<br>· Las rondas 1 y 2 con los dos agentes sobre la banca de Colombia y su control, con los pares de la prueba de sesgo: los siete defectos que encontraron, corregidos | El motor contra la clave de todo el material; con los agentes, la banca de Colombia y su control, sin una alarma falsa en el control y cada par de la prueba de sesgo sin una sola diferencia |
 | 0.2.0 | Liberada | **La ronda con Norma y Cándido sobre el resto del material**<br>· La ronda 3 con los dos agentes sobre el retail de México, la tecnología de Chile y el control de Perú, con su clave y los pares de la prueba de sesgo<br>· La política de selección dice desde qué importancia de O*NET una destreza es exigible (CHRO-8), y al calificar, la cita de una sección de la página vale como la de la página (CHRO-9) | La ronda 3 en México, Chile y Perú, cada par de la prueba de sesgo sin una sola diferencia, y la verificación de Perú sin una alarma falsa |
 | 1.0.0 | Liberada | **Estable, y el lanzamiento**<br>· La ronda 4 con los dos agentes sobre la banca de Colombia y su control: CHRO-7 verificado<br>· La extracción, calificada registro por registro: cada perfil, cada requisito, cada candidato y cada afirmación, como cuenta cada campo en las fichas de las otras familias<br>· El lanzamiento: estable con las rondas 3 y 4, abre su 1.0.0 (decisión 0021) | Las rondas 3 y 4 en Colombia, México, Chile y Perú: 73 de 73 señales, 1.738 datos y ningún control con una señal |
 | 1.1.0 | Liberada | **Ecuador**<br>· Una entidad del retail en Ecuador, con todas las señales sembradas, corrida por Norma y Cándido | La ronda 5 en Ecuador: 22 de 22 señales y 305 de 305 datos |
@@ -176,7 +176,7 @@ Todas las familias en un solo documento. Se genera con `scripts/hoja.py` desde l
 
 | Versión | Estado | Qué entra | Prueba |
 |---|---|---|---|
-| 0.1.0 | Liberada | **Prudencia, Justo y Remedios, construidos, con el motor probado**<br>· Los comandos, sus cinco skills y el motor, con las veinticuatro señales: el plan contra los riesgos, el universo y su capacidad de Prudencia; cada hallazgo contra su criterio y sus papeles de Justo; cada hallazgo hasta su cierre de Remedios<br>· Las Normas Globales de Auditoría Interna (F-01) y los requisitos temáticos vigentes (F-02), cada señal atada a su norma<br>· Material de banca, cooperativas y seguros en Colombia, Perú y Brasil, con dos entidades de control | El motor contra la clave de todo el material, sin una alarma en los controles |
+| 0.1.0 | Liberada | **Prudencia, Justo y Remedios, construidos, con el motor probado**<br>· Los comandos, sus skills y el motor, con las veinticuatro señales: el plan contra los riesgos, el universo y su capacidad de Prudencia; cada hallazgo contra su criterio y sus papeles de Justo; cada hallazgo hasta su cierre de Remedios<br>· Las Normas Globales de Auditoría Interna (F-01) y los requisitos temáticos vigentes (F-02), cada señal atada a su norma<br>· Material de banca, cooperativas y seguros en Colombia, Perú y Brasil, con dos entidades de control | El motor contra la clave de todo el material, sin una alarma en los controles |
 | 0.2.0 | Liberada | **La ronda con los tres agentes**<br>· Las rondas con Prudencia, Justo y Remedios sobre todo el material, con una clave que no ven<br>· Los plazos de la regulación de Colombia, Perú y Brasil, desde su texto oficial (F-10 a F-12) | Cada agente contra la clave, con el piso de Wilson de la decisión 0020 |
 | 1.0.0 | Liberada | **Estable, y el lanzamiento**<br>· La ronda 2 con los tres agentes sobre material ampliado: cada defecto sembrado más de una vez<br>· La extracción, calificada registro por registro<br>· El lanzamiento: estable con la ronda 2, abre su 1.0.0 (decisión 0021) | La ronda 2 en Colombia, Perú y Brasil: 76 de 76 señales, 352 de 352 datos y ningún control con una señal |
 | 1.1.0 | Liberada | **México**<br>· Una entidad de la banca en México, con todas las señales sembradas, corrida por Prudencia, Justo y Remedios | La ronda 3 en México: 26 de 26 señales y 72 de 72 datos |

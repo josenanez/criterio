@@ -128,8 +128,8 @@ def seccion(p: dict, sigla: str, idioma: str) -> str:
              "Una ronda que no abre nada —una verificación, una corrección— lleva su justificación en `cobertura.json`, o la verificación falla.", "",
              f"- **Países probados:** {len(f['paises'])} de {len(PAISES)}: {', '.join(nom(c) for c in f['paises']) or '—'}.",
              f"- **Industrias probadas:** {len(f['industrias'])} de {len(INDUSTRIAS)}: {', '.join(ind[i] for i in f['industrias']) or '—'}.",
-             f"- **Faltan, en el orden de la pirámide:** {', '.join(f'{nom(c)} ({p['por_pais'][c]} de {n} familias)' for c in f['faltan_paises']) or 'ningún país'}; "
-             f"{', '.join(f'{ind[i]} ({p['por_industria'][i]} de {n})' for i in f['faltan_industrias']) or 'ninguna industria'}.",
+             f"- **Faltan, en el orden de la pirámide:** {', '.join(f'{nom(c)} ({p["por_pais"][c]} de {n} familias)' for c in f['faltan_paises']) or 'ningún país'}; "
+             f"{', '.join(f'{ind[i]} ({p["por_industria"][i]} de {n})' for i in f['faltan_industrias']) or 'ninguna industria'}.",
              f"- **La próxima prueba lleva al menos una de estas celdas:** {'; '.join(f'{nom(c)} · {ind[i]}' for c, i in sig)}.", "", FIN]
     else:
         l = [INICIO, "## Coverage, in every test", "",
@@ -138,8 +138,8 @@ def seccion(p: dict, sigla: str, idioma: str) -> str:
              "A round that opens nothing —a verification, a fix— carries its justification in `cobertura.json`, or verification fails.", "",
              f"- **Countries tested:** {len(f['paises'])} of {len(PAISES)}: {', '.join(nom(c) for c in f['paises']) or '—'}.",
              f"- **Industries tested:** {len(f['industrias'])} of {len(INDUSTRIAS)}: {', '.join(ind[i] for i in f['industrias']) or '—'}.",
-             f"- **Missing, in pyramid order:** {', '.join(f'{nom(c)} ({p['por_pais'][c]} of {n} families)' for c in f['faltan_paises']) or 'no country'}; "
-             f"{', '.join(f'{ind[i]} ({p['por_industria'][i]} of {n})' for i in f['faltan_industrias']) or 'no industry'}.",
+             f"- **Missing, in pyramid order:** {', '.join(f'{nom(c)} ({p["por_pais"][c]} of {n} families)' for c in f['faltan_paises']) or 'no country'}; "
+             f"{', '.join(f'{ind[i]} ({p["por_industria"][i]} of {n})' for i in f['faltan_industrias']) or 'no industry'}.",
              f"- **The next test includes at least one of these cells:** {'; '.join(f'{nom(c)} · {ind[i]}' for c, i in sig)}.", "", FIN]
     return "\n".join(l)
 

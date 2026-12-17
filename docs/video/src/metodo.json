@@ -121,9 +121,9 @@
   },
   "liberar": {
    "ruta": "registro/versiones.json",
-   "version": "6.4.0",
+   "version": "6.4.1",
    "fecha": "2026-12-16",
-   "huella": "fcc6bfe3b2d4ccac"
+   "huella": "594e0ca408208a90"
   }
  },
  "nota": "Generado por docs/video/metodo_datos.py desde el repositorio; no se edita a mano.",
