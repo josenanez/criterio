@@ -101,6 +101,7 @@ DUENIOS = [
     ("tests/reloj_corto.py", "La familia"),
     ("tests/setup_corto.py", "La familia"),
     ("criterio-server/scripts/", "Rostrum"),
+    ("tests/criterio-server/idioma_rostrum.py", "Rostrum"),
     ("criterio-portfolio/scripts/raiz.py", "La familia"),
     ("criterio-portfolio/scripts/rastro.py", "La familia"),
     ("criterio-portfolio/scripts/compartir.py", "La familia"),

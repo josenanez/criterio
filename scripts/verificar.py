@@ -71,6 +71,8 @@ PUERTAS = [
      "El informe: concordancia, formato de cifra, y que ninguna ruta salga en crudo"),
     ("código", [sys.executable, str(RAIZ / "plugins/criterio-server/scripts/servidor.py"), "--selftest"],
      "Rostrum: rutas, que no se salga de lo que sirve, que no escriba la ficha, y las tres familias en un portal"),
+    ("código", [sys.executable, str(RAIZ / "tests/criterio-server/idioma_rostrum.py")],
+     "Rostrum en inglés: cada página de la demostración, llena y vacía, sin un texto de Rostrum en español"),
     ("código", [sys.executable, str(RAIZ / "plugins/criterio-server/scripts/consumo.py"), "--selftest"],
      "El consumo: cada respuesta una vez, a su comando y su agente, sin el texto de la conversación"),
     ("código", [sys.executable, str(RAIZ / "tests/setup_corto.py")],

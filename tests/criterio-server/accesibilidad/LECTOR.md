@@ -13,6 +13,9 @@ la pantalla, y se anota si se logró, cuánto tomó y dónde se perdió.
 4. Dejar una pregunta para Fidel en el formulario de la portada y confirmar que se recibió.
 5. En «El consumo», decir cuánto cuesta una pasada de Áurea en las pruebas.
 6. Abrir y cerrar el menú en un teléfono (VoiceOver en el iPhone).
+7. Cambiar Rostrum a inglés desde el menú («English») y comprobar que el lector cambia de voz.
+8. En inglés, repetir las tareas 1 y 5. Lo que escribió un agente, como el texto de una señal, se sigue leyendo en el idioma del agente.
+9. Volver al español («Español») y comprobar que la página siguiente sigue en español.
 
 ## josenanez.com
 

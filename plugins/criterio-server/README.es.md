@@ -330,10 +330,26 @@ internet, ni tocar ninguna de tus carpetas de documentación.
   lo que cuesta una pasada por los comandos de cada agente. Lo escribe
   `scripts/consumo_pruebas.py` del repositorio en `scripts/consumo-pruebas.json`; la verificación
   falla si no coincide con la evidencia.
+- **La eficiencia**, siempre: cada palanca de cada familia, con sus comandos, qué cambió, lo que
+  costaba el comando antes (su mediana en la línea base), lo que costó en la ronda que la midió, la
+  baja y esa ronda. Sale de `families/*/eficiencia.json` (decisiones 0039 y 0041).
 
 Se comprobó contra lo que Claude Code informa de sí mismo: en la ronda 14 de la CFO, los 22
 comandos de Clara, Tomás y Áurea suman en `/consumo` exactamente los tokens que `claude -p`
 reportó en cada uno.
+
+## En español o en inglés
+
+Rostrum entero —el menú, el pie y cada vista— se lee en español o en inglés. El enlace del menú
+cambia de idioma; `?l=en` o `?l=es` sirve en cualquier página, y el idioma queda para las siguientes.
+Por omisión, el del mapa (`"language": "en"` en `.criterio/rostrum/config.json`); sin él, inglés si
+todos los agentes escriben en inglés (`report.language`), y si no, español.
+
+Lo que escribió un agente o una persona —un reporte, el texto de una señal, una petición— va como lo
+escribió: es evidencia, y no se traduce al servirlo. En la página en inglés lleva su idioma marcado
+(`lang`), para que el lector de pantalla lo lea con su voz. Los textos de Rostrum en inglés están en
+`scripts/rostrum-ingles.json`, y `tests/criterio-server/idioma_rostrum.py` recorre la demostración en
+inglés y falla si queda uno en español.
 
 ## Lo que nunca hace
 

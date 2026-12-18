@@ -123,6 +123,15 @@ def resumen() -> dict:
         fam = agentes[a]["familia"]
         salida["agentes"][a] = {"familia": fam, "comandos": cmds, "pasada": sum(x["mediana"] for x in cmds.values()),
                                 "indicador": indicador(fam, evol)}
+    # La eficiencia de cada familia (decisión 0039): su línea base y cada palanca, con lo que costaba el comando
+    # antes y lo que costó en la ronda que la midió. Rostrum la muestra en /consumo.
+    salida["eficiencia"] = {}
+    for f in sorted((RAIZ / "families").glob("criterio-*/eficiencia.json")):
+        d = json.loads(f.read_text(encoding="utf-8"))
+        salida["eficiencia"][f.parent.name[len("criterio-"):]] = {
+            "linea_base": d.get("fecha"),
+            "palancas": [{k: p.get(k) for k in ("fecha", "comando", "que", "antes", "despues", "medido_en")}
+                         for p in d.get("palancas") or []]}
     return salida
 
 

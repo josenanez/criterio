@@ -3163,5 +3163,263 @@
     }
    }
   }
+ },
+ "eficiencia": {
+  "cae": {
+   "linea_base": "2026-12-14",
+   "palancas": [
+    {
+     "fecha": "2026-12-16",
+     "comando": "plan-scan, plan-setup, remediation-scan, remediation-setup, work-scan, work-setup",
+     "que": {
+      "es": "Una sola llamada al motor por reporte: reporte --revisar en lugar de compute y reporte",
+      "en": "One engine call per report: reporte --revisar instead of compute and reporte"
+     },
+     "antes": "754 mil",
+     "despues": null,
+     "medido_en": null
+    },
+    {
+     "fecha": "2026-12-16",
+     "comando": "plan-wake, remediation-wake, work-wake",
+     "que": {
+      "es": "El reloj procesa solo lo nuevo del barrido, sin escribir su reporte, y escribe y registra todos los reportes que tocan en una sola llamada al motor (reporte --what a,b --registrar)",
+      "en": "The clock processes only what is new in the scan, without writing its report, and writes and records every due report in a single engine call (reporte --what a,b --registrar)"
+     },
+     "antes": "631 mil",
+     "despues": null,
+     "medido_en": null
+    }
+   ]
+  },
+  "cco": {
+   "linea_base": "2026-12-14",
+   "palancas": [
+    {
+     "fecha": "2026-12-16",
+     "comando": "deal-scan, pipeline-scan, revenue-setup, sales-setup",
+     "que": {
+      "es": "Una sola llamada al motor por reporte: reporte --revisar en lugar de compute y reporte",
+      "en": "One engine call per report: reporte --revisar instead of compute and reporte"
+     },
+     "antes": "705 mil",
+     "despues": null,
+     "medido_en": null
+    },
+    {
+     "fecha": "2026-12-16",
+     "comando": "revenue-wake, sales-wake",
+     "que": {
+      "es": "El reloj procesa solo lo nuevo del barrido, sin escribir su reporte, y escribe y registra todos los reportes que tocan en una sola llamada al motor (reporte --what a,b --registrar)",
+      "en": "The clock processes only what is new in the scan, without writing its report, and writes and records every due report in a single engine call (reporte --what a,b --registrar)"
+     },
+     "antes": "650 mil",
+     "despues": null,
+     "medido_en": null
+    }
+   ]
+  },
+  "cdo": {
+   "linea_base": "2026-12-14",
+   "palancas": [
+    {
+     "fecha": "2026-12-16",
+     "comando": "governance-scan, governance-setup, lineage-scan, lineage-setup",
+     "que": {
+      "es": "Una sola llamada al motor por reporte: reporte --revisar en lugar de compute y reporte",
+      "en": "One engine call per report: reporte --revisar instead of compute and reporte"
+     },
+     "antes": "700 mil",
+     "despues": null,
+     "medido_en": null
+    },
+    {
+     "fecha": "2026-12-16",
+     "comando": "governance-wake, lineage-wake",
+     "que": {
+      "es": "El reloj procesa solo lo nuevo del barrido, sin escribir su reporte, y escribe y registra todos los reportes que tocan en una sola llamada al motor (reporte --what a,b --registrar)",
+      "en": "The clock processes only what is new in the scan, without writing its report, and writes and records every due report in a single engine call (reporte --what a,b --registrar)"
+     },
+     "antes": "668 mil",
+     "despues": null,
+     "medido_en": null
+    }
+   ]
+  },
+  "cfo": {
+   "linea_base": "2026-12-14",
+   "palancas": [
+    {
+     "fecha": "2026-12-16",
+     "comando": "budget-wake, finance-wake, treasury-wake",
+     "que": {
+      "es": "El reloj procesa solo lo nuevo del barrido, sin escribir su reporte, y escribe y registra todos los reportes que tocan en una sola llamada al motor (reporte --what a,b --registrar)",
+      "en": "The clock processes only what is new in the scan, without writing its report, and writes and records every due report in a single engine call (reporte --what a,b --registrar)"
+     },
+     "antes": "301 mil",
+     "despues": "64 mil",
+     "medido_en": "ronda-22/seguros-cr"
+    }
+   ]
+  },
+  "chro": {
+   "linea_base": "2026-12-16",
+   "palancas": [
+    {
+     "fecha": "2026-12-16",
+     "comando": "benefits-check, filing-check, overtime-check, payroll-check, payroll-scan, payroll-setup, roles-scan, roles-setup, talent-scan, talent-setup",
+     "que": {
+      "es": "Una sola llamada al motor por reporte: reporte --revisar en lugar de compute y reporte",
+      "en": "One engine call per report: reporte --revisar instead of compute and reporte"
+     },
+     "antes": "362 mil",
+     "despues": null,
+     "medido_en": null
+    },
+    {
+     "fecha": "2026-12-16",
+     "comando": "payroll-wake, roles-wake, talent-wake",
+     "que": {
+      "es": "El reloj procesa solo lo nuevo del barrido, sin escribir su reporte, y escribe y registra todos los reportes que tocan en una sola llamada al motor (reporte --what a,b --registrar)",
+      "en": "The clock processes only what is new in the scan, without writing its report, and writes and records every due report in a single engine call (reporte --what a,b --registrar)"
+     },
+     "antes": "537 mil",
+     "despues": null,
+     "medido_en": null
+    }
+   ]
+  },
+  "ciso": {
+   "linea_base": "2026-12-14",
+   "palancas": [
+    {
+     "fecha": "2026-12-16",
+     "comando": "resilience-wake, security-wake, vuln-wake",
+     "que": {
+      "es": "El reloj procesa solo lo nuevo del barrido, sin escribir su reporte, y escribe y registra todos los reportes que tocan en una sola llamada al motor (reporte --what a,b --registrar)",
+      "en": "The clock processes only what is new in the scan, without writing its report, and writes and records every due report in a single engine call (reporte --what a,b --registrar)"
+     },
+     "antes": "649 mil",
+     "despues": null,
+     "medido_en": null
+    }
+   ]
+  },
+  "clo": {
+   "linea_base": "2026-12-14",
+   "palancas": [
+    {
+     "fecha": "2026-12-16",
+     "comando": "compliance-scan, compliance-setup, contract-scan, legal-setup",
+     "que": {
+      "es": "Una sola llamada al motor por reporte: reporte --revisar en lugar de compute y reporte",
+      "en": "One engine call per report: reporte --revisar instead of compute and reporte"
+     },
+     "antes": "910 mil",
+     "despues": "630 mil",
+     "medido_en": "ronda-20/telecomunicaciones-gt"
+    },
+    {
+     "fecha": "2026-12-16",
+     "comando": "compliance-wake, legal-wake",
+     "que": {
+      "es": "El reloj procesa solo lo nuevo del barrido, sin escribir su reporte, y escribe y registra todos los reportes que tocan en una sola llamada al motor (reporte --what a,b --registrar)",
+      "en": "The clock processes only what is new in the scan, without writing its report, and writes and records every due report in a single engine call (reporte --what a,b --registrar)"
+     },
+     "antes": "286 mil",
+     "despues": "97 mil",
+     "medido_en": "ronda-20/telecomunicaciones-gt"
+    }
+   ]
+  },
+  "cmo": {
+   "linea_base": "2026-12-14",
+   "palancas": [
+    {
+     "fecha": "2026-12-16",
+     "comando": "campaigns-scan, campaigns-setup, claims-scan, claims-setup",
+     "que": {
+      "es": "Una sola llamada al motor por reporte: reporte --revisar en lugar de compute y reporte",
+      "en": "One engine call per report: reporte --revisar instead of compute and reporte"
+     },
+     "antes": "700 mil",
+     "despues": null,
+     "medido_en": null
+    },
+    {
+     "fecha": "2026-12-16",
+     "comando": "campaigns-wake, claims-wake",
+     "que": {
+      "es": "El reloj procesa solo lo nuevo del barrido, sin escribir su reporte, y escribe y registra todos los reportes que tocan en una sola llamada al motor (reporte --what a,b --registrar)",
+      "en": "The clock processes only what is new in the scan, without writing its report, and writes and records every due report in a single engine call (reporte --what a,b --registrar)"
+     },
+     "antes": "669 mil",
+     "despues": null,
+     "medido_en": null
+    }
+   ]
+  },
+  "cro": {
+   "linea_base": "2026-12-14",
+   "palancas": [
+    {
+     "fecha": "2026-12-16",
+     "comando": "appetite-scan, appetite-setup, events-scan, events-setup",
+     "que": {
+      "es": "Una sola llamada al motor por reporte: reporte --revisar en lugar de compute y reporte",
+      "en": "One engine call per report: reporte --revisar instead of compute and reporte"
+     },
+     "antes": "764 mil",
+     "despues": null,
+     "medido_en": null
+    },
+    {
+     "fecha": "2026-12-16",
+     "comando": "appetite-wake, events-wake",
+     "que": {
+      "es": "El reloj procesa solo lo nuevo del barrido, sin escribir su reporte, y escribe y registra todos los reportes que tocan en una sola llamada al motor (reporte --what a,b --registrar)",
+      "en": "The clock processes only what is new in the scan, without writing its report, and writes and records every due report in a single engine call (reporte --what a,b --registrar)"
+     },
+     "antes": "673 mil",
+     "despues": null,
+     "medido_en": null
+    }
+   ]
+  },
+  "cto": {
+   "linea_base": "2026-12-14",
+   "palancas": [
+    {
+     "fecha": "2026-12-16",
+     "comando": "assets-scan, assets-setup, changes-scan, changes-setup",
+     "que": {
+      "es": "Una sola llamada al motor por reporte: reporte --revisar en lugar de compute y reporte",
+      "en": "One engine call per report: reporte --revisar instead of compute and reporte"
+     },
+     "antes": "731 mil",
+     "despues": "489 mil",
+     "medido_en": "ronda-11/seguros-ar"
+    },
+    {
+     "fecha": "2026-12-16",
+     "comando": "assets-wake, changes-wake",
+     "que": {
+      "es": "El reloj procesa solo lo nuevo del barrido, sin escribir su reporte, y escribe y registra todos los reportes que tocan en una sola llamada al motor (reporte --what a,b --registrar)",
+      "en": "The clock processes only what is new in the scan, without writing its report, and writes and records every due report in a single engine call (reporte --what a,b --registrar)"
+     },
+     "antes": "659 mil",
+     "despues": "433 mil",
+     "medido_en": "ronda-11/seguros-ar"
+    }
+   ]
+  },
+  "ea": {
+   "linea_base": "2026-12-14",
+   "palancas": []
+  },
+  "pmo": {
+   "linea_base": "2026-12-14",
+   "palancas": []
+  }
  }
 }

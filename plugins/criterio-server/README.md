@@ -333,10 +333,26 @@ nothing touching any of your documentation folders.
   what one pass through each agent's commands costs. `scripts/consumo_pruebas.py` in the
   repository writes it to `scripts/consumo-pruebas.json`; the verification fails if it does not
   match the evidence.
+- **Efficiency**, always: each lever of each family, with its commands, what changed, what the
+  command cost before (its median in the baseline), what it cost in the round that measured it,
+  the drop and that round. It comes from `families/*/eficiencia.json` (decisions 0039 and 0041).
 
 It was checked against what Claude Code reports about itself: in round 14 of the CFO, the 22
 commands of Clara, Tomás and Áurea add up in `/consumo` to exactly the tokens `claude -p`
 reported for each one.
+
+## In Spanish or in English
+
+All of Rostrum —the menu, the footer and every view— reads in Spanish or in English. The link in the
+menu switches language; `?l=en` or `?l=es` works on any page, and the language stays for the next ones.
+By default, the map's (`"language": "en"` in `.criterio/rostrum/config.json`); without it, English if
+every agent writes in English (`report.language`), and Spanish otherwise.
+
+What an agent or a person wrote —a report, a signal's text, a request— goes as it was written: it is
+evidence, and it is not translated when served. On the English page it carries its language (`lang`),
+so a screen reader reads it in its own voice. Rostrum's English texts are in
+`scripts/rostrum-ingles.json`, and `tests/criterio-server/idioma_rostrum.py` walks the demo in English
+and fails if one is left in Spanish.
 
 ## What it never does
 

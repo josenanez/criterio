@@ -186,6 +186,9 @@ td.exceso{{color:{informe.ERROR};font-weight:700}}
 .arbol li a .d{{display:block;font-weight:400;font-size:.84rem;color:{informe.APAGADO};line-height:1.3}}
 td.nw{{white-space:nowrap}}
 .menu-caja,.menu-boton{{display:none}}
+.lado .idioma{{margin:0 18px 12px;font-size:14px}}
+.lado .idioma a{{display:inline-block;min-width:44px;min-height:44px;padding:12px 14px;box-sizing:border-box;
+  line-height:20px;color:{informe.ORO};font-weight:700}}
 /* Lo mismo para las corridas que guardó una versión anterior del arnés, que no traen estas reglas. */
 .saltar{{position:absolute;left:12px;top:-60px;z-index:10;padding:10px 16px;background:{informe.TINTA};
   color:{informe.CREMA};border:0;border-radius:6px;font-weight:600}}
@@ -519,7 +522,7 @@ def vista_corrida(entradas: list, agente: str, sobre: str, ident: str, hoy: str)
                   f'{e(NOMBRE.get(agente, agente))}{" sobre <b>" + e(sobre) + "</b>" if sobre != "-" else ""}. '
                   f'Lo que sigue es lo que la corrida escribió sola al terminar; nada de esto se '
                   f'redactó después.</p>',
-                  '<div class="bloque">', md_a_html(md), '</div>', AVISO_HISTORIA]
+                  '<div class="bloque">', DEL_AGENTE, md_a_html(md), FIN_AGENTE, '</div>', AVISO_HISTORIA]
         return 200, pagina(f'{NOMBRE.get(agente, agente)} · {etiqueta(cmd)} · {ident[:10]}', ''.join(cuerpo), hoy,
                            nav(('/corridas', 'Historia'), (f'/agente/{agente}', NOMBRE.get(agente, agente)), ('', etiqueta(cmd))),
                            f'/corridas?agente={agente}&que={cmd}')
@@ -1080,8 +1083,9 @@ def vista_agente(todas: list, agente: str, hoy: str, entradas: list | None = Non
             por.setdefault(c["comando"], []).append(c)
     total = sum(len(v) for v in por.values())
     cuerpo = [f'<div class="agente-cab">{robots.svg(ROBOT_DE[agente], informe.TINTA, informe.ORO, animado=True, estilo=False)}'
-              f'<p class="entrada"><b>{e(NOMBRE[agente])}</b>, {e(TITULO[agente].split(" · ")[1])}, '
-              f'de {e(nombre_familia(FAMILIA_DE[agente]))}, {e(FAMILIAS[FAMILIA_DE[agente]]["nombre"]["es"].lower())}: '
+              # Cada parte en su propio nodo: así cada una se sirve en inglés por su lado.
+              f'<p class="entrada"><b>{e(NOMBRE[agente])}</b>, <span>{e(TITULO[agente].split(" · ")[1])}</span>, '
+              f'de <span>{e(nombre_familia(FAMILIA_DE[agente]))}</span>, <span>{e(FAMILIAS[FAMILIA_DE[agente]]["nombre"]["es"].lower())}</span>: '
               f'{len(sum((c for _, _, c in GRUPOS[agente]), []))} funciones en '
               f'{len(GRUPOS[agente])} grupos, <b>{informe.plural(total, "corrida registrada", "corridas registradas")}</b>. Un comando sin '
               f'corridas no ha corrido; que no haya corrido también es un dato.</p></div>',
@@ -1618,7 +1622,8 @@ def decisiones_por_caso(entradas: list) -> dict:
 def frase_decision(r: dict) -> str:
     texto = r.get('texto') or ''
     corto = texto if len(texto) <= 160 else texto[:160].rsplit(' ', 1)[0] + '…'
-    return (f'{e(r.get("de") or "Alguien")} el {e((r.get("recibida") or "")[:10])}: «{e(corto)}»'
+    # Quién y lo que escribió son de la persona: en inglés van como los dejó.
+    return (f'<span>{e(r.get("de") or "Alguien")}</span> el {e((r.get("recibida") or "")[:10])}: {DEL_AGENTE}«{e(corto)}»{FIN_AGENTE}'
             + (' · acusada por el agente' if r.get('respondida') else ' · el agente aún no la acusa'))
 
 
@@ -1726,8 +1731,9 @@ def vista_buscar(entradas: list, hoy: str, q: str = '') -> tuple:
         m = ms[0]
         a, b = max(0, m.start() - 90), min(len(t['texto']), m.end() + 90)
         trozo = t['texto'][a:b].replace('\n', ' ')
-        frag = (('…' if a else '') + e(trozo[:m.start() - a]) + f'<mark>{e(trozo[m.start() - a:m.end() - a])}</mark>'
-                + e(trozo[m.end() - a:]) + ('…' if b < len(t['texto']) else ''))
+        # El recorte es de quien escribió el reporte: en inglés va como está.
+        frag = (DEL_AGENTE + ('…' if a else '') + e(trozo[:m.start() - a]) + f'<mark>{e(trozo[m.start() - a:m.end() - a])}</mark>'
+                + e(trozo[m.end() - a:]) + ('…' if b < len(t['texto']) else '') + FIN_AGENTE)
         hallados.append((len(ms), t, frag))
     hallados.sort(key=lambda z: (-z[0], z[1]['titulo']))
     cuerpo.append(f'<p class="entrada"><b>{informe.plural(len(hallados), "documento", "documentos")}</b> con «{e(q)}».</p>')
@@ -1975,7 +1981,7 @@ RESUMEN_CSS = f"""<style>
 .ej-pie{{font-size:.82rem;color:{informe.APAGADO};margin-top:12px}}
 @page{{size:A4;margin:10mm}}
 @media print{{
-  .con-arbol > .lado,.lado,.arbol,.menu-boton,.menu-caja,.migas,footer.pie,.ej-imprimir{{display:none!important}}
+  .con-arbol > .lado,.lado,.arbol,.idioma,.menu-boton,.menu-caja,.migas,footer.pie,.ej-imprimir{{display:none!important}}
   .hoja{{padding:0!important}}
   body{{font-size:9pt;line-height:1.35}}
   h1,.fam-h1{{margin:0!important}}
@@ -2079,7 +2085,7 @@ def vista_reporte(entradas: list, area: str, instancia: str, rel: str, hoy: str)
     escrito = dt.datetime.fromtimestamp(f.stat().st_mtime, dt.timezone.utc).isoformat(timespec='minutes').replace('T', ' ')[:16]
     cuerpo = [f'<p class="entrada">{e(quien(x))} · <code class="cmd">{e(comando)}</code> · escrito por el motor el {e(escrito)}. '
               'Es el reporte tal como quedó en el estado del agente; nada de esto se redactó para el portal.</p>',
-              '<div class="bloque">', md_a_html(f.read_text(encoding='utf-8')), '</div>']
+              '<div class="bloque">', DEL_AGENTE, md_a_html(f.read_text(encoding='utf-8')), FIN_AGENTE, '</div>']
     sigla = FAMILIA_DE.get(area)
     migas = nav(*([(f'/familia/{sigla}', nombre_familia(sigla))] if sigla and sigla != 'pmo' else []),
                 (f'/agente/{area}', NOMBRE.get(area, area)), ('', ETIQUETA.get(comando, comando)))
@@ -2361,6 +2367,41 @@ AVISO_CACHE = ('<p class="aviso">La mayor parte es <b>lectura de caché</b>: el 
                'pero en un plan con límite de uso cuenta igual. La salida es lo que el agente escribió.</p>')
 
 
+def _miles(t: str) -> int | None:
+    """«731 mil» o «1,2 M», como lo escribe eficiencia.json, en tokens."""
+    m = re.match(r'^\s*([\d.,]+)\s*(mil|M)\s*$', str(t or ''))
+    if not m:
+        return None
+    n = float(m.group(1).replace('.', '').replace(',', '.'))
+    return round(n * (1000 if m.group(2) == 'mil' else 1_000_000))
+
+
+def seccion_eficiencia() -> str:
+    """La eficiencia de cada familia (decisión 0039): cada palanca, con lo que costaba el comando antes y lo que
+    costó en la ronda que la midió. Sale de eficiencia.json de cada familia, por scripts/consumo_pruebas.py."""
+    ef = consumo.pruebas().get('eficiencia') or {}
+    filas, medidas = [], 0
+    for s_ in sorted(ef, key=lambda k: list(FAMILIAS).index(k) if k in FAMILIAS else 99):
+        for p in ef[s_].get('palancas') or []:
+            a_, d_ = _miles(p.get('antes')), _miles(p.get('despues'))
+            baja = f'−{round(100 * (a_ - d_) / a_)} %' if a_ and d_ is not None and d_ < a_ else '—'
+            medidas += d_ is not None
+            donde = (p.get('medido_en') or '').replace('ronda-', 'ronda ').replace('/', ' · ')
+            filas.append(f'<tr><td><b>{e(s_.upper())}</b></td><td><code class="cmd largo">{e(p.get("comando"))}</code></td>'
+                         f'<td>{e((p.get("que") or {}).get("es"))}</td><td class="num">{e(p.get("antes") or "—")}</td>'
+                         f'<td class="num">{e(p.get("despues") or "—")}</td><td class="num">{baja}</td>'
+                         f'<td>{e(donde) if donde else "se mide en la próxima ronda"}</td></tr>')
+    if not filas:
+        return ''
+    return ('<h2>La eficiencia</h2><p class="entrada">Cada familia tiene una línea base de costo por comando y no sube '
+            'sin una razón escrita (decisión 0039); ninguna ronda de prueba se arma sobre una familia sin optimizar '
+            '(decisión 0041). Cada palanca dice qué cambió, lo que costaba el comando antes —su mediana en la línea '
+            f'base— y lo que costó en la ronda que la midió. <b>{medidas} de {len(filas)}</b> palancas ya están medidas.</p>'
+            '<div class="bloque"><table><caption>Las palancas</caption><thead><tr><th>Familia</th><th>Comandos</th>'
+            '<th>Qué cambió</th><th class="num">Antes</th><th class="num">Después</th><th class="num">Baja</th>'
+            '<th>Medido en</th></tr></thead><tbody>' + ''.join(filas) + '</tbody></table></div>')
+
+
 def vista_consumo(raiz: Path | None, medir_si: bool, hoy: str, entradas: list | None = None) -> tuple:
     """Los tokens de cada familia y de cada agente. Arriba, los de esta organización, que salen de
     las sesiones de Claude Code de la carpeta de trabajo y solo con un sí de la persona; abajo, lo que
@@ -2386,7 +2427,7 @@ def vista_consumo(raiz: Path | None, medir_si: bool, hoy: str, entradas: list | 
         fam = consumo.por_familia(m)
         if not m['agentes']:
             cuerpo.append('<div class="bloque"><p>Todavía no hay sesiones de Claude Code con comandos de Criterio en '
-                          f'<code>{e(ruta_completa(raiz))}</code>.</p></div>')
+                          f'{ruta_completa(raiz)}.</p></div>')
         else:
             total = sum(x['total'] for x in fam.values())
             salida = sum(x['salida'] for x in fam.values())
@@ -2423,6 +2464,7 @@ def vista_consumo(raiz: Path | None, medir_si: bool, hoy: str, entradas: list | 
             cuerpo.append('<p class="aviso">Una sesión se cuenta al último comando de Criterio que se pidió en ella, '
                           'hasta el siguiente: lo que la persona escribe después en sus palabras sigue siendo de ese agente.</p>')
     ref = consumo.pruebas()['agentes']
+    cuerpo.append(seccion_eficiencia())
     cuerpo.append('<h2>En las pruebas</h2><p class="entrada">Lo que costó cada comando en las rondas con los agentes, '
                   'sobre material sintético: la mediana y el máximo de las veces que corrió. <b>Una pasada</b> es la '
                   'suma de las medianas de los comandos que corrieron en las rondas.</p>')
@@ -2484,6 +2526,257 @@ SEGURO = re.compile(r'^[A-Za-z0-9._-]+$')
 CASO = re.compile(r'^(?!.*\.\.)[\w .-]+$')
 
 
+# ---------------------------------------------------------------- el idioma de Rostrum
+#
+# Rostrum se lee en español o en inglés. El idioma sale, en este orden, de `?l=es|en` (y queda en una
+# galleta para las páginas siguientes), de la configuración del mapa (`language`), del idioma en que
+# escriben todos los agentes (`report.language`) y de CRITERIO_IDIOMA. La plantilla es la española, como en
+# los motores: la página se arma una vez y, al servirla en inglés, cada texto de Rostrum se cambia por el
+# suyo de `rostrum-ingles.json`. Lo que escribió un agente —un reporte, el nombre de una entidad, el texto
+# de una señal en su informe— va en el idioma de su configuración: es evidencia y no se traduce al
+# servirla. Lo revisa tests/criterio-server/idioma_rostrum.py.
+LENGUAS = ('es', 'en')
+# Lo que escribió un agente, marcado en la página: al servirla en inglés no se toca.
+DEL_AGENTE, FIN_AGENTE = '<!--agente-->', '<!--/agente-->'
+_CAT = json.loads((Path(__file__).resolve().parent / 'rostrum-ingles.json').read_text(encoding='utf-8'))
+EN = dict(_CAT.get('familias') or {})
+EN.update(_CAT.get('mensajes') or {})
+# Los países, con su nombre en inglés desde paises.json.
+EN.update({n['es']: n['en'] for n in NOMBRE_PAIS.values() if isinstance(n, dict) and n.get('en')})
+# Lo que no se traduce porque no es una frase: un comando, un archivo, una ruta, una sigla, un código.
+NEUTRO = re.compile(r'^(?:/[\w.-]+(?::[\w.-]+)?|[a-z0-9]+(?:[-_.:][a-z0-9]+)+|[A-Z0-9 &+/·.-]{1,12}|'
+                    r'[\w./{}$"<>-]+\.(?:py|json|md|csv|html|xlsx|pdf)|'
+                    r'python\S* .*|https?://\S+|[\s.,:%+/×-]*\d[\d\s.,:%+/×-]*[A-Za-z]{0,3}|'
+                    r'[\w.{}-]+/|[\w.{}]*_|_?[A-Z_]+\.txt|FP&(?:amp;)?A)$')
+NUMERO = re.compile(r'\d+(?:[.,:/\-]\d+)*')
+FALTAN_EN: set = set()
+
+
+def _propios() -> list:
+    """Los nombres propios, que no se traducen: van como {0}, {1}… dentro de la frase."""
+    n = {a['nombre'] for a in REGISTRO['agentes']} | {a['id'] for a in REGISTRO['agentes']}
+    n |= {'Rostrum', 'Criterio', 'Claude', 'Claude Code'}
+    if 'Manejador' in globals():
+        n |= {x.get('nombre') for x in Manejador.entradas if x.get('nombre')}
+        if Manejador.organizacion:
+            n.add(Manejador.organizacion)
+    return sorted((x for x in n if x), key=len, reverse=True)
+
+
+def molde(t: str, comillas: bool = False) -> tuple:
+    """El texto con sus cifras y sus nombres propios como {0}, {1}…, y la lista de lo que se sacó. Con
+    `comillas`, también lo que va entre «»: lo que alguien escribió, como lo que se busca."""
+    vals = []
+    patron = re.compile(('«[^»]*»|' if comillas else '') + r'(?<![\w])(?:' +
+                        '|'.join(re.escape(x) for x in _propios()) + r')(?![\w])|' + NUMERO.pattern)
+
+    def cambio(m):
+        vals.append(m.group(0))
+        return '{' + str(len(vals) - 1) + '}'
+    return patron.sub(cambio, t), vals
+
+
+_EN_MOLDES: dict = {}
+_EN_VALORES: set = set()
+
+
+def _moldes() -> dict:
+    if not _EN_MOLDES:
+        _EN_MOLDES.update({es: en for es, en in EN.items() if '{' in es})
+    return _EN_MOLDES
+
+
+def _buscar(x: str):
+    """La traducción de un texto entero, o None."""
+    if not x or NEUTRO.match(x) or NEUTRO.match(re.sub(r'\{\d+\}', 'X', molde(x)[0]).strip()):
+        return x
+    if x in EN:
+        return EN[x]
+    borde = re.match(r'^([\s.,:;·—(]+)?(.*?)([\s.,:;·—)]+)?$', x)
+    if borde and (borde.group(1) or borde.group(3)) and borde.group(2) and borde.group(2) != x:
+        y = _buscar(borde.group(2))
+        if y is not None:
+            return (borde.group(1) or '') + y + (borde.group(3) or '')
+    cuenta = re.match(r'^(.*\S) \((\d+)\)$', x)
+    if cuenta:
+        y = _buscar(cuenta.group(1))
+        return None if y is None else f'{y} ({cuenta.group(2)})'
+    if x[0].islower() and (x[0].upper() + x[1:]) in EN:
+        # «la tecnología», en minúscula dentro de una frase: su traducción, también en minúscula.
+        y = EN[x[0].upper() + x[1:]]
+        return y[0].lower() + y[1:] if y[:2] != y[:2].upper() else y
+    for comillas in (False, True):
+        m, vals = molde(x, comillas)
+        p = EN.get(m) or _moldes().get(m)
+        if p is not None:
+            try:
+                return p.format(*vals)
+            except (IndexError, KeyError, ValueError):
+                return None
+    return None
+
+
+SEPARADORES = (' · ', '; ', ': ', ' — ', ', ')
+
+
+def partes_de(t: str):
+    """Una línea armada de partes —«Clara · el cierre · Rostrum», «El resultado: Riesgo, Monto»—: el primer
+    separador que tiene y sus partes. Sin separador, None."""
+    for sep in SEPARADORES:
+        if sep in t:
+            return sep, (t.split(sep, 1) if sep in (': ', ' — ') else t.split(sep))
+    return None
+
+
+def en_ingles(t: str) -> str:
+    """Un texto de Rostrum en inglés. Sin traducción, queda como está y se anota en FALTAN_EN. Una línea
+    armada se traduce parte por parte; la parte sin traducción es de un agente o un nombre, y va como está."""
+    limpio = ' '.join(t.split())
+    r = _buscar(limpio)
+    if r is not None:
+        return r if limpio else t
+    pd = partes_de(limpio)
+    if pd:
+        sep, partes = pd
+        nuevas = [_buscar(x) for x in partes]
+        # Una lista —columnas, señales— se traduce solo si cada elemento tiene la suya: una coma dentro de
+        # una frase no la parte en pedazos.
+        lista = sep in (', ', '; ')
+        if (all(n is not None for n in nuevas) if lista else any(n is not None for n in nuevas)):
+            return sep.join(n if n is not None else (en_ingles(x) if partes_de(x) else x)
+                            for n, x in zip(nuevas, partes))
+    if len(FALTAN_EN) < 2000:
+        FALTAN_EN.add(limpio)
+    return t
+
+
+BORDES = ' .,:;·—()'
+
+
+def valores_en() -> set:
+    """Lo que Rostrum escribe en inglés: la puerta del idioma lo reconoce como traducido."""
+    if not _EN_VALORES:
+        _EN_VALORES.update(EN.values())
+        _EN_VALORES.update(_CAT.get('neutros') or [])
+        for v in TD['en'].values():
+            _EN_VALORES.update(v if isinstance(v, tuple) else [v])
+        # Como aparece en la página: sin la puntuación de los bordes, y en minúscula dentro de una frase.
+        for v in list(_EN_VALORES):
+            if isinstance(v, str) and v:
+                w = v.strip(BORDES)
+                _EN_VALORES.update({w, w[:1].lower() + w[1:]})
+    return _EN_VALORES
+
+
+def sin_traducir(t: str) -> bool:
+    """Para la puerta: un texto de Rostrum que, en la página en inglés, no es inglés de Rostrum."""
+    limpio = re.sub(r' \(\d+\)$', '', ' '.join(t.split())).strip(BORDES)
+    v = valores_en()
+    if limpio in v or NEUTRO.match(limpio):
+        return False
+    m, _ = molde(limpio, True)
+    if m in v or molde(limpio)[0] in v or m.strip('{}0123456789 ·:,.()') == '' \
+            or NEUTRO.match(re.sub(r'\{\d+\}', 'X', m).strip()):
+        return False
+    # Una frase en inglés armada de un molde: se reconoce por su molde en inglés.
+    for en in _moldes().values():
+        if '{' in en and re.fullmatch(re.sub(r'\\\{\d+\\\}', '.+?', re.escape(en)), limpio):
+            return False
+    return True
+
+
+TEXTO_ATRIB = re.compile(r'\b(title|aria-label|placeholder|alt|value)="([^"]*)"')
+LETRAS = re.compile(r'[A-Za-zÁÉÍÓÚáéíóúÑñ]{3,}')
+# Dentro de estos elementos no cabe un <span>: su texto va sin marcar.
+SIN_SPAN = ('title', 'option', 'textarea', 'script', 'style')
+
+
+def traducir(html_: str, lengua: str, solo_menu: bool = False, datos: str = 'es') -> str:
+    """La página en el idioma pedido. En español, tal cual. `solo_menu`: una página que escribió un agente,
+    de la que solo el menú y el pie de Rostrum son de Rostrum. `datos`: el idioma en que escriben los agentes.
+    En inglés, lo que va en el idioma de los agentes —lo que escribieron, y lo que Rostrum no traduce— lleva
+    su `lang`, para que el lector de pantalla lo lea con su voz (WCAG 3.1.2)."""
+    if lengua != 'en':
+        return html_
+    if solo_menu:
+        def parte(m):
+            return traducir(m.group(0), 'en', datos=datos)
+        return re.sub(r'<header class="lado">.*?</header>|<p class="idioma">.*?</p>', parte, html_, flags=re.S)
+    html_ = html_.replace('<html lang="es"', '<html lang="en"', 1)
+    trozos = re.split(r'(<!--.*?-->|<[^>]+>)', html_, flags=re.S)
+    fuera, agente, abierto = 0, 0, ''
+    marcar = datos != 'en'
+
+    def con_lang(texto):
+        if not marcar or abierto in SIN_SPAN or not LETRAS.search(texto) or NEUTRO.match(' '.join(texto.split())):
+            return texto
+        izq = texto[:len(texto) - len(texto.lstrip())]
+        der = texto[len(texto.rstrip()):]
+        return f'{izq}<span lang="{datos}">{texto.strip()}</span>{der}'
+    for i, t in enumerate(trozos):
+        if t == DEL_AGENTE:
+            agente += 1
+            continue
+        if t == FIN_AGENTE:
+            agente = max(0, agente - 1)
+            continue
+        if t.startswith('<!--'):
+            continue
+        if t.startswith('<'):
+            low = t[:8].lower()
+            etiqueta_ = re.match(r'<([a-zA-Z0-9]+)', t)
+            if etiqueta_:
+                abierto = etiqueta_.group(1).lower()
+            if low.startswith('<script') or low.startswith('<style'):
+                fuera += 1
+            elif low.startswith('</scrip') or low.startswith('</style'):
+                fuera = max(0, fuera - 1)
+            elif not fuera and not agente and ('="' in t) and not t.startswith('</'):
+                def atr(m):
+                    if m.group(1) == 'value' and 'type="submit"' not in t and 'type="button"' not in t:
+                        return m.group(0)
+                    v = html.unescape(m.group(2))
+                    return f'{m.group(1)}="{e(en_ingles(v))}"' if v.strip() else m.group(0)
+                trozos[i] = TEXTO_ATRIB.sub(atr, t)
+            continue
+        if fuera or not t.strip():
+            continue
+        if agente:
+            trozos[i] = con_lang(t)
+            continue
+        crudo = html.unescape(t)
+        nuevo = en_ingles(crudo)
+        if nuevo != crudo:
+            izq = t[:len(t) - len(t.lstrip())]
+            der = t[len(t.rstrip()):]
+            trozos[i] = izq + e(nuevo) + der
+        else:
+            trozos[i] = con_lang(t)
+    return ''.join(trozos)
+
+
+def lengua_de_agentes(entradas: list) -> str | None:
+    """Sin idioma en el mapa, el de los informes de los agentes (`report.language`): si todos escriben en
+    inglés, Rostrum abre en inglés."""
+    vistas = set()
+    for x in entradas:
+        try:
+            c = json.loads(Path(x.get('_config') or '').read_text(encoding='utf-8'))
+        except (OSError, ValueError, TypeError):
+            continue
+        vistas.add(((c.get('report') or {}).get('language') or 'es')[:2])
+    return 'en' if vistas == {'en'} else None
+
+
+def selector_idioma(ruta: str, consulta: str, lengua: str) -> str:
+    """El enlace al otro idioma, en el menú: la misma página, con `l=`."""
+    otra = 'es' if lengua == 'en' else 'en'
+    q = [(k, v) for k, v in urllib.parse.parse_qsl(consulta) if k != 'l'] + [('l', otra)]
+    texto = 'Español' if otra == 'es' else 'English'
+    return (f'<p class="idioma"><a href="{e(ruta + "?" + urllib.parse.urlencode(q))}" lang="{otra}" '
+            f'hreflang="{otra}">{texto}</a></p>')
+
+
 class Manejador(BaseHTTPRequestHandler):
     server_version = 'criterio-server'
     sys_version = ''
@@ -2495,6 +2788,10 @@ class Manejador(BaseHTTPRequestHandler):
     callado: bool = False
     raiz: Path | None = None        # la carpeta de trabajo, cuando hay mapa
     medir_consumo: bool = False     # el sí de la persona para medir desde sus sesiones
+    lengua: str = 'es'              # el idioma de la configuración; `?l=` y la galleta mandan sobre él
+    lengua_datos: str = 'es'        # el idioma en que escriben los agentes del mapa
+    l: str = 'es'                   # el de esta petición
+    _galleta: str = ''
 
     @property
     def pmo(self) -> dict:
@@ -2524,15 +2821,36 @@ class Manejador(BaseHTTPRequestHandler):
         self.send_header('Cache-Control', 'no-store')
         self.send_header('X-Content-Type-Options', 'nosniff')
         self.send_header('Referrer-Policy', 'no-referrer')
+        if self._galleta:
+            self.send_header('Set-Cookie', self._galleta)
         self.end_headers()
         if self.command != 'HEAD':
             self.wfile.write(cuerpo)
 
-    def html(self, codigo, texto):
+    def idioma(self):
+        """El idioma de esta petición: `?l=`, que queda en la galleta; la galleta; la configuración."""
+        u = urllib.parse.urlparse(self.path)
+        pedido = (urllib.parse.parse_qs(u.query).get('l') or [''])[0][:2].lower()
+        galleta = re.search(r'(?:^|;\s*)rostrum_l=(es|en)\b', self.headers.get('Cookie') or '')
+        self._galleta = ''
+        if pedido in LENGUAS:
+            self.l = pedido
+            self._galleta = f'rostrum_l={pedido}; Path=/; SameSite=Lax; Max-Age=31536000'
+        else:
+            self.l = galleta.group(1) if galleta else self.lengua
+        return self.l
+
+    def html(self, codigo, texto, solo_menu=False):
         # Toda página servida lleva el árbol entero, calculado al servir: el estado y el
         # rastro cambian mientras el servidor corre.
         if '<!--ARBOL ' in texto:
             texto = rellenar_arbol(texto, self.todas(), self.entradas, self.hoy())
+        # El otro idioma, arriba del menú: la misma página.
+        u = urllib.parse.urlparse(self.path)
+        if '<input type="checkbox" id="menu"' in texto:
+            texto = texto.replace('<input type="checkbox" id="menu"',
+                                  selector_idioma(u.path or '/', u.query, self.l) + '<input type="checkbox" id="menu"', 1)
+        texto = traducir(texto, self.l, solo_menu, self.lengua_datos)
         # El símbolo de Criterio en la pestaña: las páginas del informe traen un ícono vacío,
         # porque se abren también desde el disco; servidas, son de Rostrum.
         texto = texto.replace('<link rel="icon" href="data:,">', f'<link rel="icon" href="{ICONO}">', 1)
@@ -2560,7 +2878,7 @@ class Manejador(BaseHTTPRequestHandler):
         if nombre.endswith('.html'):
             try:
                 activa = ALIAS_INVERSO.get(nombre) or ('/productos' if nombre.startswith('producto-') else '/proyectos')
-                self.html(200, con_arbol(crudo.decode('utf-8'), activa))
+                self.html(200, con_arbol(crudo.decode('utf-8'), activa), solo_menu=True)
                 return
             except UnicodeDecodeError:
                 pass
@@ -2581,6 +2899,7 @@ class Manejador(BaseHTTPRequestHandler):
         self.end_headers()
 
     def do_GET(self):
+        self.idioma()
         ruta = urllib.parse.urlparse(self.path).path.rstrip('/') or '/'
         if ruta == '/':
             self.html(200, portada(frescura(self.informe_dir, self.estado, self.entradas), self.hoy(),
@@ -2607,7 +2926,7 @@ class Manejador(BaseHTTPRequestHandler):
             self.html(*vista_familia(self.entradas, ruta[len('/familia/'):], self.hoy()))
         elif ruta == '/direccion':
             q = urllib.parse.parse_qs(urllib.parse.urlparse(self.path).query)
-            self.html(*vista_direccion(self.entradas, self.hoy(), (q.get('entidad') or [''])[0], (q.get('l') or ['es'])[0]))
+            self.html(*vista_direccion(self.entradas, self.hoy(), (q.get('entidad') or [''])[0], self.l))
         elif ruta == '/entidades':
             self.html(*vista_entidades(self.entradas, self.hoy()))
         elif ruta == '/cruces':
@@ -2634,8 +2953,10 @@ class Manejador(BaseHTTPRequestHandler):
         elif ruta.startswith('/corrida/'):
             partes = [urllib.parse.unquote(x) for x in ruta.split('/')[2:]]
             if len(partes) == 2 and all(SEGURO.match(x) for x in partes):
+                # La página de la corrida es del arnés: en inglés, solo el menú.
                 self.html(*vista_rastro(self.evidencia, partes[0], partes[1], self.hoy(),
-                                        (privados_de(self.entradas).get(partes[0]) or {}).get('comandos', set())))
+                                        (privados_de(self.entradas).get(partes[0]) or {}).get('comandos', set())),
+                          solo_menu=True)
             elif len(partes) == 3 and SEGURO.match(partes[0]) and CASO.match(partes[1]) \
                     and SEGURO.match(partes[2]):
                 self.html(*vista_corrida(self.entradas, partes[0], partes[1], partes[2], self.hoy()))
@@ -2683,6 +3004,7 @@ class Manejador(BaseHTTPRequestHandler):
             self.html(404, error(404, 'Eso no está aquí', self.hoy()))
 
     def do_POST(self):
+        self.idioma()
         ruta = urllib.parse.urlparse(self.path).path.rstrip('/') or '/'
         if ruta != '/peticion':
             self.html(404, error(404, 'Eso no está aquí', self.hoy()))
@@ -2712,8 +3034,10 @@ class Manejador(BaseHTTPRequestHandler):
 
 
 def arrancar(entradas: list, host: str, puerto: int, org: str = '', evidencia: Path = None,
-             raiz: Path | None = None, medir_consumo: bool = False) -> int:
+             raiz: Path | None = None, medir_consumo: bool = False, lengua: str = 'es') -> int:
     Manejador.entradas = entradas
+    Manejador.lengua = lengua if lengua in LENGUAS else 'es'
+    Manejador.lengua_datos = lengua_de_agentes(entradas) or 'es'
     Manejador.raiz, Manejador.medir_consumo = raiz, medir_consumo
     Manejador.evidencia = evidencia or Path('.criterio') / 'corridas'
     Manejador.organizacion = org
@@ -2828,9 +3152,11 @@ def selftest() -> int:
     hilo = threading.Thread(target=srv.serve_forever, daemon=True); hilo.start()
     puerto = srv.server_address[1]
 
-    def pedir(ruta, metodo='GET', cuerpo=None):
+    def pedir(ruta, metodo='GET', cuerpo=None, galleta=None):
         c = http.client.HTTPConnection('127.0.0.1', puerto, timeout=5)
         cab = {'Content-Type': 'application/x-www-form-urlencoded'} if cuerpo else {}
+        if galleta:
+            cab['Cookie'] = galleta
         c.request(metodo, ruta, cuerpo, cab)
         r = c.getresponse(); datos = r.read().decode('utf-8', 'replace')
         destino = r.getheader('Location'); c.close()
@@ -3205,6 +3531,30 @@ def selftest() -> int:
         cod_en, dir_en = pedir('/direccion?l=en')
         ok('la dirección también en inglés, para la junta, y con un enlace de vuelta al español',
            (cod_en, 'The executive view' in dir_en, 'lang="en"' in dir_en, 'Español' in dir_en), (200, True, True, True))
+        # Rostrum entero en inglés: `?l=en` en cualquier página, y la galleta lo sostiene en las siguientes.
+        _, ini_en = pedir('/?l=en')
+        _, ini_es = pedir('/')
+        _, fam_en = pedir('/familia/cfo', galleta='rostrum_l=en')
+        ok('Rostrum en inglés: el menú, el pie y el salto al contenido; el español sigue igual, con el enlace al inglés',
+           ('lang="en"' in ini_en, 'Ask an agent' in ini_en, 'Skip to content' in ini_en, 'Served by' in ini_en,
+            'Preguntar a un agente' in ini_en, 'hreflang="es"' in ini_en,
+            'lang="es"' in ini_es, 'Preguntar a un agente' in ini_es, 'hreflang="en"' in ini_es,
+            'lang="en"' in fam_en, 'The finance area' in fam_en),
+           (True, True, True, True, False, True, True, True, True, True, True))
+        _, con_ = pedir('/consumo')
+        ok('el consumo muestra la eficiencia: cada palanca con su antes, su después y la ronda que la midió',
+           ('<h2>La eficiencia</h2>' in con_, 'Las palancas' in con_, 'Medido en' in con_), (True, True, True))
+        # Lo que escribió un agente no se traduce: el reporte, entre sus marcas, es el mismo en los dos idiomas.
+        enl = re.search(r'href="(/reporte/[^"]+)"', fam)
+        if enl:
+            r_es = pedir(html.unescape(enl.group(1)))[1]
+            r_en = pedir(html.unescape(enl.group(1)), galleta='rostrum_l=en')[1]
+            trozo = lambda h_: [re.sub(r'<span lang="es">(.*?)</span>', r'\1', x, flags=re.S)
+                                for x in re.findall(r'<!--agente-->(.*?)<!--/agente-->', h_, re.S)]
+            ok('el reporte de un agente va en inglés solo en lo de Rostrum: lo que escribió el motor no cambia, '
+               'y lleva su idioma para el lector de pantalla',
+               (bool(trozo(r_es)), trozo(r_es) == trozo(r_en), 'lang="en"' in r_en, '<span lang="es">' in r_en),
+               (True, True, True, True))
         cod_ent, ent_ = pedir('/entidades')
         ok('las entidades y los países del mapa, cada una con su vista de la dirección',
            (cod_ent, 'Entidades y países' in ent_, '/direccion?entidad=' in ent_, pedir('/direccion?entidad=nadie')[0]), (200, True, True, 404))
@@ -3392,6 +3742,7 @@ def main() -> int:
         org = (cfg.get('organization') or {}).get('name') or ''
         evidencia = args.evidencia or raiz / '.criterio' / 'corridas'
         medir_consumo = bool((cfg.get('consumo') or {}).get('sesiones'))
+        lengua = cfg.get('language') or ((cfg.get('report') or {}).get('language')) or lengua_de_agentes(entradas)
     else:
         if not args.informe or not args.estado:
             ap.error('--mapa, o --informe y --estado para servir solo la PMO (o usa --selftest)')
@@ -3402,10 +3753,12 @@ def main() -> int:
             entradas[0]['_config'] = args.config
         org = informe.nombre_organizacion(args.config)
         evidencia = args.evidencia
+        lengua = None
 
     host = args.host or ('0.0.0.0' if args.abierto else '127.0.0.1')
     try:
-        return arrancar(entradas, host, args.puerto, org, evidencia, raiz, medir_consumo)
+        lengua = (os.environ.get('CRITERIO_IDIOMA') or lengua or 'es')[:2].lower()
+        return arrancar(entradas, host, args.puerto, org, evidencia, raiz, medir_consumo, lengua)
     except OSError as err:
         print(f'No se pudo levantar en {host}:{args.puerto} — {err}', file=sys.stderr)
         if getattr(err, 'errno', None) in (48, 98, 10048):

@@ -1304,6 +1304,39 @@ def revisar_nivel_c() -> list[str]:
                            f"(faltan {sorted(set(propias) - set(en_filas))}, sobran {sorted(set(en_filas) - set(propias))})")
     return errores
 
+def pares_familias() -> dict:
+    """Cada texto de una familia.json —y de su eficiencia.json— que tiene su español y su inglés: «es» → «en».
+    Rostrum lo usa para servir en inglés lo que viene de las familias (sus nombres, sus roles, sus comandos,
+    sus señales y lo que cambió cada palanca)."""
+    pares: dict = {}
+    def par(a, b):
+        if isinstance(a, str) and isinstance(b, str):
+            a, b = " ".join(a.split()), " ".join(b.split())
+            if a and a != b:
+                pares.setdefault(a, b)
+        elif isinstance(a, dict) and isinstance(b, dict):
+            for k in a:
+                if k in b:
+                    par(a[k], b[k])
+        elif isinstance(a, list) and isinstance(b, list) and len(a) == len(b):
+            for x, y in zip(a, b):
+                par(x, y)
+    def recorrer(x):
+        if isinstance(x, dict):
+            if "es" in x and "en" in x:
+                par(x["es"], x["en"])
+            for v in x.values():
+                recorrer(v)
+        elif isinstance(x, list):
+            for v in x:
+                recorrer(v)
+    for fa in todas():
+        recorrer(fa)
+    for f in sorted((RAIZ / "families").glob("criterio-*/eficiencia.json")):
+        recorrer(json.loads(f.read_text(encoding="utf-8")))
+    return dict(sorted(pares.items()))
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true")
@@ -1334,6 +1367,19 @@ def main() -> int:
             else:
                 destino.write_text(contenido, encoding="utf-8")
                 print(f"  {destino.relative_to(RAIZ)}")
+    # Rostrum en inglés: cada texto de las familias que tiene sus dos idiomas, para el catálogo de Rostrum.
+    cat = P / "criterio-server" / "scripts" / "rostrum-ingles.json"
+    if cat.exists():
+        actual = cat.read_text(encoding="utf-8")
+        d = json.loads(actual)
+        d["familias"] = pares_familias()
+        nuevo = json.dumps(d, ensure_ascii=False, indent=1) + "\n"
+        if actual != nuevo:
+            if args.check:
+                errores.append(f"{cat.relative_to(RAIZ)}: su sección familias no es la que sale de las familias; corre scripts/familias.py")
+            else:
+                cat.write_text(nuevo, encoding="utf-8")
+                print(f"  {cat.relative_to(RAIZ)}")
     reg = json.loads(contenido)
     # La entrada de cada agente, desde lo mismo que publica Rostrum.
     for a in reg["agentes"]:
