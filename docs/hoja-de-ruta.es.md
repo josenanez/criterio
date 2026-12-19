@@ -25,7 +25,7 @@ Todas las familias en un solo documento. Se genera con `scripts/hoja.py` desde l
 | Criterio CRO · Los riesgos | Severo, Casandra | 2.2.0 | Estable | Incremento 17 · COSO y las exportaciones de los sistemas de riesgo |
 | Criterio CMO · El mercadeo | Lucía, Próspero | 2.1.0 | Estable | Incremento 15 · La ley de cada país |
 | Criterio CTO · La tecnología | Fausto, Domingo | 1.2.0 | Estable | Incremento 13 · La norma de cada país y la nube completa |
-| Rostrum · el portal de todas las familias | — | 1.7.3 | — | — |
+| Rostrum · el portal de todas las familias | — | 1.8.0 | — | — |
 
 ## Cada familia, incremento por incremento
 
