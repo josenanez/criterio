@@ -1,0 +1,49 @@
+{
+ "base": "cto.es.json",
+ "familia": "cto",
+ "idioma": "en",
+ "titulo": "Criterio CTO · How to use the whole family",
+ "eyebrow": "Criterio CTO · How to use it",
+ "nota": "Real Claude Code session, in Spanish · sped up · synthetic material",
+ "intro": {
+  "titulo": "How to use the CTO family,",
+  "sub": "from install to first result.",
+  "texto": "A real Claude Code session, sped up and in Spanish, on Software Austral, a test organisation with synthetic material."
+ },
+ "cierre": {
+  "titulo": "Install Criterio.",
+  "url": "josenanez.com/agents",
+  "licencia": "Open source · Apache 2.0",
+  "aviso": "Real Claude Code recording, sped up. Software Austral is a test organisation: the material is synthetic."
+ },
+ "capitulos": [
+  {
+   "titulo": "Install the family",
+   "texto": "Two commands in Claude Code: the Criterio catalogue and the CTO family. It installs Fausto and Domingo, and Rostrum, the portal."
+  },
+  {
+   "titulo": "Set it up in a conversation",
+   "texto": "Fausto, changes and service. He finds Software Austral's folder, proposes the entity, the country and the period, and takes his three deadlines from the policy, each with its citation. He asks for his own yes to the terms, with the name of whoever accepts: here, a demo user."
+  },
+  {
+   "titulo": "Set it up in a conversation",
+   "texto": "Domingo, assets and vendors. He takes what was already answered and only asks to confirm his thresholds from the policy —15 % of unused licences, 5 % over the cloud budget— and his own yes to the terms."
+  },
+  {
+   "titulo": "The daily task, only with a yes",
+   "texto": "The family proposes a daily task that checks only what is due. Here it was left to run by hand."
+  },
+  {
+   "titulo": "The first result, in a table",
+   "texto": "What each agent found: two changes implemented without prior approval and two deployments with no registered change; two production assets with no support or exception, and two with no owner."
+  },
+  {
+   "titulo": "Day to day, in your own words",
+   "texto": "Each agent is asked in natural language. Fausto matches deployments to changes: D-510, in the rules engine, has no change, and D-520 cites one that is not in the export. Whether a change is approved is for the change advisory board to decide."
+  },
+  {
+   "titulo": "Day to day, in your own words",
+   "texto": "Domingo answers from the inventory: the customer database server is still in production with support expired since 2025-12-31. Whether it is renewed, retired or given an exception is for the architecture committee to decide."
+  }
+ ]
+}

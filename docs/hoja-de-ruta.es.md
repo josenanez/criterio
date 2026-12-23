@@ -17,14 +17,14 @@ Todas las familias en un solo documento. Se genera con `scripts/hoja.py` desde l
 | Criterio CFO · El área financiera | Clara, Tomás, Áurea | 2.5.0 | Estable | — |
 | Criterio CLO · Contratos y cumplimiento | Fidel, Constanza | 2.3.0 | Estable | — |
 | Criterio EA · Dirección | Ofelia | 2.1.2 | Estable | Incremento 13 · Las juntas en Claude Meetings |
-| Criterio CCO · El área comercial | Augusto, Valeria | 2.1.0 | Estable | — |
+| Criterio CCO · El área comercial | Augusto, Valeria | 2.1.0 | Laboratorio | — |
 | Criterio CISO · La seguridad de la información | Alexis, Guillermo, Amparo | 2.8.0 | Estable | — |
-| Criterio CHRO · El talento | Norma, Cándido, Mercedes | 2.2.0 | Estable | Incremento 16 · ESCO |
+| Criterio CHRO · El talento | Norma, Cándido, Mercedes | 2.2.0 | Laboratorio | Incremento 16 · ESCO |
 | Criterio CAE · La auditoría interna | Prudencia, Justo, Remedios | 2.0.0 | Laboratorio | Incremento 14 · Ideagen y SAP Audit Management |
 | Criterio CDO · Los datos | Custodia, Ariadna | 2.2.0 | Estable | Incremento 16 · Microsoft Purview y el registro de cada país |
 | Criterio CRO · Los riesgos | Severo, Casandra | 2.2.0 | Estable | Incremento 17 · COSO y las exportaciones de los sistemas de riesgo |
-| Criterio CMO · El mercadeo | Lucía, Próspero | 2.1.0 | Estable | Incremento 15 · La ley de cada país |
-| Criterio CTO · La tecnología | Fausto, Domingo | 1.2.0 | Estable | Incremento 13 · La norma de cada país y la nube completa |
+| Criterio CMO · El mercadeo | Lucía, Próspero | 2.1.0 | Laboratorio | Incremento 15 · La ley de cada país |
+| Criterio CTO · La tecnología | Fausto, Domingo | 1.2.0 | Laboratorio | Incremento 13 · La norma de cada país y la nube completa |
 | Rostrum · el portal de todas las familias | — | 1.8.0 | — | — |
 
 ## Cada familia, incremento por incremento

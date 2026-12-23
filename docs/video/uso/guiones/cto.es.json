@@ -1,0 +1,146 @@
+{
+ "familia": "cto",
+ "idioma": "es",
+ "titulo": "Criterio CTO · Cómo se usa la familia completa",
+ "eyebrow": "Criterio CTO · Cómo se usa",
+ "carpeta": "software-austral",
+ "nota": "Grabación real de Claude Code · acelerada · material sintético",
+ "desde": 212.0,
+ "hasta": 636.0,
+ "escrito": [
+  "/plugin marketplace add josenanez/criterio",
+  "/plugin install criterio-cto@criterio",
+  "/criterio-cto:cto-setup",
+  "Sí, esa carpeta, y Chile en pesos chilenos es correcto.",
+  "Sí, octubre de 2026.",
+  "Sí, esos tres. Y para lo que sigue, sí a todo: publica en Rostrum, guarda el estado donde propongas, marca la carpeta y acepto los términos como Usuario de demostración.",
+  "Sí, acepto como Usuario de demostración, y sí, márcala.",
+  "Sí, confirmo y acepto como Usuario de demostración.",
+  "Por ahora no; lo corro a mano.",
+  "/criterio-changes:fausto ¿Qué cambio llegó a producción sin su aprobación, y qué tiene que saber el comité de cambios?",
+  "/criterio-assets:domingo ¿Qué activo en producción pasó su fin de soporte sin una excepción aprobada?"
+ ],
+ "ocultar": [
+  "How is Claude doing this session? (optional)",
+  "1: Bad",
+  "2: Fine",
+  "3: Good",
+  "0: Dismiss"
+ ],
+ "entradas": {
+  "0": {
+   "dur": 3.0,
+   "sostener": 3.0
+  },
+  "1": {
+   "dur": 6.0,
+   "sostener": 4.0
+  },
+  "2": {
+   "dur": 5.0,
+   "sostener": 16.0
+  },
+  "3": {
+   "dur": 5.0,
+   "sostener": 12.0
+  },
+  "4": {
+   "dur": 4.0,
+   "sostener": 12.0
+  },
+  "5": {
+   "dur": 6.0,
+   "sostener": 14.0
+  },
+  "6": {
+   "dur": 5.0,
+   "sostener": 14.0
+  },
+  "7": {
+   "dur": 5.0,
+   "sostener": 14.0
+  },
+  "8": {
+   "sostener": 6.0
+  },
+  "9": {
+   "dur": 6.0,
+   "sostener": 13.0
+  },
+  "10": {
+   "dur": 6.0,
+   "sostener": 12.0
+  }
+ },
+ "capitulos": [
+  {
+   "desde": 212.0,
+   "n": 1,
+   "titulo": "Instalar la familia",
+   "agente": null,
+   "texto": "Dos comandos en Claude Code: el catálogo de Criterio y la familia CTO. Instala a Fausto y a Domingo, y a Rostrum, el portal."
+  },
+  {
+   "desde": 284.1,
+   "n": 2,
+   "titulo": "Configurarla en una conversación",
+   "agente": "fausto",
+   "texto": "Fausto, los cambios y el servicio. Encuentra la carpeta de Software Austral, propone la entidad, el país y el periodo, y toma de la política sus tres plazos, cada uno con su cita. Pide su propio sí a los términos, con el nombre de quien acepta: aquí, un usuario de demostración."
+  },
+  {
+   "desde": 414.5,
+   "n": 2,
+   "titulo": "Configurarla en una conversación",
+   "agente": "domingo",
+   "texto": "Domingo, los activos y los proveedores. Toma lo que ya se respondió y solo pide confirmar sus umbrales de la política —el 15 % de licencias sin uso, el 5 % sobre el presupuesto de la nube— y su propio sí a los términos."
+  },
+  {
+   "desde": 482.0,
+   "n": 3,
+   "titulo": "El reloj, solo con un sí",
+   "agente": null,
+   "texto": "La familia propone una tarea diaria que revisa solo lo que toca. Aquí se dejó para correrla a mano."
+  },
+  {
+   "desde": 533.1,
+   "n": 4,
+   "titulo": "El primer resultado, en una tabla",
+   "agente": null,
+   "texto": "Lo que encontró cada agente: dos cambios implementados sin aprobación previa y dos despliegues sin cambio registrado; dos activos en producción sin soporte ni excepción, y dos sin dueño."
+  },
+  {
+   "desde": 562.7,
+   "n": 5,
+   "titulo": "El día a día, en tus palabras",
+   "agente": "fausto",
+   "texto": "A cada agente se le pide en lenguaje natural. Fausto cruza los despliegues con los cambios: D-510, en el motor de reglas, no tiene cambio, y D-520 cita uno que no está en la exportación. Si un cambio se aprueba lo decide el comité de cambios."
+  },
+  {
+   "desde": 610.0,
+   "n": 5,
+   "titulo": "El día a día, en tus palabras",
+   "agente": "domingo",
+   "texto": "Domingo responde con el inventario: el servidor de la base de datos de clientes sigue en producción con el soporte vencido desde 2025-12-31. Si se renueva, se retira o se exceptúa lo decide el comité de arquitectura."
+  }
+ ],
+ "intro": {
+  "titulo": "Cómo se usa la familia CTO,",
+  "sub": "de la instalación al primer resultado.",
+  "robots": [
+   "fausto",
+   "domingo"
+  ],
+  "texto": "Una sesión real de Claude Code, acelerada, sobre Software Austral, una organización de prueba con material sintético.",
+  "nombres": [
+   "Fausto",
+   "Domingo"
+  ]
+ },
+ "cierre": {
+  "titulo": "Instala Criterio.",
+  "comando": "/plugin marketplace add josenanez/criterio",
+  "url": "josenanez.com/es/agents",
+  "licencia": "Código abierto · Apache 2.0",
+  "aviso": "Grabación real de Claude Code, acelerada. Software Austral es una organización de prueba: el material es sintético."
+ }
+}

@@ -1,0 +1,28 @@
+0:00  Criterio CTO · How to use it
+0:00  How to use the CTO family, from install to first result.
+0:00  Fausto · Domingo
+0:00  A real Claude Code session, sped up and in Spanish, on Software Austral, a test organisation with synthetic material.
+0:00  Real Claude Code session, in Spanish · sped up · synthetic material
+0:05  1 · Install the family. Two commands in Claude Code: the Criterio catalogue and the CTO family. It installs Fausto and Domingo, and Rostrum, the portal.
+0:07  Typed in Claude Code: /plugin marketplace add josenanez/criterio
+0:15  Typed in Claude Code: /plugin install criterio-cto@criterio
+0:27  2 · Set it up in a conversation. Fausto, changes and service. He finds Software Austral's folder, proposes the entity, the country and the period, and takes his three deadlines from the policy, each with its citation. He asks for his own yes to the terms, with the name of whoever accepts: here, a demo user.
+0:27  Typed in Claude Code: /criterio-cto:cto-setup
+0:51  Typed in Claude Code: Sí, esa carpeta, y Chile en pesos chilenos es correcto.
+1:10  Typed in Claude Code: Sí, octubre de 2026.
+1:34  Typed in Claude Code: Sí, esos tres. Y para lo que sigue, sí a todo: publica en Rostrum, guarda el estado donde propongas, marca la carpeta y acepto los términos como Usuario de demostración.
+1:57  2 · Set it up in a conversation. Domingo, assets and vendors. He takes what was already answered and only asks to confirm his thresholds from the policy —15 % of unused licences, 5 % over the cloud budget— and his own yes to the terms.
+1:57  Typed in Claude Code: Sí, acepto como Usuario de demostración, y sí, márcala.
+2:19  Typed in Claude Code: Sí, confirmo y acepto como Usuario de demostración.
+2:19  3 · The daily task, only with a yes. The family proposes a daily task that checks only what is due. Here it was left to run by hand.
+2:40  4 · The first result, in a table. What each agent found: two changes implemented without prior approval and two deployments with no registered change; two production assets with no support or exception, and two with no owner.
+2:40  Typed in Claude Code: Por ahora no; lo corro a mano.
+2:55  5 · Day to day, in your own words. Each agent is asked in natural language. Fausto matches deployments to changes: D-510, in the rules engine, has no change, and D-520 cites one that is not in the export. Whether a change is approved is for the change advisory board to decide.
+2:55  Typed in Claude Code: /criterio-changes:fausto ¿Qué cambio llegó a producción sin su aprobación, y qué tiene que saber el comité de cambios?
+3:19  5 · Day to day, in your own words. Domingo answers from the inventory: the customer database server is still in production with support expired since 2025-12-31. Whether it is renewed, retired or given an exception is for the architecture committee to decide.
+3:19  Typed in Claude Code: /criterio-assets:domingo ¿Qué activo en producción pasó su fin de soporte sin una excepción aprobada?
+3:37  Install Criterio.
+3:37  /plugin marketplace add josenanez/criterio
+3:37  josenanez.com/agents
+3:37  Open source · Apache 2.0
+3:37  Real Claude Code recording, sped up. Software Austral is a test organisation: the material is synthetic.

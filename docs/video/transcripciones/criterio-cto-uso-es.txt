@@ -1,0 +1,28 @@
+0:00  Criterio CTO · Cómo se usa
+0:00  Cómo se usa la familia CTO, de la instalación al primer resultado.
+0:00  Fausto · Domingo
+0:00  Una sesión real de Claude Code, acelerada, sobre Software Austral, una organización de prueba con material sintético.
+0:00  Grabación real de Claude Code · acelerada · material sintético
+0:05  1 · Instalar la familia. Dos comandos en Claude Code: el catálogo de Criterio y la familia CTO. Instala a Fausto y a Domingo, y a Rostrum, el portal.
+0:07  Se escribe en Claude Code: /plugin marketplace add josenanez/criterio
+0:15  Se escribe en Claude Code: /plugin install criterio-cto@criterio
+0:27  2 · Configurarla en una conversación. Fausto, los cambios y el servicio. Encuentra la carpeta de Software Austral, propone la entidad, el país y el periodo, y toma de la política sus tres plazos, cada uno con su cita. Pide su propio sí a los términos, con el nombre de quien acepta: aquí, un usuario de demostración.
+0:27  Se escribe en Claude Code: /criterio-cto:cto-setup
+0:51  Se escribe en Claude Code: Sí, esa carpeta, y Chile en pesos chilenos es correcto.
+1:10  Se escribe en Claude Code: Sí, octubre de 2026.
+1:34  Se escribe en Claude Code: Sí, esos tres. Y para lo que sigue, sí a todo: publica en Rostrum, guarda el estado donde propongas, marca la carpeta y acepto los términos como Usuario de demostración.
+1:57  2 · Configurarla en una conversación. Domingo, los activos y los proveedores. Toma lo que ya se respondió y solo pide confirmar sus umbrales de la política —el 15 % de licencias sin uso, el 5 % sobre el presupuesto de la nube— y su propio sí a los términos.
+1:57  Se escribe en Claude Code: Sí, acepto como Usuario de demostración, y sí, márcala.
+2:19  Se escribe en Claude Code: Sí, confirmo y acepto como Usuario de demostración.
+2:19  3 · El reloj, solo con un sí. La familia propone una tarea diaria que revisa solo lo que toca. Aquí se dejó para correrla a mano.
+2:40  4 · El primer resultado, en una tabla. Lo que encontró cada agente: dos cambios implementados sin aprobación previa y dos despliegues sin cambio registrado; dos activos en producción sin soporte ni excepción, y dos sin dueño.
+2:40  Se escribe en Claude Code: Por ahora no; lo corro a mano.
+2:55  5 · El día a día, en tus palabras. A cada agente se le pide en lenguaje natural. Fausto cruza los despliegues con los cambios: D-510, en el motor de reglas, no tiene cambio, y D-520 cita uno que no está en la exportación. Si un cambio se aprueba lo decide el comité de cambios.
+2:55  Se escribe en Claude Code: /criterio-changes:fausto ¿Qué cambio llegó a producción sin su aprobación, y qué tiene que saber el comité de cambios?
+3:19  5 · El día a día, en tus palabras. Domingo responde con el inventario: el servidor de la base de datos de clientes sigue en producción con el soporte vencido desde 2025-12-31. Si se renueva, se retira o se exceptúa lo decide el comité de arquitectura.
+3:19  Se escribe en Claude Code: /criterio-assets:domingo ¿Qué activo en producción pasó su fin de soporte sin una excepción aprobada?
+3:37  Instala Criterio.
+3:37  /plugin marketplace add josenanez/criterio
+3:37  josenanez.com/es/agents
+3:37  Código abierto · Apache 2.0
+3:37  Grabación real de Claude Code, acelerada. Software Austral es una organización de prueba: el material es sintético.

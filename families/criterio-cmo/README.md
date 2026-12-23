@@ -173,8 +173,8 @@ Six distinct skills across the two agents. **The ones they share are literal cop
 <!-- cmo:estado · generado por scripts/familias.py; no se edita a mano -->
 | Agent | Installs as | Its test |
 |---|---|---|
-| **Lucía** · What is advertised | `criterio-claims` · 9 commands, 4 skills | The engine, tested; with the agent, every entitie in the material, up to round 7 · [results](../../tests/criterio-claims/RESULTADOS.md) |
-| **Próspero** · What is invested | `criterio-campaigns` · 9 commands, 4 skills | The engine, tested; with the agent, every entitie in the material, up to round 7 · [results](../../tests/criterio-campaigns/RESULTADOS.md) |
+| **Lucía** · What is advertised | `criterio-claims` · 9 commands, 4 skills | The engine, tested; a first round with the agent; the full one, pending · [results](../../tests/criterio-claims/RESULTADOS.md) |
+| **Próspero** · What is invested | `criterio-campaigns` · 9 commands, 4 skills | The engine, tested; a first round with the agent; the full one, pending · [results](../../tests/criterio-campaigns/RESULTADOS.md) |
 | **Rostrum** · the portal | `criterio-server` · 3 commands, for every family | — |
 
 Tests use synthetic material built on real company information, anonymised before processing: no name, identifier, figure or personal data that could identify a company or a person is kept or published. What is published from each test is its results, without data.

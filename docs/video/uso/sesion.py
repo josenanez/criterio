@@ -49,6 +49,11 @@ def arrancar(toma: Path, carpeta: str) -> None:
     out.write(json.dumps({"version": 2, "width": COLS, "height": ROWS, "timestamp": int(t0), "env": {"TERM": "xterm-256color"}}) + "\n")
     candado = threading.Lock()
 
+    # Un carácter de varios bytes puede quedar partido entre dos lecturas: el decodificador incremental lo
+    # junta, para que la toma no guarde «�» en lugar de una línea de la caja o de una tilde.
+    import codecs
+    dec = codecs.getincrementaldecoder("utf-8")("replace")
+
     def leer():
         while True:
             try:
@@ -59,7 +64,7 @@ def arrancar(toma: Path, carpeta: str) -> None:
                 break
             with candado:
                 flujo.feed(b)
-                out.write(json.dumps([round(time.time() - t0, 4), "o", b.decode("utf-8", "replace")]) + "\n")
+                out.write(json.dumps([round(time.time() - t0, 4), "o", dec.decode(b)]) + "\n")
                 out.flush()
                 ultimo[0] = time.time()
         (ctl / "fin").write_text("eof")
