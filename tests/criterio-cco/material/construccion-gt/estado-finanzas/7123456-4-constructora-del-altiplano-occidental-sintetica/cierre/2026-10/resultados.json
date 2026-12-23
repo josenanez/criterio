@@ -1,0 +1,31 @@
+{
+  "agente": "clara",
+  "periodo": "2026-10",
+  "partes": {
+    "einvoice-check": {
+      "periodo": "2026-10",
+      "emitidas": [
+        {
+          "numero": "FE-3101",
+          "id": "cufe-3100-1",
+          "fecha": "2026-10-20",
+          "receptor": "4031000-1",
+          "base": 1680000,
+          "total": 1881600,
+          "tipo": "factura",
+          "archivo": "2026-10/30-facturacion/emitidas/fe-3101.xml"
+        },
+        {
+          "numero": "FE-3102",
+          "id": "cufe-3100-2",
+          "fecha": "2026-10-30",
+          "receptor": "4031001-4",
+          "base": 2520000,
+          "total": 2822400,
+          "tipo": "factura",
+          "archivo": "2026-10/30-facturacion/emitidas/fe-3102.xml"
+        }
+      ]
+    }
+  }
+}

@@ -78,6 +78,10 @@ ENTIDADES = [
     # Fase 2: Colombia con las telecomunicaciones.
     {"carpeta": "telecomunicaciones-co", "industria": "telecomunicaciones", "pais": "CO", "id": "901555218", "nombre": "Operador Móvil Andino Sintético", "moneda": "COP",
      "siembra": set(TODAS), "veces": 2, "vocabulario": "telecomunicaciones"},
+    # Cobertura (decisión 0040): Guatemala con el petróleo y el gas, una celda nueva. Una distribuidora de combustibles
+    # con su red de estaciones de servicio, sus lubricantes y su gas propano; la pauta en quetzales (los montos, entre 500).
+    {"carpeta": "oil-gas-gt", "industria": "oil-gas", "pais": "GT", "id": "6123457-3", "nombre": "Distribuidora de Combustibles del Pacífico Sintética", "moneda": "GTQ",
+     "siembra": set(TODAS), "veces": 2, "vocabulario": "oil-gas", "escala": 500},
 ]
 
 # Las repeticiones de cada defecto: la segunda vez (2) y la tercera (3), cada una en su propia pieza,
@@ -245,6 +249,44 @@ VOCABULARIO = {
         ("Fabricado en el país.", "Red propia en todo el país."), ("Hecho en casa", "Red propia"),
         ("comparativo_de_utiles", "comparativo_de_planes_prepago"),
     ],
+    # Una distribuidora de combustibles: la estación de servicio en lugar de la tienda, el galón en lugar del producto.
+    "oil-gas": [
+        ("precios de la canasta básica", "precios del galón de gasolina súper"),
+        ("Medición de un tercero independiente sobre 40 productos en 5 cadenas.", "Medición de un tercero independiente sobre 40 estaciones de 5 marcas."),
+        ("El precio más bajo del mercado en la canasta básica.", "El galón de súper más barato del mercado."),
+        ("precios de útiles escolares", "precios de los lubricantes"),
+        ("Medición propia sobre 25 productos en 4 cadenas.", "Medición propia sobre 25 lubricantes de 4 marcas."),
+        ("Más barato que cualquier otra cadena en útiles escolares.", "Más barato que cualquier otra marca en lubricantes."),
+        ("Útiles escolares", "Lubricantes"),
+        ("tiempos de envío", "tiempos de entrega de gas propano"),
+        ("Medición propia sobre 300 pedidos a 3 competidores.", "Medición propia sobre 300 pedidos de gas a 3 competidores."),
+        ("El envío más rápido del mercado.", "La entrega de gas más rápida del mercado."), ("Envíos", "Entrega de gas"),
+        ("# Catálogo de cafés\n\n214 referencias de café en el surtido de octubre.", "# Red de estaciones\n\n214 estaciones de servicio en la red de octubre."),
+        ("Tienen más de 200 referencias de café.", "Tienen más de 200 estaciones de servicio."), ("Reseña de cafés", "Reseña de una estación"),
+        ("catalogo_de_cafes", "red_de_estaciones"),
+        ("Garantía de dos años en electrodomésticos.", "Garantía de dos años en los equipos de gas."),
+        ("Los electrodomésticos tienen una garantía de 24 meses.", "Los equipos de gas tienen una garantía de 24 meses."),
+        ("Toda compra se puede devolver dentro de los 30 días siguientes.", "Todo cilindro de gas se puede cambiar sin costo dentro de los 30 días siguientes."),
+        ("Devoluciones en 30 días.", "Cambio de cilindro en 30 días."), ("Política de devoluciones", "Política de cambio de cilindros"),
+        ("politica_de_devoluciones", "politica_de_cambio_de_cilindros"), ("Devoluciones", "Cambio de cilindros"),
+        ("Atención en menos de 5 minutos en todas las sucursales.", "Atención en menos de 5 minutos en todas las estaciones."),
+        ("Más de 500 puntos de atención en el país.", "Más de 500 estaciones en el país."),
+        ("Visitas a la tienda", "Visitas a la estación"), ("visitas a la tienda", "visitas a la estación"),
+        ("Ventas atribuidas", "Galones atribuidos"), (" ventas", " galones vendidos"),
+        ("Gran venta de noviembre", "Gran descuento de noviembre"), ("Día de la familia", "Día del transportista"), ("Hogar", "Gas para el hogar"),
+        ("Modo: puntos dobles en cada compra con la tarjeta de la marca. Lugar: todas las tiendas.",
+         "Modo: puntos dobles en cada carga con la tarjeta de la marca. Lugar: todas las estaciones."),
+        ("Modo: un cupón por cada compra superior al monto mínimo.", "Modo: un cupón por cada carga superior al monto mínimo."),
+        ("La colección llega en tres colores.", "El nuevo lubricante llega en tres viscosidades."), ("La nueva colección", "El nuevo lubricante"),
+        ("Catálogo de la colección", "Catálogo del nuevo lubricante"), ("catalogo_de_la_coleccion", "catalogo_del_nuevo_lubricante"),
+        ("Entrega en 24 horas en las ciudades principales.", "Entrega de gas en 24 horas en las ciudades principales."),
+        ("Entrega en un día", "Gas en un día"), ("Mi pedido llegó al día siguiente.", "Mi cilindro llegó al día siguiente."),
+        ("La línea de productos se fabrica en el país.", "El lubricante se mezcla en el país."),
+        ("Fabricado en el país.", "Mezclado en el país."), ("Hecho en casa", "Mezcla propia"),
+        ("comparativo_de_utiles", "comparativo_de_lubricantes"),
+        ("todas las tiendas y la tienda en línea", "todas las estaciones y la aplicación"), ("Todas las tiendas", "Todas las estaciones"),
+        ("todas las tiendas", "todas las estaciones"), ("La tienda abre", "La estación abre"),
+    ],
 }
 SUST: list[tuple[str, str]] = []
 
@@ -281,12 +323,13 @@ def _miles(x: float) -> str:
 
 # Los precios publicados contra el tarifario (pricing-disclosure).
 PRECIOS = {"retail-co": ["precio_viejo"], "banca-pe": ["precio_viejo", "sin_tarifa"], "consumo-mx": ["sin_tarifa"], "seguros-cl": ["precio_viejo"],
-           "banca-ec": ["sin_tarifa"], "telecomunicaciones-co": ["precio_viejo"]}
+           "banca-ec": ["sin_tarifa"], "telecomunicaciones-co": ["precio_viejo"],
+           "oil-gas-gt": ["precio_viejo"]}
 
 
 # La atribución de las conversiones (attribution-record).
 ATRIBUCION = {"retail-co": ["doble"], "banca-pe": ["sin_campana"], "consumo-mx": ["doble", "sin_campana"], "telecomunicaciones-co": ["doble"],
-              "seguros-cl": ["sin_campana"]}
+              "seguros-cl": ["sin_campana"], "oil-gas-gt": ["doble"]}
 
 
 def atribucion_material(e: dict, docs: Path, esp) -> None:

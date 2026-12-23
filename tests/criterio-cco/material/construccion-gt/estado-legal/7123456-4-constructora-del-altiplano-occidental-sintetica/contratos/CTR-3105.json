@@ -1,0 +1,13 @@
+{
+  "code": "CTR-3105",
+  "counterparty": {
+    "name": "Colegio Bilingüe de Antigua Sintético",
+    "id": "4031005-6"
+  },
+  "value": 1120000,
+  "start": "2026-09-10",
+  "end": "2027-12-31",
+  "signed_on": "2026-09-10",
+  "signed_by_both": true,
+  "source": "contratos/CTR-3105/10-contrato/contrato.pdf"
+}

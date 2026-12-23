@@ -1,0 +1,13 @@
+{
+  "code": "CTR-3131",
+  "counterparty": {
+    "name": "Cliente Comercial 3153 S.A.",
+    "id": "4031010-1"
+  },
+  "value": 560000,
+  "start": "2026-09-09",
+  "end": "2027-12-31",
+  "signed_on": "2026-09-09",
+  "signed_by_both": true,
+  "source": "contratos/CTR-3131/10-contrato/contrato.pdf"
+}

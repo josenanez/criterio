@@ -72,8 +72,8 @@ TASA = 3.0
 
 # Lo que cambia de un país a otro en el material: la forma de la sociedad de un cliente nuevo, el
 # prefijo de un teléfono y cómo se escribe una cifra. El IVA de cada factura sale del registro de países.
-FORMA = {"CO": "S.A.S.", "MX": "S.A. de C.V.", "EC": "S.A.", "PE": "S.A.C.", "CL": "SpA", "PA": "S.A.", "BR": "Ltda."}
-PREFIJO = {"CO": "+57 601", "MX": "+57 601", "EC": "+593 2", "PE": "+51 1", "CL": "+56 2", "PA": "+507", "BR": "+55 11"}
+FORMA = {"CO": "S.A.S.", "MX": "S.A. de C.V.", "EC": "S.A.", "PE": "S.A.C.", "CL": "SpA", "PA": "S.A.", "BR": "Ltda.", "GT": "S.A."}
+PREFIJO = {"CO": "+57 601", "MX": "+57 601", "EC": "+593 2", "PE": "+51 1", "CL": "+56 2", "PA": "+507", "BR": "+55 11", "GT": "+502"}
 SIMBOLO = {"PE": "S/", "BR": "R$"}
 
 # Brasil: la misma carpeta, en portugués. Las tablas de referencia, la exportación, la liquidación y
@@ -275,6 +275,15 @@ ENTIDADES = [
                   "Aseguradora del Litoral Sintética S.A."],
      "siembra": ["etapa_sin_evidencia", "detenida", "pronostico_sin_respaldo", "descuento_sin_aprobacion", "ganado_sin_contrato", "firmado_sin_factura"],
      "lote": {"etapa_sin_evidencia": 3, "detenida": 3, "descuento_sin_aprobacion": 2, "ganado_sin_contrato": 2, "firmado_sin_factura": 2}},
+    # Cobertura (decisión 0040): Guatemala con la construcción, una celda nueva. Una constructora que vende obra civil,
+    # naves industriales y remodelaciones a empresas.
+    {"carpeta": "construccion-gt", "industria": "construccion", "pais": "GT", "id": "7123456-4", "nombre": "Constructora del Altiplano Occidental Sintética", "moneda": "GTQ",
+     "u": 140_000, "n0": 3100, "crm": "hubspot-csv", "personas": ("Andrea Castañeda", "José Manuel Ixcot", "Lucía Barrios"),
+     "clientes": ["Ingenio Azucarero del Pacífico Sintético S.A.", "Distribuidora de Alimentos de Mixco Sintética S.A.", "Hotelera del Lago Sintética S.A.",
+                  "Cadena de Supermercados del Valle Sintética S.A.", "Maquila Textil de Villa Nueva Sintética S.A.", "Colegio Bilingüe de Antigua Sintético",
+                  "Exportadora de Cardamomo de Cobán Sintética S.A."],
+     "siembra": ["etapa_sin_evidencia", "detenida", "pronostico_sin_respaldo", "descuento_sin_aprobacion", "ganado_sin_contrato", "firmado_sin_factura"],
+     "lote": {"etapa_sin_evidencia": 3, "detenida": 3, "descuento_sin_aprobacion": 2, "ganado_sin_contrato": 2, "firmado_sin_factura": 2}},
 ]
 
 
@@ -291,13 +300,15 @@ def tid(e: dict, i: int) -> str:
         return rut(78000000 + e["n0"] * 10 + i)
     if e["pais"] == "BR":
         return cnpj(61000000 + e["n0"] * 10, i)
+    if e["pais"] == "GT":
+        return f"{4000000 + e['n0'] * 10 + i}-{(3 * i + 1) % 10}"
     return f"{830000000 + e['n0'] * 10 + i}"
 
 
 def id_proveedor(e: dict) -> str:
     return {"CO": f"{870000000 + e['n0']}", "MX": f"PRV{e['n0']}0101AB1", "EC": ruc_ec(9, e["n0"]),
             "PE": ruc_pe(20, e["n0"] // 100, 900), "CL": rut(79000000 + e["n0"]), "PA": f"1557{e['n0']:05d}-2-2021",
-            "BR": cnpj(62000000 + e["n0"])}[e["pais"]]
+            "BR": cnpj(62000000 + e["n0"]), "GT": f"{9000000 + e['n0']}-7"}[e["pais"]]
 
 
 def responsable(e: dict, nombre: str) -> str:

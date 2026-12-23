@@ -100,6 +100,10 @@ ENTIDADES = [
     # Cobertura (decisión 0040): Argentina, que la CTO no tenía, con los seguros, una de las industrias con menos familias.
     {"carpeta": "seguros-ar", "industria": "seguros", "pais": "AR", "id": "30715192843", "nombre": "Aseguradora del Río de la Plata Sintética",
      "moneda": "ARS", "siembra": set(TODAS), "veces": 3, "escala": 1_000_000},
+    # Cobertura (decisión 0040): Guatemala con las cooperativas, una celda nueva: una cooperativa de ahorro y crédito,
+    # con su banca en línea y sus agencias.
+    {"carpeta": "cooperativas-gt", "industria": "cooperativas", "pais": "GT", "id": "6543218-9", "nombre": "Cooperativa de Ahorro y Crédito de Quetzaltenango Sintética",
+     "moneda": "GTQ", "siembra": set(TODAS), "veces": 2, "escala": 10_000},
 ]
 
 # Las repeticiones de cada defecto: la primera vez (1), la segunda (2) y la tercera (3), cada una en su fila.
@@ -250,7 +254,7 @@ def construir(e: dict) -> dict:
     cat = [["Servicio", "Nombre", "Disponibilidad acordada", "Dueño"],
            ["S-01", {"banca": "Banca en línea", "telecomunicaciones": "Portal de autogestión", "publica": "Trámites en línea",
                      "servicios": "Portal de clientes", "logistica": "Rastreo de envíos", "energia": "Oficina virtual de usuarios",
-                     "oil-gas": "Monitoreo de la producción"}.get(e["industria"], "Tienda en línea"), 99.9,
+                     "oil-gas": "Monitoreo de la producción", "cooperativas": "Banca en línea de los asociados"}.get(e["industria"], "Tienda en línea"), 99.9,
             "Canales digitales"],
            ["S-02", "Pagos", 99.5, "Operaciones"], ["S-03", "Correo", 99.0, "Infraestructura"]]
     cat += [[SERVICIOS[i][0], SERVICIOS[i][1], SERVICIOS[i][2], "Canales digitales"] for i in veces("nivel")]

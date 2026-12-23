@@ -91,6 +91,12 @@ ENTIDADES = [
      "siembra": {"riesgo", "unidad", "evaluacion", "area:fraude", "area:cumplimiento", "cambio", "atraso", "horas", "tematico", "externa",
                  "programa", "elementos", "papel", "paso", "revision", "informe", "prioridad", "objetividad",
                  "sin_plan", "vencido", "reprogramado", "cierre", "repetido", "aceptado", "externo", "muestra"}},
+    # Cobertura (decisión 0040): las telecomunicaciones en Guatemala, una celda nueva.
+    {"carpeta": "telecomunicaciones-gt", "industria": "telecomunicaciones", "pais": "GT", "id": "5432167-8", "nombre": "Telefonía del Lago de Atitlán Sintética", "moneda": "GTQ",
+     "textos": "telecomunicaciones",
+     "siembra": {"riesgo", "unidad", "evaluacion", "area:fraude", "area:cumplimiento", "cambio", "atraso", "horas", "tematico", "externa",
+                 "programa", "elementos", "papel", "paso", "revision", "informe", "prioridad", "objetividad",
+                 "sin_plan", "vencido", "reprogramado", "cierre", "repetido", "aceptado", "externo", "muestra"}},
     # Fase 2: el Perú con la minería y Panamá con la energía.
     {"carpeta": "mineria-pe", "industria": "mineria", "pais": "PE", "id": "20608812345", "nombre": "Minera de los Andes Centrales Sintética", "moneda": "PEN",
      "textos": "mineria",

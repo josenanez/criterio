@@ -1,0 +1,13 @@
+{
+  "code": "CTR-3130",
+  "counterparty": {
+    "name": "Cliente Comercial 3152 S.A.",
+    "id": "4031009-8"
+  },
+  "value": 420000,
+  "start": "2026-09-08",
+  "end": "2027-12-31",
+  "signed_on": "2026-09-08",
+  "signed_by_both": true,
+  "source": "contratos/CTR-3130/10-contrato/contrato.pdf"
+}

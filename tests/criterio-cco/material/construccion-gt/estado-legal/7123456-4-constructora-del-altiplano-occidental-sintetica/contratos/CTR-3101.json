@@ -1,0 +1,13 @@
+{
+  "code": "CTR-3101",
+  "counterparty": {
+    "name": "Ingenio Azucarero del Pacífico Sintético S.A.",
+    "id": "4031000-1"
+  },
+  "value": 1680000,
+  "start": "2026-10-13",
+  "end": "2027-12-31",
+  "signed_on": "2026-10-13",
+  "signed_by_both": true,
+  "source": "contratos/CTR-3101/10-contrato/contrato.pdf"
+}

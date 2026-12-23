@@ -1,0 +1,13 @@
+{
+  "code": "CTR-3109",
+  "counterparty": {
+    "name": "Proveedor 3100 S.A.",
+    "id": "9003100-7"
+  },
+  "value": 560000,
+  "start": "2026-09-05",
+  "end": "2027-12-31",
+  "signed_on": "2026-09-05",
+  "signed_by_both": true,
+  "source": "contratos/CTR-3109/10-contrato/contrato.pdf"
+}

@@ -1,0 +1,332 @@
+{
+  "entidad": "Constructora del Altiplano Occidental Sintética",
+  "industria": "construccion",
+  "pais": "GT",
+  "crm": "hubspot-csv",
+  "hoy": "2026-11-05",
+  "periodo": "2026-10",
+  "siembra": [
+    "etapa_sin_evidencia",
+    "detenida",
+    "pronostico_sin_respaldo",
+    "descuento_sin_aprobacion",
+    "ganado_sin_contrato",
+    "firmado_sin_factura"
+  ],
+  "config": {
+    "augusto": {
+      "entity": {
+        "id": "7123456-4",
+        "name": "Constructora del Altiplano Occidental Sintética",
+        "country": "GT",
+        "currency": "GTQ"
+      },
+      "paths": {
+        "documents": "comercial/7123456-4-constructora-del-altiplano-occidental-sintetica",
+        "state": "estado-comercial/7123456-4-constructora-del-altiplano-occidental-sintetica"
+      },
+      "period": "2026-10",
+      "crm": {
+        "format": "hubspot",
+        "columns": {
+          "cuenta": "Associated Company"
+        },
+        "date_order": "dmy"
+      },
+      "thresholds": {}
+    },
+    "valeria": {
+      "entity": {
+        "id": "7123456-4",
+        "name": "Constructora del Altiplano Occidental Sintética",
+        "country": "GT",
+        "currency": "GTQ"
+      },
+      "paths": {
+        "documents": "comercial/7123456-4-constructora-del-altiplano-occidental-sintetica",
+        "state": "estado-comercial/7123456-4-constructora-del-altiplano-occidental-sintetica"
+      },
+      "period": "2026-10",
+      "crm": {
+        "format": "hubspot",
+        "columns": {
+          "cuenta": "Associated Company"
+        },
+        "date_order": "dmy"
+      },
+      "thresholds": {},
+      "revenue": {
+        "contract_records": "estado-legal/7123456-4-constructora-del-altiplano-occidental-sintetica/contratos",
+        "invoice_records": "estado-finanzas/7123456-4-constructora-del-altiplano-occidental-sintetica",
+        "publish_commissions": false
+      }
+    }
+  },
+  "extraccion": {
+    "comercial": {
+      "evidence": [
+        {
+          "opportunity": "OPP-3101",
+          "type": "propuesta",
+          "amount": 1814400,
+          "date": "2026-09-18",
+          "source": "30-evidencia/OPP-3101_propuesta.md"
+        },
+        {
+          "opportunity": "OPP-3101",
+          "type": "orden_compra",
+          "amount": 1680000,
+          "date": "2026-10-10",
+          "source": "30-evidencia/OPP-3101_orden-compra.pdf"
+        },
+        {
+          "opportunity": "OPP-3102",
+          "type": "propuesta",
+          "amount": 2721600,
+          "date": "2026-09-18",
+          "source": "30-evidencia/OPP-3102_propuesta.md"
+        },
+        {
+          "opportunity": "OPP-3102",
+          "type": "orden_compra",
+          "amount": 2520000,
+          "date": "2026-10-22",
+          "source": "30-evidencia/OPP-3102_orden-compra.pdf"
+        },
+        {
+          "opportunity": "OPP-3103",
+          "type": "propuesta",
+          "amount": 3780000,
+          "date": "2026-09-18",
+          "source": "30-evidencia/OPP-3103_propuesta.md"
+        },
+        {
+          "opportunity": "OPP-3104",
+          "type": "propuesta",
+          "amount": 1360800,
+          "date": "2026-09-18",
+          "source": "30-evidencia/OPP-3104_propuesta.md"
+        },
+        {
+          "opportunity": "OPP-3107",
+          "type": "propuesta",
+          "amount": 1663200,
+          "date": "2026-09-18",
+          "source": "30-evidencia/OPP-3107_propuesta.md"
+        },
+        {
+          "opportunity": "OPP-3108",
+          "type": "propuesta",
+          "amount": 756000,
+          "date": "2026-09-18",
+          "source": "30-evidencia/OPP-3108_propuesta.md"
+        },
+        {
+          "opportunity": "OPP-3108",
+          "type": "orden_compra",
+          "amount": 700000,
+          "date": "2026-10-05",
+          "source": "30-evidencia/OPP-3108_orden-compra.pdf"
+        },
+        {
+          "opportunity": "OPP-3120",
+          "type": "propuesta",
+          "amount": 1209600,
+          "date": "2026-09-18",
+          "source": "30-evidencia/OPP-3120_propuesta.md"
+        },
+        {
+          "opportunity": "OPP-3121",
+          "type": "propuesta",
+          "amount": 1360800,
+          "date": "2026-09-18",
+          "source": "30-evidencia/OPP-3121_propuesta.md"
+        },
+        {
+          "opportunity": "OPP-3122",
+          "type": "propuesta",
+          "amount": 1512000,
+          "date": "2026-09-18",
+          "source": "30-evidencia/OPP-3122_propuesta.md"
+        },
+        {
+          "opportunity": "OPP-3126",
+          "type": "propuesta",
+          "amount": 1663200,
+          "date": "2026-09-18",
+          "source": "30-evidencia/OPP-3126_propuesta.md"
+        },
+        {
+          "opportunity": "OPP-3127",
+          "type": "propuesta",
+          "amount": 1814400,
+          "date": "2026-09-18",
+          "source": "30-evidencia/OPP-3127_propuesta.md"
+        },
+        {
+          "opportunity": "OPP-3128",
+          "type": "propuesta",
+          "amount": 453600,
+          "date": "2026-09-18",
+          "source": "30-evidencia/OPP-3128_propuesta.md"
+        },
+        {
+          "opportunity": "OPP-3128",
+          "type": "orden_compra",
+          "amount": 420000,
+          "date": "2026-10-06",
+          "source": "30-evidencia/OPP-3128_orden-compra.pdf"
+        },
+        {
+          "opportunity": "OPP-3129",
+          "type": "propuesta",
+          "amount": 604800,
+          "date": "2026-09-18",
+          "source": "30-evidencia/OPP-3129_propuesta.md"
+        },
+        {
+          "opportunity": "OPP-3129",
+          "type": "orden_compra",
+          "amount": 560000,
+          "date": "2026-10-07",
+          "source": "30-evidencia/OPP-3129_orden-compra.pdf"
+        }
+      ],
+      "declared_forecast": {
+        "value": 8820000,
+        "date": "2026-10-02",
+        "source": "20-comite/acta-comite-2026-10-02.docx"
+      },
+      "questions": []
+    },
+    "ingresos": {
+      "quotes": [
+        {
+          "id": "COT-3101",
+          "opportunity": "OPP-3101",
+          "list_amount": 1876000,
+          "discount_pct": 10,
+          "approved_by": null,
+          "approver_role": null,
+          "approved_on": null,
+          "source": "40-cotizaciones/COT-3101_cotizacion.pdf"
+        },
+        {
+          "id": "COT-3102",
+          "opportunity": "OPP-3102",
+          "list_amount": 3080000,
+          "discount_pct": 18,
+          "approved_by": "Marta Gil",
+          "approver_role": "gerente comercial",
+          "approved_on": "2026-10-05",
+          "source": "40-cotizaciones/COT-3102_cotizacion.pdf"
+        },
+        {
+          "id": "COT-3103",
+          "opportunity": "OPP-3103",
+          "list_amount": 4060000,
+          "discount_pct": 22,
+          "approved_by": "Marta Gil",
+          "approver_role": "gerente comercial",
+          "approved_on": "2026-10-20",
+          "source": "40-cotizaciones/COT-3103_cotizacion.pdf"
+        },
+        {
+          "id": "COT-3104",
+          "opportunity": "OPP-3126",
+          "list_amount": 1680000,
+          "discount_pct": 22,
+          "approved_by": "Marta Gil",
+          "approver_role": "gerente comercial",
+          "approved_on": "2026-10-21",
+          "source": "40-cotizaciones/COT-3104_cotizacion.pdf"
+        },
+        {
+          "id": "COT-3105",
+          "opportunity": "OPP-3127",
+          "list_amount": 1820000,
+          "discount_pct": 22,
+          "approved_by": "Marta Gil",
+          "approver_role": "gerente comercial",
+          "approved_on": "2026-10-21",
+          "source": "40-cotizaciones/COT-3105_cotizacion.pdf"
+        }
+      ],
+      "questions": []
+    }
+  },
+  "esperado": [
+    {
+      "signal": "discount_outside_policy",
+      "key": "descuento:COT-3103"
+    },
+    {
+      "signal": "discount_outside_policy",
+      "key": "descuento:COT-3104"
+    },
+    {
+      "signal": "discount_outside_policy",
+      "key": "descuento:COT-3105"
+    },
+    {
+      "signal": "forecast_unsupported",
+      "key": "pronostico:2026-10"
+    },
+    {
+      "signal": "signed_without_invoice",
+      "key": "factura:CTR-3105"
+    },
+    {
+      "signal": "signed_without_invoice",
+      "key": "factura:CTR-3130"
+    },
+    {
+      "signal": "signed_without_invoice",
+      "key": "factura:CTR-3131"
+    },
+    {
+      "signal": "stage_without_evidence",
+      "key": "etapa:OPP-3103"
+    },
+    {
+      "signal": "stage_without_evidence",
+      "key": "etapa:OPP-3120"
+    },
+    {
+      "signal": "stage_without_evidence",
+      "key": "etapa:OPP-3121"
+    },
+    {
+      "signal": "stage_without_evidence",
+      "key": "etapa:OPP-3122"
+    },
+    {
+      "signal": "stalled_opportunity",
+      "key": "detenida:OPP-3105"
+    },
+    {
+      "signal": "stalled_opportunity",
+      "key": "detenida:OPP-3123"
+    },
+    {
+      "signal": "stalled_opportunity",
+      "key": "detenida:OPP-3124"
+    },
+    {
+      "signal": "stalled_opportunity",
+      "key": "detenida:OPP-3125"
+    },
+    {
+      "signal": "won_without_contract",
+      "key": "contrato:OPP-3108"
+    },
+    {
+      "signal": "won_without_contract",
+      "key": "contrato:OPP-3128"
+    },
+    {
+      "signal": "won_without_contract",
+      "key": "contrato:OPP-3129"
+    }
+  ]
+}
