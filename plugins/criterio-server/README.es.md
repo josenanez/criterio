@@ -253,6 +253,21 @@ del cierre sin soporte, el requerimiento del auditor, el próximo comité. **Cad
 suyo** —está en su `resultados.json`, en `vence`—, y la tabla dice cuándo; el portal solo junta las
 listas y las ordena por fecha.
 
+### 7 · Tu avance, en el celular
+
+`/avance` no es un tablero. Arriba trae **el parte de hoy**: tres tarjetas para leer en el celular
+antes de entrar a un comité —**qué cambió**, **qué te necesita** y **qué sigue**—, cada una con su
+cifra y el enlace a la página que la respalda. Debajo, el detalle: las señales abiertas y resueltas
+mes a mes, lo que vence, las corridas por semana y el costo de cada comando contra la mediana de las
+pruebas. Cada gráfica lleva su tabla. Rostrum no recalcula nada: cuenta lo que los agentes ya
+escribieron.
+
+**Se instala como app.** Desde el celular, abre `/avance` y elige «Añadir a pantalla de inicio»:
+queda con el ícono de Criterio y abre directo en el parte. Solo llega desde la red de la
+organización o su VPN, con Rostrum corriendo con `--abierto` detrás de su control de acceso; nada
+se publica hacia afuera. No trae *service worker*, a propósito: guardaría copias de los datos en el
+celular.
+
 ### El caso cruza familias
 
 `/caso/<código>` junta todo lo que los agentes han hecho sobre un caso. Cuando el código es el de
@@ -392,6 +407,7 @@ De aquí para abajo es para quien lo va a publicar.
 | `/insumos` | De cuándo son los documentos de cada agente, carpeta por carpeta, y cuántos llegaron después de su última corrida. Sin nombres de archivo | Quien responde por cada área |
 | `/buscar` | Buscar en todos los reportes y en el informe de la PMO; `?q=` | Todos |
 | `/peticiones` | Las peticiones de todos los agentes, abiertas y respondidas, con su respuesta | Quien preguntó |
+| `/avance` | El parte de hoy y el detalle de tu avance; se instala en el celular | El nivel C |
 | `/consumo` | Los tokens de cada familia y de cada agente: los de esta organización, con un sí, y los de las pruebas | Quien paga el uso |
 | `/resumen/<familia>` | El resumen ejecutivo de una familia, en una página que se imprime | La presidencia y el comité |
 | `/corridas` | La historia de **todos los agentes**, y qué se arrastra | Todos |

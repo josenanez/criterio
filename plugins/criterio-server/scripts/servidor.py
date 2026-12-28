@@ -85,6 +85,7 @@ RUTAS = {
     '/cruces': 'lo que cruza: cada caso que miraron agentes de dos o más familias',
     '/vence': 'lo que vence: lo que cada motor dejó con fecha y pendiente, de todas las familias',
     '/consumo': 'los tokens de cada familia y de cada agente: los de esta organización, con un sí, y los de las pruebas',
+    '/avance': 'tu avance: las señales abiertas y resueltas, lo que vence, el uso de los agentes y su consumo',
     '/historia/<codigo>': 'la línea de tiempo de un caso: desde cuándo arrastra cada señal',
     '/corte': 'qué cambió campo por campo entre dos cortes · ?a=<fecha>&b=<fecha>',
     '/peticion': 'POST · deja una pregunta escrita para el agente',
@@ -604,6 +605,23 @@ def comando(cmd: str) -> str:
 # «Criterio» en Inter Tight 600 y, en cada familia, la sigla del cargo en oro con la función en
 # palabras debajo. Las familias no llevan color propio: el oro es el único acento.
 PROMESA = robots.PROMESA['es']
+# En el celular, Rostrum se instala como una app que abre en «Tu avance». Solo se instala desde donde se sirve: la
+# red de la organización o su VPN. Sin service worker, a propósito: guardaría copias de los datos en el celular.
+CELULAR = ('<link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/icono-180.png">'
+           '<meta name="theme-color" content="#0b0b0b"><meta name="apple-mobile-web-app-capable" content="yes">'
+           '<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Criterio">')
+
+
+def manifiesto(l: str = 'es') -> bytes:
+    return json.dumps({'name': 'Criterio · Rostrum', 'short_name': 'Criterio', 'lang': l,
+                       'description': 'Tu avance con Criterio' if l == 'es' else 'Your progress with Criterio',
+                       'start_url': '/avance', 'scope': '/', 'display': 'standalone',
+                       'background_color': '#0b0b0b', 'theme_color': '#0b0b0b',
+                       'icons': [{'src': '/icono-180.png', 'sizes': '180x180', 'type': 'image/png'},
+                                 {'src': '/icono-512.png', 'sizes': '512x512', 'type': 'image/png', 'purpose': 'any maskable'}]},
+                      ensure_ascii=False).encode('utf-8')
+
+
 ICONO = 'data:image/svg+xml,' + urllib.parse.quote(robots.simbolo(informe.ORO, 64))
 
 
@@ -926,6 +944,7 @@ def arbol(corridas: list, activa: str = "", entradas: list | None = None, hoy: s
            '<label for="menu" class="menu-boton">Menú</label>',
            '<nav class="arbol" aria-label="Menú del portal"><ul class="hoy">',
            li('/', 'Inicio', 'lo que pide atención hoy'),
+           li('/avance', 'Tu avance', 'cómo avanza tu organización'),
            li('/direccion', 'La dirección', 'cada área, en una página'),
            li('/entidades', 'Entidades y países', 'qué áreas tiene cada una'),
            li('/cruces', 'Lo que cruza', 'casos de dos o más familias'),
@@ -1831,6 +1850,7 @@ def portada(fr: dict, hoy: str, org: str = '', entradas: list | None = None) -> 
 <h1>Lo que pide atención hoy</h1>
 <p class="pie-cab">{sello}</p>
 <div class="resumen">{resumen}</div>
+<p class="entrada"><a href="/avance">Tu avance</a>: las señales que se abren y se resuelven mes a mes, lo que vence, el uso de los agentes y su consumo.</p>
 
 <h2 id="familias">Las familias</h2>
 <div class="fams">{tarjetas}</div>
@@ -2526,6 +2546,315 @@ SEGURO = re.compile(r'^[A-Za-z0-9._-]+$')
 CASO = re.compile(r'^(?!.*\.\.)[\w .-]+$')
 
 
+# ---------------------------------------------------------------- tu avance (intención 0004)
+#
+# Lo que la organización ya consiguió con Criterio, de un vistazo: las señales que abre y resuelve cada familia,
+# lo que vence, cuánto trabajan los agentes y cuánto cuesta. Todo sale de lo que Rostrum ya guarda; aquí solo se
+# cuenta y se ordena, y nada sale del equipo. Cada gráfica lleva su tabla, para el lector de pantalla y para imprimir.
+
+SERIE_A, SERIE_B = informe.ORO, informe.INFO      # abiertas · resueltas (y, en el consumo, por encima · por debajo)
+
+
+def _mes(fecha: str) -> str:
+    return (fecha or '')[:7]
+
+
+def _meses_hasta(hoy: str, n: int = 6) -> list:
+    a, m = int(hoy[:4]), int(hoy[5:7])
+    out = []
+    for _ in range(n):
+        out.append(f'{a:04d}-{m:02d}')
+        m -= 1
+        if not m:
+            a, m = a - 1, 12
+    return out[::-1]
+
+
+def avance(entradas: list, evidencia: Path, raiz: Path | None, medir_si: bool, hoy: str) -> dict:
+    """Las cifras de «Tu avance». Cada una sale de una función que ya usa otra página de Rostrum."""
+    hoy = hoy[:10]
+    d_hoy = dt.date.fromisoformat(hoy)
+    hace30 = (d_hoy - dt.timedelta(days=30)).isoformat()
+    at = atencion(entradas, hoy)
+    h = historia(entradas)
+    meses = _meses_hasta(hoy)
+    abiertas_mes, resueltas_mes = {m: 0 for m in meses}, {m: 0 for m in meses}
+    dias, resueltas30, por_fam = [], 0, {}
+    for senales in h['casos'].values():
+        for x in senales.values():
+            s_ = FAMILIA_DE.get(x.get('agente') or '', '')
+            f_ = por_fam.setdefault(s_, {'abiertas': 0, 'resueltas': 0})
+            if _mes(x.get('primera')) in abiertas_mes:
+                abiertas_mes[_mes(x['primera'])] += 1
+                f_['abiertas'] += 1
+            if x.get('resuelta_en'):
+                if _mes(x['resuelta_en']) in resueltas_mes:
+                    resueltas_mes[_mes(x['resuelta_en'])] += 1
+                    f_['resueltas'] += 1
+                if x['resuelta_en'] >= hace30:
+                    resueltas30 += 1
+                try:
+                    dias.append((dt.date.fromisoformat(x['resuelta_en']) - dt.date.fromisoformat(x['primera'])).days)
+                except (TypeError, ValueError):
+                    pass
+    hace7 = (d_hoy - dt.timedelta(days=7)).isoformat()
+    nuevas7 = sum(1 for ss in h['casos'].values() for x in ss.values() if (x.get('primera') or '') >= hace7 and x.get('corridas', 1) >= 1
+                  and len(h['corridas']) > 1)
+    resueltas7 = sum(1 for ss in h['casos'].values() for x in ss.values() if (x.get('resuelta_en') or '') >= hace7)
+    dias.sort()
+    mediana = (dias[len(dias) // 2] if len(dias) % 2 else (dias[len(dias) // 2 - 1] + dias[len(dias) // 2]) / 2) if dias else None
+    # Lo que vence: lo vencido, lo de los próximos 30 días y lo próximo de cada familia.
+    proximo = {}
+    for fecha_, x, v, _ in pendientes_con_fecha(entradas):
+        s_ = FAMILIA_DE.get(x['area'])
+        if fecha_ and fecha_ >= hoy and s_ not in proximo:
+            proximo[s_] = (fecha_, x, v)
+    # El uso: corridas por semana (las últimas 8), documentos procesados y los comandos más usados.
+    todas = indice(evidencia, entradas)
+    lunes = d_hoy - dt.timedelta(days=d_hoy.weekday())
+    semanas = [(lunes - dt.timedelta(weeks=k)).isoformat() for k in range(7, -1, -1)]
+    por_semana = {s: 0 for s in semanas}
+    comandos, corridas30 = {}, 0
+    for c in todas:
+        f_ = (c.get('inicio') or c.get('fecha') or '')[:10]
+        try:
+            d_ = dt.date.fromisoformat(f_)
+        except ValueError:
+            continue
+        sem = (d_ - dt.timedelta(days=d_.weekday())).isoformat()
+        if sem in por_semana:
+            por_semana[sem] += 1
+        if f_ >= hace30:
+            corridas30 += 1
+        clave = (c.get('agente') or '', c.get('comando') or '')
+        comandos[clave] = comandos.get(clave, 0) + 1
+    documentos = sum((c.get('documentos') or 0) for c in h['corridas'] if (c.get('fecha') or '') >= hace30)
+    # La eficiencia: con el sí, los tokens de esta organización contra la mediana de las pruebas.
+    ref = consumo.pruebas().get('agentes') or {}
+    contra = []
+    if raiz is not None and medir_si:
+        m = consumo.medir(raiz)
+        for ag, a in (m.get('agentes') or {}).items():
+            for cmd, x in (a.get('comandos') or {}).items():
+                r = ((ref.get(ag) or {}).get('comandos') or {}).get(cmd)
+                if r and x.get('corridas') and r.get('mediana'):
+                    vez = x['total'] / x['corridas']
+                    contra.append((ag, cmd, round(vez), r['mediana'], round(100 * (vez - r['mediana']) / r['mediana'])))
+        contra.sort(key=lambda z: -abs(z[4]))
+    return {'hoy': hoy, 'senales': at['senales'], 'privadas': at['privadas'], 'abiertas': sum(at['senales'].values()),
+            'meses': meses, 'abiertas_mes': [abiertas_mes[m] for m in meses], 'resueltas_mes': [resueltas_mes[m] for m in meses],
+            'resueltas30': resueltas30, 'mediana_dias': mediana, 'comparable': len(h['corridas']) > 1,
+            'nuevas7': nuevas7, 'resueltas7': resueltas7, 'ultima': max((c.get('fecha') or '' for c in h['corridas']), default=''),
+            'peticiones': at['peticiones'], 'por_familia': por_fam, 'historia': bool(h['casos']),
+            'pasadas': at['pasadas'], 'pronto': at['pronto'], 'proximo': proximo,
+            'semanas': semanas, 'por_semana': [por_semana[s] for s in semanas], 'corridas30': corridas30,
+            'documentos30': documentos, 'comandos': sorted(comandos.items(), key=lambda kv: -kv[1])[:8],
+            'medir': bool(raiz is not None and medir_si), 'contra': contra[:10],
+            'pasadas_pruebas': {ag: (x.get('pasada') or 0) for ag, x in ref.items()}}
+
+
+MESES_ES = ('ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic')
+
+
+def _etq_mes(m: str) -> str:
+    return f'{MESES_ES[int(m[5:7]) - 1]} {m[2:4]}'
+
+
+def grafica_barras(etiquetas: list, series: list, titulo: str, alto: int = 210) -> str:
+    """Barras agrupadas en SVG: una o dos series, con su leyenda, la cifra de la última barra de cada serie y la
+    línea base. `series` es [(nombre, color, valores)]. Las barras crecen desde la base con la punta redondeada."""
+    ancho, izq, abajo, arriba = 360, 30, 28, 34 if len(series) > 1 else 16
+    tope = max([1] + [v for _, _, vs in series for v in vs])
+    paso = 10 ** max(0, len(str(tope)) - 1)
+    tope = -(-tope // paso) * paso
+    alto_util = alto - abajo - arriba
+    n, k = len(etiquetas), len(series)
+    grupo = (ancho - izq) / n
+    barra = min(28, (grupo - 14) / k - 2)
+    out = [f'<svg class="graf" viewBox="0 0 {ancho} {alto}" role="img" aria-label="{e(titulo)}"><title>{e(titulo)}</title>']
+    for t in (0, tope / 2, tope):
+        y = arriba + alto_util * (1 - t / tope)
+        out.append(f'<line x1="{izq}" x2="{ancho}" y1="{y:.1f}" y2="{y:.1f}" stroke="{informe.FILETE_SUAVE}" stroke-width="1"/>'
+                   f'<text x="{izq - 6}" y="{y + 4:.1f}" text-anchor="end" class="eje">{t:g}</text>')
+    for i, etq in enumerate(etiquetas):
+        x0 = izq + i * grupo + (grupo - (k * barra + (k - 1) * 2)) / 2
+        for j, (_, color, vs) in enumerate(series):
+            v = vs[i]
+            hb = alto_util * v / tope
+            x = x0 + j * (barra + 2)
+            y = arriba + alto_util - hb
+            if hb:
+                r = min(4, hb, barra / 2)
+                out.append(f'<path d="M{x:.1f} {arriba + alto_util:.1f} V{y + r:.1f} Q{x:.1f} {y:.1f} {x + r:.1f} {y:.1f} '
+                           f'H{x + barra - r:.1f} Q{x + barra:.1f} {y:.1f} {x + barra:.1f} {y + r:.1f} V{arriba + alto_util:.1f} Z" fill="{color}"/>')
+            if i == n - 1:
+                out.append(f'<text x="{x + barra / 2:.1f}" y="{y - 5:.1f}" text-anchor="middle" class="val">{v:g}</text>')
+        out.append(f'<text x="{izq + i * grupo + grupo / 2:.1f}" y="{alto - 9}" text-anchor="middle" class="eje">{e(etq)}</text>')
+    out.append(f'<line x1="{izq}" x2="{ancho}" y1="{arriba + alto_util:.1f}" y2="{arriba + alto_util:.1f}" stroke="{informe.APAGADO}" stroke-width="1.2"/>')
+    if k > 1:
+        lx = izq
+        for nombre, color, _ in series:
+            out.append(f'<rect x="{lx}" y="6" width="12" height="12" rx="3" fill="{color}"/>'
+                       f'<text x="{lx + 18}" y="16" class="ley">{e(nombre)}</text>')
+            lx += 30 + 8 * len(nombre)
+    out.append('</svg>')
+    return ''.join(out)
+
+
+def grafica_contra(filas: list, titulo: str) -> str:
+    """El costo de cada comando contra la mediana de las pruebas: barras que salen de una línea en el cero, a la
+    derecha si cuesta más, a la izquierda si cuesta menos, con su porcentaje."""
+    ancho, fila, izq = 360, 46, 8
+    alto = 14 + fila * len(filas)
+    medio = ancho / 2
+    tope = max([10] + [abs(p) for *_, p in filas])
+    out = [f'<svg class="graf" viewBox="0 0 {ancho} {alto}" role="img" aria-label="{e(titulo)}"><title>{e(titulo)}</title>']
+    for i, (ag, cmd, _, _, p) in enumerate(filas):
+        y = 10 + i * fila
+        largo = (ancho / 2 - 60) * abs(p) / tope
+        x = medio if p >= 0 else medio - largo
+        out.append(f'<text x="{izq}" y="{y + 10}" class="eje">{e(NOMBRE.get(ag, ag))} · {e(cmd)}</text>')
+        if largo:
+            out.append(f'<rect x="{x:.1f}" y="{y + 18}" width="{max(largo, 2):.1f}" height="14" rx="3" fill="{SERIE_A if p > 0 else SERIE_B}"/>')
+        tx = medio + largo + 6 if p >= 0 else medio - largo - 6
+        out.append(f'<text x="{tx:.1f}" y="{y + 30}" text-anchor="{"start" if p >= 0 else "end"}" class="val">{p:+d} %</text>')
+    out.append(f'<line x1="{medio}" x2="{medio}" y1="16" y2="{alto - 4}" stroke="{informe.APAGADO}" stroke-width="1.2"/></svg>')
+    return ''.join(out)
+
+
+AVANCE_CSS = f"""<style>
+.widgets{{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:18px;margin:18px 0}}
+.widget{{background:{informe.PANEL_ALTO};border:1px solid {informe.FILETE};border-radius:10px;padding:18px 20px}}
+.widget h2{{margin:0 0 4px;font-size:1.15rem}}
+.widget .grande{{font-size:2.3rem;font-weight:700;color:{informe.TINTA};line-height:1.1}}
+.widget .que{{color:{informe.CUERPO};font-size:.98rem;margin:2px 0 10px}}
+.widget .tres{{display:flex;flex-wrap:wrap;gap:18px;margin:6px 0 12px}}
+.widget .tres div{{min-width:110px}} .widget .tres b{{display:block;font-size:1.5rem;color:{informe.TINTA}}}
+.graf{{width:100%;height:auto;display:block;margin:6px 0}}
+.graf .eje{{font-size:12px;fill:{informe.CUERPO}}} .graf .val{{font-size:13px;font-weight:700;fill:{informe.TINTA}}}
+.graf .ley{{font-size:13px;fill:{informe.CUERPO}}}
+.widget details{{margin-top:8px}} .widget summary{{cursor:pointer;color:{informe.ORO};font-weight:600;padding:6px 0}}
+.widget .falta{{color:{informe.CUERPO};background:{informe.PANEL};border-radius:8px;padding:10px 12px;margin:8px 0}}
+.parte ol{{list-style:none;margin:8px 0 22px;padding:0;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}}
+.parte a{{display:block;min-height:44px;background:{informe.TINTA};color:#f5f4ef;border-radius:14px;padding:16px 18px;text-decoration:none}}
+.parte a:hover,.parte a:focus-visible{{outline:3px solid {informe.ORO};outline-offset:2px}}
+.parte .t{{display:block;color:#d9bf86;font-size:.82rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase}}
+.parte .n{{display:block;font-size:2.6rem;font-weight:700;line-height:1.1;margin:4px 0}}
+.parte .q{{display:block;font-size:1rem;line-height:1.4}}
+.avance-franja{{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;margin:6px 0 16px}}
+@media print{{.widget{{break-inside:avoid}} .widget details{{display:block}} .widget details > *{{display:block}}}}
+</style>"""
+
+
+def _tabla(cabeza: list, filas: list, rotulo: str = 'Ver los datos en una tabla') -> str:
+    return (f'<details><summary>{e(rotulo)}</summary><div class="bloque"><table><thead><tr>'
+            + ''.join(f'<th>{e(c)}</th>' for c in cabeza) + '</tr></thead><tbody>'
+            + ''.join('<tr>' + ''.join(f'<td>{e(v)}</td>' for v in f) + '</tr>' for f in filas)
+            + '</tbody></table></div></details>')
+
+
+def parte(a: dict) -> str:
+    """El parte: tres frases para leer en el celular antes de entrar a un comité. Qué cambió, qué te necesita y qué
+    sigue, cada una con su cifra y su enlace. No es un tablero: es lo que alguien te diría en el pasillo."""
+    if a['comparable']:
+        cambio = (a['resueltas7'], f'señales resueltas en la última semana, y {a["nuevas7"]} nuevas', '/cambios')
+    else:
+        cambio = (a['abiertas'], 'señales abiertas: con la segunda corrida de cada agente se ve cuáles se resuelven',
+                  '#w-senales')
+    necesita = a['pasadas'] + a['peticiones']
+    partes = [('Qué cambió', *cambio),
+              ('Qué te necesita', necesita,
+               'con la fecha ya pasada' + (f', y {a["peticiones"]} preguntas sin responder' if a['peticiones'] else ''),
+               '/vence')]
+    if a['proximo']:
+        s_, (f_, x, v) = min(a['proximo'].items(), key=lambda kv: kv[1][0])
+        partes.append(('Qué sigue', f_[8:10] + '/' + f_[5:7], (v.get('que') or '', nombre_familia(s_)), '/vence'))
+    else:
+        partes.append(('Qué sigue', '—', 'ningún agente dejó nada con fecha', '/vence'))
+    return ('<section class="parte" aria-labelledby="t-parte"><h2 id="t-parte" class="ante">El parte de hoy</h2><ol>'
+            + ''.join(f'<li><a href="{r}"><span class="t">{e(t)}</span><span class="n">{e(str(n))}</span>'
+                      f'<span class="q">{(DEL_AGENTE + e(q[0]) + FIN_AGENTE + " · " + e(q[1])) if isinstance(q, tuple) else e(q)}</span>'
+                      '</a></li>' for t, n, q, r in partes)
+            + '</ol></section>')
+
+
+def vista_avance(entradas: list, evidencia: Path, raiz: Path | None, medir_si: bool, hoy: str) -> tuple:
+    a = avance(entradas, evidencia, raiz, medir_si, hoy)
+    w = []
+    # 1 · Las señales.
+    senales = [f'<section class="widget" aria-labelledby="w-senales"><h2 id="w-senales">Las señales</h2>',
+               f'<div class="tres"><div><b>{a["abiertas"]}</b>abiertas hoy</div>'
+               + (f'<div><b>{a["resueltas30"]}</b>resueltas en 30 días</div>' if a['comparable'] else '')
+               + (f'<div><b>{"%g" % a["mediana_dias"]}</b>días, en mediana, para resolver una</div>' if a['mediana_dias'] is not None else '')
+               + '</div>']
+    if a['comparable']:
+        senales.append(grafica_barras([_etq_mes(m) for m in a['meses']],
+                                      [('Abiertas', SERIE_A, a['abiertas_mes']), ('Resueltas', SERIE_B, a['resueltas_mes'])],
+                                      'Señales abiertas y resueltas por mes'))
+        senales.append(_tabla(['Mes', 'Abiertas', 'Resueltas'],
+                              [(_etq_mes(m), x, y) for m, x, y in zip(a['meses'], a['abiertas_mes'], a['resueltas_mes'])]))
+    else:
+        senales.append('<p class="falta">La serie mes a mes aparece cuando los agentes registren su segunda corrida: una señal se '
+                       'resuelve el día de la primera corrida que ya no la encuentra.</p>')
+    senales.append(_tabla(['Familia', 'Abiertas hoy'], [(nombre_familia(s_), n) for s_, n in a['senales'].items() if s_],
+                          'Las abiertas de cada familia'))
+    senales.append('</section>')
+    w.append(''.join(senales))
+    # 2 · Lo que vence.
+    vence = [f'<section class="widget" aria-labelledby="w-vence"><h2 id="w-vence">Lo que vence</h2>',
+             f'<div class="tres"><div><b>{a["pasadas"]}</b>con la fecha ya pasada</div><div><b>{a["pronto"]}</b>en los próximos 30 días</div></div>']
+    if a['proximo']:
+        vence.append('<p class="que">Lo próximo de cada familia:</p><div class="bloque"><table><thead><tr><th>Fecha</th><th>Familia</th>'
+                     '<th>Qué</th></tr></thead><tbody>'
+                     + ''.join(f'<tr><td class="nw">{e(f_)}</td><td>{e(nombre_familia(s_))}</td><td>{DEL_AGENTE}{e(v.get("que"))}{FIN_AGENTE}</td></tr>'
+                               for s_, (f_, x, v) in sorted(a['proximo'].items(), key=lambda kv: kv[1][0]))
+                     + '</tbody></table></div><p><a href="/vence">Todo lo que vence</a></p>')
+    else:
+        vence.append('<p class="falta">Ningún agente ha dejado nada con fecha todavía.</p>')
+    vence.append('</section>')
+    w.append(''.join(vence))
+    # 3 · El uso de los agentes.
+    uso = [f'<section class="widget" aria-labelledby="w-uso"><h2 id="w-uso">El uso de los agentes</h2>',
+           f'<div class="tres"><div><b>{a["corridas30"]}</b>corridas en 30 días</div><div><b>{a["documentos30"]}</b>documentos procesados en 30 días</div></div>']
+    if any(a['por_semana']):
+        uso.append(grafica_barras([s[5:].replace('-', '/') for s in a['semanas']], [('Corridas', SERIE_A, a['por_semana'])],
+                                  'Corridas por semana, las últimas ocho'))
+        uso.append(_tabla(['Semana que empieza', 'Corridas'], list(zip(a['semanas'], a['por_semana']))))
+    else:
+        uso.append('<p class="falta">Ninguna corrida en las últimas ocho semanas: cada comando que corre deja la suya.</p>')
+    if a['comandos']:
+        uso.append('<p class="que">Lo que más se usa:</p><div class="bloque"><table><thead><tr><th>Agente</th><th>Comando</th>'
+                   '<th class="num">Corridas</th></tr></thead><tbody>'
+                   + ''.join(f'<tr><td>{e(NOMBRE.get(ag, ag))}</td><td>{e(ETIQUETA.get(cmd, cmd))}</td><td class="num">{n}</td></tr>'
+                             for (ag, cmd), n in a['comandos'])
+                   + '</tbody></table></div><p><a href="/corridas">Todas las corridas</a></p>')
+    uso.append('</section>')
+    w.append(''.join(uso))
+    # 4 · La eficiencia y el consumo.
+    ef = ['<section class="widget" aria-labelledby="w-consumo"><h2 id="w-consumo">La eficiencia y el consumo</h2>']
+    if a['contra']:
+        mejor = sum(1 for *_, p in a['contra'] if p <= 0)
+        ef.append(f'<div class="tres"><div><b>{mejor} de {len(a["contra"])}</b>comandos cuestan lo mismo o menos que en las pruebas</div></div>')
+        ef.append(grafica_contra(a['contra'], 'El costo de cada comando contra la mediana de las pruebas'))
+        ef.append(_tabla(['Agente', 'Comando', 'Tokens por vez', 'Mediana de las pruebas', 'Diferencia'],
+                         [(NOMBRE.get(ag, ag), cmd, tokens(v), tokens(r), f'{p:+d} %') for ag, cmd, v, r, p in a['contra']]))
+    elif a['medir']:
+        ef.append('<p class="falta">Todavía no hay sesiones de Claude Code con comandos de Criterio en esta carpeta.</p>')
+    else:
+        ef.append('<p class="falta">No se está midiendo: hace falta tu sí, porque las sesiones son tuyas. '
+                  '<code class="cmd largo">/criterio-server:server-setup</code> lo pregunta.</p>')
+    ef.append('<p><a href="/consumo">El consumo y las palancas de cada familia</a></p></section>')
+    w.append(''.join(ef))
+    cuerpo = [AVANCE_CSS, parte(a), '<h2 id="detalle">El detalle</h2>',
+              '<p class="entrada">Las señales que se abren y se resuelven, lo que vence, cuánto trabajan los agentes y cuánto '
+              'cuesta. Todo sale de lo que los agentes ya escribieron en este equipo: aquí solo se cuenta, y nada sale de él.</p>',
+              '<div class="widgets">', *w, '</div>',
+              '<p class="aviso"><strong>En el celular:</strong> abre esta página y, en el menú del navegador, elige '
+              '«Añadir a pantalla de inicio». Queda como una app que abre aquí. Llega solo si el celular está en la red '
+              'de la organización, o en su VPN: Rostrum no publica nada hacia afuera.</p>']
+    return 200, pagina('Tu avance', ''.join(cuerpo), hoy, nav(('', 'Tu avance')), '/avance')
+
+
 # ---------------------------------------------------------------- el idioma de Rostrum
 #
 # Rostrum se lee en español o en inglés. El idioma sale, en este orden, de `?l=es|en` (y queda en una
@@ -2853,7 +3182,7 @@ class Manejador(BaseHTTPRequestHandler):
         texto = traducir(texto, self.l, solo_menu, self.lengua_datos)
         # El símbolo de Criterio en la pestaña: las páginas del informe traen un ícono vacío,
         # porque se abren también desde el disco; servidas, son de Rostrum.
-        texto = texto.replace('<link rel="icon" href="data:,">', f'<link rel="icon" href="{ICONO}">', 1)
+        texto = texto.replace('<link rel="icon" href="data:,">', f'<link rel="icon" href="{ICONO}">{CELULAR}', 1)
         self.responder(codigo, texto.encode('utf-8'))
 
     def hoy(self):
@@ -2933,6 +3262,12 @@ class Manejador(BaseHTTPRequestHandler):
             self.html(*vista_cruces(self.entradas, self.hoy()))
         elif ruta == '/vence':
             self.html(*vista_vence(self.entradas, self.hoy()))
+        elif ruta == '/manifest.webmanifest':
+            self.responder(200, manifiesto(self.l), 'application/manifest+json')
+        elif ruta in ('/icono-180.png', '/icono-512.png'):
+            self.responder(200, (Path(__file__).parent / ('rostrum' + ruta.replace('/', '-'))).read_bytes(), 'image/png')
+        elif ruta == '/avance':
+            self.html(*vista_avance(self.entradas, self.evidencia, self.raiz, self.medir_consumo, self.hoy()))
         elif ruta == '/consumo':
             self.html(*vista_consumo(self.raiz, self.medir_consumo, self.hoy(), self.entradas))
         elif ruta.startswith('/resumen/'):
@@ -3181,6 +3516,25 @@ def selftest() -> int:
         ok('la portada nombra las tres secciones',
            all(x in portada_html for x in ('/pmo', '/proyectos', '/productos')), True)
         ok('la portada dice de quién es', 'Banco del Selftest' in portada_html, True)
+
+        # Tu avance (intención 0004): las cifras, contra la historia de arriba. «silent» se abrió el 31-ago y se
+        # resolvió el 7-sep (7 días); «variance_time» sigue abierta.
+        av = avance(Manejador.entradas, Manejador.evidencia, None, False, '2026-09-10')
+        ok('tu avance: hay con qué comparar', av['comparable'], True)
+        ok('tu avance: las abiertas y resueltas por mes',
+           (dict(zip(av['meses'], av['abiertas_mes'])).get('2026-08'), dict(zip(av['meses'], av['resueltas_mes'])).get('2026-09')),
+           (2, 1))
+        ok('tu avance: la mediana para resolver y lo de la semana', (av['mediana_dias'], av['resueltas7']), (7, 1))
+        cod, av_html = pedir('/avance')
+        ok('tu avance responde con su parte y sus cuatro widgets',
+           (cod, 'El parte de hoy' in av_html, all(f'id="w-{w}"' in av_html for w in ('senales', 'vence', 'uso', 'consumo'))),
+           (200, True, True))
+        ok('cada gráfica lleva su tabla', av_html.count('<svg class="graf"') <= av_html.count('Ver los datos en una tabla'), True)
+        cod, man = pedir('/manifest.webmanifest')
+        ok('el celular instala Rostrum y abre en tu avance', (cod, json.loads(man).get('start_url')), (200, '/avance'))
+        ok('toda página trae el manifiesto', '<link rel="manifest"' in portada_html, True)
+        c_ = http.client.HTTPConnection('127.0.0.1', puerto, timeout=5); c_.request('GET', '/icono-180.png'); r_ = c_.getresponse()
+        ok('el ícono de la app', (r_.status, r_.read()[:4]), (200, b'\x89PNG')); c_.close()
 
         # Las rutas amables redirigen al archivo: ver el comentario de ALIAS. Se comprueba
         # por contenido y no por igualdad, porque al servirse la página lleva el árbol.

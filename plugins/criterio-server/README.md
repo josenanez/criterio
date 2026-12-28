@@ -255,6 +255,21 @@ family: the notice deadline of an auto-renewing contract, the compliance obligat
 calculated its own** —it is in its `resultados.json`, under `vence`— and the table says when; the
 portal only brings the lists together and sorts them by date.
 
+### 7 · Your progress, on the phone
+
+`/avance` is not a dashboard. At the top it carries **today's brief**: three cards to read on the
+phone before walking into a committee —**what changed**, **what needs you** and **what comes
+next**—, each with its figure and the link to the page behind it. Below, the detail: signals opened
+and resolved month by month, what falls due, runs per week and each command's cost against the test
+median. Every chart has its table. Rostrum recalculates nothing: it counts what the agents already
+wrote.
+
+**It installs as an app.** On the phone, open `/avance` and choose “Add to Home Screen”: it keeps the
+Criterio icon and opens straight on the brief. It only reaches the phone from the organisation's
+network or its VPN, with Rostrum running with `--abierto` behind its access control; nothing is
+published outside. It carries no *service worker*, on purpose: it would keep copies of the data on
+the phone.
+
 ### The case crosses families
 
 `/caso/<code>` brings together everything the agents have done on a case. When the code is a PMO
@@ -395,6 +410,7 @@ From here down is for whoever is going to publish it.
 | `/insumos` | How old each agent's documents are, folder by folder, and how many arrived after its last run. No file names | Whoever answers for each area |
 | `/buscar` | Search every report and the PMO report; `?q=` | Everyone |
 | `/peticiones` | Every agent's requests, open and answered, with their answer | Whoever asked |
+| `/avance` | Today's brief and the detail of your progress; installs on the phone | The C-level |
 | `/consumo` | The tokens of each family and each agent: this organisation's, with a yes, and the tests' | Whoever pays for the usage |
 | `/resumen/<familia>` | A family's executive summary, on one printable page | The president and the committee |
 | `/corridas` | The history of **every agent**, and what is being carried | Everyone |
