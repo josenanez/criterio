@@ -86,6 +86,7 @@ RUTAS = {
     '/vence': 'lo que vence: lo que cada motor dejó con fecha y pendiente, de todas las familias',
     '/consumo': 'los tokens de cada familia y de cada agente: los de esta organización, con un sí, y los de las pruebas',
     '/avance': 'tu avance: las señales abiertas y resueltas, lo que vence, el uso de los agentes y su consumo',
+    '/salud': 'para la plataforma que lo corre: si responde, su versión y cuántos agentes ve, sin datos de la organización',
     '/historia/<codigo>': 'la línea de tiempo de un caso: desde cuándo arrastra cada señal',
     '/corte': 'qué cambió campo por campo entre dos cortes · ?a=<fecha>&b=<fecha>',
     '/peticion': 'POST · deja una pregunta escrita para el agente',
@@ -610,6 +611,22 @@ PROMESA = robots.PROMESA['es']
 CELULAR = ('<link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/icono-180.png">'
            '<meta name="theme-color" content="#0b0b0b"><meta name="apple-mobile-web-app-capable" content="yes">'
            '<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Criterio">')
+
+
+def version_rostrum() -> str:
+    try:
+        return json.loads((Path(__file__).resolve().parent.parent / '.claude-plugin' / 'plugin.json')
+                          .read_text(encoding='utf-8')).get('version') or ''
+    except (OSError, json.JSONDecodeError):
+        return ''
+
+
+def salud(entradas: list) -> bytes:
+    """Lo que pregunta el orquestador (Azure, AWS, Google Cloud, Kubernetes, Docker): si responde, su versión y
+    cuántos agentes ve. Ni nombres, ni cifras, ni la organización: esta ruta suele quedar fuera del control de acceso."""
+    con_estado = sum(1 for x in entradas if x.get('_estado') is not None and x['_estado'].is_dir())
+    return json.dumps({'estado': 'ok', 'rostrum': version_rostrum(), 'agentes': len(entradas),
+                       'con_estado': con_estado}).encode('utf-8')
 
 
 def manifiesto(l: str = 'es') -> bytes:
@@ -3262,6 +3279,8 @@ class Manejador(BaseHTTPRequestHandler):
             self.html(*vista_cruces(self.entradas, self.hoy()))
         elif ruta == '/vence':
             self.html(*vista_vence(self.entradas, self.hoy()))
+        elif ruta == '/salud':
+            self.responder(200, salud(self.entradas), 'application/json')
         elif ruta == '/manifest.webmanifest':
             self.responder(200, manifiesto(self.l), 'application/manifest+json')
         elif ruta in ('/icono-180.png', '/icono-512.png'):
@@ -3530,6 +3549,13 @@ def selftest() -> int:
            (cod, 'El parte de hoy' in av_html, all(f'id="w-{w}"' in av_html for w in ('senales', 'vence', 'uso', 'consumo'))),
            (200, True, True))
         ok('cada gráfica lleva su tabla', av_html.count('<svg class="graf"') <= av_html.count('Ver los datos en una tabla'), True)
+        cod, sal = pedir('/salud')
+        ok('la salud responde a la plataforma sin decir de quién es',
+           (cod, json.loads(sal).get('estado'), 'Selftest' in sal, bool(json.loads(sal).get('rostrum'))), (200, 'ok', False, True))
+        import subprocess
+        r_ = subprocess.run([sys.executable, __file__, '--mapa', str(tmp / 'no-hay.json')], capture_output=True, text=True,
+                            env=dict(__import__('os').environ, CRITERIO_ABIERTO='1', CRITERIO_ACCESO=''), timeout=20)
+        ok('abierto a la red sin control de acceso, no arranca', (r_.returncode, 'CRITERIO_ACCESO' in r_.stderr), (2, True))
         cod, man = pedir('/manifest.webmanifest')
         ok('el celular instala Rostrum y abre en tu avance', (cod, json.loads(man).get('start_url')), (200, '/avance'))
         ok('toda página trae el manifiesto', '<link rel="manifest"' in portada_html, True)
@@ -4069,9 +4095,14 @@ def selftest() -> int:
     return 0
 
 
+ACCESOS = {'azure-easy-auth', 'aws-alb-oidc', 'google-iap', 'proxy-propio'}
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description='Rostrum — el servidor de Criterio, uno para todas las familias.')
-    ap.add_argument('--mapa', type=Path, default=None,
+    # En un contenedor todo llega por variables de entorno (ver despliegue/): los argumentos ganan si vienen.
+    env = os.environ.get
+    ap.add_argument('--mapa', type=Path, default=Path(env('CRITERIO_MAPA')) if env('CRITERIO_MAPA') else None,
                     help='el mapa que deja server-setup: <carpeta>/.criterio/rostrum/config.json')
     ap.add_argument('--informe', type=Path, help='sin mapa: la carpeta que produjo informe.py')
     ap.add_argument('--estado', type=Path, help='sin mapa: la carpeta de estado de la PMO')
@@ -4079,8 +4110,8 @@ def main() -> int:
                     help='sin mapa: la configuración de la PMO, para saber de quién es')
     ap.add_argument('--evidencia', type=Path, default=None,
                     help='carpeta del rastro del arnés; por defecto <carpeta>/.criterio/corridas')
-    ap.add_argument('--puerto', type=int, default=8787)
-    ap.add_argument('--host', default=None,
+    ap.add_argument('--puerto', type=int, default=int(env('CRITERIO_PUERTO') or 8787))
+    ap.add_argument('--host', default=env('CRITERIO_HOST') or None,
                     help='por defecto 127.0.0.1; con --abierto, 0.0.0.0')
     ap.add_argument('--abierto', action='store_true',
                     help='escuchar fuera de este equipo. SIN AUTENTICACIÓN: solo '
@@ -4090,7 +4121,23 @@ def main() -> int:
 
     if args.selftest:
         return selftest()
+    # Abierto a la red solo si quien lo despliega dice qué control de acceso tiene delante (decisión de 0005: hasta
+    # que Rostrum tenga su propio inicio de sesión, lo pone la plataforma: Easy Auth, ALB con OIDC, IAP o su proxy).
+    acceso = (env('CRITERIO_ACCESO') or '').strip().lower()
+    if env('CRITERIO_ABIERTO') == '1':
+        if acceso not in ACCESOS:
+            print('Rostrum no se abre a la red sin control de acceso. Define CRITERIO_ACCESO con el que tiene delante: '
+                  + ', '.join(sorted(ACCESOS)) + '. Ver despliegue/README.es.md.', file=sys.stderr)
+            return 2
+        args.abierto = True
     raiz, medir_consumo = None, False
+    if env('CRITERIO_DEMO') == '1':
+        # La demostración que trae el plugin, para probar la imagen antes de montar los datos de la organización.
+        import tempfile
+        import zipfile
+        destino = Path(tempfile.mkdtemp(prefix='rostrum-demo-'))
+        zipfile.ZipFile(Path(__file__).resolve().parent.parent / 'demo' / 'criterio-demo.zip').extractall(destino)
+        args.mapa = destino / 'criterio-demo' / '.criterio' / 'rostrum' / 'config.json'
     if args.mapa:
         cfg, entradas, raiz = mapa.cargar(args.mapa)
         org = (cfg.get('organization') or {}).get('name') or ''

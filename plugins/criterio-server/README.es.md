@@ -317,6 +317,11 @@ escuche fuera del equipo, y el programa lo advierte al arrancar. Cómo dejarlo c
 servidor —el código en una ruta que no cambia, systemd, launchd o Windows, el proxy y cómo
 comprobarlo— está en [Rostrum en un servidor](../../docs/rostrum-en-servidor.es.md).
 
+**Como servicio de la organización.** Una imagen de contenedor para su nube (Azure, AWS o Google Cloud) o su centro
+de datos, con un usuario sin privilegios, el sistema de archivos de solo lectura, `/salud` para el orquestador y los
+datos en un volumen. No se abre a la red sin decir qué control de acceso tiene delante. Está en
+[el despliegue](despliegue/README.es.md).
+
 ### Qué hay que pedir
 
 | Qué se pide | Por qué |
@@ -408,6 +413,7 @@ De aquí para abajo es para quien lo va a publicar.
 | `/buscar` | Buscar en todos los reportes y en el informe de la PMO; `?q=` | Todos |
 | `/peticiones` | Las peticiones de todos los agentes, abiertas y respondidas, con su respuesta | Quien preguntó |
 | `/avance` | El parte de hoy y el detalle de tu avance; se instala en el celular | El nivel C |
+| `/salud` | Si responde, su versión y cuántos agentes ve; sin datos de la organización | La plataforma que lo corre |
 | `/consumo` | Los tokens de cada familia y de cada agente: los de esta organización, con un sí, y los de las pruebas | Quien paga el uso |
 | `/resumen/<familia>` | El resumen ejecutivo de una familia, en una página que se imprime | La presidencia y el comité |
 | `/corridas` | La historia de **todos los agentes**, y qué se arrastra | Todos |

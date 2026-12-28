@@ -320,6 +320,11 @@ machine, and the program warns you at startup. How to leave it running on a serv
 path that does not change, systemd, launchd or Windows, the proxy and how to check it— is in
 [Rostrum on a server](../../docs/rostrum-en-servidor.md).
 
+**As a service of the organisation.** A container image for its cloud (Azure, AWS or Google Cloud) or its data
+centre, with an unprivileged user, a read-only file system, `/salud` for the orchestrator and the data in a volume. It
+does not open to the network without saying which access control sits in front. It is in
+[the deployment](despliegue/README.md).
+
 ### What to ask for
 
 | What is asked for | Why |
@@ -411,6 +416,7 @@ From here down is for whoever is going to publish it.
 | `/buscar` | Search every report and the PMO report; `?q=` | Everyone |
 | `/peticiones` | Every agent's requests, open and answered, with their answer | Whoever asked |
 | `/avance` | Today's brief and the detail of your progress; installs on the phone | The C-level |
+| `/salud` | Whether it answers, its version and how many agents it sees; no organisation data | The platform running it |
 | `/consumo` | The tokens of each family and each agent: this organisation's, with a yes, and the tests' | Whoever pays for the usage |
 | `/resumen/<familia>` | A family's executive summary, on one printable page | The president and the committee |
 | `/corridas` | The history of **every agent**, and what is being carried | Everyone |

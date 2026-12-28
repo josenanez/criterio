@@ -1,0 +1,27 @@
+# Rostrum corporativo en un servidor propio (intención 0005, fase 1).
+#
+#   docker compose -f despliegue/compose.yaml up -d
+#
+# Rostrum escucha solo en este servidor (127.0.0.1:8787): lo publica el proxy de la organización, con su HTTPS y su
+# control de acceso delante. Ver README.es.md.
+services:
+  rostrum:
+    image: criterio-rostrum:1.9.0
+    build:
+      context: ..
+      dockerfile: despliegue/Dockerfile
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8787:8787"
+    environment:
+      CRITERIO_ACCESO: proxy-propio
+      CRITERIO_IDIOMA: es
+    volumes:
+      # La carpeta de trabajo de la organización: la que tiene .criterio/rostrum/config.json.
+      - ${CRITERIO_DATOS:-/srv/criterio}:/datos
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
