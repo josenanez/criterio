@@ -33,4 +33,4 @@
 - El CEO ve el parte de tres áreas en el celular y le deja una pregunta a una; el área la ve firmada.
 - Un auditor reconstruye quién pidió y quién leyó un caso.
 
-**Aprobada por José:** pendiente.
+**Aprobada por José:** 28-dic-2026 («aprobado», con el plan de siete fases).
